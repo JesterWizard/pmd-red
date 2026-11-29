@@ -30,6 +30,9 @@ graphics/custom/sky_rain/rain_sheets.gbapal: graphics/custom/sky_rain/rain_sheet
 	$(GBAGFX) $< $@
 graphics/custom/sky_storm/bolts.gbapal: graphics/custom/sky_storm/bolts.png
 	$(GBAGFX) $< $@
+# The dimensional scream's sprites (tools/make_sky_scream_fx.py), the same way.
+graphics/custom/sky_scream/scream.gbapal: graphics/custom/sky_scream/scream.png
+	$(GBAGFX) $< $@
 
 # Explorers of Sky demake opening (Shaymin scene) objects and the title's
 # "Press START": 8x8 tiles stacked in OBJ 1D order; tools/make_sky_opening.py,

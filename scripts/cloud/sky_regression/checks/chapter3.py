@@ -148,8 +148,18 @@ def ch3_detour(t):
     return f"m03a0201, then free roam at frame {f.n}"
 
 
+def scream_frame(fb):
+    """(the line alone on black, all white) for a picture of the scream: EoS's
+    2 px line across the middle (src/sky_scream.c: rows 79-80), the burst's
+    white"""
+    fb = fb.astype(int)
+    m = float(fb.mean())
+    line = m < 40 and float(fb[79:81].mean()) > 200 and float(fb[:60].mean()) < 5
+    return line, m > 250
+
+
 @check("ch3", "The Kecleon brothers: their shop (Red's shop menu), then EVENT_M03_03: Marill and Azurill, "
-              "the dizzy spell (white pulses), 'HELP!', scenario (4, 2)")
+              "the dimensional scream (the line, the burst to white), 'HELP!' on black, scenario (4, 2)")
 def ch3_kecleon(t):
     f = yield from t.wait_event("kecleon_shop")
     f = yield from t.wait(lambda f: t.game.print_state(f) in (4, 7, 8, 9) and "Kecleon" in f.text
@@ -157,35 +167,57 @@ def ch3_kecleon(t):
     expect("Kecleon" in f.text, "no shop text with 'Kecleon' after talking to the green brother")
     shop = f.text.replace("\n", " ")[:40]
     t.snap(f, "shop")   # the green brother's face and greeting
-    pulses, prev, helped = 0, False, False
+    line = white = helped = False
+    help_bright = None
     while "kecleon_done" not in t.events:
         f = yield from t.next("EVENT_M03_03")
         if on_map(t, f, "MAP_SKY_MT_BRISTLE_PEAK"):
-            bright = float(f.fb.astype(int).mean()) > 120
-            pulses += bright and not prev
-            prev = bright
+            fb = np.array(f.fb)
+            l, w = scream_frame(fb)
+            line |= l
+            white |= w and line
+            if dialogue_ready(t.game, f) and "HELP" in f.text and help_bright is None:
+                help_bright = float(fb[:60].astype(int).mean())   # above the text box
         if dialogue_ready(t.game, f) and "HELP" in f.text:
             helped = True
-    expect(pulses >= 3, f"{pulses} white pulses over the black screen (expected the dizzy spell's)")
+    expect(line, "no white line across the black screen (EoS's scream)")
+    expect(white, "the scream never went white after its line")
     expect(helped, "no 'H-h-h...HELP!'")
+    expect(help_bright is not None and help_bright < 10,
+           f"'HELP!' over brightness {help_bright} (EoS: on black)")
     expect(t.game.scenario(f) == (4, 2), f"scenario {t.game.scenario(f)}, expected (4, 2)")
-    return f"shop {shop!r}; {pulses} white pulses; HELP!; scenario (4, 2)"
+    return f"shop {shop!r}; the scream (line, white); HELP! on black; scenario (4, 2)"
 
 
-@check("ch3", "The square at (4, 2): EVENT_M03_04 (Drowzee bumps the hero, the vision at Mt. Bristle), scenario (4, 3)")
+@check("ch3", "The square at (4, 2): EVENT_M03_04 (Drowzee bumps the hero, the scream, the vision at Mt. Bristle "
+              "tinted violet as EoS's, the scream back to black), scenario (4, 3)")
 def ch3_vision(t):
     yield from t.wait_event("kecleon_done")
     seen = set()
+    line = white = False
+    tint = None
     while "vision_done" not in t.events:
         f = yield from t.next("EVENT_M03_04")
         if t.game.map_id(f) is not None:
             seen.add(t.game.map_name(f))
+        if on_map(t, f, "MAP_SKY_MT_BRISTLE_PEAK"):
+            fb = np.array(f.fb)
+            l, w = scream_frame(fb)
+            line |= l
+            white |= w and line
+            if dialogue_ready(t.game, f) and "Drowzee" in (f.text or "") and tint is None:
+                # EoS's flush: (colour + (16, 0, 112)) / 2; the peak's rock is
+                # beige (blue under green), tinted it is violet
+                top = fb[:24].astype(int)
+                tint = float(top[..., 2].mean() - top[..., 1].mean())
         if dialogue_ready(t.game, f) and "Drowzee" in (f.text or ""):
             seen.add("Drowzee")
     expect("MAP_SKY_MT_BRISTLE_PEAK" in seen, "the vision's map (Mt. Bristle's peak) never selected")
     expect("Drowzee" in seen, "Drowzee never named")
+    expect(line and white, f"the scream: line {line}, white {white}")
+    expect(tint is not None and tint > 25, f"the vision's blue - green {tint} (EoS's violet: about 50)")
     expect(t.game.scenario(f) == (4, 3), f"scenario {t.game.scenario(f)}, expected (4, 3)")
-    return "Drowzee, the vision; scenario (4, 3)"
+    return f"the scream, Drowzee, the vision (blue - green {tint:.0f}); scenario (4, 3)"
 
 
 @check("ch3", "To the guild by the crossroads; Bidoof on B1F: EVENT_M03_05_06's scenes in order, into Mt. Bristle 1F (4, 5)")
@@ -366,3 +398,17 @@ def ch3_forest_frames(t):
         t.snap(f, f"{k:03d}")
         f = yield from t.next("the forest")
     return "90 frames"
+
+
+@check("ch3", "Pictures of the dimensional screams (EVENT_M03_03's and EVENT_M03_04's visions) every 2 frames, "
+              "for comparing with EoS")
+def ch3_scream_pictures(t):
+    yield from t.wait_event("kecleon_shop")
+    n = 0
+    while "vision_done" not in t.events:
+        f = yield from t.next("the screams")
+        if on_map(t, f, "MAP_SKY_MT_BRISTLE_PEAK") and f.n % 2 == 0:
+            t.snap(f, f"{n:04d}")
+            n += 1
+    expect(n > 0, "the visions' map never shown")
+    return f"{n} pictures"

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "palette_fade_util.h"
 #include "sky_story.h"
 #include "globaldata.h"
 #include "constants/dungeon.h"
@@ -406,6 +407,7 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
             ThoughtBubble_Draw();
 #ifdef SKY_STORY
             SkyStorm_Draw(); /* before the rain: the bolts go over it */
+            SkyScream_Draw();
             SkyBubbles_Draw();
             SkyCutaway_UpdateCover();
 #endif
@@ -418,6 +420,8 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
 #ifdef SKY_STORY
         SkyBubbles_Start(SKY_BUBBLES_OFF);
         SkyStorm_Stop();
+        SkyScream_Stop();
+        SkyPaletteFade_SetVisionTint(FALSE);
 #endif
         scriptID = -1;
     }

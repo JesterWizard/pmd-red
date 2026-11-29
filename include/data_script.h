@@ -235,6 +235,13 @@
 /* EoS screen_FadeChange to a brightness under 256 on a map that is not dark itself:
  * the map and sprites darkened by level/16 (BLDY), the text layers not; with the rain */
 #define SKY_DIM(level)                  SPECIAL_PROCESS_EX(0x7A, level, 0)
+/* The dimensional scream (src/sky_scream.c, EoS effects 621 / 635): 1 the line,
+ * the sparkle and the burst to white (60 frames), 2 from white back to black
+ * (24 frames), 0 stop. No wait. */
+#define SKY_SCREAM(mode)                SPECIAL_PROCESS(0x7B, mode)
+/* EoS screen_FlushOut / FlushIn in a scream's vision: the map and sprites
+ * tinted violet (TRUE), or not (FALSE); text windows untouched. */
+#define SKY_VISION_TINT(on)             SPECIAL_PROCESS(0x7C, on)
 /* Go to another ground map (CMD_BYTE_01, Red's "ground select": the walk off
  * a map's edge): the map's enter script then runs with GROUND_ENTER = map,
  * GROUND_GETOUT = the map left and GROUND_ENTER_LINK = link (the entry). */

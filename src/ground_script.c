@@ -60,6 +60,7 @@
 #include "training_maze.h"
 #include "dungeon_list_menu.h"
 #include "data_script.h"
+#include "palette_fade_util.h"
 #include "sky_story.h"
 #include "bg_control.h"
 
@@ -4335,6 +4336,12 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
             return 0;
         case 0x7A:
             SkyBubbles_SetDim((s16)r2);
+            return 0;
+        case 0x7B:
+            SkyScream_Start((s16)r2);
+            return 0;
+        case 0x7C:
+            SkyPaletteFade_SetVisionTint(r2 != 0);
             return 0;
 #endif
         case 0x4B: {

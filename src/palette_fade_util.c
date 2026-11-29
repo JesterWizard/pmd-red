@@ -190,6 +190,49 @@ RGB_Array SkyPaletteFade_GetColor(u16 idx)
 {
     return sRGBPaletteBuffer[idx].asArr;
 }
+
+/* EoS screen_FlushOut in a dimensional scream's vision (m03d0812, m03d0313):
+ * the map and the sprites half way to a deep violet, the text windows'
+ * palettes (BG 14-15, OBJ 15) as they are. Measured in melonDS against
+ * D03P41A's palette: each colour becomes (colour + (16, 0, 112)) / 2. Applied
+ * under the fades (to the colours they start from), so fades to black or
+ * white still end black or white. */
+static EWRAM_INIT bool8 sSkyVisionTint = FALSE;
+
+void SkyPaletteFade_SetVisionTint(bool8 on)
+{
+    s32 i;
+
+    on = on != FALSE;
+    if (sSkyVisionTint == on)
+        return;
+    sSkyVisionTint = on;
+    for (i = 0; i < PALETTE_FADE_ENTRY_COUNT - 1; i++)
+        sPaletteFadeTable[i].active = TRUE;
+    sUpdatePaletteFade = TRUE;
+}
+
+static bool8 SkyVisionTintRow(s32 row)
+{
+    return sSkyVisionTint && (row < 14 || (row >= 16 && row < 31));
+}
+
+static void SkyApplyRowTinted(PaletteFadeEntry *entry, s32 row)
+{
+    RGB_Array saved[16];
+    RGB_Array *rgb = &sRGBPaletteBuffer[row * 16].asArr;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        saved[i] = rgb[i];
+        rgb[i].c[RGB_R] = (rgb[i].c[RGB_R] + 16) / 2;
+        rgb[i].c[RGB_G] = rgb[i].c[RGB_G] / 2;
+        rgb[i].c[RGB_B] = (rgb[i].c[RGB_B] + 112) / 2;
+    }
+    entry->applyFadeToRow(row);
+    for (i = 0; i < 16; i++)
+        rgb[i] = saved[i];
+}
 #endif
 
 static UNUSED void sub_8003844(u16 idx1, u16 idx2)
@@ -281,6 +324,11 @@ void RunPaletteFadeFunctions(void)
 
         for (i = 0; i < PALETTE_FADE_ENTRY_COUNT - 1; i++, ptr1++) {
             if (ptr1->active) {
+#ifdef SKY_STORY
+                if (SkyVisionTintRow(i))
+                    SkyApplyRowTinted(ptr1, i);
+                else
+#endif
                 ptr1->applyFadeToRow(i);
                 ptr1->active = FALSE;
             }

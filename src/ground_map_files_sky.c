@@ -180,7 +180,6 @@ const u8 gFileEV0203Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0203Am.bma.lz"
 const u8 gFileEV0208A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0208A.bpl");
 const u8 gFileEV0208Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0208Ac.bpc");
 const u8 gFileEV0208Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0208Am.bma.lz");
-#endif
 
 /* Sharpedo Bluff (h01p99a): converted at build time from your own EoS ROM,
  * baserom.nds (Makefile, SKY_EOS_ASSETS; not in git). Without it the map
@@ -221,3 +220,4 @@ extern const u8 gFileEG0110Ac[] __attribute__((alias("gFileEG0107Ac")));
 extern const u8 gFileEG0110Am[] __attribute__((alias("gFileEG0107Am")));
 extern const u8 gFileEG0110A1[] __attribute__((alias("gFileEG0107A")));
 #endif
+#endif /* SKY_STORY */

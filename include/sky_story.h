@@ -334,6 +334,11 @@ void SkyBubbles_Draw(void);
 void SkyStorm_StartBolt(void);
 void SkyStorm_Stop(void);
 void SkyStorm_Draw(void);
+/* The dimensional scream (src/sky_scream.c): SKY_SCREAM(1) into a vision (ends
+ * on white), SKY_SCREAM(2) out of one (from white); 0 stops it. */
+void SkyScream_Start(s32 mode);
+void SkyScream_Stop(void);
+void SkyScream_Draw(void);
 /* src/ground_map.c: restart the map's palette animations (SKY_MAP_PAL_RESTART). */
 void GroundMap_SkyRestartPaletteAnims(void);
 /* src/ground_map.c: EoS back_SetBackEffect(n) (SKY_BACK_EFFECT): 3 plays the

@@ -1758,6 +1758,7 @@ static bool8 sub_809B648(void)
             SetPelipperBoardDirectToJobs(TRUE);
             sTextbox->unk418 = &gUnknown_8116268;
             return 1;
+#ifdef SKY_STORY
           case SPECIAL_TEXT_JOB_BOARD:
             /* EoS's Job Bulletin Board (guild B1F): the usual jobs only; the
              * Outlaw Notice Board next to it is SPECIAL_TEXT_OUTLAW_BOARD */
@@ -1766,6 +1767,7 @@ static bool8 sub_809B648(void)
             SetPelipperBoardDirectToJobs(TRUE);
             sTextbox->unk418 = &gUnknown_8116268;
             return 1;
+#endif
           case SPECIAL_TEXT_BULLETIN_BOARD:
             PlayMenuSoundEffect(MENU_SFX_INFO);
             sTextbox->unk418 = &gUnknown_8116278;
