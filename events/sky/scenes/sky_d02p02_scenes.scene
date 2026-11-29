@@ -2587,14 +2587,14 @@ end
 
 
 script g13_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_TREASURE_TOWN_WEST (entry 2)
-    DEBUGINFO
-    SKY_AMBIENCE_FADEOUT frames=30
+    DEBUGINFO line=2590
+    SKY_AMBIENCE_FADEOUT 30
     SKY_GOTO_MAP MAP_SKY_TREASURE_TOWN_WEST 2
     HALT
 end
 
 script g13_sign_enter12   # EoS H01P99A enter12: the sign on the ledge
-    DEBUGINFO
+    DEBUGINFO line=2597
     WAIT 1
     MSG_INSTANT text="{CENTER_ALIGN}\n{CENTER_ALIGN}Treasure Town →"   # EoS message_Notice
     JUMP_SCRIPT END_TALK
@@ -2618,7 +2618,7 @@ static const struct GroundEventData s_gs181_g13_s0_evts[] = {
 ```
 
 script g13_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Sharpedo Bluff (EoS H01P99A, station UM03: no chapter-3 scene)
-    DEBUGINFO
+    DEBUGINFO line=2621
     SELECT_MAP SKY_SHARPEDO_BLUFF
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     SELECT_LIVES group=-1 sector=10
