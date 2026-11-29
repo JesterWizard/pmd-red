@@ -16,6 +16,10 @@
 #include "ground_lives.h"
 #include "ground_main.h"
 #include "ground_map.h"
+#ifdef SKY_STORY
+#include "constants/ground_map.h"
+#include "ground_map_conversion_table.h"
+#endif
 #include "input.h"
 #include "iq_skill_menu.h"
 #include "items.h"
@@ -25,6 +29,7 @@
 #include "party_list_menu.h"
 #include "recruited_mon_summary_menu.h"
 #include "rescue_team_info.h"
+#include "play_time.h"
 #include "runtime.h"
 #include "string_format.h"
 #include "text_1.h"
@@ -330,7 +335,13 @@ static void sub_801D4C0(void)
     MemoryFill16(sUnknown_203B250->unkA8, 0, sizeof(sUnknown_203B250->unkA8));
 
     if (sUnknown_203B250->currFriendAreaLocation == 0) {
+#ifdef SKY_STORY
+        /* EoS's field menu always has Items and Team (Red gated them on a
+         * Pokémon News mailbox scan) */
+        if (TRUE) {
+#else
         if (sub_8096E2C()) {
+#endif
             sUnknown_203B250->unk68[loopMax].menuAction = 2;
             sUnknown_203B250->unk68[loopMax].text = sItems;
             if (GetNumberOfFilledInventorySlots() == 0)
@@ -357,6 +368,12 @@ static void sub_801D4C0(void)
         sUnknown_203B250->unk68[loopMax].text = sOthers;
         sUnknown_203B250->unk68[loopMax].menuAction = 11;
         loopMax++;
+#ifdef SKY_STORY
+        /* EoS's field menu ends with Exit (B also closes it) */
+        sUnknown_203B250->unk68[loopMax].text = gCommonExit[0];
+        sUnknown_203B250->unk68[loopMax].menuAction = 12;
+        loopMax++;
+#endif
     }
 #ifndef SKY_STORY
     /* A Friend Area's menu: the sky build has no Friend Area maps, so
@@ -452,6 +469,9 @@ static void sub_801D680(void)
         case 11:
             sub_801D208(12);
             break;
+#ifdef SKY_STORY
+        case 12:   /* Exit */
+#endif
         case 1:
             sub_801D208(2);
             break;
@@ -620,6 +640,14 @@ static void sub_801D894(void)
         location = GetCurrentGroundPlaceName();
     else
         location = GetFriendAreaName(sUnknown_203B250->currFriendAreaLocation);
+#ifdef SKY_STORY
+    /* the EoS maps share one place id (GROUND_PLACE_SCENE): their own names */
+    {
+        s16 map = GetGroundMapID();
+        if (map >= 0 && map < MAP_COUNT && gGroundMapConversionTable[map].text != NULL)
+            location = gGroundMapConversionTable[map].text;
+    }
+#endif
 
     FormatString(location, buffer, buffer + sizeof(buffer), 0);
     location_length = GetStringLineWidth(buffer);
@@ -631,6 +659,34 @@ static void sub_801D894(void)
     CallPrepareTextbox_8008C54(2);
     sub_80073B8(2);
     LoadTeamRankBadge(2, 8, 6);
+
+#ifdef SKY_STORY
+    /* EoS's field menu panel: the rank and the points to the next one on the
+     * left, play time and money on the right */
+    {
+        u32 hours, minutes, seconds;
+        s32 toNext = GetPtsToNextRank();
+
+        PrintStringOnWindow(32, 4, GetTeamRankString(GetRescueTeamRank()), 2, 0);
+        if (toNext > 0) {
+            gFormatArgs[0] = toNext;
+            PrintFormattedStringOnWindow(32, 18, sSkyToNextRank, 2, 0);
+        }
+        else {
+            PrintStringOnWindow(32, 18, sSkyBestRank, 2, 0);
+        }
+        DeconstructPlayTime(gPlayTimeRef, &hours, &minutes, &seconds);
+        gFormatArgs[0] = hours;
+        gFormatArgs[1] = minutes;
+        gFormatArgs[2] = seconds;
+        PrintFormattedStringOnWindow(136, 4, sSkyPlayTime, 2, 0);
+        SanitizeTeamMoney();
+        gFormatArgs[0] = gTeamInventoryRef->teamMoney;
+        PrintFormattedStringOnWindow(136, 18, sFmtMoneyCyan, 2, 0);
+        sub_80073E0(2);
+        return;
+    }
+#endif
 
     // %s {COLOR CYAN}%d{RESET} Pts.
     sprintfStatic(buffer, sFmtPointsCyan, GetTeamRankString(GetRescueTeamRank()), GetTeamRankPts());

@@ -313,3 +313,13 @@ def ch3_crew_quarters(t):
     want = [w[4:] for w in want]
     expect(tour == want, f"walked {tour}, expected {want} (legs {where()})")
     return " -> ".join(tour)
+
+
+@check("peak", "The field menu (B in free roam): EoS's entries (Items, Team, Others, Exit) and its panel "
+               "(rank, points to the next rank, play time, money)")
+def ch3_field_menu(t):
+    f = yield from t.wait_event("field_menu")
+    for _ in range(10):
+        f = yield from t.next("the field menu")
+    t.snap(f, "menu")
+    return "picture of the field menu"

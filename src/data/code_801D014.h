@@ -62,3 +62,8 @@ ALIGNED(4) static const u8 sFmtPointsCyan[] = _("%s {COLOR CYAN}%d{RESET} Pts.")
 ALIGNED(4) static const u8 sFmtMoney[] = _("Money: {VALUE_0}{POKE}");
 ALIGNED(4) static const u8 sFmtMoneyCyan[] = _("Money: {color CYAN_RAW}{VALUE_0}{reset}{POKE}");
 ALIGNED(4) static const u8 sTeamRankBadgeFileName[] = _("tmrkpat");
+#ifdef SKY_STORY
+ALIGNED(4) static const u8 sSkyToNextRank[] = _("To next Rank: {color CYAN_RAW}{VALUE_0}{reset}");
+ALIGNED(4) static const u8 sSkyBestRank[] = _("Highest rank reached");
+ALIGNED(4) static const u8 sSkyPlayTime[] = _("Play: {VALUE_0}:$V12:$V22");
+#endif

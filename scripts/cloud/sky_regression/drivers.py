@@ -450,6 +450,12 @@ def peak(run):
     leg()
     d.post("crew_quarters_done", [m for m, _ in tour[1:]])
     yield from d.idle(30)
+    # the field menu (a tap of B): EoS's entries and panel (ch3_field_menu)
+    yield from d.press("B", 4, 40)
+    d.post("field_menu")
+    yield from d.idle(30)
+    yield from d.press("B", 4, 30)
+    yield from d.idle(30)
 
 
 CH2_BOX_DELAY = 20   # frames a waiting box stays up before the A press
