@@ -24,6 +24,10 @@
 EWRAM_INIT struct unkStruct_203B308 *gPelipperBoard = {NULL};
 static EWRAM_INIT u8 sPelipperBoardMode = {PELIPPER_BOARD_MODE_ALL};
 static EWRAM_INIT bool8 sPelipperBoardDirectToJobs = {FALSE};
+#ifdef SKY_STORY
+/* opened straight at its list (EoS's guild boards): B there closes the board */
+static EWRAM_INIT bool8 sPelipperBoardOpenedDirect = {FALSE};
+#endif
 
 const WindowTemplate gUnknown_80E0330 =
 {
@@ -108,6 +112,9 @@ bool8 sub_802E864(void)
     /* Regen on open — exit-time GeneratePelipperJobs stalls and leaves the menu cursor in OAM. */
     if (gRuntimeConfig.refresh_bulletin_on_exit)
         GeneratePelipperJobs();
+#ifdef SKY_STORY
+    sPelipperBoardOpenedDirect = sPelipperBoardDirectToJobs;
+#endif
     if (sPelipperBoardDirectToJobs) {
         sPelipperBoardDirectToJobs = FALSE;
         SetPelipperBoardState(4);
@@ -377,6 +384,12 @@ void sub_802ED4C(void)
             break;
         case 2: // B button
             sub_802C2D4();
+#ifdef SKY_STORY
+            if (sPelipperBoardOpenedDirect) {
+                SetPelipperBoardState(PELIPPER_BOARD_EXIT); /* EoS: B closes the board */
+                break;
+            }
+#endif
             SetPelipperBoardState(MAIN_PELIPPER_BOARD_MENU);
             break;
         case 0:
@@ -431,6 +444,12 @@ void sub_802EDBC(void)
                     if(HasNoPelipperBoardJobs())
                     {
                         sub_802C2D4();
+#ifdef SKY_STORY
+                        if (sPelipperBoardOpenedDirect) {
+                            SetPelipperBoardState(PELIPPER_BOARD_EXIT); /* the board is empty */
+                            break;
+                        }
+#endif
                         SetPelipperBoardState(MAIN_PELIPPER_BOARD_MENU);
                     }
                     else

@@ -79,6 +79,13 @@ take any detours..." lines).
 - The beach cave, the dojo (Marowak's) and Sharpedo Bluff's entrance say
   they are not in this demo; the mess hall's free roam (G01P06A) uses
   g01p06b's map.
+- **The guild's boards** (B1F, EoS enter11 / enter12, from scenario (4, 4)):
+  Red's job board, each opened straight at its own list
+  (`SPECIAL_TEXT_JOB_BOARD`: the usual jobs on the Job Bulletin Board;
+  `SPECIAL_TEXT_OUTLAW_BOARD`: the outlaws on the Outlaw Notice Board). B
+  closes the board, as in EoS (Red's Pelipper menu joining the two is not
+  shown). Jobs are only for the demo's dungeons (Beach Cave, Drenched Bluff,
+  Mt. Bristle), rolled when a board opens. Check: `ch3_job_boards`.
 
 ### Sentry duty
 

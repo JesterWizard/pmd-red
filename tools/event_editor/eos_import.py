@@ -197,13 +197,11 @@ DUNGEON_OPEN = {3: "RESCUE_DUNGEON_THUNDERWAVE_CAVE"}
 # chapter 3: the event scripts (sky_ch3_events.h) enter Mt. Bristle (Red's Mt. Steel run)
 # and its peak (SCRIPT_DUNGEON_3), SkyChapter3.md "Mt. Bristle": the scene ends there
 DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3"}
-# EoS's job boards: no job lists in the demo
-# EoS's guild boards -> Red's job board (Pelipper's, re-skinned): the usual jobs
-# and the outlaw jobs, opened with SPECIAL_TEXT (src/textbox.c)
-BOARD_MENUS = {"MENU_JOB_BOARD": "{CENTER_ALIGN}Jobs on the Job Bulletin Board\\n{CENTER_ALIGN}are not in this demo.",
-               "MENU_OUTLAW_BOARD": "{CENTER_ALIGN}Jobs on the Outlaw Notice Board\\n{CENTER_ALIGN}are not in this demo."}
-# (SPECIAL_TEXT_JOB_BOARD / SPECIAL_TEXT_OUTLAW_BOARD open Red's board; their list
-# does not draw on the streamed guild maps yet)
+# EoS's guild boards -> Red's job board (Pelipper's, re-skinned), each straight
+# to its own list (B closes it, as EoS's): the usual jobs on the Job Bulletin
+# Board, the outlaws on the Outlaw Notice Board (src/textbox.c, src/pelipper_board.c)
+BOARD_MENUS = {"MENU_JOB_BOARD": "SPECIAL_TEXT_JOB_BOARD",
+               "MENU_OUTLAW_BOARD": "SPECIAL_TEXT_OUTLAW_BOARD"}
 # EoS's shop menus -> Red's shop, opened with SPECIAL_TEXT (src/textbox.c)
 SHOP_MENUS = {"MENU_KECLEON_SHOP": "SPECIAL_TEXT_GREEN_KECLEON_SHOP",
               "MENU_KECLEON_WARES": "SPECIAL_TEXT_PURPLE_KECLEON_SHOP",
@@ -1170,9 +1168,8 @@ class Translator:
             rows.append(f"# eos: {s.src.rstrip(' {}')} (every question and its answer, in order)")
             self.translated += 1
         elif m in BOARD_MENUS:
-            # the guild's boards: EoS's job lists (Red's board is linked but its list does not draw yet)
-            rows.append(f'MSG_INSTANT text="{BOARD_MENUS[m]}"   # EoS message_Menu({m})')
-            rows.append("TEXTBOX_CLEAR")
+            # the guild's boards: each opens its own job list
+            rows.append(f"SPECIAL_TEXT {BOARD_MENUS[m]} 0 0   # EoS message_Menu({m})")
             self.translated += 1
         elif m in SHOP_MENUS:
             # Treasure Town's shops: Red's own shop / storage / bank systems, re-skinned as EoS's

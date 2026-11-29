@@ -7,6 +7,8 @@ sent the frame that was just emulated. It can post named events
 frame counts and game state, so runs are deterministic.
 """
 
+import numpy as np
+
 from emu import keymask
 from game import PRINT_WAITING
 
@@ -470,7 +472,11 @@ def peak(run):
         d.post(name)
         yield from d.press("UP+A", 4, 60)                # A with Up held: talk to what is above
         yield from d.idle(60)
-        for _ in range(5):
+        # B closes the board's list (a window darkening the top of the screen);
+        # one B too many would open the field menu
+        for _ in range(8):
+            if float((np.array(d.f.fb)[4:40, 16:224].max(axis=2) < 56).mean()) <= 0.4:
+                break
             yield from d.press("B", 4, 30)
         yield from ch3_settle(d)
     d.post("boards_done")
