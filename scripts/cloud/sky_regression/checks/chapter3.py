@@ -117,6 +117,7 @@ def ch3_kecleon(t):
                           or "kecleon_done" in t.events, "the shop's greeting")
     expect("Kecleon" in f.text, "no shop text with 'Kecleon' after talking to the green brother")
     shop = f.text.replace("\n", " ")[:40]
+    t.snap(f, "shop")   # the green brother's face and greeting
     pulses, prev, helped = 0, False, False
     while "kecleon_done" not in t.events:
         f = yield from t.next("EVENT_M03_03")

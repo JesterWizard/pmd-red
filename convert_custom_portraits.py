@@ -76,6 +76,7 @@ SKY_EXTRA_EMOTIONS: list[tuple[int, str]] = [
     (13, "Dizzy"),
     (16, "Sigh"),
     (17, "Stunned"),  # chapter 3: Chatot (G01P04A free roam)
+    (18, "Special2"),  # EoS FACE_SPECIAL2: Wigglytuff (G01P05A um03 talk)
 ]
 SKY_EMOTION_NAMES = [name for name, _ in EMOTIONS] + [name for _, name in SKY_EXTRA_EMOTIONS]
 

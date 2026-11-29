@@ -57,6 +57,17 @@ EMOTIONS = ["Normal", "Happy", "Pained", "Angry", "Worried", "Sad", "Crying",
 # EoS emotion number -> file name (EMOTION_DIZZY / EMOTION_SIGH in emotions.h)
 EXTRA_EMOTIONS = {13: "Dizzy", 16: "Sigh", 17: "Stunned"}  # Stunned: chapter 3 (Chatot)
 ALL_EMOTIONS = list(enumerate(EMOTIONS)) + sorted(EXTRA_EMOTIONS.items())
+# Faces only some species need, as (EoS md id or None for the species' own,
+# EoS emotion, file name); the file name sets the GBA slot:
+# - Wigglytuff's Special2 (EoS emotion 18, G01P05A's um03 talk): slot 18.
+# - The purple Kecleon brother (md 384, NPC_KAKUREON2) has only a Normal face.
+#   It goes in the green brother's slot 6 ("Crying", which EoS's green Kecleon
+#   lacks), Red's own layout for its purple Kecleon (GetSpecialPortraitFaceId
+#   in src/textbox.c; the shop's SetKecleonPortraitSpriteId).
+SKY_RED_EXTRA_FACES = {
+    "wigglytuff": [(None, 18, "Special2")],
+    "kecleon": [(384, 0, "Crying")],
+}
 
 
 def main() -> int:
@@ -94,6 +105,11 @@ def main() -> int:
             if img is not None:
                 img.get().convert("RGBA").save(folder / f"{emo}.png")
                 total += 1
+        for md_id, e, emo in SKY_RED_EXTRA_FACES.get(name, []):
+            img = kao.get((by_dex[dex] if md_id is None else md_id) - 1, 2 * e)
+            assert img is not None, (name, md_id, e)
+            img.get().convert("RGBA").save(folder / f"{emo}.png")
+            total += 1
         (folder / "credits.txt").write_text("Explorers of Sky portraits (Chunsoft / The Pokémon Company), "
                                             "exported by tools/make_sky_gen4_portraits.py\n")
     print(f"{len(species)} + {len(SKY_RED_SPECIES)} species, {total} portraits")

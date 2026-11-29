@@ -29,6 +29,9 @@
 #include "custom_portraits.h"
 #include "runtime.h"
 #include "spinda_cafe.h"
+#ifdef SKY_STORY
+#include "sky_story.h"
+#endif
 #include "ground_map.h"
 #include "ground_script.h"
 #include "gulpin_shop_801FB50.h"
@@ -630,6 +633,16 @@ static s32 GetSpecialPortraitFaceId(TextboxPortrait *portraitPtr, s32 spriteId, 
             if (emotion < 6)
                 return (s8) ((spriteId + 6) | 0x40);
             return spriteId;
+#ifdef SKY_STORY
+        case SKY_LIVES_KECLEON_PURPLE:
+            // EoS's purple brother (NPC_KAKUREON2) has one face, Normal, kept in
+            // the sky Kecleon pack's slot 6 (tools/make_sky_gen4_portraits.py,
+            // SKY_RED_EXTRA_FACES): every emotion shows it. Without it, the
+            // green brother's face.
+            if (CustomPortraitHasEmotion(portraitPtr->speciesID, EMOTION_CRYING))
+                return (s8) (EMOTION_CRYING | 0x40);
+            return spriteId;
+#endif
         case 0x4D:
             offset = 4;
             break;

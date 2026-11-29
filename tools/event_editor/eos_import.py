@@ -237,7 +237,7 @@ FACES = {   # EoS FACE_* -> EMOTION_*
     "NORMAL": "NORMAL", "HAPPY": "HAPPY", "PAIN": "PAINED", "ANGRY": "ANGRY", "WORRIED": "WORRIED",
     "SAD": "SAD", "CRYING": "CRYING", "SHOUTING": "SHOUTING", "TEARY_EYED": "TEARY_EYE",
     "DETERMINED": "DETERMINED", "JOYOUS": "JOYOUS", "INSPIRED": "INSPIRED", "SURPRISED": "SUPRISED",
-    "DIZZY": "DIZZY", "SIGH": "SIGH", "STUNNED": "STUNNED",
+    "DIZZY": "DIZZY", "SIGH": "SIGH", "STUNNED": "STUNNED", "SPECIAL2": "SPECIAL2",
 }
 
 # EoS faces with no exported picture yet: the emotion is kept (Normal shows) and

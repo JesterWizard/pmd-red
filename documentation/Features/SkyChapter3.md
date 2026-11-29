@@ -63,10 +63,13 @@ exploration exit at (4, 5) / (4, 6) (before that the partner's "We can't
 take any detours..." lines).
 
 - **Kecleon Market**: the green brother opens Red's Kecleon shop (buy, sell),
-  the purple one Red's TM shop; Red's menus and lines (the same
-  characters in Red). The purple brother shows the green one's face (one
-  portrait a species).
-- **Kangaskhan Storage**: Red's storage, Kangaskhan's name and face, Red's lines.
+  the purple one Red's TM shop; Red's menus. Their lines are EoS's
+  (text_e.str 830-853 and 854-877) when you generate them (below);
+  otherwise Red's. Each brother shows his own face in the shop and in the
+  scenes (the purple one's needs the export below; without it, the green
+  brother's face in scenes and Red's purple Kecleon in the shop).
+- **Kangaskhan Storage**: Red's storage, Kangaskhan's name and face; EoS's
+  lines (text_e.str 791-810) when generated, otherwise Red's.
 - **Duskull Bank**: Red's bank as Duskull's: name, face and EoS's lines
   (text_e.str 884-898, in
   [`src/data/locale/felicity_bank_usa.h`](../../src/data/locale/felicity_bank_usa.h));
@@ -373,16 +376,31 @@ EoS's faces for the new Red species (`SKY_RED_SPECIES` in
 | Chatot | (chapter 2's) and Stunned | Normal, Happy, Pain, Angry, Joyous, Surprised, Sigh, Dizzy, Stunned: all there |
 | Bidoof, Loudred, Wigglytuff and the rest of chapter 2's | (chapter 2's) | Bidoof Normal, Sad, Teary-Eyed, Sigh; Loudred Normal, Happy, Angry, Sigh; Wigglytuff Normal, Happy, **Special2** |
 
-Gaps:
+Faces only one species needs (`SKY_RED_EXTRA_FACES` in
+`tools/make_sky_gen4_portraits.py`):
 
-- **The purple Kecleon's face.** EoS gives the purple brother his own faces
-  (kaomado entry 383, purple scales). Portraits go by species, so KAKUREON2
-  (13 Normal faces: m03a0301, m03d0314, the shop) shows the green brother's.
-  It needs a per-kind portrait (or the face's palette swapped, as the
-  sprite's is).
-- **Wigglytuff's Special2** (EoS emotion 18, 3 times in G01P05A's um03 talk):
-  no emotion number or scene name for it yet (`emotions.h` stops at
-  Stunned), so it shows Normal.
+- **The purple Kecleon's face.** EoS's purple brother (md 384, kaomado 383)
+  has one face, Normal. It is exported into the sky Kecleon pack's slot 6
+  (`Crying.png`; EoS's green Kecleon has no Crying face), Red's own layout
+  for its purple Kecleon. `GetSpecialPortraitFaceId` (`src/textbox.c`)
+  shows slot 6 for `SKY_LIVES_KECLEON_PURPLE` whatever the emotion, and the
+  TM shop opens it (`src/kecleon_bros1.c`). EoS has no "Oh?" face for either
+  brother: the shop shows his Normal face where Red's shows one.
+- **Wigglytuff's Special2** (EoS `FACE_SPECIAL2`, emotion 18) is
+  `EMOTION_SPECIAL2`: `Special2.png`, `SKY_EXTRA_EMOTIONS` in
+  `convert_custom_portraits.py` and the importer's `FACES`. Chapter 3's free
+  roam keeps only um0301's scenario-4 branch, which does not use it.
+
+These two faces and the shop lines are not in the repository: generate them
+from your own EoS ROM (they are gitignored), then build:
+
+```bash
+python3 tools/make_sky_gen4_portraits.py EOS.nds   # adds kecleon/Crying.png, wigglytuff/Special2.png
+python3 tools/make_sky_shop_text.py EOS.nds        # writes src/data/locale/sky_shops_usa.h
+make -j$(nproc)
+```
+
+Without them the build falls back as described above.
 
 ### How it was checked
 

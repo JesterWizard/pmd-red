@@ -53,3 +53,9 @@ __pycache__/
 RescueEditor/cache/
 build-cmake-*
 compile_commands.json
+
+# Explorers of Sky demake: generated locally from your own EoS ROM, not committed
+# (tools/make_sky_shop_text.py; tools/make_sky_gen4_portraits.py SKY_RED_EXTRA_FACES)
+src/data/locale/sky_shops_usa.h
+graphics/portraits_sky/kecleon/Crying.*
+graphics/portraits_sky/wigglytuff/Special2.*
