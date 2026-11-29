@@ -9,6 +9,7 @@
 #include "def_filearchives.h"
 #include "file_system.h"
 #include "ground_map.h"
+#include "constants/ground_map.h"
 #include "ground_sprite_data.h"
 #include "ground_lives.h"
 #include "memory.h"
@@ -97,6 +98,21 @@ void sub_80A62F0(void)
     GroundSprite_Reset(-1);
 }
 
+#ifdef SKY_STORY
+/* Explorers of Sky draws its ground actors over both map layers (what covers
+ * an actor is an object sprite): on the EoS maps the actors and their shadows
+ * take BG2's priority, so the upper layer (ladders, shop counters, floor
+ * patches) is behind them. Red's dual-layer maps (the café) keep priority 3. */
+static bool8 GroundSprite_ActorsBehindFrontLayer(s16 map)
+{
+    if (map >= MAP_SKY_STORM_SEA && map < MAP_COUNT)
+        return FALSE;
+    return sub_80A4D48(map);
+}
+#else
+#define GroundSprite_ActorsBehindFrontLayer(map) sub_80A4D48(map)
+#endif
+
 void GroundSprite_Reset(s32 a0)
 {
     s32 uVar2 = (s16) a0;
@@ -105,7 +121,7 @@ void GroundSprite_Reset(s32 a0)
     gUnknown_2039DCC = 0;
     gUnknown_2039DCE = 0;
     sub_80A6460();
-    InitShadowSprites(496, sub_80A4D48(uVar2) ? 3 : 2);
+    InitShadowSprites(496, GroundSprite_ActorsBehindFrontLayer(uVar2) ? 3 : 2);
     sub_8004E8C(&gUnknown_2039DB0);
     sub_8004E8C(&gUnknown_2039DC0);
 
@@ -113,7 +129,7 @@ void GroundSprite_Reset(s32 a0)
     gUnknown_2039DC0.unkA &= ~(0x400 | 0x800);
     gUnknown_2039DC0.unkA |= 0x800;
 
-    if (sub_80A4D48(a0)) {
+    if (GroundSprite_ActorsBehindFrontLayer(uVar2)) {
         gUnknown_2039DB0.unk4 &= ~(0x400 | 0x800);
         gUnknown_2039DB0.unkA &= ~(0x400 | 0x800);
         gUnknown_2039DB0.unkA |= (0x400 | 0x800);
