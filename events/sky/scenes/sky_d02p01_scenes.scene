@@ -2535,7 +2535,7 @@ script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 68 0   # -> DIGLETT (waits until it is ready)
     # eos: SetPositionInitial<actor ACTOR_NPC_GUREGGURU>(); (already there)
     AWAIT_CUE_COND 70 0   # -> CROAGUNK (waits until it is ready)
-    SKY_CAMERA_SET x=304 y=176   # EoS camera_SetMyself<performer 0>
+    SKY_CAMERA_SET x=276 y=176   # EoS camera_SetMyself<performer 0>; 28 px left of EoS's so the whole crew fits the GBA's 240 px
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     BGM_SWITCH SKY_WIGGLYTUFFS_GUILD

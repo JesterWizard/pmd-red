@@ -288,3 +288,33 @@ def after_into_chapter2(t):
     f = yield from t.wait(lambda f: f.u8(pend) == 2, "chapter 2's card queued after Continue")
     f = yield from t.wait(lambda f: t.game.map_name(f) == "MAP_SKY_GUILD_DUSK2", "m02a0101's map")
     return f"saved at frame {t.events['ch1_saved']}; Continue: the card and MAP_SKY_GUILD_DUSK2 at frame {f.n}"
+
+
+@check("ch2", "The morning address (m02a0202): the crew's cheer fits the screen, and the team is on "
+              "screen when the scene hands back to them")
+def ch2_cheer(t):
+    trace = []
+    f = yield from t.wait(lambda f: t.game.map_name(f) == "MAP_SKY_GUILD_B2F_DOOR", "the address's map")
+    while "THREE" not in f.text:
+        if f.n % 30 == 0 and f.n > 27200 and len(trace) < 12:
+            trace.append((f.n, t.game.map_name(f)[-8:], t.game.camera_view(f)))
+        f = yield from t.next("the cheer")
+    t.snap(f, "cheer_text")
+    t.run.data["cheer_trace"] = trace
+    for k in range(6):
+        for _ in range(30):
+            f = yield from t.next("the cheer")
+        t.snap(f, f"cheer_{k}")
+    # the hand-back to the team: from the last cheer line to free roam
+    k = 0
+    while not t.game.ground_free(f) and k < 60:
+        for _ in range(20):
+            f = yield from t.next("free roam after the address")
+        t.snap(f, f"handback_{k:02d}")
+        k += 1
+    expect(t.game.ground_free(f), "no free roam after the address")
+    cx, cy = t.game.camera_view(f)
+    team = [(k, x * 8 - cx, y * 8 - cy) for k, _, (x, y) in t.game.lives_positions(f) if k in (1, 7, 34)]
+    off = [m for m in team if not (0 <= m[1] < 240 and 0 <= m[2] < 160)]
+    expect(len(team) == 2 and not off, f"the team at hand-back: {team} (camera {cx}, {cy})")
+    return f"camera at the cheer {t.run.data['cheer_trace'][-1][2]}; team on screen at free roam {team}"

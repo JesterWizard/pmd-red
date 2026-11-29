@@ -978,6 +978,10 @@ static s32 GroundLives_Add(s32 id_, const GroundLivesData *ptr, s32 group_, s32 
     }
 
     if (typeDataPtr->unk0 == 1 && var24) {
+#ifdef SKY_STORY
+        /* a scene that placed the camera keeps it (SkyCamera_SetView) */
+        if (!SkyCamera_IsPinned())
+#endif
         sub_809D170(1, id);
     }
 
@@ -1807,7 +1811,17 @@ static bool8 sub_80A9750(struct GroundLive *livesPtr, u16 a1)
             if (livesPtr->unk164 > 0) {
                 r2 = 0x800;
             }
-            else {
+            else
+#ifdef SKY_STORY
+            /* EoS's actors (EoS sprites: every one has an idle loop, group 7)
+             * breathe when they stand, as in EoS; Red's species list below
+             * names the Red sprites that have one. */
+            if (livesPtr->unk2 >= SKY_LIVES_KIND_FIRST) {
+                r2 = 0x807;
+            }
+            else
+#endif
+            {
                 // Peak programming right here
                 switch (livesPtr->speciesId) {
                     case 12: case 15: case 22: case 41: case 42: case 49: case 72: case 73: case 74: case 81: case 82:
