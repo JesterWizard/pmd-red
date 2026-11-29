@@ -189,9 +189,9 @@ const u8 gFileEH0199A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0199A.bpl");
 const u8 gFileEH0199Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0199Ac.bpc");
 const u8 gFileEH0199Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EH0199Am.bma.lz");
 #else
-extern const u8 gFileEH0199A[] __attribute__((alias("gFileET0102A")));
-extern const u8 gFileEH0199Ac[] __attribute__((alias("gFileET0102Ac")));
-extern const u8 gFileEH0199Am[] __attribute__((alias("gFileET0102Am")));
+extern const u8 gFileEH0199A[sizeof(gFileET0102A)] __attribute__((alias("gFileET0102A")));
+extern const u8 gFileEH0199Ac[sizeof(gFileET0102Ac)] __attribute__((alias("gFileET0102Ac")));
+extern const u8 gFileEH0199Am[sizeof(gFileET0102Am)] __attribute__((alias("gFileET0102Am")));
 #endif
 
 /* The crew quarters (g01p08a corridor, g01p09a Sunflora's room, g01p10a
@@ -209,15 +209,15 @@ const u8 gFileEG0110Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0110Ac.bpc");
 const u8 gFileEG0110Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0110Am.bma.lz");
 const u8 gFileEG0110A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EG0110A1.bpa");
 #else
-extern const u8 gFileEG0108A[] __attribute__((alias("gFileEG0107A")));
-extern const u8 gFileEG0108Ac[] __attribute__((alias("gFileEG0107Ac")));
-extern const u8 gFileEG0108Am[] __attribute__((alias("gFileEG0107Am")));
-extern const u8 gFileEG0109A[] __attribute__((alias("gFileEG0107A")));
-extern const u8 gFileEG0109Ac[] __attribute__((alias("gFileEG0107Ac")));
-extern const u8 gFileEG0109Am[] __attribute__((alias("gFileEG0107Am")));
-extern const u8 gFileEG0110A[] __attribute__((alias("gFileEG0107A")));
-extern const u8 gFileEG0110Ac[] __attribute__((alias("gFileEG0107Ac")));
-extern const u8 gFileEG0110Am[] __attribute__((alias("gFileEG0107Am")));
-extern const u8 gFileEG0110A1[] __attribute__((alias("gFileEG0107A")));
+extern const u8 gFileEG0108A[sizeof(gFileEG0107A)] __attribute__((alias("gFileEG0107A")));
+extern const u8 gFileEG0108Ac[sizeof(gFileEG0107Ac)] __attribute__((alias("gFileEG0107Ac")));
+extern const u8 gFileEG0108Am[sizeof(gFileEG0107Am)] __attribute__((alias("gFileEG0107Am")));
+extern const u8 gFileEG0109A[sizeof(gFileEG0107A)] __attribute__((alias("gFileEG0107A")));
+extern const u8 gFileEG0109Ac[sizeof(gFileEG0107Ac)] __attribute__((alias("gFileEG0107Ac")));
+extern const u8 gFileEG0109Am[sizeof(gFileEG0107Am)] __attribute__((alias("gFileEG0107Am")));
+extern const u8 gFileEG0110A[sizeof(gFileEG0107A)] __attribute__((alias("gFileEG0107A")));
+extern const u8 gFileEG0110Ac[sizeof(gFileEG0107Ac)] __attribute__((alias("gFileEG0107Ac")));
+extern const u8 gFileEG0110Am[sizeof(gFileEG0107Am)] __attribute__((alias("gFileEG0107Am")));
+extern const u8 gFileEG0110A1[sizeof(gFileEG0107A)] __attribute__((alias("gFileEG0107A")));
 #endif
 #endif /* SKY_STORY */
