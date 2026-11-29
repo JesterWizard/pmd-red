@@ -409,6 +409,7 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
             SkyStorm_Draw(); /* before the rain: the bolts go over it */
             SkyScream_Draw();
             SkyActorEffect_Draw();
+            SkyDebugScene_Poll();
             SkyBubbles_Draw();
             SkyCutaway_UpdateCover();
 #endif

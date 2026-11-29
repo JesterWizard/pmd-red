@@ -29,6 +29,9 @@ enum CustomDebugMenuAction
     CUSTOM_DEBUG_MENU_FILL_BELLY,
     CUSTOM_DEBUG_MENU_UNLOCK_FRIEND_AREAS,
     CUSTOM_DEBUG_MENU_ACTION_COUNT,
+#ifdef SKY_STORY
+    CUSTOM_DEBUG_MENU_SKY_SCENES = 16,   /* opens the scene list (no state bit) */
+#endif
 };
 
 #define CUSTOM_DEBUG_MENU_STATE_MASK ((1 << CUSTOM_DEBUG_MENU_ACTION_COUNT) - 1)
@@ -73,6 +76,13 @@ static EWRAM_INIT u8 sCustomDebugMenuState = {0};
 #include "sky_story.h"
 #include "data/custom_debug_menu.h"
 
+#ifdef SKY_STORY
+/* The Scenes list (src/sky_debug_scene.c): the same menu, showing
+ * gSkyDebugScenes and a Back entry. */
+static EWRAM_INIT bool8 sSkySceneList = FALSE;
+static void OpenSkySceneList(s32 restoreEntry);
+#endif
+
 static void DisplayCustomDebugMenu(void);
 static void DisplayCustomDebugMenuInfo(void);
 static void RecreateCustomDebugMenuList(void);
@@ -94,6 +104,9 @@ void CreateCustomDebugMenu(void)
         MemoryFill8(sCustomDebugMenu, 0, sizeof(struct CustomDebugMenu));
     }
 
+#ifdef SKY_STORY
+    sSkySceneList = FALSE;
+#endif
     sCustomDebugMenu->state = CUSTOM_DEBUG_MENU_UI_LIST;
     sCustomDebugMenu->menu.menuWinId = 0;
     sCustomDebugMenu->menu.menuWindow = &sCustomDebugMenu->menu.windows.id[0];
@@ -110,6 +123,83 @@ void CreateCustomDebugMenu(void)
     DisplayCustomDebugMenu();
     AddMenuCursorSprite(&sCustomDebugMenu->menu.input);
 }
+
+#ifdef SKY_STORY
+static void OpenSkySceneList(s32 restoreEntry)
+{
+    s32 i;
+
+    sSkySceneList = TRUE;
+    sCustomDebugMenu->state = CUSTOM_DEBUG_MENU_UI_LIST;
+    sCustomDebugMenu->menu.menuWinId = 0;
+    sCustomDebugMenu->menu.menuWindow = &sCustomDebugMenu->menu.windows.id[0];
+    for (i = 0; i < MAX_WINDOWS; i++)
+        sCustomDebugMenu->menu.windows.id[i] = sCustomDebugMenuDummyWindow;
+    sCustomDebugMenu->menu.windows.id[0] = sSkySceneListWindow;
+
+    ResetUnusedInputStruct();
+    ShowWindows(&sCustomDebugMenu->menu.windows, TRUE, TRUE);
+    CreateMenuOnWindow(&sCustomDebugMenu->menu.input,
+                       gSkyDebugSceneCount + 1,
+                       CUSTOM_DEBUG_MENU_ENTRIES_PER_PAGE,
+                       sCustomDebugMenu->menu.menuWinId);
+    MoveMenuToEntryId(&sCustomDebugMenu->menu.input, restoreEntry);
+    DisplayCustomDebugMenu();
+    AddMenuCursorSprite(&sCustomDebugMenu->menu.input);
+}
+
+/* the main list again, its cursor on Scenes */
+static void CloseSkySceneList(void)
+{
+    s32 i;
+
+    sSkySceneList = FALSE;
+    for (i = 0; i < (s32)ARRAY_COUNT(sCustomDebugMenuOptions); i++) {
+        if (sCustomDebugMenuOptions[i].action == CUSTOM_DEBUG_MENU_SKY_SCENES
+            && sCustomDebugMenuOptions[i].type == CUSTOM_DEBUG_MENU_OPTION_ACTION)
+            break;
+    }
+    sCustomDebugMenu->infoOptionIndex = i;
+    RecreateCustomDebugMenuList();
+}
+
+static u32 UpdateSkySceneList(void)
+{
+    s32 input = GetKeyPress(&sCustomDebugMenu->menu.input);
+    s32 index = GET_CURRENT_MENU_ENTRY(sCustomDebugMenu->menu.input);
+
+    switch (input) {
+        case INPUT_B_BUTTON:
+            PlayMenuSoundEffect(MENU_SFX_BACK);
+            CloseSkySceneList();
+            return 0;
+        case INPUT_A_BUTTON:
+            if (index >= gSkyDebugSceneCount) {
+                PlayMenuSoundEffect(MENU_SFX_BACK);
+                CloseSkySceneList();
+                return 0;
+            }
+            PlayMenuSoundEffect(MENU_SFX_ACCEPT);
+            SkyDebugScene_Request(index);   /* starts once the menu has closed */
+            sSkySceneList = FALSE;
+            return 3;
+        case INPUT_R_BUTTON:
+            if (index >= gSkyDebugSceneCount) {
+                PlayMenuSoundEffect(MENU_SFX_FAIL);
+                return 0;
+            }
+            PlayMenuSoundEffect(MENU_SFX_INFO);
+            sCustomDebugMenu->infoOptionIndex = index;
+            sCustomDebugMenu->state = CUSTOM_DEBUG_MENU_UI_INFO;
+            DisplayCustomDebugMenuInfo();
+            return 0;
+        default:
+            if (MenuCursorUpdate(&sCustomDebugMenu->menu.input, TRUE))
+                DisplayCustomDebugMenu();
+            return 0;
+    }
+}
+#endif
 
 void DeleteCustomDebugMenu(void)
 {
@@ -128,6 +218,10 @@ u32 UpdateCustomDebugMenu(void)
 
     if (sCustomDebugMenu->state == CUSTOM_DEBUG_MENU_UI_INFO)
         return UpdateCustomDebugMenuInfo();
+#ifdef SKY_STORY
+    if (sSkySceneList)
+        return UpdateSkySceneList();
+#endif
 
     input = GetKeyPress(&sCustomDebugMenu->menu.input);
     switch (input) {
@@ -183,6 +277,12 @@ static void RecreateCustomDebugMenuList(void)
     s32 i;
     s32 restoreEntry = sCustomDebugMenu->infoOptionIndex;
 
+#ifdef SKY_STORY
+    if (sSkySceneList) {
+        OpenSkySceneList(restoreEntry);
+        return;
+    }
+#endif
     sCustomDebugMenu->state = CUSTOM_DEBUG_MENU_UI_LIST;
     sCustomDebugMenu->menu.menuWinId = 0;
     sCustomDebugMenu->menu.menuWindow = &sCustomDebugMenu->menu.windows.id[0];
@@ -206,7 +306,14 @@ static void DisplayCustomDebugMenuInfo(void)
     const struct CustomDebugMenuOption *option =
         &sCustomDebugMenuOptions[sCustomDebugMenu->infoOptionIndex];
     const u8 *title = GetCustomDebugMenuOptionTitle(option);
+#ifdef SKY_STORY
+    const u8 *description = option->description;
 
+    if (sSkySceneList) {
+        title = _("Scene");
+        description = gSkyDebugScenes[sCustomDebugMenu->infoOptionIndex].info;
+    }
+#endif
     ResetSprites(TRUE);
     ResetTouchScreenMenuInput(&sCustomDebugMenu->touchScreen);
     sub_80140B4(&sCustomDebugMenu->infoWindows);
@@ -222,7 +329,11 @@ static void DisplayCustomDebugMenuInfo(void)
     CallPrepareTextbox_8008C54(0);
     sub_80073B8(0);
     PrintStringOnWindow(16, 0, title, 0, 0);
+#ifdef SKY_STORY
+    PrintStringOnWindow(8, 16, description, 0, 0);
+#else
     PrintStringOnWindow(8, 16, option->description, 0, 0);
+#endif
     sub_80073E0(0);
 }
 
@@ -275,6 +386,16 @@ static void BuildCustomDebugMenuLabel(u8 *buffer, s32 optionIndex)
     const struct CustomDebugMenuOption *option;
     bool8 enabled;
 
+#ifdef SKY_STORY
+    if (sSkySceneList) {
+        if (optionIndex >= gSkyDebugSceneCount)
+            sprintfStatic(buffer, _("Back"));
+        else
+            sprintfStatic(buffer, _("%d %s"), gSkyDebugScenes[optionIndex].chapter,
+                          gSkyDebugScenes[optionIndex].label);
+        return;
+    }
+#endif
     if (optionIndex == ARRAY_COUNT(sCustomDebugMenuOptions)) {
         sprintfStatic(buffer, _("Cancel"));
         return;
@@ -345,6 +466,11 @@ static void ExecuteCustomDebugMenuOption(s32 optionIndex)
                     sCustomDebugMenuState ^= 1 << CUSTOM_DEBUG_MENU_UNLOCK_FRIEND_AREAS;
                     UnlockAllFriendAreas();
                     break;
+#ifdef SKY_STORY
+                case CUSTOM_DEBUG_MENU_SKY_SCENES:
+                    OpenSkySceneList(0);
+                    break;
+#endif
             }
             break;
         case CUSTOM_DEBUG_MENU_OPTION_EXP_MULTIPLIER:

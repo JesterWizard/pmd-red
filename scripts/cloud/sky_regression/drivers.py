@@ -865,3 +865,61 @@ def opening_skip(run):
     yield from d.idle(400)
     d.post("skip_menu")
     yield from d.idle(1)
+
+
+# The debug menu's Scenes (src/sky_debug_scene.c): (EoS script, the scene's
+# map, the next scene's map: the story goes on from there)
+SCENE_JUMPS = [("m02a0111", "MAP_SKY_GUILD_CREW_ROOM", "MAP_SKY_GUILD_CREW_ROOM_NIGHT"),
+               ("m03a1308", "MAP_SKY_TIME_FLOW", "MAP_SKY_STORM_CLOUDS")]
+
+
+def scene_index(name):
+    """the scene's place in the generated list (tools/make_sky_debug_scenes.py)"""
+    import os
+    import re
+    from game import ROOT
+    path = os.path.join(ROOT, "build", "pmd_red", "gen", "sky", "sky_debug_scenes.h")
+    rows = [l for l in open(path, encoding="utf-8") if re.match(r'\s*\{ \d, _\("', l)]
+    return next(i for i, l in enumerate(rows) if f'_("{name} ' in l)
+
+
+def debug_scenes(run):
+    """From chapter 3's crew room: Start, Scenes, a scene; on with the story
+    until the next scene's map (SCENE_JUMPS), then the next jump from the
+    free roam the story reaches. Posts "scenes_free", "jump_<name>" (the
+    choice made), "jump_<name>_done"; run.data["jump_<name>"]: the maps in order."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    yield from ch3_story(d, lambda f: False, free_frames=30)
+    d.post("scenes_free")
+    for name, scene_map, next_map in SCENE_JUMPS:
+        yield from d.idle(20)
+        idx = scene_index(name)
+        yield from d.press("START", 4, 40)               # the debug menu
+        yield from d.press("A", 4, 30)                   # Scenes (its first entry)
+        for _ in range(idx // 10):
+            yield from d.press("RIGHT", 4, 12)           # the scene's page
+        for _ in range(idx % 10):
+            yield from d.press("DOWN", 4, 8)
+        maps = []
+        run.data[f"jump_{name}"] = maps
+        d.post(f"jump_{name}")
+        if name == SCENE_JUMPS[-1][0]:
+            yield from d.press("R", 4, 30)               # the scene's details
+            d.post(f"info_{name}")
+            yield from d.idle(10)
+            yield from d.press("B", 4, 30)               # back to the list
+        yield from d.press("A", 4, 4)
+
+        def seen(f, maps=maps, next_map=next_map):
+            m = game.map_name(f)
+            if m and (not maps or maps[-1] != m):
+                maps.append(m)
+            return next_map in maps and scene_map in maps
+        yield from ch3_story(d, seen)
+        d.post(f"jump_{name}_done")
+        # to the next free roam for the next jump
+        yield from ch3_story(d, lambda f: False, free_frames=30)
+    d.post("scenes_done")
+    yield from d.idle(30)

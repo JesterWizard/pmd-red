@@ -307,6 +307,10 @@ void GetFunctionScript(Action *param_1, ScriptInfoSmall *script, s16 scriptID)
 {
     s32 index_s32 = scriptID;
     script->ptr = gFunctionScriptTable[index_s32].script;
+#ifdef SKY_STORY
+    if (index_s32 == SKY_DEBUG_SCENE_EVENT)
+        script->ptr = SkyDebugScene_Script();   /* the debug menu's chosen scene */
+#endif
     script->state = 2;
     if (param_1 != NULL) {
         script->group = param_1->group;

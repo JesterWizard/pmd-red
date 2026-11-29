@@ -7,6 +7,19 @@ static const WindowTemplate sCustomDebugMenuDummyWindow = {
     NULL
 };
 
+#ifdef SKY_STORY
+/* the scene list: wider, for EoS's script names and what happens (a
+ * 28-tile window is more than the text windows' tiles hold) */
+static const WindowTemplate sSkySceneListWindow = {
+    0,
+    3,
+    1, 1,
+    24, 17,
+    19, 0,
+    NULL
+};
+#endif
+
 static const WindowTemplate sCustomDebugMenuWindow = {
     0,
     3,
@@ -17,6 +30,12 @@ static const WindowTemplate sCustomDebugMenuWindow = {
 };
 
 static const struct CustomDebugMenuOption sCustomDebugMenuOptions[] = {
+#ifdef SKY_STORY
+    { _("Scenes"), _("Skip to a Scene"),
+      _("Plays any Explorers of Sky scene\nin the demo; the story goes on\nfrom there. {R_BUTTON} on a scene: details."),
+      NULL, CUSTOM_DEBUG_MENU_OPTION_ACTION, 0,
+      CUSTOM_DEBUG_MENU_EFFECT_NONE, CUSTOM_DEBUG_MENU_SKY_SCENES },
+#endif
     { _("Give money"), _("Give Money"),
       _("Sets the team's money to the\nmaximum amount."),
       NULL, CUSTOM_DEBUG_MENU_OPTION_ACTION, 0,

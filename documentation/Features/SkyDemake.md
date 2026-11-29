@@ -2169,6 +2169,35 @@ print(100 * busy / 120 / FRAME_CYCLES, "% of a frame")
 e.profdump("build/idle.prof")
 ```
 
+### Debug menu: skip to a scene
+
+In free roam, **Start** opens the debug menu (runtime option `debug_menu`, on
+by default in `configs/runtime.c`). Its first entry, **Scenes**, lists every
+Explorers of Sky scene the demo plays, in story order, by EoS script name
+and what happens (`3 m03a1308 the flow of time`), with entries for the
+dungeons (Drenched Bluff, Mt. Bristle, the peak's Drowzee fight).
+
+- **A** plays the scene; the story then goes on from there as it would (the
+  next scenes, free roam, the next dungeon). **R** shows its details: the
+  full name, the story event it is part of and the scenario it starts at.
+  **B** goes back to the main list.
+- `tools/make_sky_debug_scenes.py` generates the list at build time
+  (`build/.../gen/sky/sky_debug_scenes.h`) from the story's event lists
+  (`src/data/ground/sky/sky_ch*_events.h`, the sky events in
+  `src/data/ground/ground_event_data.h`) and the scene files: for each
+  `EXECUTE_SUBSTATION` a script that sets the scenario the scene starts at
+  and runs the rest of its event list from that scene. The scenario is the
+  list's entry scenario carried through the scenario changes of the scenes
+  before it; a chapter's first scene goes through `EVENT_DIVIDE` (the
+  chapter card). New scenes added to an event list appear by themselves.
+- `src/sky_debug_scene.c` queues the choice; the ground loop starts it once
+  the menu has closed, as the spare event `SKY_DEBUG_SCENE_EVENT`
+  (`EVENT_M01E03A_L008`), whose script `GetFunctionScript` takes from the
+  list. The team, items and story flags stay as they are (only the scenario
+  is set), so a scene that checks other flags plays the branch they select.
+- Check: `debug_scene_jumps` (test ROM `scenes`): from chapter 3's crew room
+  to m02a0111, then to m03a1308, the story going on from each.
+
 ### Debug boot hooks
 
 Test-only Makefile hooks (normal builds are unaffected):

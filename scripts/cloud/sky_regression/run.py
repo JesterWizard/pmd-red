@@ -74,6 +74,9 @@ ROMS = {
     "ch3": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.ch3, frames=48000,
                 what="chapter 3 from its card: the morning, Continue, Treasure Town, the free roam's story "
                      "triggers (the shop, the visions), Bidoof, into Mt. Bristle"),
+    "scenes": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.debug_scenes, frames=40000,
+                   what="the debug menu's Scenes: from chapter 3's crew room to m02a0111, then to m03a1308; "
+                        "the story goes on from each"),
     "sky": dict(vars=[], driver=drivers.jukebox, frames=16000,
                 what="the normal sky ROM: boot, the Sky Jukebox"),
     # more runs of the plain ROM (`rom`: they play that test ROM's build)

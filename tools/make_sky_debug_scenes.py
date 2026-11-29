@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""Explorers of Sky demake: the debug menu's scene list (Start in free roam,
+Scenes; src/sky_debug_scene.c).
+
+    tools/make_sky_debug_scenes.py OUT.h   (the build: build/.../sky_debug_scenes.h)
+
+Every EoS scene the demo plays is an EXECUTE_SUBSTATION line in one of the
+story's event lists (the EoS coroutines EVENT_M0x_*: chapter 1's opening,
+chapter 2's and chapter 3's events, the dungeons' after-events). For each such
+line this writes a script that starts the story there:
+
+  SCENARIO_CALC(the scenario the scene starts at), then the rest of its event
+  list, from that scene on (so the story goes on as it would: the next scenes,
+  free roam, the next dungeon).
+
+The scenario a scene starts at is the list's entry scenario (LISTS below,
+from the events' own documentation) carried through the scenario changes of
+the scenes before it in the list (SCENARIO_CALC in their scene scripts,
+events/sky/scenes/*.scene) and of the list itself. A chapter's first scene
+goes through EVENT_DIVIDE instead (it queues the chapter card), as the
+make DEBUG_BOOT_EVENT=SKY_CH2_START / SKY_CH3_START test boots do. Each
+scene's name is its EoS script (the scene file's "# group N: EoS ..." header
+or the list's comment). The dungeons are entries too, by their debug events.
+
+Generated at build time; not in git.
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+EVENT_DATA = "src/data/ground/ground_event_data.h"
+CH2 = "src/data/ground/sky/sky_ch2_events.h"
+CH3 = "src/data/ground/sky/sky_ch3_events.h"
+SCENES = {
+    "d01p01": "events/sky/scenes/sky_d01p01_scenes.scene",   # gs178, chapter 1
+    "d01p02": "events/sky/scenes/sky_d01p02_scenes.scene",   # gs179, Beach Cave's pit
+    "d02p01": "events/sky/scenes/sky_d02p01_scenes.scene",   # gs180, chapter 2
+    "d02p02": "events/sky/scenes/sky_d02p02_scenes.scene",   # gs181, chapter 3
+}
+# chapter 1's scene names (its scene file lists them in a header table)
+CH1_NAMES = {
+    ("d01p01", 4): ("m01a0101", "Storm at sea"), ("d01p01", 5): ("m01a0103", "Washed ashore"),
+    ("d01p01", 6): ("m01a0104", "The guild at dusk"), ("d01p01", 7): ("m01a0202", "Krabby's bubbles"),
+    ("d01p01", 8): ("m01a0203", "Krabby at sunset"), ("d01p01", 1): ("m01a0204", "The beach: the hero wakes"),
+    ("d01p02", 1): ("m01a0701", "Beach Cave's pit"), ("d01p01", 3): ("m01a0702", "A team"),
+}
+
+# names for scenes whose list comment gives none (EoS script: what happens)
+NAMES = {
+    "m02a0301": "Chatot: the job board", "m02a0601": "the night: the hero's past",
+    "m02a0602": "the night: B2F", "m03a0201": "Kecleon's shop first", "m03a0301": "Marill and Azurill",
+    "m03d0314": "after the scream", "m03a0401": "Drowzee bumps the hero", "c00a0701": "the scream",
+    "c00a1701": "out of the vision", "m03a0403": "after the vision", "m03a0502": "Chatot: the outlaw",
+    "m03a1203": "after the reward", "m03a1302": "the storm: awake", "m03a1303": "lightning",
+    "m03a1305": "the forest's Time Gear", "m03a1306": "the lake's Time Gear",
+    "m03a1307": "the volcano's Time Gear", "m03a1308": "the flow of time", "m03a1309": "the storm again",
+    "m03a1311": "awake again", "m03a1312": "the dream: the forest", "m03a1314": "Grovyle",
+    "m03a0701": "That didn't end well...",
+}
+# scenes that start at another scenario than the one carried to them
+# ((list, group): scenario): the faint path's first night back (m02a0601-0603)
+SCENARIO_AT = {("SKY_DRENCHED_BLUFF_FAINTED", 21): (3, 4), ("SKY_DRENCHED_BLUFF_FAINTED", 22): (3, 4),
+               ("SKY_DRENCHED_BLUFF_FAINTED", 23): (3, 4)}
+
+# (chapter, title, source file, script array, entry scenario or None (carried
+# from the list before), default scene file, first scene through EVENT_DIVIDE)
+LISTS = [
+    (1, "Opening", EVENT_DATA, "EVENT_M01E01A_L001", (2, 0), "d01p01", False),
+    (1, "After Beach Cave", EVENT_DATA, "EVENT_M01E01A_L003", (2, 0), "d01p01", False),
+    (2, "Joining the guild", CH2, "SKY_CH2", (3, 0), "d02p01", True),
+    (2, "The first job", CH2, "SKY_CH2_JOB", None, "d02p01", False),
+    (2, "Drenched Bluff cleared", CH2, "SKY_DRENCHED_BLUFF_CLEARED", (3, 3), "d02p01", False),
+    (2, "Fainted in Drenched Bluff", CH2, "SKY_DRENCHED_BLUFF_FAINTED", (3, 3), "d02p01", False),
+    (3, "The morning", CH3, "SKY_CH3_MORNING", (4, 0), "d02p02", True),
+    (3, "The address", CH3, "SKY_CH3_ADDRESS", (4, 0), "d02p02", False),
+    (3, "Treasure Town", CH3, "SKY_CH3_TOWN", (4, 0), "d02p02", False),
+    (3, "The square's edge", CH3, "SKY_CH3_DETOUR", (4, 1), "d02p02", False),
+    (3, "The Kecleon brothers", CH3, "SKY_CH3_KECLEON", (4, 1), "d02p02", False),
+    (3, "The vision", CH3, "SKY_CH3_VISION", (4, 2), "d02p02", False),
+    (3, "The outlaw", CH3, "SKY_CH3_OUTLAW", (4, 3), "d02p02", False),
+    (3, "Mt. Bristle cleared", EVENT_DATA, "SKY_MT_BRISTLE_CLEARED", (4, 5), "d02p02", False),
+    (3, "Drowzee beaten", EVENT_DATA, "SKY_MT_BRISTLE_PEAK_CLEARED", (4, 6), "d02p02", False),
+    (3, "Fainted on Mt. Bristle", EVENT_DATA, "SKY_MT_BRISTLE_FAINTED", (4, 5), "d02p02", False),
+]
+# the dungeons, by their debug events: (chapter, name, script id, before which list)
+DUNGEONS = [
+    (2, "Drenched Bluff (dungeon)", "SKY_DRENCHED_BLUFF_DEBUG_EVENT", "SKY_DRENCHED_BLUFF_CLEARED"),
+    (3, "Mt. Bristle (dungeon)", "SKY_MT_BRISTLE_DEBUG_EVENT", "SKY_MT_BRISTLE_CLEARED"),
+    (3, "Mt. Bristle's peak: Drowzee", "SKY_MT_BRISTLE_PEAK_DEBUG_EVENT", "SKY_MT_BRISTLE_PEAK_CLEARED"),
+]
+LABEL_MAX = 30   # what fits the list window after the chapter (src/custom_debug_menu.c)
+MAP_SCENE_FILE = {"MAP_TINY_WOODS_END": "d01p02", "MAP_TINY_WOODS_ENTRY": "d01p01"}
+
+SUB = re.compile(r"EXECUTE_SUBSTATION\(\s*([\w-]+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)")
+CALC = re.compile(r"SCENARIO_CALC\(\s*SCENARIO_MAIN\s*,\s*(\d+)\s*,\s*(\d+)\s*\)")
+
+
+def script_body(path: str, name: str) -> list[str]:
+    """the lines of `s_script_<name>[]` (its first definition: the sky one)"""
+    text = (ROOT / path).read_text(encoding="utf-8").split("\n")
+    start = next(i for i, l in enumerate(text)
+                 if re.match(rf"static const struct ScriptCommand s_script_{name}\[\] = \{{", l))
+    body = []
+    for l in text[start + 1:]:
+        if l.startswith("};"):
+            return body
+        s = l.strip()
+        if not s or s.startswith("#") or s.startswith("/*") or s.startswith("*") or s.startswith("DEBUGINFO"):
+            continue
+        body.append(l.rstrip())
+    raise SystemExit(f"{name}: no end")
+
+
+def scene_info(key: str, group: int) -> tuple[str | None, str | None, list[tuple[int, int]]]:
+    """(EoS name, the header's note, its scenario changes in order) for a scene group"""
+    lines = (ROOT / SCENES[key]).read_text(encoding="utf-8").split("\n")
+    name = note = None
+    for l in lines:
+        m = re.match(rf"# group {group}: EoS (\w+)", l)
+        if m:
+            name = m.group(1)
+            break
+    calcs, inside = [], False
+    for l in lines:
+        if re.match(rf"script g{group}_", l):
+            inside = True
+        elif re.match(r"script |actors |objects |# group ", l):
+            inside = False if not re.match(rf"script g{group}_", l) else inside
+        if inside:
+            m = re.match(r"\s*SCENARIO_CALC SCENARIO_MAIN (\d+) (\d+)", l)
+            if m:
+                calcs.append((int(m.group(1)), int(m.group(2))))
+    return name, note, calcs
+
+
+def labels_ok(tail: list[str]) -> bool:
+    """every label the tail jumps to is in the tail"""
+    defined = {int(m) for l in tail for m in re.findall(r"LABEL\((\d+)\)", l) if "JUMP_LABEL" not in l}
+    used = {int(m) for l in tail for m in re.findall(r"JUMP_LABEL\((\d+)\)", l)}
+    used |= {int(m) for l in tail for m in re.findall(r"/\* to label \*/\s*(\d+)", l)}
+    return used <= defined
+
+
+def c_string(s: str) -> str:
+    return s.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("out")
+    ap.add_argument("--list", action="store_true", help="print the scenes")
+    args = ap.parse_args()
+
+    entries = []   # (chapter, label, description, scenario, script lines or None, jump id)
+    scenario = None
+    for chapter, title, path, name, entry, default_file, divide in LISTS:
+        for dch, dname, dscript, before in DUNGEONS:
+            if before == name:
+                entries.append((dch, dname, f"Into the dungeon ({dscript})", None, None, dscript))
+        if entry is not None:
+            scenario = entry
+        body = script_body(path, name)
+        first = True
+        for k, line in enumerate(body):
+            m = CALC.search(line)
+            if m and not SUB.search(line):
+                scenario = (int(m.group(1)), int(m.group(2)))
+                continue
+            m = SUB.search(line)
+            if not m:
+                continue
+            map_name, group = m.group(1), int(m.group(2))
+            key = MAP_SCENE_FILE.get(map_name, default_file)
+            comment = re.search(r"/\*\s*(.*?)\s*\*/", line)
+            comment = comment.group(1) if comment else ""
+            if "(gs180)" in comment:
+                key = "d02p01"
+            eos, _, calcs = scene_info(key, group)
+            desc = ""
+            cm = re.match(r"(\w+)(?:\s*\([^)]*\))?\s*:?\s*(.*)", comment)
+            if (key, group) in CH1_NAMES:
+                eos, desc = CH1_NAMES[(key, group)]
+            elif cm:
+                if re.match(r"[cm]\d\d[ad]\d{4}", cm.group(1)):
+                    eos = eos or cm.group(1)
+                desc = cm.group(2)
+            desc = re.sub(r"\s*\(gs180\)", "", desc).strip(' :"')
+            if eos in NAMES and (not desc or desc == title):
+                desc = NAMES[eos]
+            desc = desc or title
+            at = SCENARIO_AT.get((name, group), scenario)
+            tail = body[k:]
+            if not labels_ok(tail):
+                print(f"skipped {name} line {k}: a jump back before this scene", file=sys.stderr)
+            elif first and divide:
+                entries.append((chapter, f"{eos} {desc}", f"Chapter {chapter} from its start: {title}",
+                                (chapter + 1, 0), None, "EVENT_DIVIDE"))
+            else:
+                entries.append((chapter, f"{eos} {desc}", title, at, tail, None))
+            first = False
+            for c in calcs:   # the scene's own scenario changes, for the next one
+                scenario = c
+
+    out = ["/* Generated by tools/make_sky_debug_scenes.py from the story's event lists and",
+           " * scene files: the debug menu's scenes (src/sky_debug_scene.c). Do not edit. */",
+           ""]
+    for i, (ch, label, desc, scn, tail, jump) in enumerate(entries):
+        out.append(f"static const struct ScriptCommand s_script_SKY_DEBUG_SCENE_{i}[] = {{")
+        out.append("    DEBUGINFO_O(0),")
+        if scn is not None:
+            out.append(f"    SCENARIO_CALC(SCENARIO_MAIN, {scn[0]}, {scn[1]}),")
+        if tail is not None:
+            out += tail
+        else:
+            out.append(f"    JUMP_SCRIPT({jump}),")
+        out.append("};")
+    out.append("")
+    out.append("const struct SkyDebugScene gSkyDebugScenes[] = {")
+    for i, (ch, label, desc, scn, tail, jump) in enumerate(entries):
+        s = f"({scn[0]}, {scn[1]})" if scn else "-"
+        short = label if len(label) <= LABEL_MAX else label[:LABEL_MAX - 3].rstrip(" ,:") + "..."
+        out.append(f'    {{ {ch}, _("{c_string(short)}"), _("{c_string(label)}\\n{c_string(desc)}\\nScenario {s}"), '
+                   f"s_script_SKY_DEBUG_SCENE_{i} }},")
+    out.append("};")
+    out.append(f"const s32 gSkyDebugSceneCount = {len(entries)};")
+    Path(args.out).write_text("\n".join(out) + "\n", encoding="utf-8")
+    print(f"wrote {args.out}: {len(entries)} scenes")
+    if args.list:
+        for ch, label, desc, scn, tail, jump in entries:
+            print(f"  ch{ch} {label:44s} {scn}  [{desc}]")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

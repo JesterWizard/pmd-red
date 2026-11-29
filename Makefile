@@ -214,7 +214,7 @@ C_SRCS_IN := $(wildcard $(C_SUBDIR)/*.c $(C_SUBDIR)/*/*.c $(C_SUBDIR)/*/*/*.c)
 C_SOURCES := $(foreach src,$(C_SRCS_IN),$(if $(findstring .inc.c,$(src)),,$(src)))
 # Sky-only C files added after the vanilla ROM was pinned: even an empty object
 # moves the vanilla link, so the other builds leave them out.
-SKY_ONLY_C_SOURCES := $(C_SUBDIR)/sky_storm.c $(C_SUBDIR)/sky_scream.c $(C_SUBDIR)/sky_actor_effect.c $(C_SUBDIR)/sky_dungeon_talk.c $(C_SUBDIR)/sky_opening.c $(C_SUBDIR)/sky_boss_wipe.c \
+SKY_ONLY_C_SOURCES := $(C_SUBDIR)/sky_storm.c $(C_SUBDIR)/sky_debug_scene.c $(C_SUBDIR)/sky_scream.c $(C_SUBDIR)/sky_actor_effect.c $(C_SUBDIR)/sky_dungeon_talk.c $(C_SUBDIR)/sky_opening.c $(C_SUBDIR)/sky_boss_wipe.c \
 	$(C_SUBDIR)/dungeon_cutscene_mt_bristle.c
 ifneq ($(GROUND_STORY_DIR),sky)
   C_SOURCES := $(filter-out $(SKY_ONLY_C_SOURCES),$(C_SOURCES))
@@ -607,6 +607,14 @@ $(SKY_GEN_DIR)/sky_cg_config.h: events/sky/cutaways.cfg $(EVENT_EDITOR_PY) $(wil
 	@mkdir -p $(dir $@)
 	python3 tools/event_editor/cutaways.py header $@
 $(C_BUILDDIR)/sky_cutaways.o $(C_BUILDDIR)/sky_cutaways_data.o: $(SKY_GEN_DIR)/sky_cg_config.h
+# The debug menu's Scenes (src/sky_debug_scene.c): a script for each EoS scene,
+# from the story's event lists and the scene files.
+SKY_DEBUG_SCENE_INPUTS := tools/make_sky_debug_scenes.py src/data/ground/ground_event_data.h \
+	$(wildcard src/data/ground/sky/sky_ch*_events.h) $(SKY_SCENE_SOURCES)
+$(SKY_GEN_DIR)/sky_debug_scenes.h: $(SKY_DEBUG_SCENE_INPUTS)
+	@mkdir -p $(dir $@)
+	python3 tools/make_sky_debug_scenes.py $@
+$(C_BUILDDIR)/ground_event_data.o $(C_BUILDDIR)/ground_event_data.d: $(SKY_GEN_DIR)/sky_debug_scenes.h
 # EoS's opening: the Shaymin scene's timings and the recorded scenes' table
 # (a scene whose view is moved gets its blob rewritten into $(SKY_GEN_DIR)/opening/).
 SKY_OPENING_GEN := $(SKY_GEN_DIR)/sky_opening_config.h $(SKY_GEN_DIR)/sky_opening_scenes.h

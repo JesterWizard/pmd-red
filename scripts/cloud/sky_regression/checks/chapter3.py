@@ -418,3 +418,24 @@ def ch3_scream_pictures(t):
             n += 1
     expect(n > 0, "the visions' map never shown")
     return f"{n} pictures"
+
+
+@check("scenes", "The debug menu's Scenes (Start, Scenes): picking an EoS scene plays it, and the story goes on "
+                 "from there (m02a0111 from chapter 3, then m03a1308)")
+def debug_scene_jumps(t):
+    from drivers import SCENE_JUMPS
+    done = []
+    for name, scene_map, next_map in SCENE_JUMPS:
+        f = yield from t.wait(lambda f: f"jump_{name}" in t.events, f"the menu's cursor on {name}")
+        t.snap(f, f"list_{name}")   # the Scenes list, the cursor on the scene
+        if name == SCENE_JUMPS[-1][0]:
+            f = yield from t.wait(lambda f: f"info_{name}" in t.events, f"{name}'s details (R)")
+            t.snap(f, f"info_{name}")
+        f = yield from t.wait(lambda f: f"jump_{name}_done" in t.events or "ch3_stuck" in t.events,
+                              f"the jump to {name}")
+        maps = t.run.data.get(f"jump_{name}", [])
+        expect(scene_map in maps, f"{name}: its map {scene_map} never loaded (maps {maps})")
+        expect(next_map in maps and maps.index(next_map) > maps.index(scene_map),
+               f"{name}: the story did not go on to {next_map} (maps {maps})")
+        done.append(f"{name}: {' > '.join(m[8:] for m in maps)}")
+    return "; ".join(done)
