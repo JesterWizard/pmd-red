@@ -296,6 +296,8 @@ OBJECT_ANIMS_KIND = {
     "SKY_OBJ_TIME_GEAR": {}, "SKY_OBJ_TIME_GEAR_GLOW": {},
 }
 EFFECTS_NO_PICTURE = {"TWO_ARROWS_AT_SIDE_LEFT", "TWO_ARROWS_AT_SIDE_RIGHT"}
+# EoS effects drawn from EoS's own sprites (tools/make_sky_eos_effects.py)
+SKY_ACTOR_EFFECTS = {"EATING", "EATING_SLOW", "APPLE_ON_HEAD"}
 EFFECTS_NONE = {"EATING", "EATING_SLOW", "APPLE_ON_HEAD"}
 
 # EoS common coroutines (ExecuteCommon / CallCommon) -> Red common script, or a
@@ -1397,7 +1399,9 @@ class Translator:
     def c_WaitEffect(self, s, a, me, rows, nxt):
         e = self.target(s, me)
         if isinstance(e, tuple) and getattr(self, "vision_effect", False):
-            rows.append(f"# eos: {s.src} (the pulses above)")
+            # the scream's length (src/sky_scream.c): 60 frames in, 24 out
+            last = next((r for r in reversed(rows) if r and r.startswith("SKY_SCREAM")), "")
+            rows.append(f"WAIT {60 if last.endswith('1') else 24}   # EoS {s.src}")
             self.vision_effect = False
             return
         if isinstance(e, Entity):
@@ -1640,15 +1644,16 @@ class Translator:
             self.rain = False
             return
         if isinstance(e, tuple) and ival(a[0]) in (621, 635) and self.chapter3:
-            # EoS's dizzy spell (c00a0701 / c00a1701): effects 621 and 635 over the black screen
-            # EoS's time-space swirl (an effect animation the GBA has no picture for): white pulses
-            # over the black screen, quickening into the vision (621) and slowing out of it (635)
-            rows.append(f"# eos: {s.src}: the dizzy spell's swirl, as white pulses")
-            pulses = (12, 8, 5, 3) if ival(a[0]) == 621 else (3, 5, 8, 12)
-            for k in pulses:
-                rows += [f"FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames={k} color=RGB_U32(0xFF, 0xFF, 0xFF)",
-                         f"FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames={k} color=RGB_U32(0xFF, 0xFF, 0xFF)"]
+            # EoS's dimensional scream (c00a0701 / c00a1701): effects 621 and 635 on the
+            # camera's performer: src/sky_scream.c (the line, the sparkle, the burst to
+            # white; out of the vision, the burst back to black)
+            rows.append(f"# eos: {s.src}: the dimensional scream")
+            rows.append(f"SKY_SCREAM mode={1 if ival(a[0]) == 621 else 2}")
             self.vision_effect = True
+            return
+        if isinstance(e, Entity) and nm in SKY_ACTOR_EFFECTS:
+            # EoS's own effect sprites, from baserom.nds at build time (src/sky_actor_effect.c)
+            self.emit(e, me, rows, f"SKY_ACTOR_EFFECT effect={nm} dy=8   # EoS {s.src}")
             return
         if isinstance(e, Entity) and nm in EFFECTS_NONE:
             self.emit(e, me, rows, f"# TODO emotion: EoS {s.src} (no GBA picture: none shown)")

@@ -408,6 +408,7 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
 #ifdef SKY_STORY
             SkyStorm_Draw(); /* before the rain: the bolts go over it */
             SkyScream_Draw();
+            SkyActorEffect_Draw();
             SkyBubbles_Draw();
             SkyCutaway_UpdateCover();
 #endif
@@ -421,6 +422,7 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
         SkyBubbles_Start(SKY_BUBBLES_OFF);
         SkyStorm_Stop();
         SkyScream_Stop();
+        SkyActorEffect_StopAll();
         SkyPaletteFade_SetVisionTint(FALSE);
 #endif
         scriptID = -1;

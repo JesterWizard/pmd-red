@@ -1,0 +1,212 @@
+/*
+ * Explorers of Sky demake: EoS's small effects on ground actors
+ * (SetEffect<actor>(EFFECT_..., 3) in EoS's scripts): Wigglytuff's apple and
+ * the eaters' crumbs at dinner (c00a0601).
+ *
+ * The pictures and animations are EoS's own, taken from your EoS ROM at build
+ * time (tools/make_sky_eos_effects.py writes src/data/sky_eos_effects.h; not in
+ * git). Without baserom.nds there is no header and the effects are not drawn.
+ *
+ * Scripts: SKY_ACTOR_EFFECT(effect, dy) in an actor's own script loops the
+ * effect over that actor, its attach point dy pixels above the actor's centre
+ * (EoS's attach point 3, the head); SKY_EFFECT_NONE stops it. Effects follow
+ * their actor, stop when it is deleted, and all stop when the ground mode ends
+ * (src/ground_main.c).
+ * VRAM: OBJ tiles 0x300.. and palette bank 15, the thought bubbles' (not in
+ * cutscenes; they load theirs again each frame they are shown).
+ */
+#include "global.h"
+
+#ifdef SKY_STORY
+
+#include "globaldata.h"
+#include "code_809D148.h"
+#include "cpu.h"
+#include "ground_lives.h"
+#include "palette_fade_util.h"
+#include "sky_story.h"
+#include "sprite.h"
+#include "structs/rgb.h"
+#include "structs/sprite_oam.h"
+#include "structs/str_position.h"
+
+struct SkyEffPiece
+{
+    s8 x, y;
+    u8 shape, size, flips;
+    u8 tile;
+};
+
+struct SkyEffFrame
+{
+    u8 duration;
+    u8 firstPiece, numPieces;
+};
+
+struct SkyEffAnim
+{
+    u8 firstFrame, numFrames;
+};
+
+#if defined(SKY_EOS_ASSETS) && defined(__has_include)
+#if __has_include("data/sky_eos_effects.h")
+#include "data/sky_eos_effects.h"
+#endif
+#endif
+
+#define EFF_TILE_NUM 0x300
+#define EFF_OBJ_PAL 15
+#define EFF_PAL_BASE ((16 + EFF_OBJ_PAL) * 16)
+#define EFF_SLOTS 16
+
+struct SkyActorEffect
+{
+    s16 liveId;     /* -1: free */
+    u8 effect;
+    s8 dy;
+    u8 frame;
+    u8 timer;
+};
+
+static EWRAM_DATA struct SkyActorEffect sEffects[EFF_SLOTS] = {0};
+static EWRAM_INIT bool8 sEffectsInit = FALSE;
+static EWRAM_INIT bool8 sEffectsLoaded = FALSE;
+
+static void Init(void)
+{
+    s32 i;
+
+    for (i = 0; i < EFF_SLOTS; i++)
+        sEffects[i].liveId = -1;
+    sEffectsInit = TRUE;
+}
+
+void SkyActorEffect_StopAll(void)
+{
+    Init();
+    sEffectsLoaded = FALSE;
+}
+
+#ifdef SKY_EOS_EFFECTS_PRESENT
+static void Load(void)
+{
+    s32 i;
+
+    CpuCopy((void *)(OBJ_VRAM0 + EFF_TILE_NUM * 32), sSkyEffTiles, sizeof(sSkyEffTiles));
+    for (i = 0; i < 16; i++) {
+        u16 c = sSkyEffPal[i];
+        RGB_Array rgb = { .c = { (c & 0x1F) << 3, ((c >> 5) & 0x1F) << 3, ((c >> 10) & 0x1F) << 3, 0 } };
+
+        sub_8003810(EFF_PAL_BASE + i, rgb);
+    }
+    sEffectsLoaded = TRUE;
+}
+#endif
+
+/* SKY_ACTOR_EFFECT from the script of the ground live liveId */
+void SkyActorEffect_Set(s32 liveId, s32 effect, s32 dy)
+{
+    s32 i, free = -1;
+
+    if (!sEffectsInit)
+        Init();
+    for (i = 0; i < EFF_SLOTS; i++) {
+        if (sEffects[i].liveId == liveId) {
+            free = i;
+            break;
+        }
+        if (sEffects[i].liveId < 0 && free < 0)
+            free = i;
+    }
+    if (free < 0)
+        return;
+#ifdef SKY_EOS_EFFECTS_PRESENT
+    if (effect <= SKY_EFFECT_NONE || effect >= (s32)ARRAY_COUNT(sSkyEffAnims)) {
+        sEffects[free].liveId = -1;
+        return;
+    }
+    sEffects[free].liveId = liveId;
+    sEffects[free].effect = effect;
+    sEffects[free].dy = dy;
+    sEffects[free].frame = 0;
+    sEffects[free].timer = 0;
+#else
+    (void)effect;
+    (void)dy;
+#endif
+}
+
+/* Every ground frame (src/ground_main.c). */
+void SkyActorEffect_Draw(void)
+{
+#ifdef SKY_EOS_EFFECTS_PRESENT
+    PixelPos cam;
+    s32 i, k;
+    bool8 any = FALSE;
+
+    if (!sEffectsInit)
+        return;
+    for (i = 0; i < EFF_SLOTS; i++) {
+        if (sEffects[i].liveId >= 0)
+            any = TRUE;
+    }
+    if (!any)
+        return;
+    if (!sEffectsLoaded)
+        Load();
+    if (!sub_809D248(&cam))
+        return;
+
+    for (i = 0; i < EFF_SLOTS; i++) {
+        struct SkyActorEffect *e = &sEffects[i];
+        const struct SkyEffAnim *anim;
+        const struct SkyEffFrame *frame;
+        PixelPos pos;
+        s32 ax, ay;
+
+        if (e->liveId < 0)
+            continue;
+        if (sub_80A882C(e->liveId) == NULL) {
+            e->liveId = -1; /* the actor is gone */
+            continue;
+        }
+        sub_80A8FD8(e->liveId, &pos);
+        anim = &sSkyEffAnims[e->effect];
+        frame = &sSkyEffFrames[anim->firstFrame + e->frame];
+        ax = pos.x / 256 - cam.x;
+        ay = pos.y / 256 - cam.y - e->dy;
+
+        for (k = 0; k < frame->numPieces; k++) {
+            const struct SkyEffPiece *p = &sSkyEffPieces[frame->firstPiece + k];
+            s32 sx = ax + p->x;
+            s32 sy = ay + p->y;
+            SpriteOAM sprite;
+
+            if (sx >= DISPLAY_WIDTH || sx <= -64 || sy >= DISPLAY_HEIGHT || sy <= -64)
+                continue;
+            sprite.attrib1 = 0;
+            sprite.attrib2 = 0;
+            sprite.attrib3 = 0;
+            sprite.unk6 = 0;
+            SpriteSetShape(&sprite, p->shape);
+            SpriteSetSize(&sprite, p->size);
+            SpriteSetMatrixNum(&sprite, (p->flips & 1) << 3 | (p->flips & 2) << 3);
+            SpriteSetPalNum(&sprite, EFF_OBJ_PAL);
+            /* over the actors (the map's upper layer is BG2: priority 2) */
+            SpriteSetPriority(&sprite, 1);
+            SpriteSetTileNum(&sprite, EFF_TILE_NUM + p->tile);
+            SpriteSetX(&sprite, sx & 0x1FF);
+            SpriteSetY(&sprite, sy & 0xFF);
+            AddSprite(&sprite, 0, NULL, NULL);
+        }
+
+        if (++e->timer >= frame->duration) {
+            e->timer = 0;
+            if (++e->frame >= anim->numFrames)
+                e->frame = 0; /* EoS loops them (SetEffect(..., 3)) */
+        }
+    }
+#endif
+}
+
+#endif /* SKY_STORY */

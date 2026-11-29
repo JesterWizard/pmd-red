@@ -4343,6 +4343,11 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
         case 0x7C:
             SkyPaletteFade_SetVisionTint(r2 != 0);
             return 0;
+        case 0x7D:
+            /* SKY_ACTOR_EFFECT: only from a ground live's own script */
+            if (action->callbacks != NULL && action->callbacks->maybeId == 1)
+                SkyActorEffect_Set(action->callbacks->getIndex(action->parentObject), (s16)r2, r3);
+            return 0;
 #endif
         case 0x4B: {
             static const u8 sTrieloName[] = _("Trielo");

@@ -242,6 +242,10 @@
 /* EoS screen_FlushOut / FlushIn in a scream's vision: the map and sprites
  * tinted violet (TRUE), or not (FALSE); text windows untouched. */
 #define SKY_VISION_TINT(on)             SPECIAL_PROCESS(0x7C, on)
+/* In an actor's script: loop EoS's effect (SKY_EFFECT_*) over this actor, its
+ * attach point dy pixels above the actor's centre; SKY_EFFECT_NONE stops it
+ * (EoS SetEffect<actor>(EFFECT_..., 3)). No wait. */
+#define SKY_ACTOR_EFFECT(effect, dy)    SPECIAL_PROCESS_EX(0x7D, effect, dy)
 /* Go to another ground map (CMD_BYTE_01, Red's "ground select": the walk off
  * a map's edge): the map's enter script then runs with GROUND_ENTER = map,
  * GROUND_GETOUT = the map left and GROUND_ENTER_LINK = link (the entry). */

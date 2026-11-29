@@ -33,6 +33,7 @@ TYPES = {
     "sound":     ("", ["include/sky_story.h"]),       # SE_SKY_* or a song number
     "cg":        ("SKY_CUTAWAY_", ["include/sky_story.h"]),
     "bubbles":   ("SKY_BUBBLES_", ["include/sky_story.h"]),
+    "skyEffect": ("SKY_EFFECT_", ["include/sky_story.h"]),
     "func":      ("", ["include/constants/script_id.h"]),
     "anim":      ("GROUND_ANIM_", ["include/constants/ground_script_params.h"]),
     "nameKind":  ("UPDATE_NAME_", ["include/constants/ground_script_params.h"]),
@@ -135,6 +136,8 @@ _C = [
     ("SKY_STORM_BOLT", [], "Screen", "The stormy sea's lightning, once."),
     ("SKY_SCREAM", [("mode", "int")], "Screen",
      "The dimensional scream: 1 the line, sparkle and burst to white (60 frames), 2 from white back to black (24 frames), 0 stop. No wait."),
+    ("SKY_ACTOR_EFFECT", [("effect", "skyEffect"), ("dy", "int")], "Screen",
+     "In an actor's script: loop EoS's effect over this actor (its attach point dy pixels above the actor's centre); NONE stops it. EoS SetEffect<actor>(EFFECT_..., 3)."),
     ("SKY_VISION_TINT", [("on", "bool")], "Screen", "A scream's vision: the map and sprites tinted violet (EoS screen_FlushOut), or not."),
     ("SKY_MAP_PAL_RESTART", [], "Screen", "Restart the map's palette animations."),
     ("SKY_SAVE_GAME", [], "Scene", "Ask to save (the demo's end)."),

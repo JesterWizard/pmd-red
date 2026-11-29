@@ -5,6 +5,8 @@ faints) and the faint path back to the bluff; the `bluff` ROM clears the
 dungeon and plays EVENT_M02_09_10 to the demo end; the `after` ROM goes from
 chapter 1's end into chapter 2."""
 
+import os
+
 import numpy as np
 from PIL import Image
 
@@ -318,3 +320,23 @@ def ch2_cheer(t):
     off = [m for m in team if not (0 <= m[1] < 240 and 0 <= m[2] < 160)]
     expect(len(team) == 2 and not off, f"the team at hand-back: {team} (camera {cx}, {cy})")
     return f"camera at the cheer {t.run.data['cheer_trace'][-1][2]}; team on screen at free roam {team}"
+
+
+@check("bluff", "Dinner (c00a0601): EoS's eating crumbs over the eaters and Wigglytuff's apple (EoS's own effect sprites, "
+                "taken from baserom.nds at build time)")
+def bluff_dinner_effects(t):
+    yield from t.wait_event("left_dungeon")
+    f = yield from t.wait(lambda f: t.game.map_name(f) == "MAP_SKY_GUILD_MESS_HALL" and "Crunch" in (f.text or ""),
+                          "the dinner's 'Crunch-munch!'")
+    apple = []
+    for k in range(6):
+        t.snap(f, f"{k}")
+        # the apple's darkest red (EoS's palette 1 colour 2: (152, 0, 0))
+        fb = np.array(f.fb).astype(int)
+        apple.append(int(((fb[..., 0] >= 144) & (fb[..., 0] <= 160) & (fb[..., 1] < 16) & (fb[..., 2] < 16)).sum()))
+        for _ in range(12):
+            f = yield from t.next("the dinner")
+    if not os.path.exists(os.path.join(ROOT, "baserom.nds")):
+        return "no baserom.nds: no EoS effects (pictures only)"
+    expect(min(apple) > 4, f"apple-red pixels per picture {apple}: Wigglytuff's apple missing")
+    return f"apple-red pixels per picture {apple}"

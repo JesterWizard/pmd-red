@@ -337,6 +337,18 @@ void SkyStorm_Draw(void);
 /* The dimensional scream (src/sky_scream.c): SKY_SCREAM(1) into a vision (ends
  * on white), SKY_SCREAM(2) out of one (from white); 0 stops it. */
 void SkyScream_Start(s32 mode);
+/* EoS's small effects on ground actors (src/sky_actor_effect.c, from your EoS
+ * ROM at build time): SKY_ACTOR_EFFECT(effect, dy) in an actor's script. */
+enum
+{
+    SKY_EFFECT_NONE,
+    SKY_EFFECT_APPLE_ON_HEAD,   /* EoS EFFECT_APPLE_ON_HEAD (624) */
+    SKY_EFFECT_EATING,          /* EoS EFFECT_EATING (642) */
+    SKY_EFFECT_EATING_SLOW,     /* EoS EFFECT_EATING_SLOW (643) */
+};
+void SkyActorEffect_Set(s32 liveId, s32 effect, s32 dy);
+void SkyActorEffect_StopAll(void);
+void SkyActorEffect_Draw(void);
 void SkyScream_Stop(void);
 void SkyScream_Draw(void);
 /* src/ground_map.c: restart the map's palette animations (SKY_MAP_PAL_RESTART). */

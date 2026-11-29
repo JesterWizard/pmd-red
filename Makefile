@@ -214,7 +214,7 @@ C_SRCS_IN := $(wildcard $(C_SUBDIR)/*.c $(C_SUBDIR)/*/*.c $(C_SUBDIR)/*/*/*.c)
 C_SOURCES := $(foreach src,$(C_SRCS_IN),$(if $(findstring .inc.c,$(src)),,$(src)))
 # Sky-only C files added after the vanilla ROM was pinned: even an empty object
 # moves the vanilla link, so the other builds leave them out.
-SKY_ONLY_C_SOURCES := $(C_SUBDIR)/sky_storm.c $(C_SUBDIR)/sky_scream.c $(C_SUBDIR)/sky_dungeon_talk.c $(C_SUBDIR)/sky_opening.c $(C_SUBDIR)/sky_boss_wipe.c \
+SKY_ONLY_C_SOURCES := $(C_SUBDIR)/sky_storm.c $(C_SUBDIR)/sky_scream.c $(C_SUBDIR)/sky_actor_effect.c $(C_SUBDIR)/sky_dungeon_talk.c $(C_SUBDIR)/sky_opening.c $(C_SUBDIR)/sky_boss_wipe.c \
 	$(C_SUBDIR)/dungeon_cutscene_mt_bristle.c
 ifneq ($(GROUND_STORY_DIR),sky)
   C_SOURCES := $(filter-out $(SKY_ONLY_C_SOURCES),$(C_SOURCES))
@@ -484,10 +484,12 @@ ifeq ($(GROUND_STORY_DIR),sky)
 ifneq ($(wildcard $(EOS_ROM)),)
   CPPFLAGS += -DSKY_EOS_ASSETS=1
   SKY_EOS_ASSET_STAMP := $(BUILD_DIR)/sky_eos_assets.stamp
-$(SKY_EOS_ASSET_STAMP): $(EOS_ROM) Makefile tools/make_sky_shop_text.py tools/make_sky_gen4_portraits.py tools/convert_eos_ground_map.py
+$(SKY_EOS_ASSET_STAMP): $(EOS_ROM) Makefile tools/make_sky_shop_text.py tools/make_sky_gen4_portraits.py tools/convert_eos_ground_map.py \
+		tools/make_sky_eos_effects.py
 	@mkdir -p $(dir $@)
 	python3 tools/make_sky_shop_text.py $(EOS_ROM)
 	python3 tools/make_sky_gen4_portraits.py $(EOS_ROM) --extra-only
+	python3 tools/make_sky_eos_effects.py $(EOS_ROM)   # the dinner's apple and crumbs
 	python3 tools/convert_eos_ground_map.py $(EOS_ROM) h01p99a EH0199A   # Sharpedo Bluff
 	python3 tools/convert_eos_ground_map.py $(EOS_ROM) g01p08a EG0108A   # the crew quarters' corridor
 	python3 tools/convert_eos_ground_map.py $(EOS_ROM) g01p09a EG0109A   # Sunflora's room
@@ -496,6 +498,7 @@ $(SKY_EOS_ASSET_STAMP): $(EOS_ROM) Makefile tools/make_sky_shop_text.py tools/ma
 	@touch $@
 $(GROUND_LZ_STAMP): $(SKY_EOS_ASSET_STAMP)
 $(C_BUILDDIR)/common_strings.o: $(SKY_EOS_ASSET_STAMP)
+$(C_BUILDDIR)/sky_actor_effect.o: $(SKY_EOS_ASSET_STAMP)
 endif
 endif
 

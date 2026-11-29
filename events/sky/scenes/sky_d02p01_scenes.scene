@@ -4494,8 +4494,9 @@ script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 80 1   # -> BIDOOF: batch 1
     AWAIT_CUE_COND 82 1   # -> CROAGUNK: batch 1
     AWAIT_CUE_COND 84 1   # -> CHIMECHO: batch 1
-    # TODO eos: switch ( sector() ) { (the first case is taken)
-    JUMP_LABEL 0
+    # eos: switch ( sector() ): every call is sector 0 (unionall: ExecuteActingSub(..., 'C00A0601', 0)):
+    # the default case, Wigglytuff turning with the apple on its head
+    JUMP_LABEL 5
   LABEL 0
   LABEL 1
     ALERT_CUE 86   # -> WIGGLYTUFF
@@ -4565,7 +4566,7 @@ script g18_s0_partner   # EoS actor ATTENDANT1, layer 0
     JUMP_LABEL 0
   LABEL 1
     SELECT_ANIMATION 32   # EoS SetAnimation(64)
-    # TODO emotion: EoS SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_EATING, 3); (no GBA picture: none shown)
+    SKY_ACTOR_EFFECT effect=EATING dy=8   # EoS SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_EATING, 3);
     JUMP_LABEL 0
   LABEL 2
     END_DELETE   # EoS supervision_RemoveActing(0)
@@ -4582,7 +4583,7 @@ script g18_s0_player   # EoS actor PLAYER, layer 0
     JUMP_LABEL 0
   LABEL 1
     SELECT_ANIMATION 32   # EoS SetAnimation(64)
-    # TODO emotion: EoS SetEffect<actor ACTOR_PLAYER>(EFFECT_EATING, 3); (no GBA picture: none shown)
+    SKY_ACTOR_EFFECT effect=EATING dy=8   # EoS SetEffect<actor ACTOR_PLAYER>(EFFECT_EATING, 3);
     JUMP_LABEL 0
   LABEL 2
     END_DELETE   # EoS supervision_RemoveActing(0)
@@ -4599,7 +4600,7 @@ script g18_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
     JUMP_LABEL 0
   LABEL 1
     SELECT_ANIMATION 30   # EoS SetAnimation(42)
-    # TODO emotion: EoS SetEffect<actor ACTOR_NPC_DOGOOMU>(EFFECT_EATING, 3); (no GBA picture: none shown)
+    SKY_ACTOR_EFFECT effect=EATING dy=8   # EoS SetEffect<actor ACTOR_NPC_DOGOOMU>(EFFECT_EATING, 3);
     JUMP_LABEL 0
   LABEL 2
     END_DELETE   # EoS supervision_RemoveActing(0)
@@ -4616,7 +4617,7 @@ script g18_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
     JUMP_LABEL 0
   LABEL 1
     SELECT_ANIMATION 30   # EoS SetAnimation(42)
-    # TODO emotion: EoS SetEffect<actor ACTOR_NPC_BIPPA>(EFFECT_EATING, 3); (no GBA picture: none shown)
+    SKY_ACTOR_EFFECT effect=EATING dy=8   # EoS SetEffect<actor ACTOR_NPC_BIPPA>(EFFECT_EATING, 3);
     JUMP_LABEL 0
   LABEL 2
     END_DELETE   # EoS supervision_RemoveActing(0)
@@ -4633,7 +4634,7 @@ script g18_s0_corphish   # EoS actor NPC_HEIGANI, layer 0
     JUMP_LABEL 0
   LABEL 1
     SELECT_ANIMATION 30   # EoS SetAnimation(42)
-    # TODO emotion: EoS SetEffect<actor ACTOR_NPC_HEIGANI>(EFFECT_EATING, 3); (no GBA picture: none shown)
+    SKY_ACTOR_EFFECT effect=EATING dy=8   # EoS SetEffect<actor ACTOR_NPC_HEIGANI>(EFFECT_EATING, 3);
     JUMP_LABEL 0
   LABEL 2
     END_DELETE   # EoS supervision_RemoveActing(0)
@@ -4650,7 +4651,7 @@ script g18_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
     JUMP_LABEL 0
   LABEL 1
     SELECT_ANIMATION 30   # EoS SetAnimation(42)
-    # TODO emotion: EoS SetEffect<actor ACTOR_NPC_CHIRIIN>(EFFECT_EATING, 3); (no GBA picture: none shown)
+    SKY_ACTOR_EFFECT effect=EATING dy=8   # EoS SetEffect<actor ACTOR_NPC_CHIRIIN>(EFFECT_EATING, 3);
     JUMP_LABEL 0
   LABEL 2
     END_DELETE   # EoS supervision_RemoveActing(0)
@@ -4667,7 +4668,7 @@ script g18_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
     JUMP_LABEL 0
   LABEL 1
     SELECT_ANIMATION 31   # EoS SetAnimation(43)
-    # TODO emotion: EoS SetEffect<actor ACTOR_NPC_PERAPPU>(EFFECT_EATING, 3); (no GBA picture: none shown)
+    SKY_ACTOR_EFFECT effect=EATING dy=8   # EoS SetEffect<actor ACTOR_NPC_PERAPPU>(EFFECT_EATING, 3);
     JUMP_LABEL 0
   LABEL 2
     END_DELETE   # EoS supervision_RemoveActing(0)
@@ -4684,7 +4685,7 @@ script g18_s0_diglett   # EoS actor NPC_DIGUDA, layer 0
     JUMP_LABEL 0
   LABEL 1
     SELECT_ANIMATION 30   # EoS SetAnimation(42)
-    # TODO emotion: EoS SetEffect<actor ACTOR_NPC_DIGUDA>(EFFECT_EATING_SLOW, 3); (no GBA picture: none shown)
+    SKY_ACTOR_EFFECT effect=EATING_SLOW dy=8   # EoS SetEffect<actor ACTOR_NPC_DIGUDA>(EFFECT_EATING_SLOW, 3);
     JUMP_LABEL 0
   LABEL 2
     END_DELETE   # EoS supervision_RemoveActing(0)
@@ -4701,7 +4702,7 @@ script g18_s0_dugtrio   # EoS actor NPC_DAGUTORIO, layer 0
     JUMP_LABEL 0
   LABEL 1
     SELECT_ANIMATION 30   # EoS SetAnimation(42)
-    # TODO emotion: EoS SetEffect<actor ACTOR_NPC_DAGUTORIO>(EFFECT_EATING_SLOW, 3); (no GBA picture: none shown)
+    SKY_ACTOR_EFFECT effect=EATING_SLOW dy=8   # EoS SetEffect<actor ACTOR_NPC_DAGUTORIO>(EFFECT_EATING_SLOW, 3);
     JUMP_LABEL 0
   LABEL 2
     END_DELETE   # EoS supervision_RemoveActing(0)
@@ -4718,7 +4719,7 @@ script g18_s0_croagunk   # EoS actor NPC_GUREGGURU, layer 0
     JUMP_LABEL 0
   LABEL 1
     SELECT_ANIMATION 30   # EoS SetAnimation(42)
-    # TODO emotion: EoS SetEffect<actor ACTOR_NPC_GUREGGURU>(EFFECT_EATING_SLOW, 3); (no GBA picture: none shown)
+    SKY_ACTOR_EFFECT effect=EATING_SLOW dy=8   # EoS SetEffect<actor ACTOR_NPC_GUREGGURU>(EFFECT_EATING_SLOW, 3);
     JUMP_LABEL 0
   LABEL 2
     END_DELETE   # EoS supervision_RemoveActing(0)
@@ -4735,7 +4736,7 @@ script g18_s0_sunflora   # EoS actor NPC_KIMAWARI, layer 0
     JUMP_LABEL 0
   LABEL 1
     SELECT_ANIMATION 30   # EoS SetAnimation(42)
-    # TODO emotion: EoS SetEffect<actor ACTOR_NPC_KIMAWARI>(EFFECT_EATING_SLOW, 3); (no GBA picture: none shown)
+    SKY_ACTOR_EFFECT effect=EATING_SLOW dy=8   # EoS SetEffect<actor ACTOR_NPC_KIMAWARI>(EFFECT_EATING_SLOW, 3);
     JUMP_LABEL 0
   LABEL 2
     END_DELETE   # EoS supervision_RemoveActing(0)
@@ -4747,7 +4748,7 @@ script g18_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for actor NPC_PUKURIN)
     SELECT_ANIMATION 5
-    # TODO emotion: EoS SetEffect(EFFECT_APPLE_ON_HEAD, 3); (no GBA picture: none shown)
+    SKY_ACTOR_EFFECT effect=APPLE_ON_HEAD dy=8   # EoS SetEffect(EFFECT_APPLE_ON_HEAD, 3);
     AWAIT_CUE 5   # EoS Lock(5)
   LABEL 0
   LABEL 1

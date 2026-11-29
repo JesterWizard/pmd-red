@@ -400,7 +400,28 @@ python3 tools/make_sky_shop_text.py EOS.nds        # writes src/data/locale/sky_
 make -j$(nproc)
 ```
 
-Without them the build falls back as described above.
+Without them the build falls back as described above. (With `baserom.nds`
+in the repository root the Makefile does all of this itself, at build time.)
+
+### EoS's effect sprites at dinner (and the dimensional scream)
+
+- **Dinner (c00a0601)**: the eaters' crumbs (EoS `EFFECT_EATING` 642,
+  `EFFECT_EATING_SLOW` 643) and Wigglytuff's apple (`EFFECT_APPLE_ON_HEAD` 624)
+  are EoS's own sprites: `tools/make_sky_eos_effects.py` reads them from
+  `EFFECT/effect.bin` at build time (overlay 10's effect table gives each
+  effect's file and animation; the files are "type 2" WANs: each frame piece
+  names its tiles, one image per 128-byte OBJ slot, checked against melonDS's
+  OAM and VRAM) into `src/data/sky_eos_effects.h` (gitignored).
+  `src/sky_actor_effect.c` loops them over their actors:
+  `SKY_ACTOR_EFFECT effect=EATING dy=8` in an actor's script (EoS
+  `SetEffect<actor>(EFFECT_EATING, 3)`). Every EoS call of the dinner is
+  sector 0, so Wigglytuff stays and turns with the apple on its head.
+  Without `baserom.nds` there are no effects. Check: `bluff_dinner_effects`.
+- **The dimensional scream (c00a0701 / c00a1701)**: `src/sky_scream.c`
+  (`SKY_SCREAM 1` / `2`), its sprites drawn by `tools/make_sky_scream_fx.py`
+  to match melonDS captures of EoS's effects 621 / 635 frame by frame; the
+  vision's violet is `SKY_VISION_TINT` (EoS `screen_FlushOut`). Checks:
+  `ch3_kecleon`, `ch3_vision`, `ch3_scream_pictures`.
 
 ### How it was checked
 
