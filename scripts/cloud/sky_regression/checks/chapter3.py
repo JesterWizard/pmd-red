@@ -44,6 +44,7 @@ AFTER_MAPS = [
 ]
 SKY_LIVES_GROVYLE = 174
 BLDCNT = 0x50
+DISPCNT = 0x00
 
 
 def demo_end(t, f):
@@ -265,18 +266,18 @@ def ch3_lightning(t):
     return f"{len(seen)} palette states before the first box, then the map's own palettes"
 
 
-@check("bristle", "The Time Gears (m03a1308, SKY_BACK_EFFECT 2): the upper layer blends over the lower one")
+@check("bristle", "The Time Gears (m03a1308, SKY_BACK_EFFECT 2): only the glow (BG3) is shown, its grey swirl (BG2) hidden, as in EoS")
 def ch3_time_flow_blend(t):
     yield from t.wait_event("left_peak")
     f = yield from t.wait(lambda f: on_map(t, f, "MAP_SKY_TIME_FLOW"), "v03p09a")
-    blended = 0
+    upper_only = 0
     while on_map(t, f, "MAP_SKY_TIME_FLOW"):
-        cnt = f.io(BLDCNT)
-        if cnt & 0x4 and cnt & 0x800 and (cnt >> 6) & 3 == 1 and f.bldalpha() == (8, 8):
-            blended += 1
+        cnt = f.io(DISPCNT)
+        if cnt & 0x800 and not cnt & 0x400:   # BG3 (the glow) on, BG2 (the grey swirl) off
+            upper_only += 1
         f = yield from t.next("the time flow")
-    expect(blended >= 120, f"BG2 over BG3 at 8/8 on {blended} frames")
-    return f"BG2 over BG3 at 8/8 on {blended} frames"
+    expect(upper_only >= 120, f"BG3 alone on {upper_only} frames")
+    return f"BG3 alone on {upper_only} frames"
 
 
 @check("bristle", "The dream (m03a1310, SKY_BACK_SCROLL): the forest scrolls; Grovyle runs across the screen")

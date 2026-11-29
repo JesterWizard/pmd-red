@@ -349,7 +349,7 @@ script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_NPC who=-1 text=" What's the matter?!{WAIT_PRESS} Sentry!{WAIT_PRESS} Sentry?!"
     MSG_NPC who=-1 text=" What's wrong, sentry Diglett?"
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
-    # eos: message_SetActor(ACTOR_NPC_DIGUDA);
+    PORTRAIT place=KEEP who=DIGLETT emotion=-2   # EoS message_SetActor(ACTOR_NPC_DIGUDA): the name, no face
     MSG_NPC who=DIGLETT text=" Umm... Er..."
     TEXTBOX_CLEAR
     BGM_FADEOUT 60
@@ -2179,7 +2179,7 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 4
     BGM_SWITCH SKY_GOODNIGHT
     WAIT 30
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" ..."
     MSG_NPC who=PARTNER text=" ......"
     MSG_NPC who=PARTNER text=" Say, are you still awake,\n{NAME_0}?"
@@ -4822,7 +4822,7 @@ script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 4
     BGM_SWITCH SKY_GOODNIGHT
     WAIT 30
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" Say, {NAME_0}..."
     MSG_NPC who=PARTNER text=" Today was pretty hectic with\neverything we went through, wasn't it?"
     MSG_NPC who=PARTNER text=" But I'm glad our first job turned\nout so well."

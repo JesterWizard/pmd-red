@@ -367,7 +367,7 @@ script g1_talk_um0306   # EoS G01P04A um0306 (NPC_DOGOOMU)
     MSG_NPC who=TALK_A text=" HEY! Diglett!"
     MSG_NPC who=TALK_A text=" Let me know right away if\nANYONE sketchy comes along!"
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
-    # eos: message_SetActor(ACTOR_NPC_DIGUDA);
+    PORTRAIT place=KEEP who=TALK_B emotion=-2   # EoS message_SetActor(ACTOR_NPC_DIGUDA): the name, no face
     MSG_NPC who=TALK_B text=" Yes! Will do!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
@@ -433,7 +433,7 @@ script g1_talk_um0308   # EoS G01P04A um0308 (NPC_DOGOOMU)
     MSG_NPC who=TALK_A text=" HEY! Diglett!"
     MSG_NPC who=TALK_A text=" Let me know right away if\nANYONE sketchy comes along!"
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
-    # eos: message_SetActor(ACTOR_NPC_DIGUDA);
+    PORTRAIT place=KEEP who=TALK_B emotion=-2   # EoS message_SetActor(ACTOR_NPC_DIGUDA): the name, no face
     MSG_NPC who=TALK_B text=" Yes! Will do!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
@@ -3645,7 +3645,7 @@ script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     TEXTBOX_CLEAR
     AWAIT_CUE_COND 68 0   # -> PARTNER (waits until it is ready)
     AWAIT_CUE 69   # <- PARTNER done
-    # eos: message_SetActor(ACTOR_NPC_BIPPA);
+    PORTRAIT place=KEEP who=BIDOOF emotion=-2   # EoS message_SetActor(ACTOR_NPC_BIPPA): the name, no face
     MSG_NPC who=BIDOOF text=" Yup yup!"
     TEXTBOX_CLEAR
     SELECT_LIVES group=-1 sector=4   # EoS supervision_Acting(4)
@@ -3938,7 +3938,7 @@ script g24_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SKY_CAMERA_MOVE dy=4 speed=384   # EoS MovePositionMark<performer 0>(1.5, Position<'m0', 28.5, 27.5>);
     SKY_CAMERA_MOVE_X dx=-92 speed=384
     WAIT 62   # EoS WaitExecutePerformer(0): the rest of the camera's move
-    # eos: message_SetActor(ACTOR_NPC_BIPPA);
+    PORTRAIT place=KEEP who=BIDOOF emotion=-2   # EoS message_SetActor(ACTOR_NPC_BIPPA): the name, no face
     MSG_NPC who=BIDOOF text=" Here, we have Croagunk..."
     TEXTBOX_CLEAR
     ALERT_CUE 64   # -> BIDOOF
@@ -4305,7 +4305,7 @@ script g27_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SKY_CAMERA_MOVE dy=-40 speed=512   # EoS Move2PositionMark<performer 0>(2, Position<'m4', 65, 21.5>);
     SKY_CAMERA_MOVE_X dx=168 speed=512
     WAIT 87   # EoS WaitExecutePerformer(0): the rest of the camera's move
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" That over there is Duskull Bank."
     MSG_NPC who=PARTNER text=" We can save our money there."
     TEXTBOX_CLEAR
@@ -4406,7 +4406,7 @@ script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 4
     FADE2_IN wait=TRUE frames=0
     WAIT 59   # EoS WaitExecutePerformer(0): the rest of the camera's move
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" This is Kecleon Market. You\ncan buy and sell items here."
     TEXTBOX_CLEAR
     SKY_CAMERA_MOVE_X dx=-156 speed=384   # EoS Move2PositionMark<performer 0>(1.5, Position<'m1', 22.5, 20.5>);
@@ -4631,7 +4631,7 @@ script g31_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 70 0   # -> MARILL (waits until it is ready)
     AWAIT_CUE_COND 72 0   # -> AZURILL (waits until it is ready)
     BGM_FADEOUT 120
-    # eos: message_SetActor(ACTOR_NPC_MARIRU);
+    PORTRAIT place=KEEP who=MARILL emotion=-2   # EoS message_SetActor(ACTOR_NPC_MARIRU): the name, no face
     MSG_NPC who=MARILL text=" Misters Kecleon!"
     WAIT 5
     AWAIT_CUE_COND 64 0   # -> KECLEON (waits until it is ready)
@@ -4705,7 +4705,7 @@ script g31_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 20
     ALERT_CUE 72   # -> AZURILL
     ALERT_CUE 64   # -> KECLEON
-    # eos: message_SetActor(ACTOR_NPC_MARIRU);
+    PORTRAIT place=KEEP who=MARILL emotion=-2   # EoS message_SetActor(ACTOR_NPC_MARIRU): the name, no face
     MSG_NPC who=MARILL text=" Misters Kecleon!"
     AWAIT_CUE_COND 64 0   # -> KECLEON (waits until it is ready)
     ALERT_CUE 66   # -> KECLEON_PURPLE
@@ -5175,7 +5175,7 @@ script g35_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=AZURILL emotion=NORMAL
     MSG_NPC who=AZURILL text=" Is something the matter?"
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
-    # eos: message_SetActor(ACTOR_NPC_MARIRU);
+    PORTRAIT place=KEEP who=MARILL emotion=-2   # EoS message_SetActor(ACTOR_NPC_MARIRU): the name, no face
     MSG_NPC who=MARILL text=" Hey, Azurill!{WAIT_PRESS} What's going on?\nHurry home!"
     TEXTBOX_CLEAR
     ALERT_CUE 70   # -> AZURILL
@@ -6255,7 +6255,7 @@ script g40_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 68 0   # -> DUGTRIO (waits until it is ready)
     AWAIT_CUE 69   # <- DUGTRIO done
     WAIT 30
-    # eos: message_SetActor(ACTOR_NPC_BIPPA);
+    PORTRAIT place=KEEP who=BIDOOF emotion=-2   # EoS message_SetActor(ACTOR_NPC_BIPPA): the name, no face
     MSG_NPC who=BIDOOF text=" Updating data is Dugtrio's duty."
     MSG_NPC who=BIDOOF text=" He tunnels his way to our guild..."
     TEXTBOX_CLEAR
@@ -6461,7 +6461,7 @@ script g41_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 15
     AWAIT_CUE_COND 68 0   # -> PLAYER (waits until it is ready)
     AWAIT_CUE_COND 5 0   # EoS Unlock(5): once it is waiting
-    # eos: message_SetActor(ACTOR_NPC_DAGUTORIO);
+    PORTRAIT place=KEEP who=DUGTRIO emotion=-2   # EoS message_SetActor(ACTOR_NPC_DAGUTORIO): the name, no face
     MSG_NPC who=DUGTRIO text=" Update completed! Stand clear!"
     MSG_NPC who=DUGTRIO text=" Update completed! Stand clear!"
     TEXTBOX_CLEAR
@@ -7124,7 +7124,7 @@ script g44_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_NPC who=AZURILL text=" H-h-h...HELP!"
     TEXTBOX_CLEAR
     BGM_STOP
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" Stop right there!"
     FANFARE_PLAY2 466   # EoS se_Play(8967)
     AWAIT_CUE_COND 64 0   # -> AZURILL (waits until it is ready)
@@ -7655,7 +7655,7 @@ script g47_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 66 0   # -> MAGNEMITE (waits until it is ready)
     ALERT_CUE 68   # -> MAGNEMITE2
     SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
-    # eos: message_SetActor(ACTOR_NPC_MARIRU);
+    PORTRAIT place=KEEP who=MARILL emotion=-2   # EoS message_SetActor(ACTOR_NPC_MARIRU): the name, no face
     MSG_NPC who=MARILL text=" Azurill!"
     TEXTBOX_CLEAR
     FANFARE_PLAY2 SE_SKY_NOTICE_5   # EoS se_Play(8978)
@@ -8555,7 +8555,7 @@ script g54_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 4
     WAIT 30
     WAIT 60
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" Say, {NAME_0}."
     MSG_NPC who=PARTNER text=" Are you still awake,\n{NAME_0}?"
     MSG_NPC who=PARTNER text=" I've been thinking about it since\nit happened."
@@ -8570,7 +8570,7 @@ script g54_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SKY_BACK_EFFECT 3   # EoS back_SetBackEffect(3);
     WAIT 60
     SKY_BACK_EFFECT 1   # EoS back_SetBackEffect(1);
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" I can't quite say why."
     MSG_NPC who=PARTNER text=" I sure don't know any other\n{POKEMON_0} who dreams about the future."
     MSG_NPC who=PARTNER text=" And I've never heard of a human\nsuddenly turning into a Pokémon either."
@@ -8585,7 +8585,7 @@ script g54_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SKY_BACK_EFFECT 1   # EoS back_SetBackEffect(1);
     MSG_QUIET who=-1 text="(How does it relate to anything else?)"
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" I don't know what you were like\nas a human, {NAME_0}..."
     MSG_NPC who=PARTNER text=" But I think you must have been\na good person."
     SKY_BACK_EFFECT 3   # EoS back_SetBackEffect(3);
@@ -8597,7 +8597,7 @@ script g54_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_QUIET who=-1 text="(Oh! That reminds me of what Chatot said.)"
     MSG_QUIET who=-1 text="(That the growing number of bad Pokémon has\nbeen caused by time going out of whack.)"
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" You know..."
     MSG_NPC who=PARTNER text=" Time is getting messed up,\nbit by bit, all over the world."
     MSG_NPC who=PARTNER text=" No one seems to know why."
@@ -8608,7 +8608,7 @@ script g54_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: message_EmptyActor(); (no speaker)
     MSG_QUIET who=-1 text="(Huh?{WAIT_PRESS} Time Gears?)"
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" They say Time Gears are hidden\nin secret places around the world."
     TEXTBOX_CLEAR
     SKY_AMBIENCE_FADEOUT 60
@@ -8661,7 +8661,7 @@ script g55_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 4
     BGM_SWITCH SKY_TIME_GEAR_REMIX
     WAIT 30
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" Like in a forest..."
     TEXTBOX_CLEAR
     FADE_OUT wait=TRUE frames=30
@@ -8707,7 +8707,7 @@ script g56_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" Or at a lake in an underground\ncavern..."
     TEXTBOX_CLEAR
     FADE_OUT wait=TRUE frames=30
@@ -8753,7 +8753,7 @@ script g57_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" I've even heard that there is\na hidden altar inside a volcano."
     TEXTBOX_CLEAR
     FADE_OUT wait=TRUE frames=30
@@ -8793,7 +8793,7 @@ script g58_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     BGM_SWITCH SKY_TIME_GEAR_REMIX
     SELECT_MAP SKY_TIME_FLOW
     # eos: supervision_Acting(0); (only the camera's performer)
-    SKY_CAMERA_SET x=40 y=64   # EoS camera_SetPositionMark(Position<'m0', 19.5, 17.5>);
+    SKY_CAMERA_SET x=14 y=0   # EoS camera_SetPositionMark(Position<'m0', 19.5, 17.5>); (the gear centred as EoS's, as low as the cropped map allows)
     # eos: back_SetEffect(5, 0); (with back_SetBackEffect(2): SKY_BACK_EFFECT 2 blends the layers)
     SKY_BACK_EFFECT 2   # EoS back_SetBackEffect(2);
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
@@ -8801,7 +8801,7 @@ script g58_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 4
     FADE2_IN wait=TRUE frames=0
     WAIT 30
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" At the center of such places..."
     MSG_NPC who=PARTNER text=" is what's known as a Time Gear."
     MSG_NPC who=PARTNER text=" Time Gears serve a very\nimportant function."
@@ -8915,7 +8915,7 @@ script g61_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_IN wait=TRUE frames=15   # EoS screen_FadeChange(1, 15, 0, 192); (to full brightness)
     SET_PLACE_MODE 4
     WAIT 30
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" But...what happens if a region\nloses its Time Gear?"
     TEXTBOX_CLEAR
     FADE_OUT wait=TRUE frames=15
@@ -8970,7 +8970,7 @@ script g62_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_IN wait=TRUE frames=15
     SET_PLACE_MODE 4
     WAIT 30
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" I don't really know the answer\nto that question."
     TEXTBOX_CLEAR
     FANFARE_PLAY2 SE_SKY_GROVYLE_RUN   # EoS se_Play(6420)
@@ -9053,7 +9053,7 @@ script g63_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_IN wait=TRUE frames=0   # EoS screen_FadeChange(1, 0, 0, 192); (to full brightness)
     SKY_DIM level=3   # EoS's 192/256: the day map at night (BLDY 3: EoS's measured brightness in melonDS)
     WAIT 60
-    # eos: message_SetActor(ACTOR_ATTENDANT1);
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor(ACTOR_ATTENDANT1): the name, no face
     MSG_NPC who=PARTNER text=" But my guess is that if a Time\nGear is removed from a region..."
     MSG_NPC who=PARTNER text=" The flow of time in that region\nwill probably stop too."
     TEXTBOX_CLEAR

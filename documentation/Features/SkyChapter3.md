@@ -106,8 +106,11 @@ sentry-duty songs in these scripts belong to it.
   loop and puts the base palettes back; the storm clouds (v03p05c) use
   chapter 1's lightning (`SKY_STORM_BOLT`).
 - **The flow of time** (v03p09a, `back_SetEffect(5, 0)` with
-  `back_SetBackEffect(2)`): the upper layer blended half over the lower one
-  (BG2 over BG3, 8/8); EoS's exact weights were not measured.
+  `back_SetBackEffect(2)`): only the glow (the leaves and the gear, BG3) is
+  shown; its grey swirl (BG2) is hidden. Measured in melonDS: EoS turns BG2
+  off and draws a 3D effect layer over the glow, and no swirl is seen on
+  screen. The camera centres the gear as EoS does, as low as the cropped map
+  allows.
 - **The dream** (v03p11a, `back_SetBackScrollSpeed(-12.0, 0)`): the lower
   layer scrolls 12 px a frame and wraps; `bgm2_ChangeVolume` sets the rain's
   volume at once (no gradual change on the GBA).

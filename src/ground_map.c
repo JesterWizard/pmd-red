@@ -409,17 +409,14 @@ s16 GetAdjustedGroundMap(s32 mapId)
 #include "code_8099360.h"
 #include "palette_fade_util.h"
 
-/* SKY_BACK_EFFECT 2: the blend in use, and the registers it replaced */
-static EWRAM_DATA bool8 sSkyBlend = FALSE;
-static EWRAM_DATA u16 sSkySavedBldCnt = 0;
-static EWRAM_DATA s16 sSkySavedWinAlpha = 0;
+/* SKY_BACK_EFFECT 2: v03p09a's BG2 (the grey swirl) hidden, BG3 (the glow) shown */
+static EWRAM_DATA bool8 sSkyUpperOnly = FALSE;
 
 static void GroundMap_SkyMapSelected(s32 mapId)
 {
-    if (sSkyBlend) {
-        gBldCnt = sSkySavedBldCnt;
-        gUnknown_2026E4E = sSkySavedWinAlpha;
-        sSkyBlend = FALSE;
+    if (sSkyUpperOnly) {
+        REG_DISPCNT |= DISPCNT_BG2_ON;
+        sSkyUpperOnly = FALSE;
     }
     switch (mapId) {
         case MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH3:
@@ -1600,12 +1597,8 @@ void sub_80A59DC(void)
                 break;
         }
 #ifdef SKY_STORY
-        if (sSkyBlend) {
-            /* the text and fade code rewrite the blend: keep it every frame
-             * (ToggleWindowBgBuffer reloads BLDALPHA from gUnknown_2026E4E) */
-            gBldCnt = BLDCNT_TGT1_BG2 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG3 | BLDCNT_TGT2_OBJ | BLDCNT_TGT2_BD;
-            gUnknown_2026E4E = 0x808;
-        }
+        if (sSkyUpperOnly)
+            REG_DISPCNT &= ~DISPCNT_BG2_ON;   /* every frame: other code sets DISPCNT too */
 #endif
 
         sub_80A4764(gGroundMapDungeon_3001B70);
@@ -1678,12 +1671,12 @@ void GroundMap_SkyBackEffect(s32 effect)
             }
             break;
         case 2:
-            /* the upper layer half over the lower one */
-            if (!sSkyBlend) {
-                sSkySavedBldCnt = gBldCnt;
-                sSkySavedWinAlpha = gUnknown_2026E4E;
-                sSkyBlend = TRUE;
-            }
+            /* EoS back_SetBackEffect(2) with back_SetEffect(5, 0) (m03a1308):
+             * melonDS's registers show BG2 off (the grey swirl) and a 3D
+             * effect layer over BG3 (the glow, the leaves and the gear); on
+             * screen the swirl is not seen at all. The GBA hides BG2 the same. */
+            sSkyUpperOnly = TRUE;
+            REG_DISPCNT &= ~DISPCNT_BG2_ON;
             break;
         default:
             break;

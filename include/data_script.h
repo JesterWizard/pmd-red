@@ -225,7 +225,7 @@
 #define SKY_CHAPTER_CARD(n)             SPECIAL_PROCESS(0x76, n)
 /* EoS back_SetBackEffect (src/sky_back_effect.c): 3 the lightning in the crew
  * room at night (one run of EoS's g01p07c palette animation), 1 the plain
- * map again, 2 v03p09a's two layers blended (with back_SetEffect(5, 0)). */
+ * map again, 2 v03p09a's glow alone, its grey swirl (BG2) hidden (with back_SetEffect(5, 0)). */
 #define SKY_BACK_EFFECT(n)              SPECIAL_PROCESS(0x77, n)
 /* EoS back_SetBackScrollSpeed: scroll the map's background by (dx, dy)/256
  * pixels a frame until it is set to (0, 0) or the map changes. */
