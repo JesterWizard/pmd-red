@@ -297,9 +297,9 @@ SONG_OBJS := $(addprefix $(BUILD_DIR)/, $(SONG_SRCS:%.s=%.o))
 ALL_OBJECTS := $(C_OBJECTS) $(ASM_OBJECTS) $(C_ASM_OBJECTS) $(SONG_OBJS) $(CONFIG_OBJECTS)
 OBJS_REL := $(patsubst $(BUILD_DIR)/%,%,$(ALL_OBJECTS))
 
-# EH0199A* (Sharpedo Bluff) are made at build time from baserom.nds
+# EH0199A* (Sharpedo Bluff) and EG0108A-EG0110A* (the crew quarters) are made at build time from baserom.nds
 # (SKY_EOS_ASSET_STAMP, which also writes their .bma.lz): not listed here.
-GROUND_MAP_RAW_ASSETS := $(filter-out data/map_bg/EH0199A%,$(wildcard data/map_bg/*))
+GROUND_MAP_RAW_ASSETS := $(filter-out data/map_bg/EH0199A% data/map_bg/EG0108A% data/map_bg/EG0109A% data/map_bg/EG0110A%,$(wildcard data/map_bg/*))
 GROUND_MAP_COMPRESSED_ASSETS := $(patsubst data/map_bg/%,data/map_bg_lz/%.lz,$(GROUND_MAP_RAW_ASSETS))
 GROUND_MAP_OBJECTS := $(filter $(C_BUILDDIR)/ground_map_files_%.o,$(C_OBJECTS))
 
@@ -491,11 +491,14 @@ ifeq ($(GROUND_STORY_DIR),sky)
 ifneq ($(wildcard $(EOS_ROM)),)
   CPPFLAGS += -DSKY_EOS_ASSETS=1
   SKY_EOS_ASSET_STAMP := $(BUILD_DIR)/sky_eos_assets.stamp
-$(SKY_EOS_ASSET_STAMP): $(EOS_ROM) tools/make_sky_shop_text.py tools/make_sky_gen4_portraits.py
+$(SKY_EOS_ASSET_STAMP): $(EOS_ROM) Makefile tools/make_sky_shop_text.py tools/make_sky_gen4_portraits.py tools/convert_eos_ground_map.py
 	@mkdir -p $(dir $@)
 	python3 tools/make_sky_shop_text.py $(EOS_ROM)
 	python3 tools/make_sky_gen4_portraits.py $(EOS_ROM) --extra-only
 	python3 tools/convert_eos_ground_map.py $(EOS_ROM) h01p99a EH0199A   # Sharpedo Bluff
+	python3 tools/convert_eos_ground_map.py $(EOS_ROM) g01p08a EG0108A   # the crew quarters' corridor
+	python3 tools/convert_eos_ground_map.py $(EOS_ROM) g01p09a EG0109A   # Sunflora's room
+	python3 tools/convert_eos_ground_map.py $(EOS_ROM) g01p10a EG0110A   # Bidoof's room
 	python3 compress_ground_assets.py   # its data/map_bg_lz/*.lz
 	@touch $@
 $(GROUND_LZ_STAMP): $(SKY_EOS_ASSET_STAMP)

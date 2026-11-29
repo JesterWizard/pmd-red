@@ -422,6 +422,34 @@ def peak(run):
     yield from ch3_settle(d)
     d.post("faint_b2f_free", game.map_name(d.f))
     yield from d.idle(30)
+    # double back east from the main hall: the crew quarters' corridor, Sunflora's
+    # and Bidoof's rooms, back to B2F (ch3_crew_quarters)
+    tour = []
+    run.data["crew_tour"] = tour
+    def leg():
+        tour.append((game.map_name(d.f), tuple(round(v, 1) for v in game.hero_tile(d.f))))
+    leg()
+    yield from ch3_goto(d, None, 35.5)                   # the row B2F's east entry uses
+    yield from ch3_through(d, 82, None)                  # B2F's east exit
+    leg()
+    yield from ch3_goto(d, 16.5, None)
+    yield from ch3_through(d, None, 14)                  # the north door
+    leg()
+    d.post("sunflora_room")
+    yield from d.idle(20)
+    yield from ch3_through(d, None, 34)                  # back out
+    leg()
+    yield from ch3_through(d, None, 34)                  # the south door
+    leg()
+    d.post("bidoof_room")
+    yield from d.idle(20)
+    yield from ch3_through(d, None, 13)                  # back out
+    leg()
+    yield from ch3_goto(d, None, 25.5)                   # the row the corridor's west entry uses
+    yield from ch3_through(d, -2, None)                  # the west exit
+    leg()
+    d.post("crew_quarters_done", [m for m, _ in tour[1:]])
+    yield from d.idle(30)
 
 
 CH2_BOX_DELAY = 20   # frames a waiting box stays up before the A press

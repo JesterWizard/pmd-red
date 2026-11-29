@@ -873,5 +873,8 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH3] = &gGroundScript_gs181,
     [MAP_SKY_BEACH_DAY_CH3] = &gGroundScript_gs181,
     [MAP_SKY_SHARPEDO_BLUFF] = &gGroundScript_gs181,
+    [MAP_SKY_GUILD_CREW_HALL] = &gGroundScript_gs181,
+    [MAP_SKY_GUILD_SUNFLORA_ROOM] = &gGroundScript_gs181,
+    [MAP_SKY_GUILD_BIDOOF_ROOM] = &gGroundScript_gs181,
 #endif
 };

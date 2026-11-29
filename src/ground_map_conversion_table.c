@@ -1682,6 +1682,30 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Sharpedo Bluff"),
     },
+    [MAP_SKY_GUILD_CREW_HALL] = {
+        /* unk0 1: single BG layer */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_HALL,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_SUNFLORA_ROOM] = {
+        /* unk0 1: single BG layer */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_SUNFLORA_ROOM,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_BIDOOF_ROOM] = {
+        /* unk0 1: single BG layer */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_BIDOOF_ROOM,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
     [MAP_SKY_STORM_WAVES] = {
         /* unk0 6: dual BG layers (waves and clouds in front, sky behind) */
         .unk0 = 6,

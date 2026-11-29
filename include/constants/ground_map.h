@@ -289,6 +289,9 @@ enum GroundMapID
     MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH3,
     MAP_SKY_BEACH_DAY_CH3,
     MAP_SKY_SHARPEDO_BLUFF,      /* EoS H01P99A (from your EoS ROM at build time) */
+    MAP_SKY_GUILD_CREW_HALL,  /* EoS G01P08A: the crew quarters' corridor (from your EoS ROM at build time) */
+    MAP_SKY_GUILD_SUNFLORA_ROOM,  /* EoS G01P09A: Sunflora's room (from your EoS ROM at build time) */
+    MAP_SKY_GUILD_BIDOOF_ROOM,  /* EoS G01P10A: Bidoof's room (from your EoS ROM at build time) */
 #endif
     MAP_COUNT,
 };

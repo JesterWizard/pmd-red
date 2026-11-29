@@ -203,7 +203,7 @@ script g12_crew_exit control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS G01P07A e
     DEBUGINFO line=188
     # the morning (c00a0201 set EoS's $SCENARIO_MAIN_BIT_FLAG[1]): the morning address
     JUMPIF_ARRAY SKY_SCENARIO_MAIN_BIT_FLAG 1 0
-    SKY_GOTO_MAP MAP_SKY_GUILD_B2F_CH3 2
+    SKY_GOTO_MAP MAP_SKY_GUILD_CREW_HALL 2   # EoS enter01: the corridor
     HALT
   LABEL 0
     EXECUTE_FUNCTION SKY_CH3_ADDRESS_EVENT   # EoS CORO_EVENT_HA_CHO / CORO_EVENT_M03_07B
@@ -226,6 +226,9 @@ script g0_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # every chapter
     COND_EQUAL MAP_SKY_GUILD_MESS_HALL_CH3 10
     COND_EQUAL MAP_SKY_GUILD_CREW_ROOM_CH3 11
     COND_EQUAL MAP_SKY_SHARPEDO_BLUFF 12
+    COND_EQUAL MAP_SKY_GUILD_CREW_HALL 13
+    COND_EQUAL MAP_SKY_GUILD_SUNFLORA_ROOM 14
+    COND_EQUAL MAP_SKY_GUILD_BIDOOF_ROOM 15
     JUMP_STATION 8 0   # (Treasure Town)
   LABEL 0
     JUMP_STATION 1 0   # b2f
@@ -253,6 +256,12 @@ script g0_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # every chapter
     JUMP_STATION 12 0   # crew
   LABEL 12
     JUMP_STATION 13 0   # sharpedo
+  LABEL 13
+    JUMP_STATION 14 0   # corridor
+  LABEL 14
+    JUMP_STATION 15 0   # sunflora
+  LABEL 15
+    JUMP_STATION 16 0   # bidoof
 end
 
 script g1_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_B1F_CH3 (entry 2)
@@ -273,9 +282,9 @@ script g1_exit2 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_WIGGL
     HALT
 end
 
-script g1_exit3 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_CREW_ROOM_CH3 (entry 1)
+script g1_exit3 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_CREW_HALL (entry 1): EoS enter04, the crew quarters' corridor
     DEBUGINFO line=259
-    SKY_GOTO_MAP MAP_SKY_GUILD_CREW_ROOM_CH3 1
+    SKY_GOTO_MAP MAP_SKY_GUILD_CREW_HALL 1
     HALT
 end
 
@@ -2630,22 +2639,157 @@ script g13_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Sharpedo Blu
     RET
 end
 
-script g14_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # placeholder (made by hand)
-    DEBUGINFO line=2618
-    SELECT_MAP SKY_GUILD_B2F
-    JUMP_SCRIPT COMMON_ENTER
+script g14_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_B2F_CH3 (entry 2)
+    DEBUGINFO line=2643
+    SKY_GOTO_MAP MAP_SKY_GUILD_B2F_CH3 2
+    HALT
 end
 
-script g15_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # placeholder (made by hand)
-    DEBUGINFO line=2624
-    SELECT_MAP SKY_GUILD_B2F
-    JUMP_SCRIPT COMMON_ENTER
+script g14_exit1 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_CREW_ROOM_CH3 (entry 1)
+    DEBUGINFO line=2649
+    SKY_GOTO_MAP MAP_SKY_GUILD_CREW_ROOM_CH3 1
+    HALT
 end
 
-script g16_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # placeholder (made by hand)
-    DEBUGINFO line=2630
-    SELECT_MAP SKY_GUILD_B2F
-    JUMP_SCRIPT COMMON_ENTER
+script g14_exit2 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_SUNFLORA_ROOM (entry 1)
+    DEBUGINFO line=2655
+    SKY_GOTO_MAP MAP_SKY_GUILD_SUNFLORA_ROOM 1
+    HALT
+end
+
+script g14_exit3 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_BIDOOF_ROOM (entry 1)
+    DEBUGINFO line=2661
+    SKY_GOTO_MAP MAP_SKY_GUILD_BIDOOF_ROOM 1
+    HALT
+end
+
+actors g14_s10_lives
+    actor kind=0 facing=EAST x=8 y=25.5 script=ch3_hero   # entry 1
+    actor kind=4 facing=EAST x=4 y=25.5 script=ch3_partner
+end
+
+actors g14_s11_lives
+    actor kind=0 facing=WEST x=25 y=25.5 script=ch3_hero   # entry 2
+    actor kind=4 facing=WEST x=29 y=25.5 script=ch3_partner
+end
+
+actors g14_s12_lives
+    actor kind=0 facing=SOUTH x=16 y=23.5 script=ch3_hero   # entry 3
+    actor kind=4 facing=SOUTH x=16 y=20.5 script=ch3_partner
+end
+
+actors g14_s13_lives
+    actor kind=0 facing=NORTH x=16 y=26.5 script=ch3_hero   # entry 4
+    actor kind=4 facing=NORTH x=16 y=29.5 script=ch3_partner
+end
+
+```c
+/* EoS G01P08A enter.sse: B2F (west), the crew room (east), Sunflora's room (north), Bidoof's room (south) */
+static const struct GroundEventData s_gs181_g14_s0_evts[] = {
+    { 2, 7, 0, 0, { 0, 21, 0, 0 }, &s_gs181_g14_exit0_sref },
+    { 2, 7, 0, 0, { 31, 21, 0, 0 }, &s_gs181_g14_exit1_sref },
+    { 5, 2, 0, 0, { 14, 17, 0, 0 }, &s_gs181_g14_exit2_sref },
+    { 5, 2, 0, 0, { 14, 31, 0, 0 }, &s_gs181_g14_exit3_sref },
+};
+```
+
+script g14_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the crew quarters' corridor (EoS G01P08A)
+    DEBUGINFO line=2697
+    SELECT_MAP SKY_GUILD_CREW_HALL
+    UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
+    CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
+    COND_EQUAL 1 0
+    COND_EQUAL 2 1
+    COND_EQUAL 3 2
+    COND_EQUAL 4 3
+    JUMP_LABEL 0
+  LABEL 0
+    SELECT_LIVES group=-1 sector=10
+    JUMP_LABEL 4
+  LABEL 1
+    SELECT_LIVES group=-1 sector=11
+    JUMP_LABEL 4
+  LABEL 2
+    SELECT_LIVES group=-1 sector=12
+    JUMP_LABEL 4
+  LABEL 3
+    SELECT_LIVES group=-1 sector=13
+    JUMP_LABEL 4
+  LABEL 4
+    SELECT_EVENTS -1 0   # the exits
+    BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
+    FADE_IN wait=FALSE frames=-1
+    RET
+end
+
+script g15_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_CREW_HALL (entry 3)
+    DEBUGINFO line=2726
+    SKY_GOTO_MAP MAP_SKY_GUILD_CREW_HALL 3
+    HALT
+end
+
+actors g15_s10_lives
+    actor kind=0 facing=NORTH x=27 y=25.5 script=ch3_hero   # entry 1
+    actor kind=4 facing=NORTH x=27 y=28.5 script=ch3_partner
+end
+
+```c
+/* EoS G01P09A enter.sse: the door back to the corridor */
+static const struct GroundEventData s_gs181_g15_s0_evts[] = {
+    { 6, 2, 0, 0, { 24, 30, 0, 0 }, &s_gs181_g15_exit0_sref },
+};
+```
+
+script g15_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Sunflora's room (EoS G01P09A; her special episode's room)
+    DEBUGINFO line=2744
+    SELECT_MAP SKY_GUILD_SUNFLORA_ROOM
+    UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
+    CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
+    COND_EQUAL 1 0
+    JUMP_LABEL 0
+  LABEL 0
+    SELECT_LIVES group=-1 sector=10
+    JUMP_LABEL 1
+  LABEL 1
+    SELECT_EVENTS -1 0   # the exits
+    BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
+    FADE_IN wait=FALSE frames=-1
+    RET
+end
+
+script g16_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_CREW_HALL (entry 4)
+    DEBUGINFO line=2761
+    SKY_GOTO_MAP MAP_SKY_GUILD_CREW_HALL 4
+    HALT
+end
+
+actors g16_s10_lives
+    actor kind=0 facing=SOUTH x=27 y=21.5 script=ch3_hero   # entry 1
+    actor kind=4 facing=SOUTH x=27 y=18.5 script=ch3_partner
+end
+
+```c
+/* EoS G01P10A enter.sse: the door back to the corridor */
+static const struct GroundEventData s_gs181_g16_s0_evts[] = {
+    { 6, 2, 0, 0, { 24, 15, 0, 0 }, &s_gs181_g16_exit0_sref },
+};
+```
+
+script g16_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Bidoof's room (EoS G01P10A; his special episode's room)
+    DEBUGINFO line=2779
+    SELECT_MAP SKY_GUILD_BIDOOF_ROOM
+    UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
+    CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
+    COND_EQUAL 1 0
+    JUMP_LABEL 0
+  LABEL 0
+    SELECT_LIVES group=-1 sector=10
+    JUMP_LABEL 1
+  LABEL 1
+    SELECT_EVENTS -1 0   # the exits
+    BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
+    FADE_IN wait=FALSE frames=-1
+    RET
 end
 
 script g17_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # placeholder (made by hand)
@@ -9428,15 +9572,48 @@ sectors g13
 end
 
 sectors g14
-    sector station=14
+    sector events=g14_s0_evts station=14
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector actors=g14_s10_lives
+    sector actors=g14_s11_lives
+    sector actors=g14_s12_lives
+    sector actors=g14_s13_lives
 end
 
 sectors g15
-    sector station=15
+    sector events=g15_s0_evts station=15
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector actors=g15_s10_lives
 end
 
 sectors g16
-    sector station=16
+    sector events=g16_s0_evts station=16
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector actors=g16_s10_lives
 end
 
 sectors g17

@@ -194,3 +194,30 @@ extern const u8 gFileEH0199A[] __attribute__((alias("gFileET0102A")));
 extern const u8 gFileEH0199Ac[] __attribute__((alias("gFileET0102Ac")));
 extern const u8 gFileEH0199Am[] __attribute__((alias("gFileET0102Am")));
 #endif
+
+/* The crew quarters (g01p08a corridor, g01p09a Sunflora's room, g01p10a
+ * Bidoof's room): converted at build time from your EoS ROM, as Sharpedo
+ * Bluff; without it they show the crew room. */
+#ifdef SKY_EOS_ASSETS
+const u8 gFileEG0108A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0108A.bpl");
+const u8 gFileEG0108Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0108Ac.bpc");
+const u8 gFileEG0108Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0108Am.bma.lz");
+const u8 gFileEG0109A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0109A.bpl");
+const u8 gFileEG0109Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0109Ac.bpc");
+const u8 gFileEG0109Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0109Am.bma.lz");
+const u8 gFileEG0110A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0110A.bpl");
+const u8 gFileEG0110Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0110Ac.bpc");
+const u8 gFileEG0110Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0110Am.bma.lz");
+const u8 gFileEG0110A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EG0110A1.bpa");
+#else
+extern const u8 gFileEG0108A[] __attribute__((alias("gFileEG0107A")));
+extern const u8 gFileEG0108Ac[] __attribute__((alias("gFileEG0107Ac")));
+extern const u8 gFileEG0108Am[] __attribute__((alias("gFileEG0107Am")));
+extern const u8 gFileEG0109A[] __attribute__((alias("gFileEG0107A")));
+extern const u8 gFileEG0109Ac[] __attribute__((alias("gFileEG0107Ac")));
+extern const u8 gFileEG0109Am[] __attribute__((alias("gFileEG0107Am")));
+extern const u8 gFileEG0110A[] __attribute__((alias("gFileEG0107A")));
+extern const u8 gFileEG0110Ac[] __attribute__((alias("gFileEG0107Ac")));
+extern const u8 gFileEG0110Am[] __attribute__((alias("gFileEG0107Am")));
+extern const u8 gFileEG0110A1[] __attribute__((alias("gFileEG0107A")));
+#endif

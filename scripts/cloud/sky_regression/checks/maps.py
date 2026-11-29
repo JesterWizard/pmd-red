@@ -60,6 +60,9 @@ RENDER_SHA1 = {
     "MAP_SKY_KIT_OPEN": "1000149b21739cb788116a1ca70e1713a79e1418",
     # converted at build time from baserom.nds (your EoS ROM): checked when it was there
     "MAP_SKY_SHARPEDO_BLUFF": "3ca2a23e0922abab3a8d7bcbf426306c8533ea07",
+    "MAP_SKY_GUILD_CREW_HALL": "97c6c3cf6c572bb08ebb671365b1e53ee6196db2",
+    "MAP_SKY_GUILD_SUNFLORA_ROOM": "e0e6eacd603c1bf74486a0ce35bab844523a97ef",
+    "MAP_SKY_GUILD_BIDOOF_ROOM": "e7eb43ec84363be7e6a5b71047452999abb11ee8",
     "MAP_SKY_GUILD_DUSK2": "2d5c10489ba52caabd8874121938e5944009b356",  # MAP_SKY_GUILD_DUSK's files, gs180 script
     "MAP_SKY_GUILD_1F_CH3": "66e52c2a23991c538c74ccf56d30331e638ec187",  # MAP_SKY_GUILD_1F's files, gs181 script
     "MAP_SKY_GUILD_B1F_CH3": "1ad9c2bad3bf2edd2c14d505526de3c3c05f4329",  # MAP_SKY_GUILD_B1F's files, gs181 script

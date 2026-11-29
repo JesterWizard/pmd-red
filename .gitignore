@@ -61,6 +61,13 @@ graphics/portraits_sky/kecleon/Crying.*
 graphics/portraits_sky/wigglytuff/Special2.*
 data/map_bg/EH0199A*
 data/map_bg_lz/EH0199A*
+data/map_bg/EG0108A*
+data/map_bg/EG0109A*
+data/map_bg/EG0110A*
+data/map_bg_lz/EG0108A*
+data/map_bg_lz/EG0109A*
+data/map_bg_lz/EG0110A*
+data/map_bg_anim/EG0110A*
 
 # Your own Explorers of Sky (US) ROM: the sky build takes EoS text and faces from it
 baserom.nds

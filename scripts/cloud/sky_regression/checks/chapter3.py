@@ -296,3 +296,20 @@ def ch3_faint_path(t):
     expect(t.run.data.get("faint_b2f_free") == "MAP_SKY_GUILD_B2F_CH3", f"free roam on {t.run.data.get('faint_b2f_free')}")
     return f"m03a0701, save, Continue to the crew room, m03a0702, free roam on B2F at frame {f.n}"
 
+
+@check("peak", "The crew quarters (EoS G01P08A-G01P10A): back east from B2F's main hall, the corridor, "
+               "Sunflora's and Bidoof's rooms and back")
+def ch3_crew_quarters(t):
+    def where():
+        return t.run.data.get("crew_tour")
+    f = yield from t.wait(lambda f: "sunflora_room" in t.events or len(where() or []) > 6, f"Sunflora's room (tour {where()})")
+    t.snap(f, "sunflora_room")
+    f = yield from t.wait_event("bidoof_room")
+    t.snap(f, "bidoof_room")
+    yield from t.wait_event("crew_quarters_done")
+    tour = [m[8:] if m else m for m in t.run.data["crew_quarters_done"]]
+    want = ["SKY_GUILD_CREW_HALL", "SKY_GUILD_SUNFLORA_ROOM", "SKY_GUILD_CREW_HALL",
+            "SKY_GUILD_BIDOOF_ROOM", "SKY_GUILD_CREW_HALL", "SKY_GUILD_B2F_CH3"]
+    want = [w[4:] for w in want]
+    expect(tour == want, f"walked {tour}, expected {want} (legs {where()})")
+    return " -> ".join(tour)

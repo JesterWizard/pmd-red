@@ -1765,5 +1765,26 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EH0199Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_GUILD_CREW_HALL] = {
+        /* g01p08a: the crew quarters' corridor */
+        .bplFileName = "EG0108A",
+        .bpcFileName = "EG0108Ac",
+        .bmaFileName = "EG0108Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_GUILD_SUNFLORA_ROOM] = {
+        /* g01p09a: Sunflora's room */
+        .bplFileName = "EG0109A",
+        .bpcFileName = "EG0109Ac",
+        .bmaFileName = "EG0109Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_GUILD_BIDOOF_ROOM] = {
+        /* g01p10a: Bidoof's room */
+        .bplFileName = "EG0110A",
+        .bpcFileName = "EG0110Ac",
+        .bmaFileName = "EG0110Am",
+        .bpaFileNames = {"EG0110A1", NULL, NULL, NULL},
+    },
 #endif
 };
