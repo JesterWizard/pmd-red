@@ -622,6 +622,10 @@ def ch3(run):
     yield from ch3_walk(d, "UP", 200, not_free)
     yield from ch3_settle(d)
     d.post("square_free")
+    # stand still a moment: the townsfolk's idle animations (ch3_npc_idle)
+    yield from d.idle(30)
+    d.post("square_idle")
+    yield from d.idle(70)
     # the square's east edge: "The Kecleon Market isn't over this way."
     yield from ch3_walk(d, "RIGHT", 400, not_free)
     yield from ch3_settle(d)

@@ -144,7 +144,7 @@ end
 
 script g0_stand   # UM02's actors stand where they are (no wandering)
     DEBUGINFO line=146
-    SELECT_ANIMATION 2
+    SELECT_ANIMATION 4   # EoS's idle loop (group 7); 2 is a still pose
     HALT
 end
 

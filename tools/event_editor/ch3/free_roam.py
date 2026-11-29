@@ -346,7 +346,11 @@ class Talk:
             kind = E.ACTORS.get(npc, (None, f"SKY_LIVES_{npc}"))[1]
             out.append(f"    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id={kind}   # the shopkeeper behind the counter")
         elif npc:
-            out += ["    SELECT_ANIMATION 2", "    UPDATE_NAME kind=ACTOR_SELF who=TALK_A id=0x0"]
+            # A talk script runs for the player, so ACTOR_SELF would name the
+            # hero: bind the speaker by the NPC's kind (as Red's NPCs answer
+            # with LIVES_REPLY_NORMAL in their own script).
+            kind = E.ACTORS.get(npc, (None, f"SKY_LIVES_{npc}"))[1]
+            out.append(f"    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id={kind}")
         out.append("    WAIT 1")
         if (level, name) == ("G01P07A", "enter04"):
             # the beds save (EoS sets $SCENARIO_MAIN_BIT_FLAG[7]): Continue comes back to the bed
@@ -637,13 +641,13 @@ end
 
 script ch3_stand   # EoS's townsfolk stand where they are (EoS lets some wander: CORO_MOVE_TYPE1)
     DEBUGINFO
-    SELECT_ANIMATION 2
+    SELECT_ANIMATION 4   # EoS's idle loop (group 7), as EoS's townsfolk; 2 is a still pose
     HALT
 end
 
 script ch3_stand_front   # a shopkeeper in a doorway: drawn over the map's front layer
     DEBUGINFO
-    SELECT_ANIMATION 2
+    SELECT_ANIMATION 4   # EoS's idle loop (group 7)
     SET_OBJ_FLAGS 0x80000
     HALT
 end

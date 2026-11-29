@@ -98,6 +98,27 @@ def ch3_town_scenes(t):
     return msg
 
 
+@check("ch3", "Free roam: the townsfolk play their idle animation from the start (EoS), "
+              "not only once spoken to")
+def ch3_npc_idle(t):
+    import struct
+    f = yield from t.wait_event("square_idle")
+    base = f.u32(t.game.syms["gGroundLives"])
+    still, idle = [], 0
+    for i in range(24):
+        e = f.read(base + i * 0x1F4, 0x1F4)
+        idn, kind, _, _, species = struct.unpack_from("<hhhhh", e, 0)
+        if idn == -1 or kind < 150:   # the team and Red's kinds; the sky townsfolk are 150+
+            continue
+        anim = struct.unpack_from("<h", e, 0x168)[0]   # the animation playing (low byte the group)
+        if anim & 0xF00 == 0x800:
+            idle += 1
+        else:
+            still.append(f"kind {kind} (species {species}) {anim:#x}")
+    expect(idle and not still, f"townsfolk on a still frame: {still}")
+    return f"{idle} townsfolk in their idle loop"
+
+
 @check("ch3", "Free roam: the square's east edge turns the team back (m03a0201: the Kecleon Market first)")
 def ch3_detour(t):
     yield from t.wait_event("square_free")
@@ -154,7 +175,11 @@ def ch3_outlaw(t):
     f = yield from t.wait_event("guild_b1f")
     where = t.run.data.get("guild_b1f")
     expect(where == "MAP_SKY_GUILD_B1F_CH3", f"walked to {where}, expected the guild's B1F")
-    yield from t.wait_event("bidoof_talk")
+    f = yield from t.wait_event("bidoof_talk")
+    # his free-roam talk shows his face (a talk script runs for the player:
+    # ACTOR_SELF showed the hero's); the picture is the evidence
+    f = yield from t.wait(lambda f: "exploring" in f.text or "Huh?" in f.text, "Bidoof's question")
+    t.snap(f, "bidoof")
     msg = yield from maps_in_order(t, OUTLAW_MAPS, lambda f: t.game.in_dungeon(f))
     f = yield from t.wait(lambda f: t.game.in_dungeon(f) and t.game.dungeon_location(f) == (DUNGEON_ID, 1),
                           "Mt. Bristle 1F")
@@ -252,3 +277,4 @@ def ch3_faint_path(t):
     f = yield from t.wait_event("faint_b2f_free")
     expect(t.run.data.get("faint_b2f_free") == "MAP_SKY_GUILD_B2F_CH3", f"free roam on {t.run.data.get('faint_b2f_free')}")
     return f"m03a0701, save, Continue to the crew room, m03a0702, free roam on B2F at frame {f.n}"
+
