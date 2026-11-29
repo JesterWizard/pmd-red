@@ -341,3 +341,16 @@ def ch3_job_boards(t):
         t.snap(f, name)
         expect(answered, f"{name}: no answer (legs {t.run.data.get('board_legs')})")
     return "both boards answer"
+
+
+@check("bristle", "Pictures of the night (m03a1302 to m03a1314) every 20 frames, for comparing with EoS")
+def ch3_night_pictures(t):
+    yield from t.wait_event("left_peak")
+    f = yield from t.wait(lambda f: on_map(t, f, "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH3"), "m03a1302")
+    n = 0
+    while not demo_end(t, f) and "save your adventure" not in f.text:
+        if f.n % 20 == 0:
+            t.snap(f, f"{n:04d}_{(t.game.map_name(f) or '')[8:]}")
+            n += 1
+        f = yield from t.next("the night")
+    return f"{n} pictures"

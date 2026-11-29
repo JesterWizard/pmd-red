@@ -291,7 +291,9 @@ static void DrawRain(void)
             SpriteSetSize(&sprite, 3);    /* 64x64 */
             SpriteSetObjMode(&sprite, 1); /* semi-transparent */
             SpriteSetPalNum(&sprite, BUBBLE_OBJ_PAL);
-            SpriteSetPriority(&sprite, 1);
+            /* under the dialogue box's layers (BG0 text, BG1 frame at priority
+             * 1), over the map: EoS's rain does not fall on its text boxes */
+            SpriteSetPriority(&sprite, 2);
             SpriteSetX(&sprite, x & 0x1FF);
             SpriteSetY(&sprite, y & 0xFF);
             SpriteSetTileNum(&sprite, BUBBLE_TILE_NUM + ((c + r) % RAIN_SHEETS) * RAIN_SHEET_TILES);
