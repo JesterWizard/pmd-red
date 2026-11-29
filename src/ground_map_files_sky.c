@@ -181,3 +181,16 @@ const u8 gFileEV0208A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0208A.bpl");
 const u8 gFileEV0208Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0208Ac.bpc");
 const u8 gFileEV0208Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0208Am.bma.lz");
 #endif
+
+/* Sharpedo Bluff (h01p99a): converted at build time from your own EoS ROM,
+ * baserom.nds (Makefile, SKY_EOS_ASSETS; not in git). Without it the map
+ * shows Treasure Town's west half. */
+#ifdef SKY_EOS_ASSETS
+const u8 gFileEH0199A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0199A.bpl");
+const u8 gFileEH0199Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0199Ac.bpc");
+const u8 gFileEH0199Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EH0199Am.bma.lz");
+#else
+extern const u8 gFileEH0199A[] __attribute__((alias("gFileET0102A")));
+extern const u8 gFileEH0199Ac[] __attribute__((alias("gFileET0102Ac")));
+extern const u8 gFileEH0199Am[] __attribute__((alias("gFileET0102Am")));
+#endif

@@ -119,6 +119,24 @@ def ch3_npc_idle(t):
     return f"{idle} townsfolk in their idle loop"
 
 
+@check("ch3", "Sharpedo Bluff (EoS H01P99A): town west's left exit leads there, and its right exit back")
+def ch3_sharpedo(t):
+    f = yield from t.wait_event("sharpedo")
+    where = t.run.data.get("sharpedo")
+    expect(where == "MAP_SKY_SHARPEDO_BLUFF", f"walked to {where}, expected Sharpedo Bluff")
+    for _ in range(20):
+        f = yield from t.next("Sharpedo Bluff")
+    t.snap(f, "bluff")
+    cx, cy = t.game.camera_view(f)
+    team = [(k, x * 8 - cx, y * 8 - cy) for k, _, (x, y) in t.game.lives_positions(f) if k in (1, 7)]
+    expect(len(team) == 2 and all(0 <= x < 240 and 0 <= y < 160 for _, x, y in team),
+           f"the team at Sharpedo Bluff: {team}")
+    f = yield from t.wait_event("sharpedo_back")
+    back = t.run.data.get("sharpedo_back")
+    expect(back == "MAP_SKY_TREASURE_TOWN_WEST", f"came back to {back}")
+    return f"there and back; team on screen {team}"
+
+
 @check("ch3", "Free roam: the square's east edge turns the team back (m03a0201: the Kecleon Market first)")
 def ch3_detour(t):
     yield from t.wait_event("square_free")

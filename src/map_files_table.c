@@ -1757,5 +1757,13 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EV0208Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_SHARPEDO_BLUFF] = {
+        /* h01p99a (streamed: BPA frame 0 baked; the BPL keeps the sea's
+         * palette animation) */
+        .bplFileName = "EH0199A",
+        .bpcFileName = "EH0199Ac",
+        .bmaFileName = "EH0199Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

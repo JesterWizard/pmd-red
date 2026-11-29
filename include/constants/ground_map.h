@@ -288,6 +288,7 @@ enum GroundMapID
     MAP_SKY_GUILD_CREW_ROOM_CH3,
     MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH3,
     MAP_SKY_BEACH_DAY_CH3,
+    MAP_SKY_SHARPEDO_BLUFF,      /* EoS H01P99A (from your EoS ROM at build time) */
 #endif
     MAP_COUNT,
 };

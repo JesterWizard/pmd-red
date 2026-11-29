@@ -193,10 +193,10 @@ script g8_square_dojo control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS T01P01A 
     JUMP_SCRIPT END_TALK
 end
 
-script g9_west_sharpedo control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS T01P02A enter02: Sharpedo Bluff
+script g9_west_sharpedo control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS T01P02A enter02: Sharpedo Bluff (H01P99A)
     DEBUGINFO line=182
-    MSG_INSTANT text="{CENTER_ALIGN}Sharpedo Bluff is not in this demo."
-    JUMP_SCRIPT END_TALK
+    SKY_GOTO_MAP MAP_SKY_SHARPEDO_BLUFF 1
+    HALT
 end
 
 script g12_crew_exit control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS G01P07A enter01
@@ -225,6 +225,7 @@ script g0_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # every chapter
     COND_EQUAL MAP_SKY_GUILD_WIGGLYTUFF_CH3 9
     COND_EQUAL MAP_SKY_GUILD_MESS_HALL_CH3 10
     COND_EQUAL MAP_SKY_GUILD_CREW_ROOM_CH3 11
+    COND_EQUAL MAP_SKY_SHARPEDO_BLUFF 12
     JUMP_STATION 8 0   # (Treasure Town)
   LABEL 0
     JUMP_STATION 1 0   # b2f
@@ -250,6 +251,8 @@ script g0_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # every chapter
     JUMP_STATION 11 0   # mess
   LABEL 11
     JUMP_STATION 12 0   # crew
+  LABEL 12
+    JUMP_STATION 13 0   # sharpedo
 end
 
 script g1_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_B1F_CH3 (entry 2)
@@ -2583,10 +2586,48 @@ end
 
 
 
-script g13_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # placeholder (made by hand)
-    DEBUGINFO line=2612
-    SELECT_MAP SKY_GUILD_B2F
-    JUMP_SCRIPT COMMON_ENTER
+script g13_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_TREASURE_TOWN_WEST (entry 2)
+    DEBUGINFO
+    SKY_AMBIENCE_FADEOUT frames=30
+    SKY_GOTO_MAP MAP_SKY_TREASURE_TOWN_WEST 2
+    HALT
+end
+
+script g13_sign_enter12   # EoS H01P99A enter12: the sign on the ledge
+    DEBUGINFO
+    WAIT 1
+    MSG_INSTANT text="{CENTER_ALIGN}\n{CENTER_ALIGN}Treasure Town →"   # EoS message_Notice
+    JUMP_SCRIPT END_TALK
+end
+
+actors g13_s10_lives
+    actor kind=0 facing=WEST x=55 y=24.5 script=ch3_hero   # entry 1 (from Treasure Town)
+    actor kind=4 facing=WEST x=59 y=24.5 script=ch3_partner
+end
+
+objects g13_s1_objs
+    object kind=15 w=3 h=1 x=52.5 y=20.5 script2=g13_sign_enter12   # EoS H01P99A enter12
+end
+
+```c
+/* EoS H01P99A enter.sse: the way back to town (the cave's door, enter02,
+ * does nothing before scenario (21, 0)) */
+static const struct GroundEventData s_gs181_g13_s0_evts[] = {
+    { 2, 16, 0, 0, { 61, 17, 0, 0 }, &s_gs181_g13_exit0_sref },
+};
+```
+
+script g13_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Sharpedo Bluff (EoS H01P99A, station UM03: no chapter-3 scene)
+    DEBUGINFO
+    SELECT_MAP SKY_SHARPEDO_BLUFF
+    UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
+    SELECT_LIVES group=-1 sector=10
+    SELECT_ENTITIES group=-1 sector=1
+    SELECT_EVENTS -1 0   # the way back
+    BGM_FADEOUT 60   # EoS: no music here, the sea (bgm_PlayFadeIn(BGM_OCEAN1))
+    SKY_AMBIENCE song=SKY_OCEAN frames=60
+    FADE_IN wait=FALSE frames=-1
+    RET
 end
 
 script g14_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # placeholder (made by hand)
@@ -9373,7 +9414,17 @@ sectors g12
 end
 
 sectors g13
-    sector station=13
+    sector events=g13_s0_evts station=13
+    sector objects=g13_s1_objs
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector actors=g13_s10_lives
 end
 
 sectors g14

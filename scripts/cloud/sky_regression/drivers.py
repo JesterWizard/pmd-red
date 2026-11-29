@@ -633,6 +633,13 @@ def ch3(run):
     # west to Kecleon Market: talk to the green brother (his shop), then B out
     yield from ch3_goto(d, None, 26.5)
     yield from ch3_through(d, -2, None)
+    # Sharpedo Bluff and back (town west's left exit; ch3_sharpedo)
+    yield from ch3_through(d, -2, None)
+    d.post("sharpedo", game.map_name(d.f))
+    yield from d.idle(30)
+    yield from ch3_through(d, 64, None)
+    d.post("sharpedo_back", game.map_name(d.f))
+    yield from ch3_goto(d, None, 26.5)
     yield from ch3_goto(d, 41.5, None)
     yield from ch3_goto(d, None, 21.5)
     yield from d.hold("UP", 3)
