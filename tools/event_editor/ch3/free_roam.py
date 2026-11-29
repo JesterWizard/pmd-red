@@ -656,8 +656,12 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     DEBUGINFO
     JUMPIF_SCENE_LT SCENARIO_MAIN 4 5 0
     # from (4, 5) (EoS: its world map, "Where would you like to go?"): Mt. Bristle
+    # and the dungeons already explored. Their exits (GETOUT_M01E01A / 02A) go
+    # through EVENT_DIVIDE outside their own chapter: back to this free roam.
     ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
     CHOICE label=1 text="Mt. Bristle"
+    CHOICE label=3 text="Drenched Bluff"
+    CHOICE label=4 text="Beach Cave"
     CHOICE label=2 text="Cancel"
     JUMP_LABEL 2
   LABEL 1
@@ -665,6 +669,17 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     BGM_FADEOUT 60
     CMD_UNK_AF RESCUE_DUNGEON_MT_STEEL TRUE
     NEXT_DUNGEON frames=30 dungeon=MT_STEEL   # EoS main_EnterDungeon(4) (Mt. Bristle: Red's Mt. Steel run)
+    HALT
+  LABEL 3
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 60
+    CMD_UNK_AF RESCUE_DUNGEON_THUNDERWAVE_CAVE TRUE
+    NEXT_DUNGEON frames=30 dungeon=THUNDERWAVE_CAVE   # EoS main_EnterDungeon(3) (Drenched Bluff: Red's Thunderwave Cave)
+    HALT
+  LABEL 4
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 60
+    NEXT_DUNGEON frames=30 dungeon=TINY_WOODS   # EoS main_EnterDungeon(1) (Beach Cave: Red's Tiny Woods)
     HALT
   LABEL 2
     TEXTBOX_CLEAR
