@@ -89,6 +89,8 @@ static EWRAM_INIT u8 sBubbleCount = 0;
 static EWRAM_DATA u8 sEmitterTimer[4] = {0};
 static EWRAM_INIT bool8 sBlendSaved = FALSE;
 static EWRAM_INIT u16 sSavedBldCnt = 0;
+/* SKY_DIM: BLDY level for the map and sprites under the rain (0: none) */
+static EWRAM_INIT u8 sSkyDim = 0;
 static EWRAM_INIT u16 sSavedBldAlpha = 0;
 static EWRAM_INIT s16 sSavedWinAlpha = 0;
 static EWRAM_INIT s32 sRainX = 0;   /* rain field offset, 24.8, mod RAIN_PERIOD */
@@ -207,9 +209,23 @@ static void LoadBubblePalette(bool8 fade, s32 brightness)
     }
 }
 
+void SkyBubbles_SetDim(s32 level)
+{
+    if (level < 0)
+        level = 0;
+    if (level > 16)
+        level = 16;
+    sSkyDim = level;
+    if (level == 0)
+        REG_BLDY = 0;
+}
+
 void SkyBubbles_Start(s32 mode)
 {
     s32 i;
+
+    if (mode == 0)
+        SkyBubbles_SetDim(0);   /* the level's effects end together */
 
     if (sBlendSaved) {
         gBldCnt = sSavedBldCnt;
@@ -264,6 +280,16 @@ static void DrawRain(void)
      * the semi-transparent OBJs blend (no BG is a first target, or the waves
      * would blend into the sky), and ToggleWindowBgBuffer reloads BLDALPHA
      * from gUnknown_2026E4E every frame, so the weights go there too. */
+    if (sSkyDim != 0) {
+        /* EoS's screen_FadeChange(.., 192): the map, sprites and backdrop
+         * darkened (brightness decrease), not the text layers; the
+         * semi-transparent rain still blends (OBJ semi-transparency
+         * overrides the effect) */
+        gBldCnt = (gBldCnt & ~(BLDCNT_TGT1_ALL | BLDCNT_EFFECT_MASK)) | (3 << 6)
+                | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 | BLDCNT_TGT1_OBJ | BLDCNT_TGT1_BD | RAIN_BLEND_TARGETS;
+        REG_BLDY = sSkyDim;
+    }
+    else
     gBldCnt = (gBldCnt & ~(BLDCNT_TGT1_ALL | BLDCNT_EFFECT_MASK)) | BLDCNT_EFFECT_BLEND | RAIN_BLEND_TARGETS;
     gBldAlpha = RAIN_BLEND;
     gUnknown_2026E4E = (RAIN_EVA << 8) | RAIN_EVB;

@@ -326,6 +326,8 @@ enum {
 void SkyBubbles_Start(s32 mode);
 bool8 SkyBubbles_Active(void);
 void SkyBubbles_SetBrightness(s32 brightness);
+/* SKY_DIM: darken the map and sprites under the rain by level/16 (0: off) */
+void SkyBubbles_SetDim(s32 level);
 void SkyBubbles_Draw(void);
 
 /* Lightning over the stormy sea (src/sky_storm.c): SKY_STORM_BOLT in scripts. */

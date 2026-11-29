@@ -131,6 +131,7 @@ _C = [
     ("SKY_BUBBLES", [("mode", "bubbles")], "Screen", "Krabby bubbles or rain over the scene (OFF stops them)."),
     ("SKY_AMBIENCE", [("song", "music"), ("frames", "frames")], "Sound", "An ambience under the music (the waves), faded in over frames."),
     ("SKY_AMBIENCE_FADEOUT", [("frames", "frames")], "Sound", "Fade the ambience out (0: stop at once)."),
+    ("SKY_DIM", [("level", "int")], "Screen", "Darken the map and sprites under the rain by level/16 (EoS screen_FadeChange to under 256; 0: off)."),
     ("SKY_STORM_BOLT", [], "Screen", "The stormy sea's lightning, once."),
     ("SKY_MAP_PAL_RESTART", [], "Screen", "Restart the map's palette animations."),
     ("SKY_SAVE_GAME", [], "Scene", "Ask to save (the demo's end)."),

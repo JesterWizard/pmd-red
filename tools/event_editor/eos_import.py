@@ -1772,6 +1772,11 @@ class Translator:
         if self.speaker:
             self.need_name(self.speaker)
         rows.append(f"# eos: {s.src}")
+        if self.speaker:
+            # a name without a face (Red's box would show the speaker's last
+            # face): sprite id -2 hides it (ScriptSetPortraitInfo)
+            rows.append(f"PORTRAIT place=KEEP who={self.speaker} emotion=-2   # EoS message_SetActor: no face")
+            self.placed.pop(self.speaker, None)
 
     def c_message_ResetActor(self, s, a, me, rows, nxt):
         self.speaker = None

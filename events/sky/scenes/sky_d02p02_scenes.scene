@@ -8969,6 +8969,7 @@ script g62_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor: the partner's name, no face
     BGM_SWITCH SKY_TIME_GEAR_REMIX
     SKY_AMBIENCE song=SKY_STORM frames=0
     SELECT_MAP SKY_GROVYLE_RUN
@@ -8997,7 +8998,7 @@ script g62_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g62_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
-    DEBUGINFO line=9000
+    DEBUGINFO line=9001
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -9012,7 +9013,7 @@ script g62_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
 end
 
 script g62_s1_obj0_v03p11a1   # EoS object V03P11A1_204, layer 1
-    DEBUGINFO line=9015
+    DEBUGINFO line=9016
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
@@ -9030,23 +9031,26 @@ end
 # ------------------------------------------------------------------------
 
 script g63_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9033
+    DEBUGINFO line=9034
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    PORTRAIT place=KEEP who=PARTNER emotion=-2   # EoS message_SetActor: the partner's name, no face
     BGM_SWITCH SKY_TIME_GEAR_REMIX
     SKY_AMBIENCE song=SKY_STORM frames=0
     SELECT_MAP SKY_TIME_GEAR_FOREST
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
-    SKY_CAMERA_SET x=88 y=112   # EoS camera_SetMyself<performer 0>
+    SKY_CAMERA_SET x=83 y=96   # EoS camera_SetMyself<performer 0>: EoS's view centred on the GBA's 160 lines (measured in melonDS)
     WAIT 1
     AWAIT_CUE_COND 64 0   # -> GROVYLE (waits until it is ready)
     SKY_BUBBLES RAIN   # EoS SetEffect<performer 3>(EFFECT_VERY_HEAVY_RAIN, 3);
     AWAIT_CUE_COND 66 0   # -> V03P06A2_200 (waits until it is ready)
     AWAIT_CUE_COND 68 0   # -> V03P06A1_196 (waits until it is ready)
     FADE_IN wait=TRUE frames=15   # EoS screen_FadeChange(1, 15, 0, 192); (to full brightness)
+    SKY_DIM level=3   # EoS's 192/256: the day map at night (BLDY 3: EoS's measured brightness in melonDS)
     SET_PLACE_MODE 4
     AWAIT_CUE_COND 64 0   # -> GROVYLE (waits until it is ready)
+    SKY_CAMERA_MOVE dy=-16 speed=48   # (GBA) as Grovyle walks up, the view rises to show the whole Time Gear: 32 lines fewer than the DS
     AWAIT_CUE 65   # <- GROVYLE done
     ALERT_CUE 64   # -> GROVYLE
     WAIT 60
@@ -9059,6 +9063,7 @@ script g63_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 3
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
     FADE_IN wait=TRUE frames=0   # EoS screen_FadeChange(1, 0, 0, 192); (to full brightness)
+    SKY_DIM level=3   # EoS's 192/256: the day map at night (BLDY 3: EoS's measured brightness in melonDS)
     WAIT 60
     # eos: message_SetActor(ACTOR_ATTENDANT1);
     MSG_NPC who=PARTNER text=" But my guess is that if a Time\nGear is removed from a region..."
@@ -9077,6 +9082,7 @@ script g63_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 3
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
     FADE_IN wait=TRUE frames=0   # EoS screen_FadeChange(1, 0, 0, 192); (to full brightness)
+    SKY_DIM level=3   # EoS's 192/256: the day map at night (BLDY 3: EoS's measured brightness in melonDS)
     WAIT 45
     MSG_NPC who=PARTNER text=" That's why everyone makes sure\nnever to disturb the Time Gears."
     MSG_NPC who=PARTNER text=" Everyone has long been certain\nthat some kind of disaster would strike."
@@ -9088,7 +9094,7 @@ script g63_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g63_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
-    DEBUGINFO line=9091
+    DEBUGINFO line=9097
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -9110,7 +9116,7 @@ script g63_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
 end
 
 script g63_s0_obj0_v03p06a2   # EoS object V03P06A2_200, layer 0
-    DEBUGINFO line=9113
+    DEBUGINFO line=9119
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
     # eos: SetAnimation(3) (held on its first frame: the GBA's default state)
@@ -9118,7 +9124,7 @@ script g63_s0_obj0_v03p06a2   # EoS object V03P06A2_200, layer 0
 end
 
 script g63_s0_obj1_v03p06a1   # EoS object V03P06A1_196, layer 0
-    DEBUGINFO line=9121
+    DEBUGINFO line=9127
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
     # eos: SetAnimation(3) (held on its first frame: the GBA's default state)
@@ -9139,7 +9145,7 @@ end
 # ------------------------------------------------------------------------
 
 script g64_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9142
+    DEBUGINFO line=9148
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     BGM_SWITCH SKY_TIME_GEAR_REMIX
@@ -9195,7 +9201,7 @@ end
 # ------------------------------------------------------------------------
 
 script g65_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9198
+    DEBUGINFO line=9204
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -9218,14 +9224,14 @@ script g65_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g65_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=9221
+    DEBUGINFO line=9227
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g65_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=9228
+    DEBUGINFO line=9234
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -9242,7 +9248,7 @@ end
 # ------------------------------------------------------------------------
 
 script g66_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9245
+    DEBUGINFO line=9251
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -9262,7 +9268,7 @@ script g66_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g66_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=9265
+    DEBUGINFO line=9271
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -9271,7 +9277,7 @@ script g66_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g66_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=9274
+    DEBUGINFO line=9280
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision

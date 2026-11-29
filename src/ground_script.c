@@ -4333,6 +4333,9 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
             /* SKY_AMBIENCE_VOLUME(frames, volume): EoS bgm2_ChangeVolume */
             SkyAmbience_SetVolume((u16)r2, (u16)r3);
             return 0;
+        case 0x7A:
+            SkyBubbles_SetDim((s16)r2);
+            return 0;
 #endif
         case 0x4B: {
             static const u8 sTrieloName[] = _("Trielo");
