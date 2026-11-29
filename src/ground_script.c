@@ -4319,11 +4319,13 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
             GroundMap_SkyBackEffect((s32)r2);
             return 0;
         case 0x78: {
-            /* SKY_BACK_SCROLL(dx, dy): EoS back_SetBackScrollSpeed, in 1/256 px
-             * per frame; the map scroll speed (special 0x36) is in 1/8 px */
+            /* SKY_BACK_SCROLL(dx, dy): EoS back_SetBackScrollSpeed's value in
+             * 1/256 units. Measured in melonDS (m03a1310, -12.0): EoS's picture
+             * moves 0.5 px a frame (2 px every 4 frames), so one unit is 1/24 px
+             * a frame. The map scroll speed (special 0x36) is in 1/8 px. */
             PixelPos speed;
-            speed.x = (s32)r2 / 32;
-            speed.y = (s32)r3 / 32;
+            speed.x = (s32)r2 / 768;
+            speed.y = (s32)r3 / 768;
             sub_80A56F0(&speed);
             return 0;
         }

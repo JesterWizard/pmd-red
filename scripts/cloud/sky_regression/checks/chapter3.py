@@ -354,3 +354,15 @@ def ch3_night_pictures(t):
             n += 1
         f = yield from t.next("the night")
     return f"{n} pictures"
+
+
+@check("bristle", "Pictures of the dream's forest run (m03a1310), every frame, for comparing with EoS")
+def ch3_forest_frames(t):
+    yield from t.wait_event("left_peak")
+    f = yield from t.wait(lambda f: on_map(t, f, "MAP_SKY_GROVYLE_RUN"), "v03p11a")
+    for _ in range(40):
+        f = yield from t.next("the forest")
+    for k in range(90):
+        t.snap(f, f"{k:03d}")
+        f = yield from t.next("the forest")
+    return "90 frames"

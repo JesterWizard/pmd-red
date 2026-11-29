@@ -1492,7 +1492,9 @@ void sub_80A59DC(void)
                 pixPos2 = (PixelPos) { pixPos.x + gGroundMapAction->unkF8.x, pixPos.y };
                 sub_80A4580(gGroundMapDungeon_3001B70, 0, &pixPos2);
                 SetCameraPositionForLayer(gGroundMapDungeon_3001B70, 0, &pixPos2);
-                SetCameraPositionForLayer(gGroundMapDungeon_3001B70, 1, &pixPos);
+                /* EoS scrolls the whole picture: both layers move together (the
+                 * upper layer's trees and flowers too), as on the DS */
+                SetCameraPositionForLayer(gGroundMapDungeon_3001B70, 1, &pixPos2);
                 break;
             }
 #endif
