@@ -33,31 +33,37 @@ LEVELS = 15
 
 
 def burst_quarter(size: int = 64) -> list[list[float]]:
-    """The core's glow and the rays, 0..1, texel (x, y) at (x + .5, y + .5)."""
+    """The burst as EoS's looks (melonDS captures): a core wider than it is
+    tall, ray wedges that widen outward over a grey haze; 0..1, texel (x, y)
+    at (x + .5, y + .5) from the centre."""
     rnd = random.Random(621)
-    rays = [(0.0, size, 1.0), (math.pi / 2, size * 0.9, 0.9)]   # the axes
-    for _ in range(30):
-        a = rnd.uniform(0.06, math.pi / 2 - 0.06)
-        rays.append((a, rnd.uniform(0.45, 1.0) * size, rnd.uniform(0.6, 1.0)))
+    rays = [(0.0, size * 1.1, 1.0), (math.pi / 2, size * 1.0, 0.95)]   # the axes
+    for _ in range(28):
+        a = rnd.uniform(0.05, math.pi / 2 - 0.05)
+        rays.append((a, rnd.uniform(0.7, 1.05) * size, rnd.uniform(0.85, 1.0)))
     img = [[0.0] * size for _ in range(size)]
     for y in range(size):
         for x in range(size):
             px, py = x + 0.5, y + 0.5
             r = math.hypot(px, py)
-            # a white core, soft to about 0.8 of the radius
-            core = 1.0 if r < 16 else max(0.0, 1.0 - (r - 16) / 36) ** 1.4
-            v = core
+            # the core: a rounded diamond, 15 px across, 11 up, in a soft glow
+            e = (px / 15) ** 1.3 + (py / 11) ** 1.3
+            core = 1.0 if e <= 1 else max(0.0, 1.0 - (e - 1) / 2.2) ** 1.8
+            haze = 0.3 * max(0.0, 1.0 - r / (size * 1.05)) ** 2
+            halo = max(0.0, 1.0 - r / 42) ** 0.9             # the soft white round the core
+            v = max(core, halo)
             for a, length, k in rays:
                 along = px * math.cos(a) + py * math.sin(a)
                 if along <= 0 or along > length:
                     continue
                 off = abs(-px * math.sin(a) + py * math.cos(a))
-                width = 0.6 + 0.5 * (1 - along / length)   # thinner at the tip
-                if off >= width + 0.7:
+                width = 0.15 + along * 0.006        # a wedge: wider outward
+                if off >= width + 0.8:
                     continue
-                aa = min(1.0, (width + 0.7 - off) / 0.7)
-                v = max(v, k * aa * (1 - (along / length) ** 3) ** 0.4)
-            img[y][x] = min(1.0, v)
+                aa = min(1.0, (width + 0.8 - off) / 0.8)
+                v = max(v, k * aa * (1 - along / length) ** 0.6)
+            # EoS's glow is near white where this is mid grey (not the haze)
+            img[y][x] = max(min(1.0, v) ** 0.6, haze)
     return img
 
 
@@ -94,10 +100,11 @@ def streak_head(wid: int = 64, hgt: int = 32) -> list[list[float]]:
                 if along <= 0 or along > length:
                     continue
                 off = abs(-dx * math.sin(a) + dy * math.cos(a))
-                if off >= 1.3:
+                width = 0.6 + along * 0.012
+                if off >= width + 0.6:
                     continue
-                aa = min(1.0, (1.3 - off) / 0.7)
-                v = max(v, aa * (1 - along / length) ** 0.6)
+                aa = min(1.0, (width + 0.6 - off) / 0.6)
+                v = max(v, aa * (1 - along / length) ** 0.45)
             img[y][x] = v
     return img
 

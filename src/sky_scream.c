@@ -65,18 +65,18 @@ static const u16 sScreamPal[] = INCBIN_U16("graphics/custom/sky_scream/scream.gb
  * screen; the sparkle 40, 54, 66 px tall. */
 #define OPEN_SPARKLE_START 29
 #define OPEN_BURST_START 39
-#define OPEN_WHITE 55          /* the flash to white starts (4 frames: EoS's
-                                * burst floods the screen as it grows) */
+#define OPEN_WHITE 57          /* the flash to white (2 frames): EoS's burst
+                                * covers the screen, then white */
 #define OPEN_END 60
 static const u16 sOpenSparkle[] = { 154, 205, 205, 256, 256, 205, 154, 154 };
 static const u16 sOpenBurst[] = {
-    40, 40, 40, 40, 40, 40, 56, 56, 70, 70, 70, 70, 156, 156, 260, 260, 384, 384, 511, 511,
+    64, 64, 64, 64, 64, 64, 80, 80, 96, 96, 96, 96, 156, 156, 260, 260, 384, 384, 511, 511,
 };
 
 /* Out of the vision: the burst back (step by step), then the sparkle */
 #define CLOSE_SPARKLE_START 14
 #define CLOSE_END 24
-static const u16 sCloseBurst[] = { 511, 511, 384, 384, 256, 256, 156, 156, 70, 70, 56, 56, 40, 40 };
+static const u16 sCloseBurst[] = { 511, 511, 384, 384, 256, 256, 156, 156, 96, 96, 80, 80, 64, 64 };
 static const u16 sCloseSparkle[] = { 64, 64, 154, 154, 205, 205, 205, 154, 154, 64 };
 
 static EWRAM_INIT u8 sScreamMode = 0;   /* 0 off, 1 into a vision, 2 out of one */
@@ -231,7 +231,7 @@ static void DrawOpen(s32 t)
     if (t >= OPEN_BURST_START && t < OPEN_BURST_START + (s32)ARRAY_COUNT(sOpenBurst))
         AddQuarters(BURST_TILE, 3, 64, sOpenBurst[t - OPEN_BURST_START]);
     if (t == OPEN_WHITE)
-        sub_8099AFC(PALUTIL_KIND_01, 4, sWhite); /* to white, as FLASH_TO */
+        sub_8099AFC(PALUTIL_KIND_01, 2, sWhite); /* to white, as FLASH_TO */
 }
 
 static void DrawClose(s32 t)
