@@ -78,6 +78,14 @@ SKY_EXTRA_EMOTIONS: list[tuple[int, str]] = [
     (17, "Stunned"),  # chapter 3: Chatot (G01P04A free roam)
     (18, "Special2"),  # EoS FACE_SPECIAL2: Wigglytuff (G01P05A um03 talk)
 ]
+# EoS faces extracted at build time from your own EoS ROM (baserom.nds:
+# tools/make_sky_gen4_portraits.py --extra-only, run by make). Not in git: the
+# generated C always lists them, under #ifdef SKY_EOS_ASSETS (make defines it
+# when baserom.nds is there), so this file does not change with or without them.
+LOCAL_EOS_FACES: dict[str, list[str]] = {
+    "kecleon": ["Crying"],      # the purple brother's Normal (slot 6)
+    "wigglytuff": ["Special2"],  # EoS FACE_SPECIAL2 (18)
+}
 SKY_EMOTION_NAMES = [name for name, _ in EMOTIONS] + [name for _, name in SKY_EXTRA_EMOTIONS]
 
 
@@ -458,17 +466,29 @@ def generate_c(species_emotions: dict[str, list[str]],
             {e for e in slots if e is not None},
             key=lambda e: emotions.index(e) if e in emotions else 99,
         )
+        local = LOCAL_EOS_FACES.get(folder, []) if prefix else []
         for emo in used:
             label = f"s{camel_name}{emo}"
             base = f"{base_dir}/{folder}/{emo}"
+            if emo in local:
+                lines.append("#ifdef SKY_EOS_ASSETS")
             lines.append(f"static const u8 {label}Pal[] = INCBIN_U8(\"{base}.pal\");")
             lines.append(f"static const u8 {label}Gfx[] = INCBIN_U8(\"{base}.at4px\");")
+            if emo in local:
+                lines.append("#endif")
         lines.append("")
         gfx_type = "PortraitGfxSky" if len(slots) > len(EMOTIONS) else "PortraitGfx"
         lines.append(f"static const {gfx_type} s{camel_name}Portraits = {{")
         lines.append("    .sprites = {")
         for game_name in slots:
-            if game_name is not None:
+            if game_name is not None and game_name in local:
+                lab = f"s{camel_name}{game_name}"
+                lines.append("#ifdef SKY_EOS_ASSETS")
+                lines.append(f"        {{ (const RGB_Struct *){lab}Pal, {lab}Gfx }},")
+                lines.append("#else")
+                lines.append("        { NULL, NULL },")
+                lines.append("#endif")
+            elif game_name is not None:
                 lab = f"s{camel_name}{game_name}"
                 lines.append(
                     f"        {{ (const RGB_Struct *){lab}Pal, {lab}Gfx }},"
@@ -496,16 +516,28 @@ def generate_c(species_emotions: dict[str, list[str]],
         cond_close(cond)
     lines.append("};")
     lines.append("")
+    lines.append("#ifdef SKY_EOS_ASSETS")
+    lines.append("#define SKY_EOS_ASSET_BITS(m) | (m)")
+    lines.append("#else")
+    lines.append("#define SKY_EOS_ASSET_BITS(m)")
+    lines.append("#endif")
     lines.append("const CustomPortraitMask gCustomPortraitMasks[CUSTOM_PORTRAIT_COUNT] = {")
     for cond, sid, folder, emotions, _dir, prefix in present:
         slots = (sky_slots(emotions) if prefix or cond == "sky"
                  else slot_layout_for(folder, emotions))
-        mask = 0
+        mask = local_mask = 0
+        local = LOCAL_EOS_FACES.get(folder, []) if prefix else []
         for i, game_name in enumerate(slots):
             if game_name is not None:
-                mask |= 1 << i
+                if game_name in local:
+                    local_mask |= 1 << i
+                else:
+                    mask |= 1 << i
         cond_open(cond)
-        lines.append(f"    0x{mask:04X}, /* {folder} */")
+        if local_mask:
+            lines.append(f"    0x{mask:04X} SKY_EOS_ASSET_BITS(0x{local_mask:04X}), /* {folder} */")
+        else:
+            lines.append(f"    0x{mask:04X}, /* {folder} */")
         cond_close(cond)
     lines.append("};")
     lines.append("")
@@ -605,8 +637,12 @@ def main() -> int:
     sky_red_emotions: dict[str, list[str]] = {}
     if SKY_RED_DIR.exists():
         for folder_dir in sorted(p for p in SKY_RED_DIR.iterdir() if p.is_dir()):
-            emos = [name for name in SKY_EMOTION_NAMES if (folder_dir / f"{name}.png").exists()]
+            local = LOCAL_EOS_FACES.get(folder_dir.name, [])
+            emos = [name for name in SKY_EMOTION_NAMES
+                    if (folder_dir / f"{name}.png").exists() or name in local]
             for game_name in emos:
+                if game_name in local and not (folder_dir / f"{game_name}.png").exists():
+                    continue
                 png = folder_dir / f"{game_name}.png"
                 if args.convert or not (png.with_suffix(".pal").exists()
                                         and png.with_suffix(".at4px").exists()):

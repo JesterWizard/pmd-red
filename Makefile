@@ -480,7 +480,25 @@ CUSTOM_PORTRAIT_STAMP := $(BUILD_DIR)/custom_portraits.stamp
 
 custom-portraits-convert: $(CUSTOM_PORTRAIT_STAMP)
 
-$(CUSTOM_PORTRAIT_STAMP): FORCE
+# Explorers of Sky demake: EoS text and faces taken at build time from your own
+# EoS ROM, baserom.nds (US; gitignored, like baserom.gba): the Kecleon Market and
+# Kangaskhan Storage lines and the faces in LOCAL_EOS_FACES. Without the file,
+# Red's lines and the fallback faces (documentation/Features/SkyChapter3.md).
+EOS_ROM ?= baserom.nds
+ifeq ($(GROUND_STORY_DIR),sky)
+ifneq ($(wildcard $(EOS_ROM)),)
+  CPPFLAGS += -DSKY_EOS_ASSETS=1
+  SKY_EOS_ASSET_STAMP := $(BUILD_DIR)/sky_eos_assets.stamp
+$(SKY_EOS_ASSET_STAMP): $(EOS_ROM) tools/make_sky_shop_text.py tools/make_sky_gen4_portraits.py
+	@mkdir -p $(dir $@)
+	python3 tools/make_sky_shop_text.py $(EOS_ROM)
+	python3 tools/make_sky_gen4_portraits.py $(EOS_ROM) --extra-only
+	@touch $@
+$(C_BUILDDIR)/common_strings.o: $(SKY_EOS_ASSET_STAMP)
+endif
+endif
+
+$(CUSTOM_PORTRAIT_STAMP): FORCE $(SKY_EOS_ASSET_STAMP)
 	@mkdir -p $(dir $@)
 	@python3 convert_custom_portraits.py --stamp $@ --quiet
 

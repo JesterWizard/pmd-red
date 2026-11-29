@@ -1449,6 +1449,10 @@ static const u8 sSkyWigglytuffSighPal[] = INCBIN_U8("graphics/portraits_sky/wigg
 static const u8 sSkyWigglytuffSighGfx[] = INCBIN_U8("graphics/portraits_sky/wigglytuff/Sigh.at4px");
 static const u8 sSkyWigglytuffStunnedPal[] = INCBIN_U8("graphics/portraits_sky/wigglytuff/Stunned.pal");
 static const u8 sSkyWigglytuffStunnedGfx[] = INCBIN_U8("graphics/portraits_sky/wigglytuff/Stunned.at4px");
+#ifdef SKY_EOS_ASSETS
+static const u8 sSkyWigglytuffSpecial2Pal[] = INCBIN_U8("graphics/portraits_sky/wigglytuff/Special2.pal");
+static const u8 sSkyWigglytuffSpecial2Gfx[] = INCBIN_U8("graphics/portraits_sky/wigglytuff/Special2.at4px");
+#endif
 
 static const PortraitGfxSky sSkyWigglytuffPortraits = {
     .sprites = {
@@ -1470,6 +1474,11 @@ static const PortraitGfxSky sSkyWigglytuffPortraits = {
         { NULL, NULL },
         { (const RGB_Struct *)sSkyWigglytuffSighPal, sSkyWigglytuffSighGfx },
         { (const RGB_Struct *)sSkyWigglytuffStunnedPal, sSkyWigglytuffStunnedGfx },
+#ifdef SKY_EOS_ASSETS
+        { (const RGB_Struct *)sSkyWigglytuffSpecial2Pal, sSkyWigglytuffSpecial2Gfx },
+#else
+        { NULL, NULL },
+#endif
     },
 };
 
@@ -10830,6 +10839,10 @@ static const u8 sSkyKecleonAngryPal[] = INCBIN_U8("graphics/portraits_sky/kecleo
 static const u8 sSkyKecleonAngryGfx[] = INCBIN_U8("graphics/portraits_sky/kecleon/Angry.at4px");
 static const u8 sSkyKecleonSadPal[] = INCBIN_U8("graphics/portraits_sky/kecleon/Sad.pal");
 static const u8 sSkyKecleonSadGfx[] = INCBIN_U8("graphics/portraits_sky/kecleon/Sad.at4px");
+#ifdef SKY_EOS_ASSETS
+static const u8 sSkyKecleonCryingPal[] = INCBIN_U8("graphics/portraits_sky/kecleon/Crying.pal");
+static const u8 sSkyKecleonCryingGfx[] = INCBIN_U8("graphics/portraits_sky/kecleon/Crying.at4px");
+#endif
 
 static const PortraitGfx sSkyKecleonPortraits = {
     .sprites = {
@@ -10839,7 +10852,11 @@ static const PortraitGfx sSkyKecleonPortraits = {
         { (const RGB_Struct *)sSkyKecleonAngryPal, sSkyKecleonAngryGfx },
         { NULL, NULL },
         { (const RGB_Struct *)sSkyKecleonSadPal, sSkyKecleonSadGfx },
+#ifdef SKY_EOS_ASSETS
+        { (const RGB_Struct *)sSkyKecleonCryingPal, sSkyKecleonCryingGfx },
+#else
         { NULL, NULL },
+#endif
         { NULL, NULL },
         { NULL, NULL },
         { NULL, NULL },
@@ -15740,6 +15757,11 @@ const s16 gCustomPortraitSpecies[CUSTOM_PORTRAIT_COUNT] = {
 #endif
 };
 
+#ifdef SKY_EOS_ASSETS
+#define SKY_EOS_ASSET_BITS(m) | (m)
+#else
+#define SKY_EOS_ASSET_BITS(m)
+#endif
 const CustomPortraitMask gCustomPortraitMasks[CUSTOM_PORTRAIT_COUNT] = {
 #ifndef SKY_STORY
     0x0001, /* bulbasaur */
@@ -15814,7 +15836,7 @@ const CustomPortraitMask gCustomPortraitMasks[CUSTOM_PORTRAIT_COUNT] = {
     0x0001, /* wigglytuff */
 #endif
 #ifdef SKY_STORY
-    0x311F3, /* wigglytuff */
+    0x311F3 SKY_EOS_ASSET_BITS(0x40000), /* wigglytuff */
 #endif
 #ifndef SKY_STORY
     0x0001, /* zubat */
@@ -16331,7 +16353,7 @@ const CustomPortraitMask gCustomPortraitMasks[CUSTOM_PORTRAIT_COUNT] = {
     0x0001, /* kecleon */
 #endif
 #ifdef SKY_STORY
-    0x0029, /* kecleon */
+    0x0029 SKY_EOS_ASSET_BITS(0x0040), /* kecleon */
 #endif
 #ifndef SKY_STORY
     0x0001, /* shuppet */

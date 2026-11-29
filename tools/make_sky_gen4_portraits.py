@@ -2,6 +2,7 @@
 """Export Explorers of Sky portraits (FONT/kaomado.kao) for the Gen 4 species.
 
     tools/make_sky_gen4_portraits.py EOS.nds
+    tools/make_sky_gen4_portraits.py baserom.nds --extra-only   (make, build time)
 
 Writes graphics/portraits/<species>/<Emotion>.png for every Gen 4 species in
 include/constants/sky_gen4.h, for each of Red's 13 portrait emotions EoS has.
@@ -78,6 +79,16 @@ def main() -> int:
     for i, e in enumerate(md.entries[:600]):
         if e.national_pokedex_number and e.national_pokedex_number not in by_dex:
             by_dex[e.national_pokedex_number] = i
+    if "--extra-only" in sys.argv[2:]:
+        # make's build-time step (baserom.nds): only SKY_RED_EXTRA_FACES, which
+        # are not in git (convert_custom_portraits.py LOCAL_EOS_FACES)
+        for name, faces in sorted(SKY_RED_EXTRA_FACES.items()):
+            for md_id, e, emo in faces:
+                img = kao.get((by_dex[SKY_RED_SPECIES[name]] if md_id is None else md_id) - 1, 2 * e)
+                assert img is not None, (name, md_id, e)
+                out = SKY_RED_OUT / name / f"{emo}.png"
+                img.get().convert("RGBA").save(out)
+        return 0
     first = int(re.search(r"#define SKY_FIRST_GEN4_MONSTER (\d+)", GEN4_H.read_text()).group(1))
     species = [(n, int(v)) for n, v in re.findall(r"#define MONSTER_(\w+) (\d+)", GEN4_H.read_text())]
     dexes = [d for d in range(387, 494) if d in by_dex and d != 446]  # Munchlax: Red id

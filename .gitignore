@@ -59,3 +59,6 @@ compile_commands.json
 src/data/locale/sky_shops_usa.h
 graphics/portraits_sky/kecleon/Crying.*
 graphics/portraits_sky/wigglytuff/Special2.*
+
+# Your own Explorers of Sky (US) ROM: the sky build takes EoS text and faces from it
+baserom.nds
