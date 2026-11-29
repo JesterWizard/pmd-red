@@ -482,6 +482,11 @@ def build(rom) -> str:
         for i, (x, y, w, h, lv, sc) in enumerate(m.get("signs", [])):
             sn = f"g{g}_sign_{sc}"
             out += talk.script(sn, lv, sc, None) + [""]
+            if h > 2:
+                # Red talks to an object whose centre is just ahead of the hero
+                # (sub_80AC554): a tall EoS hitbox (the guild's 5x5 boards) keeps
+                # its bottom row, so the hero can face it from below
+                y, h = y + (h - 1) / 2, 1
             objs.append(f"    object kind=15 w={w} h={h} x={x} y={y} script2={sn}   # EoS {lv} {sc}")
         for kind, x, y in m.get("objects", []):
             objs.append(f"    object kind={kind} w=2 h=1 x={x} y={y} script=g{g}_obj   # EoS enter.sse")

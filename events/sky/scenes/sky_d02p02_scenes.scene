@@ -597,7 +597,7 @@ script g2_sign_enter11   # EoS G01P03A enter11
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
   LABEL 1   # scenario (4, 4), (4, 5), (4, 6)
-    MSG_INSTANT text="{CENTER_ALIGN}Jobs on the Job Bulletin Board\n{CENTER_ALIGN}are not in this demo."   # EoS message_Menu(MENU_JOB_BOARD)
+    MSG_INSTANT text="{CENTER_ALIGN}Jobs on the Job Bulletin Board\n{CENTER_ALIGN}are not in this demo."   # EoS message_Menu(MENU_JOB_BOARD); SPECIAL_TEXT_JOB_BOARD once its list draws on streamed maps
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -624,7 +624,7 @@ script g2_sign_enter12   # EoS G01P03A enter12
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
   LABEL 1   # scenario (4, 4), (4, 5), (4, 6)
-    MSG_INSTANT text="{CENTER_ALIGN}Jobs on the Outlaw Notice Board\n{CENTER_ALIGN}are not in this demo."   # EoS message_Menu(MENU_OUTLAW_BOARD)
+    MSG_INSTANT text="{CENTER_ALIGN}Jobs on the Outlaw Notice Board\n{CENTER_ALIGN}are not in this demo."   # EoS message_Menu(MENU_OUTLAW_BOARD); SPECIAL_TEXT_OUTLAW_BOARD once its list draws on streamed maps
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -702,8 +702,8 @@ script g2_sign_enter13   # EoS G01P03A enter13
 end
 
 objects g2_s1_objs
-    object kind=15 w=5 h=5 x=31.5 y=22.5 script2=g2_sign_enter11   # EoS G01P03A enter11
-    object kind=15 w=5 h=5 x=55.5 y=22.5 script2=g2_sign_enter12   # EoS G01P03A enter12
+    object kind=15 w=5 h=1 x=31.5 y=24.5 script2=g2_sign_enter11   # EoS G01P03A enter11
+    object kind=15 w=5 h=1 x=55.5 y=24.5 script2=g2_sign_enter12   # EoS G01P03A enter12
     object kind=15 w=5 h=1 x=22.5 y=31.5 script2=g2_sign_enter13   # EoS G01P03A enter13
 end
 

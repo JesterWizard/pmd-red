@@ -242,8 +242,8 @@ static void sub_809C478(void);
 static void sub_809C4B0(void);
 #ifndef SKY_STORY
 static void sub_809C504(void);
-static void sub_809C550(void);
 #endif
+static void sub_809C550(void);
 
 void TextboxInit(void)
 {
@@ -1237,6 +1237,8 @@ static const unkStruct_3001B64_unk418 gUnknown_8116258 =
     .unkC = HelperPelipperCallback,
 };
 
+#endif
+/* the job board (EoS's guild boards in the sky build) */
 static const unkStruct_3001B64_unk418 gUnknown_8116268 =
 {
     .unk0 = 1,
@@ -1253,6 +1255,7 @@ static const unkStruct_3001B64_unk418 gUnknown_8116278 =
     .unkC = sub_802DFD8,
 };
 
+#ifndef SKY_STORY
 static const unkStruct_3001B64_unk418 gUnknown_8116288 =
 {
     .unk0 = 1,
@@ -1741,6 +1744,7 @@ static bool8 sub_809B648(void)
             }
             sTextbox->unk418 = &gUnknown_8116258;
             return 1;
+#endif /* the job boards: EoS's guild boards use them in the sky build */
           case SPECIAL_TEXT_BULLETIN_BOARD_JOBS:
             PlayMenuSoundEffect(MENU_SFX_INFO);
             SetPelipperBoardMode(PELIPPER_BOARD_MODE_ALL);
@@ -1748,9 +1752,17 @@ static bool8 sub_809B648(void)
             sTextbox->unk418 = &gUnknown_8116268;
             return 1;
           case SPECIAL_TEXT_OUTLAW_BOARD:
-            /* Unused outdoors; kept for scripts that want Wanted-only. */
+            /* Wanted-only: EoS's Outlaw Notice Board (guild B1F) */
             PlayMenuSoundEffect(MENU_SFX_INFO);
             SetPelipperBoardMode(PELIPPER_BOARD_MODE_OUTLAW);
+            SetPelipperBoardDirectToJobs(TRUE);
+            sTextbox->unk418 = &gUnknown_8116268;
+            return 1;
+          case SPECIAL_TEXT_JOB_BOARD:
+            /* EoS's Job Bulletin Board (guild B1F): the usual jobs only; the
+             * Outlaw Notice Board next to it is SPECIAL_TEXT_OUTLAW_BOARD */
+            PlayMenuSoundEffect(MENU_SFX_INFO);
+            SetPelipperBoardMode(PELIPPER_BOARD_MODE_USUAL);
             SetPelipperBoardDirectToJobs(TRUE);
             sTextbox->unk418 = &gUnknown_8116268;
             return 1;
@@ -1758,6 +1770,7 @@ static bool8 sub_809B648(void)
             PlayMenuSoundEffect(MENU_SFX_INFO);
             sTextbox->unk418 = &gUnknown_8116278;
             return 1;
+#ifndef SKY_STORY
           case SPECIAL_TEXT_UNK_22: {
             u8 local_34;
             u32 local_30;
@@ -2141,6 +2154,8 @@ static void sub_809C504(void)
     sub_80282FC();
 }
 
+#endif
+/* the job board's cleanup (EoS's guild boards in the sky build) */
 static void sub_809C550(void)
 {
     u32 ret;
@@ -2167,4 +2182,3 @@ static void sub_809C550(void)
     }
     sTextbox->unk430 = val;
 }
-#endif

@@ -586,7 +586,11 @@ void sub_8098CC8(void)
         temp = 3;
     }
     ChooseKecleonShopInventory(temp);
+#ifndef SKY_STORY
+    /* the sky build fills its boards when they are opened (refresh_bulletin_on_exit):
+     * a roll here would move the story's random sequence (the dungeons' seeds) */
     GeneratePelipperJobs();
+#endif
     sub_80961B4();
     ClearAllItems_8091FB4();
 }
@@ -889,7 +893,6 @@ void sub_8099220(DungeonSetupInfo *param_1, s32 scriptDungeon)
     }
 }
 
-#ifndef SKY_STORY
 void sub_809927C(u8 param_1)
 {
     sUnknown_203B49C = TRUE;
@@ -904,7 +907,6 @@ void sub_809927C(u8 param_1)
     sUnknown_20398C8.sub0.unk4 = 0;
     sUnknown_20398C8.sub0.unkD = 0;
 }
-#endif
 
 bool8 sub_80992E0(s16 *param_1, s16 *rescueDungeonId)
 {

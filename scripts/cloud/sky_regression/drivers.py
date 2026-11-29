@@ -450,6 +450,31 @@ def peak(run):
     leg()
     d.post("crew_quarters_done", [m for m, _ in tour[1:]])
     yield from d.idle(30)
+    # up to B1F: the Job Bulletin Board and the Outlaw Notice Board (ch3_job_boards)
+    boards = []
+    run.data["board_legs"] = boards
+    def bleg():
+        boards.append((game.map_name(d.f), tuple(round(v, 1) for v in game.hero_tile(d.f))))
+    yield from ch3_goto(d, 60, None)
+    yield from ch3_goto(d, None, 31.5)
+    yield from ch3_goto(d, 40.5, None)
+    yield from ch3_through(d, None, 9)                   # B2F's north exit
+    bleg()
+    # the boards are 5x5 objects (top-left (31.5, 22.5) / (55.5, 22.5)): talk
+    # from the row under them, facing up
+    for name, x in (("job_board", 31.5), ("outlaw_board", 57.5)):
+        yield from ch3_goto(d, None, 28.5)
+        yield from ch3_goto(d, x, None)
+        yield from d.hold("UP", 40)                      # up against the board, facing it
+        bleg()
+        d.post(name)
+        yield from d.press("UP+A", 4, 60)                # A with Up held: talk to what is above
+        yield from d.idle(60)
+        for _ in range(5):
+            yield from d.press("B", 4, 30)
+        yield from ch3_settle(d)
+    d.post("boards_done")
+    yield from d.idle(30)
     # the field menu (a tap of B): EoS's entries and panel (ch3_field_menu)
     yield from d.press("B", 4, 40)
     d.post("field_menu")

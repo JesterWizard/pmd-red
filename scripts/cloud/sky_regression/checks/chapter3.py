@@ -323,3 +323,21 @@ def ch3_field_menu(t):
         f = yield from t.next("the field menu")
     t.snap(f, "menu")
     return "picture of the field menu"
+
+
+@check("peak", "Guild B1F's boards (EoS G01P03A enter11 / enter12) answer when the hero faces them "
+               "(their 5x5 EoS hitboxes keep their bottom row: Red talks to what is just ahead)")
+def ch3_job_boards(t):
+    for name in ("job_board", "outlaw_board"):
+        f = yield from t.wait(lambda f: name in t.events or "boards_done" in t.events,
+                              f"the {name} (legs {t.run.data.get('board_legs')})")
+        expect(name in t.events, f"no {name} (legs {t.run.data.get('board_legs')})")
+        answered = False
+        for _ in range(50):
+            f = yield from t.next(name)
+            if not t.game.ground_free(f) or t.game.print_state(f):
+                answered = True
+                break
+        t.snap(f, name)
+        expect(answered, f"{name}: no answer (legs {t.run.data.get('board_legs')})")
+    return "both boards answer"

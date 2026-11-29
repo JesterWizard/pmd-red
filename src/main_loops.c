@@ -1071,7 +1071,11 @@ static void LoadAndRunQuickSaveDungeon_Async(DungeonSetupStruct *setupStr)
         StartBGMusic();
     }
     else {
+        #ifndef SKY_STORY
+        /* the sky build fills its boards when they are opened (refresh_bulletin_on_exit):
+         * a roll here would move the story's random sequence (the dungeons' seeds) */
         GeneratePelipperJobs();
+#endif
         sub_80961B4();
         sub_808ED00();
     }
