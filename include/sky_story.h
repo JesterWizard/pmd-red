@@ -90,7 +90,15 @@
 /* a second kind: Red keeps one ground actor a kind (a second one takes the
  * first one's place), and m03a1002 has both Magnemite on screen */
 #define SKY_LIVES_MAGNEMITE2     187 /* NPC_KOIRU2 */
-#define SKY_LIVES_KIND_COUNT 41
+/* Chapter 4's free roam (EoS um04 stations): Team AWD in Treasure Town
+ * (T01P02A), Wynaut and Wobbuffet at the crossroads (P01P01A). Arbok and Drapion
+ * take a body-size-2 ground slot (sub_80A7428, ground_sprite_monster.c). */
+#define SKY_LIVES_WEAVILE        188 /* NPC_MANYUURA */
+#define SKY_LIVES_ARBOK          189 /* NPC_AABOKKU */
+#define SKY_LIVES_DRAPION        190 /* NPC_DORAPION */
+#define SKY_LIVES_WYNAUT         191 /* NPC_SOONANO */
+#define SKY_LIVES_WOBBUFFET      192 /* NPC_SOONANSU */
+#define SKY_LIVES_KIND_COUNT 46
 
 #ifndef __ASSEMBLER__
 #include "global.h"

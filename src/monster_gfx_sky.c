@@ -67,6 +67,13 @@
 #include "data/ax/politoedsky.h"
 #include "data/ax/poochyenasky.h"
 #include "data/ax/spindasky.h"
+/* Chapter 4's free-roam folk (Red species), the same way: Arbok is converted
+ * uncropped (--max-tiles 0) and drawn in a body-size-2 ground slot
+ * (ground_sprite_monster.c); Wobbuffet is EoS's female (md 829), the one
+ * the crossroads shows. Weavile and Drapion (Gen 4) are regenerated in place. */
+#include "data/ax/arboksky.h"
+#include "data/ax/wynautsky.h"
+#include "data/ax/wobbuffetsky.h"
 #include "data/ax/turtwig.h"
 #include "data/ax/grotle.h"
 #include "data/ax/torterra.h"
