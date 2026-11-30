@@ -86,6 +86,11 @@ take any detours..." lines).
   closes the board, as in EoS (Red's Pelipper menu joining the two is not
   shown). Jobs are only for the demo's dungeons (Beach Cave, Drenched Bluff,
   Mt. Bristle), rolled when a board opens. Check: `ch3_job_boards`.
+  A job on a floor past Red's tables for that slot (Drenched Bluff B4F-B6F)
+  draws only Plain Seeds, so "draw the extra rewards until they differ"
+  (`src/code_803C1B4.c`) could loop for ever: the board froze and the
+  softlock watchdog reset the game, depending on the roll. The sky build gives
+  up after 32 draws (`SKY_REWARD_RETRY_CAP`; the extra item may repeat).
 
 ### Sentry duty
 

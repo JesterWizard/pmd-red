@@ -38,8 +38,11 @@ void GroundMap_Action(void);
 void sub_80A59DC(void);
 void sub_80A5E70(void);
 #ifdef SKY_STORY
-/* the ground map loaded now (-2: none) */
-s32 SkyGroundMap_LoadedId(void);
+/* CAMERA_MOVE_TO_PLAYER: keep the map on screen through the next SELECT_MAP of it */
+void SkyGroundMap_KeepNext(bool8 keep);
+/* the map marked kept (-2: none) */
+s32 SkyGroundMap_KeptId(void);
+void SkyGroundMap_SelectKept(void);
 #endif
 
 #endif // GUARD_GROUND_MAP_H

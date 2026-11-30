@@ -45,6 +45,19 @@ u32 GetDungeonTeamRankPts(DungeonLocation *dungeon, u8 r1)
     return gUnknown_80E80A0[index];
 }
 
+
+#ifdef SKY_STORY
+/* The demo's jobs can be on floors past what Red's tables know (Drenched Bluff
+ * B4F-B6F in Thunderwave Cave's slot): GetRandomItemForValidDungeonLoc then
+ * returns the Plain Seed every time, and "draw until the extra items differ"
+ * never ended (the job board froze until the softlock watchdog reset the
+ * game). Give up after 32 draws: the extra item may repeat. */
+static EWRAM_INIT s32 sSkyRewardTries = 0;
+#define SKY_REWARD_RETRY_CAP && (++sSkyRewardTries & 31) != 0
+#else
+#define SKY_REWARD_RETRY_CAP
+#endif
+
 void sub_803C21C(WonderMail *param_1, MissionRewards *rewards)
 {
     s32 index;
@@ -78,7 +91,7 @@ void sub_803C21C(WonderMail *param_1, MissionRewards *rewards)
             rewards->itemRewards[0] = param_1->itemReward;
             do {
                 sub_803C37C(&param_1->dungeonSeed.location, param_1->missionType, &rewards->itemRewards[1]);
-            } while (rewards->itemRewards[0] == rewards->itemRewards[1]);
+            } while (rewards->itemRewards[0] == rewards->itemRewards[1] SKY_REWARD_RETRY_CAP);
             break;
         case MONEY1:
             rewards->rewardType = 0;
@@ -98,12 +111,12 @@ void sub_803C21C(WonderMail *param_1, MissionRewards *rewards)
             rewards->itemRewards[0] = param_1->itemReward;
             do {
                 sub_803C37C(&param_1->dungeonSeed.location, param_1->missionType, &rewards->itemRewards[1]);
-            } while (rewards->itemRewards[0] == rewards->itemRewards[1]);
+            } while (rewards->itemRewards[0] == rewards->itemRewards[1] SKY_REWARD_RETRY_CAP);
             do {
                 do {
                     sub_803C37C(&param_1->dungeonSeed.location, param_1->missionType, &rewards->itemRewards[2]);
-                } while (rewards->itemRewards[0] == rewards->itemRewards[2]);
-            } while (rewards->itemRewards[1] == rewards->itemRewards[2]);
+                } while (rewards->itemRewards[0] == rewards->itemRewards[2] SKY_REWARD_RETRY_CAP);
+            } while (rewards->itemRewards[1] == rewards->itemRewards[2] SKY_REWARD_RETRY_CAP);
             break;
         case FRIEND_AREA:
             rewards->rewardType = 4;

@@ -616,7 +616,8 @@
 // TODO: CMD_BYTE_9C
 
 // Glide the camera to lives index 0 (the player) at spd/256 pixels a frame and
-// follow it; waits until it is there (EoS camera_MoveDefault).
+// follow it; waits until it is there (EoS camera_MoveDefault). Sky build: the
+// next SELECT_MAP of the map on screen then keeps it (EoS CORO_EVENT_END_MAPIN).
 #define CAMERA_MOVE_TO_PLAYER(spd)      { CMD_BYTE_9D, 0, spd, 0, 0, NULL }
 
 // TODO: CMD_BYTE_9E

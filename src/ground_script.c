@@ -1667,15 +1667,21 @@ static s32 ExecuteScriptCommand(Action *action)
                 DeleteGroundEffects();
                 sub_809C770(gCurrentMap, gGroundMapConversionTable[gCurrentMap].groundPlaceId);
 #ifdef SKY_STORY
-                /* A station selecting the map that is already on screen (EoS
-                 * main_SetGround of the current level after CORO_EVENT_END_MAPIN:
-                 * the morning address handing over to free roam on B2F) keeps
-                 * it: reloading it while it is shown drew half-loaded tiles for
-                 * about 10 frames. Behind a fade to black it reloads as before. */
-                if (curCmd.op != CMD_BYTE_08 || SkyGroundMap_LoadedId() != gUnknown_2039A32
-                    || SkyPaletteFade_GetBrightness(0) == 0)
+                /* EoS CORO_EVENT_END_MAPIN, then main_SetGround of the level on
+                 * screen (the morning address handing over to free roam on B2F):
+                 * after CAMERA_MOVE_TO_PLAYER the next SELECT_MAP of the map that
+                 * is shown keeps it. Reloading it in view drew half-loaded tiles
+                 * for about 10 frames. Only then: other same-map selects (a menu
+                 * closing over the map, a reload behind a fade) reload as before. */
+                if (curCmd.op == CMD_BYTE_08 && SkyGroundMap_KeptId() == gUnknown_2039A32
+                    && SkyPaletteFade_GetBrightness(0) != 0)
+                    SkyGroundMap_SelectKept();
+                else
 #endif
                 GroundMap_Select(gUnknown_2039A32);
+#ifdef SKY_STORY
+                SkyGroundMap_KeepNext(FALSE);
+#endif
                 GroundLink_Select(gUnknown_2039A32);
                 GroundLives_Select(gUnknown_2039A32,0,0);
                 GroundObject_Select(gUnknown_2039A32,0,0);
@@ -2800,6 +2806,9 @@ static s32 ExecuteScriptCommand(Action *action)
                 break;
             }
             case CMD_BYTE_9D: {
+#ifdef SKY_STORY
+                SkyGroundMap_KeepNext(TRUE);   /* EoS CORO_EVENT_END_MAPIN: see SELECT_MAP */
+#endif
                 sub_809D1A8(1, 0, curCmd.argShort);
                 return ESC_RET_02;
             }

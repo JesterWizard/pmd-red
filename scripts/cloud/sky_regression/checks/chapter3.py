@@ -280,6 +280,31 @@ def ch3_time_flow_blend(t):
     return f"BG3 alone on {upper_only} frames"
 
 
+@check("bristle", "The Time Gear in the forest (m03a1305): the gear's and the glow's extend palettes (OBJ 13, 14) "
+                  "cycle through EoS's four palette rows (a 72-frame pulse), not one held frame")
+def ch3_time_gear_pulse(t):
+    yield from t.wait_event("left_peak")
+    f = yield from t.wait(lambda f: on_map(t, f, "MAP_SKY_TIME_GEAR_FOREST"), "v03p06a")
+    import re
+    src = (ROOT / "src/data/sky_eos_effects.h").read_text()
+    body = src[src.index("sSkyTimeGearPals"):src.index("sSkyTimeGearLoop")]
+    rows = [tuple(int(v) for v in r.split(",")[1:4]) for r in re.findall(r"\{ ([0-9, ]+) \}", body)]
+    want = {"gear": set(rows[0:4]), "glow": set(rows[4:8])}   # colours 1-3 of each WAN row
+    seen = {"gear": set(), "glow": set()}
+    n = 0
+    while on_map(t, f, "MAP_SKY_TIME_GEAR_FOREST") and n < 600:
+        for p in (13, 14):
+            c = tuple(f.obj_palette(p)[1:4])
+            for k in want:
+                if c in want[k]:
+                    seen[k].add(c)
+        f = yield from t.next("the forest's Time Gear")
+        n += 1
+    counts = {k: len(v) for k, v in seen.items()}
+    expect(all(c == 4 for c in counts.values()), f"EoS palette rows shown (of 4): {counts}")
+    return f"all four palette rows of the gear and the glow shown in {n} frames"
+
+
 @check("bristle", "The dream (m03a1310, SKY_BACK_SCROLL): the forest scrolls; Grovyle runs across the screen")
 def ch3_grovyle_run(t):
     yield from t.wait_event("left_peak")
