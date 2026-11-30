@@ -407,6 +407,12 @@ enum
     SKY_EFFECT_APPLE_ON_HEAD,   /* EoS EFFECT_APPLE_ON_HEAD (624) */
     SKY_EFFECT_EATING,          /* EoS EFFECT_EATING (642) */
     SKY_EFFECT_EATING_SLOW,     /* EoS EFFECT_EATING_SLOW (643) */
+    /* chapter 5's Hot Spring: a bather in the water, by depth (EoS 625-629) */
+    SKY_EFFECT_STUCK_IN_YELLOW_WATER,
+    SKY_EFFECT_STUCK_IN_YELLOW_WATER_DEEP,
+    SKY_EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM,
+    SKY_EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM2,
+    SKY_EFFECT_STUCK_IN_YELLOW_WATER_DEEP2,
 };
 void SkyActorEffect_Set(s32 liveId, s32 effect, s32 dy);
 void SkyActorEffect_StopAll(void);
@@ -431,6 +437,16 @@ const struct ScriptCommand *SkyDebugScene_Script(void);
 void SkyDebugScene_Poll(void);
 void SkyScream_Stop(void);
 void SkyScream_Draw(void);
+/* Chapter 5's flood in Waterfall Cave's depths (src/sky_flood.c, EoS
+ * SpecialActing(7)): SKY_FLOOD(top), its crest `top` px down the screen; 0 stops. */
+void SkyFlood_Start(s32 top);
+void SkyFlood_Stop(void);
+void SkyFlood_Draw(void);
+/* EoS's world map marks (src/sky_world_map.c): SKY_WORLD_MARK(what, x, y):
+ * 1 the mark, 2 the arrow at map pixel (x, y), 3 the arrow off, 0 all off. */
+void SkyWorldMap_Mark(s32 what, s32 x, s32 y);
+void SkyWorldMap_Stop(void);
+void SkyWorldMap_Draw(void);
 /* src/ground_map.c: restart the map's palette animations (SKY_MAP_PAL_RESTART). */
 void GroundMap_SkyRestartPaletteAnims(void);
 /* src/ground_map.c: EoS back_SetBackEffect(n) (SKY_BACK_EFFECT): 3 plays the

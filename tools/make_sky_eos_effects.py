@@ -11,6 +11,7 @@ baserom.nds have the effects too; with it the build writes it again):
   APPLE_ON_HEAD  (624)  Wigglytuff's apple at dinner (c00a0601)
   EATING         (642)  the crumbs over each eater (c00a0601)
   EATING_SLOW    (643)  the same, for Diglett, Dugtrio, Sunflora and Loudred
+  STUCK_IN_YELLOW_WATER* (625-629)  the Hot Spring's bathers (m05a0603, m05a0606)
 
 overlay 10's effect table (EFFECT_ANIMATION_INFO, 28-byte entries) gives each
 effect's file in effect.bin and its animation. Those files are WAN sprites of
@@ -29,7 +30,11 @@ import sys
 from pathlib import Path
 
 # (C name, EoS effect id)
-EFFECTS = [("APPLE_ON_HEAD", 624), ("EATING", 642), ("EATING_SLOW", 643)]
+EFFECTS = [("APPLE_ON_HEAD", 624), ("EATING", 642), ("EATING_SLOW", 643),
+           # chapter 5's Hot Spring (m05a0603, m05a0606): bathers in the water, by depth
+           ("STUCK_IN_YELLOW_WATER", 625), ("STUCK_IN_YELLOW_WATER_DEEP", 626),
+           ("STUCK_IN_YELLOW_WATER_MEDIUM", 627), ("STUCK_IN_YELLOW_WATER_MEDIUM2", 628),
+           ("STUCK_IN_YELLOW_WATER_DEEP2", 629)]
 EFFECT_TABLE = 0xFAAC       # overlay 10, NA (pmdsky-debug EFFECT_ANIMATION_INFO)
 EFFECT_ENTRY = 28
 SHAPE_SIZE = {(0, 0): (8, 8), (0, 1): (16, 16), (0, 2): (32, 32), (0, 3): (64, 64),

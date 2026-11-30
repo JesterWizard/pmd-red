@@ -40,7 +40,9 @@ OUT = ROOT / "events/sky/draft/ch3/free_roam.scene"
 SCN = [(4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6),
        # chapter 4 (SkyChapter4.md, "Free roam"): the days after chapter 3's dream (4, 7) and
        # chapter 4's days from (5, 5); (5, 0) is the morning of chapter 4's card (the story)
-       (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)]
+       (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8),
+       # chapter 5 (SkyChapter5.md, "Free roam"): EoS's um05 sector 7 from (6, 0)
+       (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)]
 
 # ---------------------------------------------------------------- the maps
 # links: entry number -> (hero x, y, facing), (partner x, y). Link 0 is where the
@@ -51,12 +53,13 @@ SCN = [(4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6),
 # always: (EoS actor, x, y, facing, talk source or None).
 # sets: scenario set -> dict(npcs=[as always], triggers=[(x, y, w, h, event)]).
 TOWN1, TOWN2, OPEN, FAIL, MORNING = "town1", "town2", "open", "fail", "morning"
-AFTER, CH4 = "after", "ch4"
+AFTER, CH4, CH5 = "after", "ch4", "ch5"
 SET_OF = {(4, 0): MORNING, (4, 1): TOWN1, (4, 2): TOWN2, (4, 3): OPEN, (4, 4): OPEN, (4, 5): FAIL, (4, 6): FAIL,
-          (4, 7): AFTER, (5, 0): None, (5, 5): CH4, (5, 6): CH4, (5, 7): CH4, (5, 8): CH4}
+          (4, 7): AFTER, (5, 0): None, (5, 5): CH4, (5, 6): CH4, (5, 7): CH4, (5, 8): CH4,
+          (6, 0): CH5, (6, 1): CH5, (6, 2): CH5, (6, 3): CH5, (6, 4): CH5, (6, 5): CH5, (6, 6): CH5}
 # the station layer EoS shows in each of these sets: (station file, layer): um03's sector 8
 # from (4, 7), um04's sector 3 from (5, 5) (their um0300 / um0400)
-STATION_SETS = {AFTER: ("um03", 8), CH4: ("um04", 3)}
+STATION_SETS = {AFTER: ("um03", 8), CH4: ("um04", 3), CH5: ("um05", 7)}
 
 MAPS = [
     dict(group=1, name="b2f", map="SKY_GUILD_B2F_CH3", level="G01P04A", bgm="SKY_WIGGLYTUFFS_GUILD",

@@ -4385,6 +4385,12 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
             if (action->callbacks != NULL && action->callbacks->maybeId == 1)
                 SkyActorEffect_Set(action->callbacks->getIndex(action->parentObject), (s16)r2, r3);
             return 0;
+        case 0x7F:
+            SkyFlood_Start((s16)r2);
+            return 0;
+        case 0x80:
+            SkyWorldMap_Mark((s16)r2, (s32)r3 & 0xFFFF, ((s32)r3 >> 16) & 0xFFFF);
+            return 0;
         case 0x7E:
             /* SKY_SENTRY_DUTY(mode): EoS QUIZ01 */
             SetScriptVarValue(NULL, EVENT_LOCAL, SkySentryDuty_Play_Async((s32)r2));

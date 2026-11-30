@@ -41,6 +41,12 @@ graphics/custom/sky_storm/bolts.gbapal: graphics/custom/sky_storm/bolts.png
 # The dimensional scream's sprites (tools/make_sky_scream_fx.py), the same way.
 graphics/custom/sky_scream/scream.gbapal: graphics/custom/sky_scream/scream.png
 	$(GBAGFX) $< $@
+# Chapter 5's flood and world map marks (tools/make_sky_flood_fx.py,
+# tools/make_sky_world_map_marks.py), the same way.
+graphics/custom/sky_flood/flood.gbapal: graphics/custom/sky_flood/flood.png
+	$(GBAGFX) $< $@
+graphics/custom/sky_world_map/marks.gbapal: graphics/custom/sky_world_map/marks.png
+	$(GBAGFX) $< $@
 
 # Explorers of Sky demake opening (Shaymin scene) objects and the title's
 # "Press START": 8x8 tiles stacked in OBJ 1D order; tools/make_sky_opening.py,

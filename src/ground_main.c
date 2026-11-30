@@ -424,6 +424,8 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
 #ifdef SKY_STORY
             SkyStorm_Draw(); /* before the rain: the bolts go over it */
             SkyScream_Draw();
+            SkyFlood_Draw();      /* before the actors' effects: the bathers' water over the flood (never both) */
+            SkyWorldMap_Draw();
             SkyActorEffect_Draw();
             SkyDebugScene_Poll();
             SkyBubbles_Draw();
@@ -439,6 +441,8 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
         SkyBubbles_Start(SKY_BUBBLES_OFF);
         SkyStorm_Stop();
         SkyScream_Stop();
+        SkyFlood_Stop();
+        SkyWorldMap_Stop();
         SkyActorEffect_StopAll();
         SkyPaletteFade_SetVisionTint(FALSE);
 #endif

@@ -105,7 +105,7 @@ and _06_09.
      scenarios end the day. The events are in
      `src/data/ground/sky/sky_ch5_events.h` (Red's `EVENT_M01E05A_*` slots).
    - `make DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_DEBUG_EVENT` enters B1F at
-     (6, 4). The regression ROM `waterfall` walks B1F-B8F
+     (6, 5). The regression ROM `waterfall` walks B1F-B8F
      (`checks/waterfall.py`: tiles, floor properties, spawns, music, the
      cleared result).
 4. **The scenes and the flow** (done):
@@ -116,8 +116,7 @@ and _06_09.
    ```
 
    38 groups on gs184 (`CHAPTER5_STATION`, the list is in
-   `src/data/ground/sky/sky_ch5_events.h`), 1 `TODO eos` left (a Kecleon's
-   turn in m03d0312). The event scripts, in Red's `EVENT_M01E05A_*` slots:
+   `src/data/ground/sky/sky_ch5_events.h`), no `TODO eos` left. The event scripts, in Red's `EVENT_M01E05A_*` slots:
 
    | Event | EoS | What |
    |---|---|---|
@@ -133,17 +132,44 @@ and _06_09.
    on with chapter 5's morning. EVENT_DIVIDE: (6, 0) is the morning unless it
    was saved, any other (6, x) the free roam's map, (7, x) the demo's end.
 
-   Not on the GBA: EoS's world map markers and arrow (the camera centres on
-   the place's own icon: `WORLD_MAP_MARKS` in `eos_import.py`, read off the
-   map, and `MAP_SKY_WORLD_MAP` is S01P01A's level-1 panel only); the Hot
-   Spring's bathers drawn half under the water (`EFFECT_STUCK_IN_YELLOW_WATER*`);
-   EoS's screen effect `supervision_SpecialActing(7)` in the depths; the
-   team's extra members (`UNIT_NPC1/2`). EoS's black `screen_FlushOut` in the
-   visions leaves the scene lit (as chapter 4's flashback); after the scream
-   the vision clears its white first.
+   Measured against EoS in melonDS (`side_by_side.py --only eos` from the
+   post-quiz state, boot patches at (6, 0), (6, 4) and (6, 5); `rpc.py`
+   stepped frame by frame for the flood) and done the same way:
+
+   - **The world map** (`src/sky_world_map.c`, `SKY_WORLD_MARK`): EoS's
+     `worldmap_SetLevel(1)` is S01P01A's *first* panel (`--crop-chunks 0 0 21
+     14`: the clouds still cover the south), `worldmap_SetMark` a yellow dot
+     on the place, `SetArrow` a yellow arrow pointing down-left, its 16x16 box
+     4 px right of the mark and 18 px up; the camera centres 11 px above the
+     mark. The marks (`WORLD_MAP_MARKS` in `eos_import.py`): Treasure Town
+     (211, 179), the waterfall (251, 155), the Hot Spring (291, 179). The dot
+     and the arrow are EoS's pixels (`tools/make_sky_world_map_marks.py`,
+     `graphics/custom/sky_world_map/marks.png`).
+   - **The visions** (m05d0314, m05a0302, m05d0614, m05d0615, m05a0704): EoS's
+     black `screen_FlushOut` tints the scene blue-violet, as chapter 3's
+     visions: `SKY_VISION_TINT` (on at the flush, off at `screen_FlushIn`);
+     after the scream the vision clears its white first.
+   - **The flood** (m05d0615's vision and m05d0616, `supervision_SpecialActing(7)`,
+     3 ends it; `src/sky_flood.c`, `SKY_FLOOD`): a band of water, its foam
+     crest 55 px down EoS's screen (39 on the GBA), rushes in from the right
+     at 2.3 px a frame with a wall of foam in front and streaks every 64 px;
+     the pictures are cut from EoS's frames (`tools/make_sky_flood_fx.py`,
+     `graphics/custom/sky_flood/flood.png`).
+   - **The Hot Spring's bathers** (m05a0603, m05a0606): EoS's own water
+     effects 625-629 (`EFFECT_STUCK_IN_YELLOW_WATER*`, the rings;
+     `tools/make_sky_eos_effects.py`, `SKY_EFFECT_STUCK_IN_YELLOW_WATER*`) at
+     the feet, a patch of the spring's colour over each body below its
+     waterline (by depth; `src/sky_actor_effect.c`), and no shadow: EoS's
+     `ResetOutputAttribute(256)` is Red's actor flag 0x1000000
+     (`CLEAR_OBJ_FLAGS`).
+   - Kecleon in m03d0312: the SSA places `NPC_TEST001` for the
+     `NPC_KAKUREON1` the script names (`ENT_STAND_INS`).
+
+   Left out: the team's extra members (`UNIT_NPC1/2`): the GBA team is the
+   hero and the partner.
 
    New maps for the scenes: `MAP_SKY_WORLD_MAP` (S01P01A, cropped to its
-   level-1 panel: `--crop-chunks 21 0 21 14`), `MAP_SKY_THAT_SHAPE`
+   level-1 panel: `--crop-chunks 0 0 21 14`), `MAP_SKY_THAT_SHAPE`
    (S02P01A), and the guild's and Treasure Town's maps under gs184 map ids
    (`MAP_SKY_*_CH5`). Objects: `SKY_OBJ_SPLASH` (86, d04p11a1), `SKY_OBJ_LEAF`
    (87, v05p02a1), `SKY_OBJ_GEYSER` (88, v05p03a1, 252 tiles). Scene SEs
@@ -159,8 +185,17 @@ and _06_09.
        --after MAP_SKY_WORLD_MAP --what "the red backdrop" --text "Wigglytuff's Guild"
    ```
 
-5. **Free roam** for chapter 5's days (um05: the townsfolk's lines at (6, x))
-   is still chapter 3's; the comparison with EoS in melonDS is still to do.
+5. **Free roam** (done): from (6, 0) every map shows EoS's um05 sector 7
+   (`free_roam.py`'s CH5 set): Chatot and Loudred on B2F, the B1F crowd,
+   Treasure Town's townsfolk, Wigglytuff, each with their um05 lines; Dugtrio
+   stands at Sharpedo Bluff, silent (um0501 speaks only in a later side
+   story). The chapter 3 station file has work the generator no longer makes,
+   so the set is spliced in:
+
+   ```bash
+   python3 tools/event_editor/ch3/free_roam.py EOS.nds
+   python3 tools/event_editor/ch5/free_roam_splice.py
+   ```
 
 ## Debug boots
 
@@ -178,8 +213,11 @@ and _06_09.
 cleared result); `ch5` plays the card, the morning, Continue and the briefing
 to (6, 2); `ch5cave` plays EVENT_M05_03, the dungeon, EVENT_M05_06_09 with the
 save, the night and the demo's end at (7, 0), checking each scene's map in
-EoS's order.
+EoS's order, the world map's marks, the flood and the bathers (their OBJs in
+OAM).
 
 Debugging: `SKY_REG_EVENTS=1` prints the drivers' steps as they happen;
 `SKY_CH5_SNAPS=1 ... --rom ch5cave -k snaps` writes a frame of each new map
-to `build/sky_tests/shots/`.
+to `build/sky_tests/shots/` (`SKY_CH5_SNAP_MAPS=MAP_A,MAP_B`: one a second on
+those maps; `SKY_OAM_DUMP=FRAME` writes that frame's OAM, the patch tiles and
+OBJ palette 14 to `build/oam_FRAME.bin`).

@@ -638,6 +638,13 @@ script g1_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 4   # ch4 (chapter 4)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 4   # ch4 (chapter 4)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 4   # ch4 (chapter 4)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 12   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 12   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 12   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 12   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 12   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 12   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 12   # ch5 (chapter 5)
     JUMP_LABEL 5
   LABEL 0
     SELECT_LIVES group=-1 sector=2   # morning: who is there
@@ -654,6 +661,9 @@ script g1_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     JUMP_LABEL 5
   LABEL 4
     SELECT_LIVES group=-1 sector=16   # ch4: who is there
+    JUMP_LABEL 5
+  LABEL 12
+    SELECT_LIVES group=-1 sector=17   # ch5: who is there
     JUMP_LABEL 5
   LABEL 5
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -686,19 +696,19 @@ script g1_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
 end
 
 script g2_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_1F_CH3 (entry 2)
-    DEBUGINFO line=689
+    DEBUGINFO line=699
     SKY_GOTO_MAP MAP_SKY_GUILD_1F_CH3 2
     HALT
 end
 
 script g2_exit1 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_B2F_CH3 (entry 1)
-    DEBUGINFO line=695
+    DEBUGINFO line=705
     SKY_GOTO_MAP MAP_SKY_GUILD_B2F_CH3 1
     HALT
 end
 
 script g2_sign_enter11   # EoS G01P03A enter11
-    DEBUGINFO line=701
+    DEBUGINFO line=711
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
@@ -733,7 +743,7 @@ script g2_sign_enter11   # EoS G01P03A enter11
 end
 
 script g2_sign_enter12   # EoS G01P03A enter12
-    DEBUGINFO line=736
+    DEBUGINFO line=746
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
@@ -765,7 +775,7 @@ script g2_sign_enter12   # EoS G01P03A enter12
 end
 
 script g2_sign_enter13   # EoS G01P03A enter13
-    DEBUGINFO line=768
+    DEBUGINFO line=778
     WAIT 1
     MSG_INSTANT text="\n{CENTER_ALIGN}All sorts of information is written here..."   # EoS message_Notice
     TEXTBOX_CLEAR
@@ -843,7 +853,7 @@ objects g2_s1_objs
 end
 
 script g2_talk_m03a0501   # EoS G01P03A m03a0501 (NPC_BIPPA)
-    DEBUGINFO line=846
+    DEBUGINFO line=856
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_BIDOOF
     WAIT 1
     BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
@@ -862,7 +872,7 @@ script g2_talk_m03a0501   # EoS G01P03A m03a0501 (NPC_BIPPA)
 end
 
 script g2_talk_um0305   # EoS G01P03A um0305 (NPC_TOGEPII)
-    DEBUGINFO line=865
+    DEBUGINFO line=875
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_TOGEPI
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -896,7 +906,7 @@ script g2_talk_um0305   # EoS G01P03A um0305 (NPC_TOGEPII)
 end
 
 script g2_talk_um0306   # EoS G01P03A um0306 (NPC_NYOROTONO)
-    DEBUGINFO line=899
+    DEBUGINFO line=909
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_POLITOED
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -929,7 +939,7 @@ script g2_talk_um0306   # EoS G01P03A um0306 (NPC_NYOROTONO)
 end
 
 script g2_talk_um0307   # EoS G01P03A um0307 (NPC_REDIBA)
-    DEBUGINFO line=932
+    DEBUGINFO line=942
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_LEDYBA
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -970,7 +980,7 @@ actors g2_s2_lives
 end
 
 script g2_talk_um0308   # EoS G01P03A um0308 (NPC_KIMAWARI)
-    DEBUGINFO line=973
+    DEBUGINFO line=983
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SUNFLORA
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -1042,7 +1052,7 @@ script g2_talk_um0308   # EoS G01P03A um0308 (NPC_KIMAWARI)
 end
 
 script g2_talk_um0310   # EoS G01P03A um0310 (NPC_BIPPA)
-    DEBUGINFO line=1045
+    DEBUGINFO line=1055
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_BIDOOF
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -1086,7 +1096,7 @@ script g2_talk_um0310   # EoS G01P03A um0310 (NPC_BIPPA)
 end
 
 script g2_talk_um0312   # EoS G01P03A um0312 (NPC_TOGEPII)
-    DEBUGINFO line=1089
+    DEBUGINFO line=1099
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_TOGEPI
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -1120,7 +1130,7 @@ script g2_talk_um0312   # EoS G01P03A um0312 (NPC_TOGEPII)
 end
 
 script g2_talk_um0313   # EoS G01P03A um0313 (NPC_NYOROTONO)
-    DEBUGINFO line=1123
+    DEBUGINFO line=1133
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_POLITOED
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -1153,7 +1163,7 @@ script g2_talk_um0313   # EoS G01P03A um0313 (NPC_NYOROTONO)
 end
 
 script g2_talk_um0314   # EoS G01P03A um0314 (NPC_REDIBA)
-    DEBUGINFO line=1156
+    DEBUGINFO line=1166
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_LEDYBA
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -1213,7 +1223,7 @@ static const struct GroundEventData s_gs181_g2_s0_evts[] = {
 ```
 
 script g2_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B1F (EoS G01P03A, station UM03): Bidoof waits by the Outlaw Notice Board
-    DEBUGINFO line=1216
+    DEBUGINFO line=1226
     SELECT_MAP SKY_GUILD_B1F_CH3
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     SELECT_ENTITIES group=-1 sector=1   # signs, objects, shopkeepers
@@ -1226,6 +1236,13 @@ script g2_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 3   # ch4 (chapter 4)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 3   # ch4 (chapter 4)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 3   # ch4 (chapter 4)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 8   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 8   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 8   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 8   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 8   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 8   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 8   # ch5 (chapter 5)
     JUMP_LABEL 4
   LABEL 0
     SELECT_LIVES group=-1 sector=2   # open: who is there
@@ -1238,6 +1255,9 @@ script g2_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     JUMP_LABEL 4
   LABEL 3
     SELECT_LIVES group=-1 sector=13   # ch4: who is there
+    JUMP_LABEL 4
+  LABEL 8
+    SELECT_LIVES group=-1 sector=14   # ch5: who is there
     JUMP_LABEL 4
   LABEL 4
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -1258,19 +1278,19 @@ script g2_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
 end
 
 script g3_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_ENTRANCE_DAY (entry 1)
-    DEBUGINFO line=1261
+    DEBUGINFO line=1281
     SKY_GOTO_MAP MAP_SKY_GUILD_ENTRANCE_DAY 1
     HALT
 end
 
 script g3_exit1 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_B1F_CH3 (entry 1)
-    DEBUGINFO line=1267
+    DEBUGINFO line=1287
     SKY_GOTO_MAP MAP_SKY_GUILD_B1F_CH3 1
     HALT
 end
 
 script g3_sign_enter07   # EoS G01P02A enter07
-    DEBUGINFO line=1273
+    DEBUGINFO line=1293
     WAIT 1
     MSG_INSTANT text="{CENTER_ALIGN}Wigglytuff's Guild\n{CENTER_ALIGN}Ten Rules for Exploration Teams"   # EoS message_Notice
     MSG_INSTANT text="{CENTER_ALIGN}One!{WAIT_PRESS}\n{CENTER_ALIGN}Don't shirk work!"   # EoS message_Notice
@@ -1287,7 +1307,7 @@ script g3_sign_enter07   # EoS G01P02A enter07
 end
 
 script g3_sign_enter08   # EoS G01P02A enter08
-    DEBUGINFO line=1290
+    DEBUGINFO line=1310
     WAIT 1
     MSG_INSTANT text="{CENTER_ALIGN}Welcome!\n{CENTER_ALIGN}Wigglytuff's Guild!"   # EoS message_Notice
     MSG_INSTANT text="{CENTER_ALIGN}No salespeople!\n{CENTER_ALIGN}No agents!\n{CENTER_ALIGN}No survey takers!"   # EoS message_Notice
@@ -1318,7 +1338,7 @@ static const struct GroundEventData s_gs181_g3_s0_evts[] = {
 ```
 
 script g3_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's 1F (EoS G01P02A)
-    DEBUGINFO line=1321
+    DEBUGINFO line=1341
     SELECT_MAP SKY_GUILD_1F_CH3
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     SELECT_ENTITIES group=-1 sector=1   # signs, objects, shopkeepers
@@ -1340,19 +1360,19 @@ script g3_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's 1
 end
 
 script g4_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_1F_CH3 (entry 1)
-    DEBUGINFO line=1343
+    DEBUGINFO line=1363
     SKY_GOTO_MAP MAP_SKY_GUILD_1F_CH3 1
     HALT
 end
 
 script g4_exit1 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_CROSSROADS (entry 1)
-    DEBUGINFO line=1349
+    DEBUGINFO line=1369
     SKY_GOTO_MAP MAP_SKY_CROSSROADS 1
     HALT
 end
 
 script g4_obj
-    DEBUGINFO line=1355
+    DEBUGINFO line=1375
     HALT
 end
 
@@ -1380,7 +1400,7 @@ static const struct GroundEventData s_gs181_g4_s0_evts[] = {
 ```
 
 script g4_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's entrance by day (EoS G01P01A)
-    DEBUGINFO line=1383
+    DEBUGINFO line=1403
     SELECT_MAP SKY_GUILD_ENTRANCE_DAY
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     SELECT_ENTITIES group=-1 sector=1   # signs, objects, shopkeepers
@@ -1402,32 +1422,32 @@ script g4_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's e
 end
 
 script g5_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_ENTRANCE_DAY (entry 2)
-    DEBUGINFO line=1405
+    DEBUGINFO line=1425
     SKY_GOTO_MAP MAP_SKY_GUILD_ENTRANCE_DAY 2
     HALT
 end
 
 script g5_exit1 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_BEACH_PATH (entry 2)
-    DEBUGINFO line=1411
+    DEBUGINFO line=1431
     SKY_GOTO_MAP MAP_SKY_BEACH_PATH 2
     HALT
 end
 
 script g5_exit2 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_TREASURE_TOWN_SQUARE (entry 1)
-    DEBUGINFO line=1417
+    DEBUGINFO line=1437
     SKY_GOTO_MAP MAP_SKY_TREASURE_TOWN_SQUARE 1
     HALT
 end
 
 script g5_sign_enter24   # EoS P01P01A enter24
-    DEBUGINFO line=1423
+    DEBUGINFO line=1443
     WAIT 1
     MSG_INSTANT text="{CENTER_ALIGN}↑ Wigglytuff's Guild\n{CENTER_ALIGN}← Treasure Town                Exploration →\n{CENTER_ALIGN}↓ Beach"   # EoS message_Notice
     JUMP_SCRIPT END_TALK
 end
 
 script g5_sign_enter41   # EoS P01P01A enter41
-    DEBUGINFO line=1430
+    DEBUGINFO line=1450
     WAIT 1
     MSG_INSTANT text="{CENTER_ALIGN}- Spinda's Café -\n{CENTER_ALIGN}-Shop of Hopes & Dreams-\n{CENTER_ALIGN}Opening Soon! Win Big!"   # EoS message_Mail
     TEXTBOX_CLEAR
@@ -1440,7 +1460,7 @@ objects g5_s1_objs
 end
 
 script g5_talk_um0301   # EoS P01P01A um0301 (NPC_HEIGANI)
-    DEBUGINFO line=1443
+    DEBUGINFO line=1463
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CORPHISH
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -1542,7 +1562,7 @@ static const struct GroundEventData s_gs181_g5_s0_evts[] = {
 ```
 
 script g5_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the crossroads (EoS P01P01A, station UM03)
-    DEBUGINFO line=1545
+    DEBUGINFO line=1565
     SELECT_MAP SKY_CROSSROADS
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     SELECT_ENTITIES group=-1 sector=1   # signs, objects, shopkeepers
@@ -1590,13 +1610,13 @@ script g5_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the crossroad
 end
 
 script g6_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_BEACH_DAY_CH3 (entry 1)
-    DEBUGINFO line=1593
+    DEBUGINFO line=1613
     SKY_GOTO_MAP MAP_SKY_BEACH_DAY_CH3 1
     HALT
 end
 
 script g6_exit1 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_CROSSROADS (entry 2)
-    DEBUGINFO line=1599
+    DEBUGINFO line=1619
     SKY_GOTO_MAP MAP_SKY_CROSSROADS 2
     HALT
 end
@@ -1620,7 +1640,7 @@ static const struct GroundEventData s_gs181_g6_s0_evts[] = {
 ```
 
 script g6_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the path down to the beach (EoS P01P02A)
-    DEBUGINFO line=1623
+    DEBUGINFO line=1643
     SELECT_MAP SKY_BEACH_PATH
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -1641,7 +1661,7 @@ script g6_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the path down
 end
 
 script g7_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_BEACH_PATH (entry 1)
-    DEBUGINFO line=1644
+    DEBUGINFO line=1664
     SKY_GOTO_MAP MAP_SKY_BEACH_PATH 1
     HALT
 end
@@ -1660,7 +1680,7 @@ static const struct GroundEventData s_gs181_g7_s0_evts[] = {
 ```
 
 script g7_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the beach (EoS D01P11A: chapter 1's map)
-    DEBUGINFO line=1663
+    DEBUGINFO line=1683
     SELECT_MAP SKY_BEACH_DAY_CH3
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -1678,38 +1698,38 @@ script g7_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the beach (Eo
 end
 
 script g8_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_CROSSROADS (entry 3)
-    DEBUGINFO line=1681
+    DEBUGINFO line=1701
     SKY_GOTO_MAP MAP_SKY_CROSSROADS 3
     HALT
 end
 
 script g8_exit1 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_TREASURE_TOWN_WEST (entry 1)
-    DEBUGINFO line=1687
+    DEBUGINFO line=1707
     SKY_GOTO_MAP MAP_SKY_TREASURE_TOWN_WEST 1
     HALT
 end
 
 script g8_sign_enter19   # EoS T01P01A enter19
-    DEBUGINFO line=1693
+    DEBUGINFO line=1713
     WAIT 1
     MSG_INSTANT text="{CENTER_ALIGN}All Your Item Needs Fulfilled!\n{CENTER_ALIGN}← Kangaskhan Storage    Kecleon Market"   # EoS message_Notice
     JUMP_SCRIPT END_TALK
 end
 
 script g8_sign_enter20   # EoS T01P01A enter20
-    DEBUGINFO line=1700
+    DEBUGINFO line=1720
     WAIT 1
     MSG_INSTANT text="{CENTER_ALIGN}\n{CENTER_ALIGN}Crossroads →"   # EoS message_Notice
     JUMP_SCRIPT END_TALK
 end
 
 script g8_obj
-    DEBUGINFO line=1707
+    DEBUGINFO line=1727
     HALT
 end
 
 script g8_talk_enter05   # EoS T01P01A enter05 (NPC_YOMAWARU)
-    DEBUGINFO line=1712
+    DEBUGINFO line=1732
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_DUSKULL
     WAIT 1
     SPECIAL_TEXT SPECIAL_TEXT_BANK 0 0   # EoS message_Menu(MENU_DUSKULL_BANK)
@@ -1717,7 +1737,7 @@ script g8_talk_enter05   # EoS T01P01A enter05 (NPC_YOMAWARU)
 end
 
 script g8_counter_enter05   # EoS T01P01A enter05 (NPC_YOMAWARU)
-    DEBUGINFO line=1720
+    DEBUGINFO line=1740
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_DUSKULL   # the shopkeeper behind the counter
     WAIT 1
     SPECIAL_TEXT SPECIAL_TEXT_BANK 0 0   # EoS message_Menu(MENU_DUSKULL_BANK)
@@ -1738,7 +1758,7 @@ objects g8_s1_objs
 end
 
 script g8_talk_um0306   # EoS T01P01A um0306 (NPC_KIMAWARI)
-    DEBUGINFO line=1741
+    DEBUGINFO line=1761
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SUNFLORA
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -1810,7 +1830,7 @@ script g8_talk_um0306   # EoS T01P01A um0306 (NPC_KIMAWARI)
 end
 
 script g8_talk_um0308   # EoS T01P01A um0308 (NPC_HEIGANI)
-    DEBUGINFO line=1813
+    DEBUGINFO line=1833
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CORPHISH
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -1878,7 +1898,7 @@ script g8_talk_um0308   # EoS T01P01A um0308 (NPC_HEIGANI)
 end
 
 script g8_talk_um0310   # EoS T01P01A um0310 (NPC_POPPO)
-    DEBUGINFO line=1881
+    DEBUGINFO line=1901
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_PIDGEY
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -1907,7 +1927,7 @@ script g8_talk_um0310   # EoS T01P01A um0310 (NPC_POPPO)
 end
 
 script g8_talk_um0311   # EoS T01P01A um0311 (NPC_TANEBOO)
-    DEBUGINFO line=1910
+    DEBUGINFO line=1930
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SEEDOT
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -1935,7 +1955,7 @@ script g8_talk_um0311   # EoS T01P01A um0311 (NPC_TANEBOO)
 end
 
 script g8_talk_um0312   # EoS T01P01A um0312 (NPC_OOSUBAME)
-    DEBUGINFO line=1938
+    DEBUGINFO line=1958
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SWELLOW
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2026,7 +2046,7 @@ script g8_talk_um0312   # EoS T01P01A um0312 (NPC_OOSUBAME)
 end
 
 script g8_talk_um0313   # EoS T01P01A um0313 (NPC_KEMUSSO)
-    DEBUGINFO line=2029
+    DEBUGINFO line=2049
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_WURMPLE
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2100,7 +2120,7 @@ actors g8_s2_lives
 end
 
 script g8_sky_ch3_detour_event control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS: the coroutine starts
-    DEBUGINFO line=2103
+    DEBUGINFO line=2123
     EXECUTE_FUNCTION SKY_CH3_DETOUR_EVENT
     HALT
 end
@@ -2125,7 +2145,7 @@ actors g8_s3_lives
 end
 
 script g8_sky_ch3_vision_event control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS: the coroutine starts
-    DEBUGINFO line=2128
+    DEBUGINFO line=2148
     EXECUTE_FUNCTION SKY_CH3_VISION_EVENT
     HALT
 end
@@ -2147,7 +2167,7 @@ actors g8_s4_lives
 end
 
 script g8_talk_um0314   # EoS T01P01A um0314 (NPC_BANEBUU)
-    DEBUGINFO line=2150
+    DEBUGINFO line=2170
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SPOINK
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2183,7 +2203,7 @@ script g8_talk_um0314   # EoS T01P01A um0314 (NPC_BANEBUU)
 end
 
 script g8_talk_um0316   # EoS T01P01A um0316 (NPC_POPPO)
-    DEBUGINFO line=2186
+    DEBUGINFO line=2206
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_PIDGEY
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2212,7 +2232,7 @@ script g8_talk_um0316   # EoS T01P01A um0316 (NPC_POPPO)
 end
 
 script g8_talk_um0317   # EoS T01P01A um0317 (NPC_TANEBOO)
-    DEBUGINFO line=2215
+    DEBUGINFO line=2235
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SEEDOT
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2240,7 +2260,7 @@ script g8_talk_um0317   # EoS T01P01A um0317 (NPC_TANEBOO)
 end
 
 script g8_talk_um0318   # EoS T01P01A um0318 (NPC_OOSUBAME)
-    DEBUGINFO line=2243
+    DEBUGINFO line=2263
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SWELLOW
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2331,7 +2351,7 @@ script g8_talk_um0318   # EoS T01P01A um0318 (NPC_OOSUBAME)
 end
 
 script g8_talk_um0319   # EoS T01P01A um0319 (NPC_KEMUSSO)
-    DEBUGINFO line=2334
+    DEBUGINFO line=2354
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_WURMPLE
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2438,7 +2458,7 @@ static const struct GroundEventData s_gs181_g8_s0_evts[] = {
 ```
 
 script g8_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Treasure Town, the square (EoS T01P01A, station UM03)
-    DEBUGINFO line=2441
+    DEBUGINFO line=2461
     SELECT_MAP SKY_TREASURE_TOWN_SQUARE
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     SELECT_ENTITIES group=-1 sector=1   # signs, objects, shopkeepers
@@ -2453,6 +2473,13 @@ script g8_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Treasure Town
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 5   # ch4 (chapter 4)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 5   # ch4 (chapter 4)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 5   # ch4 (chapter 4)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 13   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 13   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 13   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 13   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 13   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 13   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 13   # ch5 (chapter 5)
     JUMP_LABEL 6
   LABEL 0
     SELECT_LIVES group=-1 sector=2   # town1: who is there
@@ -2473,6 +2500,9 @@ script g8_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Treasure Town
     JUMP_LABEL 6
   LABEL 5
     SELECT_LIVES group=-1 sector=16   # ch4: who is there
+    JUMP_LABEL 6
+  LABEL 13
+    SELECT_LIVES group=-1 sector=17   # ch5: who is there
     JUMP_LABEL 6
   LABEL 6
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -2505,32 +2535,32 @@ script g8_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Treasure Town
 end
 
 script g9_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_TREASURE_TOWN_SQUARE (entry 2)
-    DEBUGINFO line=2508
+    DEBUGINFO line=2538
     SKY_GOTO_MAP MAP_SKY_TREASURE_TOWN_SQUARE 2
     HALT
 end
 
 script g9_sign_enter16   # EoS T01P02A enter16
-    DEBUGINFO line=2514
+    DEBUGINFO line=2544
     WAIT 1
     MSG_INSTANT text="{CENTER_ALIGN}\n{CENTER_ALIGN}← Sharpedo Bluff"   # EoS message_Notice
     JUMP_SCRIPT END_TALK
 end
 
 script g9_sign_enter17   # EoS T01P02A enter17
-    DEBUGINFO line=2521
+    DEBUGINFO line=2551
     WAIT 1
     MSG_INSTANT text="{CENTER_ALIGN}Move Linking and\n{CENTER_ALIGN}Banking Services This Way →\n{CENTER_ALIGN}Electivire Link Shop    Duskull Bank"   # EoS message_Notice
     JUMP_SCRIPT END_TALK
 end
 
 script g9_obj
-    DEBUGINFO line=2528
+    DEBUGINFO line=2558
     HALT
 end
 
 script g9_talk_enter10   # EoS T01P02A enter10 (NPC_GARUURA)
-    DEBUGINFO line=2533
+    DEBUGINFO line=2563
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_KANGASKHAN
     WAIT 1
     SPECIAL_TEXT SPECIAL_TEXT_STORAGE_WITH_DIALOG 0 0   # EoS message_Menu(MENU_KANGASKHAN_STORAGE)
@@ -2538,7 +2568,7 @@ script g9_talk_enter10   # EoS T01P02A enter10 (NPC_GARUURA)
 end
 
 script g9_counter_enter10   # EoS T01P02A enter10 (NPC_GARUURA)
-    DEBUGINFO line=2541
+    DEBUGINFO line=2571
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_KANGASKHAN   # the shopkeeper behind the counter
     WAIT 1
     SPECIAL_TEXT SPECIAL_TEXT_STORAGE_WITH_DIALOG 0 0   # EoS message_Menu(MENU_KANGASKHAN_STORAGE)
@@ -2546,7 +2576,7 @@ script g9_counter_enter10   # EoS T01P02A enter10 (NPC_GARUURA)
 end
 
 script g9_talk_enter11   # EoS T01P02A enter11 (NPC_KAKUREON2)
-    DEBUGINFO line=2549
+    DEBUGINFO line=2579
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_KECLEON_PURPLE
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2582,7 +2612,7 @@ script g9_talk_enter11   # EoS T01P02A enter11 (NPC_KAKUREON2)
 end
 
 script g9_counter_enter11   # EoS T01P02A enter11 (NPC_KAKUREON2)
-    DEBUGINFO line=2585
+    DEBUGINFO line=2615
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_KECLEON_PURPLE   # the shopkeeper behind the counter
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2618,7 +2648,7 @@ script g9_counter_enter11   # EoS T01P02A enter11 (NPC_KAKUREON2)
 end
 
 script g9_talk_enter12   # EoS T01P02A enter12 (NPC_KAKUREON1)
-    DEBUGINFO line=2621
+    DEBUGINFO line=2651
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_KECLEON
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2655,7 +2685,7 @@ script g9_talk_enter12   # EoS T01P02A enter12 (NPC_KAKUREON1)
 end
 
 script g9_counter_enter12   # EoS T01P02A enter12 (NPC_KAKUREON1)
-    DEBUGINFO line=2658
+    DEBUGINFO line=2688
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_KECLEON   # the shopkeeper behind the counter
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2709,7 +2739,7 @@ objects g9_s1_objs
 end
 
 script g9_talk_um0301   # EoS T01P02A um0301 (NPC_YARUKIMONO)
-    DEBUGINFO line=2712
+    DEBUGINFO line=2742
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_VIGOROTH
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2744,7 +2774,7 @@ script g9_talk_um0301   # EoS T01P02A um0301 (NPC_YARUKIMONO)
 end
 
 script g9_talk_um0303   # EoS T01P02A um0303 (NPC_KAGEBOUZU)
-    DEBUGINFO line=2747
+    DEBUGINFO line=2777
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SHUPPET
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2778,7 +2808,7 @@ script g9_talk_um0303   # EoS T01P02A um0303 (NPC_KAGEBOUZU)
 end
 
 script g9_talk_um0304   # EoS T01P02A um0304 (NPC_YAMIKARASU)
-    DEBUGINFO line=2781
+    DEBUGINFO line=2811
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_MURKROW
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2833,7 +2863,7 @@ actors g9_s4_lives
 end
 
 script g9_talk_um0305   # EoS T01P02A um0305 (NPC_YARUKIMONO)
-    DEBUGINFO line=2836
+    DEBUGINFO line=2866
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_VIGOROTH
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2868,7 +2898,7 @@ script g9_talk_um0305   # EoS T01P02A um0305 (NPC_YARUKIMONO)
 end
 
 script g9_talk_um0307   # EoS T01P02A um0307 (NPC_KAGEBOUZU)
-    DEBUGINFO line=2871
+    DEBUGINFO line=2901
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SHUPPET
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2902,7 +2932,7 @@ script g9_talk_um0307   # EoS T01P02A um0307 (NPC_KAGEBOUZU)
 end
 
 script g9_talk_um0308   # EoS T01P02A um0308 (NPC_YAMIKARASU)
-    DEBUGINFO line=2905
+    DEBUGINFO line=2935
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_MURKROW
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -2968,7 +2998,7 @@ static const struct GroundEventData s_gs181_g9_s0_evts[] = {
 ```
 
 script g9_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Treasure Town, the west side (EoS T01P02A, station UM03): Kecleon Market, Kangaskhan Storage
-    DEBUGINFO line=2971
+    DEBUGINFO line=3001
     SELECT_MAP SKY_TREASURE_TOWN_WEST
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     SELECT_ENTITIES group=-1 sector=1   # signs, objects, shopkeepers
@@ -2983,6 +3013,13 @@ script g9_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Treasure Town
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 5   # ch4 (chapter 4)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 5   # ch4 (chapter 4)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 5   # ch4 (chapter 4)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 11   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 11   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 11   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 11   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 11   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 11   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 11   # ch5 (chapter 5)
     JUMP_LABEL 6
   LABEL 0
     SELECT_LIVES group=-1 sector=2   # town1: who is there
@@ -3001,6 +3038,9 @@ script g9_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Treasure Town
     JUMP_LABEL 6
   LABEL 5
     SELECT_LIVES group=-1 sector=14   # ch4: who is there
+    JUMP_LABEL 6
+  LABEL 11
+    SELECT_LIVES group=-1 sector=15   # ch5: who is there
     JUMP_LABEL 6
   LABEL 6
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -3025,13 +3065,13 @@ script g9_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Treasure Town
 end
 
 script g10_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_B2F_CH3 (entry 3)
-    DEBUGINFO line=3028
+    DEBUGINFO line=3068
     SKY_GOTO_MAP MAP_SKY_GUILD_B2F_CH3 3
     HALT
 end
 
 script g10_talk_um0301   # EoS G01P05A um0301 (NPC_PUKURIN)
-    DEBUGINFO line=3034
+    DEBUGINFO line=3074
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_WIGGLYTUFF
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -3074,7 +3114,7 @@ actors g10_s2_lives
 end
 
 script g10_talk_um0302   # EoS G01P05A um0302 (NPC_PUKURIN)
-    DEBUGINFO line=3077
+    DEBUGINFO line=3117
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_WIGGLYTUFF
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -3129,7 +3169,7 @@ static const struct GroundEventData s_gs181_g10_s0_evts[] = {
 ```
 
 script g10_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Wigglytuff's room (EoS G01P05A, station UM03)
-    DEBUGINFO line=3132
+    DEBUGINFO line=3172
     SELECT_MAP SKY_GUILD_WIGGLYTUFF_CH3
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 0   # open
@@ -3141,6 +3181,13 @@ script g10_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Wigglytuff's
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 3   # ch4 (chapter 4)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 3   # ch4 (chapter 4)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 3   # ch4 (chapter 4)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 7   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 7   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 7   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 7   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 7   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 7   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 7   # ch5 (chapter 5)
     JUMP_LABEL 4
   LABEL 0
     SELECT_LIVES group=-1 sector=2   # open: who is there
@@ -3153,6 +3200,9 @@ script g10_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Wigglytuff's
     JUMP_LABEL 4
   LABEL 3
     SELECT_LIVES group=-1 sector=12   # ch4: who is there
+    JUMP_LABEL 4
+  LABEL 7
+    SELECT_LIVES group=-1 sector=13   # ch5: who is there
     JUMP_LABEL 4
   LABEL 4
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -3169,13 +3219,13 @@ script g10_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Wigglytuff's
 end
 
 script g11_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_B2F_CH3 (entry 4)
-    DEBUGINFO line=3172
+    DEBUGINFO line=3222
     SKY_GOTO_MAP MAP_SKY_GUILD_B2F_CH3 4
     HALT
 end
 
 script g11_sign_enter04   # EoS G01P06A enter04
-    DEBUGINFO line=3178
+    DEBUGINFO line=3228
     WAIT 1
     MSG_INSTANT text="{CENTER_ALIGN}Please wash up before eating!\n{CENTER_ALIGN}                             -Chimecho"   # EoS message_Notice
     JUMP_SCRIPT END_TALK
@@ -3186,7 +3236,7 @@ objects g11_s1_objs
 end
 
 script g11_talk_um0301   # EoS G01P06A um0301 (NPC_CHIRIIN)
-    DEBUGINFO line=3189
+    DEBUGINFO line=3239
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CHIMECHO
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -3239,7 +3289,7 @@ actors g11_s2_lives
 end
 
 script g11_talk_um0302   # EoS G01P06A um0302 (NPC_CHIRIIN)
-    DEBUGINFO line=3242
+    DEBUGINFO line=3292
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CHIMECHO
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -3304,7 +3354,7 @@ static const struct GroundEventData s_gs181_g11_s0_evts[] = {
 ```
 
 script g11_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the mess hall by day (EoS G01P06A, station UM03; shown on chapter 2's g01p06b)
-    DEBUGINFO line=3307
+    DEBUGINFO line=3357
     SELECT_MAP SKY_GUILD_MESS_HALL_CH3
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     SELECT_ENTITIES group=-1 sector=1   # signs, objects, shopkeepers
@@ -3345,7 +3395,7 @@ script g11_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the mess hal
 end
 
 script g12_sign_enter07   # EoS G01P07A enter07
-    DEBUGINFO line=3348
+    DEBUGINFO line=3398
     WAIT 1
     MSG_INSTANT text="{CENTER_ALIGN}GET UP ALREADY!\n{CENTER_ALIGN}         -Loudred"   # EoS message_Notice
     JUMP_SCRIPT END_TALK
@@ -3361,7 +3411,7 @@ actors g12_s10_lives
 end
 
 script g12_ev_enter04 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS G01P07A enter04
-    DEBUGINFO line=3364
+    DEBUGINFO line=3414
     WAIT 1
     UPDATE_VARINT CALC_SET GROUND_ENTER_LINK 2   # Continue: the crew room, at the bed
     SET_ARRAYVAL SKY_SCENARIO_MAIN_BIT_FLAG 7 1   # EoS $SCENARIO_MAIN_BIT_FLAG[7] = 1;
@@ -3401,7 +3451,7 @@ static const struct GroundEventData s_gs181_g12_s0_evts[] = {
 ```
 
 script g12_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the crew room (EoS G01P07A): the morning starts here, the beds save
-    DEBUGINFO line=3404
+    DEBUGINFO line=3454
     SELECT_MAP SKY_GUILD_CREW_ROOM_CH3
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     SELECT_ENTITIES group=-1 sector=1   # signs, objects, shopkeepers
@@ -3452,14 +3502,14 @@ end
 
 
 script g13_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_TREASURE_TOWN_WEST (entry 2)
-    DEBUGINFO line=3455
+    DEBUGINFO line=3505
     SKY_AMBIENCE_FADEOUT 30
     SKY_GOTO_MAP MAP_SKY_TREASURE_TOWN_WEST 2
     HALT
 end
 
 script g13_sign_enter12   # EoS H01P99A enter12: the sign on the ledge
-    DEBUGINFO line=3462
+    DEBUGINFO line=3512
     WAIT 1
     MSG_INSTANT text="{CENTER_ALIGN}\n{CENTER_ALIGN}Treasure Town →"   # EoS message_Notice
     JUMP_SCRIPT END_TALK
@@ -3473,7 +3523,7 @@ end
 # Dugtrio gazing at the sea (EoS H01P99A um03 sector 8 from (4, 7), um04 sector 3 from
 # (5, 5): both at (22, 16) facing left; um0301 and um0401 say the same)
 script g13_talk_um0301   # EoS H01P99A um0301 (NPC_DAGUTORIO)
-    DEBUGINFO line=3476
+    DEBUGINFO line=3526
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_DUGTRIO
     WAIT 1
     PORTRAIT place=LEFT_BOTTOM_FLIP who=TALK_A emotion=NORMAL
@@ -3487,7 +3537,7 @@ script g13_talk_um0301   # EoS H01P99A um0301 (NPC_DAGUTORIO)
 end
 
 script g13_talk_um0401   # EoS H01P99A um0401 (NPC_DAGUTORIO)
-    DEBUGINFO line=3490
+    DEBUGINFO line=3540
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_DUGTRIO
     WAIT 1
     PORTRAIT place=LEFT_BOTTOM_FLIP who=TALK_A emotion=NORMAL
@@ -3508,6 +3558,10 @@ actors g13_s12_lives
     actor kind=SKY_LIVES_DUGTRIO facing=WEST x=22 y=16.5 script=ch3_stand script2=g13_talk_um0401   # EoS NPC_DAGUTORIO
 end
 
+actors g13_s13_lives
+    actor kind=SKY_LIVES_DUGTRIO facing=WEST x=22 y=16.5 script=ch3_stand   # EoS NPC_DAGUTORIO (um05 sector 7)
+end
+
 objects g13_s1_objs
     object kind=15 w=3 h=1 x=52.5 y=20.5 script2=g13_sign_enter12   # EoS H01P99A enter12
 end
@@ -3521,7 +3575,7 @@ static const struct GroundEventData s_gs181_g13_s0_evts[] = {
 ```
 
 script g13_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Sharpedo Bluff (EoS H01P99A, stations UM03 / UM04: no chapter-3 scene)
-    DEBUGINFO line=3524
+    DEBUGINFO line=3578
     SELECT_MAP SKY_SHARPEDO_BLUFF
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 0   # after (chapter 4)
@@ -3529,12 +3583,22 @@ script g13_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Sharpedo Blu
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 1   # ch4 (chapter 4)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 1   # ch4 (chapter 4)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 1   # ch4 (chapter 4)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 3   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 3   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 3   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 3   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 3   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 3   # ch5 (chapter 5)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 3   # ch5 (chapter 5)
     JUMP_LABEL 2
   LABEL 0
     SELECT_LIVES group=-1 sector=11   # after: Dugtrio
     JUMP_LABEL 2
   LABEL 1
     SELECT_LIVES group=-1 sector=12   # ch4: Dugtrio
+    JUMP_LABEL 2
+  LABEL 3
+    SELECT_LIVES group=-1 sector=13   # ch5: Dugtrio, silent (EoS um0501 speaks only in a later side story)
     JUMP_LABEL 2
   LABEL 2
     SELECT_LIVES group=-1 sector=10
@@ -3547,25 +3611,25 @@ script g13_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Sharpedo Blu
 end
 
 script g14_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_B2F_CH3 (entry 2)
-    DEBUGINFO line=3550
+    DEBUGINFO line=3614
     SKY_GOTO_MAP MAP_SKY_GUILD_B2F_CH3 2
     HALT
 end
 
 script g14_exit1 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_CREW_ROOM_CH3 (entry 1)
-    DEBUGINFO line=3556
+    DEBUGINFO line=3620
     SKY_GOTO_MAP MAP_SKY_GUILD_CREW_ROOM_CH3 1
     HALT
 end
 
 script g14_exit2 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_SUNFLORA_ROOM (entry 1)
-    DEBUGINFO line=3562
+    DEBUGINFO line=3626
     SKY_GOTO_MAP MAP_SKY_GUILD_SUNFLORA_ROOM 1
     HALT
 end
 
 script g14_exit3 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_BIDOOF_ROOM (entry 1)
-    DEBUGINFO line=3568
+    DEBUGINFO line=3632
     SKY_GOTO_MAP MAP_SKY_GUILD_BIDOOF_ROOM 1
     HALT
 end
@@ -3601,7 +3665,7 @@ static const struct GroundEventData s_gs181_g14_s0_evts[] = {
 ```
 
 script g14_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the crew quarters' corridor (EoS G01P08A)
-    DEBUGINFO line=3604
+    DEBUGINFO line=3668
     SELECT_MAP SKY_GUILD_CREW_HALL
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -3630,7 +3694,7 @@ script g14_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the crew qua
 end
 
 script g15_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_CREW_HALL (entry 3)
-    DEBUGINFO line=3633
+    DEBUGINFO line=3697
     SKY_GOTO_MAP MAP_SKY_GUILD_CREW_HALL 3
     HALT
 end
@@ -3648,7 +3712,7 @@ static const struct GroundEventData s_gs181_g15_s0_evts[] = {
 ```
 
 script g15_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Sunflora's room (EoS G01P09A; her special episode's room)
-    DEBUGINFO line=3651
+    DEBUGINFO line=3715
     SELECT_MAP SKY_GUILD_SUNFLORA_ROOM
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -3665,7 +3729,7 @@ script g15_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Sunflora's r
 end
 
 script g16_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_CREW_HALL (entry 4)
-    DEBUGINFO line=3668
+    DEBUGINFO line=3732
     SKY_GOTO_MAP MAP_SKY_GUILD_CREW_HALL 4
     HALT
 end
@@ -3683,7 +3747,7 @@ static const struct GroundEventData s_gs181_g16_s0_evts[] = {
 ```
 
 script g16_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Bidoof's room (EoS G01P10A; his special episode's room)
-    DEBUGINFO line=3686
+    DEBUGINFO line=3750
     SELECT_MAP SKY_GUILD_BIDOOF_ROOM
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -3700,19 +3764,19 @@ script g16_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Bidoof's roo
 end
 
 script g17_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # placeholder (made by hand)
-    DEBUGINFO line=3703
+    DEBUGINFO line=3767
     SELECT_MAP SKY_GUILD_B2F
     JUMP_SCRIPT COMMON_ENTER
 end
 
 script g18_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # placeholder (made by hand)
-    DEBUGINFO line=3709
+    DEBUGINFO line=3773
     SELECT_MAP SKY_GUILD_B2F
     JUMP_SCRIPT COMMON_ENTER
 end
 
 script g19_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # placeholder (made by hand)
-    DEBUGINFO line=3715
+    DEBUGINFO line=3779
     SELECT_MAP SKY_GUILD_B2F
     JUMP_SCRIPT COMMON_ENTER
 end
@@ -3722,7 +3786,7 @@ end
 # ------------------------------------------------------------------------
 
 script g20_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3725
+    DEBUGINFO line=3789
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -3847,7 +3911,7 @@ script g20_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g20_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=3850
+    DEBUGINFO line=3914
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3887,7 +3951,7 @@ script g20_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g20_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=3890
+    DEBUGINFO line=3954
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3931,7 +3995,7 @@ script g20_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g20_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
-    DEBUGINFO line=3934
+    DEBUGINFO line=3998
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3969,7 +4033,7 @@ end
 # ------------------------------------------------------------------------
 
 script g21_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3972
+    DEBUGINFO line=4036
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
@@ -4071,7 +4135,7 @@ script g21_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g21_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=4074
+    DEBUGINFO line=4138
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 84
@@ -4084,7 +4148,7 @@ script g21_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g21_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=4087
+    DEBUGINFO line=4151
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 78
@@ -4104,7 +4168,7 @@ script g21_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g21_s1_wigglytuff   # EoS actor NPC_PUKURIN, layer 1
-    DEBUGINFO line=4107
+    DEBUGINFO line=4171
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 86
@@ -4114,7 +4178,7 @@ script g21_s1_wigglytuff   # EoS actor NPC_PUKURIN, layer 1
 end
 
 script g21_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
-    DEBUGINFO line=4117
+    DEBUGINFO line=4181
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -4136,7 +4200,7 @@ script g21_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
 end
 
 script g21_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
-    DEBUGINFO line=4139
+    DEBUGINFO line=4203
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 70
@@ -4152,7 +4216,7 @@ script g21_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
 end
 
 script g21_s1_chimecho   # EoS actor NPC_CHIRIIN, layer 1
-    DEBUGINFO line=4155
+    DEBUGINFO line=4219
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 74
@@ -4173,7 +4237,7 @@ script g21_s1_chimecho   # EoS actor NPC_CHIRIIN, layer 1
 end
 
 script g21_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
-    DEBUGINFO line=4176
+    DEBUGINFO line=4240
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 80
@@ -4187,7 +4251,7 @@ script g21_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
 end
 
 script g21_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
-    DEBUGINFO line=4190
+    DEBUGINFO line=4254
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 76
@@ -4208,7 +4272,7 @@ script g21_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
 end
 
 script g21_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
-    DEBUGINFO line=4211
+    DEBUGINFO line=4275
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 82
@@ -4222,7 +4286,7 @@ script g21_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
 end
 
 script g21_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
-    DEBUGINFO line=4225
+    DEBUGINFO line=4289
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 72
@@ -4244,7 +4308,7 @@ script g21_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
 end
 
 script g21_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
-    DEBUGINFO line=4247
+    DEBUGINFO line=4311
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -4260,7 +4324,7 @@ script g21_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
 end
 
 script g21_s2_chatot   # EoS actor NPC_PERAPPU, layer 2
-    DEBUGINFO line=4263
+    DEBUGINFO line=4327
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4295,7 +4359,7 @@ end
 # ------------------------------------------------------------------------
 
 script g22_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=4298
+    DEBUGINFO line=4362
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
@@ -4337,7 +4401,7 @@ script g22_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g22_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=4340
+    DEBUGINFO line=4404
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -4355,7 +4419,7 @@ script g22_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g22_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=4358
+    DEBUGINFO line=4422
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -4372,7 +4436,7 @@ script g22_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g22_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
-    DEBUGINFO line=4375
+    DEBUGINFO line=4439
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4403,7 +4467,7 @@ end
 # ------------------------------------------------------------------------
 
 script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=4406
+    DEBUGINFO line=4470
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -4630,7 +4694,7 @@ script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g23_s1_chatot   # EoS actor NPC_PERAPPU, layer 1
-    DEBUGINFO line=4633
+    DEBUGINFO line=4697
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4681,7 +4745,7 @@ script g23_s1_chatot   # EoS actor NPC_PERAPPU, layer 1
 end
 
 script g23_s2_player   # EoS actor PLAYER, layer 2
-    DEBUGINFO line=4684
+    DEBUGINFO line=4748
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4709,7 +4773,7 @@ script g23_s2_player   # EoS actor PLAYER, layer 2
 end
 
 script g23_s3_partner   # EoS actor ATTENDANT1, layer 3
-    DEBUGINFO line=4712
+    DEBUGINFO line=4776
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4754,7 +4818,7 @@ script g23_s3_partner   # EoS actor ATTENDANT1, layer 3
 end
 
 script g23_s4_bidoof   # EoS actor NPC_BIPPA, layer 4
-    DEBUGINFO line=4757
+    DEBUGINFO line=4821
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4818,7 +4882,7 @@ end
 # ------------------------------------------------------------------------
 
 script g24_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=4821
+    DEBUGINFO line=4885
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=BIDOOF id=SKY_LIVES_BIDOOF   # the text names it
@@ -4901,7 +4965,7 @@ script g24_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g24_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=4904
+    DEBUGINFO line=4968
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -4923,7 +4987,7 @@ script g24_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g24_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=4926
+    DEBUGINFO line=4990
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -4945,7 +5009,7 @@ script g24_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g24_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
-    DEBUGINFO line=4948
+    DEBUGINFO line=5012
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4984,7 +5048,7 @@ end
 # ------------------------------------------------------------------------
 
 script g25_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=4987
+    DEBUGINFO line=5051
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     BGM_SWITCH SKY_WIGGLYTUFFS_GUILD_REMIX
@@ -5010,7 +5074,7 @@ script g25_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g25_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
-    DEBUGINFO line=5013
+    DEBUGINFO line=5077
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -5019,7 +5083,7 @@ script g25_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
 end
 
 script g25_s2_player   # EoS actor PLAYER, layer 2
-    DEBUGINFO line=5022
+    DEBUGINFO line=5086
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -5028,7 +5092,7 @@ script g25_s2_player   # EoS actor PLAYER, layer 2
 end
 
 script g25_s3_partner   # EoS actor ATTENDANT1, layer 3
-    DEBUGINFO line=5031
+    DEBUGINFO line=5095
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -5053,7 +5117,7 @@ end
 # ------------------------------------------------------------------------
 
 script g26_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5056
+    DEBUGINFO line=5120
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=BIDOOF id=SKY_LIVES_BIDOOF   # the text names it
@@ -5105,7 +5169,7 @@ script g26_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g26_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=5108
+    DEBUGINFO line=5172
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -5120,7 +5184,7 @@ script g26_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g26_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=5123
+    DEBUGINFO line=5187
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -5141,7 +5205,7 @@ script g26_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g26_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
-    DEBUGINFO line=5144
+    DEBUGINFO line=5208
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5168,7 +5232,7 @@ end
 # ------------------------------------------------------------------------
 
 script g27_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5171
+    DEBUGINFO line=5235
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -5239,7 +5303,7 @@ script g27_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g27_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=5242
+    DEBUGINFO line=5306
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -5253,7 +5317,7 @@ script g27_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g27_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=5256
+    DEBUGINFO line=5320
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5268,7 +5332,7 @@ script g27_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g27_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
-    DEBUGINFO line=5271
+    DEBUGINFO line=5335
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5295,7 +5359,7 @@ end
 # ------------------------------------------------------------------------
 
 script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5298
+    DEBUGINFO line=5362
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -5336,7 +5400,7 @@ end
 # ------------------------------------------------------------------------
 
 script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5339
+    DEBUGINFO line=5403
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -5399,7 +5463,7 @@ script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g29_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=5402
+    DEBUGINFO line=5466
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -5410,7 +5474,7 @@ script g29_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g29_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=5413
+    DEBUGINFO line=5477
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5423,7 +5487,7 @@ script g29_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g29_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
-    DEBUGINFO line=5426
+    DEBUGINFO line=5490
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5454,7 +5518,7 @@ end
 # ------------------------------------------------------------------------
 
 script g30_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5457
+    DEBUGINFO line=5521
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -5482,7 +5546,7 @@ script g30_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g30_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=5485
+    DEBUGINFO line=5549
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5495,7 +5559,7 @@ script g30_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g30_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=5498
+    DEBUGINFO line=5562
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5519,7 +5583,7 @@ end
 # ------------------------------------------------------------------------
 
 script g31_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5522
+    DEBUGINFO line=5586
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -5735,7 +5799,7 @@ script g31_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g31_s0_kecleon   # EoS actor NPC_KAKUREON1, layer 0
-    DEBUGINFO line=5738
+    DEBUGINFO line=5802
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KECLEON id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5766,7 +5830,7 @@ script g31_s0_kecleon   # EoS actor NPC_KAKUREON1, layer 0
 end
 
 script g31_s0_kecleon_purple   # EoS actor NPC_KAKUREON2, layer 0
-    DEBUGINFO line=5769
+    DEBUGINFO line=5833
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -5798,7 +5862,7 @@ script g31_s0_kecleon_purple   # EoS actor NPC_KAKUREON2, layer 0
 end
 
 script g31_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=5801
+    DEBUGINFO line=5865
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5825,7 +5889,7 @@ script g31_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g31_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=5828
+    DEBUGINFO line=5892
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -5849,7 +5913,7 @@ script g31_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g31_s1_marill   # EoS actor NPC_MARIRU, layer 1
-    DEBUGINFO line=5852
+    DEBUGINFO line=5916
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=MARILL id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5878,7 +5942,7 @@ script g31_s1_marill   # EoS actor NPC_MARIRU, layer 1
 end
 
 script g31_s1_azurill   # EoS actor NPC_RURIRI, layer 1
-    DEBUGINFO line=5881
+    DEBUGINFO line=5945
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=AZURILL id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5934,7 +5998,7 @@ script g31_s1_azurill   # EoS actor NPC_RURIRI, layer 1
 end
 
 script g31_s2_obj0_p03p02a1   # EoS object P03P02A1_128, layer 2
-    DEBUGINFO line=5937
+    DEBUGINFO line=6001
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 76
     MOVE_RELATIVE speed=256 dx=-72 dy=4   # EoS SlidePositionMark to Position<'m11', 42, 24.5>
@@ -5966,7 +6030,7 @@ end
 # ------------------------------------------------------------------------
 
 script g32_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5969
+    DEBUGINFO line=6033
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_MT_BRISTLE_PEAK   # EoS LEVEL_S04P01A: a black screen
@@ -5990,7 +6054,7 @@ end
 # ------------------------------------------------------------------------
 
 script g33_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5993
+    DEBUGINFO line=6057
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_MT_BRISTLE_PEAK   # EoS LEVEL_S04P01A: a black screen
@@ -6013,7 +6077,7 @@ end
 # ------------------------------------------------------------------------
 
 script g34_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6016
+    DEBUGINFO line=6080
     SET_PLACE_MODE 1
     # (the vision ended on white: kept, as EoS's back_SetGround under it)
     SELECT_MAP SKY_MT_BRISTLE_PEAK   # EoS LEVEL_S04P01A: a black screen
@@ -6036,7 +6100,7 @@ end
 # ------------------------------------------------------------------------
 
 script g35_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6039
+    DEBUGINFO line=6103
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -6216,7 +6280,7 @@ script g35_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g35_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=6219
+    DEBUGINFO line=6283
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6244,7 +6308,7 @@ script g35_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g35_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=6247
+    DEBUGINFO line=6311
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6281,7 +6345,7 @@ script g35_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g35_s0_kecleon_purple   # EoS actor NPC_KAKUREON2, layer 0
-    DEBUGINFO line=6284
+    DEBUGINFO line=6348
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KECLEON_PURPLE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6301,7 +6365,7 @@ script g35_s0_kecleon_purple   # EoS actor NPC_KAKUREON2, layer 0
 end
 
 script g35_s0_kecleon   # EoS actor NPC_KAKUREON1, layer 0
-    DEBUGINFO line=6304
+    DEBUGINFO line=6368
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KECLEON id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6317,7 +6381,7 @@ script g35_s0_kecleon   # EoS actor NPC_KAKUREON1, layer 0
 end
 
 script g35_s0_marill   # EoS actor NPC_MARIRU, layer 0
-    DEBUGINFO line=6320
+    DEBUGINFO line=6384
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=MARILL id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6331,7 +6395,7 @@ script g35_s0_marill   # EoS actor NPC_MARIRU, layer 0
 end
 
 script g35_s0_azurill   # EoS actor NPC_RURIRI, layer 0
-    DEBUGINFO line=6334
+    DEBUGINFO line=6398
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=AZURILL id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6372,7 +6436,7 @@ end
 # ------------------------------------------------------------------------
 
 script g36_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6375
+    DEBUGINFO line=6439
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -6539,7 +6603,7 @@ script g36_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g36_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=6542
+    DEBUGINFO line=6606
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6561,7 +6625,7 @@ script g36_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g36_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=6564
+    DEBUGINFO line=6628
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6581,7 +6645,7 @@ script g36_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g36_s0_azurill   # EoS actor NPC_RURIRI, layer 0
-    DEBUGINFO line=6584
+    DEBUGINFO line=6648
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=AZURILL id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6614,7 +6678,7 @@ script g36_s0_azurill   # EoS actor NPC_RURIRI, layer 0
 end
 
 script g36_s0_drowzee   # EoS actor NPC_SURIIPU, layer 0
-    DEBUGINFO line=6617
+    DEBUGINFO line=6681
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DROWZEE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6634,7 +6698,7 @@ script g36_s0_drowzee   # EoS actor NPC_SURIIPU, layer 0
 end
 
 script g36_s0_marill   # EoS actor NPC_MARIRU, layer 0
-    DEBUGINFO line=6637
+    DEBUGINFO line=6701
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=MARILL id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6671,7 +6735,7 @@ end
 # ------------------------------------------------------------------------
 
 script g37_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6674
+    DEBUGINFO line=6738
     SET_PLACE_MODE 1
     # (sector 1 comes from the scream's white: kept while the map loads)
     UPDATE_NAME kind=ACTOR_TYPE who=DROWZEE id=SKY_LIVES_DROWZEE   # the text names it
@@ -6720,7 +6784,7 @@ script g37_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g37_s0_drowzee   # EoS actor NPC_SURIIPU, layer 0
-    DEBUGINFO line=6723
+    DEBUGINFO line=6787
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DROWZEE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6728,7 +6792,7 @@ script g37_s0_drowzee   # EoS actor NPC_SURIIPU, layer 0
 end
 
 script g37_s0_azurill   # EoS actor NPC_RURIRI, layer 0
-    DEBUGINFO line=6731
+    DEBUGINFO line=6795
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=AZURILL id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6751,7 +6815,7 @@ end
 # ------------------------------------------------------------------------
 
 script g38_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6754
+    DEBUGINFO line=6818
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -6848,7 +6912,7 @@ script g38_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g38_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=6851
+    DEBUGINFO line=6915
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6872,7 +6936,7 @@ script g38_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g38_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=6875
+    DEBUGINFO line=6939
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6902,7 +6966,7 @@ end
 # ------------------------------------------------------------------------
 
 script g39_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6905
+    DEBUGINFO line=6969
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -7034,7 +7098,7 @@ script g39_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g39_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=7037
+    DEBUGINFO line=7101
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -7063,7 +7127,7 @@ script g39_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g39_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=7066
+    DEBUGINFO line=7130
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7099,7 +7163,7 @@ script g39_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g39_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
-    DEBUGINFO line=7102
+    DEBUGINFO line=7166
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7122,7 +7186,7 @@ script g39_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
 end
 
 script g39_s0_obj0_g01p03a1   # EoS object G01P03A1_100, layer 0
-    DEBUGINFO line=7125
+    DEBUGINFO line=7189
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 70
     SELECT_ANIMATION 4   # EoS SetAnimation(18)
@@ -7148,7 +7212,7 @@ end
 # ------------------------------------------------------------------------
 
 script g40_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=7151
+    DEBUGINFO line=7215
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=BIDOOF id=SKY_LIVES_BIDOOF   # the text names it
@@ -7220,7 +7284,7 @@ script g40_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g40_s0_dugtrio   # EoS actor NPC_DAGUTORIO, layer 0
-    DEBUGINFO line=7223
+    DEBUGINFO line=7287
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -7251,7 +7315,7 @@ script g40_s0_dugtrio   # EoS actor NPC_DAGUTORIO, layer 0
 end
 
 script g40_s0_swellow   # EoS actor NPC_OOSUBAME, layer 0
-    DEBUGINFO line=7254
+    DEBUGINFO line=7318
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 70
@@ -7275,7 +7339,7 @@ script g40_s0_swellow   # EoS actor NPC_OOSUBAME, layer 0
 end
 
 script g40_s0_wurmple   # EoS actor NPC_KEMUSSO, layer 0
-    DEBUGINFO line=7278
+    DEBUGINFO line=7342
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 72
@@ -7300,7 +7364,7 @@ script g40_s0_wurmple   # EoS actor NPC_KEMUSSO, layer 0
 end
 
 script g40_s0_obj0_v03p03a2   # EoS object V03P03A2_195, layer 0
-    DEBUGINFO line=7303
+    DEBUGINFO line=7367
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(8): drawn over the map's front layer
@@ -7308,7 +7372,7 @@ script g40_s0_obj0_v03p03a2   # EoS object V03P03A2_195, layer 0
 end
 
 script g40_s0_obj1_v03p03a1   # EoS object V03P03A1_193, layer 0
-    DEBUGINFO line=7311
+    DEBUGINFO line=7375
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
     SELECT_ANIMATION 1   # EoS SetAnimation(9)
@@ -7339,7 +7403,7 @@ end
 # ------------------------------------------------------------------------
 
 script g41_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=7342
+    DEBUGINFO line=7406
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -7488,7 +7552,7 @@ script g41_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g41_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=7491
+    DEBUGINFO line=7555
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7516,7 +7580,7 @@ script g41_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g41_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=7519
+    DEBUGINFO line=7583
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7565,7 +7629,7 @@ script g41_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g41_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
-    DEBUGINFO line=7568
+    DEBUGINFO line=7632
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7598,7 +7662,7 @@ script g41_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
 end
 
 script g41_s0_obj0_g01p03a1   # EoS object G01P03A1_100, layer 0
-    DEBUGINFO line=7601
+    DEBUGINFO line=7665
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
     SELECT_ANIMATION 5   # EoS SetAnimation(11)
@@ -7626,7 +7690,7 @@ end
 # ------------------------------------------------------------------------
 
 script g42_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=7629
+    DEBUGINFO line=7693
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -7696,7 +7760,7 @@ script g42_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g42_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=7699
+    DEBUGINFO line=7763
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -7715,7 +7779,7 @@ script g42_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g42_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=7718
+    DEBUGINFO line=7782
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7738,7 +7802,7 @@ script g42_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g42_s0_marill   # EoS actor NPC_MARIRU, layer 0
-    DEBUGINFO line=7741
+    DEBUGINFO line=7805
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=MARILL id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7773,7 +7837,7 @@ end
 # ------------------------------------------------------------------------
 
 script g43_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=7776
+    DEBUGINFO line=7840
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -7835,7 +7899,7 @@ script g43_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g43_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=7838
+    DEBUGINFO line=7902
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7862,7 +7926,7 @@ script g43_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g43_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=7865
+    DEBUGINFO line=7929
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7887,7 +7951,7 @@ script g43_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g43_s0_marill   # EoS actor NPC_MARIRU, layer 0
-    DEBUGINFO line=7890
+    DEBUGINFO line=7954
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=MARILL id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7910,7 +7974,7 @@ end
 # ------------------------------------------------------------------------
 
 script g44_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=7913
+    DEBUGINFO line=7977
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -8122,7 +8186,7 @@ script g44_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g44_s0_azurill   # EoS actor NPC_RURIRI, layer 0
-    DEBUGINFO line=8125
+    DEBUGINFO line=8189
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=AZURILL id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8180,7 +8244,7 @@ script g44_s0_azurill   # EoS actor NPC_RURIRI, layer 0
 end
 
 script g44_s0_drowzee   # EoS actor NPC_SURIIPU, layer 0
-    DEBUGINFO line=8183
+    DEBUGINFO line=8247
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DROWZEE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8223,7 +8287,7 @@ script g44_s0_drowzee   # EoS actor NPC_SURIIPU, layer 0
 end
 
 script g44_s1_player   # EoS actor PLAYER, layer 1
-    DEBUGINFO line=8226
+    DEBUGINFO line=8290
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -8236,7 +8300,7 @@ script g44_s1_player   # EoS actor PLAYER, layer 1
 end
 
 script g44_s1_partner   # EoS actor ATTENDANT1, layer 1
-    DEBUGINFO line=8239
+    DEBUGINFO line=8303
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8290,7 +8354,7 @@ end
 # ------------------------------------------------------------------------
 
 script g45_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=8293
+    DEBUGINFO line=8357
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -8331,7 +8395,7 @@ script g45_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g45_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=8334
+    DEBUGINFO line=8398
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -8341,7 +8405,7 @@ script g45_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g45_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=8344
+    DEBUGINFO line=8408
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8352,7 +8416,7 @@ script g45_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g45_s0_drowzee   # EoS actor NPC_SURIIPU, layer 0
-    DEBUGINFO line=8355
+    DEBUGINFO line=8419
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DROWZEE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8363,7 +8427,7 @@ script g45_s0_drowzee   # EoS actor NPC_SURIIPU, layer 0
 end
 
 script g45_s0_azurill   # EoS actor NPC_RURIRI, layer 0
-    DEBUGINFO line=8366
+    DEBUGINFO line=8430
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -8386,7 +8450,7 @@ end
 # ------------------------------------------------------------------------
 
 script g46_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=8389
+    DEBUGINFO line=8453
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -8441,7 +8505,7 @@ script g46_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g46_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=8444
+    DEBUGINFO line=8508
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -8450,7 +8514,7 @@ script g46_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g46_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=8453
+    DEBUGINFO line=8517
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8461,7 +8525,7 @@ script g46_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g46_s0_azurill   # EoS actor NPC_RURIRI, layer 0
-    DEBUGINFO line=8464
+    DEBUGINFO line=8528
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=AZURILL id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8477,7 +8541,7 @@ script g46_s0_azurill   # EoS actor NPC_RURIRI, layer 0
 end
 
 script g46_s0_drowzee   # EoS actor NPC_SURIIPU, layer 0
-    DEBUGINFO line=8480
+    DEBUGINFO line=8544
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DROWZEE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8502,7 +8566,7 @@ end
 # ------------------------------------------------------------------------
 
 script g47_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=8505
+    DEBUGINFO line=8569
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -8667,7 +8731,7 @@ script g47_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g47_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=8670
+    DEBUGINFO line=8734
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8684,7 +8748,7 @@ script g47_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g47_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=8687
+    DEBUGINFO line=8751
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8700,7 +8764,7 @@ script g47_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g47_s0_azurill   # EoS actor NPC_RURIRI, layer 0
-    DEBUGINFO line=8703
+    DEBUGINFO line=8767
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=AZURILL id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8744,7 +8808,7 @@ script g47_s0_azurill   # EoS actor NPC_RURIRI, layer 0
 end
 
 script g47_s0_magnemite   # EoS actor NPC_KOIRU, layer 0
-    DEBUGINFO line=8747
+    DEBUGINFO line=8811
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -8759,7 +8823,7 @@ script g47_s0_magnemite   # EoS actor NPC_KOIRU, layer 0
 end
 
 script g47_s0_magnemite2   # EoS actor NPC_KOIRU2, layer 0
-    DEBUGINFO line=8762
+    DEBUGINFO line=8826
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -8776,7 +8840,7 @@ script g47_s0_magnemite2   # EoS actor NPC_KOIRU2, layer 0
 end
 
 script g47_s0_drowzee   # EoS actor NPC_SURIIPU, layer 0
-    DEBUGINFO line=8779
+    DEBUGINFO line=8843
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DROWZEE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8794,7 +8858,7 @@ script g47_s0_drowzee   # EoS actor NPC_SURIIPU, layer 0
 end
 
 script g47_s0_magnezone   # EoS actor NPC_JIBAKOIRU, layer 0
-    DEBUGINFO line=8797
+    DEBUGINFO line=8861
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=MAGNEZONE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8814,7 +8878,7 @@ script g47_s0_magnezone   # EoS actor NPC_JIBAKOIRU, layer 0
 end
 
 script g47_s1_marill   # EoS actor NPC_MARIRU, layer 1
-    DEBUGINFO line=8817
+    DEBUGINFO line=8881
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=MARILL id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8840,28 +8904,28 @@ script g47_s1_marill   # EoS actor NPC_MARIRU, layer 1
 end
 
 script g47_s10_bidoof   # EoS actor NPC_BIPPA, layer 10
-    DEBUGINFO line=8843
+    DEBUGINFO line=8907
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g47_s10_bibarel   # EoS actor NPC_BIIDARU, layer 10
-    DEBUGINFO line=8850
+    DEBUGINFO line=8914
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g47_s10_bidoof_bro   # EoS actor NPC_BIPPA_BRO, layer 10
-    DEBUGINFO line=8857
+    DEBUGINFO line=8921
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g47_s10_bidoof_sis   # EoS actor NPC_BIPPA_SIS, layer 10
-    DEBUGINFO line=8864
+    DEBUGINFO line=8928
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
@@ -8893,7 +8957,7 @@ end
 # ------------------------------------------------------------------------
 
 script g48_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=8896
+    DEBUGINFO line=8960
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -8993,7 +9057,7 @@ script g48_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g48_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=8996
+    DEBUGINFO line=9060
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -9009,7 +9073,7 @@ script g48_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g48_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=9012
+    DEBUGINFO line=9076
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -9031,7 +9095,7 @@ script g48_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g48_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
-    DEBUGINFO line=9034
+    DEBUGINFO line=9098
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -9056,7 +9120,7 @@ end
 # ------------------------------------------------------------------------
 
 script g49_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9059
+    DEBUGINFO line=9123
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=DROWZEE id=SKY_LIVES_DROWZEE   # the text names it
@@ -9103,7 +9167,7 @@ script g49_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g49_s0_drowzee   # EoS actor NPC_SURIIPU, layer 0
-    DEBUGINFO line=9106
+    DEBUGINFO line=9170
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DROWZEE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -9111,7 +9175,7 @@ script g49_s0_drowzee   # EoS actor NPC_SURIIPU, layer 0
 end
 
 script g49_s0_azurill   # EoS actor NPC_RURIRI, layer 0
-    DEBUGINFO line=9114
+    DEBUGINFO line=9178
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=AZURILL id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -9134,7 +9198,7 @@ end
 # ------------------------------------------------------------------------
 
 script g50_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9137
+    DEBUGINFO line=9201
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -9210,7 +9274,7 @@ script g50_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g50_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=9213
+    DEBUGINFO line=9277
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -9235,7 +9299,7 @@ script g50_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g50_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=9238
+    DEBUGINFO line=9302
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -9276,7 +9340,7 @@ end
 # ------------------------------------------------------------------------
 
 script g51_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9279
+    DEBUGINFO line=9343
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     BGM_STOP
@@ -9306,7 +9370,7 @@ end
 # ------------------------------------------------------------------------
 
 script g52_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9309
+    DEBUGINFO line=9373
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -9372,7 +9436,7 @@ script g52_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g52_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=9375
+    DEBUGINFO line=9439
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -9383,7 +9447,7 @@ script g52_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g52_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=9386
+    DEBUGINFO line=9450
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -9415,7 +9479,7 @@ end
 # ------------------------------------------------------------------------
 
 script g53_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9418
+    DEBUGINFO line=9482
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     BGM_STOP
@@ -9448,7 +9512,7 @@ end
 # ------------------------------------------------------------------------
 
 script g54_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9451
+    DEBUGINFO line=9515
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -9526,7 +9590,7 @@ script g54_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g54_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=9529
+    DEBUGINFO line=9593
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -9537,7 +9601,7 @@ script g54_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g54_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=9540
+    DEBUGINFO line=9604
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -9557,7 +9621,7 @@ end
 # ------------------------------------------------------------------------
 
 script g55_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9560
+    DEBUGINFO line=9624
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -9578,7 +9642,7 @@ script g55_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g55_s0_obj0_v03p06a2   # EoS object V03P06A2_200, layer 0
-    DEBUGINFO line=9581
+    DEBUGINFO line=9645
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
     # eos: SetAnimation(3) (held on its first frame: the GBA's default state)
@@ -9586,7 +9650,7 @@ script g55_s0_obj0_v03p06a2   # EoS object V03P06A2_200, layer 0
 end
 
 script g55_s0_obj1_v03p06a1   # EoS object V03P06A1_196, layer 0
-    DEBUGINFO line=9589
+    DEBUGINFO line=9653
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
     # eos: SetAnimation(3) (held on its first frame: the GBA's default state)
@@ -9603,7 +9667,7 @@ end
 # ------------------------------------------------------------------------
 
 script g56_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9606
+    DEBUGINFO line=9670
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -9624,7 +9688,7 @@ script g56_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g56_s0_obj0_v03p06a2   # EoS object V03P06A2_200, layer 0
-    DEBUGINFO line=9627
+    DEBUGINFO line=9691
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
     # eos: SetAnimation(3) (held on its first frame: the GBA's default state)
@@ -9632,7 +9696,7 @@ script g56_s0_obj0_v03p06a2   # EoS object V03P06A2_200, layer 0
 end
 
 script g56_s0_obj1_v03p06a1   # EoS object V03P06A1_196, layer 0
-    DEBUGINFO line=9635
+    DEBUGINFO line=9699
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
     # eos: SetAnimation(3) (held on its first frame: the GBA's default state)
@@ -9649,7 +9713,7 @@ end
 # ------------------------------------------------------------------------
 
 script g57_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9652
+    DEBUGINFO line=9716
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -9670,7 +9734,7 @@ script g57_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g57_s0_obj0_v03p06a2   # EoS object V03P06A2_200, layer 0
-    DEBUGINFO line=9673
+    DEBUGINFO line=9737
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
     # eos: SetAnimation(3) (held on its first frame: the GBA's default state)
@@ -9678,7 +9742,7 @@ script g57_s0_obj0_v03p06a2   # EoS object V03P06A2_200, layer 0
 end
 
 script g57_s0_obj1_v03p06a1   # EoS object V03P06A1_196, layer 0
-    DEBUGINFO line=9681
+    DEBUGINFO line=9745
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
     # eos: SetAnimation(3) (held on its first frame: the GBA's default state)
@@ -9695,7 +9759,7 @@ end
 # ------------------------------------------------------------------------
 
 script g58_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9698
+    DEBUGINFO line=9762
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -9729,7 +9793,7 @@ end
 # ------------------------------------------------------------------------
 
 script g59_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9732
+    DEBUGINFO line=9796
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     BGM_SWITCH SKY_TIME_GEAR_REMIX
@@ -9756,7 +9820,7 @@ end
 # ------------------------------------------------------------------------
 
 script g60_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9759
+    DEBUGINFO line=9823
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SKY_AMBIENCE song=SKY_STORM frames=0
@@ -9789,7 +9853,7 @@ script g60_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g60_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
-    DEBUGINFO line=9792
+    DEBUGINFO line=9856
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -9809,7 +9873,7 @@ end
 # ------------------------------------------------------------------------
 
 script g61_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9812
+    DEBUGINFO line=9876
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -9832,7 +9896,7 @@ script g61_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g61_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=9835
+    DEBUGINFO line=9899
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -9842,7 +9906,7 @@ script g61_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g61_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=9845
+    DEBUGINFO line=9909
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -9862,7 +9926,7 @@ end
 # ------------------------------------------------------------------------
 
 script g62_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9865
+    DEBUGINFO line=9929
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -9895,7 +9959,7 @@ script g62_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g62_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
-    DEBUGINFO line=9898
+    DEBUGINFO line=9962
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -9910,7 +9974,7 @@ script g62_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
 end
 
 script g62_s1_obj0_v03p11a1   # EoS object V03P11A1_204, layer 1
-    DEBUGINFO line=9913
+    DEBUGINFO line=9977
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
@@ -9928,7 +9992,7 @@ end
 # ------------------------------------------------------------------------
 
 script g63_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9931
+    DEBUGINFO line=9995
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -9991,7 +10055,7 @@ script g63_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g63_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
-    DEBUGINFO line=9994
+    DEBUGINFO line=10058
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -10013,7 +10077,7 @@ script g63_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
 end
 
 script g63_s0_obj0_v03p06a2   # EoS object V03P06A2_200, layer 0
-    DEBUGINFO line=10016
+    DEBUGINFO line=10080
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
     # eos: SetAnimation(3) (held on its first frame: the GBA's default state)
@@ -10021,7 +10085,7 @@ script g63_s0_obj0_v03p06a2   # EoS object V03P06A2_200, layer 0
 end
 
 script g63_s0_obj1_v03p06a1   # EoS object V03P06A1_196, layer 0
-    DEBUGINFO line=10024
+    DEBUGINFO line=10088
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
     # eos: SetAnimation(3) (held on its first frame: the GBA's default state)
@@ -10042,7 +10106,7 @@ end
 # ------------------------------------------------------------------------
 
 script g64_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=10045
+    DEBUGINFO line=10109
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     BGM_SWITCH SKY_TIME_GEAR_REMIX
@@ -10098,7 +10162,7 @@ end
 # ------------------------------------------------------------------------
 
 script g65_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=10101
+    DEBUGINFO line=10165
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -10121,14 +10185,14 @@ script g65_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g65_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=10124
+    DEBUGINFO line=10188
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g65_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=10131
+    DEBUGINFO line=10195
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -10145,7 +10209,7 @@ end
 # ------------------------------------------------------------------------
 
 script g66_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=10148
+    DEBUGINFO line=10212
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -10165,7 +10229,7 @@ script g66_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g66_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=10168
+    DEBUGINFO line=10232
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -10174,7 +10238,7 @@ script g66_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g66_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=10177
+    DEBUGINFO line=10241
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -10190,7 +10254,7 @@ actors g66_s0_lives
 end
 
 script g1_talk_um0310   # EoS G01P04A um0310 (NPC_DIGUDA)
-    DEBUGINFO line=10193
+    DEBUGINFO line=10257
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_DIGLETT
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -10228,7 +10292,7 @@ script g1_talk_um0310   # EoS G01P04A um0310 (NPC_DIGUDA)
 end
 
 script g1_talk_um0311   # EoS G01P04A um0311 (NPC_DOGOOMU)
-    DEBUGINFO line=10231
+    DEBUGINFO line=10295
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_LOUDRED
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -10278,7 +10342,7 @@ script g1_talk_um0311   # EoS G01P04A um0311 (NPC_DOGOOMU)
 end
 
 script g1_talk_um0312   # EoS G01P04A um0312 (NPC_PERAPPU)
-    DEBUGINFO line=10281
+    DEBUGINFO line=10345
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CHATOT
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -10321,7 +10385,7 @@ script g1_talk_um0312   # EoS G01P04A um0312 (NPC_PERAPPU)
 end
 
 script g1_talk_um0401   # EoS G01P04A um0401 (NPC_DOGOOMU)
-    DEBUGINFO line=10324
+    DEBUGINFO line=10388
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_LOUDRED
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -10371,7 +10435,7 @@ script g1_talk_um0401   # EoS G01P04A um0401 (NPC_DOGOOMU)
 end
 
 script g1_talk_um0402   # EoS G01P04A um0402 (NPC_DIGUDA)
-    DEBUGINFO line=10374
+    DEBUGINFO line=10438
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_DIGLETT
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -10409,7 +10473,7 @@ script g1_talk_um0402   # EoS G01P04A um0402 (NPC_DIGUDA)
 end
 
 script g1_talk_um0403   # EoS G01P04A um0403 (NPC_PERAPPU)
-    DEBUGINFO line=10412
+    DEBUGINFO line=10476
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CHATOT
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -10452,7 +10516,7 @@ script g1_talk_um0403   # EoS G01P04A um0403 (NPC_PERAPPU)
 end
 
 script g2_talk_um0315   # EoS G01P03A um0315 (NPC_KIMAWARI)
-    DEBUGINFO line=10455
+    DEBUGINFO line=10519
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SUNFLORA
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -10524,7 +10588,7 @@ script g2_talk_um0315   # EoS G01P03A um0315 (NPC_KIMAWARI)
 end
 
 script g2_talk_um0317   # EoS G01P03A um0317 (NPC_OOSUBAME)
-    DEBUGINFO line=10527
+    DEBUGINFO line=10591
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SWELLOW
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -10615,7 +10679,7 @@ script g2_talk_um0317   # EoS G01P03A um0317 (NPC_OOSUBAME)
 end
 
 script g2_talk_um0318   # EoS G01P03A um0318 (NPC_KEMUSSO)
-    DEBUGINFO line=10618
+    DEBUGINFO line=10682
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_WURMPLE
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -10680,7 +10744,7 @@ script g2_talk_um0318   # EoS G01P03A um0318 (NPC_KEMUSSO)
 end
 
 script g2_talk_um0319   # EoS G01P03A um0319 (NPC_POCHIENA_A)
-    DEBUGINFO line=10683
+    DEBUGINFO line=10747
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_POOCHYENA
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -10714,7 +10778,7 @@ script g2_talk_um0319   # EoS G01P03A um0319 (NPC_POCHIENA_A)
 end
 
 script g2_talk_um0320   # EoS G01P03A um0320 (NPC_POCHIENA_B)
-    DEBUGINFO line=10717
+    DEBUGINFO line=10781
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_POOCHYENA
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -10751,7 +10815,7 @@ script g2_talk_um0320   # EoS G01P03A um0320 (NPC_POCHIENA_B)
 end
 
 script g2_talk_um0321   # EoS G01P03A um0321 (NPC_POCHIENA_C)
-    DEBUGINFO line=10754
+    DEBUGINFO line=10818
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_POOCHYENA
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -10789,7 +10853,7 @@ script g2_talk_um0321   # EoS G01P03A um0321 (NPC_POCHIENA_C)
 end
 
 script g2_talk_um0322   # EoS G01P03A um0322 (NPC_BIPPA)
-    DEBUGINFO line=10792
+    DEBUGINFO line=10856
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_BIDOOF
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -10833,7 +10897,7 @@ script g2_talk_um0322   # EoS G01P03A um0322 (NPC_BIPPA)
 end
 
 script g2_talk_um0401   # EoS G01P03A um0401 (NPC_HEIGANI)
-    DEBUGINFO line=10836
+    DEBUGINFO line=10900
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CORPHISH
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -10901,7 +10965,7 @@ script g2_talk_um0401   # EoS G01P03A um0401 (NPC_HEIGANI)
 end
 
 script g2_talk_um0402   # EoS G01P03A um0402 (NPC_KAGEBOUZU)
-    DEBUGINFO line=10904
+    DEBUGINFO line=10968
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SHUPPET
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -10935,7 +10999,7 @@ script g2_talk_um0402   # EoS G01P03A um0402 (NPC_KAGEBOUZU)
 end
 
 script g2_talk_um0403   # EoS G01P03A um0403 (NPC_YAMIKARASU)
-    DEBUGINFO line=10938
+    DEBUGINFO line=11002
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_MURKROW
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -10972,7 +11036,7 @@ script g2_talk_um0403   # EoS G01P03A um0403 (NPC_YAMIKARASU)
 end
 
 script g2_talk_um0404   # EoS G01P03A um0404 (NPC_POCHIENA_A)
-    DEBUGINFO line=10975
+    DEBUGINFO line=11039
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_POOCHYENA
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11006,7 +11070,7 @@ script g2_talk_um0404   # EoS G01P03A um0404 (NPC_POCHIENA_A)
 end
 
 script g2_talk_um0405   # EoS G01P03A um0405 (NPC_POCHIENA_B)
-    DEBUGINFO line=11009
+    DEBUGINFO line=11073
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_POOCHYENA
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11043,7 +11107,7 @@ script g2_talk_um0405   # EoS G01P03A um0405 (NPC_POCHIENA_B)
 end
 
 script g2_talk_um0406   # EoS G01P03A um0406 (NPC_POCHIENA_C)
-    DEBUGINFO line=11046
+    DEBUGINFO line=11110
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_POOCHYENA
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11081,7 +11145,7 @@ script g2_talk_um0406   # EoS G01P03A um0406 (NPC_POCHIENA_C)
 end
 
 script g5_talk_um0303   # EoS P01P01A um0303 (NPC_HEIGANI)
-    DEBUGINFO line=11084
+    DEBUGINFO line=11148
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CORPHISH
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11149,7 +11213,7 @@ script g5_talk_um0303   # EoS P01P01A um0303 (NPC_HEIGANI)
 end
 
 script g5_talk_um0305   # EoS P01P01A um0305 (NPC_PATCHIIRU)
-    DEBUGINFO line=11152
+    DEBUGINFO line=11216
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SPINDA
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11180,7 +11244,7 @@ script g5_talk_um0305   # EoS P01P01A um0305 (NPC_PATCHIIRU)
 end
 
 script g5_talk_um0401   # EoS P01P01A um0401 (NPC_BIPPA)
-    DEBUGINFO line=11183
+    DEBUGINFO line=11247
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_BIDOOF
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11224,7 +11288,7 @@ script g5_talk_um0401   # EoS P01P01A um0401 (NPC_BIPPA)
 end
 
 script g5_talk_um0402   # EoS P01P01A um0402 (NPC_KIMAWARI)
-    DEBUGINFO line=11227
+    DEBUGINFO line=11291
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SUNFLORA
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11296,7 +11360,7 @@ script g5_talk_um0402   # EoS P01P01A um0402 (NPC_KIMAWARI)
 end
 
 script g5_talk_um0403   # EoS P01P01A um0403 (NPC_SOONANO)
-    DEBUGINFO line=11299
+    DEBUGINFO line=11363
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_WYNAUT
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11332,7 +11396,7 @@ script g5_talk_um0403   # EoS P01P01A um0403 (NPC_SOONANO)
 end
 
 script g5_talk_um0404   # EoS P01P01A um0404 (NPC_SOONANSU)
-    DEBUGINFO line=11335
+    DEBUGINFO line=11399
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_WOBBUFFET
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11372,7 +11436,7 @@ script g5_talk_um0404   # EoS P01P01A um0404 (NPC_SOONANSU)
 end
 
 script g8_talk_um0320   # EoS T01P01A um0320 (NPC_RINGUMA)
-    DEBUGINFO line=11375
+    DEBUGINFO line=11439
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_URSARING
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11402,7 +11466,7 @@ script g8_talk_um0320   # EoS T01P01A um0320 (NPC_RINGUMA)
 end
 
 script g8_talk_um0321   # EoS T01P01A um0321 (NPC_HIMEGUMA)
-    DEBUGINFO line=11405
+    DEBUGINFO line=11469
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_TEDDIURSA
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11431,7 +11495,7 @@ script g8_talk_um0321   # EoS T01P01A um0321 (NPC_HIMEGUMA)
 end
 
 script g8_talk_um0401   # EoS T01P01A um0401 (NPC_MARIRU)
-    DEBUGINFO line=11434
+    DEBUGINFO line=11498
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_MARILL
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11465,7 +11529,7 @@ script g8_talk_um0401   # EoS T01P01A um0401 (NPC_MARIRU)
 end
 
 script g8_talk_um0402   # EoS T01P01A um0402 (NPC_RURIRI)
-    DEBUGINFO line=11468
+    DEBUGINFO line=11532
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_AZURILL
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11494,7 +11558,7 @@ script g8_talk_um0402   # EoS T01P01A um0402 (NPC_RURIRI)
 end
 
 script g8_talk_um0403   # EoS T01P01A um0403 (NPC_OOSUBAME)
-    DEBUGINFO line=11497
+    DEBUGINFO line=11561
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SWELLOW
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11585,7 +11649,7 @@ script g8_talk_um0403   # EoS T01P01A um0403 (NPC_OOSUBAME)
 end
 
 script g8_talk_um0404   # EoS T01P01A um0404 (NPC_KEMUSSO)
-    DEBUGINFO line=11588
+    DEBUGINFO line=11652
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_WURMPLE
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11650,7 +11714,7 @@ script g8_talk_um0404   # EoS T01P01A um0404 (NPC_KEMUSSO)
 end
 
 script g9_talk_um0309   # EoS T01P02A um0309 (NPC_YARUKIMONO)
-    DEBUGINFO line=11653
+    DEBUGINFO line=11717
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_VIGOROTH
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11685,7 +11749,7 @@ script g9_talk_um0309   # EoS T01P02A um0309 (NPC_YARUKIMONO)
 end
 
 script g9_talk_um0311   # EoS T01P02A um0311 (NPC_TOGEPII)
-    DEBUGINFO line=11688
+    DEBUGINFO line=11752
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_TOGEPI
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11719,7 +11783,7 @@ script g9_talk_um0311   # EoS T01P02A um0311 (NPC_TOGEPII)
 end
 
 script g9_talk_um0312   # EoS T01P02A um0312 (NPC_NYOROTONO)
-    DEBUGINFO line=11722
+    DEBUGINFO line=11786
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_POLITOED
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11752,7 +11816,7 @@ script g9_talk_um0312   # EoS T01P02A um0312 (NPC_NYOROTONO)
 end
 
 script g9_talk_um0313   # EoS T01P02A um0313 (NPC_REDIBA)
-    DEBUGINFO line=11755
+    DEBUGINFO line=11819
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_LEDYBA
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11786,7 +11850,7 @@ script g9_talk_um0313   # EoS T01P02A um0313 (NPC_REDIBA)
 end
 
 script g9_talk_um0401   # EoS T01P02A um0401 (NPC_YARUKIMONO)
-    DEBUGINFO line=11789
+    DEBUGINFO line=11853
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_VIGOROTH
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11821,7 +11885,7 @@ script g9_talk_um0401   # EoS T01P02A um0401 (NPC_YARUKIMONO)
 end
 
 script g9_talk_um0403   # EoS T01P02A um0403 (NPC_MANYUURA)
-    DEBUGINFO line=11824
+    DEBUGINFO line=11888
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_WEAVILE
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11862,7 +11926,7 @@ script g9_talk_um0403   # EoS T01P02A um0403 (NPC_MANYUURA)
 end
 
 script g9_talk_um0404   # EoS T01P02A um0404 (NPC_AABOKKU)
-    DEBUGINFO line=11865
+    DEBUGINFO line=11929
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_ARBOK
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11890,7 +11954,7 @@ script g9_talk_um0404   # EoS T01P02A um0404 (NPC_AABOKKU)
 end
 
 script g9_talk_um0405   # EoS T01P02A um0405 (NPC_DORAPION)
-    DEBUGINFO line=11893
+    DEBUGINFO line=11957
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_DRAPION
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11919,7 +11983,7 @@ script g9_talk_um0405   # EoS T01P02A um0405 (NPC_DORAPION)
 end
 
 script g10_talk_um0303   # EoS G01P05A um0303 (NPC_PUKURIN)
-    DEBUGINFO line=11922
+    DEBUGINFO line=11986
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_WIGGLYTUFF
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11958,7 +12022,7 @@ script g10_talk_um0303   # EoS G01P05A um0303 (NPC_PUKURIN)
 end
 
 script g10_talk_um0401   # EoS G01P05A um0401 (NPC_PUKURIN)
-    DEBUGINFO line=11961
+    DEBUGINFO line=12025
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_WIGGLYTUFF
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -11997,7 +12061,7 @@ script g10_talk_um0401   # EoS G01P05A um0401 (NPC_PUKURIN)
 end
 
 script g11_talk_um0303   # EoS G01P06A um0303 (NPC_CHIRIIN)
-    DEBUGINFO line=12000
+    DEBUGINFO line=12064
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CHIMECHO
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -12046,7 +12110,7 @@ script g11_talk_um0303   # EoS G01P06A um0303 (NPC_CHIRIIN)
 end
 
 script g11_talk_um0401   # EoS G01P06A um0401 (NPC_CHIRIIN)
-    DEBUGINFO line=12049
+    DEBUGINFO line=12113
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CHIMECHO
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
@@ -12179,6 +12243,821 @@ actors g11_s12_lives
     actor kind=SKY_LIVES_CHIMECHO facing=SOUTH x=44 y=25.5 script=ch3_stand script2=g11_talk_um0401   # EoS NPC_CHIRIIN
 end
 
+script g1_talk_um0502   # EoS G01P04A um0502 (NPC_PERAPPU)
+    DEBUGINFO line=12247
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CHATOT
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 4
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0), (4, 1), (4, 2)
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (4, 3), (4, 4)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" You two!{WAIT_PRESS} Did Bidoof give you a\ntour of the premises?"
+    MSG_NPC who=TALK_A text=" Very well. Then I want you to\nexamine the Outlaw Notice Board."
+    MSG_NPC who=TALK_A text=" Choose a weak criminal or two.\nThat should be suitable for you! ♪{WAIT_PRESS} I can trust\nyou with that, I'm sure! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 2   # scenario (4, 5), (4, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Ah, you two. Are you more or\nless settled into the guild?"
+    MSG_NPC who=TALK_A text=" If you've finally made yourself\ncomfortable, then you should get down to work."
+    MSG_NPC who=TALK_A text=" It will be good to earn loads of\nmoney for yourselves...and the guild! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 3   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Today you should take on\njob requests."
+    MSG_NPC who=TALK_A text=" Examine the Job Bulletin Board\nand the Outlaw Notice Board."
+    MSG_NPC who=TALK_A text=" Take the jobs that you're capable\nof handling...{WAIT_PRESS} I'll leave you to it! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 4   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Ah, you two!"
+    MSG_NPC who=TALK_A text=" Today you're on assignment. So\ngo to the waterfall and investigate what\nsecrets it may hide."
+    MSG_NPC who=TALK_A text=" I'll leave you to it! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g1_talk_um0501   # EoS G01P04A um0501 (NPC_DOGOOMU)
+    DEBUGINFO line=12304
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_LOUDRED
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 4
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4)
+    SELECT_ANIMATION 2
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" All right!{WAIT_PRESS} Time to buck up and\nWORK HARD!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (4, 5), (4, 6)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_DIGLETT   # the text names it
+    SELECT_ANIMATION 2
+    PORTRAIT place=LEFT_BOTTOM_FLIP who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" HEY! Diglett!"
+    MSG_NPC who=TALK_A text=" Let me know right away if\nANYONE sketchy comes along!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    # eos: message_SetActor(ACTOR_NPC_DIGUDA);
+    PORTRAIT place=KEEP who=TALK_B emotion=-2   # EoS message_SetActor: no face
+    MSG_NPC who=TALK_B text=" Yes! Will do!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 2   # scenario (4, 7), (5, 0)
+    SELECT_ANIMATION 2
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" All right, Diglett!{WAIT_PRESS} Time to buck\nup and FOCUS!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 3   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Diglett is on sentry duty today.\nGOOD THING!"
+    MSG_NPC who=TALK_A text=" You two don't inspire confidence\nas sentries! HAW HAW!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 4   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    SELECT_ANIMATION 2
+    PORTRAIT place=LEFT_BOTTOM_FLIP who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" HEY, Diglett! It's a new day!\nLet's buckle down and FOCUS!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+actors g1_s17_lives
+    actor kind=SKY_LIVES_LOUDRED facing=SOUTHWEST x=27 y=38.5 script=ch3_stand script2=g1_talk_um0501   # EoS NPC_DOGOOMU
+    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=ch3_stand script2=g1_talk_um0502   # EoS NPC_PERAPPU
+end
+
+script g2_talk_um0507   # EoS G01P03A um0507 (NPC_NAMAKERO)
+    DEBUGINFO line=12372
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SLAKOTH
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 1
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Exploring is...{WAIT_PRESS}too much effort."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g2_talk_um0506   # EoS G01P03A um0506 (NPC_YADON)
+    DEBUGINFO line=12406
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SLOWPOKE
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 1
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" We're Team Slacker.{WAIT_PRESS} We're the\nzero-motivation exploration team."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g2_talk_um0505   # EoS G01P03A um0505 (NPC_MADATSUBOMI)
+    DEBUGINFO line=12440
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_BELLSPROUT
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 1
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" We're Team Flame.\nI'm the leader."
+    MSG_NPC who=TALK_A text=" I don't like to admit it, but I'm\nvery timid..."
+    MSG_NPC who=TALK_A text=" When my team members start\nfighting with fire, I can't do a thing but stand\nback and hope I don't get hit..."
+    MSG_NPC who=TALK_A text=" Ugh...{WAIT_PRESS}I feel so pathetic..."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g2_talk_um0504   # EoS G01P03A um0504 (NPC_BAKUUDA)
+    DEBUGINFO line=12477
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CAMERUPT
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 1
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Ponyta and I are great at using\nfire-based attacks, as you can imagine. But..."
+    MSG_NPC who=TALK_A text=" We leave swirling fire in our\nwake as we fight...{WAIT_PRESS}and that scares our leader."
+    MSG_NPC who=TALK_A text=" I think our leader has lost\nconfidence because of this...{WAIT_PRESS} But I don't know\nwhat we can do about it."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g2_talk_um0503   # EoS G01P03A um0503 (NPC_PONIITA)
+    DEBUGINFO line=12513
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_PONYTA
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 1
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Our leader is always nervous\naround fire.{WAIT_PRESS} But that's a small thing compared\nto all the positives!"
+    MSG_NPC who=TALK_A text=" So I'm happy to support our\nleader through thick or thin."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g2_talk_um0502   # EoS G01P03A um0502 (NPC_CHIRIIN)
+    DEBUGINFO line=12548
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CHIMECHO
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 4
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0), (4, 1), (4, 2)
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (4, 3), (4, 4), (4, 5), (4, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Oh?{WAIT_PRESS} Hungry already?"
+    MSG_NPC who=TALK_A text=" But it's not dinner yet!"
+    MSG_NPC who=TALK_A text=" I'll ring for everyone when\ndinner is served. Until then, you should keep\nup your training! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 2   # scenario (4, 7), (5, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" I'm getting dinner ready now."
+    MSG_NPC who=TALK_A text=" I'll ring for everyone when\ndinner's ready."
+    MSG_NPC who=TALK_A text=" Until then, keep at your work,\nplease! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 3   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" It's not time for dinner yet."
+    MSG_NPC who=TALK_A text=" I'll ring for everyone when\ndinner is ready. Please be patient."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_NOTICE_5   # EoS se_Play(8978)
+    CALL_SCRIPT NOTICE_FUNC
+    MSG_NPC who=TALK_A text=" Oh!{WAIT_PRESS} I almost forgot!"
+    MSG_NPC who=TALK_A text=" The Guildmaster and Chatot\nasked me to start a new service for the guild."
+    MSG_NPC who=TALK_A text=" I'm going to start a service for\nassembling larger teams soon! ♪"
+    MSG_NPC who=TALK_A text=" I'm going to run the Assembly\nservice out of the upper guild level. I hope\nthat you will find it useful! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 4   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    # TODO eos: switch ( message_Menu(MENU_TEAM_ASSEMBLY) ) { }
+    JUMP_SCRIPT END_TALK
+end
+
+script g2_talk_um0501   # EoS G01P03A um0501 (NPC_BIPPA)
+    DEBUGINFO line=12607
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_BIDOOF
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 5
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0), (4, 1), (4, 2)
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (4, 3), (4, 4)
+    # eos: supervision_ExecuteActing(LEVEL_G01P03A, 'M03A0501', 0): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
+    JUMP_SCRIPT END_TALK
+  LABEL 2   # scenario (4, 5), (4, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" The other day, you all went off\nrunning in a mighty rush."
+    MSG_NPC who=TALK_A text=" What was that all about?"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 3   # scenario (4, 7), (5, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" So you all ran off the other day\nbecause you had to rescue little Azurill!"
+    MSG_NPC who=TALK_A text=" By golly, I'm impressed that you\ncaught yourselves an outlaw in the process!"
+    MSG_NPC who=TALK_A text=" Yup yup, I need to pick up the\npace. Can't have you rookies showing me up!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 4   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" I'm going on an exploration with\nSunflora, but..."
+    MSG_NPC who=TALK_A text=" Oof...{WAIT_PRESS} I tell you, I'm feeling\nless than mighty confident."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 5   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Huh?!{WAIT_PRESS} You all have been assigned\nto investigate that waterfall?!"
+    MSG_NPC who=TALK_A text=" It'll be your first exploration!{WAIT_PRESS}\nI'm pulling for you to succeed, by gosh!"
+    MSG_NPC who=TALK_A text=" Now, you all dig into that\nchallenge really hard now!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+actors g2_s14_lives
+    actor kind=SKY_LIVES_BIDOOF facing=NORTH x=57 y=26.5 script=ch3_stand script2=g2_talk_um0501   # EoS NPC_BIPPA
+    actor kind=SKY_LIVES_CHIMECHO facing=SOUTH x=65 y=29.5 script=ch3_stand script2=g2_talk_um0502   # EoS NPC_CHIRIIN
+    actor kind=SKY_LIVES_PONYTA facing=SOUTHWEST x=48 y=35.5 script=ch3_stand script2=g2_talk_um0503   # EoS NPC_PONIITA
+    actor kind=SKY_LIVES_CAMERUPT facing=SOUTHEAST x=42 y=35.5 script=ch3_stand script2=g2_talk_um0504   # EoS NPC_BAKUUDA
+    actor kind=SKY_LIVES_BELLSPROUT facing=NORTH x=45 y=38.5 script=ch3_stand script2=g2_talk_um0505   # EoS NPC_MADATSUBOMI
+    actor kind=SKY_LIVES_SLOWPOKE facing=NORTHEAST x=28 y=27.5 script=ch3_stand script2=g2_talk_um0506   # EoS NPC_YADON
+    actor kind=SKY_LIVES_SLAKOTH facing=NORTHWEST x=35 y=27.5 script=ch3_stand script2=g2_talk_um0507   # EoS NPC_NAMAKERO
+end
+
+script g8_talk_um0504   # EoS T01P01A um0504 (NPC_YARUKIMONO)
+    DEBUGINFO line=12675
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_VIGOROTH
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 3
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Yo!{WAIT_PRESS} Are you two the new\napprentices at the guild?"
+    MSG_NPC who=TALK_A text=" Then, hello! The name's\nVigoroth!"
+    MSG_NPC who=TALK_A text=" I'm no good at sitting still.{WAIT_PRESS}\nI'm always bursting with energy!{WAIT_PRESS}\nGreat to meet ya!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 2   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Yo! Another great day!"
+    MSG_NPC who=TALK_A text=" Good luck with your guild\ntraining!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 3   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    # eos: $SCENARIO_TALK_BIT_FLAG[48] = 1; (EoS's talked-to flags: the free roam's NPCs keep none: nothing on the GBA)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Yo! Another great day!"
+    MSG_NPC who=TALK_A text=" By the way, you two!{WAIT_PRESS} Do you\nknow Marowak Dojo?"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    # TODO eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_QUESTION_MARK, 3);
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=PARTNER emotion=WORRIED
+    MSG_NPC who=PARTNER text=" Marowak Dojo?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=TALK_A text=" Marowak Dojo is a place where\nexploration teams go to hone their skills."
+    MSG_NPC who=TALK_A text=" Actually, when everything was\npeaceful, there wasn't much need for its\nservices..."
+    MSG_NPC who=TALK_A text=" The sensei couldn't pay for its\nupkeep...{WAIT_PRESS}and it eventually collapsed."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    # TODO eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_SHOCKED, 3);
+    PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" Pardon?!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=TALK_A text=" But...{WAIT_PRESS}let there be rejoicing!{WAIT_PRESS}\nThat Marowak Dojo..."
+    MSG_NPC who=TALK_A text=" It's been resurrected from the\nrubble!{WAIT_PRESS} Back and better than ever under new\nmanagement!"
+    MSG_NPC who=TALK_A text=" ...And, uh, I'm going around\nadvertising the dojo's reopening for my\nsponsor, Marowak."
+    TEXTBOX_CLEAR
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    MSG_NPC who=TALK_A text=" Marowak Dojo is straight down\nfrom here."
+    TEXTBOX_CLEAR
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    MSG_NPC who=TALK_A text=" You two are an exploration\nteam, right? Why don't you go test yourselves\nat the dojo?"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g8_talk_um0503   # EoS T01P01A um0503 (NPC_SANDOPAN)
+    DEBUGINFO line=12749
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SANDSLASH
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 1
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" We slash our way through deep\nwoods with our sharp claws!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g8_talk_um0502   # EoS T01P01A um0502 (NPC_SUTORAIKU)
+    DEBUGINFO line=12783
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SCYTHER
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 1
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" We like finding new places\nwhere no one's gone before."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g8_talk_um0501   # EoS T01P01A um0501 (NPC_ZANGUUSU)
+    DEBUGINFO line=12817
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_ZANGOOSE
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 1
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" We're Team Razor Wind!{WAIT_PRESS}\nWe're the sharp-clawed trio!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+actors g8_s17_lives
+    actor kind=SKY_LIVES_ZANGOOSE facing=SOUTH x=45 y=17.5 script=ch3_stand script2=g8_talk_um0501   # EoS NPC_ZANGUUSU
+    actor kind=SKY_LIVES_SCYTHER facing=NORTHEAST x=42 y=19.5 script=ch3_stand script2=g8_talk_um0502   # EoS NPC_SUTORAIKU
+    actor kind=SKY_LIVES_SANDSLASH facing=NORTHWEST x=48 y=19.5 script=ch3_stand script2=g8_talk_um0503   # EoS NPC_SANDOPAN
+    actor kind=SKY_LIVES_VIGOROTH facing=SOUTH x=46 y=30.5 script=ch3_stand script2=g8_talk_um0504   # EoS NPC_YARUKIMONO
+end
+
+script g9_talk_um0503   # EoS T01P02A um0503 (NPC_POCHIENA_C)
+    DEBUGINFO line=12858
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_POOCHYENA
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 3
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (4, 7), (5, 0)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
+    # TODO eos: text tags left out: [CR:0], [CR:0]
+    MSG_NPC who=TALK_B text=" We target only outlaws with a\n\"C\" rank.{WAIT_PRESS} They have bigger bounties on them\nthan the ones with \"E\" and \"{COLOR PINK}D\" ranks."
+    # TODO eos: text tags left out: [CR:0]
+    MSG_NPC who=TALK_B text=" There's a catch...{WAIT_PRESS} Outlaws with a\n\"C\" rank are much tougher."
+    MSG_NPC who=TALK_B text=" We have to fight those crooks\ncarefully. Otherwise, we could take a beating!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 2   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
+    MSG_NPC who=TALK_B text=" There are bad Pokémon out and\nabout in the world. That's why we can make a\nbusiness of catching them."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 3   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
+    MSG_NPC who=TALK_B text=" The shop down from here looks\nunoccupied now..."
+    MSG_NPC who=TALK_B text=" Not in business yet, I guess..."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g9_talk_um0502   # EoS T01P02A um0502 (NPC_POCHIENA_B)
+    DEBUGINFO line=12910
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_POOCHYENA
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 3
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (4, 7), (5, 0)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
+    MSG_NPC who=TALK_B text=" The three of us are the\nPoochyena Brothers!{WAIT_PRESS} We're Team Poochy!"
+    MSG_NPC who=TALK_B text=" We stick to tracking outlaws!"
+    MSG_NPC who=TALK_B text=" We chase and chase and chase\nour targets..."
+    MSG_NPC who=TALK_B text=" And then we catch them when\nthey're too tired to move!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 2   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
+    MSG_NPC who=TALK_B text=" We try to pursue weak crooks\nwith only the highest bounties!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 3   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
+    MSG_NPC who=TALK_B text=" We try to buy only cheaper\nitems that have the greatest value!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g9_talk_um0501   # EoS T01P02A um0501 (NPC_POCHIENA_A)
+    DEBUGINFO line=12960
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_POOCHYENA
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 3
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (4, 7), (5, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Outlaws are also ranked."
+    # TODO eos: text tags left out: [CR:0], [CR:0]
+    MSG_NPC who=TALK_A text=" They're easiest in \"E\" rank.{WAIT_PRESS}\nThe criminals get tougher in \"{COLOR PINK}D\" rank.{WAIT_PRESS}\nThen even tougher in \"C\" and so on..."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 2   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" So which outlaw should we track\ndown today...?"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 3   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" So which items should we\nbuy today...?"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+actors g9_s15_lives
+    actor kind=SKY_LIVES_POOCHYENA facing=NORTH x=46 y=32.5 script=ch3_stand script2=g9_talk_um0501   # EoS NPC_POCHIENA_A
+    actor kind=SKY_LIVES_POOCHYENA facing=SOUTHWEST x=48 y=29.5 script=ch3_stand script2=g9_talk_um0502   # EoS NPC_POCHIENA_B
+    actor kind=SKY_LIVES_POOCHYENA facing=SOUTHEAST x=44 y=29.5 script=ch3_stand script2=g9_talk_um0503   # EoS NPC_POCHIENA_C
+end
+
+script g10_talk_um0501   # EoS G01P05A um0501 (NPC_PUKURIN)
+    DEBUGINFO line=13012
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_WIGGLYTUFF
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 2
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 3
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 3
+    JUMP_SCRIPT END_TALK
+  LABEL 0   # scenario (4, 0), (4, 1), (4, 2)
+    JUMP_SCRIPT END_TALK
+  LABEL 1   # scenario (4, 3), (4, 4), (4, 5), (4, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" How do you like living in the\nguild?{WAIT_PRESS} Is it fun?"
+    MSG_NPC who=TALK_A text=" Friendly friends! ♪{WAIT_PRESS} Go out and\nwork hard for us!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 2   # scenario (4, 7), (5, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Hiya!{WAIT_PRESS} You caught an outlaw?\nThat's just super!"
+    MSG_NPC who=TALK_A text=" Friendly friends! ♪{WAIT_PRESS} Keep up the\ngood work!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 3   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Friendly friends! ♪{WAIT_PRESS} Keep up\nyour training!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+actors g10_s13_lives
+    actor kind=SKY_LIVES_WIGGLYTUFF facing=SOUTH x=26 y=24.5 script=ch3_stand script2=g10_talk_um0501   # EoS NPC_PUKURIN
+end
+
 stations
     g0_s0_station
     g1_s0_station
@@ -12284,6 +13163,7 @@ sectors g1
     sector actors=g1_s14_lives
     sector actors=g1_s15_lives
     sector actors=g1_s16_lives
+    sector actors=g1_s17_lives
 end
 
 sectors g2
@@ -12301,6 +13181,7 @@ sectors g2
     sector actors=g2_s11_lives
     sector actors=g2_s12_lives
     sector actors=g2_s13_lives
+    sector actors=g2_s14_lives
 end
 
 sectors g3
@@ -12399,6 +13280,7 @@ sectors g8
     sector actors=g8_s14_lives
     sector actors=g8_s15_lives
     sector actors=g8_s16_lives
+    sector actors=g8_s17_lives
 end
 
 sectors g9
@@ -12417,6 +13299,7 @@ sectors g9
     sector actors=g9_s12_lives
     sector actors=g9_s13_lives
     sector actors=g9_s14_lives
+    sector actors=g9_s15_lives
 end
 
 sectors g10
@@ -12433,6 +13316,7 @@ sectors g10
     sector actors=g10_s10_lives
     sector actors=g10_s11_lives
     sector actors=g10_s12_lives
+    sector actors=g10_s13_lives
 end
 
 sectors g11
@@ -12480,6 +13364,7 @@ sectors g13
     sector actors=g13_s10_lives
     sector actors=g13_s11_lives
     sector actors=g13_s12_lives
+    sector actors=g13_s13_lives
 end
 
 sectors g14

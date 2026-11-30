@@ -242,6 +242,12 @@
 /* EoS screen_FlushOut / FlushIn in a scream's vision: the map and sprites
  * tinted violet (TRUE), or not (FALSE); text windows untouched. */
 #define SKY_VISION_TINT(on)             SPECIAL_PROCESS(0x7C, on)
+/* Chapter 5's flood (src/sky_flood.c, EoS SpecialActing(7)): the band's crest
+ * `top` px down the screen, rushing in from the right; 0 stops it. No wait. */
+#define SKY_FLOOD(top)                  SPECIAL_PROCESS(0x7F, top)
+/* EoS's world map marks (src/sky_world_map.c): 1 the mark, 2 the arrow at map
+ * pixel (x, y) of MAP_SKY_WORLD_MAP; 3 the arrow off; 0 all off. */
+#define SKY_WORLD_MARK(what, x, y)      SPECIAL_PROCESS_EX(0x80, what, (x) | ((y) << 16))
 /* In an actor's script: loop EoS's effect (SKY_EFFECT_*) over this actor, its
  * attach point dy pixels above the actor's centre; SKY_EFFECT_NONE stops it
  * (EoS SetEffect<actor>(EFFECT_..., 3)). No wait. */

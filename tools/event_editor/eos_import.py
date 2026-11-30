@@ -82,7 +82,7 @@ ACTORS = {
     "NPC_RURIRI": ("AZURILL", "SKY_LIVES_AZURILL"),
     "NPC_SURIIPU": ("DROWZEE", "SKY_LIVES_DROWZEE"),
     "NPC_KAKUREON1": ("KECLEON", "SKY_LIVES_KECLEON"),
-    "NPC_TEST001": ("KECLEON", "SKY_LIVES_KECLEON"),  # m03d0312's stand-in for KAKUREON1
+    "NPC_TEST001": ("KECLEON", "SKY_LIVES_KECLEON"),  # m03d0312's stand-in for KAKUREON1 (ENT_STAND_INS)
     "NPC_KAKUREON2": ("KECLEON_PURPLE", "SKY_LIVES_KECLEON_PURPLE"),
     "NPC_BIIDARU": ("BIBAREL", "SKY_LIVES_BIBAREL"),
     "NPC_BIPPA_BRO": ("BIDOOF_BRO", "SKY_LIVES_BIDOOF"),
@@ -152,6 +152,9 @@ OBJECTS = {
     "d02p31a1": "SKY_OBJ_PEARL",
 }
 
+# script actor -> the SSA actor standing in for it (m03d0312 places NPC_TEST001 for Kecleon)
+ENT_STAND_INS = {"NPC_KAKUREON1": "NPC_TEST001"}
+
 # EoS level -> GBA map id (chapter 1's maps; chapter 2's from the naming contract)
 LEVELS = {
     "V01P07B": "SKY_STORM_WAVES", "V01P01A": "SKY_STORM_SEA", "D01P11A": "SKY_BEACH_DAY",
@@ -194,10 +197,11 @@ LEVELS_CH5 = {"G01P04A": "SKY_GUILD_B2F_CH5", "G01P07A": "SKY_GUILD_CREW_ROOM_CH
               "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH5", "G01P05C": "SKY_GUILD_WIGGLYTUFF_NIGHT_CH5",
               "T01P01A": "SKY_TREASURE_TOWN_SQUARE_CH5", "T01P02A": "SKY_TREASURE_TOWN_WEST_CH5"}
 # EoS's world map marks (worldmap_SetCamera / MoveCamera / SetMark ids) on MAP_SKY_WORLD_MAP
-# (S01P01A's level-1 panel, 504x336 px): the place's icon, read off the map
-WORLD_MAP_MARKS = {184: (215, 195),   # Treasure Town (the guild, the town)
-                   7: (246, 128),     # the waterfall (Waterfall Cave)
-                   192: (278, 178)}   # the Hot Spring
+# (S01P01A's level-1 panel, its first: 504x336 px): EoS's marks, measured in melonDS
+# (m05a0202: the mark's centre, the dot; m05a0604 for the Hot Spring)
+WORLD_MAP_MARKS = {184: (211, 179),   # Treasure Town
+                   7: (251, 155),     # the waterfall (Waterfall Cave)
+                   192: (291, 179)}   # the Hot Spring
 LEVELS.update({"S01P01A": "SKY_WORLD_MAP", "S02P01A": "SKY_THAT_SHAPE"})
 # chapter cards a chapter's own station plays (c00a0201's back_SetBanner2 by scenario)
 CARDS = {3: "The Scream", 4: "The Gatekeepers", 5: "The First Official Exploration"}
@@ -349,7 +353,11 @@ OBJECT_ANIMS_KIND = {
 }
 EFFECTS_NO_PICTURE = {"TWO_ARROWS_AT_SIDE_LEFT", "TWO_ARROWS_AT_SIDE_RIGHT"}
 # EoS effects drawn from EoS's own sprites (tools/make_sky_eos_effects.py)
-SKY_ACTOR_EFFECTS = {"EATING", "EATING_SLOW", "APPLE_ON_HEAD"}
+SKY_ACTOR_EFFECTS = {"EATING", "EATING_SLOW", "APPLE_ON_HEAD",
+                     # chapter 5's Hot Spring: the bathers, at EoS's attach point 4 (the feet)
+                     "STUCK_IN_YELLOW_WATER", "STUCK_IN_YELLOW_WATER_DEEP", "STUCK_IN_YELLOW_WATER_MEDIUM",
+                     "STUCK_IN_YELLOW_WATER_MEDIUM2", "STUCK_IN_YELLOW_WATER_DEEP2"}
+SKY_EFFECT_DY = {3: 8, 4: -8}
 EFFECTS_NONE = {"EATING", "EATING_SLOW", "APPLE_ON_HEAD"}
 
 # EoS common coroutines (ExecuteCommon / CallCommon) -> Red common script, or a
@@ -672,6 +680,9 @@ class Translator:
         """The entity a script name refers to (the one on the map now, else the first)."""
         nm = re.sub(r"^(ACTOR_|OBJECT_)", "", str(name))
         cands = [e for e in self.ents if e.eos == nm and e.is_object == (kind == "object")]
+        if not cands and nm in ENT_STAND_INS:
+            # the SSA places a stand-in for the actor the script names (m03d0312: Kecleon)
+            cands = [e for e in self.ents if e.eos == ENT_STAND_INS[nm] and e.is_object == (kind == "object")]
         live = [e for e in cands if e.spawned and not e.destroyed]
         return (live or cands or [None])[-1]
 
@@ -1713,9 +1724,18 @@ class Translator:
         e = self.target(s, me)
         if not isinstance(e, Entity):
             return False
+        if ival(a[0]) == 256:
+            self.emit(e, me, rows, f"SET_OBJ_FLAGS 0x1000000   # EoS {s.src}: the shadow")
+            return
         self.emit(e, me, rows, f"SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute({ival(a[0])}): drawn over the map's front layer")
 
     def c_ResetOutputAttribute(self, s, a, me, rows, nxt):
+        e = self.target(s, me)
+        if isinstance(e, Entity) and ival(a[0]) == 256:
+            # EoS's output attribute 256 is the shadow: Red's actor flag 0x1000000 (its sprite flag 0x100,
+            # src/ground_sprite_monster.c): the Hot Spring's bathers have none
+            self.emit(e, me, rows, f"CLEAR_OBJ_FLAGS 0x1000000   # EoS {s.src}: no shadow")
+            return
         rows.append(f"# eos: {s.src} (back to the default drawing)")
 
     def c_WaitSubScreen(self, s, a, me, rows, nxt):
@@ -1724,10 +1744,6 @@ class Translator:
     def c_SetEffect(self, s, a, me, rows, nxt):
         e = self.target(s, me)
         nm = re.sub(r"^EFFECT_", "", a[0][1]) if a and a[0][0] == "name" else None
-        if nm and nm.startswith("STUCK_IN_YELLOW_WATER"):
-            # chapter 5's Hot Spring: EoS draws the bather's lower half under the water
-            rows.append(f"# eos: {s.src} (in the Hot Spring's water: drawn whole on the GBA)")
-            return
         if isinstance(e, tuple) and nm == "VERY_HEAVY_RAIN":
             # the rain over the whole screen (chapter 1's storm: SKY_BUBBLES_RAIN)
             rows.append(f"SKY_BUBBLES RAIN   # EoS {s.src}")
@@ -1747,8 +1763,10 @@ class Translator:
             self.vision_effect = True
             return
         if isinstance(e, Entity) and nm in SKY_ACTOR_EFFECTS:
-            # EoS's own effect sprites, from baserom.nds at build time (src/sky_actor_effect.c)
-            self.emit(e, me, rows, f"SKY_ACTOR_EFFECT effect={nm} dy=8   # EoS {s.src}")
+            # EoS's own effect sprites, from baserom.nds at build time (src/sky_actor_effect.c);
+            # attach point 3 is the head (8 px over the actor's centre), 4 the feet
+            dy = SKY_EFFECT_DY.get(ival(a[1]), 8)
+            self.emit(e, me, rows, f"SKY_ACTOR_EFFECT effect={nm} dy={dy}   # EoS {s.src}")
             return
         if isinstance(e, Entity) and nm in EFFECTS_NONE:
             self.emit(e, me, rows, f"# TODO emotion: EoS {s.src} (no GBA picture: none shown)")
@@ -2111,21 +2129,30 @@ class Translator:
         # screen_FlushOut(wait, ?, frames, r, g, b)
         w, f = ival(a[0]), ival(a[2])
         col = ", ".join(f"0x{ival(x):02X}" for x in a[3:6])
-        if (self.chapter4 or self.chapter5) and all(ival(x) == 0 for x in a[3:6]):
-            # chapter 4's flashback (m02d0112, m04a0103 at the gate) and chapter 5's visions
-            # (m05d0314, m05a0302, m05d0614-0616, m05a0704): EoS's scene stays lit (melonDS),
-            # the flush only frames the memory
-            rows.append(f"# eos: {s.src} (the flashback: EoS's scene stays lit)")
-            if self.chapter5 and self.screen == "black":
-                # a vision after the scream (c00a0701 leaves the screen white): clear the
-                # white under the black, as chapter 3's m03d0313
+        if self.chapter5 and all(ival(x) == 0 for x in a[3:6]):
+            # chapter 5's visions (m05d0314, m05a0302, m05d0614, m05d0615, m05a0704): EoS tints
+            # the scene blue-violet (melonDS), as chapter 3's visions: SKY_VISION_TINT
+            if self.screen == "black":
+                # after the scream (c00a0701 leaves the screen white): clear the white under
+                # the black first, as chapter 3's m03d0313
                 rows.append("FADE_OUT wait=TRUE frames=0")
                 rows.append("FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)")
+            rows.append(f"SKY_VISION_TINT on=TRUE   # EoS {s.src}")
+            self.vision_tint = True
+            return
+        if self.chapter4 and all(ival(x) == 0 for x in a[3:6]):
+            # chapter 4's flashback (m02d0112, m04a0103 at the gate): EoS's scene stays lit
+            # (melonDS), the flush only frames the memory
+            rows.append(f"# eos: {s.src} (the flashback: EoS's scene stays lit)")
             self.flush_skipped = True
             return
         rows.append(f"FLASH_TO wait={'TRUE' if w else 'FALSE'} kind=PALUTIL_KIND_05 frames={f} color=RGB_U32({col})")
 
     def c_screen_FlushIn(self, s, a, me, rows, nxt):
+        if getattr(self, "vision_tint", False) and all(ival(x) == 0 for x in a[3:6]):
+            rows.append(f"SKY_VISION_TINT on=FALSE   # EoS {s.src}")
+            self.vision_tint = False
+            return
         if getattr(self, "flush_skipped", False):
             rows.append(f"# eos: {s.src} (the flashback's end)")
             return
@@ -2289,9 +2316,13 @@ class Translator:
     def c_supervision_SpecialActing(self, s, a, me, rows, nxt):
         k = tuple(ival(x) for x in a)
         mode = {(4, -4, 8): "KRABBY_SAND", (5, -2, 4): "KRABBY_SUNSET"}.get(k)   # chapter 1
-        if mode is None and k in ((3, 0, 0), (7, 0, 0)):
-            # chapter 5's depths (m05d0614-0616, m05a0602): EoS's screen effect 7, 3 ends it
-            rows.append(f"# eos: {s.src} (a screen effect: not on the GBA)")
+        if mode is None and k == (7, 0, 0) and self.chapter5:
+            # chapter 5's flood in the depths (m05d0616): src/sky_flood.c. EoS's crest is 55 px
+            # down its 192-px screen; the GBA's view of the same camera is 16 px lower
+            rows.append(f"SKY_FLOOD top=39   # EoS {s.src}: the flood")
+            return
+        if mode is None and k == (3, 0, 0) and self.chapter5:
+            rows.append(f"SKY_FLOOD top=0   # EoS {s.src}: the screen effect ends")
             return
         if mode is None:
             return False
@@ -2339,8 +2370,8 @@ class Translator:
         m = WORLD_MAP_MARKS.get(ival(a[0]))
         if m is None:
             return None
-        # the view centred on the mark, inside the 504x336 map
-        return (max(0, min(504 - 240, m[0] - 120)), max(0, min(336 - 160, m[1] - 80)))
+        # EoS centres its view 11 px above the mark (melonDS); inside the 504x336 map
+        return (max(0, min(504 - 240, m[0] - 120)), max(0, min(336 - 160, m[1] - 11 - 80)))
 
     def c_worldmap_SetCamera(self, s, a, me, rows, nxt):
         v = self.wm_view(a)
@@ -2361,14 +2392,24 @@ class Translator:
             rows.append(f"SKY_CAMERA_MOVE_X dx={dx} speed=512" + ("" if dy else f"   # EoS {s.src}"))
 
     def c_worldmap_SetMode(self, s, a, me, rows, nxt):
-        rows.append(f"# eos: {s.src} (MAP_SKY_WORLD_MAP is the level-1 panel)")
+        rows.append(f"# eos: {s.src} (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)")
 
     c_worldmap_SetLevel = c_worldmap_SetMode
 
     def c_worldmap_SetMark(self, s, a, me, rows, nxt):
-        rows.append(f"# eos: {s.src} (the map's own icon marks the place)")
+        m = WORLD_MAP_MARKS.get(ival(a[0]))
+        if m is None:
+            return False
+        rows.append(f"SKY_WORLD_MARK what=1 x={m[0]} y={m[1]}   # EoS {s.src}")
 
-    c_worldmap_SetArrow = c_worldmap_DeleteArrow = c_worldmap_SetMark
+    def c_worldmap_SetArrow(self, s, a, me, rows, nxt):
+        m = WORLD_MAP_MARKS.get(ival(a[0]))
+        if m is None:
+            return False
+        rows.append(f"SKY_WORLD_MARK what=2 x={m[0]} y={m[1]}   # EoS {s.src}")
+
+    def c_worldmap_DeleteArrow(self, s, a, me, rows, nxt):
+        rows.append(f"SKY_WORLD_MARK what=3 x=0 y=0   # EoS {s.src}")
 
     def c_camera_SetMyPosition(self, s, a, me, rows, nxt):
         t = self.target(s, me)

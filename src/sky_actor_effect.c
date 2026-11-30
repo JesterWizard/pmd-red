@@ -80,11 +80,14 @@ static void Init(void)
     sEffectsInit = TRUE;
 }
 
+static void WaterPalette(bool8 on);
+
 void SkyActorEffect_StopAll(void)
 {
     Init();
     sEffectsLoaded = FALSE;
     sEffectsBrightness = -1;
+    WaterPalette(FALSE);
 }
 
 #ifdef SKY_EOS_EFFECTS_PRESENT
@@ -206,8 +209,88 @@ static void TimeGear_Update(void)
 }
 #endif
 
-/* Every ground frame (src/ground_main.c). */
-void SkyActorEffect_Draw(void)
+/* The Hot Spring's bathers (SKY_EFFECT_STUCK_IN_YELLOW_WATER*): EoS draws each
+ * one's lower half under the water. Here a patch of the spring's water colour
+ * (24x16, flat on top, rounded below) covers the actor's body below its
+ * waterline (px from the actor's position, its feet): OBJ priority 1, in front of the actor (2), and added after the
+ * effect's rings (priority 1 too), so behind them. Waterlines
+ * (px from the actor's centre, by depth); the patch's tiles (0x3F0-0x3F5) and
+ * colour (OBJ bank 14, colour 1: the spring's water, kept and put back). */
+#define WATER_TILE_NUM 0x3F0
+#define WATER_OBJ_PAL 14
+#define WATER_PAL_INDEX ((16 + WATER_OBJ_PAL) * 16 + 1)
+static const u32 sWaterPatchTiles[] = {
+    0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111,
+    0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111,
+    0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111110, 0x11111110, 0x11111100, 0x11110000,
+    0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111,
+    0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111,
+    0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x01111111, 0x01111111, 0x00111111, 0x00001111,
+};
+static EWRAM_INIT bool8 sWaterPalSaved = FALSE;
+static EWRAM_DATA RGB_Array sWaterSavedColour = {0};
+
+static s32 WaterLine(s32 effect)
+{
+    switch (effect) {
+    case SKY_EFFECT_STUCK_IN_YELLOW_WATER_DEEP:
+    case SKY_EFFECT_STUCK_IN_YELLOW_WATER_DEEP2:
+        return -16;
+    case SKY_EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM:
+    case SKY_EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM2:
+        return -13;
+    case SKY_EFFECT_STUCK_IN_YELLOW_WATER:
+        return -10;
+    default:
+        return -100;
+    }
+}
+
+static void AddPatchPiece(u16 tile, s32 x, s32 y, s32 shape, s32 size)
+{
+    SpriteOAM sprite;
+
+    if (x >= DISPLAY_WIDTH || x <= -16 || y >= DISPLAY_HEIGHT || y <= -16)
+        return;
+    sprite.attrib1 = 0;
+    sprite.attrib2 = 0;
+    sprite.attrib3 = 0;
+    sprite.unk6 = 0;
+    SpriteSetShape(&sprite, shape);
+    SpriteSetSize(&sprite, size);
+    SpriteSetPalNum(&sprite, WATER_OBJ_PAL);
+    SpriteSetPriority(&sprite, 1);  /* the rings': behind them (added after), in front of the actors (2) */
+    SpriteSetTileNum(&sprite, WATER_TILE_NUM + tile);
+    SpriteSetX(&sprite, x & 0x1FF);
+    SpriteSetY(&sprite, y & 0xFF);
+    AddSprite(&sprite, 0, NULL, NULL);
+}
+
+/* the patch, centred on x, its top at y */
+static void AddWaterPatch(s32 x, s32 y)
+{
+    AddPatchPiece(0, x - 12, y, 0, 1);  /* 16x16 */
+    AddPatchPiece(4, x + 4, y, 2, 1);   /* 8x16 */
+}
+
+static void WaterPalette(bool8 on)
+{
+    static const RGB_Array sSpring = { .c = { 198, 173, 66, 0 } };   /* p02p01a's water */
+
+    if (on && !sWaterPalSaved) {
+        sWaterSavedColour = SkyPaletteFade_GetColor(WATER_PAL_INDEX);
+        sub_8003810(WATER_PAL_INDEX, sSpring);
+        sWaterPalSaved = TRUE;
+    }
+    else if (!on && sWaterPalSaved) {
+        sub_8003810(WATER_PAL_INDEX, sWaterSavedColour);
+        sWaterPalSaved = FALSE;
+    }
+}
+
+static EWRAM_INIT bool8 sWaterThisFrame = FALSE;
+
+static void DrawEffects(void)
 {
 #ifdef SKY_EOS_EFFECTS_PRESENT
     PixelPos cam;
@@ -250,7 +333,6 @@ void SkyActorEffect_Draw(void)
         frame = &sSkyEffFrames[anim->firstFrame + e->frame];
         ax = pos.x / 256 - cam.x;
         ay = pos.y / 256 - cam.y - e->dy;
-
         for (k = 0; k < frame->numPieces; k++) {
             const struct SkyEffPiece *p = &sSkyEffPieces[frame->firstPiece + k];
             s32 sx = ax + p->x;
@@ -275,6 +357,15 @@ void SkyActorEffect_Draw(void)
             AddSprite(&sprite, 0, NULL, NULL);
         }
 
+        /* after the rings: a sprite added later gets a higher OAM index, behind them */
+        if (WaterLine(e->effect) > -100) {
+            if (!sWaterThisFrame) {
+                CpuCopy32(sWaterPatchTiles, (void *)(OBJ_VRAM0 + WATER_TILE_NUM * 32), sizeof(sWaterPatchTiles));
+                sWaterThisFrame = TRUE;
+            }
+            AddWaterPatch(ax, pos.y / 256 - cam.y + WaterLine(e->effect));
+        }
+
         if (++e->timer >= frame->duration) {
             e->timer = 0;
             if (++e->frame >= anim->numFrames)
@@ -282,6 +373,14 @@ void SkyActorEffect_Draw(void)
         }
     }
 #endif
+}
+
+/* Every ground frame (src/ground_main.c). */
+void SkyActorEffect_Draw(void)
+{
+    sWaterThisFrame = FALSE;
+    DrawEffects();
+    WaterPalette(sWaterThisFrame);
 }
 
 #endif /* SKY_STORY */

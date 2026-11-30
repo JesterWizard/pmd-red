@@ -43,6 +43,20 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     # from (4, 5) (EoS: its world map, "Where would you like to go?"): Mt. Bristle
     # and the dungeons already explored. Their exits (GETOUT_M01E01A / 02A) go
     # through EVENT_DIVIDE outside their own chapter: back to this free roam.
+    # From (6, 2) (chapter 5: Chatot's briefing done) Waterfall Cave first: its
+    # event plays EoS's EVENT_M05_03 / _05 and enters it (sky_ch5_events.h).
+    JUMPIF_SCENE_LT SCENARIO_MAIN 6 2 5
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
+    CHOICE label=6 text="Waterfall Cave"
+    CHOICE label=1 text="Mt. Bristle"
+    CHOICE label=3 text="Drenched Bluff"
+    CHOICE label=4 text="Beach Cave"
+    CHOICE label=2 text="Cancel"
+    JUMP_LABEL 2
+  LABEL 6
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT SKY_WATERFALL_CAVE_ENTER_EVENT
+  LABEL 5
     ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
     CHOICE label=1 text="Mt. Bristle"
     CHOICE label=3 text="Drenched Bluff"
@@ -204,6 +218,13 @@ script g1_talk_enter05   # EoS G01P04A enter05 (NPC_GUREGGURU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
@@ -218,7 +239,7 @@ script g1_talk_enter05   # EoS G01P04A enter05 (NPC_GUREGGURU)
     MSG_NPC who=TALK_A text=" Of course, what you did is only\nwhat's expected of any exploration team.\nMeh-heh-heh."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Meh-heh-heh... You two...{WAIT_PRESS}\nTrain hard every day. Meh-heh-heh."
@@ -280,6 +301,13 @@ script g1_talk_um0306   # EoS G01P04A um0306 (NPC_DOGOOMU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4)
     SELECT_ANIMATION 2
@@ -305,10 +333,16 @@ script g1_talk_um0306   # EoS G01P04A um0306 (NPC_DOGOOMU)
     MSG_NPC who=TALK_A text=" All right, Diglett!{WAIT_PRESS} Time to buck\nup and FOCUS!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Diglett is on sentry duty today.\nGOOD THING!"
     MSG_NPC who=TALK_A text=" You two don't inspire confidence\nas sentries! HAW HAW!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 904   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    SELECT_ANIMATION 2
+    PORTRAIT place=LEFT_BOTTOM_FLIP who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" HEY, Diglett! It's a new day!\nLet's buckle down and FOCUS!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -330,6 +364,13 @@ script g1_talk_um0307   # EoS G01P04A um0307 (NPC_PERAPPU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -347,11 +388,18 @@ script g1_talk_um0307   # EoS G01P04A um0307 (NPC_PERAPPU)
     MSG_NPC who=TALK_A text=" It will be good to earn loads of\nmoney for yourselves...and the guild! ♪"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Today you should take on\njob requests."
     MSG_NPC who=TALK_A text=" Examine the Job Bulletin Board\nand the Outlaw Notice Board."
     MSG_NPC who=TALK_A text=" Take the jobs that you're capable\nof handling...{WAIT_PRESS} I'll leave you to it! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 904   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Ah, you two!"
+    MSG_NPC who=TALK_A text=" Today you're on assignment. So\ngo to the waterfall and investigate what\nsecrets it may hide."
+    MSG_NPC who=TALK_A text=" I'll leave you to it! ♪"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -378,6 +426,13 @@ script g1_talk_um0308   # EoS G01P04A um0308 (NPC_DOGOOMU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4)
     SELECT_ANIMATION 2
@@ -403,10 +458,16 @@ script g1_talk_um0308   # EoS G01P04A um0308 (NPC_DOGOOMU)
     MSG_NPC who=TALK_A text=" All right, Diglett!{WAIT_PRESS} Time to buck\nup and FOCUS!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Diglett is on sentry duty today.\nGOOD THING!"
     MSG_NPC who=TALK_A text=" You two don't inspire confidence\nas sentries! HAW HAW!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 904   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    SELECT_ANIMATION 2
+    PORTRAIT place=LEFT_BOTTOM_FLIP who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" HEY, Diglett! It's a new day!\nLet's buckle down and FOCUS!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -428,6 +489,13 @@ script g1_talk_um0309   # EoS G01P04A um0309 (NPC_PERAPPU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -445,11 +513,18 @@ script g1_talk_um0309   # EoS G01P04A um0309 (NPC_PERAPPU)
     MSG_NPC who=TALK_A text=" It will be good to earn loads of\nmoney for yourselves...and the guild! ♪"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Today you should take on\njob requests."
     MSG_NPC who=TALK_A text=" Examine the Job Bulletin Board\nand the Outlaw Notice Board."
     MSG_NPC who=TALK_A text=" Take the jobs that you're capable\nof handling...{WAIT_PRESS} I'll leave you to it! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 904   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Ah, you two!"
+    MSG_NPC who=TALK_A text=" Today you're on assignment. So\ngo to the waterfall and investigate what\nsecrets it may hide."
+    MSG_NPC who=TALK_A text=" I'll leave you to it! ♪"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -476,6 +551,13 @@ script g1_talk_um0310   # EoS G01P04A um0310 (NPC_DIGUDA)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     SELECT_ANIMATION 2
@@ -489,7 +571,7 @@ script g1_talk_um0310   # EoS G01P04A um0310 (NPC_DIGUDA)
     MSG_NPC who=TALK_A text=" Let's do our best, Loudred!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Thank you for covering my\nsentry shift!"
     MSG_NPC who=TALK_A text=" I may have to ask you again.\nI hope you'll cover for me then!"
@@ -514,6 +596,13 @@ script g1_talk_um0311   # EoS G01P04A um0311 (NPC_DOGOOMU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4)
     SELECT_ANIMATION 2
@@ -539,10 +628,16 @@ script g1_talk_um0311   # EoS G01P04A um0311 (NPC_DOGOOMU)
     MSG_NPC who=TALK_A text=" All right, Diglett!{WAIT_PRESS} Time to buck\nup and FOCUS!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Diglett is on sentry duty today.\nGOOD THING!"
     MSG_NPC who=TALK_A text=" You two don't inspire confidence\nas sentries! HAW HAW!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 904   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    SELECT_ANIMATION 2
+    PORTRAIT place=LEFT_BOTTOM_FLIP who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" HEY, Diglett! It's a new day!\nLet's buckle down and FOCUS!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -564,6 +659,13 @@ script g1_talk_um0312   # EoS G01P04A um0312 (NPC_PERAPPU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -581,11 +683,18 @@ script g1_talk_um0312   # EoS G01P04A um0312 (NPC_PERAPPU)
     MSG_NPC who=TALK_A text=" It will be good to earn loads of\nmoney for yourselves...and the guild! ♪"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Today you should take on\njob requests."
     MSG_NPC who=TALK_A text=" Examine the Job Bulletin Board\nand the Outlaw Notice Board."
     MSG_NPC who=TALK_A text=" Take the jobs that you're capable\nof handling...{WAIT_PRESS} I'll leave you to it! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 904   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Ah, you two!"
+    MSG_NPC who=TALK_A text=" Today you're on assignment. So\ngo to the waterfall and investigate what\nsecrets it may hide."
+    MSG_NPC who=TALK_A text=" I'll leave you to it! ♪"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -613,6 +722,13 @@ script g1_talk_um0401   # EoS G01P04A um0401 (NPC_DOGOOMU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4)
     SELECT_ANIMATION 2
@@ -638,10 +754,16 @@ script g1_talk_um0401   # EoS G01P04A um0401 (NPC_DOGOOMU)
     MSG_NPC who=TALK_A text=" All right, Diglett!{WAIT_PRESS} Time to buck\nup and FOCUS!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Diglett is on sentry duty today.\nGOOD THING!"
     MSG_NPC who=TALK_A text=" You two don't inspire confidence\nas sentries! HAW HAW!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 904   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    SELECT_ANIMATION 2
+    PORTRAIT place=LEFT_BOTTOM_FLIP who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" HEY, Diglett! It's a new day!\nLet's buckle down and FOCUS!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -663,6 +785,13 @@ script g1_talk_um0402   # EoS G01P04A um0402 (NPC_DIGUDA)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     SELECT_ANIMATION 2
@@ -676,7 +805,7 @@ script g1_talk_um0402   # EoS G01P04A um0402 (NPC_DIGUDA)
     MSG_NPC who=TALK_A text=" Let's do our best, Loudred!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Thank you for covering my\nsentry shift!"
     MSG_NPC who=TALK_A text=" I may have to ask you again.\nI hope you'll cover for me then!"
@@ -701,6 +830,13 @@ script g1_talk_um0403   # EoS G01P04A um0403 (NPC_PERAPPU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -718,11 +854,18 @@ script g1_talk_um0403   # EoS G01P04A um0403 (NPC_PERAPPU)
     MSG_NPC who=TALK_A text=" It will be good to earn loads of\nmoney for yourselves...and the guild! ♪"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Today you should take on\njob requests."
     MSG_NPC who=TALK_A text=" Examine the Job Bulletin Board\nand the Outlaw Notice Board."
     MSG_NPC who=TALK_A text=" Take the jobs that you're capable\nof handling...{WAIT_PRESS} I'll leave you to it! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 904   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Ah, you two!"
+    MSG_NPC who=TALK_A text=" Today you're on assignment. So\ngo to the waterfall and investigate what\nsecrets it may hide."
+    MSG_NPC who=TALK_A text=" I'll leave you to it! ♪"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -733,8 +876,133 @@ actors g1_s6_lives
     actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=ch3_stand script2=g1_talk_um0403   # EoS NPC_PERAPPU
 end
 
+script g1_talk_um0501   # EoS G01P04A um0501 (NPC_DOGOOMU)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_LOUDRED
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4)
+    SELECT_ANIMATION 2
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" All right!{WAIT_PRESS} Time to buck up and\nWORK HARD!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (4, 5), (4, 6)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_DIGLETT   # the text names it
+    SELECT_ANIMATION 2
+    PORTRAIT place=LEFT_BOTTOM_FLIP who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" HEY! Diglett!"
+    MSG_NPC who=TALK_A text=" Let me know right away if\nANYONE sketchy comes along!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    # eos: message_SetActor(ACTOR_NPC_DIGUDA);
+    PORTRAIT place=KEEP who=TALK_B emotion=-2   # EoS message_SetActor: no face
+    MSG_NPC who=TALK_B text=" Yes! Will do!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 902   # scenario (4, 7), (5, 0)
+    SELECT_ANIMATION 2
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" All right, Diglett!{WAIT_PRESS} Time to buck\nup and FOCUS!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Diglett is on sentry duty today.\nGOOD THING!"
+    MSG_NPC who=TALK_A text=" You two don't inspire confidence\nas sentries! HAW HAW!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 904   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    SELECT_ANIMATION 2
+    PORTRAIT place=LEFT_BOTTOM_FLIP who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" HEY, Diglett! It's a new day!\nLet's buckle down and FOCUS!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g1_talk_um0502   # EoS G01P04A um0502 (NPC_PERAPPU)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CHATOT
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (4, 3), (4, 4)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" You two!{WAIT_PRESS} Did Bidoof give you a\ntour of the premises?"
+    MSG_NPC who=TALK_A text=" Very well. Then I want you to\nexamine the Outlaw Notice Board."
+    MSG_NPC who=TALK_A text=" Choose a weak criminal or two.\nThat should be suitable for you! ♪{WAIT_PRESS} I can trust\nyou with that, I'm sure! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 902   # scenario (4, 5), (4, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Ah, you two. Are you more or\nless settled into the guild?"
+    MSG_NPC who=TALK_A text=" If you've finally made yourself\ncomfortable, then you should get down to work."
+    MSG_NPC who=TALK_A text=" It will be good to earn loads of\nmoney for yourselves...and the guild! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Today you should take on\njob requests."
+    MSG_NPC who=TALK_A text=" Examine the Job Bulletin Board\nand the Outlaw Notice Board."
+    MSG_NPC who=TALK_A text=" Take the jobs that you're capable\nof handling...{WAIT_PRESS} I'll leave you to it! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 904   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Ah, you two!"
+    MSG_NPC who=TALK_A text=" Today you're on assignment. So\ngo to the waterfall and investigate what\nsecrets it may hide."
+    MSG_NPC who=TALK_A text=" I'll leave you to it! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+actors g1_s7_lives
+    actor kind=SKY_LIVES_LOUDRED facing=SOUTHWEST x=27 y=38.5 script=ch3_stand script2=g1_talk_um0501   # EoS NPC_DOGOOMU
+    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=ch3_stand script2=g1_talk_um0502   # EoS NPC_PERAPPU
+end
+
 actors g1_s10_lives
-    actor kind=0 facing=WEST x=60.5 y=31.5 script=ch3_hero   # entry 0: where the address leaves them (measured)
+    actor kind=0 facing=WEST x=60.5 y=31.5 script=ch3_hero   # entry 0
     actor kind=4 facing=WEST x=60.5 y=34 script=ch3_partner
 end
 
@@ -783,6 +1051,13 @@ script g1_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 16   # ch4
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 16   # ch4
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 16   # ch4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 17   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 17   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 17   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 17   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 17   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 17   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 17   # ch5
     JUMP_LABEL 1
   LABEL 12
     SELECT_LIVES group=-1 sector=2   # morning: who is there
@@ -799,6 +1074,9 @@ script g1_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     JUMP_LABEL 1
   LABEL 16
     SELECT_LIVES group=-1 sector=6   # ch4: who is there
+    JUMP_LABEL 1
+  LABEL 17
+    SELECT_LIVES group=-1 sector=7   # ch5: who is there
     JUMP_LABEL 1
   LABEL 1
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -858,6 +1136,13 @@ script g2_sign_enter11   # EoS G01P03A enter11
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3)
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -872,7 +1157,7 @@ script g2_sign_enter11   # EoS G01P03A enter11
     MSG_NPC who=PARTNER text=" If we're ready to go do the job,\nwe have to tell Bidoof by the Outlaw\nNotice Board."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     SPECIAL_TEXT SPECIAL_TEXT_JOB_BOARD 0 0   # EoS message_Menu(MENU_JOB_BOARD)
     JUMP_SCRIPT END_TALK
 end
@@ -893,6 +1178,13 @@ script g2_sign_enter12   # EoS G01P03A enter12
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3)
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -904,7 +1196,7 @@ script g2_sign_enter12   # EoS G01P03A enter12
     MSG_NPC who=PARTNER text=" We should ask Bidoof first."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     SPECIAL_TEXT SPECIAL_TEXT_OUTLAW_BOARD 0 0   # EoS message_Menu(MENU_OUTLAW_BOARD)
     JUMP_SCRIPT END_TALK
 end
@@ -1023,6 +1315,13 @@ script g2_talk_um0305   # EoS G01P03A um0305 (NPC_TOGEPII)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -1031,7 +1330,7 @@ script g2_talk_um0305   # EoS G01P03A um0305 (NPC_TOGEPII)
     MSG_NPC who=TALK_A text=" We're Team Glee!{WAIT_PRESS} We're the\nexploration team that delivers happiness!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     SELECT_ANIMATION 2
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" We're the exploration team that\ndelivers happiness! We're Team Glee!"
@@ -1057,6 +1356,13 @@ script g2_talk_um0306   # EoS G01P03A um0306 (NPC_NYOROTONO)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -1065,7 +1371,7 @@ script g2_talk_um0306   # EoS G01P03A um0306 (NPC_NYOROTONO)
     MSG_NPC who=TALK_A text=" Worrying isn't for us!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     SELECT_ANIMATION 2
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" I wish I could go to a pond."
@@ -1090,6 +1396,13 @@ script g2_talk_um0307   # EoS G01P03A um0307 (NPC_REDIBA)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -1099,7 +1412,7 @@ script g2_talk_um0307   # EoS G01P03A um0307 (NPC_REDIBA)
     MSG_NPC who=TALK_A text=" We have to help them!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     SELECT_ANIMATION 2
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" We're like a garden of flowers!"
@@ -1131,6 +1444,13 @@ script g2_talk_um0308   # EoS G01P03A um0308 (NPC_KIMAWARI)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 904
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 904
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -1177,7 +1497,7 @@ script g2_talk_um0308   # EoS G01P03A um0308 (NPC_KIMAWARI)
     MSG_NPC who=TALK_A text=" You should take a look if you\ndon't understand something."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 904   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 904   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     SELECT_ANIMATION 2
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Oh, there's nothing to be\nfrightened of, Bidoof."
@@ -1203,6 +1523,13 @@ script g2_talk_um0310   # EoS G01P03A um0310 (NPC_BIPPA)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 904
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 904
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 905
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -1222,10 +1549,17 @@ script g2_talk_um0310   # EoS G01P03A um0310 (NPC_BIPPA)
     MSG_NPC who=TALK_A text=" Yup yup, I need to pick up the\npace. Can't have you rookies showing me up!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 904   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 904   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" I'm going on an exploration with\nSunflora, but..."
     MSG_NPC who=TALK_A text=" Oof...{WAIT_PRESS} I tell you, I'm feeling\nless than mighty confident."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 905   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Huh?!{WAIT_PRESS} You all have been assigned\nto investigate that waterfall?!"
+    MSG_NPC who=TALK_A text=" It'll be your first exploration!{WAIT_PRESS}\nI'm pulling for you to succeed, by gosh!"
+    MSG_NPC who=TALK_A text=" Now, you all dig into that\nchallenge really hard now!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -1247,6 +1581,13 @@ script g2_talk_um0312   # EoS G01P03A um0312 (NPC_TOGEPII)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -1255,7 +1596,7 @@ script g2_talk_um0312   # EoS G01P03A um0312 (NPC_TOGEPII)
     MSG_NPC who=TALK_A text=" We're Team Glee!{WAIT_PRESS} We're the\nexploration team that delivers happiness!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     SELECT_ANIMATION 2
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" We're the exploration team that\ndelivers happiness! We're Team Glee!"
@@ -1281,6 +1622,13 @@ script g2_talk_um0313   # EoS G01P03A um0313 (NPC_NYOROTONO)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -1289,7 +1637,7 @@ script g2_talk_um0313   # EoS G01P03A um0313 (NPC_NYOROTONO)
     MSG_NPC who=TALK_A text=" Worrying isn't for us!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     SELECT_ANIMATION 2
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" I wish I could go to a pond."
@@ -1314,6 +1662,13 @@ script g2_talk_um0314   # EoS G01P03A um0314 (NPC_REDIBA)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -1323,7 +1678,7 @@ script g2_talk_um0314   # EoS G01P03A um0314 (NPC_REDIBA)
     MSG_NPC who=TALK_A text=" We have to help them!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     SELECT_ANIMATION 2
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" We're like a garden of flowers!"
@@ -1356,6 +1711,13 @@ script g2_talk_um0315   # EoS G01P03A um0315 (NPC_KIMAWARI)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 904
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 904
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -1402,7 +1764,7 @@ script g2_talk_um0315   # EoS G01P03A um0315 (NPC_KIMAWARI)
     MSG_NPC who=TALK_A text=" You should take a look if you\ndon't understand something."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 904   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 904   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     SELECT_ANIMATION 2
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Oh, there's nothing to be\nfrightened of, Bidoof."
@@ -1428,6 +1790,13 @@ script g2_talk_um0317   # EoS G01P03A um0317 (NPC_OOSUBAME)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -1483,7 +1852,7 @@ script g2_talk_um0317   # EoS G01P03A um0317 (NPC_OOSUBAME)
     JUMP_LABEL 130
   LABEL 2001
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_WURMPLE   # the text names it
     SELECT_ANIMATION 2
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=TALK_A emotion=NORMAL
@@ -1519,6 +1888,13 @@ script g2_talk_um0318   # EoS G01P03A um0318 (NPC_KEMUSSO)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -1541,14 +1917,14 @@ script g2_talk_um0318   # EoS G01P03A um0318 (NPC_KEMUSSO)
     MSG_NPC who=TALK_A text=" The jobs on the boards range\nfrom easy to difficult."
     MSG_NPC who=TALK_A text=" The easiest jobs are marked\nwith the letter \"E.\""
     # TODO eos: text tags left out: [CR:0], [CR:0]
-    MSG_NPC who=TALK_A text=" The jobs get progressively\ndifficult from \"D\" to \"C\" and so on."
+    MSG_NPC who=TALK_A text=" The jobs get progressively\ndifficult from \"{COLOR PINK}D\" to \"C\" and so on."
     MSG_NPC who=TALK_A text=" If you're just starting out and\nyou're unsure of your skills, you should start\nwith the easiest jobs rated \"E.\""
     MSG_NPC who=TALK_A text=" Pardon?{WAIT_PRESS} Me?"
     # TODO eos: text tags left out: [CR:0]
     MSG_NPC who=TALK_A text=" I'd never choose a hard job rated\n\"C\" or anything like that!{WAIT_PRESS} Y-y-yeesh!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_SWELLOW   # the text names it
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=TALK_B emotion=NORMAL
     MSG_NPC who=TALK_B text=" Hey, Wurmple!"
@@ -1584,6 +1960,13 @@ script g2_talk_um0319   # EoS G01P03A um0319 (NPC_POCHIENA_A)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     JUMP_SCRIPT END_TALK
@@ -1591,12 +1974,17 @@ script g2_talk_um0319   # EoS G01P03A um0319 (NPC_POCHIENA_A)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Outlaws are also ranked."
     # TODO eos: text tags left out: [CR:0], [CR:0]
-    MSG_NPC who=TALK_A text=" They're easiest in \"E\" rank.{WAIT_PRESS}\nThe criminals get tougher in \"D\" rank.{WAIT_PRESS}\nThen even tougher in \"C\" and so on..."
+    MSG_NPC who=TALK_A text=" They're easiest in \"E\" rank.{WAIT_PRESS}\nThe criminals get tougher in \"{COLOR PINK}D\" rank.{WAIT_PRESS}\nThen even tougher in \"C\" and so on..."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" So which outlaw should we track\ndown today...?"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" So which items should we\nbuy today...?"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -1618,6 +2006,13 @@ script g2_talk_um0320   # EoS G01P03A um0320 (NPC_POCHIENA_B)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     JUMP_SCRIPT END_TALK
@@ -1630,10 +2025,16 @@ script g2_talk_um0320   # EoS G01P03A um0320 (NPC_POCHIENA_B)
     MSG_NPC who=TALK_B text=" And then we catch them when\nthey're too tired to move!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
     MSG_NPC who=TALK_B text=" We try to pursue weak crooks\nwith only the highest bounties!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
+    MSG_NPC who=TALK_B text=" We try to buy only cheaper\nitems that have the greatest value!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -1655,6 +2056,13 @@ script g2_talk_um0321   # EoS G01P03A um0321 (NPC_POCHIENA_C)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     JUMP_SCRIPT END_TALK
@@ -1662,16 +2070,23 @@ script g2_talk_um0321   # EoS G01P03A um0321 (NPC_POCHIENA_C)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
     # TODO eos: text tags left out: [CR:0], [CR:0]
-    MSG_NPC who=TALK_B text=" We target only outlaws with a\n\"C\" rank.{WAIT_PRESS} They have bigger bounties on them\nthan the ones with \"E\" and \"D\" ranks."
+    MSG_NPC who=TALK_B text=" We target only outlaws with a\n\"C\" rank.{WAIT_PRESS} They have bigger bounties on them\nthan the ones with \"E\" and \"{COLOR PINK}D\" ranks."
     # TODO eos: text tags left out: [CR:0]
     MSG_NPC who=TALK_B text=" There's a catch...{WAIT_PRESS} Outlaws with a\n\"C\" rank are much tougher."
     MSG_NPC who=TALK_B text=" We have to fight those crooks\ncarefully. Otherwise, we could take a beating!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
     MSG_NPC who=TALK_B text=" There are bad Pokémon out and\nabout in the world. That's why we can make a\nbusiness of catching them."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
+    MSG_NPC who=TALK_B text=" The shop down from here looks\nunoccupied now..."
+    MSG_NPC who=TALK_B text=" Not in business yet, I guess..."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -1693,6 +2108,13 @@ script g2_talk_um0322   # EoS G01P03A um0322 (NPC_BIPPA)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 904
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 904
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 905
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -1712,10 +2134,17 @@ script g2_talk_um0322   # EoS G01P03A um0322 (NPC_BIPPA)
     MSG_NPC who=TALK_A text=" Yup yup, I need to pick up the\npace. Can't have you rookies showing me up!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 904   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 904   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" I'm going on an exploration with\nSunflora, but..."
     MSG_NPC who=TALK_A text=" Oof...{WAIT_PRESS} I tell you, I'm feeling\nless than mighty confident."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 905   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Huh?!{WAIT_PRESS} You all have been assigned\nto investigate that waterfall?!"
+    MSG_NPC who=TALK_A text=" It'll be your first exploration!{WAIT_PRESS}\nI'm pulling for you to succeed, by gosh!"
+    MSG_NPC who=TALK_A text=" Now, you all dig into that\nchallenge really hard now!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -1747,6 +2176,13 @@ script g2_talk_um0401   # EoS G01P03A um0401 (NPC_HEIGANI)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -1770,7 +2206,7 @@ script g2_talk_um0401   # EoS G01P03A um0401 (NPC_HEIGANI)
     MSG_NPC who=TALK_A text=" Hey, hey! If you're looking for\nadventure, you gotta get ready for whatever\ncomes your way!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     ASK2 flag=FALSE default=-1 who=TALK_A text=" Hey, hey, you two!{WAIT_PRESS} Want to hear\na tip about these Job Bulletin Board tasks?"
     CHOICE label=2002 text="Yes"
@@ -1815,6 +2251,13 @@ script g2_talk_um0402   # EoS G01P03A um0402 (NPC_KAGEBOUZU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -1823,7 +2266,7 @@ script g2_talk_um0402   # EoS G01P03A um0402 (NPC_KAGEBOUZU)
     MSG_NPC who=TALK_A text=" We're Team Ebony.{WAIT_PRESS} We've\ntraveled and explored all over."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Did you know? There are ranks\nto exploration teams."
     MSG_NPC who=TALK_A text=" We of Team Ebony have the\nSilver Rank."
@@ -1849,6 +2292,13 @@ script g2_talk_um0403   # EoS G01P03A um0403 (NPC_YAMIKARASU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -1860,7 +2310,7 @@ script g2_talk_um0403   # EoS G01P03A um0403 (NPC_YAMIKARASU)
     MSG_NPC who=TALK_A text=" But she seems not to hear! Or\nshe just won't listen!{WAIT_PRESS} Arrgh, it's aggravating!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" I'm not content with our rank.\nWe should be so much better."
     MSG_NPC who=TALK_A text=" I would like to raise our\nExplorer Rank much higher."
@@ -1886,6 +2336,13 @@ script g2_talk_um0404   # EoS G01P03A um0404 (NPC_POCHIENA_A)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     JUMP_SCRIPT END_TALK
@@ -1893,12 +2350,17 @@ script g2_talk_um0404   # EoS G01P03A um0404 (NPC_POCHIENA_A)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Outlaws are also ranked."
     # TODO eos: text tags left out: [CR:0], [CR:0]
-    MSG_NPC who=TALK_A text=" They're easiest in \"E\" rank.{WAIT_PRESS}\nThe criminals get tougher in \"D\" rank.{WAIT_PRESS}\nThen even tougher in \"C\" and so on..."
+    MSG_NPC who=TALK_A text=" They're easiest in \"E\" rank.{WAIT_PRESS}\nThe criminals get tougher in \"{COLOR PINK}D\" rank.{WAIT_PRESS}\nThen even tougher in \"C\" and so on..."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" So which outlaw should we track\ndown today...?"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" So which items should we\nbuy today...?"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -1920,6 +2382,13 @@ script g2_talk_um0405   # EoS G01P03A um0405 (NPC_POCHIENA_B)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     JUMP_SCRIPT END_TALK
@@ -1932,10 +2401,16 @@ script g2_talk_um0405   # EoS G01P03A um0405 (NPC_POCHIENA_B)
     MSG_NPC who=TALK_B text=" And then we catch them when\nthey're too tired to move!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
     MSG_NPC who=TALK_B text=" We try to pursue weak crooks\nwith only the highest bounties!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
+    MSG_NPC who=TALK_B text=" We try to buy only cheaper\nitems that have the greatest value!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -1957,6 +2432,13 @@ script g2_talk_um0406   # EoS G01P03A um0406 (NPC_POCHIENA_C)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     JUMP_SCRIPT END_TALK
@@ -1964,16 +2446,23 @@ script g2_talk_um0406   # EoS G01P03A um0406 (NPC_POCHIENA_C)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
     # TODO eos: text tags left out: [CR:0], [CR:0]
-    MSG_NPC who=TALK_B text=" We target only outlaws with a\n\"C\" rank.{WAIT_PRESS} They have bigger bounties on them\nthan the ones with \"E\" and \"D\" ranks."
+    MSG_NPC who=TALK_B text=" We target only outlaws with a\n\"C\" rank.{WAIT_PRESS} They have bigger bounties on them\nthan the ones with \"E\" and \"{COLOR PINK}D\" ranks."
     # TODO eos: text tags left out: [CR:0]
     MSG_NPC who=TALK_B text=" There's a catch...{WAIT_PRESS} Outlaws with a\n\"C\" rank are much tougher."
     MSG_NPC who=TALK_B text=" We have to fight those crooks\ncarefully. Otherwise, we could take a beating!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
     MSG_NPC who=TALK_B text=" There are bad Pokémon out and\nabout in the world. That's why we can make a\nbusiness of catching them."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
+    MSG_NPC who=TALK_B text=" The shop down from here looks\nunoccupied now..."
+    MSG_NPC who=TALK_B text=" Not in business yet, I guess..."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -1985,6 +2474,309 @@ actors g2_s5_lives
     actor kind=SKY_LIVES_POOCHYENA facing=NORTHEAST x=51 y=29.5 script=ch3_stand script2=g2_talk_um0404   # EoS NPC_POCHIENA_A
     actor kind=SKY_LIVES_POOCHYENA facing=NORTH x=55 y=29.5 script=ch3_stand script2=g2_talk_um0405   # EoS NPC_POCHIENA_B
     actor kind=SKY_LIVES_POOCHYENA facing=NORTHWEST x=59 y=29.5 script=ch3_stand script2=g2_talk_um0406   # EoS NPC_POCHIENA_C
+end
+
+script g2_talk_um0501   # EoS G01P03A um0501 (NPC_BIPPA)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_BIDOOF
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 905
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (4, 3), (4, 4)
+    # eos: supervision_ExecuteActing(LEVEL_G01P03A, 'M03A0501', 0): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
+    JUMP_SCRIPT END_TALK
+  LABEL 902   # scenario (4, 5), (4, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" The other day, you all went off\nrunning in a mighty rush."
+    MSG_NPC who=TALK_A text=" What was that all about?"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (4, 7), (5, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" So you all ran off the other day\nbecause you had to rescue little Azurill!"
+    MSG_NPC who=TALK_A text=" By golly, I'm impressed that you\ncaught yourselves an outlaw in the process!"
+    MSG_NPC who=TALK_A text=" Yup yup, I need to pick up the\npace. Can't have you rookies showing me up!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 904   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" I'm going on an exploration with\nSunflora, but..."
+    MSG_NPC who=TALK_A text=" Oof...{WAIT_PRESS} I tell you, I'm feeling\nless than mighty confident."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 905   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Huh?!{WAIT_PRESS} You all have been assigned\nto investigate that waterfall?!"
+    MSG_NPC who=TALK_A text=" It'll be your first exploration!{WAIT_PRESS}\nI'm pulling for you to succeed, by gosh!"
+    MSG_NPC who=TALK_A text=" Now, you all dig into that\nchallenge really hard now!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g2_talk_um0502   # EoS G01P03A um0502 (NPC_CHIRIIN)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CHIMECHO
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (4, 3), (4, 4), (4, 5), (4, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Oh?{WAIT_PRESS} Hungry already?"
+    MSG_NPC who=TALK_A text=" But it's not dinner yet!"
+    MSG_NPC who=TALK_A text=" I'll ring for everyone when\ndinner is served. Until then, you should keep\nup your training! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 902   # scenario (4, 7), (5, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" I'm getting dinner ready now."
+    MSG_NPC who=TALK_A text=" I'll ring for everyone when\ndinner's ready."
+    MSG_NPC who=TALK_A text=" Until then, keep at your work,\nplease! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" It's not time for dinner yet."
+    MSG_NPC who=TALK_A text=" I'll ring for everyone when\ndinner is ready. Please be patient."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_NOTICE_5   # EoS se_Play(8978)
+    CALL_SCRIPT NOTICE_FUNC
+    MSG_NPC who=TALK_A text=" Oh!{WAIT_PRESS} I almost forgot!"
+    MSG_NPC who=TALK_A text=" The Guildmaster and Chatot\nasked me to start a new service for the guild."
+    MSG_NPC who=TALK_A text=" I'm going to start a service for\nassembling larger teams soon! ♪"
+    MSG_NPC who=TALK_A text=" I'm going to run the Assembly\nservice out of the upper guild level. I hope\nthat you will find it useful! ♪"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 904   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    # TODO eos: switch ( message_Menu(MENU_TEAM_ASSEMBLY) ) { }
+    JUMP_SCRIPT END_TALK
+end
+
+script g2_talk_um0503   # EoS G01P03A um0503 (NPC_PONIITA)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_PONYTA
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Our leader is always nervous\naround fire.{WAIT_PRESS} But that's a small thing compared\nto all the positives!"
+    MSG_NPC who=TALK_A text=" So I'm happy to support our\nleader through thick or thin."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g2_talk_um0504   # EoS G01P03A um0504 (NPC_BAKUUDA)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CAMERUPT
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Ponyta and I are great at using\nfire-based attacks, as you can imagine. But..."
+    MSG_NPC who=TALK_A text=" We leave swirling fire in our\nwake as we fight...{WAIT_PRESS}and that scares our leader."
+    MSG_NPC who=TALK_A text=" I think our leader has lost\nconfidence because of this...{WAIT_PRESS} But I don't know\nwhat we can do about it."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g2_talk_um0505   # EoS G01P03A um0505 (NPC_MADATSUBOMI)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_BELLSPROUT
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" We're Team Flame.\nI'm the leader."
+    MSG_NPC who=TALK_A text=" I don't like to admit it, but I'm\nvery timid..."
+    MSG_NPC who=TALK_A text=" When my team members start\nfighting with fire, I can't do a thing but stand\nback and hope I don't get hit..."
+    MSG_NPC who=TALK_A text=" Ugh...{WAIT_PRESS}I feel so pathetic..."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g2_talk_um0506   # EoS G01P03A um0506 (NPC_YADON)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SLOWPOKE
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" We're Team Slacker.{WAIT_PRESS} We're the\nzero-motivation exploration team."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g2_talk_um0507   # EoS G01P03A um0507 (NPC_NAMAKERO)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SLAKOTH
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Exploring is...{WAIT_PRESS}too much effort."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+actors g2_s6_lives
+    actor kind=SKY_LIVES_BIDOOF facing=NORTH x=57 y=26.5 script=ch3_stand script2=g2_talk_um0501   # EoS NPC_BIPPA
+    actor kind=SKY_LIVES_CHIMECHO facing=SOUTH x=65 y=29.5 script=ch3_stand script2=g2_talk_um0502   # EoS NPC_CHIRIIN
+    actor kind=SKY_LIVES_PONYTA facing=SOUTHWEST x=48 y=35.5 script=ch3_stand script2=g2_talk_um0503   # EoS NPC_PONIITA
+    actor kind=SKY_LIVES_CAMERUPT facing=SOUTHEAST x=42 y=35.5 script=ch3_stand script2=g2_talk_um0504   # EoS NPC_BAKUUDA
+    actor kind=SKY_LIVES_BELLSPROUT facing=NORTH x=45 y=38.5 script=ch3_stand script2=g2_talk_um0505   # EoS NPC_MADATSUBOMI
+    actor kind=SKY_LIVES_SLOWPOKE facing=NORTHEAST x=28 y=27.5 script=ch3_stand script2=g2_talk_um0506   # EoS NPC_YADON
+    actor kind=SKY_LIVES_SLAKOTH facing=NORTHWEST x=35 y=27.5 script=ch3_stand script2=g2_talk_um0507   # EoS NPC_NAMAKERO
 end
 
 actors g2_s10_lives
@@ -2019,6 +2811,13 @@ script g2_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 15   # ch4
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 15   # ch4
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 15   # ch4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 16   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 16   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 16   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 16   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 16   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 16   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 16   # ch5
     JUMP_LABEL 1
   LABEL 12
     SELECT_LIVES group=-1 sector=2   # open: who is there
@@ -2031,6 +2830,9 @@ script g2_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     JUMP_LABEL 1
   LABEL 15
     SELECT_LIVES group=-1 sector=5   # ch4: who is there
+    JUMP_LABEL 1
+  LABEL 16
+    SELECT_LIVES group=-1 sector=6   # ch5: who is there
     JUMP_LABEL 1
   LABEL 1
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -2249,6 +3051,13 @@ script g5_talk_um0301   # EoS P01P01A um0301 (NPC_HEIGANI)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -2272,7 +3081,7 @@ script g5_talk_um0301   # EoS P01P01A um0301 (NPC_HEIGANI)
     MSG_NPC who=TALK_A text=" Hey, hey! If you're looking for\nadventure, you gotta get ready for whatever\ncomes your way!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     ASK2 flag=FALSE default=-1 who=TALK_A text=" Hey, hey, you two!{WAIT_PRESS} Want to hear\na tip about these Job Bulletin Board tasks?"
     CHOICE label=2002 text="Yes"
@@ -2321,6 +3130,13 @@ script g5_talk_um0303   # EoS P01P01A um0303 (NPC_HEIGANI)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -2344,7 +3160,7 @@ script g5_talk_um0303   # EoS P01P01A um0303 (NPC_HEIGANI)
     MSG_NPC who=TALK_A text=" Hey, hey! If you're looking for\nadventure, you gotta get ready for whatever\ncomes your way!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     ASK2 flag=FALSE default=-1 who=TALK_A text=" Hey, hey, you two!{WAIT_PRESS} Want to hear\na tip about these Job Bulletin Board tasks?"
     CHOICE label=2002 text="Yes"
@@ -2389,10 +3205,17 @@ script g5_talk_um0305   # EoS P01P01A um0305 (NPC_PATCHIIRU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     SELECT_ANIMATION 2
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" ......................................"
@@ -2425,6 +3248,13 @@ script g5_talk_um0401   # EoS P01P01A um0401 (NPC_BIPPA)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 904
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 904
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 905
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 905
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -2444,10 +3274,17 @@ script g5_talk_um0401   # EoS P01P01A um0401 (NPC_BIPPA)
     MSG_NPC who=TALK_A text=" Yup yup, I need to pick up the\npace. Can't have you rookies showing me up!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 904   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 904   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" I'm going on an exploration with\nSunflora, but..."
     MSG_NPC who=TALK_A text=" Oof...{WAIT_PRESS} I tell you, I'm feeling\nless than mighty confident."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 905   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Huh?!{WAIT_PRESS} You all have been assigned\nto investigate that waterfall?!"
+    MSG_NPC who=TALK_A text=" It'll be your first exploration!{WAIT_PRESS}\nI'm pulling for you to succeed, by gosh!"
+    MSG_NPC who=TALK_A text=" Now, you all dig into that\nchallenge really hard now!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -2469,6 +3306,13 @@ script g5_talk_um0402   # EoS P01P01A um0402 (NPC_KIMAWARI)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 904
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 904
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -2515,7 +3359,7 @@ script g5_talk_um0402   # EoS P01P01A um0402 (NPC_KIMAWARI)
     MSG_NPC who=TALK_A text=" You should take a look if you\ndon't understand something."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 904   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 904   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     SELECT_ANIMATION 2
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Oh, there's nothing to be\nfrightened of, Bidoof."
@@ -2541,13 +3385,20 @@ script g5_talk_um0403   # EoS P01P01A um0403 (NPC_SOONANO)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0)
     # TODO eos: supervision_ExecuteCommon(CORO_EVENT_S30_06);
     # TODO eos: supervision_ExecuteCommon(CORO_EVENT_S30_04);
     # TODO eos: supervision_ExecuteCommon(CORO_EVENT_S30_05);
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_WOBBUFFET   # the text names it
     SELECT_ANIMATION 2
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=TALK_A emotion=NORMAL
@@ -2577,13 +3428,20 @@ script g5_talk_um0404   # EoS P01P01A um0404 (NPC_SOONANSU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" That's right!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_WYNAUT   # the text names it
     SELECT_ANIMATION 2
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=TALK_B emotion=NORMAL
@@ -2850,6 +3708,13 @@ script g8_talk_um0306   # EoS T01P01A um0306 (NPC_KIMAWARI)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 904
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 904
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -2896,7 +3761,7 @@ script g8_talk_um0306   # EoS T01P01A um0306 (NPC_KIMAWARI)
     MSG_NPC who=TALK_A text=" You should take a look if you\ndon't understand something."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 904   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 904   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     SELECT_ANIMATION 2
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Oh, there's nothing to be\nfrightened of, Bidoof."
@@ -2922,6 +3787,13 @@ script g8_talk_um0308   # EoS T01P01A um0308 (NPC_HEIGANI)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -2945,7 +3817,7 @@ script g8_talk_um0308   # EoS T01P01A um0308 (NPC_HEIGANI)
     MSG_NPC who=TALK_A text=" Hey, hey! If you're looking for\nadventure, you gotta get ready for whatever\ncomes your way!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     ASK2 flag=FALSE default=-1 who=TALK_A text=" Hey, hey, you two!{WAIT_PRESS} Want to hear\na tip about these Job Bulletin Board tasks?"
     CHOICE label=2002 text="Yes"
@@ -2990,10 +3862,17 @@ script g8_talk_um0310   # EoS T01P01A um0310 (NPC_POPPO)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" We're a two-member\nexploration team!"
     MSG_NPC who=TALK_A text=" We're Seedot and Pidgey.{WAIT_PRESS}\nOur team name, Seedgey, combines our names!"
@@ -3019,10 +3898,17 @@ script g8_talk_um0311   # EoS T01P01A um0311 (NPC_TANEBOO)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Exploration teams gather here\nfrom all over."
     MSG_NPC who=TALK_A text=" Our own Team Seedgey is one\nof them!"
@@ -3047,6 +3933,13 @@ script g8_talk_um0312   # EoS T01P01A um0312 (NPC_OOSUBAME)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -3102,7 +3995,7 @@ script g8_talk_um0312   # EoS T01P01A um0312 (NPC_OOSUBAME)
     JUMP_LABEL 130
   LABEL 2001
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_WURMPLE   # the text names it
     SELECT_ANIMATION 2
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=TALK_A emotion=NORMAL
@@ -3138,6 +4031,13 @@ script g8_talk_um0313   # EoS T01P01A um0313 (NPC_KEMUSSO)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -3160,14 +4060,14 @@ script g8_talk_um0313   # EoS T01P01A um0313 (NPC_KEMUSSO)
     MSG_NPC who=TALK_A text=" The jobs on the boards range\nfrom easy to difficult."
     MSG_NPC who=TALK_A text=" The easiest jobs are marked\nwith the letter \"E.\""
     # TODO eos: text tags left out: [CR:0], [CR:0]
-    MSG_NPC who=TALK_A text=" The jobs get progressively\ndifficult from \"D\" to \"C\" and so on."
+    MSG_NPC who=TALK_A text=" The jobs get progressively\ndifficult from \"{COLOR PINK}D\" to \"C\" and so on."
     MSG_NPC who=TALK_A text=" If you're just starting out and\nyou're unsure of your skills, you should start\nwith the easiest jobs rated \"E.\""
     MSG_NPC who=TALK_A text=" Pardon?{WAIT_PRESS} Me?"
     # TODO eos: text tags left out: [CR:0]
     MSG_NPC who=TALK_A text=" I'd never choose a hard job rated\n\"C\" or anything like that!{WAIT_PRESS} Y-y-yeesh!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_SWELLOW   # the text names it
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=TALK_B emotion=NORMAL
     MSG_NPC who=TALK_B text=" Hey, Wurmple!"
@@ -3259,10 +4159,17 @@ script g8_talk_um0314   # EoS T01P01A um0314 (NPC_BANEBUU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4)
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     # eos: $SCENARIO_TALK_BIT_FLAG[2] = 1; (EoS's talked-to flags: the free roam's NPCs keep none: nothing on the GBA)
@@ -3295,10 +4202,17 @@ script g8_talk_um0316   # EoS T01P01A um0316 (NPC_POPPO)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" We're a two-member\nexploration team!"
     MSG_NPC who=TALK_A text=" We're Seedot and Pidgey.{WAIT_PRESS}\nOur team name, Seedgey, combines our names!"
@@ -3324,10 +4238,17 @@ script g8_talk_um0317   # EoS T01P01A um0317 (NPC_TANEBOO)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Exploration teams gather here\nfrom all over."
     MSG_NPC who=TALK_A text=" Our own Team Seedgey is one\nof them!"
@@ -3352,6 +4273,13 @@ script g8_talk_um0318   # EoS T01P01A um0318 (NPC_OOSUBAME)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -3407,7 +4335,7 @@ script g8_talk_um0318   # EoS T01P01A um0318 (NPC_OOSUBAME)
     JUMP_LABEL 130
   LABEL 2001
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_WURMPLE   # the text names it
     SELECT_ANIMATION 2
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=TALK_A emotion=NORMAL
@@ -3443,6 +4371,13 @@ script g8_talk_um0319   # EoS T01P01A um0319 (NPC_KEMUSSO)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -3465,14 +4400,14 @@ script g8_talk_um0319   # EoS T01P01A um0319 (NPC_KEMUSSO)
     MSG_NPC who=TALK_A text=" The jobs on the boards range\nfrom easy to difficult."
     MSG_NPC who=TALK_A text=" The easiest jobs are marked\nwith the letter \"E.\""
     # TODO eos: text tags left out: [CR:0], [CR:0]
-    MSG_NPC who=TALK_A text=" The jobs get progressively\ndifficult from \"D\" to \"C\" and so on."
+    MSG_NPC who=TALK_A text=" The jobs get progressively\ndifficult from \"{COLOR PINK}D\" to \"C\" and so on."
     MSG_NPC who=TALK_A text=" If you're just starting out and\nyou're unsure of your skills, you should start\nwith the easiest jobs rated \"E.\""
     MSG_NPC who=TALK_A text=" Pardon?{WAIT_PRESS} Me?"
     # TODO eos: text tags left out: [CR:0]
     MSG_NPC who=TALK_A text=" I'd never choose a hard job rated\n\"C\" or anything like that!{WAIT_PRESS} Y-y-yeesh!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_SWELLOW   # the text names it
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=TALK_B emotion=NORMAL
     MSG_NPC who=TALK_B text=" Hey, Wurmple!"
@@ -3516,10 +4451,17 @@ script g8_talk_um0320   # EoS T01P01A um0320 (NPC_RINGUMA)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" I don't know if it's because time\nis going out of control or not, but..."
     MSG_NPC who=TALK_A text=" No one can evolve lately."
@@ -3546,10 +4488,17 @@ script g8_talk_um0321   # EoS T01P01A um0321 (NPC_HIMEGUMA)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" I've heard more and more bad\nPokémon are appearing."
     MSG_NPC who=TALK_A text=" They say it's caused by time\ngoing out of control."
@@ -3580,10 +4529,17 @@ script g8_talk_um0401   # EoS T01P01A um0401 (NPC_MARIRU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0)
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
@@ -3614,10 +4570,17 @@ script g8_talk_um0402   # EoS T01P01A um0402 (NPC_RURIRI)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0)
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=JOYOUS
@@ -3643,6 +4606,13 @@ script g8_talk_um0403   # EoS T01P01A um0403 (NPC_OOSUBAME)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -3698,7 +4668,7 @@ script g8_talk_um0403   # EoS T01P01A um0403 (NPC_OOSUBAME)
     JUMP_LABEL 130
   LABEL 2001
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_WURMPLE   # the text names it
     SELECT_ANIMATION 2
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=TALK_A emotion=NORMAL
@@ -3734,6 +4704,13 @@ script g8_talk_um0404   # EoS T01P01A um0404 (NPC_KEMUSSO)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -3756,14 +4733,14 @@ script g8_talk_um0404   # EoS T01P01A um0404 (NPC_KEMUSSO)
     MSG_NPC who=TALK_A text=" The jobs on the boards range\nfrom easy to difficult."
     MSG_NPC who=TALK_A text=" The easiest jobs are marked\nwith the letter \"E.\""
     # TODO eos: text tags left out: [CR:0], [CR:0]
-    MSG_NPC who=TALK_A text=" The jobs get progressively\ndifficult from \"D\" to \"C\" and so on."
+    MSG_NPC who=TALK_A text=" The jobs get progressively\ndifficult from \"{COLOR PINK}D\" to \"C\" and so on."
     MSG_NPC who=TALK_A text=" If you're just starting out and\nyou're unsure of your skills, you should start\nwith the easiest jobs rated \"E.\""
     MSG_NPC who=TALK_A text=" Pardon?{WAIT_PRESS} Me?"
     # TODO eos: text tags left out: [CR:0]
     MSG_NPC who=TALK_A text=" I'd never choose a hard job rated\n\"C\" or anything like that!{WAIT_PRESS} Y-y-yeesh!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_SWELLOW   # the text names it
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=TALK_B emotion=NORMAL
     MSG_NPC who=TALK_B text=" Hey, Wurmple!"
@@ -3787,6 +4764,189 @@ actors g8_s7_lives
     actor kind=SKY_LIVES_AZURILL facing=WEST x=48 y=19.5 script=ch3_stand script2=g8_talk_um0402   # EoS NPC_RURIRI
     actor kind=SKY_LIVES_SWELLOW facing=WEST x=34 y=28.5 script=ch3_stand script2=g8_talk_um0403   # EoS NPC_OOSUBAME
     actor kind=SKY_LIVES_WURMPLE facing=EAST x=30 y=28.5 script=ch3_stand script2=g8_talk_um0404   # EoS NPC_KEMUSSO
+end
+
+script g8_talk_um0501   # EoS T01P01A um0501 (NPC_ZANGUUSU)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_ZANGOOSE
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" We're Team Razor Wind!{WAIT_PRESS}\nWe're the sharp-clawed trio!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g8_talk_um0502   # EoS T01P01A um0502 (NPC_SUTORAIKU)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SCYTHER
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" We like finding new places\nwhere no one's gone before."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g8_talk_um0503   # EoS T01P01A um0503 (NPC_SANDOPAN)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SANDSLASH
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" We slash our way through deep\nwoods with our sharp claws!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g8_talk_um0504   # EoS T01P01A um0504 (NPC_YARUKIMONO)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_VIGOROTH
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0)
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Yo!{WAIT_PRESS} Are you two the new\napprentices at the guild?"
+    MSG_NPC who=TALK_A text=" Then, hello! The name's\nVigoroth!"
+    MSG_NPC who=TALK_A text=" I'm no good at sitting still.{WAIT_PRESS}\nI'm always bursting with energy!{WAIT_PRESS}\nGreat to meet ya!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Yo! Another great day!"
+    MSG_NPC who=TALK_A text=" Good luck with your guild\ntraining!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    # eos: $SCENARIO_TALK_BIT_FLAG[48] = 1; (EoS's talked-to flags: the free roam's NPCs keep none: nothing on the GBA)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Yo! Another great day!"
+    MSG_NPC who=TALK_A text=" By the way, you two!{WAIT_PRESS} Do you\nknow Marowak Dojo?"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    # TODO eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_QUESTION_MARK, 3);
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=PARTNER emotion=WORRIED
+    MSG_NPC who=PARTNER text=" Marowak Dojo?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=TALK_A text=" Marowak Dojo is a place where\nexploration teams go to hone their skills."
+    MSG_NPC who=TALK_A text=" Actually, when everything was\npeaceful, there wasn't much need for its\nservices..."
+    MSG_NPC who=TALK_A text=" The sensei couldn't pay for its\nupkeep...{WAIT_PRESS}and it eventually collapsed."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    # TODO eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_SHOCKED, 3);
+    PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" Pardon?!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=TALK_A text=" But...{WAIT_PRESS}let there be rejoicing!{WAIT_PRESS}\nThat Marowak Dojo..."
+    MSG_NPC who=TALK_A text=" It's been resurrected from the\nrubble!{WAIT_PRESS} Back and better than ever under new\nmanagement!"
+    MSG_NPC who=TALK_A text=" ...And, uh, I'm going around\nadvertising the dojo's reopening for my\nsponsor, Marowak."
+    TEXTBOX_CLEAR
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    MSG_NPC who=TALK_A text=" Marowak Dojo is straight down\nfrom here."
+    TEXTBOX_CLEAR
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    MSG_NPC who=TALK_A text=" You two are an exploration\nteam, right? Why don't you go test yourselves\nat the dojo?"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+actors g8_s8_lives
+    actor kind=SKY_LIVES_ZANGOOSE facing=SOUTH x=45 y=17.5 script=ch3_stand script2=g8_talk_um0501   # EoS NPC_ZANGUUSU
+    actor kind=SKY_LIVES_SCYTHER facing=NORTHEAST x=42 y=19.5 script=ch3_stand script2=g8_talk_um0502   # EoS NPC_SUTORAIKU
+    actor kind=SKY_LIVES_SANDSLASH facing=NORTHWEST x=48 y=19.5 script=ch3_stand script2=g8_talk_um0503   # EoS NPC_SANDOPAN
+    actor kind=SKY_LIVES_VIGOROTH facing=SOUTH x=46 y=30.5 script=ch3_stand script2=g8_talk_um0504   # EoS NPC_YARUKIMONO
 end
 
 actors g8_s10_lives
@@ -3839,6 +4999,13 @@ script g8_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Treasure Town
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 17   # ch4
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 17   # ch4
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 17   # ch4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 18   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 18   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 18   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 18   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 18   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 18   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 18   # ch5
     JUMP_LABEL 1
   LABEL 12
     SELECT_LIVES group=-1 sector=2   # town1: who is there
@@ -3859,6 +5026,9 @@ script g8_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Treasure Town
     JUMP_LABEL 1
   LABEL 17
     SELECT_LIVES group=-1 sector=7   # ch4: who is there
+    JUMP_LABEL 1
+  LABEL 18
+    SELECT_LIVES group=-1 sector=8   # ch5: who is there
     JUMP_LABEL 1
   LABEL 1
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -3948,6 +5118,13 @@ script g9_talk_enter11   # EoS T01P02A enter11 (NPC_KAKUREON2)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     SPECIAL_TEXT SPECIAL_TEXT_PURPLE_KECLEON_SHOP 0 0   # EoS message_Menu(MENU_KECLEON_WARES)
@@ -3957,7 +5134,7 @@ script g9_talk_enter11   # EoS T01P02A enter11 (NPC_KAKUREON2)
     EXECUTE_FUNCTION SKY_CH3_KECLEON_EVENT   # EoS supervision_ExecuteCommon(CORO_EVENT_M03_03);
     HALT   # the event takes over
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     # eos: $SCENARIO_TALK_BIT_FLAG[84] = 1; (EoS's talked-to flags: the free roam's NPCs keep none: nothing on the GBA)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Ahhh! To arrest a criminal so\nearly in your career! You must be exceptional!"
@@ -3984,6 +5161,13 @@ script g9_counter_enter11   # EoS T01P02A enter11 (NPC_KAKUREON2)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     SPECIAL_TEXT SPECIAL_TEXT_PURPLE_KECLEON_SHOP 0 0   # EoS message_Menu(MENU_KECLEON_WARES)
@@ -3993,7 +5177,7 @@ script g9_counter_enter11   # EoS T01P02A enter11 (NPC_KAKUREON2)
     EXECUTE_FUNCTION SKY_CH3_KECLEON_EVENT   # EoS supervision_ExecuteCommon(CORO_EVENT_M03_03);
     HALT   # the event takes over
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     # eos: $SCENARIO_TALK_BIT_FLAG[84] = 1; (EoS's talked-to flags: the free roam's NPCs keep none: nothing on the GBA)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Ahhh! To arrest a criminal so\nearly in your career! You must be exceptional!"
@@ -4020,6 +5204,13 @@ script g9_talk_enter12   # EoS T01P02A enter12 (NPC_KAKUREON1)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     SPECIAL_TEXT SPECIAL_TEXT_GREEN_KECLEON_SHOP 0 0   # EoS message_Menu(MENU_KECLEON_SHOP)
@@ -4029,7 +5220,7 @@ script g9_talk_enter12   # EoS T01P02A enter12 (NPC_KAKUREON1)
     EXECUTE_FUNCTION SKY_CH3_KECLEON_EVENT   # EoS supervision_ExecuteCommon(CORO_EVENT_M03_03);
     HALT   # the event takes over
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     # eos: $SCENARIO_TALK_BIT_FLAG[72] = 1; (EoS's talked-to flags: the free roam's NPCs keep none: nothing on the GBA)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Ah, yes, I've heard!"
@@ -4057,6 +5248,13 @@ script g9_counter_enter12   # EoS T01P02A enter12 (NPC_KAKUREON1)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     SPECIAL_TEXT SPECIAL_TEXT_GREEN_KECLEON_SHOP 0 0   # EoS message_Menu(MENU_KECLEON_SHOP)
@@ -4066,7 +5264,7 @@ script g9_counter_enter12   # EoS T01P02A enter12 (NPC_KAKUREON1)
     EXECUTE_FUNCTION SKY_CH3_KECLEON_EVENT   # EoS supervision_ExecuteCommon(CORO_EVENT_M03_03);
     HALT   # the event takes over
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     # eos: $SCENARIO_TALK_BIT_FLAG[72] = 1; (EoS's talked-to flags: the free roam's NPCs keep none: nothing on the GBA)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Ah, yes, I've heard!"
@@ -4111,6 +5309,13 @@ script g9_talk_um0301   # EoS T01P02A um0301 (NPC_YARUKIMONO)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -4121,10 +5326,42 @@ script g9_talk_um0301   # EoS T01P02A um0301 (NPC_YARUKIMONO)
     MSG_NPC who=TALK_A text=" I'm no good at sitting still.{WAIT_PRESS}\nI'm always bursting with energy!{WAIT_PRESS}\nGreat to meet ya!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Yo! Another great day!"
     MSG_NPC who=TALK_A text=" Good luck with your guild\ntraining!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    # eos: $SCENARIO_TALK_BIT_FLAG[48] = 1; (EoS's talked-to flags: the free roam's NPCs keep none: nothing on the GBA)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Yo! Another great day!"
+    MSG_NPC who=TALK_A text=" By the way, you two!{WAIT_PRESS} Do you\nknow Marowak Dojo?"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    # TODO eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_QUESTION_MARK, 3);
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=PARTNER emotion=WORRIED
+    MSG_NPC who=PARTNER text=" Marowak Dojo?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=TALK_A text=" Marowak Dojo is a place where\nexploration teams go to hone their skills."
+    MSG_NPC who=TALK_A text=" Actually, when everything was\npeaceful, there wasn't much need for its\nservices..."
+    MSG_NPC who=TALK_A text=" The sensei couldn't pay for its\nupkeep...{WAIT_PRESS}and it eventually collapsed."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    # TODO eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_SHOCKED, 3);
+    PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" Pardon?!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=TALK_A text=" But...{WAIT_PRESS}let there be rejoicing!{WAIT_PRESS}\nThat Marowak Dojo..."
+    MSG_NPC who=TALK_A text=" It's been resurrected from the\nrubble!{WAIT_PRESS} Back and better than ever under new\nmanagement!"
+    MSG_NPC who=TALK_A text=" ...And, uh, I'm going around\nadvertising the dojo's reopening for my\nsponsor, Marowak."
+    TEXTBOX_CLEAR
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    MSG_NPC who=TALK_A text=" Marowak Dojo is straight down\nfrom here."
+    TEXTBOX_CLEAR
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    MSG_NPC who=TALK_A text=" You two are an exploration\nteam, right? Why don't you go test yourselves\nat the dojo?"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -4146,6 +5383,13 @@ script g9_talk_um0303   # EoS T01P02A um0303 (NPC_KAGEBOUZU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -4154,7 +5398,7 @@ script g9_talk_um0303   # EoS T01P02A um0303 (NPC_KAGEBOUZU)
     MSG_NPC who=TALK_A text=" We're Team Ebony.{WAIT_PRESS} We've\ntraveled and explored all over."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Did you know? There are ranks\nto exploration teams."
     MSG_NPC who=TALK_A text=" We of Team Ebony have the\nSilver Rank."
@@ -4180,6 +5424,13 @@ script g9_talk_um0304   # EoS T01P02A um0304 (NPC_YAMIKARASU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -4191,7 +5442,7 @@ script g9_talk_um0304   # EoS T01P02A um0304 (NPC_YAMIKARASU)
     MSG_NPC who=TALK_A text=" But she seems not to hear! Or\nshe just won't listen!{WAIT_PRESS} Arrgh, it's aggravating!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" I'm not content with our rank.\nWe should be so much better."
     MSG_NPC who=TALK_A text=" I would like to raise our\nExplorer Rank much higher."
@@ -4235,6 +5486,13 @@ script g9_talk_um0305   # EoS T01P02A um0305 (NPC_YARUKIMONO)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -4245,10 +5503,42 @@ script g9_talk_um0305   # EoS T01P02A um0305 (NPC_YARUKIMONO)
     MSG_NPC who=TALK_A text=" I'm no good at sitting still.{WAIT_PRESS}\nI'm always bursting with energy!{WAIT_PRESS}\nGreat to meet ya!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Yo! Another great day!"
     MSG_NPC who=TALK_A text=" Good luck with your guild\ntraining!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    # eos: $SCENARIO_TALK_BIT_FLAG[48] = 1; (EoS's talked-to flags: the free roam's NPCs keep none: nothing on the GBA)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Yo! Another great day!"
+    MSG_NPC who=TALK_A text=" By the way, you two!{WAIT_PRESS} Do you\nknow Marowak Dojo?"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    # TODO eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_QUESTION_MARK, 3);
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=PARTNER emotion=WORRIED
+    MSG_NPC who=PARTNER text=" Marowak Dojo?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=TALK_A text=" Marowak Dojo is a place where\nexploration teams go to hone their skills."
+    MSG_NPC who=TALK_A text=" Actually, when everything was\npeaceful, there wasn't much need for its\nservices..."
+    MSG_NPC who=TALK_A text=" The sensei couldn't pay for its\nupkeep...{WAIT_PRESS}and it eventually collapsed."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    # TODO eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_SHOCKED, 3);
+    PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" Pardon?!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=TALK_A text=" But...{WAIT_PRESS}let there be rejoicing!{WAIT_PRESS}\nThat Marowak Dojo..."
+    MSG_NPC who=TALK_A text=" It's been resurrected from the\nrubble!{WAIT_PRESS} Back and better than ever under new\nmanagement!"
+    MSG_NPC who=TALK_A text=" ...And, uh, I'm going around\nadvertising the dojo's reopening for my\nsponsor, Marowak."
+    TEXTBOX_CLEAR
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    MSG_NPC who=TALK_A text=" Marowak Dojo is straight down\nfrom here."
+    TEXTBOX_CLEAR
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    MSG_NPC who=TALK_A text=" You two are an exploration\nteam, right? Why don't you go test yourselves\nat the dojo?"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -4270,6 +5560,13 @@ script g9_talk_um0307   # EoS T01P02A um0307 (NPC_KAGEBOUZU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -4278,7 +5575,7 @@ script g9_talk_um0307   # EoS T01P02A um0307 (NPC_KAGEBOUZU)
     MSG_NPC who=TALK_A text=" We're Team Ebony.{WAIT_PRESS} We've\ntraveled and explored all over."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Did you know? There are ranks\nto exploration teams."
     MSG_NPC who=TALK_A text=" We of Team Ebony have the\nSilver Rank."
@@ -4304,6 +5601,13 @@ script g9_talk_um0308   # EoS T01P02A um0308 (NPC_YAMIKARASU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -4315,7 +5619,7 @@ script g9_talk_um0308   # EoS T01P02A um0308 (NPC_YAMIKARASU)
     MSG_NPC who=TALK_A text=" But she seems not to hear! Or\nshe just won't listen!{WAIT_PRESS} Arrgh, it's aggravating!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" I'm not content with our rank.\nWe should be so much better."
     MSG_NPC who=TALK_A text=" I would like to raise our\nExplorer Rank much higher."
@@ -4347,6 +5651,13 @@ script g9_talk_um0309   # EoS T01P02A um0309 (NPC_YARUKIMONO)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -4357,10 +5668,42 @@ script g9_talk_um0309   # EoS T01P02A um0309 (NPC_YARUKIMONO)
     MSG_NPC who=TALK_A text=" I'm no good at sitting still.{WAIT_PRESS}\nI'm always bursting with energy!{WAIT_PRESS}\nGreat to meet ya!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Yo! Another great day!"
     MSG_NPC who=TALK_A text=" Good luck with your guild\ntraining!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    # eos: $SCENARIO_TALK_BIT_FLAG[48] = 1; (EoS's talked-to flags: the free roam's NPCs keep none: nothing on the GBA)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Yo! Another great day!"
+    MSG_NPC who=TALK_A text=" By the way, you two!{WAIT_PRESS} Do you\nknow Marowak Dojo?"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    # TODO eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_QUESTION_MARK, 3);
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=PARTNER emotion=WORRIED
+    MSG_NPC who=PARTNER text=" Marowak Dojo?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=TALK_A text=" Marowak Dojo is a place where\nexploration teams go to hone their skills."
+    MSG_NPC who=TALK_A text=" Actually, when everything was\npeaceful, there wasn't much need for its\nservices..."
+    MSG_NPC who=TALK_A text=" The sensei couldn't pay for its\nupkeep...{WAIT_PRESS}and it eventually collapsed."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    # TODO eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_SHOCKED, 3);
+    PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" Pardon?!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=TALK_A text=" But...{WAIT_PRESS}let there be rejoicing!{WAIT_PRESS}\nThat Marowak Dojo..."
+    MSG_NPC who=TALK_A text=" It's been resurrected from the\nrubble!{WAIT_PRESS} Back and better than ever under new\nmanagement!"
+    MSG_NPC who=TALK_A text=" ...And, uh, I'm going around\nadvertising the dojo's reopening for my\nsponsor, Marowak."
+    TEXTBOX_CLEAR
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    MSG_NPC who=TALK_A text=" Marowak Dojo is straight down\nfrom here."
+    TEXTBOX_CLEAR
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    MSG_NPC who=TALK_A text=" You two are an exploration\nteam, right? Why don't you go test yourselves\nat the dojo?"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -4382,6 +5725,13 @@ script g9_talk_um0311   # EoS T01P02A um0311 (NPC_TOGEPII)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -4390,7 +5740,7 @@ script g9_talk_um0311   # EoS T01P02A um0311 (NPC_TOGEPII)
     MSG_NPC who=TALK_A text=" We're Team Glee!{WAIT_PRESS} We're the\nexploration team that delivers happiness!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     SELECT_ANIMATION 2
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" We're the exploration team that\ndelivers happiness! We're Team Glee!"
@@ -4416,6 +5766,13 @@ script g9_talk_um0312   # EoS T01P02A um0312 (NPC_NYOROTONO)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -4424,7 +5781,7 @@ script g9_talk_um0312   # EoS T01P02A um0312 (NPC_NYOROTONO)
     MSG_NPC who=TALK_A text=" Worrying isn't for us!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     SELECT_ANIMATION 2
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" I wish I could go to a pond."
@@ -4449,6 +5806,13 @@ script g9_talk_um0313   # EoS T01P02A um0313 (NPC_REDIBA)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 902
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -4458,7 +5822,7 @@ script g9_talk_um0313   # EoS T01P02A um0313 (NPC_REDIBA)
     MSG_NPC who=TALK_A text=" We have to help them!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     SELECT_ANIMATION 2
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" We're like a garden of flowers!"
@@ -4490,6 +5854,13 @@ script g9_talk_um0401   # EoS T01P02A um0401 (NPC_YARUKIMONO)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0)
     JUMP_SCRIPT END_TALK
@@ -4500,10 +5871,42 @@ script g9_talk_um0401   # EoS T01P02A um0401 (NPC_YARUKIMONO)
     MSG_NPC who=TALK_A text=" I'm no good at sitting still.{WAIT_PRESS}\nI'm always bursting with energy!{WAIT_PRESS}\nGreat to meet ya!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 902   # scenario (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Yo! Another great day!"
     MSG_NPC who=TALK_A text=" Good luck with your guild\ntraining!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    # eos: $SCENARIO_TALK_BIT_FLAG[48] = 1; (EoS's talked-to flags: the free roam's NPCs keep none: nothing on the GBA)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Yo! Another great day!"
+    MSG_NPC who=TALK_A text=" By the way, you two!{WAIT_PRESS} Do you\nknow Marowak Dojo?"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    # TODO eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_QUESTION_MARK, 3);
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=PARTNER emotion=WORRIED
+    MSG_NPC who=PARTNER text=" Marowak Dojo?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=TALK_A text=" Marowak Dojo is a place where\nexploration teams go to hone their skills."
+    MSG_NPC who=TALK_A text=" Actually, when everything was\npeaceful, there wasn't much need for its\nservices..."
+    MSG_NPC who=TALK_A text=" The sensei couldn't pay for its\nupkeep...{WAIT_PRESS}and it eventually collapsed."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    # TODO eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_SHOCKED, 3);
+    PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" Pardon?!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=TALK_A text=" But...{WAIT_PRESS}let there be rejoicing!{WAIT_PRESS}\nThat Marowak Dojo..."
+    MSG_NPC who=TALK_A text=" It's been resurrected from the\nrubble!{WAIT_PRESS} Back and better than ever under new\nmanagement!"
+    MSG_NPC who=TALK_A text=" ...And, uh, I'm going around\nadvertising the dojo's reopening for my\nsponsor, Marowak."
+    TEXTBOX_CLEAR
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    MSG_NPC who=TALK_A text=" Marowak Dojo is straight down\nfrom here."
+    TEXTBOX_CLEAR
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    MSG_NPC who=TALK_A text=" You two are an exploration\nteam, right? Why don't you go test yourselves\nat the dojo?"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -4525,10 +5928,17 @@ script g9_talk_um0403   # EoS T01P02A um0403 (NPC_MANYUURA)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0)
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Hey, you two!{WAIT_PRESS} Are you from\naround here?"
@@ -4566,10 +5976,17 @@ script g9_talk_um0404   # EoS T01P02A um0404 (NPC_AABOKKU)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0)
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" We traveled all the way out\nhere, but..."
     MSG_NPC who=TALK_A text=" It turnsssss out that thisssss\nssssspot isssss pretty dingy, issssn't it?"
@@ -4594,10 +6011,17 @@ script g9_talk_um0405   # EoS T01P02A um0405 (NPC_DORAPION)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 901
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 901
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0)
     JUMP_SCRIPT END_TALK
-  LABEL 901   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 901   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" We're Team AWD!{WAIT_PRESS} We're a band\nof thieves led by Weavile."
     MSG_NPC who=TALK_A text=" Our travels in search of the\nultimate treasures brought us here..."
@@ -4611,6 +6035,160 @@ actors g9_s7_lives
     actor kind=SKY_LIVES_WEAVILE facing=NORTH x=39 y=35.5 script=ch3_stand script2=g9_talk_um0403   # EoS NPC_MANYUURA
     actor kind=SKY_LIVES_ARBOK facing=SOUTHEAST x=36 y=31.5 script=ch3_stand script2=g9_talk_um0404   # EoS NPC_AABOKKU
     actor kind=SKY_LIVES_DRAPION facing=SOUTHWEST x=42 y=31.5 script=ch3_stand script2=g9_talk_um0405   # EoS NPC_DORAPION
+end
+
+script g9_talk_um0501   # EoS T01P02A um0501 (NPC_POCHIENA_A)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_POOCHYENA
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (4, 7), (5, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Outlaws are also ranked."
+    # TODO eos: text tags left out: [CR:0], [CR:0]
+    MSG_NPC who=TALK_A text=" They're easiest in \"E\" rank.{WAIT_PRESS}\nThe criminals get tougher in \"{COLOR PINK}D\" rank.{WAIT_PRESS}\nThen even tougher in \"C\" and so on..."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" So which outlaw should we track\ndown today...?"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" So which items should we\nbuy today...?"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g9_talk_um0502   # EoS T01P02A um0502 (NPC_POCHIENA_B)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_POOCHYENA
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (4, 7), (5, 0)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
+    MSG_NPC who=TALK_B text=" The three of us are the\nPoochyena Brothers!{WAIT_PRESS} We're Team Poochy!"
+    MSG_NPC who=TALK_B text=" We stick to tracking outlaws!"
+    MSG_NPC who=TALK_B text=" We chase and chase and chase\nour targets..."
+    MSG_NPC who=TALK_B text=" And then we catch them when\nthey're too tired to move!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
+    MSG_NPC who=TALK_B text=" We try to pursue weak crooks\nwith only the highest bounties!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
+    MSG_NPC who=TALK_B text=" We try to buy only cheaper\nitems that have the greatest value!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g9_talk_um0503   # EoS T01P02A um0503 (NPC_POCHIENA_C)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_POOCHYENA
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (4, 7), (5, 0)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
+    # TODO eos: text tags left out: [CR:0], [CR:0]
+    MSG_NPC who=TALK_B text=" We target only outlaws with a\n\"C\" rank.{WAIT_PRESS} They have bigger bounties on them\nthan the ones with \"E\" and \"{COLOR PINK}D\" ranks."
+    # TODO eos: text tags left out: [CR:0]
+    MSG_NPC who=TALK_B text=" There's a catch...{WAIT_PRESS} Outlaws with a\n\"C\" rank are much tougher."
+    MSG_NPC who=TALK_B text=" We have to fight those crooks\ncarefully. Otherwise, we could take a beating!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 902   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
+    MSG_NPC who=TALK_B text=" There are bad Pokémon out and\nabout in the world. That's why we can make a\nbusiness of catching them."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_POOCHYENA   # the text names it
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=NORMAL
+    MSG_NPC who=TALK_B text=" The shop down from here looks\nunoccupied now..."
+    MSG_NPC who=TALK_B text=" Not in business yet, I guess..."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+actors g9_s8_lives
+    actor kind=SKY_LIVES_POOCHYENA facing=NORTH x=46 y=32.5 script=ch3_stand script2=g9_talk_um0501   # EoS NPC_POCHIENA_A
+    actor kind=SKY_LIVES_POOCHYENA facing=SOUTHWEST x=48 y=29.5 script=ch3_stand script2=g9_talk_um0502   # EoS NPC_POCHIENA_B
+    actor kind=SKY_LIVES_POOCHYENA facing=SOUTHEAST x=44 y=29.5 script=ch3_stand script2=g9_talk_um0503   # EoS NPC_POCHIENA_C
 end
 
 actors g9_s10_lives
@@ -4652,6 +6230,13 @@ script g9_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Treasure Town
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 17   # ch4
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 17   # ch4
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 17   # ch4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 18   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 18   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 18   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 18   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 18   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 18   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 18   # ch5
     JUMP_LABEL 1
   LABEL 12
     SELECT_LIVES group=-1 sector=2   # town1: who is there
@@ -4670,6 +6255,9 @@ script g9_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Treasure Town
     JUMP_LABEL 1
   LABEL 17
     SELECT_LIVES group=-1 sector=7   # ch4: who is there
+    JUMP_LABEL 1
+  LABEL 18
+    SELECT_LIVES group=-1 sector=8   # ch5: who is there
     JUMP_LABEL 1
   LABEL 1
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -4716,6 +6304,13 @@ script g10_talk_um0301   # EoS G01P05A um0301 (NPC_PUKURIN)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -4731,7 +6326,7 @@ script g10_talk_um0301   # EoS G01P05A um0301 (NPC_PUKURIN)
     MSG_NPC who=TALK_A text=" Friendly friends! ♪{WAIT_PRESS} Keep up the\ngood work!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Friendly friends! ♪{WAIT_PRESS} Keep up\nyour training!"
     TEXTBOX_CLEAR
@@ -4759,6 +6354,13 @@ script g10_talk_um0302   # EoS G01P05A um0302 (NPC_PUKURIN)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -4774,7 +6376,7 @@ script g10_talk_um0302   # EoS G01P05A um0302 (NPC_PUKURIN)
     MSG_NPC who=TALK_A text=" Friendly friends! ♪{WAIT_PRESS} Keep up the\ngood work!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Friendly friends! ♪{WAIT_PRESS} Keep up\nyour training!"
     TEXTBOX_CLEAR
@@ -4802,6 +6404,13 @@ script g10_talk_um0303   # EoS G01P05A um0303 (NPC_PUKURIN)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -4817,7 +6426,7 @@ script g10_talk_um0303   # EoS G01P05A um0303 (NPC_PUKURIN)
     MSG_NPC who=TALK_A text=" Friendly friends! ♪{WAIT_PRESS} Keep up the\ngood work!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Friendly friends! ♪{WAIT_PRESS} Keep up\nyour training!"
     TEXTBOX_CLEAR
@@ -4845,6 +6454,13 @@ script g10_talk_um0401   # EoS G01P05A um0401 (NPC_PUKURIN)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -4860,7 +6476,7 @@ script g10_talk_um0401   # EoS G01P05A um0401 (NPC_PUKURIN)
     MSG_NPC who=TALK_A text=" Friendly friends! ♪{WAIT_PRESS} Keep up the\ngood work!"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Friendly friends! ♪{WAIT_PRESS} Keep up\nyour training!"
     TEXTBOX_CLEAR
@@ -4869,6 +6485,56 @@ end
 
 actors g10_s5_lives
     actor kind=SKY_LIVES_WIGGLYTUFF facing=SOUTH x=26 y=24.5 script=ch3_stand script2=g10_talk_um0401   # EoS NPC_PUKURIN
+end
+
+script g10_talk_um0501   # EoS G01P05A um0501 (NPC_PUKURIN)
+    DEBUGINFO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_WIGGLYTUFF
+    WAIT 1
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 900
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 901
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 902
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 903
+    JUMP_SCRIPT END_TALK
+  LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
+    JUMP_SCRIPT END_TALK
+  LABEL 901   # scenario (4, 3), (4, 4), (4, 5), (4, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" How do you like living in the\nguild?{WAIT_PRESS} Is it fun?"
+    MSG_NPC who=TALK_A text=" Friendly friends! ♪{WAIT_PRESS} Go out and\nwork hard for us!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 902   # scenario (4, 7), (5, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Hiya!{WAIT_PRESS} You caught an outlaw?\nThat's just super!"
+    MSG_NPC who=TALK_A text=" Friendly friends! ♪{WAIT_PRESS} Keep up the\ngood work!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Friendly friends! ♪{WAIT_PRESS} Keep up\nyour training!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+actors g10_s6_lives
+    actor kind=SKY_LIVES_WIGGLYTUFF facing=SOUTH x=26 y=24.5 script=ch3_stand script2=g10_talk_um0501   # EoS NPC_PUKURIN
 end
 
 actors g10_s10_lives
@@ -4896,6 +6562,13 @@ script g10_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Wigglytuff's
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 15   # ch4
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 15   # ch4
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 15   # ch4
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 16   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 16   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 16   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 16   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 16   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 16   # ch5
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 16   # ch5
     JUMP_LABEL 1
   LABEL 12
     SELECT_LIVES group=-1 sector=2   # open: who is there
@@ -4908,6 +6581,9 @@ script g10_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Wigglytuff's
     JUMP_LABEL 1
   LABEL 15
     SELECT_LIVES group=-1 sector=5   # ch4: who is there
+    JUMP_LABEL 1
+  LABEL 16
+    SELECT_LIVES group=-1 sector=6   # ch5: who is there
     JUMP_LABEL 1
   LABEL 1
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -4957,6 +6633,13 @@ script g11_talk_um0301   # EoS G01P06A um0301 (NPC_CHIRIIN)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -4974,7 +6657,7 @@ script g11_talk_um0301   # EoS G01P06A um0301 (NPC_CHIRIIN)
     MSG_NPC who=TALK_A text=" Until then, keep at your work,\nplease! ♪"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" It's not time for dinner yet."
     MSG_NPC who=TALK_A text=" I'll ring for everyone when\ndinner is ready. Please be patient."
@@ -4986,6 +6669,9 @@ script g11_talk_um0301   # EoS G01P06A um0301 (NPC_CHIRIIN)
     MSG_NPC who=TALK_A text=" I'm going to start a service for\nassembling larger teams soon! ♪"
     MSG_NPC who=TALK_A text=" I'm going to run the Assembly\nservice out of the upper guild level. I hope\nthat you will find it useful! ♪"
     TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 904   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    # TODO eos: switch ( message_Menu(MENU_TEAM_ASSEMBLY) ) { }
     JUMP_SCRIPT END_TALK
 end
 
@@ -5010,6 +6696,13 @@ script g11_talk_um0302   # EoS G01P06A um0302 (NPC_CHIRIIN)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -5027,7 +6720,7 @@ script g11_talk_um0302   # EoS G01P06A um0302 (NPC_CHIRIIN)
     MSG_NPC who=TALK_A text=" Until then, keep at your work,\nplease! ♪"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" It's not time for dinner yet."
     MSG_NPC who=TALK_A text=" I'll ring for everyone when\ndinner is ready. Please be patient."
@@ -5039,6 +6732,9 @@ script g11_talk_um0302   # EoS G01P06A um0302 (NPC_CHIRIIN)
     MSG_NPC who=TALK_A text=" I'm going to start a service for\nassembling larger teams soon! ♪"
     MSG_NPC who=TALK_A text=" I'm going to run the Assembly\nservice out of the upper guild level. I hope\nthat you will find it useful! ♪"
     TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 904   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    # TODO eos: switch ( message_Menu(MENU_TEAM_ASSEMBLY) ) { }
     JUMP_SCRIPT END_TALK
 end
 
@@ -5063,6 +6759,13 @@ script g11_talk_um0303   # EoS G01P06A um0303 (NPC_CHIRIIN)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -5080,7 +6783,7 @@ script g11_talk_um0303   # EoS G01P06A um0303 (NPC_CHIRIIN)
     MSG_NPC who=TALK_A text=" Until then, keep at your work,\nplease! ♪"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" It's not time for dinner yet."
     MSG_NPC who=TALK_A text=" I'll ring for everyone when\ndinner is ready. Please be patient."
@@ -5092,6 +6795,9 @@ script g11_talk_um0303   # EoS G01P06A um0303 (NPC_CHIRIIN)
     MSG_NPC who=TALK_A text=" I'm going to start a service for\nassembling larger teams soon! ♪"
     MSG_NPC who=TALK_A text=" I'm going to run the Assembly\nservice out of the upper guild level. I hope\nthat you will find it useful! ♪"
     TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 904   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    # TODO eos: switch ( message_Menu(MENU_TEAM_ASSEMBLY) ) { }
     JUMP_SCRIPT END_TALK
 end
 
@@ -5116,6 +6822,13 @@ script g11_talk_um0401   # EoS G01P06A um0401 (NPC_CHIRIIN)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 903
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 903
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 1 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 2 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 3 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 4 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 5 904
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 6 904
     JUMP_SCRIPT END_TALK
   LABEL 900   # scenario (4, 0), (4, 1), (4, 2)
     JUMP_SCRIPT END_TALK
@@ -5133,7 +6846,7 @@ script g11_talk_um0401   # EoS G01P06A um0401 (NPC_CHIRIIN)
     MSG_NPC who=TALK_A text=" Until then, keep at your work,\nplease! ♪"
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 903   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" It's not time for dinner yet."
     MSG_NPC who=TALK_A text=" I'll ring for everyone when\ndinner is ready. Please be patient."
@@ -5145,6 +6858,9 @@ script g11_talk_um0401   # EoS G01P06A um0401 (NPC_CHIRIIN)
     MSG_NPC who=TALK_A text=" I'm going to start a service for\nassembling larger teams soon! ♪"
     MSG_NPC who=TALK_A text=" I'm going to run the Assembly\nservice out of the upper guild level. I hope\nthat you will find it useful! ♪"
     TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 904   # scenario (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)
+    # TODO eos: switch ( message_Menu(MENU_TEAM_ASSEMBLY) ) { }
     JUMP_SCRIPT END_TALK
 end
 
@@ -5297,7 +7013,7 @@ sectors g1
     sector actors=g1_s4_lives
     sector actors=g1_s5_lives
     sector actors=g1_s6_lives
-    sector
+    sector actors=g1_s7_lives
     sector
     sector
     sector actors=g1_s10_lives
@@ -5314,7 +7030,7 @@ sectors g2
     sector actors=g2_s3_lives
     sector actors=g2_s4_lives
     sector actors=g2_s5_lives
-    sector
+    sector actors=g2_s6_lives
     sector
     sector
     sector
@@ -5407,7 +7123,7 @@ sectors g8
     sector actors=g8_s5_lives
     sector actors=g8_s6_lives
     sector actors=g8_s7_lives
-    sector
+    sector actors=g8_s8_lives
     sector
     sector actors=g8_s10_lives
     sector actors=g8_s11_lives
@@ -5425,7 +7141,7 @@ sectors g9
     sector actors=g9_s5_lives
     sector actors=g9_s6_lives
     sector actors=g9_s7_lives
-    sector
+    sector actors=g9_s8_lives
     sector
     sector actors=g9_s10_lives
     sector actors=g9_s11_lives
@@ -5439,7 +7155,7 @@ sectors g10
     sector actors=g10_s3_lives
     sector actors=g10_s4_lives
     sector actors=g10_s5_lives
-    sector
+    sector actors=g10_s6_lives
     sector
     sector
     sector
