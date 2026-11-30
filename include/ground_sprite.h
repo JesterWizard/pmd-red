@@ -53,6 +53,9 @@ bool8 IsOnscreen_80A675C(struct UnkGroundSpriteStruct *ptr, PixelPos *pixPosArg)
 void sub_80A67CC(struct UnkGroundSpriteStruct *ptr, struct UnkGroundSpriteSubStructx48 *a1, s32 a2);
 void sub_80A68A0(struct UnkGroundSpriteStruct *ptr);
 void GroundSprite_ExtendPaletteAdd(struct UnkGroundSpriteStruct *ptr, u16 a1);
+#ifdef SKY_STORY
+s32 SkyGroundSprite_ExtendPaletteSlot(u16 id);
+#endif
 void GroundSprite_ExtendPaletteDelete(struct UnkGroundSpriteStruct *ptr);
 void sub_80A6E68(void);
 void sub_80A6E80(void);

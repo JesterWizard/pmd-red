@@ -24,6 +24,7 @@
 #include "code_809D148.h"
 #include "cpu.h"
 #include "ground_lives.h"
+#include "ground_sprite.h"
 #include "palette_fade_util.h"
 #include "sky_story.h"
 #include "sprite.h"
@@ -148,6 +149,63 @@ void SkyActorEffect_Set(s32 liveId, s32 effect, s32 dy)
 #endif
 }
 
+#ifdef SKY_EOS_EFFECTS_PRESENT
+/* The Time Gear and its glow (m03a1305-1307, m03a1313): EoS's frames are one
+ * picture on the WAN's four palette rows, and the scenes loop sequence 2
+ * (rows 3, 2, 1, 0, 1, 2, 12 frames each, both objects in step: measured in
+ * melonDS). Their ornaments hold one frame on their own extend palettes
+ * (0x12B, 0x12D), so the rows are written into those palettes here, through
+ * the palette buffer (fades still apply). */
+static const u16 sTimeGearPalIds[2] = { 0x12B, 0x12D };
+static EWRAM_INIT s16 sTimeGearTimer = -1;
+static EWRAM_INIT s8 sTimeGearRow[2] = { -1, -1 };
+
+static void TimeGear_Update(void)
+{
+    s32 k, step, t, row, slot, total;
+    bool8 any = FALSE;
+
+    total = 0;
+    for (step = 0; step < (s32)ARRAY_COUNT(sSkyTimeGearLoop); step++)
+        total += sSkyTimeGearLoop[step][1];
+    for (k = 0; k < 2; k++) {
+        slot = SkyGroundSprite_ExtendPaletteSlot(sTimeGearPalIds[k]);
+        if (slot < 0) {
+            sTimeGearRow[k] = -1;
+            continue;
+        }
+        any = TRUE;
+        if (sTimeGearTimer < 0)
+            sTimeGearTimer = 0;
+        /* the loop's row now */
+        t = sTimeGearTimer;
+        for (step = 0; step < (s32)ARRAY_COUNT(sSkyTimeGearLoop) - 1; step++) {
+            if (t < sSkyTimeGearLoop[step][1])
+                break;
+            t -= sSkyTimeGearLoop[step][1];
+        }
+        row = sSkyTimeGearLoop[step][0];
+        if (row != sTimeGearRow[k]) {
+            s32 i;
+
+            for (i = 1; i < 16; i++) {
+                u16 c = sSkyTimeGearPals[k][row][i];
+                RGB_Array rgb = { .c = { (c & 0x1F) << 3, ((c >> 5) & 0x1F) << 3, ((c >> 10) & 0x1F) << 3, 0 } };
+
+                sub_8003810(464 + slot * 16 + i, rgb);
+            }
+            sTimeGearRow[k] = row;
+        }
+    }
+    if (!any) {
+        sTimeGearTimer = -1;
+        return;
+    }
+    if (++sTimeGearTimer >= total)
+        sTimeGearTimer = 0;
+}
+#endif
+
 /* Every ground frame (src/ground_main.c). */
 void SkyActorEffect_Draw(void)
 {
@@ -156,6 +214,7 @@ void SkyActorEffect_Draw(void)
     s32 i, k;
     bool8 any = FALSE;
 
+    TimeGear_Update();
     if (!sEffectsInit)
         return;
     for (i = 0; i < EFF_SLOTS; i++) {

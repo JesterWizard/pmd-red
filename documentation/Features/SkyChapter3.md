@@ -328,7 +328,7 @@ and hold, 7-14 loop sequence 0-7).
 | `SKY_OBJ_BOARD_PANEL_BACK` | 81 | `v03p03a1` | `boardbackp` (`--rest-first`) | 3 (36) | 4 (shared) | v03p03a (18, 15): m03a0505 |
 | `SKY_OBJ_DUGTRIO_HOLE` | 82 | `v03p03a2` | `dugtrioholep` | 2 (32) | 1 (shared) | v03p03a (19, 20): m03a0505 |
 | `SKY_OBJ_TIME_GEAR` | 83 | `v03p06a1` | `timegearp` | 1 (16) | 0x12B `timegearc` | v03p06a (25, 14), v03p07a / v03p08a (19, 13-14): m03a1305-1307, m03a1313 |
-| `SKY_OBJ_TIME_GEAR_GLOW` | 84 | `v03p06a2` | `timegearglowp` | 8 (120) | 10 (shared) | with the Time Gear |
+| `SKY_OBJ_TIME_GEAR_GLOW` | 84 | `v03p06a2` | `timegearglowp` | 8 (120) | 0x12D `timegearglowc` | with the Time Gear |
 | `SKY_OBJ_CRUMBLING_ROCK` | 85 | `v03p11a1` | `crumblingrockp` | 2 (32) | 0x12C `crumblingrockc` | v03p11a (18, 29): m03a1312 |
 
 States and the scripts' calls:
@@ -338,7 +338,7 @@ States and the scripts' calls:
 | Outlaw board panel | 0 the job side (1), 1 flips to the outlaw side (4), 2 the outlaw side held (5), 3 flips back (6) | m03a0502: `SetAnimation(18)` + `WaitAnimation` flips it, `11` holds the outlaw side; m03a0506: `11`, then `20` + `WaitAnimation` flips it back, `9` rests |
 | Apple | 0-3: EoS's four bounces (1 loops 0; 6 plays 3 once) | m03a0301 / m03d0312: slides to (42, 24.5), `SetAnimation(18)` + `WaitAnimation`, then `Destroy` |
 | Board panel from behind | 0 at rest (EoS's first frame), 1 and 2 its two spins (4, 5) | m03a0505: `9` rests, `17` and `18` + `WaitAnimation` spin it (EoS sequences 0 and 1) |
-| Time Gear, its glow | 0 (default) | `SetAnimation(3)` (0x300: the first frame held) |
+| Time Gear, its glow | 0 (default; the palette cycles, below) | `SetAnimation(3)`: in EoS the pictures loop sequence 2 (palette rows 3, 2, 1, 0, 1, 2) |
 | Totem poles, dojo warp, hole, crumbling rock | 0 (default, looping) | no `SetAnimation` |
 
 The EoS column is read from the scenes (what the panel shows when the partner
@@ -359,9 +359,16 @@ says it flipped), not from a rule: by EoS's table values (18 and 20 are
   own-palette objects. **More than two at once fails**: in the test below,
   a batch that loaded a third and fourth extend palette while two were in
   use reset the game.
-- `v03p06a1` / `v03p06a2` animate their palette (frames on WAN palette rows
-  1-3); the converter takes row 0. The scenes only hold their first frame
-  (`SetAnimation(3)`).
+- `v03p06a1` / `v03p06a2` (the Time Gear and its glow) animate their
+  palette: their four frames are one picture on WAN palette rows 0-3, and in
+  EoS's scenes both loop sequence 2 in step, rows 3, 2, 1, 0, 1, 2, 12 frames
+  each (a 72-frame pulse; measured in melonDS at m03a1305, an EoS patched to
+  start EVENT_M03_10_13). The ornaments hold one frame, each on its own
+  extend palette (gear 0x12B, glow 0x12D: `--own-palette`; the two are the
+  only extend palettes on those maps), and `src/sky_actor_effect.c`
+  (`TimeGear_Update`) writes the row of the moment into them every frame
+  through the palette buffer, so fades still apply. The rows and the loop are
+  in `src/data/sky_eos_effects.h` (`tools/make_sky_eos_effects.py`).
 - **Not converted.** `v01p07b1` (the storm clouds, `SetAnimation(18)` in
   m03a1301 / 1303 / 1309 at V03P05C) is chapter 1's lightning, already
   played by `SKY_STORM_BOLT` ([`src/sky_storm.c`](../../src/sky_storm.c)).

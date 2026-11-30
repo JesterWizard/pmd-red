@@ -179,6 +179,35 @@ def main() -> int:
     out.append("    { 0, 0 },   /* SKY_EFFECT_NONE */")
     out += [f"    {{ {f}, {n} }},   /* SKY_EFFECT_{name} */" for name, f, n in anim_rows]
     out.append("};")
+    # The Time Gear and its glow (GROUND/v03p06a1.wan, v03p06a2.wan): their frames are one
+    # picture on the WAN's four palette rows, and EoS's scenes loop sequence 2 (rows 3, 2,
+    # 1, 0, 1, 2, 12 frames each; measured in melonDS at m03a1305). src/sky_actor_effect.c
+    # cycles the ornaments' own palettes through the rows.
+    from skytemple_files.graphics.wan_wat.model import Wan as ObjWan
+    out.append("/* The Time Gear's and its glow's four palette rows (GBA colours), and EoS's")
+    out.append(" * loop over them (sequence 2: row, frames) */")
+    out.append("static const u16 sSkyTimeGearPals[2][4][16] = {")
+    loop = None
+    for name in ("v03p06a1", "v03p06a2"):
+        wan = ObjWan(bytes(rom.getFileByName(f"GROUND/{name}.wan")))
+        pal = [tuple(c[:3]) for c in wan.model.palette.palette]
+        rows = []
+        for r in range(4):
+            cols = [(c[0] >> 3) | (c[1] >> 3) << 5 | (c[2] >> 3) << 10 for c in pal[r * 16:r * 16 + 16]]
+            rows.append("{ " + ", ".join(str(v) for v in cols) + " }")
+        out.append(f"    {{   /* {name} */")
+        out += [f"        {r}," for r in rows]
+        out.append("    },")
+        seq = [(f.duration, f.frame_id) for f in wan.anim_groups[0][2].frames]
+        # each frame shows its picture on palette row = its frame id
+        rowseq = [(wan.frames[fid].fragments[0].pal_idx, d) for d, fid in seq]
+        if loop is not None and loop != rowseq:
+            raise SystemExit("the Time Gear and its glow loop differently")
+        loop = rowseq
+    out.append("};")
+    out.append("static const u8 sSkyTimeGearLoop[][2] = {")
+    out += [f"    {{ {r}, {d} }}," for r, d in loop]
+    out.append("};")
     Path(args.out).write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"wrote {args.out}: {len(anim_rows)} effects, {len(tiles) // 64} tiles, {len(palette) - 1} colours")
     return 0
