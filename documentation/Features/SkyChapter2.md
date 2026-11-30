@@ -824,6 +824,14 @@ to be Spoink's pearl!"). m02a1001's rewards are `item_Set` Protein / Calcium
 / Iron. So nothing was added to the item table; the pearl is a
 `SKY_OBJ_*` ground object for the sprites agent (naming contract above).
 
+The reward texts show money and items as EoS does: the amount in cyan
+followed by the Poké coin (`{COLOR CYAN}2,000{RESET}{POKE}`, EoS
+`[CS:G]2[MP]000[CR][M:S0]`; the dungeon's coin glyph) and item names in
+EoS's light pink (`{COLOR PINK}`, `[CS:I]`; the sky build's font slot 11 is
+EoS's (251, 203, 203), measured in melonDS). The translator writes them
+([EventEditor.md](../EventEditor.md#import-from-eos)); the same goes for
+m02a0110's bows, m02a0603's gifts and chapter 3's Apple and bounty.
+
 ### The end: hook for the scenes
 
 (Done: [What plays](#what-plays). `mapID2` / `mapID3` are now
