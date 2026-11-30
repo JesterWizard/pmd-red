@@ -20,6 +20,7 @@ scripts/cloud/setup.sh          # toolchain, baserom.gba, mgba_shot (--agbcc, --
 scripts/cloud/smoke_test.sh     # headless boot check (prints SMOKE TEST PASSED)
 scripts/cloud/screenshot.sh     # screenshots into build/screenshots/
 scripts/cloud/sky_regression.sh # sky demake regression suite (PASS/FAIL per check, ~4 min)
+scripts/cloud/build_emulators.sh # mGBA + melonDS from third_party/ -> build/tools/melonds_rpc (EoS side)
 ```
 
 - Run the sky regression suite after any sky change. `--no-vanilla` skips the

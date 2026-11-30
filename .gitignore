@@ -72,3 +72,6 @@ data/map_bg_anim/EG0110A*
 
 # Your own Explorers of Sky (US) ROM: the sky build takes EoS text and faces from it
 baserom.nds
+
+# Nintendo DS ROMs (Explorers of Sky reference for melonds_rpc): never commit
+*.nds

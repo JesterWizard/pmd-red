@@ -43,6 +43,9 @@ Optional flags:
 - `--build` (or `PMD_SETUP_BUILD=1`) also runs `make -j$(nproc)` at the end.
 - `--agbcc` (or `PMD_SETUP_AGBCC=1`) clones `pret/agbcc` into `.cache/agbcc`
   and installs it into `tools/agbcc`. Only `make MODERN=0 compare` needs this.
+- `--emu` (or `PMD_SETUP_EMU=1`) runs `scripts/cloud/build_emulators.sh`: builds
+  mGBA and melonDS from `third_party/` and `build/tools/melonds_rpc`. See
+  "Vendored emulators" below.
 
 Logs for the long steps go to `build/setup-logs/` (`tools.log`, `agbcc.log`,
 `make.log`).
@@ -121,6 +124,39 @@ scripts/cloud/screenshot.sh build/shots -- --frames 2400 --shot 2400 \
 
 Each capture prints a line like this one:
 `shot frame=<F> file=<path> colors=<N> hash=<16 hex digits>`.
+
+## Vendored emulators (mGBA and melonDS)
+
+Both emulators are pinned git submodules, built headless (no Qt, SDL or
+OpenGL) by `scripts/cloud/build_emulators.sh` (about 45 s from scratch, 1 s when
+up to date; log in `build/setup-logs/emu.log`). The script fetches the
+submodules itself (shallow) if they are not checked out.
+
+| Submodule | Version | Built to |
+| --- | --- | --- |
+| `third_party/mgba` | 0.10.2, the same as Ubuntu's `libmgba-dev` | `build/emu/mgba-install/` (static `libmgba.a` + headers) |
+| `third_party/melonDS` | 1.1, interpreter only (no JIT) | `build/emu/melonDS/src/libcore.a` |
+
+Tools it builds into `build/tools/`:
+
+- `melonds_rpc ROM.nds [SAV]`: the DS twin of `mgba_rpc`, for running Explorers
+  of Sky next to the GBA port. Same line protocol (`run N KEYS`, `read ADDR LEN`,
+  `fb`, `save`/`load PATH`, `frame`, `setframe`, `quit`), plus `touch X Y` /
+  `release` and `png PATH` (both screens, 256x384). Keys add `X=1024 Y=2048` to
+  the GBA mask. Boots by direct boot with melonDS's FreeBIOS and generated
+  firmware, so no BIOS or firmware dumps are needed; the clock is fixed and no
+  save is written, so runs are deterministic. Full protocol: the comment at the
+  top of `scripts/cloud/melonds_rpc.cpp`.
+- `mgba_rpc_vendored`, `mgba_shot_vendored`: `mgba_rpc` / `mgba_shot` linked
+  against `third_party/mgba` instead of the system library. Same version, and
+  checked to give bit-identical frames and RAM to the system build.
+
+The EoS ROM is not in the repository (`*.nds` is gitignored). Put your own dump
+somewhere local, e.g. `eos.nds` at the repository root.
+
+```bash
+printf 'run 600 0\npng build/screenshots/eos.png\nquit\n' | build/tools/melonds_rpc eos.nds
+```
 
 ## mgba_shot
 
