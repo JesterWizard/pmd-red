@@ -3,8 +3,8 @@
 EoS's chapter 6 on the GBA: the guild plans an expedition, Team Skull turns up
 at the boards (Koffing and Zubat, the pair from the Beach Cave pit, and their
 chief Skuntank), a day of jobs, sentry duty again, and Team Skull joining the
-guild "as allies" until Wigglytuff's YOOM settles the matter. The demo ends
-where EoS's chapter 7 begins (scenario (8, 0)).
+guild "as allies" until Wigglytuff's YOOM settles the matter. Chapter 7
+(EoS's M07 scripts, the Perfect Apples: SkyChapter7.md) follows at (8, 0).
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
 --chapter 6` (44 of 72 scripts ported; what is left is listed under "Left
@@ -20,7 +20,7 @@ out").
 | EVENT_M06_03 | the next morning, leaving the crew room | c00a0101 (sector 2), m06a0301 ("Today again...") |
 | EVENT_M06_04 | the morning after | c00a0101 (sector 2), m06a0401 (Loudred: sentry duty, (7, 4); (7, 5) when the team says it knows the job), m06a0402 (V04P01A) / m06a0403 until (7, 5), then HA_MIHARIBAN (the mini-game, c00a1701) |
 | EVENT_M06_05 | the next morning, at (7, 5) | m06a0501 (G01P04A: Team Skull introduced as the expedition's allies, Wigglytuff's YOOM, (7, 6)) |
-| EVENT_HA_YU_KI | the day's end at (7, 6) | (8, 0) and EVENT_DIVIDE before dinner: EoS's chapter 7 (here the demo's end) |
+| EVENT_HA_YU_KI | the day's end at (7, 6) | (8, 0) and EVENT_DIVIDE before dinner: EoS's M07 (SkyChapter7.md) |
 
 EoS's own triggers for EVENT_M06_02-05 are in arm9's tables, not in
 unionall.ssb; the demake keys them as above: the first (7, 2) morning plays
@@ -47,8 +47,8 @@ the next (7, 2) morning plays EVENT_M06_04.
   (include/sky_story.h): `SKY_CH6_MORNING_EVENT`, `SKY_CH6_ADDRESS_EVENT`
   (the crew room's exit on a (7, x) morning: `SKY_CH3_ADDRESS` jumps there
   from (7, 0)), `SKY_CH6_B1F_EVENT` (gs181's trigger in front of B2F's ladder
-  at (7, 1)). `SKY_DAY_END` (sky_ch4_events.h) takes (7, 6) to (8, 0) and the
-  demo's end; EVENT_DIVIDE / Continue at (7, 0) plays the card's morning
+  at (7, 1)). `SKY_DAY_END` (sky_ch4_events.h) takes (7, 6) to (8, 0) and
+  chapter 7's evening (SkyChapter7.md); EVENT_DIVIDE / Continue at (7, 0) plays the card's morning
   unless it was saved, any other (7, x) is the free roam. A save from the old
   demo end at (7, 0) goes on with chapter 6's morning.
 - **Actors**: `SKY_LIVES_SKUNTANK` (207, EoS NPC_SUKATANKU), its sprite

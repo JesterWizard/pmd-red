@@ -1,0 +1,90 @@
+"""Chapter 7 (EoS's M07 scripts, documentation/Features/SkyChapter7.md): the
+`ch7` ROM boots at (8, 0) (DEBUG_BOOT_EVENT=SKY_CH7_START) and plays
+EVENT_M07_01_02 (dinner with Team Skull, the night, the morning and its
+save), Continue, EVENT_M07_03 to the guild's gate at (8, 1), then the
+crossroads' Apple Woods (EVENT_M07_04) into the dungeon at (8, 2); the
+`ch7cleared` ROM walks Apple Woods and plays EVENT_M07_07_12 to (8, 3)'s
+morning and EVENT_M07_13 to (8, 4)."""
+
+from harness import check, expect
+
+from .chapter2 import maps_in_order
+
+EVENING_MAPS = [("m07a0101", "MAP_SKY_GUILD_MESS_HALL_CH7"), ("c00a0301", "MAP_SKY_GUILD_CREW_ROOM_NIGHT"),
+                ("m07a0201", "MAP_SKY_GUILD_CREW_ROOM_CH7")]
+CLEARED_MAPS = [("m07a0701", "MAP_SKY_APPLE_WOODS_DEPTHS"), ("m07a0801", "MAP_SKY_GUILD_B1F_CH7"),
+                ("m07a0901", "MAP_SKY_GUILD_MESS_HALL_CH7"), ("m07a1001", "MAP_SKY_GUILD_WIGGLYTUFF_NIGHT_CH7"),
+                ("m07a1101", "MAP_SKY_GUILD_CREW_ROOM_CH7"), ("m07a1201", "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH7")]
+
+
+@check("ch7", "(8, 0) plays EVENT_M07_01_02's scenes in EoS's order (dinner with Team Skull, the good night, "
+              "Team Skull in the dark) to the morning's free roam in the crew room")
+def ch7_evening(t):
+    r = yield from maps_in_order(t, EVENING_MAPS, lambda f: t.events.get("ch7_morning_free") == f.n)
+    sc, where = t.run.data["ch7_morning_free"]
+    expect(sc == (8, 0), f"scenario {sc}")
+    expect(where == "MAP_SKY_GUILD_CREW_ROOM_CH3", f"the morning on {where}")
+    return f"{r}; the morning at {sc}"
+
+
+@check("ch7", "Continue from the (8, 0) morning's save comes back to the crew room's free roam")
+def ch7_morning_continue(t):
+    yield from t.wait_event("ch7_morning_continued")
+    where = t.run.data.get("ch7_morning_continued")
+    expect(where == "MAP_SKY_GUILD_CREW_ROOM_CH3", f"Continue went to {where}")
+    return f"Continue: {where}"
+
+
+@check("ch7", "Leaving the crew room at (8, 0) plays EVENT_M07_03 (c00a0801, m07a0301: the Perfect Apples) "
+              "to free roam at the guild's gate at (8, 1)")
+def ch7_address(t):
+    yield from t.wait_event("ch7_address_start")
+    r = yield from maps_in_order(t, [("c00a0801 / m07a0301", "MAP_SKY_GUILD_B2F_CH7")],
+                                 lambda f: t.events.get("ch7_gate_free") == f.n)
+    sc, where = t.run.data["ch7_gate_free"]
+    expect(sc == (8, 1), f"scenario {sc}")
+    expect(where == "MAP_SKY_GUILD_ENTRANCE_DAY", f"free roam on {where}")
+    return f"{r}; free roam at {sc} on {where}"
+
+
+@check("ch7", "The crossroads' Apple Woods at (8, 1) plays EVENT_M07_04 (m07a0401) and enters the dungeon at (8, 2)")
+def ch7_enter(t):
+    yield from t.wait_event("ch7_cross")
+    r = yield from maps_in_order(t, [("m07a0401", "MAP_SKY_APPLE_WOODS")],
+                                 lambda f: t.events.get("ch7_dungeon") == f.n)
+    sc, loc = t.run.data["ch7_dungeon"]
+    expect(sc == (8, 2), f"scenario {sc}")
+    expect(loc[0] == 4, f"dungeon {loc} (expected 4: Silent Chasm plays Apple Woods)")
+    return f"{r}; into Apple Woods at {sc}"
+
+
+@check("ch7cleared", "Apple Woods cleared: EVENT_M07_07_12's scenes in EoS's order (the Perfect Apples, the "
+                     "guild, Wigglytuff's outburst, the night) to the morning at (8, 3)")
+def ch7_cleared(t):
+    yield from t.wait_event("ch7_left_woods")
+    r = yield from maps_in_order(t, CLEARED_MAPS, lambda f: t.events.get("ch7_cleared_morning") == f.n)
+    sc, where = t.run.data["ch7_cleared_morning"]
+    expect(sc == (8, 3), f"scenario {sc}")
+    expect(where == "MAP_SKY_GUILD_CREW_ROOM_CH3", f"the morning on {where}")
+    return f"{r}; the morning at {sc}"
+
+
+@check("ch7cleared", "Leaving the crew room at (8, 3) plays EVENT_M07_13 (m07a1301, m07a1302: the crew's "
+                     "apples) to free roam at (8, 4)")
+def ch7_apples(t):
+    yield from t.wait_event("ch7_apples_start")
+    r = yield from maps_in_order(t, [("m07a1301", "MAP_SKY_GUILD_B2F_CH7"), ("m07a1302", "MAP_SKY_GUILD_CREW_ROOM_CH7")],
+                                 lambda f: t.events.get("ch7_apples_free") == f.n)
+    sc, where = t.run.data["ch7_apples_free"]
+    expect(sc == (8, 4), f"scenario {sc}")
+    expect(where == "MAP_SKY_GUILD_B2F_CH3", f"free roam on {where}")
+    return f"{r}; free roam at {sc} on {where}"
+
+
+@check("ch7cleared", "m07a0701 ends with EoS's compulsory save; Continue from it goes on with the return to the "
+                     "guild (m07a0801 on B1F)")
+def ch7_save_continue(t):
+    yield from t.wait_event("ch7_saved_continued")
+    where = t.run.data.get("ch7_saved_continued")
+    expect(where == "MAP_SKY_GUILD_B1F_CH7", f"Continue went to {where}")
+    return f"Continue: {where}"

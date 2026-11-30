@@ -323,6 +323,16 @@ enum GroundMapID
     MAP_SKY_GUILD_CREW_ROOM_CH6,
     MAP_SKY_BEACH_CAVE_PIT_CH6,
     MAP_SKY_GUILD_CROSS_SECTION_CH6,
+    /* chapter 7 (documentation/Features/SkyChapter7.md): Apple Woods, and
+     * earlier maps under map ids of their own that run gs186 */
+    MAP_SKY_APPLE_WOODS,  /* EoS D05P11A: Apple Woods, the entrance */
+    MAP_SKY_APPLE_WOODS_DEPTHS,  /* EoS D05P31A: Apple Woods, the Perfect Apple tree */
+    MAP_SKY_GUILD_B1F_CH7,
+    MAP_SKY_GUILD_B2F_CH7,
+    MAP_SKY_GUILD_CREW_ROOM_CH7,
+    MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH7,
+    MAP_SKY_GUILD_MESS_HALL_CH7,
+    MAP_SKY_GUILD_WIGGLYTUFF_NIGHT_CH7,
 #endif
     MAP_COUNT,
 };

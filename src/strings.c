@@ -774,7 +774,12 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
 #else
     [DUNGEON_SINISTER_WOODS] = { _("Sinister Woods"), _("Sinister Woods")},
 #endif
+#ifdef SKY_STORY
+    /* Chapter 7: Silent Chasm plays the part of Apple Woods. */
+    [DUNGEON_SILENT_CHASM] = { _("Apple Woods"), _("Apple Woods")},
+#else
     [DUNGEON_SILENT_CHASM] = { _("Silent Chasm"), _("Silent Chasm")},
+#endif
     [DUNGEON_MT_THUNDER] = { _("Mt. Thunder"), _("Mt. Thunder")},
     [DUNGEON_MT_THUNDER_PEAK] = { _("Mt. Thunder Peak"), _("Mt. Thunder Peak")},
     [DUNGEON_GREAT_CANYON] = { _("Great Canyon"), _("Great Canyon")},

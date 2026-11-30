@@ -110,11 +110,23 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = FALSE,
     },
     [SCRIPT_DUNGEON_SILENT_CHASM] = {
+#ifdef SKY_STORY
+        /* Apple Woods (documentation/Features/SkyChapter7.md): its depths
+         * when cleared, the guild when fainted; the story enters it with
+         * NEXT_DUNGEON (the EVENT_M01E04A_* slots are chapter 4's events in
+         * the sky build). */
+        .mapID1 = MAP_SKY_APPLE_WOODS,
+        .mapID2 = MAP_SKY_APPLE_WOODS_DEPTHS,
+        .mapID3 = MAP_SKY_GUILD_B1F_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = EVENT_M01E04A_L003,
         .scriptID2 = EVENT_M01E04A_L005,
+#endif
         .scriptID3 = GETOUT_M01E04A,
         .dungeonID = DUNGEON_SILENT_CHASM,
         .rescueDungeonID = RESCUE_DUNGEON_SILENT_CHASM,

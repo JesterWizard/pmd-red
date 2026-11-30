@@ -213,7 +213,7 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                 break;
 #if defined(SKY_STORY) && !defined(DEBUG_BOOT_MAP)
             case STARTMODE_CONTINUE_GAME:
-                /* The demo ends where EoS's chapter 7 starts: a finished save
+                /* The demo ends where EoS's chapter 8 starts: a finished save
                  * (SKY_DEMO_FLAG_DONE) goes back to the demo-end message. A
                  * save made at chapter 3's old demo end ($SCENARIO_MAIN_BIT_FLAG[10]
                  * at (4, 7)) goes on with the next morning. Other saves go on
@@ -223,8 +223,8 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                  * src/data/ground/sky/sky_ch3_events.h, sky_ch4_events.h). */
                 if (!ScriptVarScenarioBefore(SCENARIO_MAIN, 4, 0)) {
                     if (GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE)) {
-                        /* An older demo ended at (6, 0) or (7, 0): its save goes
-                         * on with chapter 5's or chapter 6's morning now. */
+                        /* An older demo ended at (6, 0), (7, 0) or (8, 0): its save goes
+                         * on with chapter 5's or 6's morning or chapter 7's evening now. */
                         if (ScriptVarScenarioBefore(SCENARIO_MAIN, 7, 0)) {
                             SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
                             scriptID = SKY_CH5_MORNING_EVENT;
@@ -233,13 +233,24 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                             SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
                             scriptID = SKY_CH6_MORNING_EVENT;
                         }
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 9, 0)) {
+                            /* ... or (8, 0): chapter 7's evening */
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_CH7_EVENING_EVENT;
+                        }
                         else
                             scriptID = SKY_DEMO_END_EVENT;
                     }
                     /* Saved at the Hot Spring (m05a0606): the night goes on. */
                     else if (!ScriptVarScenarioBefore(SCENARIO_MAIN, 6, 6)
+                             && ScriptVarScenarioBefore(SCENARIO_MAIN, 7, 0)
                              && GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH5_FLAG_NIGHT))
                         scriptID = SKY_CH5_NIGHT_EVENT;
+                    /* Saved after the Perfect Apples (m07a0701): the return goes on. */
+                    else if (!ScriptVarScenarioBefore(SCENARIO_MAIN, 8, 3)
+                             && ScriptVarScenarioBefore(SCENARIO_MAIN, 8, 4)
+                             && GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH7_FLAG_RETURN))
+                        scriptID = SKY_CH7_RETURN_EVENT;
                     else if (GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_DONE))
                         scriptID = SKY_NEXT_MORNING_EVENT;
                 }

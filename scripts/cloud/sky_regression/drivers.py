@@ -523,6 +523,75 @@ def ch6sentry(run):
     yield from d.idle(60)
 
 
+def ch7(run):
+    """Chapter 7 from its start (DEBUG_BOOT_EVENT=SKY_CH7_START, scenario (8, 0)):
+    EVENT_M07_01_02 (dinner with Team Skull, the night, the morning and its
+    save); reset and Continue (the crew room); out of the crew room:
+    EVENT_M07_03 (the address, Chatot's errand) to the guild's gate at (8, 1);
+    down to the crossroads and east: "Apple Woods" (the list's first entry),
+    EVENT_M07_04 into the dungeon at (8, 2). Posts "ch7_first_map",
+    "ch7_morning_free", "ch7_morning_continued", "ch7_address_start",
+    "ch7_gate_free", "ch7_cross", "ch7_dungeon"."""
+    d = D(run)
+    game = run.game
+    not_free = lambda f: not game.ground_free(f)  # noqa: E731
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    d.post("ch7_first_map")
+    yield from ch3_story(d, lambda f: False, free_frames=30)
+    d.post("ch7_morning_free", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(30)
+    yield from d.reset_and_continue("ch7_morning_continued", lambda f: game.ground_free(f))
+    yield from d.idle(20)
+    yield from ch3_walk(d, "LEFT", 400, not_free)
+    d.post("ch7_address_start")
+    yield from ch3_story(d, lambda f: game.scenario(f) == (8, 1) and game.ground_free(f),
+                         free_frames=None, limit=20000)
+    d.post("ch7_gate_free", (game.scenario(d.f), game.map_name(d.f)))
+    yield from ch3_settle(d)
+    # the gate's way down to the crossroads (its exit at y 49), then the crossroads'
+    # exploration exit to the east (x 51)
+    yield from ch3_goto(d, 30, None)
+    yield from ch3_through(d, None, 52)
+    d.post("ch7_cross", game.map_name(d.f))
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_walk(d, "RIGHT", 400, not_free)
+    yield from ch3_story(d, lambda f: game.in_dungeon(f), free_frames=None, limit=20000)
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
+    d.post("ch7_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(120)
+
+
+def ch7cleared(run):
+    """Apple Woods cleared (DEBUG_BOOT_EVENT=SKY_APPLE_WOODS_DEBUG_EVENT): 1F-12F
+    (events as `_walk_run`), EVENT_M07_07_12 (the Perfect Apples, Team Skull's
+    gas, the guild, Wigglytuff) to the morning at (8, 3) in the crew room; out
+    of it: EVENT_M07_13 (the crew's apples) to free roam at (8, 4). Posts
+    "ch7_left_woods", "ch7_saved", "ch7_saved_continued" (m07a0701's save; Continue
+    goes on with the return), "ch7_cleared_morning", "ch7_apples_start",
+    "ch7_apples_free"."""
+    d = D(run)
+    game = run.game
+    not_free = lambda f: not game.ground_free(f)  # noqa: E731
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
+    yield from _walk_run(d, "")
+    d.post("ch7_left_woods")
+    # m07a0701's compulsory save: A saves; reset and Continue: the return to the guild
+    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING and "adventure has been saved" in f.text)
+    d.post("ch7_saved")
+    yield from d.reset_and_continue("ch7_saved_continued",
+                                    lambda f: (game.map_name(f) or "").startswith("MAP_SKY_GUILD"))
+    yield from ch3_story(d, lambda f: game.scenario(f) == (8, 3) and game.ground_free(f),
+                         free_frames=None, limit=40000)
+    d.post("ch7_cleared_morning", (game.scenario(d.f), game.map_name(d.f)))
+    yield from ch3_settle(d)
+    yield from ch3_walk(d, "LEFT", 400, not_free)
+    d.post("ch7_apples_start")
+    yield from ch3_story(d, lambda f: game.scenario(f) == (8, 4) and game.ground_free(f),
+                         free_frames=None, limit=30000)
+    d.post("ch7_apples_free", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
 def ch5cave(run):
     """Chapter 5's expedition (DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_ENTER_EVENT,
     the crossroads' "Waterfall Cave"): EVENT_M05_03's scenes into the dungeon,

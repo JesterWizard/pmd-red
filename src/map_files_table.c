@@ -1864,5 +1864,19 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "ET0103Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_APPLE_WOODS] = {
+        /* d05p11a: Apple Woods, the entrance */
+        .bplFileName = "ED0511A",
+        .bpcFileName = "ED0511Ac",
+        .bmaFileName = "ED0511Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_APPLE_WOODS_DEPTHS] = {
+        /* d05p31a: Apple Woods, the Perfect Apple tree */
+        .bplFileName = "ED0531A",
+        .bpcFileName = "ED0531Ac",
+        .bmaFileName = "ED0531Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

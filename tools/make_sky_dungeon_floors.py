@@ -68,6 +68,7 @@ ITEM_EOS_TO_RED = {
     "Spurn Orb": None,
     "All-Hit Orb": None,
     "Foe-Seal Orb": None,
+    "Foe-Fear Orb": None,
     "Poké": "ITEM_POKE",
 }
 
@@ -242,6 +243,11 @@ def main() -> int:
                 note(f"stand-in: {n} (EoS item {eos_id}) -> {c}")
             return c, n
         c = const_name(n, "ITEM_")
+        if c not in items and "ITEM_TM_" + c[len("ITEM_"):] in items:
+            c = "ITEM_TM_" + c[len("ITEM_"):]   # EoS's TMs are named for their move; Red's ITEM_TM_<move>
+        if c not in items and 188 <= eos_id <= 279:
+            note(f"left out: TM {n} (EoS item {eos_id}, Red has none)")   # EoS's TMs: Gen 4 moves Red has no TM of
+            return None, n
         if c not in items:
             raise SystemExit(f"no item constant {c} for EoS item {eos_id} ({n}); add it to ITEM_EOS_TO_RED")
         return c, n

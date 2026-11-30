@@ -146,6 +146,7 @@ OBJECTS = {
     "v03p06a2": "SKY_OBJ_TIME_GEAR_GLOW",
     "v03p11a1": "SKY_OBJ_CRUMBLING_ROCK",
     "d04p11a1": "SKY_OBJ_SPLASH", "v05p02a1": "SKY_OBJ_LEAF", "v05p03a1": "SKY_OBJ_GEYSER",
+    "d05p31a1": "SKY_OBJ_APPLE_TREE",
     # chapter 2 (SkyChapter2.md, Sprites: Objects)
     "g01p01a3": "SKY_OBJ_GUILD_GATE",
     "g01p05a1": "SKY_OBJ_EXPLORATION_KIT",
@@ -212,6 +213,12 @@ CARDS = {3: "The Scream", 4: "The Gatekeepers", 5: "The First Official Explorati
 LEVELS_CH6 = {"G01P03A": "SKY_GUILD_B1F_CH6", "G01P04A": "SKY_GUILD_B2F_CH6",
               "G01P07A": "SKY_GUILD_CREW_ROOM_CH6", "D01P41A": "SKY_BEACH_CAVE_PIT_CH6",
               "V04P01A": "SKY_GUILD_CROSS_SECTION_CH6"}
+# chapter 7 (SkyChapter7.md): its scenes are on gs186 (Red's Silent Chasm entrance slot),
+# Apple Woods' maps and the guild's under map ids of their own
+LEVELS.update({"D05P11A": "SKY_APPLE_WOODS", "D05P31A": "SKY_APPLE_WOODS_DEPTHS"})
+LEVELS_CH7 = {"G01P03A": "SKY_GUILD_B1F_CH7", "G01P04A": "SKY_GUILD_B2F_CH7",
+              "G01P07A": "SKY_GUILD_CREW_ROOM_CH7", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH7",
+              "G01P06B": "SKY_GUILD_MESS_HALL_CH7", "G01P05C": "SKY_GUILD_WIGGLYTUFF_NIGHT_CH7"}
 LEVELS_CH3 = {"G01P02A": "SKY_GUILD_1F_CH3", "G01P03A": "SKY_GUILD_B1F_CH3", "G01P04A": "SKY_GUILD_B2F_CH3",
               "G01P05A": "SKY_GUILD_WIGGLYTUFF_CH3", "G01P07A": "SKY_GUILD_CREW_ROOM_CH3",
               "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH3"}
@@ -248,12 +255,15 @@ MUSIC_SUBST = {}
 # -1 (EoS's $DUNGEON_ENTER) is chapter 2's dungeon
 DUNGEONS = {1: "TINY_WOODS", 3: "THUNDERWAVE_CAVE", -1: "THUNDERWAVE_CAVE"}
 DUNGEON_OPEN = {3: "RESCUE_DUNGEON_THUNDERWAVE_CAVE",
-                6: "RESCUE_DUNGEON_SINISTER_WOODS"}   # chapter 5: Waterfall Cave (Red's Sinister Woods)
+                6: "RESCUE_DUNGEON_SINISTER_WOODS",   # chapter 5: Waterfall Cave (Red's Sinister Woods)
+                7: "RESCUE_DUNGEON_SILENT_CHASM"}     # chapter 7: Apple Woods (Red's Silent Chasm)
 # chapter 3: the event scripts (sky_ch3_events.h) enter Mt. Bristle (Red's Mt. Steel run)
 # and its peak (SCRIPT_DUNGEON_3), SkyChapter3.md "Mt. Bristle": the scene ends there
 DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3",
                 # chapter 5: Waterfall Cave (Red's Sinister Woods slot), SkyChapter5.md
-                6: "SINISTER_WOODS"}
+                6: "SINISTER_WOODS",
+                # chapter 7: Apple Woods (Red's Silent Chasm slot), SkyChapter7.md
+                7: "SILENT_CHASM"}
 # EoS's guild boards -> Red's job board (Pelipper's, re-skinned), each straight
 # to its own list (B closes it, as EoS's): the usual jobs on the Job Bulletin
 # Board, the outlaws on the Outlaw Notice Board (src/textbox.c, src/pelipper_board.c)
@@ -288,6 +298,8 @@ INJECT_CH4 = {"m04a0101": _CROAGUNK_B2F + [(0, dict(name="NPC_PERAPPU", dir="Dow
 INJECT_CH6 = {"m06a0301": _CROAGUNK_B2F,
               "m06a0401": _CROAGUNK_B2F + [(0, dict(name="NPC_PERAPPU", dir="Down", x=57, y=28))],
               "m06a0403": _CROAGUNK_B2F}
+# chapter 7: the same (m07a0301 / m07a1301 / m07a1401 after the morning address, c00a0801)
+INJECT_CH7 = {"m07a0301": _CROAGUNK_B2F, "m07a1301": _CROAGUNK_B2F, "m07a1401": _CROAGUNK_B2F}
 
 FACE_POS = {   # EoS FACE_POS_* -> PLACEMENT_* (chapter 1: STANDARD, BOTTOM_*_FACEINW, TOP_*_CENTER, TOP_LC_FACEOUTW)
     "STANDARD": "LEFT_BOTTOM_2",
@@ -618,7 +630,7 @@ class Translator:
         self.level = ssa.get("level", "")
         self.name = ssa.get("script", "")
         self.notes = notes if notes is not None else []
-        inject = {3: INJECT_CH3, 4: INJECT_CH4, 6: INJECT_CH6}.get(self.chapter_n, {})
+        inject = {3: INJECT_CH3, 4: INJECT_CH4, 6: INJECT_CH6, 7: INJECT_CH7}.get(self.chapter_n, {})
         if self.name in inject:
             # actors EoS's scene finds on the map (the free roam's) and its SSA does not place
             ssa = json.loads(json.dumps(ssa))
@@ -667,7 +679,8 @@ class Translator:
         self.chapter4 = self.chapter_n == 4
         self.chapter5 = self.chapter_n == 5
         self.chapter6 = self.chapter_n == 6
-        self.chapter3 = self.chapter_n in (3, 4, 5, 6)
+        self.chapter7 = self.chapter_n == 7
+        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7)
         self.chapter2 = self.name.startswith(("m02", "c00")) and not self.chapter3
         self.main_cg = None        # [CG, frames, rows, index]: a main-screen level shown as a CG
         self.banner = False        # back_SetBanner2's fade in / wait / fade out follow
@@ -818,6 +831,9 @@ class Translator:
         if self.chapter6 and lv in LEVELS_CH6:
             self.use("map", "MAP_" + LEVELS_CH6[lv])
             return LEVELS_CH6[lv]
+        if self.chapter7 and lv in LEVELS_CH7:
+            self.use("map", "MAP_" + LEVELS_CH7[lv])
+            return LEVELS_CH7[lv]
         if self.chapter3 and lv in LEVELS_CH3:
             self.use("map", "MAP_" + LEVELS_CH3[lv])
             return LEVELS_CH3[lv]
@@ -1509,6 +1525,10 @@ class Translator:
 
     def c_WaitEffect(self, s, a, me, rows, nxt):
         e = self.target(s, me)
+        if isinstance(e, tuple) and getattr(self, "burst", False):
+            rows.append(f"WAIT 14   # EoS {s.src}: the burst's length")
+            self.burst = False
+            return
         if isinstance(e, tuple) and getattr(self, "vision_effect", False):
             # the scream's length (src/sky_scream.c): 60 frames in, 24 out
             last = next((r for r in reversed(rows) if r and r.startswith("SKY_SCREAM")), "")
@@ -1664,6 +1684,9 @@ class Translator:
     def c_Slide2PositionOffset(self, s, a, me, rows, nxt):
         return self.move(s, a, me, rows, True, "offset")
 
+    def c_Slide2PositionMark(self, s, a, me, rows, nxt):
+        return self.move(s, a, me, rows, True, "mark")
+
     def c_MovePositionMark(self, s, a, me, rows, nxt):
         return self.move(s, a, me, rows, False, "mark")
 
@@ -1781,7 +1804,17 @@ class Translator:
                         else f"# eos: {s.src} (nothing on)")
             self.rain = False
             return
-        if e == ("performer", 3) and self.chapter6 and (ival(a[0]) == 639 or (nm == "NONE" and getattr(self, "gas", False))):
+        if isinstance(e, tuple) and self.chapter7 and ival(a[0]) == 244:
+            # chapter 7: Wigglytuff's outburst (m07a1001): EoS bursts effect 244 around the
+            # room; here a white flash for each burst (the camera already shakes)
+            rows.append(f"FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)   # EoS {s.src}: a burst")
+            rows.append("FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0xFF, 0xFF, 0xFF)")
+            self.burst = True
+            return
+        if isinstance(e, Entity) and self.chapter7 and ival(a[0]) == 438:
+            self.emit(e, me, rows, f"# eos: {s.src} (blown back by the outburst: the flashes and the shake show it)")
+            return
+        if e == ("performer", 3) and (self.chapter6 or self.chapter7) and (ival(a[0]) == 639 or (nm == "NONE" and getattr(self, "gas", False))):
             # Skuntank's gas (m06a0203, m06a0501): EoS's effect 639 on the SSA's type-3
             # performer, which then drifts: src/sky_gas.c from that performer's place
             if nm == "NONE":
@@ -2246,6 +2279,7 @@ class Translator:
             black = ("SKY_GUILD_B1F" if self.chapter2 else "SKY_GUILD_DUSK_CH4" if self.chapter4
                      else "SKY_WATERFALL" if self.chapter5
                      else "SKY_GUILD_B2F_CH6" if self.chapter6
+                     else "SKY_GUILD_B2F_CH7" if self.chapter7
                      else "SKY_MT_BRISTLE_PEAK" if self.chapter3
                      else "SKY_STORM_SEA")   # a map of the scene's station
             rows += [f"SELECT_MAP {black}   # EoS LEVEL_S04P01A: a black screen", "SKY_SHOW_MAP FALSE"]
@@ -3214,6 +3248,49 @@ CHAPTER6_STATION = [
 ]
 
 
+# Chapter 7 (EoS's M07 scripts: Apple Woods) in play order (SkyChapter7.md, "What
+# plays"): (level, script, EoS sector), one group each on chapter 7's station gs186.
+CHAPTER7_FIRST_GROUP = 1
+CHAPTER7_STATION = [
+    # EVENT_M07_01_02 at (8, 0): dinner with Team Skull, the night (good night: gs180),
+    # Team Skull's plotting, the morning (c00a0201: gs181)
+    ("G01P06B", "m07a0101", 0), ("G01P07A", "m07a0201", 0),
+    # EVENT_M07_03 / EVENT_M07_14: the morning address of chapter 7's days (c00a0801,
+    # sector 2), Chatot's errand (m07a0301: (8, 1)), again after a faint (m07a1401)
+    ("G01P04A", "c00a0801", 2), ("G01P04A", "m07a0301", 0), ("G01P04A", "m07a1401", 0),
+    # EVENT_M07_04 / _06: into Apple Woods ((8, 2))
+    ("D05P11A", "m07a0401", 0), ("D05P11A", "m07a0601", 0),
+    # EVENT_M07_05: fainted; no dinner (c00a0901 sector 1)
+    ("G01P03A", "m07a0501", 0), ("G01P06B", "c00a0901", 1),
+    # EVENT_M07_07_12: the Perfect Apples ((8, 3)), back at the guild, the night
+    ("D05P31A", "m07a0701", 0), ("G01P03A", "m07a0801", 0), ("G01P06B", "m07a0901", 0),
+    ("G01P05C", "m07a1001", 0), ("G01P07A", "m07a1101", 0), ("G01P07C", "m07a1201", 0),
+    # EVENT_M07_13: the next morning ((8, 4))
+    ("G01P04A", "m07a1301", 0), ("G01P07A", "m07a1302", 0),
+    # EoS EVENT_HA_YU_KI_DO from scenario 8: dinner with Team Skull (c00a0901 sector 0)
+    ("G01P06B", "c00a0901", 0),
+]
+
+
+def chapter7_station(rom, out: Path) -> int:
+    """All of chapter 7 as one draft of gs186's scene file (groups CHAPTER7_FIRST_GROUP.., in play order)."""
+    if rom is None:
+        raise SystemExit("--chapter7-station needs the EoS ROM")
+    sf = SceneFile("D05P01", rom, prefix="s_gs186_", debug_file="src/data/ground/sky/ground_data_d05p01_station.h",
+                   first_group=CHAPTER7_FIRST_GROUP, chapter=7)
+    load_items(rom, sf)
+    for level, name, sector in CHAPTER7_STATION:
+        sf.add(*rom.load(f"SCRIPT/{level}/{name}"), sector=sector)
+    out.write_text(sf.text(["Explorers of Sky chapter 7 (EoS's M07 scripts) on its station gs186 (SkyChapter7.md),",
+                            "in play order. Draft: translated by tools/event_editor/eos_import.py --chapter7-station;",
+                            "group 0 is a placeholder. Hand-tune it; `TODO eos` marks what was not translated."]))
+    st = sf.stats()
+    print(f"{out}: {len(sf.groups)} groups, {st['translated']} commands translated, {st['todo']} TODO")
+    for n in sf.notes:
+        print(f"note: {n}", file=sys.stderr)
+    return 0
+
+
 def chapter6_station(rom, out: Path) -> int:
     """All of chapter 6 as one draft of gs185's scene file (groups CHAPTER6_FIRST_GROUP.., in play order)."""
     if rom is None:
@@ -3317,6 +3394,8 @@ def main(argv=None) -> int:
                     help="all of chapter 5 in play order as one draft of gs184's scene file (CHAPTER5_STATION)")
     ap.add_argument("--chapter6-station", metavar="FILE",
                     help="all of chapter 6 in play order as one draft of gs185's scene file (CHAPTER6_STATION)")
+    ap.add_argument("--chapter7-station", metavar="FILE",
+                    help="all of chapter 7 in play order as one draft of gs186's scene file (CHAPTER7_STATION)")
     args = ap.parse_args(argv)
     rom = Rom(args.rom) if args.rom else None
     if args.chapter4_station:
@@ -3325,6 +3404,8 @@ def main(argv=None) -> int:
         return chapter5_station(rom, Path(args.chapter5_station))
     if args.chapter6_station:
         return chapter6_station(rom, Path(args.chapter6_station))
+    if args.chapter7_station:
+        return chapter7_station(rom, Path(args.chapter7_station))
     if args.chapter3_station:
         return chapter3_station(rom, Path(args.chapter3_station))
     if args.chapter2:

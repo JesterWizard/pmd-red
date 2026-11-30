@@ -139,6 +139,12 @@ SE_MAP = {
     565: (0x2311, "SE_NUM_EVENT_MINIGAME_NG: sentry duty, a wrong answer / out of time / the right answer shown (overlay 14 refers to 0x2311 twice)"),
     # 566: chapter 6 scene SEs (documentation/Features/SkyChapter6.md), the same way.
     566: (0x1A05, "SE_NUM_EVENT_MAIN06 (0x1A05): Skuntank's gas (EoS m06a0203, m06a0501 se_Play(6661))"),
+    # 567..571: chapter 7 scene SEs (documentation/Features/SkyChapter7.md), the same way.
+    567: (0x1A06, "SE_NUM_EVENT_MAIN07_TREE_01_L: the Perfect Apple tree shakes, looped (EoS m07a0701 se_Play(6662))"),
+    568: (0x1A07, "SE_NUM_EVENT_MAIN07_TREE_02: the tree, a thud (EoS m07a0701 se_Play(6663))"),
+    569: (0x1A08, "SE_NUM_EVENT_MAIN07_SEKAIICHI_L: the Perfect Apples tumble down, looped (EoS m07a0701 se_Play(6664))"),
+    570: (0x1A09, "SE_NUM_EVENT_MAIN07_GOUKUU: Wigglytuff's wail (EoS m07a1001 se_Play(6665))"),
+    571: (0x1B01, "SE_NUM_EVENT_MAIN10_GUS_L: Team Skull's noxious gas combo, looped (EoS m07a0701 se_Play(6913), se_FadeOut)"),
     600: (0x101C, "SE_NUM_EFF_NIGHTMARE: effect animation #1 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     601: (0x0705, "SE_NUM_EFF_DIVE: effect animation #2 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     602: (0x0704, "SE_NUM_EFF_DIG: effect animation #3 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
@@ -472,6 +478,6 @@ SE_MAP = {
 # Music player (song table player fields) for the SEs put in slots that are
 # empty in Red (empty_song, player 0 = the BGM player): SE player 5, the one
 # Red's own ground-scene sounds (464, 466, 473, 482, ...) use.
-SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), 566]}
+SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 572)]}
 # Scene SEs in those slots that loop as EoS's do (the script stops them: se_FadeOut / se_Stop)
-SCENE_SE_LOOPS = {548, 556, 557}
+SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571}

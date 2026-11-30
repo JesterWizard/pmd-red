@@ -79,6 +79,8 @@ static const struct ScriptCommand s_script_SKY_WATERFALL_CAVE_ENTER[] = {
     DEBUGINFO_O(5002),
     SET_PLACE_MODE(1),
     BGM_FADEOUT(60),
+    /* after chapter 5 a plain run (the crossroads' list from (7, 0)) */
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 6, 6, /* to label */ 2),
     JUMPIF_SCENE_GT(SCENARIO_MAIN, 6, 4, /* to label */ 1),
     SCENARIO_CALC(SCENARIO_MAIN, 6, 4),
     EXECUTE_SUBSTATION(MAP_SKY_WATERFALL, 8, 0),                /* m05a0301: the waterfall */
@@ -92,6 +94,10 @@ static const struct ScriptCommand s_script_SKY_WATERFALL_CAVE_ENTER[] = {
   LABEL(1),
     EXECUTE_SUBSTATION(MAP_SKY_WATERFALL, 14, 0),               /* m05a0501 */
     EXECUTE_SUBSTATION(MAP_SKY_WATERFALL_CAVE, 15, 0),          /* m05a0502: into Waterfall Cave */
+    HALT,
+  LABEL(2),
+    CMD_UNK_AF(RESCUE_DUNGEON_SINISTER_WOODS, TRUE),
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_SINISTER_WOODS),
     HALT,
 };
 

@@ -46,6 +46,7 @@ BRISTLE_LEVEL = 15
 # Waterfall Cave's floors come from this seed; EoS's team reaches it at about L15.
 WATERFALL_SEED = 7
 WATERFALL_LEVEL = 15
+APPLE_WOODS_LEVEL = 18   # EoS's Apple Woods is harder than Waterfall Cave (12 floors)
 # Chapter 2's run: the level-1 debug team faints in Drenched Bluff on this seed's floor.
 CH2_SEED = 7
 
@@ -75,6 +76,9 @@ ROMS = {
     "waterfall": dict(vars=["DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_DEBUG_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
                             f"DEBUG_BOOT_LEVEL={WATERFALL_LEVEL}"], driver=drivers.waterfall, frames=40000,
                       what="Waterfall Cave (chapter 5) B1F to B8F's stairs, the cleared event"),
+    "applewoods": dict(vars=["DEBUG_BOOT_EVENT=SKY_APPLE_WOODS_DEBUG_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
+                             f"DEBUG_BOOT_LEVEL={APPLE_WOODS_LEVEL}"], driver=drivers.waterfall, frames=60000,
+                       what="Apple Woods (chapter 7) 1F to 12F's stairs, the cleared event"),
     "boards": dict(vars=["DEBUG_BOOT_EVENT=SKY_BOARDS_DEBUG_EVENT"], driver=drivers.boards, frames=9000,
                    what="the guild's boards: a job taken from each (the Job Bulletin Board, the Outlaw Notice Board)"),
     "dojo": dict(vars=["DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT"], driver=drivers.dojo, frames=8000,
@@ -92,6 +96,13 @@ ROMS = {
     "ch6sentry": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH6_SENTRY_START"], driver=drivers.ch6sentry, frames=60000,
                       what="chapter 6's last days: EVENT_M06_04 (sentry duty), the morning at (7, 5), "
                            "EVENT_M06_05 (Team Skull joins) to free roam at (7, 6)"),
+    "ch7": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH7_START"], driver=drivers.ch7, frames=40000,
+                what="chapter 7 from its evening (8, 0): dinner, the night, the morning, Continue, EVENT_M07_03 "
+                     "to the guild's gate (8, 1), the crossroads' Apple Woods: EVENT_M07_04 into the dungeon"),
+    "ch7cleared": dict(vars=["DEBUG_BOOT_EVENT=SKY_APPLE_WOODS_DEBUG_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
+                             f"DEBUG_BOOT_LEVEL={APPLE_WOODS_LEVEL}"], driver=drivers.ch7cleared, frames=90000,
+                       what="Apple Woods cleared: EVENT_M07_07_12 (the Perfect Apples, Wigglytuff) to (8, 3)'s "
+                            "morning, EVENT_M07_13 to free roam at (8, 4)"),
     "ch2": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH2_START", f"DEBUG_BOOT_SEED={CH2_SEED}"], driver=drivers.ch2,
                 frames=66000, what="chapter 2 from its card to Drenched Bluff, fainting, the faint path back; Continue from both saves"),
     "ch3": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.ch3, frames=48000,

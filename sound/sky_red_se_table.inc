@@ -268,11 +268,11 @@ song sky_se_1a13,  5,  5    @ 563: SE_NUM_EVENT_MAIN05_TOBIKOMU
 song sky_se_2310,  0,  0    @ 564: SE_NUM_EVENT_MINIGAME_OK
 song sky_se_2311,  0,  0    @ 565: SE_NUM_EVENT_MINIGAME_NG
 song sky_se_1a05,  5,  5    @ 566: SE_NUM_EVENT_MAIN06_DOKUGASU
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
+song sky_se_1a06,  5,  5    @ 567: SE_NUM_EVENT_MAIN07_TREE_01_L
+song sky_se_1a07,  5,  5    @ 568: SE_NUM_EVENT_MAIN07_TREE_02
+song sky_se_1a08,  5,  5    @ 569: SE_NUM_EVENT_MAIN07_SEKAIICHI_L
+song sky_se_1a09,  5,  5    @ 570: SE_NUM_EVENT_MAIN07_GOUKUU
+song sky_se_1b01,  5,  5    @ 571: SE_NUM_EVENT_MAIN10_GUS_L
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0

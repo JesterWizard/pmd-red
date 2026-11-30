@@ -53,6 +53,7 @@ const char *const gUnknown_81178F4[] = {
     "splashc",     /* 46: 0x12E */
     "leafc",       /* 47: 0x12F */
     "geyserc",     /* 48: 0x130 */
+    "appletreec",  /* 49: 0x131 */
 #endif
     NULL
 };
@@ -176,6 +177,9 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 4, 0x12E, "splashp" },
     { 1, 0x12F, "leafp" },
     { 16, 0x130, "geyserp" },
+    /* Chapter 7 (documentation/Features/SkyChapter7.md): the Perfect Apple
+     * tree's crown (GROUND/d05p31a1.wan, 224 tiles), on its own EoS palette. */
+    { 14, 0x131, "appletreep" },
 #endif
     { -1, 0x000, NULL }
 };

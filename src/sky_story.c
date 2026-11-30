@@ -112,6 +112,7 @@ struct SkyFloor {
 #include "data/sky_mt_bristle_floors.h"
 #include "data/sky_mt_bristle_peak_floors.h"
 #include "data/sky_waterfall_cave_floors.h"
+#include "data/sky_apple_woods_floors.h"
 
 _Static_assert(sizeof(FloorProperties) == 0x1C, "FloorProperties is EoS's floor layout (0x00-0x1B)");
 
@@ -145,6 +146,11 @@ static const struct SkyDungeon sWaterfallCave = {
     MUS_SKY_WATERFALL_CAVE, /* EoS mappa music 4 on every floor */
 };
 
+static const struct SkyDungeon sAppleWoods = {
+    sAppleWoodsFloors, sAppleWoodsFloorCount, SKY_APPLE_WOODS_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_APPLE_WOODS, /* EoS mappa music 5 on every floor */
+};
+
 bool8 SkyStory_IsBeachCave(u8 dungeonId)
 {
     return dungeonId == DUNGEON_TINY_WOODS;
@@ -167,6 +173,11 @@ bool8 SkyStory_IsWaterfallCave(u8 dungeonId)
     return dungeonId == DUNGEON_SINISTER_WOODS;
 }
 
+bool8 SkyStory_IsAppleWoods(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_SILENT_CHASM;
+}
+
 bool8 SkyStory_IsMtBristlePeakRun(void)
 {
     return (s16)GetScriptVarValue(NULL, DUNGEON_ENTER) == SCRIPT_DUNGEON_3;
@@ -180,6 +191,8 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return SkyStory_IsMtBristlePeakRun() ? &sMtBristlePeak : &sMtBristle;
     if (SkyStory_IsWaterfallCave(dungeonId))
         return &sWaterfallCave;
+    if (SkyStory_IsAppleWoods(dungeonId))
+        return &sAppleWoods;
     return NULL;
 }
 

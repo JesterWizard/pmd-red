@@ -37,4 +37,6 @@
 #include "data/ornament/splash.h"
 #include "data/ornament/leaf.h"
 #include "data/ornament/geyser.h"
+/* Chapter 7's (documentation/Features/SkyChapter7.md). */
+#include "data/ornament/appletree.h"
 #endif

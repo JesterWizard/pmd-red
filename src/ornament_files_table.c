@@ -90,6 +90,8 @@ const File gOrnamentFiles[ORNAMENT_FILES_COUNT] = {
      * flag##p) are left out: only Red's team base places a flag object or
      * loads a flag palette. The EoS ground objects are added in name order. */
     { "applep", &gAxApple, },
+    { "appletreec", &gAppletreePal, },
+    { "appletreep", &gAxAppletree, },
     { "boardbackp", &gAxBoardback, },
     { "crumblingrockc", &gCrumblingrockPal, },
     { "crumblingrockp", &gAxCrumblingrock, },

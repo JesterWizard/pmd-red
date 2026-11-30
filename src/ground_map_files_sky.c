@@ -237,4 +237,10 @@ const u8 gFileES0201Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ES0201Am.bma.lz"
 const u8 gFileET0103A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ET0103A.bpl");
 const u8 gFileET0103Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ET0103Ac.bpc");
 const u8 gFileET0103Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ET0103Am.bma.lz");
+const u8 gFileED0511A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0511A.bpl");
+const u8 gFileED0511Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0511Ac.bpc");
+const u8 gFileED0511Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0511Am.bma.lz");
+const u8 gFileED0531A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0531A.bpl");
+const u8 gFileED0531Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0531Ac.bpc");
+const u8 gFileED0531Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0531Am.bma.lz");
 #endif /* SKY_STORY */

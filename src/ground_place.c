@@ -37,7 +37,11 @@ static const u8 *const sGroundPlaceNames[] = {
 #else
     [GROUND_PLACE_SINISTER_WOODS] =             _("Sinister Woods"),
 #endif
+#ifdef SKY_STORY
+    [GROUND_PLACE_SILENT_CHASM] =               _("Apple Woods"),
+#else
     [GROUND_PLACE_SILENT_CHASM] =               _("Silent Chasm"),
+#endif
     [GROUND_PLACE_MT_THUNDER] =                 _("Mt. Thunder"),
     [GROUND_PLACE_MT_THUNDER_MID] =             _("Mt. Thunder Mid"),
     [GROUND_PLACE_GREAT_CANYON] =               _("Great Canyon"),

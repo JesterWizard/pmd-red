@@ -907,5 +907,14 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_GUILD_CREW_ROOM_CH6] = &gGroundScript_gs185,
     [MAP_SKY_BEACH_CAVE_PIT_CH6] = &gGroundScript_gs185,
     [MAP_SKY_GUILD_CROSS_SECTION_CH6] = &gGroundScript_gs185,
+    /* chapter 7: one station file, gs186 (Red's Silent Chasm entrance slot) */
+    [MAP_SKY_APPLE_WOODS] = &gGroundScript_gs186,
+    [MAP_SKY_APPLE_WOODS_DEPTHS] = &gGroundScript_gs186,
+    [MAP_SKY_GUILD_B1F_CH7] = &gGroundScript_gs186,
+    [MAP_SKY_GUILD_B2F_CH7] = &gGroundScript_gs186,
+    [MAP_SKY_GUILD_CREW_ROOM_CH7] = &gGroundScript_gs186,
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH7] = &gGroundScript_gs186,
+    [MAP_SKY_GUILD_MESS_HALL_CH7] = &gGroundScript_gs186,
+    [MAP_SKY_GUILD_WIGGLYTUFF_NIGHT_CH7] = &gGroundScript_gs186,
 #endif
 };

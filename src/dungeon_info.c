@@ -2402,6 +2402,9 @@ bool8 IsStairDirectionUp(u8 dungeon)
     /* Beach Cave and Waterfall Cave go down (B1F, B2F, ...). */
     if (SkyStory_IsBeachCave(dungeon) || SkyStory_IsWaterfallCave(dungeon))
         return FALSE;
+    /* Apple Woods (Red's Silent Chasm, which goes down) goes up (1F, 2F, ...). */
+    if (SkyStory_IsAppleWoods(dungeon))
+        return TRUE;
 #endif
     return gDungeons[dungeon].stairDirectionUp;
 }

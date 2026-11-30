@@ -1440,9 +1440,21 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_FIRST[] = { /* 0x8122eb8
   LABEL(33),
     EXECUTE_MAP_VAR(GROUND_ENTER),
   LABEL(6), /* = 0x06 */
+    /* Explorers of Sky chapter 7 (src/data/ground/sky/sky_ch7_events.h): (8, 0),
+     * chapter 6's last day, is EoS's EVENT_M07_01_02 (dinner with Team Skull,
+     * the night, the morning) unless its morning was saved; any other (8, x)
+     * is a map of the free roam. */
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 0, /* to label */ 34),
+    EXECUTE_MAP_VAR(GROUND_ENTER),
+  LABEL(34),
+    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, /* to label */ 35),
+    JUMP_SCRIPT(SKY_CH7_EVENING_EVENT),
+  LABEL(35),
+    EXECUTE_MAP_VAR(GROUND_ENTER),
   LABEL(7), /* = 0x07 */
   LABEL(8), /* = 0x08 */
-    /* (8, 0) and on: EoS's chapter 7, the demo's end */
+    /* (9, 0) and on: EoS's chapter 8 (its card: "The Guild's Big
+     * Expedition"), the demo's end */
     JUMP_SCRIPT(SKY_DEMO_END_EVENT),
 #else
 #line 1384
@@ -1981,6 +1993,7 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L002[] = { /* 0x8125270
 #include "sky/sky_ch4_events.h"
 #include "sky/sky_ch5_events.h"
 #include "sky/sky_ch6_events.h"
+#include "sky/sky_ch7_events.h"
 
 static const struct ScriptCommand s_script_EVENT_M01E01A_L003[] = {
     DEBUGINFO_O(1881),
@@ -4388,6 +4401,28 @@ static const struct ScriptCommand s_script_GETOUT_M01E03A[] = { /* 0x812ae04 */
 #endif
 #line 4134
 
+#ifdef SKY_STORY
+/* Chapter 7: Apple Woods (Red's Silent Chasm, DUNGEON_ENTER 6) at scenario
+ * (8, 1)-(8, 2): cleared -> SKY_APPLE_WOODS_CLEARED_EVENT, fainted or left
+ * early -> SKY_APPLE_WOODS_FAINTED_EVENT (sky_ch7_events.h); else (a job's
+ * dungeon, or Apple Woods again later) the day ends. */
+static const struct ScriptCommand s_script_GETOUT_M01E04A[] = {
+    DEBUGINFO_O(4108),
+    CJUMP_VAR(DUNGEON_ENTER),
+    COND_EQUAL(6, /* to label */ 0),
+    JUMP_LABEL(2),
+  LABEL(0),
+    JUMPIF_SCENE_LT(SCENARIO_MAIN, 8, 1, /* to label */ 2),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 8, 2, /* to label */ 2),
+    JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 1),
+    JUMP_SCRIPT(SKY_APPLE_WOODS_FAINTED_EVENT),
+  LABEL(1),
+    JUMP_SCRIPT(SKY_APPLE_WOODS_CLEARED_EVENT),
+  LABEL(2),
+    JUMP_SCRIPT(SKY_DAY_END_EVENT),
+};
+#else
+#line 4135
 static const struct ScriptCommand s_script_GETOUT_M01E04A[] = { /* 0x812b0d4 */
     DEBUGINFO_O(4108),
     CJUMP_VAR(DUNGEON_ENTER),
@@ -4411,6 +4446,8 @@ static const struct ScriptCommand s_script_GETOUT_M01E04A[] = { /* 0x812b0d4 */
   LABEL(2), /* = 0x02 */
     JUMP_SCRIPT(EVENT_DIVIDE),
 };
+#endif
+#line 4158
 
 static const struct ScriptCommand s_script_GETOUT_M01E04B[] = { /* 0x812b224 */
     DEBUGINFO_O(4132),
@@ -5814,6 +5851,17 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E06A_L003] =           { EVENT_M01E06A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E06A_L003"),           s_script_EVENT_M01E06A_L003           },
 #endif
 #line 5477
+#ifdef SKY_STORY
+    /* Explorers of Sky chapter 7 (include/sky_story.h, src/data/ground/sky/sky_ch7_events.h) */
+    [EVENT_M01E07A_L001] =           { EVENT_M01E07A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L001"),           s_script_SKY_CH7_EVENING              },
+    [EVENT_M01E07A_L002] =           { EVENT_M01E07A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L002"),           s_script_SKY_CH7_ADDRESS              },
+    [EVENT_M01E07A_L003] =           { EVENT_M01E07A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L003"),           s_script_SKY_APPLE_WOODS_ENTER        },
+    [EVENT_M01E07A_L004] =           { EVENT_M01E07A_L004,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L004"),           s_script_SKY_APPLE_WOODS_CLEARED      },
+    [EVENT_M01E07A_L005] =           { EVENT_M01E07A_L005,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L005"),           s_script_SKY_APPLE_WOODS_FAINTED      },
+    [EVENT_M01E07A_T001] =           { EVENT_M01E07A_T001,           SCRIPT_TYPE_10, _("EVENT_M01E07A_T001"),           s_script_SKY_CH7_START                },
+    [EVENT_M01E07A_T002] =           { EVENT_M01E07A_T002,           SCRIPT_TYPE_10, _("EVENT_M01E07A_T002"),           s_script_SKY_APPLE_WOODS_DEBUG        },
+#else
+#line 5477
     [EVENT_M01E07A_L001] =           { EVENT_M01E07A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L001"),           s_script_EVENT_M01E07A_L001           },
     [EVENT_M01E07A_L002] =           { EVENT_M01E07A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L002"),           s_script_EVENT_M01E07A_L002           },
     [EVENT_M01E07A_L003] =           { EVENT_M01E07A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L003"),           s_script_EVENT_M01E07A_L003           },
@@ -5821,7 +5869,15 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E07A_L005] =           { EVENT_M01E07A_L005,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L005"),           s_script_EVENT_M01E07A_L005           },
     [EVENT_M01E07A_T001] =           { EVENT_M01E07A_T001,           SCRIPT_TYPE_10, _("EVENT_M01E07A_T001"),           s_script_EVENT_M01E07A_T001           },
     [EVENT_M01E07A_T002] =           { EVENT_M01E07A_T002,           SCRIPT_TYPE_10, _("EVENT_M01E07A_T002"),           s_script_EVENT_M01E07A_T002           },
+#endif
+#line 5484
+#ifdef SKY_STORY
+    [EVENT_M01E07B_L001] =           { EVENT_M01E07B_L001,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L001"),           s_script_SKY_CH7_RETURN               },
+#else
+#line 5484
     [EVENT_M01E07B_L001] =           { EVENT_M01E07B_L001,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L001"),           s_script_EVENT_M01E07B_L001           },
+#endif
+#line 5485
     [EVENT_M01E07B_L002] =           { EVENT_M01E07B_L002,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L002"),           s_script_EVENT_M01E07B_L002           },
     [EVENT_M01E07B_L003] =           { EVENT_M01E07B_L003,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L003"),           s_script_EVENT_M01E07B_L003           },
     [EVENT_M01E07B_L004] =           { EVENT_M01E07B_L004,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L004"),           s_script_EVENT_M01E07B_L004           },

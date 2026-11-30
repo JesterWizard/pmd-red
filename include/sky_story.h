@@ -44,6 +44,8 @@
 #define SKY_OBJ_SPLASH          86 /* EoS GROUND/d04p11a1.wan: the splash at the waterfall */
 #define SKY_OBJ_LEAF            87 /* EoS GROUND/v05p02a1.wan: the vision's leaf */
 #define SKY_OBJ_GEYSER          88 /* EoS GROUND/v05p03a1.wan: the geyser under the Hot Spring */
+/* chapter 7 (documentation/Features/SkyChapter7.md) */
+#define SKY_OBJ_APPLE_TREE      89 /* EoS GROUND/d05p31a1.wan: the Perfect Apple tree's crown */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -146,6 +148,9 @@ bool8 SkyStory_IsMtBristlePeakRun(void);
 /* Chapter 5: Sinister Woods plays Waterfall Cave (EoS dungeon 6, eight
  * floors; documentation/Features/SkyChapter5.md, "The dungeon"). */
 bool8 SkyStory_IsWaterfallCave(u8 dungeonId);
+/* Chapter 7: Silent Chasm plays Apple Woods (EoS dungeon 7, twelve floors;
+ * documentation/Features/SkyChapter7.md, "The dungeon"). */
+bool8 SkyStory_IsAppleWoods(u8 dungeonId);
 /* GetDungeonFloorCount for a dungeon that plays an EoS dungeon (floors + 1),
  * 0 for any other. */
 s32 SkyStory_GetEosFloorCount(u8 dungeonId);
@@ -175,6 +180,9 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 /* Waterfall Cave draws EoS tileset 4 on Red's tileset id 0x09 (Rock
  * camouflage, Nature Power: Rock Slide, water terrain, as EoS's tileset 4). */
 #define SKY_WATERFALL_CAVE_TILESET 0x09
+/* Apple Woods draws EoS tileset 5 on Red's tileset id 0x1D (Grass
+ * camouflage, Nature Power: Razor Leaf, no water). */
+#define SKY_APPLE_WOODS_TILESET 0x1D
 void SkyStory_LoadDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, u16 (*cel)[9], u8 *cex);
 void SkyStory_LoadGroundDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, void *tiles, void *cel, u8 *cex);
 bool8 SkyStory_IsSkyTilesetFile(const struct OpenedFile *file);
@@ -232,6 +240,7 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_EARTHQUAKE3                 83 /* EoS BGM_EARTHQUAKE3 (bgm0105) */
 #define MUS_SKY_I_SAW_SOMETHING_AGAIN       954 /* EoS BGM_I_SAW_SOMETHING_AGAIN (the Sky Jukebox's) */
 #define MUS_SKY_WATERFALL_CAVE              955 /* EoS BGM_WATERFALL_CAVE (bgm 24; the Sky Jukebox's) */
+#define MUS_SKY_APPLE_WOODS                 960 /* EoS BGM_APPLE_WOODS (dungeon music 5; the Sky Jukebox's) */
 /* Sky Jukebox range (src/data/sky_jukebox_data.h, SKY_JUKEBOX_FIRST_SONG):
  * chapter 2's songs play the jukebox's conversion. */
 #define MUS_SKY_WIGGLYTUFFS_GUILD           940 /* EoS BGM_WIGGLYTUFFS_GUILD (bgm 7) */
@@ -304,6 +313,12 @@ extern u8 gSkyBossExp;
 #define SE_SKY_MINIGAME_NG                  565 /* SE_NUM_EVENT_MINIGAME_NG (0x2311): a wrong one */
 /* chapter 6's scene SEs (SkyChapter6.md) */
 #define SE_SKY_SKUNTANK_GAS                 566 /* EoS se 0x1A05: Skuntank's gas */
+/* chapter 7's scene SEs (SkyChapter7.md) */
+#define SE_SKY_TREE_SHAKE                   567 /* SE_NUM_EVENT_MAIN07_TREE_01_L (0x1A06), loops */
+#define SE_SKY_TREE_THUD                    568 /* SE_NUM_EVENT_MAIN07_TREE_02 (0x1A07) */
+#define SE_SKY_APPLES_TUMBLE                569 /* SE_NUM_EVENT_MAIN07_SEKAIICHI_L (0x1A08): the Perfect Apples tumble, loops */
+#define SE_SKY_WIGGLYTUFF_WAIL              570 /* SE_NUM_EVENT_MAIN07_GOUKUU (0x1A09) */
+#define SE_SKY_GAS_COMBO                    571 /* SE_NUM_EVENT_MAIN10_GUS_L (0x1B01): the noxious gas combo, loops */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
@@ -628,6 +643,30 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH6_START                    EVENT_M01E06A_L002
 #define SKY_CH6_SENTRY_START             EVENT_M01E06A_L003
 
+/* Chapter 7 (EoS's M07 scripts, documentation/Features/SkyChapter7.md) runs
+ * in Red's chapter 8 slots (EVENT_M01E07A_*, not reached in the sky build),
+ * src/data/ground/sky/sky_ch7_events.h:
+ *   SKY_CH7_EVENING_EVENT: (8, 0), after chapter 6's last day (EoS
+ *     EVENT_M07_01_02: dinner with Team Skull, the night, the morning);
+ *   SKY_CH7_ADDRESS_EVENT: leaving the crew room on an (8, x) morning (EoS
+ *     EVENT_M07_03, _14, _13, HA_CHO_DO by the day);
+ *   SKY_APPLE_WOODS_ENTER_EVENT: the crossroads' "Apple Woods" (EoS
+ *     EVENT_M07_04 / _06);
+ *   SKY_APPLE_WOODS_CLEARED_EVENT / _FAINTED_EVENT: after Apple Woods at
+ *     (8, 1)-(8, 2) (EoS EVENT_M07_07_12 / EVENT_M07_05; GETOUT_M01E04A);
+ *   SKY_CH7_START / SKY_APPLE_WOODS_DEBUG_EVENT: make DEBUG_BOOT_EVENT=...
+ *     ((8, 0) / into the dungeon at (8, 2)). */
+#define SKY_CH7_EVENING_EVENT            EVENT_M01E07A_L001
+#define SKY_CH7_ADDRESS_EVENT            EVENT_M01E07A_L002
+#define SKY_APPLE_WOODS_ENTER_EVENT      EVENT_M01E07A_L003
+#define SKY_APPLE_WOODS_CLEARED_EVENT    EVENT_M01E07A_L004
+#define SKY_APPLE_WOODS_FAINTED_EVENT    EVENT_M01E07A_L005
+#define SKY_CH7_START                    EVENT_M01E07A_T001
+#define SKY_APPLE_WOODS_DEBUG_EVENT      EVENT_M01E07A_T002
+/* SKY_CH7_RETURN_EVENT: EVENT_M07_07_12 after m07a0701's save (Continue goes
+ * on there: SKY_CH7_FLAG_RETURN). */
+#define SKY_CH7_RETURN_EVENT             EVENT_M01E07B_L001
+
 /* src/pelipper_board.c: a day passed; the boards roll new jobs when next opened. */
 void SkyBoards_NewDay(void);
 /* What Beach Cave's and Drenched Bluff's exits run outside their own
@@ -672,6 +711,12 @@ void SkyBoards_NewDay(void);
 /* Chapter 6: bit 14, the first (7, 2) morning played EoS EVENT_M06_03: the
  * next one plays EVENT_M06_04 (sentry duty). */
 #define SKY_CH6_FLAG_JOBS          14
+/* Chapter 7: bit 11 (EoS's): the first of the two days at (8, 7) passed. */
+#define SKY_CH7_FLAG_DAY           11
+/* Bit 8 (EoS's) at (8, 3): m07a0701's compulsory save was made; Continue goes
+ * on with the return to the guild (SKY_CH7_RETURN_EVENT). Chapter 5 uses the
+ * same bit at (6, 6) (SKY_CH5_FLAG_NIGHT). */
+#define SKY_CH7_FLAG_RETURN        8
 bool8 SkyStory_SaveGame(void);
 void SkyStory_DemoToTitle(void);
 void SkyBubbles_DrawCutaway(void);
