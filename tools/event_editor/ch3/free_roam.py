@@ -656,7 +656,7 @@ def add_station_sets(rom, m):
             y = a.pos.y_relative + a.pos.y_offset / 2 + STATION_Y
             f = FACING.get(a.pos.direction.name if a.pos.direction else "Down", "SOUTH")
             src = (m["level"], f"{sfile}{a.script_id:02d}") if a.script_id > 0 else None
-            npcs.append((nm, x, y, f, src))
+            npcs.append((nm, int(x) if x == int(x) else x, int(y) if y == int(y) else y, f, src))
         if npcs:
             sets[setname] = dict(npcs=npcs)
 

@@ -591,9 +591,9 @@ script g1_talk_um0312   # EoS G01P04A um0312 (NPC_PERAPPU)
 end
 
 actors g1_s5_lives
-    actor kind=SKY_LIVES_DIGLETT facing=WEST x=32.0 y=37.5 script=ch3_stand script2=g1_talk_um0310   # EoS NPC_DIGUDA
-    actor kind=SKY_LIVES_LOUDRED facing=EAST x=28.0 y=37.5 script=ch3_stand script2=g1_talk_um0311   # EoS NPC_DOGOOMU
-    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57.0 y=27.5 script=ch3_stand script2=g1_talk_um0312   # EoS NPC_PERAPPU
+    actor kind=SKY_LIVES_DIGLETT facing=WEST x=32 y=37.5 script=ch3_stand script2=g1_talk_um0310   # EoS NPC_DIGUDA
+    actor kind=SKY_LIVES_LOUDRED facing=EAST x=28 y=37.5 script=ch3_stand script2=g1_talk_um0311   # EoS NPC_DOGOOMU
+    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=ch3_stand script2=g1_talk_um0312   # EoS NPC_PERAPPU
 end
 
 script g1_talk_um0401   # EoS G01P04A um0401 (NPC_DOGOOMU)
@@ -728,9 +728,9 @@ script g1_talk_um0403   # EoS G01P04A um0403 (NPC_PERAPPU)
 end
 
 actors g1_s6_lives
-    actor kind=SKY_LIVES_LOUDRED facing=EAST x=29.0 y=37.5 script=ch3_stand script2=g1_talk_um0401   # EoS NPC_DOGOOMU
-    actor kind=SKY_LIVES_DIGLETT facing=WEST x=33.0 y=37.5 script=ch3_stand script2=g1_talk_um0402   # EoS NPC_DIGUDA
-    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57.0 y=27.5 script=ch3_stand script2=g1_talk_um0403   # EoS NPC_PERAPPU
+    actor kind=SKY_LIVES_LOUDRED facing=EAST x=29 y=37.5 script=ch3_stand script2=g1_talk_um0401   # EoS NPC_DOGOOMU
+    actor kind=SKY_LIVES_DIGLETT facing=WEST x=33 y=37.5 script=ch3_stand script2=g1_talk_um0402   # EoS NPC_DIGUDA
+    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=ch3_stand script2=g1_talk_um0403   # EoS NPC_PERAPPU
 end
 
 actors g1_s10_lives
@@ -1721,13 +1721,13 @@ script g2_talk_um0322   # EoS G01P03A um0322 (NPC_BIPPA)
 end
 
 actors g2_s4_lives
-    actor kind=SKY_LIVES_SUNFLORA facing=NORTH x=39.0 y=34.5 script=ch3_stand script2=g2_talk_um0315   # EoS NPC_KIMAWARI
-    actor kind=SKY_LIVES_SWELLOW facing=WEST x=33.0 y=29.5 script=ch3_stand script2=g2_talk_um0317   # EoS NPC_OOSUBAME
-    actor kind=SKY_LIVES_WURMPLE facing=EAST x=29.0 y=29.5 script=ch3_stand script2=g2_talk_um0318   # EoS NPC_KEMUSSO
-    actor kind=SKY_LIVES_POOCHYENA facing=NORTH x=56.0 y=29.5 script=ch3_stand script2=g2_talk_um0319   # EoS NPC_POCHIENA_A
-    actor kind=SKY_LIVES_POOCHYENA facing=NORTHEAST x=51.0 y=29.5 script=ch3_stand script2=g2_talk_um0320   # EoS NPC_POCHIENA_B
-    actor kind=SKY_LIVES_POOCHYENA facing=NORTHWEST x=60.0 y=29.5 script=ch3_stand script2=g2_talk_um0321   # EoS NPC_POCHIENA_C
-    actor kind=SKY_LIVES_BIDOOF facing=SOUTH x=50.0 y=34.5 script=ch3_stand script2=g2_talk_um0322   # EoS NPC_BIPPA
+    actor kind=SKY_LIVES_SUNFLORA facing=NORTH x=39 y=34.5 script=ch3_stand script2=g2_talk_um0315   # EoS NPC_KIMAWARI
+    actor kind=SKY_LIVES_SWELLOW facing=WEST x=33 y=29.5 script=ch3_stand script2=g2_talk_um0317   # EoS NPC_OOSUBAME
+    actor kind=SKY_LIVES_WURMPLE facing=EAST x=29 y=29.5 script=ch3_stand script2=g2_talk_um0318   # EoS NPC_KEMUSSO
+    actor kind=SKY_LIVES_POOCHYENA facing=NORTH x=56 y=29.5 script=ch3_stand script2=g2_talk_um0319   # EoS NPC_POCHIENA_A
+    actor kind=SKY_LIVES_POOCHYENA facing=NORTHEAST x=51 y=29.5 script=ch3_stand script2=g2_talk_um0320   # EoS NPC_POCHIENA_B
+    actor kind=SKY_LIVES_POOCHYENA facing=NORTHWEST x=60 y=29.5 script=ch3_stand script2=g2_talk_um0321   # EoS NPC_POCHIENA_C
+    actor kind=SKY_LIVES_BIDOOF facing=SOUTH x=50 y=34.5 script=ch3_stand script2=g2_talk_um0322   # EoS NPC_BIPPA
 end
 
 script g2_talk_um0401   # EoS G01P03A um0401 (NPC_HEIGANI)
@@ -1979,12 +1979,12 @@ script g2_talk_um0406   # EoS G01P03A um0406 (NPC_POCHIENA_C)
 end
 
 actors g2_s5_lives
-    actor kind=SKY_LIVES_CORPHISH facing=NORTH x=34.0 y=26.5 script=ch3_stand script2=g2_talk_um0401   # EoS NPC_HEIGANI
-    actor kind=SKY_LIVES_SHUPPET facing=EAST x=38.0 y=35.5 script=ch3_stand script2=g2_talk_um0402   # EoS NPC_KAGEBOUZU
-    actor kind=SKY_LIVES_MURKROW facing=WEST x=42.0 y=35.5 script=ch3_stand script2=g2_talk_um0403   # EoS NPC_YAMIKARASU
-    actor kind=SKY_LIVES_POOCHYENA facing=NORTHEAST x=51.0 y=29.5 script=ch3_stand script2=g2_talk_um0404   # EoS NPC_POCHIENA_A
-    actor kind=SKY_LIVES_POOCHYENA facing=NORTH x=55.0 y=29.5 script=ch3_stand script2=g2_talk_um0405   # EoS NPC_POCHIENA_B
-    actor kind=SKY_LIVES_POOCHYENA facing=NORTHWEST x=59.0 y=29.5 script=ch3_stand script2=g2_talk_um0406   # EoS NPC_POCHIENA_C
+    actor kind=SKY_LIVES_CORPHISH facing=NORTH x=34 y=26.5 script=ch3_stand script2=g2_talk_um0401   # EoS NPC_HEIGANI
+    actor kind=SKY_LIVES_SHUPPET facing=EAST x=38 y=35.5 script=ch3_stand script2=g2_talk_um0402   # EoS NPC_KAGEBOUZU
+    actor kind=SKY_LIVES_MURKROW facing=WEST x=42 y=35.5 script=ch3_stand script2=g2_talk_um0403   # EoS NPC_YAMIKARASU
+    actor kind=SKY_LIVES_POOCHYENA facing=NORTHEAST x=51 y=29.5 script=ch3_stand script2=g2_talk_um0404   # EoS NPC_POCHIENA_A
+    actor kind=SKY_LIVES_POOCHYENA facing=NORTH x=55 y=29.5 script=ch3_stand script2=g2_talk_um0405   # EoS NPC_POCHIENA_B
+    actor kind=SKY_LIVES_POOCHYENA facing=NORTHWEST x=59 y=29.5 script=ch3_stand script2=g2_talk_um0406   # EoS NPC_POCHIENA_C
 end
 
 actors g2_s10_lives
@@ -2404,8 +2404,8 @@ script g5_talk_um0305   # EoS P01P01A um0305 (NPC_PATCHIIRU)
 end
 
 actors g5_s3_lives
-    actor kind=SKY_LIVES_CORPHISH facing=SOUTH x=32.0 y=20.5 script=ch3_stand script2=g5_talk_um0303   # EoS NPC_HEIGANI
-    actor kind=SKY_LIVES_SPINDA facing=NORTH x=20.0 y=31.5 script=ch3_stand script2=g5_talk_um0305   # EoS NPC_PATCHIIRU
+    actor kind=SKY_LIVES_CORPHISH facing=SOUTH x=32 y=20.5 script=ch3_stand script2=g5_talk_um0303   # EoS NPC_HEIGANI
+    actor kind=SKY_LIVES_SPINDA facing=NORTH x=20 y=31.5 script=ch3_stand script2=g5_talk_um0305   # EoS NPC_PATCHIIRU
 end
 
 script g5_talk_um0401   # EoS P01P01A um0401 (NPC_BIPPA)
@@ -2526,7 +2526,7 @@ end
 
 script g5_talk_um0403   # EoS P01P01A um0403 (NPC_SOONANO)
     DEBUGINFO
-    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_NPC_SOONANO
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_WYNAUT
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
@@ -2548,7 +2548,7 @@ script g5_talk_um0403   # EoS P01P01A um0403 (NPC_SOONANO)
     # TODO eos: supervision_ExecuteCommon(CORO_EVENT_S30_05);
     JUMP_SCRIPT END_TALK
   LABEL 901   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
-    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_SOONANSU   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_WOBBUFFET   # the text names it
     SELECT_ANIMATION 2
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Right here, right?"
@@ -2562,7 +2562,7 @@ end
 
 script g5_talk_um0404   # EoS P01P01A um0404 (NPC_SOONANSU)
     DEBUGINFO
-    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_NPC_SOONANSU
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_WOBBUFFET
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
@@ -2584,7 +2584,7 @@ script g5_talk_um0404   # EoS P01P01A um0404 (NPC_SOONANSU)
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
   LABEL 901   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
-    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_SOONANO   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_WYNAUT   # the text names it
     SELECT_ANIMATION 2
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=TALK_B emotion=NORMAL
     MSG_NPC who=TALK_B text=" Right here, right?"
@@ -2601,10 +2601,10 @@ script g5_talk_um0404   # EoS P01P01A um0404 (NPC_SOONANSU)
 end
 
 actors g5_s4_lives
-    actor kind=SKY_LIVES_BIDOOF facing=EAST x=33.0 y=23.5 script=ch3_stand script2=g5_talk_um0401   # EoS NPC_BIPPA
-    actor kind=SKY_LIVES_SUNFLORA facing=SOUTH x=33.0 y=20.5 script=ch3_stand script2=g5_talk_um0402   # EoS NPC_KIMAWARI
-    actor kind=SKY_LIVES_NPC_SOONANO facing=NORTH x=20.0 y=31.5 script=ch3_stand script2=g5_talk_um0403   # EoS NPC_SOONANO
-    actor kind=SKY_LIVES_NPC_SOONANSU facing=NORTH x=18.0 y=31.5 script=ch3_stand script2=g5_talk_um0404   # EoS NPC_SOONANSU
+    actor kind=SKY_LIVES_BIDOOF facing=EAST x=33 y=23.5 script=ch3_stand script2=g5_talk_um0401   # EoS NPC_BIPPA
+    actor kind=SKY_LIVES_SUNFLORA facing=SOUTH x=33 y=20.5 script=ch3_stand script2=g5_talk_um0402   # EoS NPC_KIMAWARI
+    actor kind=SKY_LIVES_WYNAUT facing=NORTH x=20 y=31.5 script=ch3_stand script2=g5_talk_um0403   # EoS NPC_SOONANO
+    actor kind=SKY_LIVES_WOBBUFFET facing=NORTH x=18 y=31.5 script=ch3_stand script2=g5_talk_um0404   # EoS NPC_SOONANSU
 end
 
 actors g5_s10_lives
@@ -3559,8 +3559,8 @@ script g8_talk_um0321   # EoS T01P01A um0321 (NPC_HIMEGUMA)
 end
 
 actors g8_s6_lives
-    actor kind=SKY_LIVES_URSARING facing=EAST x=43.0 y=19.5 script=ch3_stand script2=g8_talk_um0320   # EoS NPC_RINGUMA
-    actor kind=SKY_LIVES_TEDDIURSA facing=WEST x=47.0 y=19.5 script=ch3_stand script2=g8_talk_um0321   # EoS NPC_HIMEGUMA
+    actor kind=SKY_LIVES_URSARING facing=EAST x=43 y=19.5 script=ch3_stand script2=g8_talk_um0320   # EoS NPC_RINGUMA
+    actor kind=SKY_LIVES_TEDDIURSA facing=WEST x=47 y=19.5 script=ch3_stand script2=g8_talk_um0321   # EoS NPC_HIMEGUMA
 end
 
 script g8_talk_um0401   # EoS T01P01A um0401 (NPC_MARIRU)
@@ -3783,10 +3783,10 @@ script g8_talk_um0404   # EoS T01P01A um0404 (NPC_KEMUSSO)
 end
 
 actors g8_s7_lives
-    actor kind=SKY_LIVES_MARILL facing=EAST x=44.0 y=19.5 script=ch3_stand script2=g8_talk_um0401   # EoS NPC_MARIRU
-    actor kind=SKY_LIVES_AZURILL facing=WEST x=48.0 y=19.5 script=ch3_stand script2=g8_talk_um0402   # EoS NPC_RURIRI
-    actor kind=SKY_LIVES_SWELLOW facing=WEST x=34.0 y=28.5 script=ch3_stand script2=g8_talk_um0403   # EoS NPC_OOSUBAME
-    actor kind=SKY_LIVES_WURMPLE facing=EAST x=30.0 y=28.5 script=ch3_stand script2=g8_talk_um0404   # EoS NPC_KEMUSSO
+    actor kind=SKY_LIVES_MARILL facing=EAST x=44 y=19.5 script=ch3_stand script2=g8_talk_um0401   # EoS NPC_MARIRU
+    actor kind=SKY_LIVES_AZURILL facing=WEST x=48 y=19.5 script=ch3_stand script2=g8_talk_um0402   # EoS NPC_RURIRI
+    actor kind=SKY_LIVES_SWELLOW facing=WEST x=34 y=28.5 script=ch3_stand script2=g8_talk_um0403   # EoS NPC_OOSUBAME
+    actor kind=SKY_LIVES_WURMPLE facing=EAST x=30 y=28.5 script=ch3_stand script2=g8_talk_um0404   # EoS NPC_KEMUSSO
 end
 
 actors g8_s10_lives
@@ -4467,10 +4467,10 @@ script g9_talk_um0313   # EoS T01P02A um0313 (NPC_REDIBA)
 end
 
 actors g9_s6_lives
-    actor kind=SKY_LIVES_VIGOROTH facing=EAST x=23.0 y=28.5 script=ch3_stand script2=g9_talk_um0309   # EoS NPC_YARUKIMONO
-    actor kind=SKY_LIVES_TOGEPI facing=SOUTH x=47.0 y=30.5 script=ch3_stand script2=g9_talk_um0311   # EoS NPC_TOGEPII
-    actor kind=SKY_LIVES_POLITOED facing=NORTHWEST x=49.0 y=33.5 script=ch3_stand script2=g9_talk_um0312   # EoS NPC_NYOROTONO
-    actor kind=SKY_LIVES_LEDYBA facing=NORTHEAST x=44.0 y=33.5 script=ch3_stand script2=g9_talk_um0313   # EoS NPC_REDIBA
+    actor kind=SKY_LIVES_VIGOROTH facing=EAST x=23 y=28.5 script=ch3_stand script2=g9_talk_um0309   # EoS NPC_YARUKIMONO
+    actor kind=SKY_LIVES_TOGEPI facing=SOUTH x=47 y=30.5 script=ch3_stand script2=g9_talk_um0311   # EoS NPC_TOGEPII
+    actor kind=SKY_LIVES_POLITOED facing=NORTHWEST x=49 y=33.5 script=ch3_stand script2=g9_talk_um0312   # EoS NPC_NYOROTONO
+    actor kind=SKY_LIVES_LEDYBA facing=NORTHEAST x=44 y=33.5 script=ch3_stand script2=g9_talk_um0313   # EoS NPC_REDIBA
 end
 
 script g9_talk_um0401   # EoS T01P02A um0401 (NPC_YARUKIMONO)
@@ -4510,7 +4510,7 @@ end
 
 script g9_talk_um0403   # EoS T01P02A um0403 (NPC_MANYUURA)
     DEBUGINFO
-    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_NPC_MANYUURA
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_WEAVILE
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
@@ -4551,7 +4551,7 @@ end
 
 script g9_talk_um0404   # EoS T01P02A um0404 (NPC_AABOKKU)
     DEBUGINFO
-    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_NPC_AABOKKU
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_ARBOK
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
@@ -4579,7 +4579,7 @@ end
 
 script g9_talk_um0405   # EoS T01P02A um0405 (NPC_DORAPION)
     DEBUGINFO
-    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_NPC_DORAPION
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_DRAPION
     WAIT 1
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 900
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 900
@@ -4607,10 +4607,10 @@ script g9_talk_um0405   # EoS T01P02A um0405 (NPC_DORAPION)
 end
 
 actors g9_s7_lives
-    actor kind=SKY_LIVES_VIGOROTH facing=WEST x=24.0 y=29.5 script=ch3_stand script2=g9_talk_um0401   # EoS NPC_YARUKIMONO
-    actor kind=SKY_LIVES_NPC_MANYUURA facing=NORTH x=39.0 y=35.5 script=ch3_stand script2=g9_talk_um0403   # EoS NPC_MANYUURA
-    actor kind=SKY_LIVES_NPC_AABOKKU facing=SOUTHEAST x=36.0 y=31.5 script=ch3_stand script2=g9_talk_um0404   # EoS NPC_AABOKKU
-    actor kind=SKY_LIVES_NPC_DORAPION facing=SOUTHWEST x=42.0 y=31.5 script=ch3_stand script2=g9_talk_um0405   # EoS NPC_DORAPION
+    actor kind=SKY_LIVES_VIGOROTH facing=WEST x=24 y=29.5 script=ch3_stand script2=g9_talk_um0401   # EoS NPC_YARUKIMONO
+    actor kind=SKY_LIVES_WEAVILE facing=NORTH x=39 y=35.5 script=ch3_stand script2=g9_talk_um0403   # EoS NPC_MANYUURA
+    actor kind=SKY_LIVES_ARBOK facing=SOUTHEAST x=36 y=31.5 script=ch3_stand script2=g9_talk_um0404   # EoS NPC_AABOKKU
+    actor kind=SKY_LIVES_DRAPION facing=SOUTHWEST x=42 y=31.5 script=ch3_stand script2=g9_talk_um0405   # EoS NPC_DORAPION
 end
 
 actors g9_s10_lives
@@ -4825,7 +4825,7 @@ script g10_talk_um0303   # EoS G01P05A um0303 (NPC_PUKURIN)
 end
 
 actors g10_s4_lives
-    actor kind=SKY_LIVES_WIGGLYTUFF facing=SOUTH x=26.0 y=24.5 script=ch3_stand script2=g10_talk_um0303   # EoS NPC_PUKURIN
+    actor kind=SKY_LIVES_WIGGLYTUFF facing=SOUTH x=26 y=24.5 script=ch3_stand script2=g10_talk_um0303   # EoS NPC_PUKURIN
 end
 
 script g10_talk_um0401   # EoS G01P05A um0401 (NPC_PUKURIN)
@@ -4868,7 +4868,7 @@ script g10_talk_um0401   # EoS G01P05A um0401 (NPC_PUKURIN)
 end
 
 actors g10_s5_lives
-    actor kind=SKY_LIVES_WIGGLYTUFF facing=SOUTH x=26.0 y=24.5 script=ch3_stand script2=g10_talk_um0401   # EoS NPC_PUKURIN
+    actor kind=SKY_LIVES_WIGGLYTUFF facing=SOUTH x=26 y=24.5 script=ch3_stand script2=g10_talk_um0401   # EoS NPC_PUKURIN
 end
 
 actors g10_s10_lives
@@ -5096,7 +5096,7 @@ script g11_talk_um0303   # EoS G01P06A um0303 (NPC_CHIRIIN)
 end
 
 actors g11_s4_lives
-    actor kind=SKY_LIVES_CHIMECHO facing=SOUTH x=44.0 y=25.5 script=ch3_stand script2=g11_talk_um0303   # EoS NPC_CHIRIIN
+    actor kind=SKY_LIVES_CHIMECHO facing=SOUTH x=44 y=25.5 script=ch3_stand script2=g11_talk_um0303   # EoS NPC_CHIRIIN
 end
 
 script g11_talk_um0401   # EoS G01P06A um0401 (NPC_CHIRIIN)
@@ -5149,7 +5149,7 @@ script g11_talk_um0401   # EoS G01P06A um0401 (NPC_CHIRIIN)
 end
 
 actors g11_s5_lives
-    actor kind=SKY_LIVES_CHIMECHO facing=SOUTH x=44.0 y=25.5 script=ch3_stand script2=g11_talk_um0401   # EoS NPC_CHIRIIN
+    actor kind=SKY_LIVES_CHIMECHO facing=SOUTH x=44 y=25.5 script=ch3_stand script2=g11_talk_um0401   # EoS NPC_CHIRIIN
 end
 
 actors g11_s10_lives
