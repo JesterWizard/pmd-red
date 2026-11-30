@@ -27,6 +27,9 @@
  *                    0x02000000). Reads go through the bus like a CPU load:
  *                    avoid IO registers with read side effects.
  *                                                 -> "ok LEN\n" + LEN bytes
+ *   write ADDR HEX   write bytes (hex, e.g. 0a00ff) through the ARM9 bus:
+ *                    main RAM is 0x02000000 (to patch a loaded script)
+ *                                                 -> "ok LEN"
  *   fb               the last frame, top screen above bottom, as 256*384
  *                    RGB bytes.                   -> "ok 294912\n" + bytes
  *   png PATH         write the last frame (both screens) as a PNG -> "ok"
@@ -419,6 +422,19 @@ int main(int argc, char** argv)
             Reply("ok %zu", buf.size());
             fwrite(buf.data(), 1, buf.size(), stdout);
             fflush(stdout);
+        } else if (!strcmp(cmd, "write")) {
+            size_t len = a2 ? strlen(a2) : 0;
+            if (!ParseNum(a1, n1) || len == 0 || len % 2) { Reply("err usage: write ADDR HEX"); continue; }
+            bool bad = false;
+            for (size_t i = 0; i < len / 2 && !bad; i++) {
+                char hx[3] = {a2[2 * i], a2[2 * i + 1], 0};
+                char* end;
+                unsigned long v = strtoul(hx, &end, 16);
+                if (*end) bad = true;
+                else nds->ARM9Write8((u32)(n1 + i), (u8)v);
+            }
+            if (bad) Reply("err bad hex");
+            else Reply("ok %zu", len / 2);
         } else if (!strcmp(cmd, "fb")) {
             FrameRGB(*nds, rgb);
             Reply("ok %zu", rgb.size());

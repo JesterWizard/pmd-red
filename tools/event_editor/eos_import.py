@@ -2936,6 +2936,9 @@ CHAPTER4_STATION = [
     ("G01P04A", "m04a0201", 0), ("G01P06B", "m04a0301", 0), ("G01P07C", "m04a0302", 0),
     # HA_MIHARIBAN (Loudred's sentry duty from (5, 5)): the results
     ("G01P04A", "c00a1701", 0),
+    # EVENT_HA_CHO with $SCENARIO_MAIN_BIT_FLAG[10]: Chatot's assignment for the day, after the
+    # morning address on the mornings of the days of jobs (from chapter 3's end, (4, 7) / (5, 5)+)
+    ("G01P04A", "c00a1501", 0),
 ]
 
 

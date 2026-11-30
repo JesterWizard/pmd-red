@@ -176,7 +176,16 @@ The agent recipe is `.claude/skills/port-chapter/SKILL.md`.
   .exps to grep.
 - `scripts/cloud/melonds/eos_boot_patch.py IN.nds OUT.nds --chapter N`: a copy
   of EoS whose New Game starts at chapter N's card (or `--scenario M S
-  --event EVENT_X`).
+  --event EVENT_X`; `--scenario M S --event EVENT_DIVIDE` replays what EoS
+  does on reaching that scenario).
+- New Game still runs the personality quiz. Pass it once:
+  `side_by_side.py --only eos --eos-tap 128,80 --eos-goto ...` (the bow wants
+  the stylus held about 420 frames; use the interpreter, touch does not
+  register under `--eos-jit`), then the partner's nickname by hand (START, A,
+  UP, A). Keep a savestate from just after it: by then `unionall.ssb` is in
+  RAM, so `scripts/cloud/melonds/eos_state_repatch.py OLD.nds NEW.nds STATE
+  OUT` moves that state to any other boot patch in RAM (seconds instead of
+  minutes). `melonds_rpc` has `write ADDR HEX` for such patches.
 - `scripts/cloud/compare/side_by_side.py -o DIR`: plays a scene in both games
   (from boot, a `--*-goto` pre-roll or `--*-state` savestates) and stops at each
   still moment (on the GBA: each dialogue box waiting for a key, from the
@@ -185,7 +194,8 @@ The agent recipe is `.claude/skills/port-chapter/SKILL.md`.
   each side's script, map and music changes), contact sheets `sheet_NN.png`
   (EoS top, EoS bottom at half size, GBA; 6 pairs each), full-size frames in
   `kf/` and `report.json`. `--save-states DIR` keeps the pre-roll point.
-  `--only gba` runs the GBA alone. EoS addresses (US): the ground script name
+  `--only gba` runs the GBA alone. `--input A:4,-:120,LEFT:90` holds keys on
+  both sides after the pre-roll (to walk out of a room). EoS addresses (US): the ground script name
   at `0x02115938`; the script variables from pmdsky-debug's `SCRIPT_VARS`
   (`0x0209D870`) and `SCRIPT_VARS_VALUES` (`0x022AB0AC`).
 

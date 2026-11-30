@@ -17,6 +17,7 @@ debug_file src/data/ground/sky/ground_data_d03p01_station.h
 #   group 10  m04a0301  (EoS SCRIPT/G01P06B/m04a0301.ssb)
 #   group 11  m04a0302  (EoS SCRIPT/G01P07C/m04a0302.ssb)
 #   group 12  c00a1701  (EoS SCRIPT/G01P04A/c00a1701.ssb)
+#   group 13  c00a1501  (EoS SCRIPT/G01P04A/c00a1501.ssb)
 
 ```c
 #include "sky_story.h"
@@ -4867,6 +4868,98 @@ actors g12_s0_lives
     actor kind=SKY_LIVES_CROAGUNK facing=SOUTH x=28.5 y=27.5 script=g12_s0_croagunk   # EoS NPC_GUREGGURU
 end
 
+# ------------------------------------------------------------------------
+# group 13: EoS c00a1501 (G01P04A)
+# ------------------------------------------------------------------------
+
+script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
+    SELECT_MAP SKY_GUILD_B2F_CH4   # EoS: the scene goes on on the map as it is
+    SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
+    FADE_IN wait=TRUE frames=0
+    SET_PLACE_MODE 4
+    BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
+    AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> CHATOT (waits until it is ready)
+    AWAIT_CUE 69   # <- CHATOT done
+    PORTRAIT place=MIDLEFT_TOP who=CHATOT emotion=NORMAL
+    # eos: message_FacePositionOffset(0, -1); (the face stays at its place on the GBA)
+    MSG_NPC who=CHATOT text=" Ah, you two! ♪{WAIT_PRESS} Let me give you\nyour assignment for today..."
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 65   # <- PLAYER done
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 67   # <- PARTNER done
+    MSG_NPC who=CHATOT text=" Look up jobs on the Job Bulletin\nBoard and the Outlaw Notice Board."
+    MSG_NPC who=CHATOT text=" Do the listed jobs. That will do\nfor today! ♪"
+    MSG_NPC who=CHATOT text=" Understood? No shirking your\nwork, OK?"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_WING_FLAP   # EoS se_Play(5122)
+    ALERT_CUE 68   # -> CHATOT
+    AWAIT_CUE 69   # <- CHATOT done
+    ALERT_CUE 68   # -> CHATOT
+    MSG_NPC who=CHATOT text=" Well? If you understand, get\non with it!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 68 0   # -> CHATOT (waits until it is ready)
+    AWAIT_CUE 69   # <- CHATOT done
+    RET
+end
+
+script g13_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    SELECT_ANIMATION 2
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_CHATOT
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    HALT
+end
+
+script g13_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    SELECT_ANIMATION 2
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHWEST
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    HALT
+end
+
+script g13_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    SELECT_ANIMATION 2
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHEAST
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    SELECT_ANIMATION TWITCH
+    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    SELECT_ANIMATION 2
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    HALT
+end
+
+actors g13_s0_lives
+    actor kind=0 facing=WEST x=60.5 y=31.5 script=g13_s0_player   # EoS PLAYER
+    actor kind=34 facing=WEST x=60.5 y=34 script=g13_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=g13_s0_chatot   # EoS NPC_PERAPPU
+end
+
 stations
     g0_s0_station
     g1_s0_station
@@ -4881,6 +4974,7 @@ stations
     g10_s0_station
     g11_s0_station
     g12_s0_station
+    g13_s0_station
 end
 
 sectors g0
@@ -4938,6 +5032,10 @@ sectors g12
     sector actors=g12_s0_lives station=12
 end
 
+sectors g13
+    sector actors=g13_s0_lives station=13
+end
+
 groups
     g0
     g1
@@ -4952,4 +5050,5 @@ groups
     g10
     g11
     g12
+    g13
 end

@@ -64,6 +64,12 @@ scripts/cloud/compare/side_by_side.py --eos-rom $SCRATCH/eos_chN.nds \
 
 Later runs start from `--eos-state` / `--gba-state` in a second or two.
 
+The personality quiz: `--eos-tap 128,80` without `--eos-jit` gets past the
+bow; the nickname needs START, A, UP, A. Save a state right after the quiz
+and reuse it for every boot point with
+`scripts/cloud/melonds/eos_state_repatch.py OLD.nds NEW.nds STATE OUT`
+instead of replaying the quiz.
+
 ## 4. Compare a scene: read report.txt, look at few sheets
 
 ```bash

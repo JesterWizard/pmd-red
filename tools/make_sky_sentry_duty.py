@@ -22,9 +22,9 @@ What it reads (documentation/Features/SkyChapter4.md, "Sentry duty"):
     MAP_BG/s08p01a (the four answer panels, its bottom screen): composed into
     one 240x160 8bpp backdrop (the GBA has one screen): the grate band on top
     (rows 0-63, centred on the footprint as EoS's camera2 mark (19.5, 16.5)),
-    the panels (rows 64-127, EoS's panel art rebuilt at 120x32) and a message
+    the panels (rows 64-127: four 60x64 in a row, EoS's panel art rebuilt) and a message
     box (rows 128-159).
-  * FONT/kaomado.kao (each visitor's Normal face, 40x40, scaled to 28x28) and
+  * FONT/kaomado.kao (each visitor's Normal face, 40x40 as in EoS) and
     MONSTER/monster.bin (the visitor's standing sprite, group 7 facing down:
     EoS's small sprite in the panel).
 """
@@ -53,8 +53,10 @@ NUM_VISITORS = 101
 GROVYLE_EOS = 281
 HINTS_FIRST = 1782
 BAND_H, PANEL_Y, BOX_Y = 64, 64, 128
-PANEL_W, PANEL_H = 120, 32
-FACE = 28
+PANEL_W, PANEL_H = 60, 64     # four panels in a row (EoS: 2x2 on the bottom screen)
+FACE = 40                     # EoS's faces at their size
+FACE_X, FACE_Y = 10, 4        # the face in its panel (the small sprite over its bottom right)
+SPRITE_X, SPRITE_Y = 26, 16   # the small sprite's 32x32 cell in its panel
 
 
 def rgb555(c):
@@ -77,10 +79,12 @@ def tiles_4bpp(img: Image.Image, pal: list) -> bytes:
     return bytes(out)
 
 
-def quantize15(img: Image.Image, size):
-    """RGBA -> (index image size x size, 16 GBA colours: 0 transparent)."""
+def quantize15(img: Image.Image, size, corner=False):
+    """RGBA -> (index image size x size, 16 GBA colours: 0 transparent). Centred,
+    or in the bottom right corner (corner=True)."""
     canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    canvas.alpha_composite(img, ((size - img.width) // 2, (size - img.height) // 2))
+    at = (size - img.width, size - img.height) if corner else ((size - img.width) // 2, (size - img.height) // 2)
+    canvas.alpha_composite(img, at)
     rgb = Image.new("RGB", canvas.size, (0, 0, 0))
     rgb.paste(canvas, mask=canvas.getchannel("A"))
     q = rgb.quantize(colors=15, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
@@ -174,8 +178,7 @@ def backdrop(rom) -> Image.Image:
     cx, cy = 157, 132
     card.paste(top.crop((cx - 120, cy - 32, cx + 120, cy + 32)), (0, 0))
     # the panels' backdrop: the level's brown under its panels
-    card.paste(bot.crop((12, 136, 252, 192)), (0, PANEL_Y))
-    card.paste(bot.crop((12, 136, 252, 144)), (0, PANEL_Y + 56))
+    card.paste(bot.crop((12, 128, 252, 192)), (0, PANEL_Y))
     # one EoS panel (s08p01a: the top left one), its boxes
     panel = bot.crop((10, 2, 126, 69)).convert("RGBA")
     face_box = bot.crop((29, 13, 67, 51))
@@ -189,11 +192,13 @@ def backdrop(rom) -> Image.Image:
     for x in range(8, panel.width - 8):      # the top and bottom edges: a clean column's
         for y in list(range(8)) + list(range(panel.height - 8, panel.height)):
             plain.putpixel((x, y), panel.getpixel((12, y)))
+    # EoS's panel at 58x62: its face box framing the 40x40 face (the name goes under it;
+    # the small sprite, shown late in a round, over the face's bottom right: no lit box)
+    del lit_box
     p = nine_slice(plain, PANEL_W - 2, PANEL_H - 2, 8)
-    p.paste(face_box.resize((FACE, FACE), Image.NEAREST), (4, 1))
-    p.paste(lit_box.resize((FACE, FACE), Image.BILINEAR), (34, 1))
+    p.paste(face_box.resize((FACE + 2, FACE + 2), Image.NEAREST), (FACE_X - 2, FACE_Y - 2))
     for i in range(4):
-        card.paste(p, (1 + (i % 2) * PANEL_W, PANEL_Y + 1 + (i // 2) * PANEL_H), p)
+        card.paste(p, (1 + i * PANEL_W, PANEL_Y + 1), p)
     # the message box: EoS's dialogue box colours (the sky textbox's), 2 lines
     box = Image.new("RGB", (240, 32), (24, 24, 32))
     from PIL import ImageDraw
@@ -268,7 +273,7 @@ def main() -> int:
     feet = bytearray()
     faces, face_pals, sprites, sprite_pals = bytearray(), bytearray(), bytearray(), bytearray()
     rows = []
-    sheet = Image.new("RGBA", (NUM_VISITORS * 34, 100), (40, 40, 40, 255)) if chk else None
+    sheet = Image.new("RGBA", (NUM_VISITORS * 66, 108), (40, 40, 40, 255)) if chk else None
     for i, md in enumerate(ids):
         name = st[first_name + md]
         w = fx.Wan(rom.getFileByName(f"GROUND/a{i + 1:03d}.wan"))
@@ -277,11 +282,10 @@ def main() -> int:
         fa = foot.getchannel("A")
         fi.paste(1, ((64 - foot.width) // 2, (64 - foot.height) // 2), fa.point(lambda v: 255 if v else 0))
         feet += tiles_4bpp(fi, None)
-        # the face (EoS Normal), 28x28 in a 32x32 OBJ
-        k = kao.get(md, 0)
-        face = k.get().convert("RGBA") if k is not None else Image.new("RGBA", (40, 40), (0, 0, 0, 0))
-        face = face.resize((FACE, FACE), Image.LANCZOS)
-        fidx, fpal = quantize15(face, 32)
+        # the face (EoS Normal) at its 40x40: 5x5 tiles (the game puts them in a 64x64 OBJ)
+        k = kao.get(md - 1, 0)   # kaomado's index is the monster id less one (SkyTemple's portraits)
+        face = k.get().convert("RGBA") if k is not None else Image.new("RGBA", (FACE, FACE), (0, 0, 0, 0))
+        fidx, fpal = quantize15(face, FACE)
         faces += tiles_4bpp(fidx, None)
         face_pals += b"".join(struct.pack("<H", rgb555(c)) for c in fpal)
         # the small sprite: standing, facing down (group 7, direction 0, frame 0)
@@ -297,14 +301,14 @@ def main() -> int:
         spr = spr.crop(bb)
         if spr.width > 32 or spr.height > 32:
             spr.thumbnail((32, 32), Image.NEAREST)
-        sidx, spal = quantize15(spr, 32)
+        sidx, spal = quantize15(spr, 32, corner=True)
         sprites += tiles_4bpp(sidx, None)
         sprite_pals += b"".join(struct.pack("<H", rgb555(c)) for c in spal)
         rows.append((const_for(name, consts), md, name, c_text(st[HINTS_FIRST + 4 * i]),
                      c_text(st[HINTS_FIRST + 4 * i + 1])))
         if sheet:
-            sheet.paste(foot, (i * 34, 0), foot)
-            sheet.paste(face, (i * 34, 64), face)
+            sheet.paste(foot, (i * 66, 0), foot)
+            sheet.paste(face, (i * 66, 66), face)
     (OUT / "footprints.4bpp").write_bytes(bytes(feet))
     (OUT / "faces.4bpp").write_bytes(bytes(faces))
     (OUT / "faces.gbapal").write_bytes(bytes(face_pals))

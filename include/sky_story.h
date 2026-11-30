@@ -519,6 +519,12 @@ void GroundMap_SkyBackEffect(s32 effect);
  * Continue shows the demo end. (A save made at chapter 3's old demo end has
  * bit 10 at (4, 7): Continue goes on with the next morning.) */
 #define SKY_DEMO_FLAG_DONE         12
+/* Bit 13: Chatot's assignment for the day is due (EoS's $SCENARIO_MAIN_BIT_FLAG[10],
+ * whose GBA bit 10 is SKY_CH3_FLAG_DONE): set by chapter 3's end and by each day
+ * of jobs that ends without moving the story on (EoS EVENT_M03_10_13,
+ * EVENT_HA_YU_KI); leaving the crew room after the morning address plays c00a1501
+ * and clears it (EoS EVENT_HA_CHO). */
+#define SKY_CH4_FLAG_ASSIGNMENT    13
 bool8 SkyStory_SaveGame(void);
 void SkyStory_DemoToTitle(void);
 void SkyBubbles_DrawCutaway(void);

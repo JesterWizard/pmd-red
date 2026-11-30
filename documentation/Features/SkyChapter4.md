@@ -25,6 +25,7 @@ Game starts at scenario (5, 0)).
 |---|---|---|---|---|
 | 1 | EVENT_M03_10_13's end, EVENT_HA_KI | c00a0201 | gs181 group 20 | After chapter 3's dream: the next morning at (4, 7), its save, free roam (`SKY_NEXT_MORNING_EVENT`) |
 | 2 | the days (EVENT_HA_YU_KI) | c00a0501, c00a0601, c00a0301, c00a0201 | gs180 17, 18, 24; gs181 20 | Every return from a dungeon ends the day: dinner, good night, the next morning (`SKY_DAY_END_EVENT`) |
+| 2a | each morning's exit (EVENT_HA_CHO) | c00a0101 (sector 2), c00a1501 | gs181 21, gs182 13 | Leaving the crew room: the morning address, then Chatot's assignment for the day (below, "Free roam") |
 | 3 | M03_CLEAR00 → M04_START | | | The third cleared job (EoS `$REQUEST_CLEAR_COUNT` >= 3) makes the next morning (5, 0) |
 | 4 | EVENT_HA_KI at (5, 0) | c00a0201 | gs182 group 1 | **Chapter 4 — The Gatekeepers** (EoS's banner over V04P02A, the grate seen from below); "The next morning..."; the save; free roam in the crew room |
 | 5 | EVENT_M04_01 (leaving the crew room at (5, 0)) | c00a0101 (sector 2), m04a0101, m02d0112, m04a0103, m04a0104, m04a0105, m04a0106 | gs182 2-8 | The address; "HEY, you two!": Loudred, Diglett, sentry duty; the gate's footprint check remembered; the hole; the guild cut away (V04P01A): Diglett's tunnel; "Understood?" (No: Loudred explains again, as EoS's loop); the dark tunnel to the sentry post |
@@ -88,12 +89,22 @@ sprite) and the message box below. The GBA draws one 240x160 screen:
 ![The sentry-duty mini-game](images/sky_sentry_duty.png)
 
 - rows 0-63: the grate band (V04P03A centred on EoS's camera2 mark), the
-  footprint (64x64 OBJ), the round, the score (EoS's digit sprites), the
-  lives, the clock and the 18 timer segments;
-- rows 64-127: the four panels (EoS's panel art rebuilt at 120x32: the face
-  box, the lit box for the small sprite), the names, the yellow / blue
-  bracket cursor, the check, the cross, the red arrow (EoS's sprites);
+  footprint (64x64 OBJ) whole in its middle (columns 88-151), the round, the
+  score (EoS's digit sprites), the lives, and the clock and 18 timer segments
+  along the band's foot, nine either side of the footprint (EoS's bar is
+  under it, on the top screen; here it would cover the bottom of the tall
+  footprints);
+- rows 64-127: the four panels in a row, 60x64 each (EoS: 2x2, 120x64): EoS's
+  panel art with its face box, the face at EoS's 40x40 (in a 64x64 OBJ), the
+  name under it; the small sprite (EoS's lit box beside the face) over the
+  face's bottom right; the yellow / blue bracket cursor at the panel's
+  corners (left / right move it), the check, the cross, the red arrow over
+  the face (EoS's sprites);
 - rows 128-159: a two-line message box.
+
+The faces are kaomado's entry `monster id - 1` (SkyTemple's portrait index);
+an earlier build read `monster id` and showed the next Pokémon's face.
+Compared against EoS's QUIZ01 in melonDS (`scripts/cloud/compare/`).
 
 The rules, measured in melonDS and read from overlay 14:
 - 6 visitors a session, picked at random from EoS's 101
@@ -116,7 +127,7 @@ The rules, measured in melonDS and read from overlay 14:
 
 The data (`tools/make_sky_sentry_duty.py EOS.nds`): `graphics/custom/sky_sentry/`
 (the backdrop, the footprints `GROUND/a001-a101.wan`, the faces from
-`kaomado.kao` scaled to 28x28, the small sprites from `monster.bin` (group 7
+`kaomado.kao` at 40x40, the small sprites from `monster.bin` (group 7
 facing down), the UI sprites from `GROUND/s08p01a1.wan` and
 `v04p03a1.wan`) and `src/data/sky_sentry_duty_data.h` (the visitors, their
 hints, the lines). "Look at the footprint on the top screen" is "Look at the
@@ -141,6 +152,23 @@ The station file keeps chapter 3's hand edits (Sharpedo Bluff, the crew
 quarters, the boards): chapter 4's sets were spliced in from the free roam
 draft rather than regenerating the whole file. Chapter 4's town shows Weavile,
 Arbok, Drapion (Team AWD), Wynaut and Wobbuffet (new ground actors).
+
+Sharpedo Bluff (gs181 group 13, made by hand) has EoS's Dugtrio gazing at the
+sea from (4, 7) and from (5, 5): um03's sector 8 and um04's sector 3 on
+H01P99A both put him at (22, 16) facing left, and his talk (um0301 / um0401,
+the same lines: "...The sea... is so vast...") is its sectors 11 and 12.
+
+Every morning of the days of jobs, leaving the crew room plays the morning
+address and then Chatot's assignment for the day (c00a1501, gs182 group 13:
+"Let me give you your assignment for today..."), as EoS's EVENT_HA_CHO does
+with $SCENARIO_MAIN_BIT_FLAG[10]. EoS sets that bit at chapter 3's end
+(EVENT_M03_10_13) and when a day of jobs ends without the story moving on
+(EVENT_HA_YU_KI); the GBA keeps it in bit 13 (`SKY_CH4_FLAG_ASSIGNMENT`; its
+bit 10 is `SKY_CH3_FLAG_DONE`), set by `SKY_NEXT_MORNING_EVENT` and by
+`SKY_DAY_END_EVENT` for another day, cleared when the assignment plays
+(`SKY_CH3_ADDRESS_EVENT`). Compared against EoS in melonDS from chapter 3's
+last event (EVENT_M03_10_13) to the free roam: the same scenes in the same
+order, the ending about 15 800 frames in EoS and 15 100 on the GBA.
 
 ## Maps, music and sounds
 

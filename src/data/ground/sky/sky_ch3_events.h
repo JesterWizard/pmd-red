@@ -48,7 +48,9 @@ static const struct ScriptCommand s_script_SKY_CH3_MORNING[] = {
  * after a morning): EVENT_HA_CHO at (4, 0) (the morning address, c00a0101 in
  * its sector 2, then B2F's station: its triggers run SKY_CH3_TOWN_EVENT), or
  * EVENT_M03_07B after fainting on Mt. Bristle ((4, 5) / (4, 6): the address,
- * then m03a0702: back to Mt. Bristle, by the crossroads' exploration exit). */
+ * then m03a0702: back to Mt. Bristle, by the crossroads' exploration exit).
+ * On the days of jobs ((4, 7), (5, 5)+) EVENT_HA_CHO also plays c00a1501,
+ * Chatot's assignment, when it is due (SKY_CH4_FLAG_ASSIGNMENT). */
 static const struct ScriptCommand s_script_SKY_CH3_ADDRESS[] = {
     DEBUGINFO_O(4045),
     /* chapter 4's first morning (5, 0): EoS EVENT_M04_01 (sky_ch4_events.h) */
@@ -61,10 +63,17 @@ static const struct ScriptCommand s_script_SKY_CH3_ADDRESS[] = {
     JUMPIF_SCENE_GT(SCENARIO_MAIN, 4, 6, /* to label */ 1),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH3, 66, 0),         /* m03a0702: "Hurry! We have to rescue Azurill!" */
   LABEL(1),
+    /* EoS EVENT_HA_CHO with $SCENARIO_MAIN_BIT_FLAG[10]: Chatot's assignment */
+    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH4_FLAG_ASSIGNMENT, /* to label */ 3),
+  LABEL(4),
     CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN: camera_MoveDefault(1.5) */
     SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),
   LABEL(2),
     JUMP_SCRIPT(SKY_CH4_SENTRY_EVENT),
+  LABEL(3),
+    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH4_FLAG_ASSIGNMENT, 0),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH4, 13, 0),         /* c00a1501: "Let me give you your assignment for today..." */
+    JUMP_LABEL(4),
 };
 
 /* EoS EVENT_M03_01B (B2F's triggers at (4, 0)): the outlaw board, out of the

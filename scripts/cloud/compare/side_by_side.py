@@ -25,8 +25,8 @@ has an extra page). Outputs in -o DIR:
                   GBA frame, map, music, speaker and dialogue text. Plus each
                   side's script / map / music changes with their frames. Read
                   this first: it is text, and usually says enough.
-  sheet_NN.png    --rows pairs per image: EoS top screen, EoS bottom screen
-                  (half size), GBA. Look at a sheet only for the rows the
+  sheet_NN.png    --rows pairs per image: EoS's busier screen, its other
+                  screen (half size), GBA. Look at a sheet only for the rows the
                   report flags.
   kf/             every keyframe at full size (eos_NNN.png, gba_NNN.png).
   report.json     everything above as data.
@@ -98,11 +98,21 @@ class Capture:
     def goto(self, cond, limit, what):
         """Mash the advance key until cond(); returns True if reached."""
         s, start = self.side, self.side.frame
+        tap = getattr(self.a, "eos_tap", None) if isinstance(s, EosSide) else None
+        n = 0
         while s.frame - start < limit:
             if cond():
                 self.log(f"{s.name}: at {what} (frame {s.frame})")
                 return True
-            s.press(self.a.key, 4, 8)
+            n += 1
+            if tap and n % 4 == 0:
+                s.tap(tap[0], tap[1], tap[2] if len(tap) > 2 else 420)  # the quiz's bow: held through the aura reading
+            else:
+                s.run(4, self.a.key)
+                for _ in range(4):   # stop as soon as it is there, not a press later
+                    s.run(2)
+                    if cond():
+                        break
             self.track()
         self.log(f"{s.name}: {what} not reached in {limit} frames (frame {s.frame})")
         return False
@@ -148,7 +158,7 @@ def clean_text(t):
     {XX} escapes decoded, page breaks as ' / '."""
     t = re.sub(r"~([0-9a-fA-F]{2})", lambda m: chr(int(m.group(1), 16)), t)
     t = re.sub(r"\{([0-9A-F]{2})\}", lambda m: bytes([int(m.group(1), 16)]).decode("latin-1"), t)
-    t = re.sub(r"#[^\s]", "", t)
+    t = re.sub(r"#C.|#[^\s]", "", t)  # #C + a colour letter, #R, #+, #W...
     return re.sub(r"\s*\n\s*", " / ", t).strip()
 
 
@@ -169,6 +179,9 @@ def fmt_kf(kf, side):
     text = clean_text(kf.get("text") or "")
     if text:
         spk = kf.get("speaker") or ""
+        spk = clean_text(spk)
+        if spk and text.startswith(spk + ":"):
+            text = text[len(spk) + 1:].strip()  # the box repeats the speaker
         parts.append((f"{spk}: " if spk else "") + json.dumps(text[:160], ensure_ascii=False))
     return " ".join(parts)
 
@@ -203,11 +216,13 @@ def sheet(pairs, path, scale, eos_screens):
                fill=(255, 255, 0))
         y += lab
         if e is not None:
-            top = Image.fromarray(np.ascontiguousarray(e["img"][:192]))
-            im.paste(top, (0, y))
+            a, b = e["img"][:192], e["img"][192:]
+            # the screen with the picture goes big (EoS puts ground scenes on either screen)
+            if eos_screens == "both" and float(b.std()) > float(a.std()) + 1:
+                a, b = b, a
+            im.paste(Image.fromarray(np.ascontiguousarray(a)), (0, y))
             if bw:
-                bot = Image.fromarray(np.ascontiguousarray(e["img"][192:])).resize((128, 96), Image.BILINEAR)
-                im.paste(bot, (ew + gap, y))
+                im.paste(Image.fromarray(np.ascontiguousarray(b)).resize((128, 96), Image.BILINEAR), (ew + gap, y))
         if g is not None:
             im.paste(Image.fromarray(np.ascontiguousarray(g["img"])), (w - gw, y + 16))
     if scale != 1:
@@ -229,9 +244,17 @@ def main(argv=None):
     ap.add_argument("--gba-state", type=Path)
     ap.add_argument("--eos-goto", metavar="SCRIPT", help="mash until EoS runs this ground script (e.g. M04A0101)")
     ap.add_argument("--gba-goto", metavar="MAP", help="mash until the GBA is on this map (e.g. SKY_GUILD_B2F)")
+    ap.add_argument("--eos-tap", metavar="X,Y[,HOLD]", type=lambda v: tuple(int(t) for t in v.split(",")),
+                    help="during the EoS pre-roll, also touch the touch screen here every 4th press, held "
+                         "HOLD frames (default 420): 128,80 passes the personality quiz's bow, which wants the "
+                         "stylus held through the aura reading. Use the interpreter (no --eos-jit): touch "
+                         "does not register under the JIT")
     ap.add_argument("--goto-limit", type=int, default=60000, help="frames (default 60000)")
     ap.add_argument("--eos-wait", type=int, default=0, help="frames to run before capturing (after the pre-roll)")
     ap.add_argument("--gba-wait", type=int, default=0)
+    ap.add_argument("--input", type=lambda v: [x for x in v.split(",") if x], default=[],
+                    metavar="KEYS:FRAMES,...", help="keys both sides hold after the pre-roll, in order "
+                    "('-' for none), e.g. A:4,-:120,LEFT:90 (walk out of a room)")
     ap.add_argument("--save-states", type=Path, metavar="DIR", help="save eos.state / gba.state after the pre-roll")
     ap.add_argument("--keyframes", type=int, default=24)
     ap.add_argument("--max-frames", type=int, default=20000, help="per side, for the capture")
@@ -290,6 +313,10 @@ def main(argv=None):
                     raise SystemExit("--gba-goto needs the ROM's ELF")
                 c.goto(lambda: want in (s.info().get("map") or ""), a.goto_limit, want)
             s.run(a.eos_wait if name == "eos" else a.gba_wait)
+            for step in a.input:
+                k, n = step.split(":") if ":" in step else (step, "4")
+                s.run(int(n), None if k in ("-", "") else k)
+                c.track()
             if a.save_states:
                 a.save_states.mkdir(parents=True, exist_ok=True)
                 p = a.save_states / f"{name}.state"

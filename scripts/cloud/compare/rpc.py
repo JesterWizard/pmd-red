@@ -185,6 +185,13 @@ class EosSide(Rpc):
         self._vars = None
         self.watch = list(watch)  # [(label, addr, len)]
 
+    def tap(self, x, y, hold=6, after=6):
+        """Touch the bottom screen at (x, y) for `hold` frames."""
+        self._cmd(f"touch {int(x)} {int(y)}")
+        self.run(hold)
+        self._cmd("release")
+        self.run(after)
+
     def scene(self):
         raw = self.read(EOS_SCENE_NAME, 8).split(b"\0", 1)[0]
         return raw.decode("latin-1") if all(0x20 <= b < 0x7F for b in raw) else raw.hex()

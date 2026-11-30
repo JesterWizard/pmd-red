@@ -11,7 +11,7 @@
  * gs182's groups: 1 c00a0201 (the card at (5, 0)), 2 c00a0101 (sector 2),
  * 3 m04a0101, 4 m02d0112, 5 m04a0103, 6 m04a0104, 7 m04a0105, 8 m04a0106,
  * 9 m04a0201, 10 m04a0301, 11 m04a0302, 12 c00a1701 (G01P04A: a later sentry
- * duty's results).
+ * duty's results), 13 c00a1501 (G01P04A: Chatot's assignment for the day).
  *
  * The days: after chapter 3's dream (scenario (4, 7)) every return from a
  * dungeon ends the day (EoS EVENT_HA_YU_KI): dinner, the good night, the next
@@ -31,11 +31,13 @@
 
 /* The morning after chapter 3's dream (m03a1314: EoS EVENT_M03_10_13 sets
  * $SCENARIO_MAIN_BIT_FLAG[10] and jumps to EVENT_HA_KI): the next morning at
- * (4, 7), its save; then the days of jobs. */
+ * (4, 7), its save; then the days of jobs. Chatot's assignment is due when the
+ * team leaves the crew room (SKY_CH4_FLAG_ASSIGNMENT). */
 static const struct ScriptCommand s_script_SKY_NEXT_MORNING[] = {
     DEBUGINFO_O(4060),
     SET_PLACE_MODE(1),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_DONE, 0),
+    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH4_FLAG_ASSIGNMENT, 1),
     SKY_CH4_MORNING_ROWS,
 };
 
@@ -73,11 +75,14 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
     SCENARIO_CALC(SCENARIO_MAIN, 6, 0),
   LABEL(10),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
+    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH4_FLAG_ASSIGNMENT, 0),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F, 17, 0),               /* c00a0501: "Dinner's on!" (gs180) */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_MESS_HALL, 18, 0),         /* c00a0601: dinner (gs180) */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT, 24, 0),   /* c00a0301: good night (gs180) */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 6, 0, /* to label */ 11),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 5, 0, /* to label */ 12),
+    /* another day of jobs: EoS sets $SCENARIO_MAIN_BIT_FLAG[10] (Chatot's assignment) */
+    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH4_FLAG_ASSIGNMENT, 1),
     SKY_CH4_MORNING_ROWS,
   LABEL(11),
     JUMP_SCRIPT(SKY_DEMO_END_EVENT),

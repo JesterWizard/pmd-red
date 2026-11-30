@@ -6,9 +6,11 @@
  * EoS plays it over both screens: the grate seen from below with the
  * visitor's footprint, the round, the score, the lives and the timer on the
  * top screen; four answer panels and the message box on the bottom one. The
- * GBA has one screen: the grate band (rows 0-63), the panels (64-127, 2x2) and
- * a two-line message box (128-159), one 8bpp backdrop built from EoS's levels
- * (tools/make_sky_sentry_duty.py), the rest OBJs and text.
+ * GBA has one screen: the grate band (rows 0-63: the footprint whole in its
+ * middle, the round, score, lives and the timer around it), four panels in a
+ * row (64-127: EoS's 40x40 faces, the names, the small sprites over the
+ * faces) and a two-line message box (128-159), one 8bpp backdrop built from
+ * EoS's levels (tools/make_sky_sentry_duty.py), the rest OBJs and text.
  *
  * The rules are EoS's (measured in melonDS, and overlay 14's state handlers
  * read with pmdsky-debug's symbols):
@@ -84,11 +86,12 @@ static const u16 sUiPal[] = INCBIN_U16("graphics/custom/sky_sentry/ui.gbapal");
 #define HINT1_AT 700
 #define PERFECT_BONUS 2000
 
-/* OBJ VRAM tiles and palettes */
+/* OBJ VRAM tiles and palettes: a face is 40x40 (5x5 tiles) in a 64x64 OBJ */
 #define TILE_UI 512
 #define TILE_FOOT (TILE_UI + 96)
 #define TILE_FACE (TILE_FOOT + 64)
-#define TILE_SPRITE (TILE_FACE + 64)
+#define FACE_TILES 25
+#define TILE_SPRITE (TILE_FACE + 4 * 64)
 #define PAL_UI 1
 #define PAL_FOOT 2
 #define PAL_FACE 3
@@ -97,8 +100,20 @@ static const u16 sUiPal[] = INCBIN_U16("graphics/custom/sky_sentry/ui.gbapal");
 #define WIN_PANELS 0
 #define WIN_BOX 1
 
+/* four 60x64 panels in a row (EoS: 2x2 on the bottom screen): the face at
+ * its 40x40, the name under it, the small sprite over the face's bottom
+ * right (tools/make_sky_sentry_duty.py draws the panels the same way) */
 #define PANEL_Y 64
+#define PANEL_W 60
+#define PANEL_H 64
+#define FACE_X 10
+#define FACE_Y 4
+#define SPRITE_X 26
+#define SPRITE_Y 16
+#define NAME_Y 46
 #define BOX_Y 128
+/* the footprint (64x64) in the band's middle; the HUD keeps out of its columns */
+#define FOOT_X 88
 
 static const WindowTemplates sSentryWindows = {
     .id = {
@@ -177,8 +192,8 @@ static void Obj(u16 tile, s32 shape, s32 size, s32 x, s32 y, s32 pal, s32 prio)
 
 static void PanelXY(s32 i, s32 *x, s32 *y)
 {
-    *x = (i & 1) * 120;
-    *y = PANEL_Y + (i >> 1) * 32;
+    *x = i * PANEL_W;
+    *y = PANEL_Y;
 }
 
 static void DrawNumber(s32 value, s32 rightX, s32 y)
@@ -205,20 +220,24 @@ static void DrawSprites(void)
     DrawNumber(s->score, 236, 2);
     for (i = 0; i < s->lives; i++)
         Obj(TILE_UI + SENTRY_UI_LIFE, 0, 1, 220 - i * 16, 20, PAL_UI, 0);
-    /* the timer: the clock, then the segments, going red from the right */
-    Obj(TILE_UI + SENTRY_UI_CLOCK, 0, 1, 26, 49, PAL_UI, 0);
+    /* the timer: the clock, then the segments, going red from the right; EoS's
+     * bar under the footprint, here at the band's foot on either side of it
+     * (nine segments each side), so the footprint is never covered */
+    Obj(TILE_UI + SENTRY_UI_CLOCK, 0, 1, 0, 49, PAL_UI, 0);
     for (i = 0; i < SEGMENTS; i++) {
         bool8 red = i >= (s->timer * SEGMENTS + ROUND_FRAMES - 1) / ROUND_FRAMES;
-        Obj(TILE_UI + (red ? SENTRY_UI_SEG_RED : SENTRY_UI_SEG_YELLOW), 0, 1, 44 + i * 10, 49, PAL_UI, 1);
+        s32 sx = i < SEGMENTS / 2 ? 16 + i * 8 : FOOT_X + 64 + (i - SEGMENTS / 2) * 8;
+
+        Obj(TILE_UI + (red ? SENTRY_UI_SEG_RED : SENTRY_UI_SEG_YELLOW), 0, 1, sx, 49, PAL_UI, 1);
     }
     if (s->showFoot)
-        Obj(TILE_FOOT, 0, 3, 88, 0, PAL_FOOT, 2);
+        Obj(TILE_FOOT, 0, 3, FOOT_X, 0, PAL_FOOT, 2);
     for (i = 0; i < 4; i++) {
         PanelXY(i, &x, &y);
+        if (s->showSprites)   /* over the face */
+            Obj(TILE_SPRITE + i * 16, 0, 2, x + SPRITE_X, y + SPRITE_Y, PAL_SPRITE + i, 1);
         if (s->showFaces)
-            Obj(TILE_FACE + i * 16, 0, 2, x + 3, y + 1, PAL_FACE + i, 2);
-        if (s->showSprites)
-            Obj(TILE_SPRITE + i * 16, 0, 2, x + 33, y + 1, PAL_SPRITE + i, 2);
+            Obj(TILE_FACE + i * 64, 0, 3, x + FACE_X, y + FACE_Y, PAL_FACE + i, 2);
     }
     /* the cursor: EoS's brackets at the panel's corners (yellow, blue once chosen) */
     PanelXY(s->cursor, &x, &y);
@@ -227,16 +246,17 @@ static void DrawSprites(void)
         u16 br = s->chosen ? SENTRY_UI_BLUE_BR : SENTRY_UI_YELLOW_BR;
 
         Obj(TILE_UI + tl, 0, 1, x, y, PAL_UI, 0);
-        Obj(TILE_UI + br, 0, 1, x + 104, y + 16, PAL_UI, 0);
+        Obj(TILE_UI + br, 0, 1, x + PANEL_W - 16, y + PANEL_H - 16, PAL_UI, 0);
     }
     if (s->mark != 0) {
         PanelXY(s->markPanel, &x, &y);
+        /* over the face, as EoS's */
         if (s->mark == 1)
-            Obj(TILE_UI + SENTRY_UI_CHECK, 0, 2, x + 30, y, PAL_UI, 0);
+            Obj(TILE_UI + SENTRY_UI_CHECK, 0, 2, x + FACE_X + 4, y + FACE_Y + 4, PAL_UI, 0);
         else if (s->mark == 2)
-            Obj(TILE_UI + SENTRY_UI_CROSS, 0, 2, x + 30, y, PAL_UI, 0);
+            Obj(TILE_UI + SENTRY_UI_CROSS, 0, 2, x + FACE_X + 4, y + FACE_Y + 4, PAL_UI, 0);
         else
-            Obj(TILE_UI + SENTRY_UI_ARROW, 0, 1, x + 26, y + 12, PAL_UI, 0);
+            Obj(TILE_UI + SENTRY_UI_ARROW, 0, 1, x + FACE_X + 12, y + FACE_Y + 12, PAL_UI, 0);
     }
 }
 
@@ -294,9 +314,12 @@ static void PrintPanels(void)
     CallPrepareTextbox_8008C54(WIN_PANELS);
     sub_80073B8(WIN_PANELS);
     for (i = 0; i < 4; i++) {
+        s32 w;
+
         PanelXY(i, &x, &y);
         SpeciesName(name, sSentry.choice[i]);
-        PrintStringOnWindow(x + 64, y - PANEL_Y + 11, name, WIN_PANELS, 0);
+        w = GetStringLineWidth(name);
+        PrintStringOnWindow(x + (w < PANEL_W ? (PANEL_W - w) / 2 : 0), y - PANEL_Y + NAME_Y, name, WIN_PANELS, 0);
     }
     sub_80073E0(WIN_PANELS);
 }
@@ -344,7 +367,12 @@ static void LoadRound(void)
         }
     }
     for (i = 0; i < 4; i++) {
-        CpuCopy(OBJ_VRAM0 + (TILE_FACE + i * 16) * 32, sFaces + s->choice[i] * 512, 512);
+        /* the face's 5x5 tiles into the top left of its 64x64 OBJ (8 tiles a row) */
+        u8 *dst = (u8 *)(OBJ_VRAM0 + (TILE_FACE + i * 64) * 32);
+
+        CpuClear(dst, 64 * 32);
+        for (j = 0; j < 5; j++)
+            CpuCopy(dst + j * 8 * 32, sFaces + (s->choice[i] * FACE_TILES + j * 5) * 32, 5 * 32);
         CpuCopy(OBJ_VRAM0 + (TILE_SPRITE + i * 16) * 32, sSprites + s->choice[i] * 512, 512);
         SetObjPal(PAL_FACE + i, sFacePals + s->choice[i] * 16);
         SetObjPal(PAL_SPRITE + i, sSpritePals + s->choice[i] * 16);
@@ -404,16 +432,15 @@ static void PlayRound(void)
             BoxText(sSentryVisitors[s->choice[s->answer]].hint0);
         if (elapsed == HINT1_AT)
             BoxText(sSentryVisitors[s->choice[s->answer]].hint1);
-        if (pressed & DPAD_LEFT)
-            s->cursor &= ~1;
-        if (pressed & DPAD_RIGHT)
-            s->cursor |= 1;
-        if (pressed & DPAD_UP)
-            s->cursor &= ~2;
-        if (pressed & DPAD_DOWN)
-            s->cursor |= 2;
-        if (pressed & (DPAD_LEFT | DPAD_RIGHT | DPAD_UP | DPAD_DOWN))
+        /* the panels are in a row: left and right move the cursor */
+        if ((pressed & DPAD_LEFT) && s->cursor > 0) {
+            s->cursor--;
             PlayMenuSoundEffect(MENU_SFX_NAVIGATE);
+        }
+        if ((pressed & DPAD_RIGHT) && s->cursor < 3) {
+            s->cursor++;
+            PlayMenuSoundEffect(MENU_SFX_NAVIGATE);
+        }
         if ((pressed & A_BUTTON) && !s->wrong[s->cursor]) {
             s32 pick = s->cursor;
 
