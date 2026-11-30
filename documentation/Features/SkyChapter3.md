@@ -264,6 +264,50 @@ tools/convert_eos_wan_to_ax.py convert EOS.nds 383 kecleonsky --palette 3 --grou
   Corphish, Spoink, Pidgey, Seedot, Swellow, Wurmple, Ledyba). `UNIT_NPC*`,
   `ADVENTURE_NPC*` and `PLAYER_APPOINT` are the team.
 
+### Chapter 4's townsfolk
+
+Chapter 4's free roam (the `um04.sss` stations, scenario 5) shows five more
+folk, added the same way (kind 187 is chapter 3's `SKY_LIVES_MAGNEMITE2`):
+
+| Kind | No. | EoS actor | EoS md | Sprite | Groups (ground-only) | Palette | Where | Faces (um04 uses) |
+|---|---|---|---|---|---|---|---|---|
+| `SKY_LIVES_WEAVILE` | 188 | NPC_MANYUURA | 503 | `gAxWeavile` | 15 (13-14) | 2 | T01P02A um0403 | Normal (Gen 4 set) |
+| `SKY_LIVES_ARBOK` | 189 | NPC_AABOKKU | 24 | `gAxArboksky` | 15 (13-14) | 2 | T01P02A um0404 | Normal (EoS: Normal, Pained, Angry, Surprised) |
+| `SKY_LIVES_DRAPION` | 190 | NPC_DORAPION | 494 | `gAxDrapion` | 15 (13-14) | 7 | T01P02A um0405 | Normal (Gen 4 set) |
+| `SKY_LIVES_WYNAUT` | 191 | NPC_SOONANO | 392 | `gAxWynautsky` | 14 (13) | 5 | P01P01A um0403, um0404 | Normal (EoS has only Normal) |
+| `SKY_LIVES_WOBBUFFET` | 192 | NPC_SOONANSU | 829 | `gAxWobbuffetsky` | 16 (13-15) | 5 | P01P01A um0403, um0404 | Normal, Happy (EoS: both) |
+
+```bash
+tools/convert_eos_wan_to_ax.py convert EOS.nds 503 weavile --palette 2 --ground-groups all
+tools/convert_eos_wan_to_ax.py convert EOS.nds 24 arboksky --palette 2 --ground-groups all --max-tiles 0
+tools/convert_eos_wan_to_ax.py convert EOS.nds 494 drapion --palette 7 --ground-groups all --max-tiles 32
+tools/convert_eos_wan_to_ax.py convert EOS.nds 392 wynautsky --palette 5 --ground-groups all
+tools/convert_eos_wan_to_ax.py convert EOS.nds 829 wobbuffetsky --palette 5 --ground-groups all
+```
+
+- **NPC_MANYUURA is Weavile** (マニューラ; md 1103, the female, which
+  shares the male's sprite 389 and has no faces of its own), Team AWD with
+  Arbok and Drapion. Weavile and Drapion are Gen 4, so their batch headers
+  are regenerated in place with the ground groups. Weavile keeps the batch's
+  cropping (only attack groups 1, 2 and 8 are cropped).
+- **Ground slots.** A ground actor gets 16 OBJ tiles per body-size unit
+  (`sub_80A62F0`). EoS's Arbok walks in frames of up to 24 tiles and idles in
+  20 (Red's own Arbok has 22-tile attack frames, so `--max-tiles 0`);
+  Drapion walks and idles in 24 (the batch's 16-tile cropping left only the
+  tail of its walk east / west; `--max-tiles 32` crops only 15 attack frames,
+  Kangaskhan's largest). So `sub_80A7428`
+  ([`src/ground_sprite_monster.c`](../../src/ground_sprite_monster.c), sky
+  build only) gives the kinds `SKY_LIVES_ARBOK` and `SKY_LIVES_DRAPION` two
+  slots; the species' body size stays 1.
+- **Wobbuffet** is EoS's female (md 829, the one P01P01A places: her own
+  sprite 247 and her own faces), as Bibarel is: the sky build's Wobbuffet
+  sprite and faces are hers (`SKY_RED_MD` in
+  [`tools/make_sky_gen4_portraits.py`](../../tools/make_sky_gen4_portraits.py)).
+  um0403 / um0404 give her `SetAnimation(22)` (group 13 once, the nod) and
+  `4` (group 7 loop); the others only `2`.
+- Every palette is the species' Red overworld palette (the Gen 4 batch's for
+  Weavile and Drapion) and the converter's own pick.
+
 ### Animation ids
 
 Every `SetAnimation` the chapter-3 scripts and the um03 talk scripts give an

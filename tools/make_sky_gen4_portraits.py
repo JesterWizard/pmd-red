@@ -51,7 +51,13 @@ SKY_RED_SPECIES = {  # folder: national dex
     "grovyle": 253, "duskull": 355, "kangaskhan": 115, "marowak": 105, "ursaring": 217,
     "teddiursa": 216, "vigoroth": 288, "shuppet": 353, "murkrow": 198, "togepi": 175,
     "politoed": 186, "poochyena": 261, "spinda": 327,
+    # chapter 4's free-roam folk (documentation/Features/SkyChapter3.md, "Chapter 4's townsfolk")
+    "arbok": 24, "wynaut": 360, "wobbuffet": 202,
 }
+# Species whose faces come from another EoS md entry than the species' first
+# (male) one: the female Wobbuffet (md 829, NPC_SOONANSU) has her own faces,
+# as she has her own sprite (src/data/ax/wobbuffetsky.h).
+SKY_RED_MD = {"wobbuffet": 829}
 GEN4_H = ROOT / "include" / "constants" / "sky_gen4.h"
 EMOTIONS = ["Normal", "Happy", "Pained", "Angry", "Worried", "Sad", "Crying",
             "Shouting", "TearyEye", "Determined", "Joyous", "Inspired", "Surprised"]
@@ -112,7 +118,7 @@ def main() -> int:
         folder = SKY_RED_OUT / name
         folder.mkdir(parents=True, exist_ok=True)
         for e, emo in ALL_EMOTIONS:
-            img = kao.get(by_dex[dex] - 1, 2 * e)
+            img = kao.get(SKY_RED_MD.get(name, by_dex[dex]) - 1, 2 * e)
             if img is not None:
                 img.get().convert("RGBA").save(folder / f"{emo}.png")
                 total += 1

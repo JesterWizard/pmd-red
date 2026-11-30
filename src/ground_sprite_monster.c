@@ -26,6 +26,13 @@ void sub_80A7428(struct UnkGroundSpriteStruct *ptr, s32 a1_, s32 monsterId_, s32
     file = OpenFile(name, &gMonsterFileArchive);
     GetFileDataPtr(file, 0); // Unused return value
     spStruct.unk0 = GetBodySize(monsterId);
+#ifdef SKY_STORY
+    /* EoS's Arbok and Drapion stand and walk in frames of 20 to 24 OBJ tiles;
+     * a ground slot is 16 tiles per body-size unit (sub_80A62F0), so these
+     * actors take two (the species' own body size stays 1). */
+    if (a1 == SKY_LIVES_ARBOK || a1 == SKY_LIVES_DRAPION)
+        spStruct.unk0 = 2;
+#endif
     if (monsterId == MONSTER_STATUE) {
         spStruct.unk2 = 0x122;
     }
