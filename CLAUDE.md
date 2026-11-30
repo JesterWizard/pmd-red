@@ -20,7 +20,9 @@ scripts/cloud/setup.sh          # toolchain, baserom.gba, mgba_shot (--agbcc, --
 scripts/cloud/smoke_test.sh     # headless boot check (prints SMOKE TEST PASSED)
 scripts/cloud/screenshot.sh     # screenshots into build/screenshots/
 scripts/cloud/sky_regression.sh # sky demake regression suite (PASS/FAIL per check, ~4 min)
-scripts/cloud/build_emulators.sh # mGBA + melonDS from third_party/ -> build/tools/melonds_rpc (EoS side)
+scripts/cloud/build_emulators.sh # mGBA + melonDS from third_party/ -> build/tools/melonds_rpc, melonds_shot
+scripts/cloud/compare/side_by_side.py -o DIR   # EoS vs GBA: report.txt + contact sheets
+tools/event_editor/chapter_status.py EOS.nds --chapter N   # static: what of chapter N is ported
 ```
 
 - Run the sky regression suite after any sky change. `--no-vanilla` skips the
@@ -46,5 +48,6 @@ scripts/cloud/build_emulators.sh # mGBA + melonDS from third_party/ -> build/too
 - `.claude/skills/rom-screenshot`: boot the ROM and look at it in-game.
 - Save-layout changes follow `.cursor/skills/save-sram-layout/SKILL.md`.
 - `scripts/cloud/melonds/`: headless melonDS (`build/tools/melonds_shot`) for EoS reference captures.
+- `.claude/skills/port-chapter`: porting / comparing an EoS chapter cheaply (text reports before images).
 - Sky scenes, story CGs and opening timings are text under `events/sky/` (compiled by the build;
   editor: `python3 tools/event_editor/serve.py`): `documentation/EventEditor.md`.

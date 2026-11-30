@@ -135,28 +135,57 @@ submodules itself (shallow) if they are not checked out.
 | Submodule | Version | Built to |
 | --- | --- | --- |
 | `third_party/mgba` | 0.10.2, the same as Ubuntu's `libmgba-dev` | `build/emu/mgba-install/` (static `libmgba.a` + headers) |
-| `third_party/melonDS` | 1.1, interpreter only (no JIT) | `build/emu/melonDS/src/libcore.a` |
+| `third_party/melonDS` | master `ff972523` (2026-11), JIT built in | `build/emu/melonDS/src/libcore.a` |
 
 Tools it builds into `build/tools/`:
 
-- `melonds_rpc ROM.nds [SAV]`: the DS twin of `mgba_rpc`, for running Explorers
-  of Sky next to the GBA port. Same line protocol (`run N KEYS`, `read ADDR LEN`,
-  `fb`, `save`/`load PATH`, `frame`, `setframe`, `quit`), plus `touch X Y` /
-  `release` and `png PATH` (both screens, 256x384). Keys add `X=1024 Y=2048` to
-  the GBA mask. Boots by direct boot with melonDS's FreeBIOS and generated
-  firmware, so no BIOS or firmware dumps are needed; the clock is fixed and no
-  save is written, so runs are deterministic. Full protocol: the comment at the
-  top of `scripts/cloud/melonds_rpc.cpp`.
+- `melonds_rpc [--jit] ROM.nds [SAV]`: the DS twin of `mgba_rpc`, for running
+  Explorers of Sky next to the GBA port. Same line protocol (`run N KEYS`,
+  `read ADDR LEN`, `fb`, `save`/`load PATH`, `frame`, `setframe`, `quit`), plus
+  `touch X Y` / `release` and `png PATH` (both screens, 256x384). Keys add
+  `X=1024 Y=2048` to the GBA mask. Boots by direct boot with melonDS's FreeBIOS
+  and generated firmware, so no BIOS or firmware dumps are needed; the clock is
+  fixed and no save is written, so runs are deterministic. It interprets the
+  ARM code unless `--jit` (about 4x faster; savestates load in either mode).
+  Full protocol: the comment at the top of `scripts/cloud/melonds_rpc.cpp`.
+- `melonds_shot`: scripted EoS captures (`scripts/cloud/melonds/README.md`).
 - `mgba_rpc_vendored`, `mgba_shot_vendored`: `mgba_rpc` / `mgba_shot` linked
   against `third_party/mgba` instead of the system library. Same version, and
   checked to give bit-identical frames and RAM to the system build.
 
-The EoS ROM is not in the repository (`*.nds` is gitignored). Put your own dump
-somewhere local, e.g. `eos.nds` at the repository root.
+The EoS (US) ROM is not in the repository (`*.nds` is gitignored). Put your own
+dump at `baserom.nds` in the repository root (the build's `EOS_ROM` default).
 
 ```bash
-printf 'run 600 0\npng build/screenshots/eos.png\nquit\n' | build/tools/melonds_rpc eos.nds
+printf 'run 600 0\npng build/screenshots/eos.png\nquit\n' | build/tools/melonds_rpc baserom.nds
 ```
+
+## Comparing with Explorers of Sky
+
+Tools for porting a chapter without spending most of the effort on looking.
+The agent recipe is `.claude/skills/port-chapter/SKILL.md`.
+
+- `tools/event_editor/chapter_status.py baserom.nds --chapter N`: a static
+  checklist (no emulator, a few seconds; decompiles cached in
+  `build/eos_cache/`). Per EoS script of the chapter: ported (which .scene
+  group), only mentioned, or MISSING; how many of its messages are on the GBA;
+  `TODO eos` left; then unionall's `EVENT_MNN_*` coroutines. `--missing NAME`
+  lists one script's lines the GBA lacks; `--dump DIR` writes every script as
+  .exps to grep.
+- `scripts/cloud/melonds/eos_boot_patch.py IN.nds OUT.nds --chapter N`: a copy
+  of EoS whose New Game starts at chapter N's card (or `--scenario M S
+  --event EVENT_X`).
+- `scripts/cloud/compare/side_by_side.py -o DIR`: plays a scene in both games
+  (from boot, a `--*-goto` pre-roll or `--*-state` savestates) and stops at each
+  still moment (on the GBA: each dialogue box waiting for a key, from the
+  game's own state). Writes `report.txt` (per keyframe: EoS frame, ground
+  script, `$SCENARIO_MAIN` | GBA frame, map, scenario, speaker and text; plus
+  each side's script, map and music changes), contact sheets `sheet_NN.png`
+  (EoS top, EoS bottom at half size, GBA; 6 pairs each), full-size frames in
+  `kf/` and `report.json`. `--save-states DIR` keeps the pre-roll point.
+  `--only gba` runs the GBA alone. EoS addresses (US): the ground script name
+  at `0x02115938`; the script variables from pmdsky-debug's `SCRIPT_VARS`
+  (`0x0209D870`) and `SCRIPT_VARS_VALUES` (`0x022AB0AC`).
 
 ## mgba_shot
 

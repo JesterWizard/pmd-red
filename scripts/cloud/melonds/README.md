@@ -7,18 +7,22 @@ firmware, direct boot, the software renderer and the JIT. It runs at about
 
 ## Build
 
-The melonDS core must be built first as a static library (`libcore.a` plus
-teakra). Configure it with
-`-DBUILD_QT_SDL=OFF -DENABLE_OGLRENDERER=OFF -DENABLE_GDBSTUB=OFF`
-(Release, the default JIT and LTO). The defaults expect `/opt/src/melonDS/build`.
+`scripts/cloud/build_emulators.sh` builds it, with the melonDS core from
+`third_party/melonDS` (a pinned submodule, JIT on), into
+`build/tools/melonds_shot`. By hand, once the core is built:
 
 ```bash
 make -C scripts/cloud/melonds        # -> build/tools/melonds_shot
-make -C scripts/cloud/melonds MELONDS=/path/to/melonDS MELONDS_BUILD=/path/to/build
+make -C scripts/cloud/melonds MELONDS=/path/to/melonDS MELONDS_BUILD=/path/to/build   # another core
 ```
 
-It needs `libpng-dev` and the g++ that built the core, because the objects
-are LTO.
+Another core must be configured with
+`-DBUILD_QT_SDL=OFF -DENABLE_OGLRENDERER=OFF -DENABLE_GDBSTUB=OFF` (Release,
+JIT on). It needs `libpng-dev`.
+
+`build/tools/melonds_rpc` (scripts/cloud/melonds_rpc.cpp) is the same core
+behind mgba_rpc's line protocol, for scripts that decide as they go
+(`scripts/cloud/compare/side_by_side.py`); melonds_shot is for fixed scripts.
 
 ## Run
 
@@ -85,6 +89,11 @@ Input notes:
 The total size is 0xA50F0 bytes.
 
 ## EoS (US) helpers
+
+- `eos_boot_patch.py IN.nds OUT.nds --chapter N` (or `--scenario MAIN SUB
+  --event EVENT_X [--ground LEVEL]`; `--list EVENT_M05` lists coroutines):
+  the general form of `eos_ch4_patch.py` below, so New Game starts at any
+  chapter or event. Keep the output outside the repo.
 
 - `eos_ch4_patch.py IN.nds OUT.nds` patches four u16 parameters in
   `SCRIPT/COMMON/unionall.ssb` (EVENT_DIVIDE_FIRST, case [2,0]). After the patch,

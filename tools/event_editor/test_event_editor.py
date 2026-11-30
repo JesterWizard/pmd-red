@@ -451,5 +451,26 @@ class CfgFile(unittest.TestCase):
         self.assertEqual(c.text(), "# top\n[a]\nx = 200      # one\ny = 2\n\n[b]\nz = 3\n")
 
 
+class ChapterStatus(unittest.TestCase):
+    """tools/event_editor/chapter_status.py: EoS messages and matching them on the GBA."""
+
+    def test_messages(self):
+        import chapter_status as C
+        msgs = C.eos_messages(EOS_GUILD)
+        self.assertEqual([v for _, v in msgs], [
+            [" Hmm?", " Hmm..."],
+            [" No.[K] I refuse to be paralyzed\nby this any longer, [hero]!"],
+            [" The footprint is [c_kind:ATTENDANT1]'s! [CS:N]Zubat[CR]?"]])
+        # menu choices are not messages
+        self.assertEqual([v for _, v in C.eos_messages(EOS_MENU)], [[" Ready?"]])
+
+    def test_norm_matches_both_sides(self):
+        import chapter_status as C
+        eos = " No.[K] I refuse to be paralyzed\nby this any longer, [hero]!"
+        gba = "No.{WAIT_PRESS} I refuse to be paralyzed\\nby this any longer, {NAME_0}!"
+        self.assertEqual(C.norm(eos), C.norm(gba))
+        self.assertEqual(C.norm(eos), "no i refuse to be paralyzed by this any longer")
+
+
 if __name__ == "__main__":
     unittest.main()

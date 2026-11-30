@@ -8,12 +8,13 @@
  *
  * Boots ROM by direct boot with melonDS's FreeBIOS and generated firmware (no
  * BIOS or firmware dumps needed), no save file, the clock fixed at
- * 2008-01-01 12:00:00, interpreter only (no JIT) and the software 3D
+ * 2008-01-01 12:00:00, the interpreter (no JIT) and the software 3D
  * renderer: runs are deterministic, the same commands give the same answers.
- * With a third argument SAV, the save file is loaded from SAV at boot (it is
- * never written back).
+ * With SAV, the save file is loaded from SAV at boot (it is never written
+ * back). --jit runs the ARM code through melonDS's JIT: several times faster,
+ * for long pre-rolls; its savestates load in either mode.
  *
- * Usage: melonds_rpc ROM.nds [SAV]
+ * Usage: melonds_rpc [--jit] ROM.nds [SAV]
  *
  * Commands (numbers are decimal or 0x hex):
  *   run N KEYS       emulate N frames holding KEYS (a DS key bit mask:
@@ -63,6 +64,7 @@
 #include "Platform.h"
 #include "Savestate.h"
 #include "GPU.h"
+#include "GPU_Soft.h"
 
 using namespace melonDS;
 
@@ -272,16 +274,20 @@ static void Reply(const char* fmt, ...)
 // Both screens as 256x384 RGB, top screen first.
 static void FrameRGB(NDS& nds, std::vector<u8>& out)
 {
-    out.resize((size_t)W * H * 2 * 3);
-    int fb = nds.GPU.FrontBuffer;
+    out.assign((size_t)W * H * 2 * 3, 0);
+    void* screens[2] = {nullptr, nullptr};
+    if (!nds.GPU.GetFramebuffers(&screens[0], &screens[1]))
+        return;
     for (int s = 0; s < 2; s++) {
-        const u32* src = nds.GPU.Framebuffer[fb][s].get();
+        const u32* src = static_cast<const u32*>(screens[s]);
+        if (!src) continue;
         u8* dst = out.data() + (size_t)s * W * H * 3;
         for (int i = 0; i < W * H; i++) {
-            u32 c = src ? src[i] : 0;  // 0xAARRGGBB
-            dst[i * 3 + 0] = (c >> 16) & 0xFF;
-            dst[i * 3 + 1] = (c >> 8) & 0xFF;
-            dst[i * 3 + 2] = c & 0xFF;
+            u32 c = src[i];  // 0xAARRGGBB, 6-bit components << 2
+            u8 r = (c >> 16) & 0xFF, g = (c >> 8) & 0xFF, b = c & 0xFF;
+            dst[i * 3 + 0] = r | (r >> 6);
+            dst[i * 3 + 1] = g | (g >> 6);
+            dst[i * 3 + 2] = b | (b >> 6);
         }
     }
 }
@@ -319,8 +325,15 @@ static bool ParseNum(const char* s, unsigned long long& out)
 
 int main(int argc, char** argv)
 {
+    bool jit = false;
+    if (argc > 1 && !strcmp(argv[1], "--jit")) {
+        jit = true;
+        argv[1] = argv[0];
+        argv++;
+        argc--;
+    }
     if (argc < 2 || argc > 3) {
-        fprintf(stderr, "usage: %s ROM.nds [SAV]\n", argv[0]);
+        fprintf(stderr, "usage: %s [--jit] ROM.nds [SAV]\n", argv[0]);
         return 2;
     }
 
@@ -331,8 +344,12 @@ int main(int argc, char** argv)
     }
 
     NDSArgs args;
-    args.JIT = std::nullopt;
+    if (!jit)
+        args.JIT = std::nullopt;
     auto nds = std::make_unique<NDS>(std::move(args));
+    nds->SetRenderer(std::make_unique<SoftRenderer>(*nds));
+    RendererSettings rs{1, false, false, false};  // native resolution, unthreaded
+    nds->GetRenderer().SetRenderSettings(rs);
 
     std::optional<NDSCart::NDSCartArgs> cartArgs;
     std::vector<u8> sav;
@@ -354,8 +371,8 @@ int main(int argc, char** argv)
         return 1;
     }
 
-    nds->Reset();
     nds->SetNDSCart(std::move(cart));
+    nds->Reset();
     nds->RTC.SetDateTime(2008, 1, 1, 12, 0, 0);
     nds->SetupDirectBoot("rom.nds");
     nds->Start();

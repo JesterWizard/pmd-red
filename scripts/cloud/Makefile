@@ -28,6 +28,11 @@ MGBA_LIB := $(MGBA_PREFIX)/lib/libmgba.a
 MELONDS_SRC := ../../third_party/melonDS/src
 MELONDS_BUILD := $(EMU_DIR)/melonDS/src
 MELONDS_LIBS := $(MELONDS_BUILD)/libcore.a $(MELONDS_BUILD)/teakra/src/libteakra.a
+# The core's public defines (build_emulators.sh builds it with the JIT): the
+# headers' class layouts depend on them, so the driver must match.
+UNAME_M := $(shell uname -m)
+MELONDS_ARCH := $(if $(filter aarch64 arm64,$(UNAME_M)),ARM64,x86_64)
+MELONDS_DEFS := -DJIT_ENABLED -DARCHITECTURE_$(MELONDS_ARCH)=1
 
 .PHONY: all vendored melonds clean
 
@@ -50,7 +55,7 @@ $(VRPC): mgba_rpc.c Makefile $(MGBA_LIB) | $(TOOL_DIR)
 	cc -std=c11 -Wall -Wextra -O2 -I$(MGBA_PREFIX)/include mgba_rpc.c -o $@ $(MGBA_LIB) -lm -lpthread
 
 $(MELONDS): melonds_rpc.cpp Makefile $(MELONDS_LIBS) | $(TOOL_DIR)
-	c++ -std=c++17 -Wall -O2 -I$(MELONDS_SRC) -I$(MELONDS_BUILD) melonds_rpc.cpp -o $@ $(MELONDS_LIBS) -lpng -lpthread
+	c++ -std=c++17 -Wall -O2 $(MELONDS_DEFS) -I$(MELONDS_SRC) -I$(MELONDS_BUILD) melonds_rpc.cpp -o $@ $(MELONDS_LIBS) -lpng -lpthread
 
 $(MGBA_LIB) $(MELONDS_LIBS):
 	@echo "$@ is missing: run scripts/cloud/build_emulators.sh" >&2; exit 1

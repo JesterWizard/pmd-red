@@ -4,7 +4,8 @@
 #
 #   third_party/mgba     mGBA 0.10.2 (the same version as Ubuntu's libmgba-dev)
 #                        -> build/emu/mgba-install/{include,lib/libmgba.a}
-#   third_party/melonDS  melonDS 1.1 core, no Qt/SDL frontend, no JIT, no OpenGL
+#   third_party/melonDS  melonDS master (ff972523, 2026-11), no Qt/SDL frontend, no OpenGL (JIT built
+#                        in; melonds_rpc uses it only with --jit)
 #                        -> build/emu/melonDS/src/libcore.a
 #
 # then the drivers in scripts/cloud/ (make -C scripts/cloud emu):
@@ -12,6 +13,7 @@
 #   build/tools/melonds_rpc        DS twin of mgba_rpc (see melonds_rpc.cpp)
 #   build/tools/mgba_rpc_vendored  mgba_rpc linked against third_party/mgba
 #   build/tools/mgba_shot_vendored mgba_shot linked against third_party/mgba
+#   build/tools/melonds_shot      scripted EoS captures (scripts/cloud/melonds/README.md)
 #
 # The submodules are fetched (shallow) if they are not checked out yet. Safe to
 # re-run: cmake and ninja only rebuild what changed.
@@ -87,7 +89,7 @@ if [[ "$DO_MELONDS" == 1 ]]; then
   log "melonDS: building core (log: $LOG_DIR/emu.log)"
   run_logged "melonDS cmake" cmake -S third_party/melonDS -B build/emu/melonDS "${GEN[@]}" \
     -DCMAKE_BUILD_TYPE=Release -DBUILD_QT_SDL=OFF -DENABLE_OGLRENDERER=OFF \
-    -DENABLE_GDBSTUB=OFF -DENABLE_JIT=OFF -DENABLE_LTO_RELEASE=OFF
+    -DENABLE_GDBSTUB=OFF -DENABLE_JIT=ON -DENABLE_LTO_RELEASE=OFF
   run_logged "melonDS build" cmake --build build/emu/melonDS -j "$JOBS"
   log "melonDS: build/emu/melonDS/src/libcore.a ready"
 fi
@@ -96,7 +98,10 @@ targets=()
 [[ "$DO_MGBA" == 1 ]] && targets+=(vendored)
 [[ "$DO_MELONDS" == 1 ]] && targets+=(melonds)
 run_logged "make -C scripts/cloud ${targets[*]}" make -C scripts/cloud "${targets[@]}"
-for t in melonds_rpc mgba_rpc_vendored mgba_shot_vendored; do
+if [[ "$DO_MELONDS" == 1 ]]; then
+  run_logged "make -C scripts/cloud/melonds" make -C scripts/cloud/melonds
+fi
+for t in melonds_rpc melonds_shot mgba_rpc_vendored mgba_shot_vendored; do
   [[ -x build/tools/$t ]] && log "ready: build/tools/$t"
 done
 log "done in ${SECONDS}s"
