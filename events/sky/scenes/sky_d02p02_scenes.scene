@@ -4268,10 +4268,10 @@ script g27_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
     SELECT_MAP SKY_TREASURE_TOWN_SQUARE
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
-    # eos: supervision_StationCommon(99); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=8 sector=1   # EoS supervision_StationCommon(99): enter.sse's layer 99, free roam's sector 1 (Duskull; Electivire and Chansey destroy themselves before scenario 8 / 12)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     # eos: supervision_LoadStation(LEVEL_T01P01A, 'UM03'): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
-    # eos: supervision_Station(10); (the map's own NPCs: none in a scene)
+    SELECT_LIVES group=8 sector=2   # EoS supervision_Station(10): UM03's layer 10, the townsfolk (free roam's sector 2)
     SKY_CAMERA_SET x=408 y=136   # EoS camera_SetMyself<performer 0>
     WAIT 1
     FADE_IN wait=FALSE frames=30
@@ -4394,10 +4394,10 @@ script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
     SELECT_MAP SKY_TREASURE_TOWN_WEST
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
-    # eos: supervision_StationCommon(99); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=9 sector=1   # EoS supervision_StationCommon(99): enter.sse's layer 99, free roam's sector 1 (Kangaskhan, the Kecleon brothers; Xatu destroys itself before scenario 12)
     # eos: supervision_Acting(0); (only the camera's performer)
     # eos: supervision_LoadStation(LEVEL_T01P02A, 'UM03'): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
-    # eos: supervision_Station(10); (the map's own NPCs: none in a scene)
+    SELECT_LIVES group=9 sector=2   # EoS supervision_Station(10): UM03's layer 10, the townsfolk (free roam's sector 2)
     SKY_CAMERA_SET x=312 y=88   # EoS camera_SetMyself<performer 0>
     WAIT 1
     SKY_CAMERA_MOVE dy=4 speed=384   # EoS MovePositionMark<performer 0>(1.5, Position<'m0', 42, 20.5>);
@@ -4436,10 +4436,10 @@ script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
     SELECT_MAP SKY_TREASURE_TOWN_SQUARE
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
-    # eos: supervision_StationCommon(99); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=8 sector=1   # EoS supervision_StationCommon(99): enter.sse's layer 99, free roam's sector 1 (Duskull; Electivire and Chansey destroy themselves before scenario 8 / 12)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     # eos: supervision_LoadStation(LEVEL_T01P01A, 'UM03'): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
-    # eos: supervision_Station(10); (the map's own NPCs: none in a scene)
+    SELECT_LIVES group=8 sector=2   # EoS supervision_Station(10): UM03's layer 10, the townsfolk (free roam's sector 2)
     SKY_CAMERA_SET x=240 y=136   # EoS camera_SetMyself<performer 0>
     WAIT 1
     FADE_IN wait=TRUE frames=30

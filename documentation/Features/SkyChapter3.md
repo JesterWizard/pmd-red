@@ -259,7 +259,17 @@ tools/convert_eos_wan_to_ax.py convert EOS.nds 383 kecleonsky --palette 3 --grou
   Magnezone keeps the Gen 4 batch's cropping (20 frames).
 - **Not converted**: the town's Electivire, Chansey and Xatu (T01P01A and
   T01P02A `enter.sse`, layer 99) destroy themselves before scenario 8 / 12
-  (chapter 3 is scenario 4). Chapter 2's kinds cover the rest of the free roam
+  (chapter 3 is scenario 4; checked again in `enter00.ssb`: `def 4 for actor
+  ACTOR_NPC_EREKIBURU` runs `Destroy()` below [8, 0], and m03a0107 says
+  "It looks as if Electivire isn't around today").
+- **The town tour** (m03a0107-m03a0109) shows the town's NPCs as EoS does:
+  its `supervision_StationCommon(99)` (Duskull; Kangaskhan and the Kecleon
+  brothers on the west side) and `supervision_Station(10)` (UM03's
+  townsfolk) are the free roam's sectors 1 and 2 of the square's / west
+  side's group (`SELECT_ENTITIES group=8 sector=1`, `SELECT_LIVES group=8
+  sector=2`, groups 9 for m03a0108), from `HAND` in
+  `tools/event_editor/ch3/station.py`. The translator leaves a scene's
+  station NPCs out, so they were missing. Chapter 2's kinds cover the rest of the free roam
   (Chatot, Loudred, Diglett, Dugtrio, Wigglytuff, Chimecho, Sunflora, Bidoof,
   Corphish, Spoink, Pidgey, Seedot, Swellow, Wurmple, Ledyba). `UNIT_NPC*`,
   `ADVENTURE_NPC*` and `PLAYER_APPOINT` are the team.
