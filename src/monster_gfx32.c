@@ -8,8 +8,10 @@
 #ifndef SKY_DROP_ax_breloom
 #include "data/ax/breloom.h"
 #endif
+#ifndef SKY_STORY /* the sky build uses gAxSlakothsky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_slakoth
 #include "data/ax/slakoth.h"
+#endif
 #endif
 #ifndef SKY_STORY /* the sky build uses gAxVigorothsky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_vigoroth

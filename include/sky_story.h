@@ -98,7 +98,24 @@
 #define SKY_LIVES_DRAPION        190 /* NPC_DORAPION */
 #define SKY_LIVES_WYNAUT         191 /* NPC_SOONANO */
 #define SKY_LIVES_WOBBUFFET      192 /* NPC_SOONANSU */
-#define SKY_LIVES_KIND_COUNT 46
+/* Chapter 5 (documentation/Features/SkyChapter5.md): the Waterfall Cave's and the
+ * Hot Spring's folk, the guild's night; the angry Wigglytuff (NPC_DARK_PUKURIN)
+ * is Wigglytuff on his own sprite file, axw40 (ground_sprite_monster.c). */
+#define SKY_LIVES_BELLSPROUT       193 /* NPC_MADATSUBOMI */
+#define SKY_LIVES_MANKEY           194 /* NPC_MANKII */
+#define SKY_LIVES_PRIMEAPE         195 /* NPC_OKORIZARU */
+#define SKY_LIVES_PONYTA           196 /* NPC_PONIITA */
+#define SKY_LIVES_SANDSLASH        197 /* NPC_SANDOPAN */
+#define SKY_LIVES_SCYTHER          198 /* NPC_SUTORAIKU */
+#define SKY_LIVES_SLOWPOKE         199 /* NPC_YADON */
+#define SKY_LIVES_SLAKOTH          200 /* NPC_NAMAKERO */
+#define SKY_LIVES_TORKOAL          201 /* NPC_KOOTASU */
+#define SKY_LIVES_ZANGOOSE         202 /* NPC_ZANGUUSU */
+#define SKY_LIVES_CAMERUPT         203 /* NPC_BAKUUDA */
+#define SKY_LIVES_ELECTIVIRE       204 /* NPC_EREKIBURU */
+#define SKY_LIVES_GALLADE          205 /* NPC_ERUREIDO */
+#define SKY_LIVES_WIGGLYTUFF_ANGRY 206 /* NPC_DARK_PUKURIN */
+#define SKY_LIVES_KIND_COUNT 60
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -195,6 +212,12 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_DECENT_SENTRY_DUTY          77 /* EoS BGM_DECENT_SENTRY_DUTY (bgm0067) */
 #define MUS_SKY_FAILED_SENTRY_DUTY          78 /* EoS BGM_FAILED_SENTRY_DUTY (bgm0068) */
 #define MUS_SKY_THE_GATEKEEPERS             952 /* EoS BGM_THE_GATEKEEPERS (bgm 4): sentry duty (the Sky Jukebox's) */
+/* chapter 5 (documentation/Features/SkyChapter5.md) */
+#define MUS_SKY_THAT_SHAPE                  79 /* EoS BGM_THAT_SHAPE (bgm0192) */
+#define MUS_SKY_RAIN2                       80 /* EoS BGM_RAIN2 (bgm0125): the night's rain */
+#define MUS_SKY_STORMY_OCEAN1               81 /* EoS BGM_STORMY_OCEAN1 (bgm0128) */
+#define MUS_SKY_I_SAW_SOMETHING_AGAIN       954 /* EoS BGM_I_SAW_SOMETHING_AGAIN (the Sky Jukebox's) */
+#define MUS_SKY_WATERFALL_CAVE              955 /* EoS BGM_WATERFALL_CAVE (bgm 24; the Sky Jukebox's) */
 /* Sky Jukebox range (src/data/sky_jukebox_data.h, SKY_JUKEBOX_FIRST_SONG):
  * chapter 2's songs play the jukebox's conversion. */
 #define MUS_SKY_WIGGLYTUFFS_GUILD           940 /* EoS BGM_WIGGLYTUFFS_GUILD (bgm 7) */

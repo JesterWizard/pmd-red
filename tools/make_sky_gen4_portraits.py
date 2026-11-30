@@ -53,6 +53,8 @@ SKY_RED_SPECIES = {  # folder: national dex
     "politoed": 186, "poochyena": 261, "spinda": 327,
     # chapter 4's free-roam folk (documentation/Features/SkyChapter3.md, "Chapter 4's townsfolk")
     "arbok": 24, "wynaut": 360, "wobbuffet": 202,
+    # chapter 5's actors (documentation/Features/SkyChapter5.md)
+    "bellsprout": 69, "mankey": 56, "primeape": 57, "ponyta": 77, "sandslash": 28, "scyther": 123, "slowpoke": 79, "slakoth": 287, "torkoal": 324, "zangoose": 335, "camerupt": 323,
 }
 # Species whose faces come from another EoS md entry than the species' first
 # (male) one: the female Wobbuffet (md 829, NPC_SOONANSU) has her own faces,

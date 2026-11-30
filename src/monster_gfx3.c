@@ -30,8 +30,10 @@
 #ifndef SKY_DROP_ax_sandshrew
 #include "data/ax/sandshrew.h"
 #endif
+#ifndef SKY_STORY /* the sky build uses gAxSandslashsky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_sandslash
 #include "data/ax/sandslash.h"
+#endif
 #endif
 #ifndef SKY_DROP_ax_nidoranf
 #include "data/ax/nidoranf.h"

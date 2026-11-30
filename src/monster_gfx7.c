@@ -29,8 +29,10 @@
 #ifndef SKY_DROP_ax_machamp
 #include "data/ax/machamp.h"
 #endif
+#ifndef SKY_STORY /* the sky build uses gAxBellsproutsky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_bellsprout
 #include "data/ax/bellsprout.h"
+#endif
 #endif
 #ifndef SKY_DROP_ax_weepinbell
 #include "data/ax/weepinbell.h"

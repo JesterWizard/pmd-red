@@ -92,6 +92,12 @@ SONGS = [
     (76, 66, "sky_good_sentry_duty"),
     (77, 67, "sky_decent_sentry_duty"),
     (78, 68, "sky_failed_sentry_duty"),
+    # chapter 5 (documentation/Features/SkyChapter5.md): EoS bgm0192 "That
+    # Shape" (BGM_THAT_SHAPE, the shape behind the waterfall), bgm0125 "Rain2"
+    # and bgm0128 "Stormy Ocean1" (the night's rain and the sea, m05a08xx).
+    (79, 192, "sky_that_shape"),
+    (80, 125, "sky_rain2"),
+    (81, 128, "sky_stormy_ocean"),
 ]
 
 RENDER_SECONDS = 90

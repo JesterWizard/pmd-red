@@ -46,11 +46,41 @@ and _06_09.
    viewer of its own (with the scenes).
    The maps' station is gs184, Red's Sinister Woods entrance slot
    (`events/sky/scenes/sky_d04p01_scenes.scene`; group 0 is a placeholder).
-2. **Actors, faces, music, sounds**: the new characters (Wigglytuff's angry
-   form, three Poochyena, Zangoose, Scyther, Sandslash, Slowpoke, Slakoth,
-   Ponyta, Corphish, Bellsprout, Torkoal, Teddiursa, Camerupt, Ursaring,
-   Mankey, Primeape, Electabuzz, Gallade), the songs (Waterfall Cave, "That
-   Shape", "I Saw Something Again", the Guild remix, the rain) and the SEs.
+2. **Actors, faces, music** (done):
+
+   | Kind | No. | EoS actor | EoS md | Sprite | Palette |
+   |---|---|---|---|---|---|
+   | `SKY_LIVES_BELLSPROUT` | 193 | NPC_MADATSUBOMI | 69 | `gAxBellsproutsky` | 3 |
+   | `SKY_LIVES_MANKEY` | 194 | NPC_MANKII | 56 | `gAxMankeysky` | 4 |
+   | `SKY_LIVES_PRIMEAPE` | 195 | NPC_OKORIZARU | 57 | `gAxPrimeapesky` | 6 |
+   | `SKY_LIVES_PONYTA` | 196 | NPC_PONIITA | 677 (female) | `gAxPonytasky` | 0 |
+   | `SKY_LIVES_SANDSLASH` | 197 | NPC_SANDOPAN | 28 | `gAxSandslashsky` | 4 |
+   | `SKY_LIVES_SCYTHER` | 198 | NPC_SUTORAIKU | 123 | `gAxScythersky` | 8 |
+   | `SKY_LIVES_SLOWPOKE` | 199 | NPC_YADON | 79 | `gAxSlowpokesky` | 5 |
+   | `SKY_LIVES_SLAKOTH` | 200 | NPC_NAMAKERO | 315 | `gAxSlakothsky` | 4 |
+   | `SKY_LIVES_TORKOAL` | 201 | NPC_KOOTASU | 352 | `gAxTorkoalsky` | 6 |
+   | `SKY_LIVES_ZANGOOSE` | 202 | NPC_ZANGUUSU | 363 | `gAxZangoosesky` | 5 |
+   | `SKY_LIVES_CAMERUPT` | 203 | NPC_BAKUUDA | 951 (female) | `gAxCameruptsky` | 5 |
+   | `SKY_LIVES_ELECTIVIRE` | 204 | NPC_EREKIBURU | 508 | `gAxElectivire` (Gen 4, regenerated) | 2 |
+   | `SKY_LIVES_GALLADE` | 205 | NPC_ERUREIDO | 517 | `gAxGallade` (Gen 4, regenerated) | 10 |
+   | `SKY_LIVES_WIGGLYTUFF_ANGRY` | 206 | NPC_DARK_PUKURIN | 555 | `gAxWigglytuffangrysky` | 0 |
+
+   ```bash
+   tools/convert_eos_wan_to_ax.py convert EOS.nds <md> <name>sky --ground-groups all   # Red species
+   tools/convert_eos_wan_to_ax.py convert EOS.nds 508 electivire --ground-groups all    # Gen 4, in place
+   ```
+
+   Every palette is the converter's pick (error 0 for the Red species: their
+   Red overworld palette). NPC_EREKIBURU is Electivire. The angry Wigglytuff
+   (EoS's dark silhouette, md 555) is Wigglytuff on a sprite file of its own,
+   `axw40`, sorted after `ax528` in `gMonsterFiles` (`SKY_EXTRA_AX_COUNT`;
+   `sub_80A7428` opens it for its kind); it speaks with Wigglytuff's faces.
+   Faces: EoS's, in `graphics/portraits_sky` (`tools/make_sky_gen4_portraits.py`);
+   the female Camerupt and Ponyta have none of their own and use the species'.
+   Music: EoS bgm0192 "That Shape", bgm0125 "Rain2" and bgm0128 "Stormy
+   Ocean1" are story songs 79-81 (`tools/eos_music/convert_eos_bgm.py`);
+   "Waterfall Cave" and "I Saw Something Again..." play the Sky Jukebox's
+   conversions (955, 954); `MUS_SKY_*` in `include/sky_story.h`.
 3. **The dungeon**: EoS's Waterfall Cave (dungeon 6) floors on a Red dungeon
    slot (`tools/make_sky_dungeon_floors.py`), reachable from the crossroads.
 4. **The scenes and the flow**: `eos_import.py --chapter5-station`,

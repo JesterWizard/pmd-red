@@ -109,7 +109,7 @@ MAP = {
     127: ("Friend Area: Healing Forest", "Mystifying Forest"),
     128: ("Monster House", "Monster House!"),
 }
-SKY_STORY_IDS = range(61, 79)   # the converted EoS story songs keep their ids (73, 74: chapter 3; 75-78: chapter 4)
+SKY_STORY_IDS = range(61, 82)   # the converted EoS story songs keep their ids (73, 74: chapter 3; 75-78: chapter 4; 79-81: chapter 5)
 
 
 def main() -> None:

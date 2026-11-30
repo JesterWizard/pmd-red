@@ -24,11 +24,15 @@
 #ifndef SKY_DROP_ax_golduck
 #include "data/ax/golduck.h"
 #endif
+#ifndef SKY_STORY /* the sky build uses gAxMankeysky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_mankey
 #include "data/ax/mankey.h"
 #endif
+#endif
+#ifndef SKY_STORY /* the sky build uses gAxPrimeapesky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_primeape
 #include "data/ax/primeape.h"
+#endif
 #endif
 #ifndef SKY_DROP_ax_growlithe
 #include "data/ax/growlithe.h"

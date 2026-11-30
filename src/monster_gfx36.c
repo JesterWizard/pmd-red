@@ -34,6 +34,8 @@
 #ifndef SKY_DROP_ax_altaria
 #include "data/ax/altaria.h"
 #endif
+#ifndef SKY_STORY /* the sky build uses gAxZangoosesky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_zangoose
 #include "data/ax/zangoose.h"
+#endif
 #endif

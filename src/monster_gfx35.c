@@ -26,11 +26,15 @@
 #ifndef SKY_DROP_ax_numel
 #include "data/ax/numel.h"
 #endif
+#ifndef SKY_STORY /* the sky build uses gAxCameruptsky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_camerupt
 #include "data/ax/camerupt.h"
 #endif
+#endif
+#ifndef SKY_STORY /* the sky build uses gAxTorkoalsky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_torkoal
 #include "data/ax/torkoal.h"
+#endif
 #endif
 #ifndef SKY_STORY /* the sky build uses gAxSpoinksky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_spoink

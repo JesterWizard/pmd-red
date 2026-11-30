@@ -11,8 +11,10 @@
 #ifndef SKY_DROP_ax_mrmime
 #include "data/ax/mrmime.h"
 #endif
+#ifndef SKY_STORY /* the sky build uses gAxScythersky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_scyther
 #include "data/ax/scyther.h"
+#endif
 #endif
 #ifndef SKY_DROP_ax_jynx
 #include "data/ax/jynx.h"

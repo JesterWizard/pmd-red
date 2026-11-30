@@ -4,11 +4,13 @@
 /* Sky build: the Gen 4 sprites ax424.. sort right after ax423. */
 #ifdef SKY_STORY
 #define SKY_GEN4_AX_COUNT SKY_GEN4_MONSTER_COUNT
+#define SKY_EXTRA_AX_COUNT 1   /* axw40: the angry Wigglytuff */
 #else
 #define SKY_GEN4_AX_COUNT 0
+#define SKY_EXTRA_AX_COUNT 0
 #endif
 
-#define MONSTER_FILES_COUNT (497 + SKY_GEN4_AX_COUNT)
+#define MONSTER_FILES_COUNT (497 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT)
 
 #include "structs/str_file_system.h"
 #include "constants/monster.h"

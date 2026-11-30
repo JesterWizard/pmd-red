@@ -23,14 +23,18 @@
 #ifndef SKY_DROP_ax_golem
 #include "data/ax/golem.h"
 #endif
+#ifndef SKY_STORY /* the sky build uses gAxPonytasky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_ponyta
 #include "data/ax/ponyta.h"
+#endif
 #endif
 #ifndef SKY_DROP_ax_rapidash
 #include "data/ax/rapidash.h"
 #endif
+#ifndef SKY_STORY /* the sky build uses gAxSlowpokesky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_slowpoke
 #include "data/ax/slowpoke.h"
+#endif
 #endif
 #ifndef SKY_DROP_ax_slowbro
 #include "data/ax/slowbro.h"

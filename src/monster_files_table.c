@@ -62,7 +62,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
 #endif
     [MONSTER_RAICHU - 1] = { "ax026", &gAxRaichu,},
     [MONSTER_SANDSHREW - 1] = { "ax027", &gAxSandshrew,},
+#ifdef SKY_STORY
+    [MONSTER_SANDSLASH - 1] = { "ax028", &gAxSandslashsky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_SANDSLASH - 1] = { "ax028", &gAxSandslash,},
+#endif
     [MONSTER_NIDORAN_F - 1] = { "ax029", &gAxNidoranF,},
     [MONSTER_NIDORINA - 1] = { "ax030", &gAxNidorina,},
     [MONSTER_NIDOQUEEN - 1] = { "ax031", &gAxNidoqueen,},
@@ -114,8 +118,16 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_PERSIAN - 1] = { "ax053", &gAxPersian,},
     [MONSTER_PSYDUCK - 1] = { "ax054", &gAxPsyduck,},
     [MONSTER_GOLDUCK - 1] = { "ax055", &gAxGolduck,},
+#ifdef SKY_STORY
+    [MONSTER_MANKEY - 1] = { "ax056", &gAxMankeysky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_MANKEY - 1] = { "ax056", &gAxMankey,},
+#endif
+#ifdef SKY_STORY
+    [MONSTER_PRIMEAPE - 1] = { "ax057", &gAxPrimeapesky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_PRIMEAPE - 1] = { "ax057", &gAxPrimeape,},
+#endif
     [MONSTER_GROWLITHE - 1] = { "ax058", &gAxGrowlithe,},
     [MONSTER_ARCANINE - 1] = { "ax059", &gAxArcanine,},
     [MONSTER_POLIWAG - 1] = { "ax060", &gAxPoliwag,},
@@ -127,7 +139,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_MACHOP - 1] = { "ax066", &gAxMachop,},
     [MONSTER_MACHOKE - 1] = { "ax067", &gAxMachoke,},
     [MONSTER_MACHAMP - 1] = { "ax068", &gAxMachamp,},
+#ifdef SKY_STORY
+    [MONSTER_BELLSPROUT - 1] = { "ax069", &gAxBellsproutsky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_BELLSPROUT - 1] = { "ax069", &gAxBellsprout,},
+#endif
     [MONSTER_WEEPINBELL - 1] = { "ax070", &gAxWeepinbell,},
     [MONSTER_VICTREEBEL - 1] = { "ax071", &gAxVictreebel,},
     [MONSTER_TENTACOOL - 1] = { "ax072", &gAxTentacool,},
@@ -135,9 +151,17 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_GEODUDE - 1] = { "ax074", &gAxGeodude,},
     [MONSTER_GRAVELER - 1] = { "ax075", &gAxGraveler,},
     [MONSTER_GOLEM - 1] = { "ax076", &gAxGolem,},
+#ifdef SKY_STORY
+    [MONSTER_PONYTA - 1] = { "ax077", &gAxPonytasky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_PONYTA - 1] = { "ax077", &gAxPonyta,},
+#endif
     [MONSTER_RAPIDASH - 1] = { "ax078", &gAxRapidash,},
+#ifdef SKY_STORY
+    [MONSTER_SLOWPOKE - 1] = { "ax079", &gAxSlowpokesky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_SLOWPOKE - 1] = { "ax079", &gAxSlowpoke,},
+#endif
     [MONSTER_SLOWBRO - 1] = { "ax080", &gAxSlowbro,},
 #ifdef SKY_STORY
     [MONSTER_MAGNEMITE - 1] = { "ax081", &gAxMagnemitesky,}, /* EoS sprite + ground groups */
@@ -201,7 +225,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_STARYU - 1] = { "ax120", &gAxStaryu,},
     [MONSTER_STARMIE - 1] = { "ax121", &gAxStarmie,},
     [MONSTER_MR_MIME - 1] = { "ax122", &gAxMrMime,},
+#ifdef SKY_STORY
+    [MONSTER_SCYTHER - 1] = { "ax123", &gAxScythersky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_SCYTHER - 1] = { "ax123", &gAxScyther,},
+#endif
     [MONSTER_JYNX - 1] = { "ax124", &gAxJynx,},
     [MONSTER_ELECTABUZZ - 1] = { "ax125", &gAxElectabuzz,},
     [MONSTER_MAGMAR - 1] = { "ax126", &gAxMagmar,},
@@ -478,7 +506,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_MASQUERAIN - 1] = { "ax309", &gAxMasquerain,},
     [MONSTER_SHROOMISH - 1] = { "ax310", &gAxShroomish,},
     [MONSTER_BRELOOM - 1] = { "ax311", &gAxBreloom,},
+#ifdef SKY_STORY
+    [MONSTER_SLAKOTH - 1] = { "ax312", &gAxSlakothsky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_SLAKOTH - 1] = { "ax312", &gAxSlakoth,},
+#endif
 #ifdef SKY_STORY
     [MONSTER_VIGOROTH - 1] = { "ax313", &gAxVigorothsky,}, /* EoS sprite + ground groups */
 #else
@@ -530,8 +562,16 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_WAILMER - 1] = { "ax345", &gAxWailmer,},
     [MONSTER_WAILORD - 1] = { "ax346", &gAxWailord,},
     [MONSTER_NUMEL - 1] = { "ax347", &gAxNumel,},
+#ifdef SKY_STORY
+    [MONSTER_CAMERUPT - 1] = { "ax348", &gAxCameruptsky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_CAMERUPT - 1] = { "ax348", &gAxCamerupt,},
+#endif
+#ifdef SKY_STORY
+    [MONSTER_TORKOAL - 1] = { "ax349", &gAxTorkoalsky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_TORKOAL - 1] = { "ax349", &gAxTorkoal,},
+#endif
 #ifdef SKY_STORY
     [MONSTER_SPOINK - 1] = { "ax350", &gAxSpoinksky,}, /* EoS sprite + ground groups */
 #else
@@ -550,7 +590,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_CACTURNE - 1] = { "ax357", &gAxCacturne,},
     [MONSTER_SWABLU - 1] = { "ax358", &gAxSwablu,},
     [MONSTER_ALTARIA - 1] = { "ax359", &gAxAltaria,},
+#ifdef SKY_STORY
+    [MONSTER_ZANGOOSE - 1] = { "ax360", &gAxZangoosesky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_ZANGOOSE - 1] = { "ax360", &gAxZangoose,},
+#endif
     [MONSTER_SEVIPER - 1] = { "ax361", &gAxSeviper,},
     [MONSTER_LUNATONE - 1] = { "ax362", &gAxLunatone,},
     [MONSTER_SOLROCK - 1] = { "ax363", &gAxSolrock,},
@@ -749,79 +793,82 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_MANAPHY - 1] = { "ax526", &gAxManaphy,},
     [MONSTER_DARKRAI - 1] = { "ax527", &gAxDarkrai,},
     [MONSTER_SHAYMIN - 1] = { "ax528", &gAxShaymin,},
+    /* extra sprite files (sorted after "ax528", before "kao"): the angry
+     * Wigglytuff (EoS NPC_DARK_PUKURIN), opened by its actor kind */
+    [MONSTER_SHAYMIN] = { "axw40", &gAxWigglytuffangrysky,},
 #endif
-    [423 + SKY_GEN4_AX_COUNT] = { "kao001", gKaoBulbasaur,},
-    [424 + SKY_GEN4_AX_COUNT] = { "kao004", gKaoCharmander,},
-    [425 + SKY_GEN4_AX_COUNT] = { "kao006", gKaoCharizard,},
-    [426 + SKY_GEN4_AX_COUNT] = { "kao007", gKaoSquirtle,},
-    [427 + SKY_GEN4_AX_COUNT] = { "kao009", gKaoBlastoise,},
-    [428 + SKY_GEN4_AX_COUNT] = { "kao010", gKaoCaterpie,},
-    [429 + SKY_GEN4_AX_COUNT] = { "kao011", gKaoMetapod,},
-    [430 + SKY_GEN4_AX_COUNT] = { "kao012", gKaoButterfree,},
-    [431 + SKY_GEN4_AX_COUNT] = { "kao023", gKaoEkans,},
-    [432 + SKY_GEN4_AX_COUNT] = { "kao025", gKaoPikachu,},
-    [433 + SKY_GEN4_AX_COUNT] = { "kao038", gKaoNinetales,},
-    [434 + SKY_GEN4_AX_COUNT] = { "kao040", gKaoWigglytuff,},
-    [435 + SKY_GEN4_AX_COUNT] = { "kao050", gKaoDiglett,},
-    [436 + SKY_GEN4_AX_COUNT] = { "kao051", gKaoDugtrio,},
-    [437 + SKY_GEN4_AX_COUNT] = { "kao052", gKaoMeowth,},
-    [438 + SKY_GEN4_AX_COUNT] = { "kao053", gKaoPersian,},
-    [439 + SKY_GEN4_AX_COUNT] = { "kao054", gKaoPsyduck,},
-    [440 + SKY_GEN4_AX_COUNT] = { "kao056", gKaoMankey,},
-    [441 + SKY_GEN4_AX_COUNT] = { "kao065", gKaoAlakazam,},
-    [442 + SKY_GEN4_AX_COUNT] = { "kao066", gKaoMachop,},
-    [443 + SKY_GEN4_AX_COUNT] = { "kao069", gKaoBellsprout,},
-    [444 + SKY_GEN4_AX_COUNT] = { "kao076", gKaoGolem,},
-    [445 + SKY_GEN4_AX_COUNT] = { "kao081", gKaoMagnemite,},
-    [446 + SKY_GEN4_AX_COUNT] = { "kao094", gKaoGengar,},
-    [447 + SKY_GEN4_AX_COUNT] = { "kao104", gKaoCubone,},
-    [448 + SKY_GEN4_AX_COUNT] = { "kao115", gKaoKangaskhan,},
-    [449 + SKY_GEN4_AX_COUNT] = { "kao133", gKaoEevee,},
-    [450 + SKY_GEN4_AX_COUNT] = { "kao144", gKaoArticuno,},
-    [451 + SKY_GEN4_AX_COUNT] = { "kao145", gKaoZapdos,},
-    [452 + SKY_GEN4_AX_COUNT] = { "kao146", gKaoMoltres,},
-    [453 + SKY_GEN4_AX_COUNT] = { "kao150", gKaoMewtwo,},
-    [454 + SKY_GEN4_AX_COUNT] = { "kao152", gKaoChikorita,},
-    [455 + SKY_GEN4_AX_COUNT] = { "kao155", gKaoCyndaquil,},
-    [456 + SKY_GEN4_AX_COUNT] = { "kao158", gKaoTotodile,},
-    [457 + SKY_GEN4_AX_COUNT] = { "kao178", gKaoXatu,},
-    [458 + SKY_GEN4_AX_COUNT] = { "kao189", gKaoJumpluff,},
-    [459 + SKY_GEN4_AX_COUNT] = { "kao227", gKaoWobbuffet,},
-    [460 + SKY_GEN4_AX_COUNT] = { "kao234", gKaoSnubbull,},
-    [461 + SKY_GEN4_AX_COUNT] = { "kao235", gKaoGranbull,},
-    [462 + SKY_GEN4_AX_COUNT] = { "kao249", gKaoOctillery,},
-    [463 + SKY_GEN4_AX_COUNT] = { "kao252", gKaoSkarmory,},
-    [464 + SKY_GEN4_AX_COUNT] = { "kao260", gKaoSmeargle,},
-    [465 + SKY_GEN4_AX_COUNT] = { "kao268", gKaoRaikou,},
-    [466 + SKY_GEN4_AX_COUNT] = { "kao269", gKaoEntei,},
-    [467 + SKY_GEN4_AX_COUNT] = { "kao270", gKaoSuicune,},
-    [468 + SKY_GEN4_AX_COUNT] = { "kao273", gKaoTyranitar,},
-    [469 + SKY_GEN4_AX_COUNT] = { "kao274", gKaoLugia,},
-    [470 + SKY_GEN4_AX_COUNT] = { "kao275", gKaoHoOh,},
-    [471 + SKY_GEN4_AX_COUNT] = { "kao277", gKaoTreecko,},
-    [472 + SKY_GEN4_AX_COUNT] = { "kao280", gKaoTorchic,},
-    [473 + SKY_GEN4_AX_COUNT] = { "kao283", gKaoMudkip,},
-    [474 + SKY_GEN4_AX_COUNT] = { "kao296", gKaoLombre,},
-    [475 + SKY_GEN4_AX_COUNT] = { "kao300", gKaoShiftry,},
-    [476 + SKY_GEN4_AX_COUNT] = { "kao304", gKaoPelipper,},
-    [477 + SKY_GEN4_AX_COUNT] = { "kao307", gKaoGardevoir,},
-    [478 + SKY_GEN4_AX_COUNT] = { "kao321", gKaoMakuhita,},
-    [479 + SKY_GEN4_AX_COUNT] = { "kao325", gKaoSkitty,},
-    [480 + SKY_GEN4_AX_COUNT] = { "kao333", gKaoMedicham,},
-    [481 + SKY_GEN4_AX_COUNT] = { "kao341", gKaoGulpin,},
-    [482 + SKY_GEN4_AX_COUNT] = { "kao352", gKaoSpinda,},
-    [483 + SKY_GEN4_AX_COUNT] = { "kao365", gKaoWhiscash,},
-    [484 + SKY_GEN4_AX_COUNT] = { "kao380", gKaoKecleon,},
-    [485 + SKY_GEN4_AX_COUNT] = { "kao387", gKaoAbsol,},
-    [486 + SKY_GEN4_AX_COUNT] = { "kao388", gKaoWynaut,},
-    [487 + SKY_GEN4_AX_COUNT] = { "kao408", gKaoLatias,},
-    [488 + SKY_GEN4_AX_COUNT] = { "kao409", gKaoLatios,},
-    [489 + SKY_GEN4_AX_COUNT] = { "kao410", gKaoKyogre,},
-    [490 + SKY_GEN4_AX_COUNT] = { "kao411", gKaoGroudon,},
-    [491 + SKY_GEN4_AX_COUNT] = { "kao412", gKaoRayquaza,},
-    [492 + SKY_GEN4_AX_COUNT] = { "kao413", gKaoJirachi,},
-    [493 + SKY_GEN4_AX_COUNT] = { "kao414", gKaoDeoxysNormal,},
-    [494 + SKY_GEN4_AX_COUNT] = { "kao420", gKaoMunchlax,},
-    [495 + SKY_GEN4_AX_COUNT] = { "kao423", gKaoRayquazaCutscene,},
-    [496 + SKY_GEN4_AX_COUNT] = { "palet", gAxMonsPalette,},
+    [423 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao001", gKaoBulbasaur,},
+    [424 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao004", gKaoCharmander,},
+    [425 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao006", gKaoCharizard,},
+    [426 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao007", gKaoSquirtle,},
+    [427 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao009", gKaoBlastoise,},
+    [428 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao010", gKaoCaterpie,},
+    [429 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao011", gKaoMetapod,},
+    [430 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao012", gKaoButterfree,},
+    [431 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao023", gKaoEkans,},
+    [432 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao025", gKaoPikachu,},
+    [433 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao038", gKaoNinetales,},
+    [434 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao040", gKaoWigglytuff,},
+    [435 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao050", gKaoDiglett,},
+    [436 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao051", gKaoDugtrio,},
+    [437 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao052", gKaoMeowth,},
+    [438 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao053", gKaoPersian,},
+    [439 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao054", gKaoPsyduck,},
+    [440 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao056", gKaoMankey,},
+    [441 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao065", gKaoAlakazam,},
+    [442 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao066", gKaoMachop,},
+    [443 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao069", gKaoBellsprout,},
+    [444 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao076", gKaoGolem,},
+    [445 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao081", gKaoMagnemite,},
+    [446 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao094", gKaoGengar,},
+    [447 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao104", gKaoCubone,},
+    [448 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao115", gKaoKangaskhan,},
+    [449 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao133", gKaoEevee,},
+    [450 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao144", gKaoArticuno,},
+    [451 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao145", gKaoZapdos,},
+    [452 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao146", gKaoMoltres,},
+    [453 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao150", gKaoMewtwo,},
+    [454 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao152", gKaoChikorita,},
+    [455 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao155", gKaoCyndaquil,},
+    [456 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao158", gKaoTotodile,},
+    [457 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao178", gKaoXatu,},
+    [458 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao189", gKaoJumpluff,},
+    [459 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao227", gKaoWobbuffet,},
+    [460 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao234", gKaoSnubbull,},
+    [461 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao235", gKaoGranbull,},
+    [462 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao249", gKaoOctillery,},
+    [463 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao252", gKaoSkarmory,},
+    [464 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao260", gKaoSmeargle,},
+    [465 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao268", gKaoRaikou,},
+    [466 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao269", gKaoEntei,},
+    [467 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao270", gKaoSuicune,},
+    [468 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao273", gKaoTyranitar,},
+    [469 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao274", gKaoLugia,},
+    [470 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao275", gKaoHoOh,},
+    [471 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao277", gKaoTreecko,},
+    [472 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao280", gKaoTorchic,},
+    [473 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao283", gKaoMudkip,},
+    [474 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao296", gKaoLombre,},
+    [475 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao300", gKaoShiftry,},
+    [476 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao304", gKaoPelipper,},
+    [477 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao307", gKaoGardevoir,},
+    [478 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao321", gKaoMakuhita,},
+    [479 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao325", gKaoSkitty,},
+    [480 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao333", gKaoMedicham,},
+    [481 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao341", gKaoGulpin,},
+    [482 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao352", gKaoSpinda,},
+    [483 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao365", gKaoWhiscash,},
+    [484 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao380", gKaoKecleon,},
+    [485 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao387", gKaoAbsol,},
+    [486 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao388", gKaoWynaut,},
+    [487 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao408", gKaoLatias,},
+    [488 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao409", gKaoLatios,},
+    [489 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao410", gKaoKyogre,},
+    [490 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao411", gKaoGroudon,},
+    [491 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao412", gKaoRayquaza,},
+    [492 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao413", gKaoJirachi,},
+    [493 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao414", gKaoDeoxysNormal,},
+    [494 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao420", gKaoMunchlax,},
+    [495 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao423", gKaoRayquazaCutscene,},
+    [496 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "palet", gAxMonsPalette,},
 };

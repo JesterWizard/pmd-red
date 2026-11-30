@@ -180,6 +180,23 @@
 #endif
 #ifndef SKY_DROP_ax_wobbuffetsky
 #include "data/ax/wobbuffetsky.h"
+/* Chapter 5's actors (documentation/Features/SkyChapter5.md): Red species on EoS
+ * sprites with every ground group; Camerupt and Ponyta are EoS's females (the
+ * ones its scripts place); the angry Wigglytuff (EoS NPC_DARK_PUKURIN, md 555)
+ * is its own file, axw40 (ground_sprite_monster.c). Electivire and Gallade
+ * (Gen 4) are regenerated in place. */
+#include "data/ax/bellsproutsky.h"
+#include "data/ax/mankeysky.h"
+#include "data/ax/primeapesky.h"
+#include "data/ax/ponytasky.h"
+#include "data/ax/sandslashsky.h"
+#include "data/ax/scythersky.h"
+#include "data/ax/slowpokesky.h"
+#include "data/ax/slakothsky.h"
+#include "data/ax/torkoalsky.h"
+#include "data/ax/zangoosesky.h"
+#include "data/ax/cameruptsky.h"
+#include "data/ax/wigglytuffangrysky.h"
 #endif
 #ifndef SKY_DROP_ax_turtwig
 #include "data/ax/turtwig.h"

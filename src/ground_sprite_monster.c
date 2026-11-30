@@ -23,6 +23,11 @@ void sub_80A7428(struct UnkGroundSpriteStruct *ptr, s32 a1_, s32 monsterId_, s32
     s32 monsterIdS16 = (s16) monsterId;
 
     sprintf(name, "ax%03d", monsterIdS16);
+#ifdef SKY_STORY
+    /* the angry Wigglytuff (EoS NPC_DARK_PUKURIN): Wigglytuff on a sprite file of its own */
+    if (a1 == SKY_LIVES_WIGGLYTUFF_ANGRY)
+        sprintf(name, "axw40");
+#endif
     file = OpenFile(name, &gMonsterFileArchive);
     GetFileDataPtr(file, 0); // Unused return value
     spStruct.unk0 = GetBodySize(monsterId);
