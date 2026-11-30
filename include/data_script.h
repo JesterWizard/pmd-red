@@ -615,7 +615,9 @@
 
 // TODO: CMD_BYTE_9C
 
-// TODO: CMD_BYTE_9D
+// Glide the camera to lives index 0 (the player) at spd/256 pixels a frame and
+// follow it; waits until it is there (EoS camera_MoveDefault).
+#define CAMERA_MOVE_TO_PLAYER(spd)      { CMD_BYTE_9D, 0, spd, 0, 0, NULL }
 
 // TODO: CMD_BYTE_9E
 

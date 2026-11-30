@@ -1666,6 +1666,15 @@ static s32 ExecuteScriptCommand(Action *action)
                 DeleteGroundObjects();
                 DeleteGroundEffects();
                 sub_809C770(gCurrentMap, gGroundMapConversionTable[gCurrentMap].groundPlaceId);
+#ifdef SKY_STORY
+                /* A station selecting the map that is already on screen (EoS
+                 * main_SetGround of the current level after CORO_EVENT_END_MAPIN:
+                 * the morning address handing over to free roam on B2F) keeps
+                 * it: reloading it while it is shown drew half-loaded tiles for
+                 * about 10 frames. Behind a fade to black it reloads as before. */
+                if (curCmd.op != CMD_BYTE_08 || SkyGroundMap_LoadedId() != gUnknown_2039A32
+                    || SkyPaletteFade_GetBrightness(0) == 0)
+#endif
                 GroundMap_Select(gUnknown_2039A32);
                 GroundLink_Select(gUnknown_2039A32);
                 GroundLives_Select(gUnknown_2039A32,0,0);

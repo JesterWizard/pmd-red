@@ -322,8 +322,53 @@ def ch2_cheer(t):
     return f"camera at the cheer {t.run.data['cheer_trace'][-1][2]}; team on screen at free roam {team}"
 
 
+def _shift_residual(a, b, r=4):
+    """The share of interior pixels that still differ after the best shift of b
+    onto a by up to r pixels (a camera move gives about 0)."""
+    a, b = a.astype(int)[r:-r, r:-r], b.astype(int)
+    h, w = a.shape[:2]
+    best = 1.0
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            c = b[r + dy:r + dy + h, r + dx:r + dx + w]
+            best = min(best, float((np.abs(a - c).sum(axis=2) > 0).mean()))
+    return best
+
+
+@check("ch2", "The morning address hands back to free roam as EoS does (CORO_EVENT_END_MAPIN): the camera glides "
+              "to the hero and the map on screen is kept; no frame from 'HOORAY!' to free roam is redrawn "
+              "(each is the last one moved), and the crew holds still on animation 2 during the address")
+def ch2_handback_smooth(t):
+    f = yield from t.wait(lambda f: "HOORAY" in (f.text or ""), "the address's 'HOORAY!'")
+    lives = t.game.syms["gGroundLives"]
+    base = f.u32(lives)
+    still = []
+    for i in range(24):
+        e = f.read(base + i * 0x1F4, 0x1F4)
+        idn, kind = int.from_bytes(e[0:2], "little", signed=True), int.from_bytes(e[2:4], "little", signed=True)
+        anim = int.from_bytes(e[0x168:0x16A], "little", signed=True)
+        if idn != -1 and kind >= 147 and anim & 0xF00 == 0x800 and anim & 0xFF == 7:
+            still.append(f"kind {kind} idles ({anim:#x})")
+    prev, bad, worst, n = np.array(f.fb), [], 0.0, 0
+    while not t.game.ground_free(f) and n < 900:
+        f = yield from t.next("free roam after the address")
+        n += 1
+        cur = np.array(f.fb)
+        r = _shift_residual(cur, prev)
+        worst = max(worst, r)
+        if r > 0.06:
+            bad.append((f.n, round(r, 3)))
+            if len(bad) == 1:
+                t.snap(f, "redrawn")
+        prev = cur
+    expect(t.game.ground_free(f), "no free roam after the address")
+    expect(not still, f"EoS actors in their idle loop during the address: {still}")
+    expect(not bad, f"frames redrawn at the hand-back (frame, share of pixels): {bad[:8]}")
+    return f"{n} frames to free roam, worst unexplained change {100 * worst:.1f}% of the screen"
+
+
 @check("bluff", "Dinner (c00a0601): EoS's eating crumbs over the eaters and Wigglytuff's apple (EoS's own effect sprites, "
-                "taken from baserom.nds at build time)")
+                "src/data/sky_eos_effects.h: in every build)")
 def bluff_dinner_effects(t):
     yield from t.wait_event("left_dungeon")
     f = yield from t.wait(lambda f: t.game.map_name(f) == "MAP_SKY_GUILD_MESS_HALL" and "Crunch" in (f.text or ""),
@@ -336,7 +381,5 @@ def bluff_dinner_effects(t):
         apple.append(int(((fb[..., 0] >= 144) & (fb[..., 0] <= 160) & (fb[..., 1] < 16) & (fb[..., 2] < 16)).sum()))
         for _ in range(12):
             f = yield from t.next("the dinner")
-    if not os.path.exists(os.path.join(ROOT, "baserom.nds")):
-        return "no baserom.nds: no EoS effects (pictures only)"
     expect(min(apple) > 4, f"apple-red pixels per picture {apple}: Wigglytuff's apple missing")
     return f"apple-red pixels per picture {apple}"

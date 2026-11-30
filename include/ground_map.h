@@ -37,5 +37,9 @@ void sub_80A59A0(s32 param_1, PixelPos *param_2, u16 param_3);
 void GroundMap_Action(void);
 void sub_80A59DC(void);
 void sub_80A5E70(void);
+#ifdef SKY_STORY
+/* the ground map loaded now (-2: none) */
+s32 SkyGroundMap_LoadedId(void);
+#endif
 
 #endif // GUARD_GROUND_MAP_H

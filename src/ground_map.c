@@ -19,6 +19,15 @@
 IWRAM_INIT GroundMapAction *gGroundMapAction = {NULL};
 IWRAM_INIT GroundBg *gGroundMapDungeon_3001B70 = {NULL};
 
+#ifdef SKY_STORY
+s32 SkyGroundMap_LoadedId(void)
+{
+    if (gGroundMapAction == NULL || gGroundMapDungeon_3001B70 == NULL)
+        return -2;
+    return gGroundMapAction->groundMapId;
+}
+#endif
+
 static u8* sub_80A5204(void *, const u8 *, BmaHeader *, s32);
 static void sub_80A56D8(const PixelPos *pos);
 

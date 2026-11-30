@@ -50,7 +50,7 @@ end
 
 script g0_loudred_talk   # EoS um0201, scenario (3, 1)
     DEBUGINFO
-    SELECT_ANIMATION 2
+    SELECT_ANIMATION 4   # back to the idle loop after the talk (EoS UM stations idle)
     UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
     WAIT 1
     PORTRAIT place=LEFT_BOTTOM_2 who=LOUDRED emotion=NORMAL
@@ -60,7 +60,7 @@ end
 
 script g0_diglett_talk   # EoS um0202, scenario (3, 1)
     DEBUGINFO
-    SELECT_ANIMATION 2
+    SELECT_ANIMATION 4   # back to the idle loop after the talk (EoS UM stations idle)
     UPDATE_NAME kind=ACTOR_SELF who=DIGLETT id=0x0
     WAIT 1
     PORTRAIT place=LEFT_BOTTOM_2 who=DIGLETT emotion=NORMAL
@@ -70,7 +70,7 @@ end
 
 script g0_stand   # UM02's actors stand where they are (no wandering)
     DEBUGINFO
-    SELECT_ANIMATION 2
+    SELECT_ANIMATION 4   # EoS\'s idle loop (group 7), as a UM station\'s actors; 2 is a still pose
     HALT
 end
 
@@ -100,6 +100,6 @@ objects g0_s1_objs
 end
 
 actors g0_s2_lives
-    actor kind=0 facing=WEST x=60.5 y=31.5 script=g0_s2_hero   # where m02a0202 leaves them
-    actor kind=4 facing=WEST x=60.5 y=34 script=g0_s2_partner
+    actor kind=0 facing=WEST x=61 y=32 script=g0_s2_hero   # where m02a0202 leaves them (measured)
+    actor kind=4 facing=WEST x=61 y=34 script=g0_s2_partner
 end

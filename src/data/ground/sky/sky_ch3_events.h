@@ -58,6 +58,7 @@ static const struct ScriptCommand s_script_SKY_CH3_ADDRESS[] = {
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 4, 0, /* to label */ 1),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH3, 66, 0),         /* m03a0702: "Hurry! We have to rescue Azurill!" */
   LABEL(1),
+    CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN: camera_MoveDefault(1.5) */
     SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),
 };
 
