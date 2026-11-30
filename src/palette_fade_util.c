@@ -191,6 +191,17 @@ RGB_Array SkyPaletteFade_GetColor(u16 idx)
     return sRGBPaletteBuffer[idx].asArr;
 }
 
+/* A palette row's brightness fade (0 black .. 256 as it is); 256 when the row
+ * has another kind of fade. */
+s32 SkyPaletteFade_GetBrightness(u16 row)
+{
+    PaletteFadeEntry *e = &sPaletteFadeTable[row];
+
+    if (e->applyFadeToSingle != ApplySinglePaletteBrightness)
+        return MAX_FADE_AMOUNT;
+    return e->fadeAmount >= MAX_FADE_AMOUNT ? MAX_FADE_AMOUNT : (e->fadeAmount < 0 ? 0 : e->fadeAmount);
+}
+
 /* EoS screen_FlushOut in a dimensional scream's vision (m03d0812, m03d0313):
  * the map and the sprites half way to a deep violet, the text windows'
  * palettes (BG 14-15, OBJ 15) as they are. Measured in melonDS against

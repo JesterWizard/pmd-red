@@ -418,10 +418,15 @@ in the repository root the Makefile does all of this itself, at build time.)
 - **Dinner (c00a0601)**: the eaters' crumbs (EoS `EFFECT_EATING` 642,
   `EFFECT_EATING_SLOW` 643) and Wigglytuff's apple (`EFFECT_APPLE_ON_HEAD` 624)
   are EoS's own sprites: `tools/make_sky_eos_effects.py` reads them from
-  `EFFECT/effect.bin` at build time (overlay 10's effect table gives each
+  `EFFECT/effect.bin` (overlay 10's effect table gives each
   effect's file and animation; the files are "type 2" WANs: each frame piece
   names its tiles, one image per 128-byte OBJ slot, checked against melonDS's
-  OAM and VRAM) into `src/data/sky_eos_effects.h` (gitignored).
+  OAM and VRAM) into `src/data/sky_eos_effects.h`. The header is committed
+  (like the other converted EoS art), so a build without `baserom.nds` has
+  the apple and crumbs too; with the ROM the build writes it again. Their
+  palette (OBJ 15, the text layer's, which a map fade leaves alone) follows
+  the map sprites' fade, so nothing shows on the black screen before the
+  dinner fades in.
   `src/sky_actor_effect.c` loops them over their actors:
   `SKY_ACTOR_EFFECT effect=EATING dy=8` in an actor's script (EoS
   `SetEffect<actor>(EFFECT_EATING, 3)`). Every EoS call of the dinner is

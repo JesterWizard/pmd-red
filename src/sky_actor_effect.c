@@ -3,9 +3,10 @@
  * (SetEffect<actor>(EFFECT_..., 3) in EoS's scripts): Wigglytuff's apple and
  * the eaters' crumbs at dinner (c00a0601).
  *
- * The pictures and animations are EoS's own, taken from your EoS ROM at build
- * time (tools/make_sky_eos_effects.py writes src/data/sky_eos_effects.h; not in
- * git). Without baserom.nds there is no header and the effects are not drawn.
+ * The pictures and animations are EoS's own, converted from an EoS ROM by
+ * tools/make_sky_eos_effects.py into src/data/sky_eos_effects.h, which is
+ * committed (like the other converted EoS art), so every build draws them;
+ * with baserom.nds the build writes the header again.
  *
  * Scripts: SKY_ACTOR_EFFECT(effect, dy) in an actor's own script loops the
  * effect over that actor, its attach point dy pixels above the actor's centre
@@ -48,11 +49,7 @@ struct SkyEffAnim
     u8 firstFrame, numFrames;
 };
 
-#if defined(SKY_EOS_ASSETS) && defined(__has_include)
-#if __has_include("data/sky_eos_effects.h")
 #include "data/sky_eos_effects.h"
-#endif
-#endif
 
 #define EFF_TILE_NUM 0x300
 #define EFF_OBJ_PAL 15
@@ -71,6 +68,7 @@ struct SkyActorEffect
 static EWRAM_DATA struct SkyActorEffect sEffects[EFF_SLOTS] = {0};
 static EWRAM_INIT bool8 sEffectsInit = FALSE;
 static EWRAM_INIT bool8 sEffectsLoaded = FALSE;
+static EWRAM_INIT s16 sEffectsBrightness = -1; /* the palette's fade as loaded */
 
 static void Init(void)
 {
@@ -85,20 +83,34 @@ void SkyActorEffect_StopAll(void)
 {
     Init();
     sEffectsLoaded = FALSE;
+    sEffectsBrightness = -1;
 }
 
 #ifdef SKY_EOS_EFFECTS_PRESENT
-static void Load(void)
+/* The effects' palette, faded with the map's sprites: OBJ palette 15 is the
+ * text layer's and keeps its colours in a map fade (src/palette_util.c fades
+ * OBJ 0-14), so the apple showed on a black screen before the dinner faded in.
+ * The colours follow OBJ palette 14's brightness (EoS fades the effects with
+ * the scene). */
+static void LoadPalette(s32 brightness)
 {
     s32 i;
 
-    CpuCopy((void *)(OBJ_VRAM0 + EFF_TILE_NUM * 32), sSkyEffTiles, sizeof(sSkyEffTiles));
     for (i = 0; i < 16; i++) {
         u16 c = sSkyEffPal[i];
-        RGB_Array rgb = { .c = { (c & 0x1F) << 3, ((c >> 5) & 0x1F) << 3, ((c >> 10) & 0x1F) << 3, 0 } };
+        RGB_Array rgb = { .c = { (((c & 0x1F) << 3) * brightness) >> 8,
+                                 ((((c >> 5) & 0x1F) << 3) * brightness) >> 8,
+                                 ((((c >> 10) & 0x1F) << 3) * brightness) >> 8, 0 } };
 
         sub_8003810(EFF_PAL_BASE + i, rgb);
     }
+    sEffectsBrightness = brightness;
+}
+
+static void Load(void)
+{
+    CpuCopy((void *)(OBJ_VRAM0 + EFF_TILE_NUM * 32), sSkyEffTiles, sizeof(sSkyEffTiles));
+    LoadPalette(SkyPaletteFade_GetBrightness(16 + EFF_OBJ_PAL - 1));
     sEffectsLoaded = TRUE;
 }
 #endif
@@ -154,6 +166,10 @@ void SkyActorEffect_Draw(void)
         return;
     if (!sEffectsLoaded)
         Load();
+    else if (SkyPaletteFade_GetBrightness(16 + EFF_OBJ_PAL - 1) != sEffectsBrightness)
+        LoadPalette(SkyPaletteFade_GetBrightness(16 + EFF_OBJ_PAL - 1));
+    if (sEffectsBrightness == 0)
+        return;
     if (!sub_809D248(&cam))
         return;
 
