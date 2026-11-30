@@ -1820,12 +1820,12 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_INSTANT text="{CENTER_ALIGN}As a reward for doing the job,\n{CENTER_ALIGN}{NAME_0}'s team..."   # EoS message_Mail
     # eos: message_KeyWait(); (the line above waits for a button)
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}received 100 Poké!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}received {COLOR CYAN}100{RESET}{POKE}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     UPDATE_VARINT CALC_ADD GOLD 100   # EoS $CARRY_GOLD += 100;
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received a Protein!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received a {COLOR PINK}Protein{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 100, 0); (item slot 0: Protein)
@@ -1896,19 +1896,19 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_INSTANT text="{CENTER_ALIGN}As thanks for a job well\n{CENTER_ALIGN}done, {NAME_0}'s team..."   # EoS message_Mail
     # eos: message_KeyWait(); (the line above waits for a button)
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}received 200 Poké!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}received {COLOR CYAN}200{RESET}{POKE}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     UPDATE_VARINT CALC_ADD GOLD 200   # EoS $CARRY_GOLD += 200;
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received a Zinc!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received a {COLOR PINK}Zinc{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 108, 0); (item slot 0: Zinc)
     SKY_GIVE_ITEM item=ITEM_ZINC   # EoS item_Set(0, 108); message_Menu(MENU_GIVE_ITEM2)
     WAIT 10
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}Not only that, the team\n{CENTER_ALIGN}also received a Wonder Gummi!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}Not only that, the team\n{CENTER_ALIGN}also received a {COLOR PINK}Wonder Gummi{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 103, 0); (item slot 0: Nectar)
@@ -2017,19 +2017,19 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_INSTANT text="{CENTER_ALIGN}As the reward for a job perfectly\n{CENTER_ALIGN}done, {NAME_0}'s team..."   # EoS message_Mail
     # eos: message_KeyWait(); (the line above waits for a button)
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}received 500 Poké!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}received {COLOR CYAN}500{RESET}{POKE}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     UPDATE_VARINT CALC_ADD GOLD 500   # EoS $CARRY_GOLD += 500;
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received a Joy Seed!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received a {COLOR PINK}Joy Seed{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 89, 0); (item slot 0: Joy Seed)
     SKY_GIVE_ITEM item=ITEM_JOY_SEED   # EoS item_Set(0, 89); message_Menu(MENU_GIVE_ITEM2)
     WAIT 10
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}Not only that, the team\n{CENTER_ALIGN}also received a Ginseng!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}Not only that, the team\n{CENTER_ALIGN}also received a {COLOR PINK}Ginseng{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 88, 0); (item slot 0: Ginseng)
@@ -2038,7 +2038,7 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_INSTANT text="{CENTER_ALIGN}But that's not the end of it!"   # EoS message_Mail
     # eos: message_KeyWait(); (the line above waits for a button)
     FANFARE_PLAY 212   # EoS me_Play(9)
-    MSG_INSTANT text="{CENTER_ALIGN}The team also\n{CENTER_ALIGN}received a Life Seed!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}The team also\n{CENTER_ALIGN}received a {COLOR PINK}Life Seed{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 212
     TEXTBOX_CLEAR
     # eos: item_Set(0, 77, 0); (item slot 0: Life Seed)
@@ -3252,12 +3252,12 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_INSTANT text="{CENTER_ALIGN}As the reward for doing the job,\n{CENTER_ALIGN}{NAME_0}'s team..."   # EoS message_Mail
     # eos: message_KeyWait(); (the line above waits for a button)
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}received 50 Poké!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}received {COLOR CYAN}50{RESET}{POKE}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     UPDATE_VARINT CALC_ADD GOLD 50   # EoS $CARRY_GOLD += 50;
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received an Oran Berry!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received an {COLOR PINK}Oran Berry{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 70, 0); (item slot 0: Oran Berry)
@@ -3328,19 +3328,19 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_INSTANT text="{CENTER_ALIGN}As the reward for a job well\n{CENTER_ALIGN}done, {NAME_0}'s team..."   # EoS message_Mail
     # eos: message_KeyWait(); (the line above waits for a button)
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}received 100 Poké!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}received {COLOR CYAN}100{RESET}{POKE}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     UPDATE_VARINT CALC_ADD GOLD 100   # EoS $CARRY_GOLD += 100;
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received a Max Elixir!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received a {COLOR PINK}Max Elixir{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 99, 0); (item slot 0: Max Elixir)
     SKY_GIVE_ITEM item=ITEM_MAX_ELIXIR   # EoS item_Set(0, 99); message_Menu(MENU_GIVE_ITEM2)
     WAIT 10
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}Not only that, the team\n{CENTER_ALIGN}also received a Wonder Gummi!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}Not only that, the team\n{CENTER_ALIGN}also received a {COLOR PINK}Wonder Gummi{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 103, 0); (item slot 0: Nectar)
@@ -3448,19 +3448,19 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_INSTANT text="{CENTER_ALIGN}As the reward for a job perfectly\n{CENTER_ALIGN}done, {NAME_0}'s team..."   # EoS message_Mail
     # eos: message_KeyWait(); (the line above waits for a button)
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}received 300 Poké!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}received {COLOR CYAN}300{RESET}{POKE}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     UPDATE_VARINT CALC_ADD GOLD 300   # EoS $CARRY_GOLD += 300;
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received a Def. Scarf!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received a {COLOR PINK}Def. Scarf{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 37, 0); (item slot 0: Def. Scarf)
     SKY_GIVE_ITEM item=ITEM_DEF_SCARF   # EoS item_Set(0, 37); message_Menu(MENU_GIVE_ITEM2)
     WAIT 10
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}Not only that, the team\n{CENTER_ALIGN}also received a Reviver Seed!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}Not only that, the team\n{CENTER_ALIGN}also received a {COLOR PINK}Reviver Seed{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 73, 0); (item slot 0: Reviver Seed)
@@ -3469,7 +3469,7 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_INSTANT text="{CENTER_ALIGN}But that's not the end of it!"   # EoS message_Mail
     # eos: message_KeyWait(); (the line above waits for a button)
     FANFARE_PLAY 212   # EoS me_Play(9)
-    MSG_INSTANT text="{CENTER_ALIGN}The team even\n{CENTER_ALIGN}received a Heal Seed!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}The team even\n{CENTER_ALIGN}received a {COLOR PINK}Heal Seed{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 212
     TEXTBOX_CLEAR
     # eos: item_Set(0, 69, 0); (item slot 0: Heal Seed)
@@ -3599,12 +3599,12 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_INSTANT text="{CENTER_ALIGN}As the reward for doing the job,\n{CENTER_ALIGN}{NAME_0}'s team..."   # EoS message_Mail
     # eos: message_KeyWait(); (the line above waits for a button)
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}received 100 Poké!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}received {COLOR CYAN}100{RESET}{POKE}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     UPDATE_VARINT CALC_ADD GOLD 100   # EoS $CARRY_GOLD += 100;
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received a Max Elixir!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received a {COLOR PINK}Max Elixir{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 99, 0); (item slot 0: Max Elixir)
@@ -3673,19 +3673,19 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_INSTANT text="{CENTER_ALIGN}As the reward for a job well\n{CENTER_ALIGN}done, {NAME_0}'s team..."   # EoS message_Mail
     # eos: message_KeyWait(); (the line above waits for a button)
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}received 200 Poké!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}received {COLOR CYAN}200{RESET}{POKE}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     UPDATE_VARINT CALC_ADD GOLD 200   # EoS $CARRY_GOLD += 200;
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received a Heal Seed!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received a {COLOR PINK}Heal Seed{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 69, 0); (item slot 0: Heal Seed)
     SKY_GIVE_ITEM item=ITEM_HEAL_SEED   # EoS item_Set(0, 69); message_Menu(MENU_GIVE_ITEM2)
     WAIT 10
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}Not only that, the team\n{CENTER_ALIGN}also received a Wonder Gummi!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}Not only that, the team\n{CENTER_ALIGN}also received a {COLOR PINK}Wonder Gummi{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 103, 0); (item slot 0: Nectar)
@@ -3793,19 +3793,19 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_INSTANT text="{CENTER_ALIGN}As the reward for a job perfectly\n{CENTER_ALIGN}done, {NAME_0}'s team..."   # EoS message_Mail
     # eos: message_KeyWait(); (the line above waits for a button)
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}received 400 Poké!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}received {COLOR CYAN}400{RESET}{POKE}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     UPDATE_VARINT CALC_ADD GOLD 400   # EoS $CARRY_GOLD += 400;
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received a Pecha Scarf!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}In addition, the team\n{CENTER_ALIGN}also received a {COLOR PINK}Pecha Scarf{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 27, 0); (item slot 0: Pecha Scarf)
     SKY_GIVE_ITEM item=ITEM_PECHA_SCARF   # EoS item_Set(0, 27); message_Menu(MENU_GIVE_ITEM2)
     WAIT 10
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}Not only that, the team\n{CENTER_ALIGN}also received a Reviver Seed!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}Not only that, the team\n{CENTER_ALIGN}also received a {COLOR PINK}Reviver Seed{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 73, 0); (item slot 0: Reviver Seed)
@@ -3814,7 +3814,7 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_INSTANT text="{CENTER_ALIGN}But that's not the end of it!"   # EoS message_Mail
     # eos: message_KeyWait(); (the line above waits for a button)
     FANFARE_PLAY 212   # EoS me_Play(9)
-    MSG_INSTANT text="{CENTER_ALIGN}The team even\n{CENTER_ALIGN}received a Max Elixir!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}The team even\n{CENTER_ALIGN}received a {COLOR PINK}Max Elixir{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 212
     TEXTBOX_CLEAR
     # eos: item_Set(0, 99, 0); (item slot 0: Max Elixir)
