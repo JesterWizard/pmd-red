@@ -2399,8 +2399,8 @@ const u8 *GetDungeonName2(u8 dungeon)
 bool8 IsStairDirectionUp(u8 dungeon)
 {
 #ifdef SKY_STORY
-    /* Beach Cave goes down (B1F, B2F, ...). */
-    if (SkyStory_IsBeachCave(dungeon))
+    /* Beach Cave and Waterfall Cave go down (B1F, B2F, ...). */
+    if (SkyStory_IsBeachCave(dungeon) || SkyStory_IsWaterfallCave(dungeon))
         return FALSE;
 #endif
     return gDungeons[dungeon].stairDirectionUp;
@@ -2538,7 +2538,7 @@ s32 GetDungeonFloorCount(u8 dungeon)
     else if (SkyStory_IsBeachCave(dungeon))
         return SkyStory_GetBeachCaveFloorCount();
     else if (SkyStory_GetEosFloorCount(dungeon) != 0)
-        return SkyStory_GetEosFloorCount(dungeon); /* Drenched Bluff, Mt. Bristle and its peak */
+        return SkyStory_GetEosFloorCount(dungeon); /* Drenched Bluff, Mt. Bristle and its peak, Waterfall Cave */
 #endif
     else
         return sDungeonFloorCount[dungeon];

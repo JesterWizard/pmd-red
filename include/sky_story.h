@@ -138,6 +138,9 @@ bool8 SkyStory_IsDrenchedBluff(u8 dungeonId);
  * SCRIPT_DUNGEON_3 (documentation/Features/SkyChapter3.md, "Mt. Bristle"). */
 bool8 SkyStory_IsMtBristle(u8 dungeonId);
 bool8 SkyStory_IsMtBristlePeakRun(void);
+/* Chapter 5: Sinister Woods plays Waterfall Cave (EoS dungeon 6, eight
+ * floors; documentation/Features/SkyChapter5.md, "The dungeon"). */
+bool8 SkyStory_IsWaterfallCave(u8 dungeonId);
 /* GetDungeonFloorCount for a dungeon that plays an EoS dungeon (floors + 1),
  * 0 for any other. */
 s32 SkyStory_GetEosFloorCount(u8 dungeonId);
@@ -164,6 +167,9 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
  * pre-drawn-background id 0x42 (Rock, Rock Slide, as EoS's 171). */
 #define SKY_MT_BRISTLE_TILESET 0x27
 #define SKY_MT_BRISTLE_PEAK_TILESET 0x42
+/* Waterfall Cave draws EoS tileset 4 on Red's tileset id 0x09 (Rock
+ * camouflage, Nature Power: Rock Slide, water terrain, as EoS's tileset 4). */
+#define SKY_WATERFALL_CAVE_TILESET 0x09
 void SkyStory_LoadDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, u16 (*cel)[9], u8 *cex);
 void SkyStory_LoadGroundDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, void *tiles, void *cel, u8 *cex);
 bool8 SkyStory_IsSkyTilesetFile(const struct OpenedFile *file);
@@ -275,6 +281,16 @@ extern u8 gSkyBossExp;
 /* chapter 4's scene SEs (SkyChapter4.md) */
 #define SE_SKY_DIGLETT_POP                  553 /* SE_NUM_EVENT_MAIN04_DIGDA (0x1916): Diglett pops out under the sentry post */
 #define SE_SKY_APPLAUSE                     554 /* SE_NUM_EVENT_SUB01_CLAP_L (0x1F08): the crew applauds a perfect sentry duty */
+/* chapter 5's scene SEs (SkyChapter5.md) */
+#define SE_SKY_FLASH_LIGHT                  555 /* SE_NUM_EVENT_EFF_FLASH_LIGHT (0x1407) */
+#define SE_SKY_QUAKE_HEAVY                  556 /* SE_NUM_EVENT_EFF_QUAKE_HEAVY_L (0x140A), loops */
+#define SE_SKY_QUAKE_LIGHT                  557 /* SE_NUM_EVENT_EFF_QUAKE_LIGHT_L (0x140B), loops */
+#define SE_SKY_BOULDER_ROLL                 558 /* SE_NUM_EVENT_MAIN05_ROLLING (0x1A01) */
+#define SE_SKY_CAVE_SWITCH                  559 /* SE_NUM_EVENT_MAIN05_SWITCH (0x1A02) */
+#define SE_SKY_GEYSER_FLY                   560 /* SE_NUM_EVENT_MAIN05_FLY (0x1A03) */
+#define SE_SKY_SPLASH                       561 /* SE_NUM_EVENT_MAIN05_SPLASH (0x1A04) */
+#define SE_SKY_MAP_MARK                     562 /* SE_NUM_EVENT_MAIN08_MAP_01 (0x1A0B) */
+#define SE_SKY_WATERFALL_DASH               563 /* SE_NUM_EVENT_MAIN05_TOBIKOMU (0x1A13) */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
@@ -513,6 +529,16 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_SENTRY_DUTY_EVENT      EVENT_M01E04A_L004
 #define SKY_CH4_START              EVENT_M01E04A_L005
 #define SKY_CH4_DAYS_START         EVENT_M01E04A_L006
+/* Chapter 5 (documentation/Features/SkyChapter5.md) runs in Red's chapter 6
+ * event slots (EVENT_M01E05A_*), src/data/ground/sky/sky_ch5_events.h.
+ * Waterfall Cave is Red's Sinister Woods (SCRIPT_DUNGEON_SINISTER_WOODS);
+ * after it GETOUT_M01E03A (sky version) runs the cleared event
+ * (STARTMODE_DUNGEON_WON: EoS EVENT_M05_06_09) or the fainted one (any other
+ * result: EoS EVENT_M05_04). SKY_WATERFALL_CAVE_DEBUG_EVENT enters the
+ * dungeon at scenario (6, 4): make DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_DEBUG_EVENT. */
+#define SKY_WATERFALL_CAVE_DEBUG_EVENT   EVENT_M01E05A_L000
+#define SKY_WATERFALL_CAVE_CLEARED_EVENT EVENT_M01E05A_L001
+#define SKY_WATERFALL_CAVE_FAINTED_EVENT EVENT_M01E05A_L002
 /* What Beach Cave's and Drenched Bluff's exits run outside their own
  * chapter: EVENT_DIVIDE, or in the sky build the end of a day (a single
  * line in ground_event_data.h, so the retail build's line numbers stay). */

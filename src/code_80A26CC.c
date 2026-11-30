@@ -74,11 +74,23 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
 #endif
     },
     [SCRIPT_DUNGEON_SINISTER_WOODS] = {
+#ifdef SKY_STORY
+        /* Waterfall Cave (documentation/Features/SkyChapter5.md): its depths
+         * when cleared, the guild when fainted; the story enters it with
+         * NEXT_DUNGEON (no entry scripts: the EVENT_M01E03A_* slots are
+         * chapter 3's events in the sky build). */
+        .mapID1 = MAP_SKY_WATERFALL,
+        .mapID2 = MAP_SKY_WATERFALL_CAVE_DEPTHS,
+        .mapID3 = MAP_SKY_GUILD_B1F_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = EVENT_M01E03A_L008,
         .scriptID2 = EVENT_M01E03A_L010,
+#endif
         .scriptID3 = GETOUT_M01E03A,
         .dungeonID = DUNGEON_SINISTER_WOODS,
         .rescueDungeonID = RESCUE_DUNGEON_SINISTER_WOODS,

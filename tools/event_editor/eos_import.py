@@ -184,8 +184,16 @@ LEVELS.update({
 LEVELS.update({"V04P01A": "SKY_GUILD_CROSS_SECTION"})
 LEVELS_CH4 = {"G01P04A": "SKY_GUILD_B2F_CH4", "G01P01B2": "SKY_GUILD_DUSK_CH4", "G01P06B": "SKY_GUILD_MESS_HALL_CH4",
               "G01P07A": "SKY_GUILD_CREW_ROOM_CH4", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH4"}
+# chapter 5 (SkyChapter5.md): its scenes are on gs184 (Red's Sinister Woods entrance
+# slot), its own maps and the guild's / Treasure Town's under map ids of their own
+LEVELS.update({"D04P11A": "SKY_WATERFALL", "D04P12A": "SKY_WATERFALL_CAVE", "D04P31A": "SKY_WATERFALL_CAVE_DEPTHS",
+               "P02P01A": "SKY_HOT_SPRING", "V05P01A": "SKY_WATERFALL_VISION", "V05P02A": "SKY_WATERFALL_VISION_2",
+               "V05P03A": "SKY_HOT_SPRING_SKY"})
+LEVELS_CH5 = {"G01P04A": "SKY_GUILD_B2F_CH5", "G01P07A": "SKY_GUILD_CREW_ROOM_CH5",
+              "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH5", "G01P05C": "SKY_GUILD_WIGGLYTUFF_NIGHT_CH5",
+              "T01P01A": "SKY_TREASURE_TOWN_SQUARE_CH5", "T01P02A": "SKY_TREASURE_TOWN_WEST_CH5"}
 # chapter cards a chapter's own station plays (c00a0201's back_SetBanner2 by scenario)
-CARDS = {3: "The Scream", 4: "The Gatekeepers"}
+CARDS = {3: "The Scream", 4: "The Gatekeepers", 5: "The Waterfall Cave"}
 LEVELS_CH3 = {"G01P02A": "SKY_GUILD_1F_CH3", "G01P03A": "SKY_GUILD_B1F_CH3", "G01P04A": "SKY_GUILD_B2F_CH3",
               "G01P05A": "SKY_GUILD_WIGGLYTUFF_CH3", "G01P07A": "SKY_GUILD_CREW_ROOM_CH3",
               "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH3"}
@@ -224,7 +232,9 @@ DUNGEONS = {1: "TINY_WOODS", 3: "THUNDERWAVE_CAVE", -1: "THUNDERWAVE_CAVE"}
 DUNGEON_OPEN = {3: "RESCUE_DUNGEON_THUNDERWAVE_CAVE"}
 # chapter 3: the event scripts (sky_ch3_events.h) enter Mt. Bristle (Red's Mt. Steel run)
 # and its peak (SCRIPT_DUNGEON_3), SkyChapter3.md "Mt. Bristle": the scene ends there
-DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3"}
+DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3",
+                # chapter 5: Waterfall Cave (Red's Sinister Woods slot), SkyChapter5.md
+                6: "SINISTER_WOODS"}
 # EoS's guild boards -> Red's job board (Pelipper's, re-skinned), each straight
 # to its own list (B closes it, as EoS's): the usual jobs on the Job Bulletin
 # Board, the outlaws on the Outlaw Notice Board (src/textbox.c, src/pelipper_board.c)
@@ -572,7 +582,7 @@ class Script:
 
 class Translator:
     def __init__(self, text, ssa, group=0, rom=None, notes=None, chapter=None, sector=None):
-        self.chapter_n = chapter    # 3 / 4: chapter 3's station gs181 / chapter 4's gs182 (maps, card, dungeons)
+        self.chapter_n = chapter    # 3 / 4 / 5: chapter 3's station gs181 / 4's gs182 / 5's gs184 (maps, card, dungeons)
         self.sector_n = sector      # EoS's supervision_ExecuteActingSub(..., sector): switch (sector())
         self.mod = X.parse(text)
         self.ssa = ssa
@@ -626,7 +636,8 @@ class Translator:
         self.used = set()          # names that may not exist yet (type, name)
         # chapter 4's scenes are translated as chapter 3's (the town era), on their own maps
         self.chapter4 = self.chapter_n == 4
-        self.chapter3 = self.chapter_n in (3, 4)
+        self.chapter5 = self.chapter_n == 5
+        self.chapter3 = self.chapter_n in (3, 4, 5)
         self.chapter2 = self.name.startswith(("m02", "c00")) and not self.chapter3
         self.main_cg = None        # [CG, frames, rows, index]: a main-screen level shown as a CG
         self.banner = False        # back_SetBanner2's fade in / wait / fade out follow
@@ -768,6 +779,9 @@ class Translator:
         if self.chapter4 and lv in LEVELS_CH4:
             self.use("map", "MAP_" + LEVELS_CH4[lv])
             return LEVELS_CH4[lv]
+        if self.chapter5 and lv in LEVELS_CH5:
+            self.use("map", "MAP_" + LEVELS_CH5[lv])
+            return LEVELS_CH5[lv]
         if self.chapter3 and lv in LEVELS_CH3:
             self.use("map", "MAP_" + LEVELS_CH3[lv])
             return LEVELS_CH3[lv]
@@ -2132,6 +2146,7 @@ class Translator:
             return
         if lv == "S04P01A":     # EoS's black level (voices in the dark): chapter 1's storm map, hidden
             black = ("SKY_GUILD_B1F" if self.chapter2 else "SKY_GUILD_DUSK_CH4" if self.chapter4
+                     else "SKY_WATERFALL" if self.chapter5
                      else "SKY_MT_BRISTLE_PEAK" if self.chapter3
                      else "SKY_STORM_SEA")   # a map of the scene's station
             rows += [f"SELECT_MAP {black}   # EoS LEVEL_S04P01A: a black screen", "SKY_SHOW_MAP FALSE"]
@@ -2976,6 +2991,54 @@ def chapter4_station(rom, out: Path) -> int:
     return 0
 
 
+# Chapter 5 in play order (SkyChapter5.md, "What plays"): (level, script, EoS sector), one
+# group each on chapter 5's station gs184 from CHAPTER5_FIRST_GROUP (group 0 is a hub no
+# map enters by). The scream (c00a0701 / c00a1701) is chapter 3's (gs181 32 / 34), dinner
+# chapter 2's (gs180 17 / 18).
+CHAPTER5_FIRST_GROUP = 1
+CHAPTER5_STATION = [
+    # EVENT_M05_01_02: leaving the crew room at (6, 0)
+    ("G01P04A", "m05a0101", 0), ("V05P01A", "m05a0102", 0), ("V05P02A", "m05a0103", 0),
+    ("G01P04A", "m05a0104", 0), ("S01P01A", "m05a0202", 0), ("G01P04A", "m05a0203", 0),
+    # EVENT_M05_03: entering the dungeon at (6, 4)
+    ("D04P11A", "m05a0301", 0), ("D04P11A", "m05d0314", 1), ("D04P12A", "m05a0302", 1),
+    ("D04P11A", "m05a0303", 0), ("D04P12A", "m05a0304", 0),
+    # EVENT_M05_04: fainted
+    ("G01P07A", "m05a0401", 0),
+    # EVENT_M05_05: entering again at (6, 5)
+    ("D04P11A", "m05a0501", 0), ("D04P12A", "m05a0502", 0),
+    # EVENT_M05_06_09: cleared
+    ("D04P31A", "m05a0601", 0), ("D04P31A", "m05d0615", 0), ("D04P31A", "m05d0616", 0),
+    ("V05P03A", "m05a0602", 0), ("P02P01A", "m05a0603", 0), ("S01P01A", "m05a0604", 0),
+    ("P02P01A", "m05a0606", 0),
+    ("G01P04A", "m05a0701", 0), ("D04P11A", "m05d0314", 0), ("D04P31A", "m05d0614", 0),
+    ("S02P01A", "m05a0704", 0), ("G01P04A", "m05a0705", 0),
+    ("G01P07C", "m05a0802", 0), ("D04P11A", "m05d0335", 0), ("G01P07C", "m05a0804", 0),
+    ("T01P02A", "m03d0312", 0), ("G01P07C", "m05a0806", 0), ("T01P01A", "m03d0412", 0),
+    ("G01P07C", "m05a0808", 0), ("D04P11A", "m05d0312", 0), ("D04P31A", "m05d0612", 0),
+    ("G01P07C", "m05a0811", 0), ("G01P05C", "m05a0911", 0),
+]
+
+
+def chapter5_station(rom, out: Path) -> int:
+    """All of chapter 5 as one draft of gs184's scene file (groups CHAPTER5_FIRST_GROUP.., in play order)."""
+    if rom is None:
+        raise SystemExit("--chapter5-station needs the EoS ROM")
+    sf = SceneFile("D04P01", rom, prefix="s_gs184_", debug_file="src/data/ground/sky/ground_data_d04p01_station.h",
+                   first_group=CHAPTER5_FIRST_GROUP, chapter=5)
+    load_items(rom, sf)
+    for level, name, sector in CHAPTER5_STATION:
+        sf.add(*rom.load(f"SCRIPT/{level}/{name}"), sector=sector)
+    out.write_text(sf.text(["Explorers of Sky chapter 5 on its station gs184 (SkyChapter5.md), in play order.",
+                            "Draft: translated by tools/event_editor/eos_import.py --chapter5-station; group 0",
+                            "is a placeholder. Hand-tune it; `TODO eos` marks what was not translated."]))
+    st = sf.stats()
+    print(f"{out}: {len(sf.groups)} groups, {st['translated']} commands translated, {st['todo']} TODO")
+    for n in sf.notes:
+        print(f"note: {n}", file=sys.stderr)
+    return 0
+
+
 NEEDS_KINDS = {"map": "Ground maps (MAP_*)", "lives": "Actors (SKY_LIVES_*)", "object": "Objects (SKY_OBJ_*)",
                "music": "Music (MUS_SKY_*)", "cg": "Story CGs (SKY_CUTAWAY_*)",
                "se": "Sound effects (SE_SKY_*: convert_eos_se.py)", "item": "Items (ITEM_*)",
@@ -3056,10 +3119,14 @@ def main(argv=None) -> int:
                     help="all of chapter 3 in play order as one draft of gs181's scene file (CHAPTER3_STATION)")
     ap.add_argument("--chapter4-station", metavar="FILE",
                     help="all of chapter 4 in play order as one draft of gs182's scene file (CHAPTER4_STATION)")
+    ap.add_argument("--chapter5-station", metavar="FILE",
+                    help="all of chapter 5 in play order as one draft of gs184's scene file (CHAPTER5_STATION)")
     args = ap.parse_args(argv)
     rom = Rom(args.rom) if args.rom else None
     if args.chapter4_station:
         return chapter4_station(rom, Path(args.chapter4_station))
+    if args.chapter5_station:
+        return chapter5_station(rom, Path(args.chapter5_station))
     if args.chapter3_station:
         return chapter3_station(rom, Path(args.chapter3_station))
     if args.chapter2:

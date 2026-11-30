@@ -1815,6 +1815,60 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Hot Spring"),
     },
+    [MAP_SKY_GUILD_B2F_CH5] = {
+        /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
+         * selects chapter 5's station (gs184) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_CREW_ROOM_CH5] = {
+        /* MAP_SKY_GUILD_CREW_ROOM's files; a map id of its own so that SELECT_MAP
+         * selects chapter 5's station (gs184) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH5] = {
+        /* MAP_SKY_GUILD_CREW_ROOM_NIGHT's files; a map id of its own so that SELECT_MAP
+         * selects chapter 5's station (gs184) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_NIGHT,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_WIGGLYTUFF_NIGHT_CH5] = {
+        /* MAP_SKY_GUILD_WIGGLYTUFF_NIGHT's files; a map id of its own so that SELECT_MAP
+         * selects chapter 5's station (gs184) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_WIGGLYTUFF_NIGHT,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_TREASURE_TOWN_SQUARE_CH5] = {
+        /* MAP_SKY_TREASURE_TOWN_SQUARE's files; a map id of its own so that SELECT_MAP
+         * selects chapter 5's station (gs184) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_SQUARE,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_TREASURE_TOWN_WEST_CH5] = {
+        /* MAP_SKY_TREASURE_TOWN_WEST's files; a map id of its own so that SELECT_MAP
+         * selects chapter 5's station (gs184) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_WEST,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
     [MAP_SKY_STORM_WAVES] = {
         /* unk0 6: dual BG layers (waves and clouds in front, sky behind) */
         .unk0 = 6,

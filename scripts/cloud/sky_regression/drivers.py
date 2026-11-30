@@ -394,6 +394,17 @@ def bristle(run):
     yield from d.idle(60)
 
 
+def waterfall(run):
+    """Waterfall Cave (chapter 5) B1F to B8F's stairs (events as `_walk_run`),
+    "left_waterfall" when the dungeon is over; then the story presses."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
+    yield from _walk_run(d, "")
+    d.post("left_waterfall")
+    yield from d.idle(600)
+
+
 def _peak(d):
     game = d.run.game
     yield from d.mash_until(lambda f: game.in_dungeon(f) and game.dungeon_location(f)[1] == 1)

@@ -14,7 +14,8 @@
  * SKY_DRENCHED_BLUFF_TILESET) draw EoS dungeon.bin #2, Mt. Bristle's
  * (SKY_MT_BRISTLE_TILESET) EoS dungeon.bin #3, and Mt. Bristle Peak
  * (SKY_MT_BRISTLE_PEAK_TILESET, a pre-drawn background id) EoS's fixed-floor
- * background dungeon_bg1.
+ * background dungeon_bg1. Waterfall Cave's floors (SKY_WATERFALL_CAVE_TILESET)
+ * draw EoS dungeon.bin #4.
  */
 #include "global.h"
 
@@ -32,6 +33,7 @@
 #include "data/sky_drenched_bluff_tileset.h"
 #include "data/sky_mt_bristle_tileset.h"
 #include "data/sky_mt_bristle_peak_tileset.h"
+#include "data/sky_waterfall_cave_tileset.h"
 
 static const OpenedFile sPaletteFile = { NULL, sBeachCavePalette };
 static const OpenedFile sAnimFile = { NULL, sBeachCaveAnim };
@@ -43,6 +45,8 @@ static const OpenedFile sMtBristlePaletteFile = { NULL, sMtBristlePalette };
 static const OpenedFile sMtBristleAnimFile = { NULL, sMtBristleAnim };
 static const OpenedFile sMtBristlePeakPaletteFile = { NULL, sMtBristlePeakPalette };
 static const OpenedFile sMtBristlePeakAnimFile = { NULL, sMtBristlePeakAnim };
+static const OpenedFile sWaterfallCavePaletteFile = { NULL, sWaterfallCavePalette };
+static const OpenedFile sWaterfallCaveAnimFile = { NULL, sWaterfallCaveAnim };
 
 bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
 {
@@ -50,7 +54,8 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sPitPaletteFile || file == &sPitAnimFile
         || file == &sDrenchedBluffPaletteFile || file == &sDrenchedBluffAnimFile
         || file == &sMtBristlePaletteFile || file == &sMtBristleAnimFile
-        || file == &sMtBristlePeakPaletteFile || file == &sMtBristlePeakAnimFile;
+        || file == &sMtBristlePeakPaletteFile || file == &sMtBristlePeakAnimFile
+        || file == &sWaterfallCavePaletteFile || file == &sWaterfallCaveAnimFile;
 }
 
 static void LoadBeachCaveFloorTiles(void *tiles, void *cel, u8 *cex, OpenedFile **paletteFile, OpenedFile **animFile)
@@ -106,6 +111,15 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         CpuCopy(cex, sMtBristleCex, sizeof(sMtBristleCex));
         *paletteFile = (OpenedFile *)&sMtBristlePaletteFile;
         *animFile = (OpenedFile *)&sMtBristleAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_WATERFALL_CAVE_TILESET) {
+        /* Waterfall Cave: EoS dungeon.bin #4 (377 tiles). */
+        CpuCopy((void *)0x06008000, sWaterfallCaveTiles, sizeof(sWaterfallCaveTiles));
+        CpuCopy(cel, sWaterfallCaveChunks, sizeof(sWaterfallCaveChunks));
+        CpuCopy(cex, sWaterfallCaveCex, sizeof(sWaterfallCaveCex));
+        *paletteFile = (OpenedFile *)&sWaterfallCavePaletteFile;
+        *animFile = (OpenedFile *)&sWaterfallCaveAnimFile;
         return;
     }
     LoadBeachCaveFloorTiles((void *)0x06008000, cel, cex, paletteFile, animFile);

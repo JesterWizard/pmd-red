@@ -125,6 +125,16 @@ SE_MAP = {
     # 553..554: chapter 4 scene SEs (documentation/Features/SkyChapter4.md), the same way.
     553: (0x1916, "SE_NUM_EVENT_MAIN04_DIGDA: Diglett pops out (EoS m04a0101 se_Play(6422))"),
     554: (0x1F08, "SE_NUM_EVENT_SUB01_CLAP_L: the crew applauds a perfect sentry duty (EoS m04a0201 se_Play(7944))"),
+    # 555..563: chapter 5 scene SEs (documentation/Features/SkyChapter5.md), the same way.
+    555: (0x1407, "SE_NUM_EVENT_EFF_FLASH_LIGHT: a flash (EoS m05a0301 se_Play(5127))"),
+    556: (0x140A, "SE_NUM_EVENT_EFF_QUAKE_HEAVY_L: the quake in the depths, looped (EoS m05d0616 se_Play(5130))"),
+    557: (0x140B, "SE_NUM_EVENT_EFF_QUAKE_LIGHT_L: the quake in the depths, looped (EoS m05d0616 se_Play(5131))"),
+    558: (0x1A01, "SE_NUM_EVENT_MAIN05_ROLLING: the rocks roll in the cave (EoS m05a0304, m05a0502 se_Play(6657))"),
+    559: (0x1A02, "SE_NUM_EVENT_MAIN05_SWITCH: the cave's switch (EoS m05d0615, m05d0616 se_Play(6658))"),
+    560: (0x1A03, "SE_NUM_EVENT_MAIN05_FLY: the geyser throws the team (EoS m05a0602 se_Play(6659))"),
+    561: (0x1A04, "SE_NUM_EVENT_MAIN05_SPLASH: the team lands in the Hot Spring (EoS m05a0602 se_Play(6660))"),
+    562: (0x1A0B, "SE_NUM_EVENT_MAIN08_MAP_01: a mark on the map (EoS m05a0104, m05a0202, m05a0203, m05a0603, m05a0604 se_Play(6667))"),
+    563: (0x1A13, "SE_NUM_EVENT_MAIN05_TOBIKOMU: a dash into the waterfall (EoS m05a0303, m05a0501 se_Play(6675))"),
     600: (0x101C, "SE_NUM_EFF_NIGHTMARE: effect animation #1 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     601: (0x0705, "SE_NUM_EFF_DIVE: effect animation #2 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     602: (0x0704, "SE_NUM_EFF_DIG: effect animation #3 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
@@ -458,6 +468,6 @@ SE_MAP = {
 # Music player (song table player fields) for the SEs put in slots that are
 # empty in Red (empty_song, player 0 = the BGM player): SE player 5, the one
 # Red's own ground-scene sounds (464, 466, 473, 482, ...) use.
-SCENE_SE_PLAYERS = {rid: 5 for rid in range(519, 553)}
+SCENE_SE_PLAYERS = {rid: 5 for rid in range(519, 564)}
 # Scene SEs in those slots that loop as EoS's do (the script stops them: se_FadeOut / se_Stop)
-SCENE_SE_LOOPS = {548}
+SCENE_SE_LOOPS = {548, 556, 557}

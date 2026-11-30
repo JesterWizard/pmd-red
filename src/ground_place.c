@@ -32,7 +32,11 @@ static const u8 *const sGroundPlaceNames[] = {
 #else
     [GROUND_PLACE_MT_STEEL] =                   _("Mt. Steel"),
 #endif
+#ifdef SKY_STORY
+    [GROUND_PLACE_SINISTER_WOODS] =             _("Waterfall Cave"),
+#else
     [GROUND_PLACE_SINISTER_WOODS] =             _("Sinister Woods"),
+#endif
     [GROUND_PLACE_SILENT_CHASM] =               _("Silent Chasm"),
     [GROUND_PLACE_MT_THUNDER] =                 _("Mt. Thunder"),
     [GROUND_PLACE_MT_THUNDER_MID] =             _("Mt. Thunder Mid"),

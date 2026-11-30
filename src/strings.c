@@ -768,7 +768,12 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
 #else
     [DUNGEON_MT_STEEL] = { _("Mt. Steel"), _("Mt. Steel")},
 #endif
+#ifdef SKY_STORY
+    /* Chapter 5: Sinister Woods plays the part of Waterfall Cave. */
+    [DUNGEON_SINISTER_WOODS] = { _("Waterfall Cave"), _("Waterfall Cave")},
+#else
     [DUNGEON_SINISTER_WOODS] = { _("Sinister Woods"), _("Sinister Woods")},
+#endif
     [DUNGEON_SILENT_CHASM] = { _("Silent Chasm"), _("Silent Chasm")},
     [DUNGEON_MT_THUNDER] = { _("Mt. Thunder"), _("Mt. Thunder")},
     [DUNGEON_MT_THUNDER_PEAK] = { _("Mt. Thunder Peak"), _("Mt. Thunder Peak")},

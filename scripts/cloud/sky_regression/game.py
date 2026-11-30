@@ -305,7 +305,7 @@ class GameInfo:
 
     def dungeon_map(self, f):
         """The floor as 32 strings of 56: '#' wall, '.' room, ',' corridor,
-        '~' water, 'S' stairs, 'o' item or trap, 'L' leader, 'P' partner,
+        '~' water (secondary terrain, or a water dungeon's), 'S' stairs, 'o' item or trap, 'L' leader, 'P' partner,
         'm' another Pokémon (Tile: terrainFlags at 0, room at 9, monster at
         0x10, object at 0x14; include/structs/map.h)."""
         base = f.u32(self.syms["gDungeon"])
@@ -321,7 +321,8 @@ class GameInfo:
                 terr, = struct.unpack_from("<H", raw, t)
                 mon, obj = struct.unpack_from("<II", raw, t + 0x10)
                 kind = terr & 3
-                c = "#" if kind == 0 else "~" if kind == 2 else "." if raw[t + 9] != 0xFF else ","
+                # kind 3: a water dungeon's water (sub_804FC74), which no walker crosses
+                c = "#" if kind == 0 else "~" if kind >= 2 else "." if raw[t + 9] != 0xFF else ","
                 if terr & 0x200:
                     c = "S"
                 elif obj and c in ".,":

@@ -254,17 +254,17 @@ song sky_se_1915,  5,  5    @ 549: SE_NUM_EVENT_MAIN03_JUPUTORU_02
 song sky_se_1918,  5,  5    @ 550: SE_NUM_EVENT_MAIN03_THUNDER_01
 song sky_se_2210,  5,  5    @ 551: SE_NUM_DUN_MOTION_HUNGRY
 song sky_se_2306,  5,  5    @ 552: SE_NUM_EVENT_SIGN_NOTICE_03
-song sky_se_1916,  0,  0    @ 553: SE_NUM_EVENT_MAIN04_DIGDA
-song sky_se_1f08,  0,  0    @ 554: SE_NUM_EVENT_SUB01_CLAP_L
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
+song sky_se_1916,  5,  5    @ 553: SE_NUM_EVENT_MAIN04_DIGDA
+song sky_se_1f08,  5,  5    @ 554: SE_NUM_EVENT_SUB01_CLAP_L
+song sky_se_1407,  5,  5    @ 555: SE_NUM_EVENT_EFF_FLASH_LIGHT
+song sky_se_140a,  5,  5    @ 556: SE_NUM_EVENT_EFF_QUAKE_HEAVY_L
+song sky_se_140b,  5,  5    @ 557: SE_NUM_EVENT_EFF_QUAKE_LIGHT_L
+song sky_se_1a01,  5,  5    @ 558: SE_NUM_EVENT_MAIN05_ROLLING
+song sky_se_1a02,  5,  5    @ 559: SE_NUM_EVENT_MAIN05_SWITCH
+song sky_se_1a03,  5,  5    @ 560: SE_NUM_EVENT_MAIN05_FLY
+song sky_se_1a04,  5,  5    @ 561: SE_NUM_EVENT_MAIN05_SPLASH
+song sky_se_1a0b,  5,  5    @ 562: SE_NUM_EVENT_MAIN08_MAP_01
+song sky_se_1a13,  5,  5    @ 563: SE_NUM_EVENT_MAIN05_TOBIKOMU
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0

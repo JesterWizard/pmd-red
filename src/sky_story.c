@@ -111,6 +111,7 @@ struct SkyFloor {
 #include "data/sky_drenched_bluff_floors.h"
 #include "data/sky_mt_bristle_floors.h"
 #include "data/sky_mt_bristle_peak_floors.h"
+#include "data/sky_waterfall_cave_floors.h"
 
 _Static_assert(sizeof(FloorProperties) == 0x1C, "FloorProperties is EoS's floor layout (0x00-0x1B)");
 
@@ -139,6 +140,11 @@ static const struct SkyDungeon sMtBristlePeak = {
     MUS_SKY_IN_THE_DEPTHS_OF_THE_PIT, /* the scene's music; the cutscene starts Boss Battle! */
 };
 
+static const struct SkyDungeon sWaterfallCave = {
+    sWaterfallCaveFloors, sWaterfallCaveFloorCount, SKY_WATERFALL_CAVE_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_WATERFALL_CAVE, /* EoS mappa music 4 on every floor */
+};
+
 bool8 SkyStory_IsBeachCave(u8 dungeonId)
 {
     return dungeonId == DUNGEON_TINY_WOODS;
@@ -156,6 +162,11 @@ bool8 SkyStory_IsMtBristle(u8 dungeonId)
 
 /* The run entered through SCRIPT_DUNGEON_3 (ground_main sets DUNGEON_ENTER
  * to the script dungeon before the dungeon starts) is the peak. */
+bool8 SkyStory_IsWaterfallCave(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_SINISTER_WOODS;
+}
+
 bool8 SkyStory_IsMtBristlePeakRun(void)
 {
     return (s16)GetScriptVarValue(NULL, DUNGEON_ENTER) == SCRIPT_DUNGEON_3;
@@ -167,6 +178,8 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sDrenchedBluff;
     if (SkyStory_IsMtBristle(dungeonId))
         return SkyStory_IsMtBristlePeakRun() ? &sMtBristlePeak : &sMtBristle;
+    if (SkyStory_IsWaterfallCave(dungeonId))
+        return &sWaterfallCave;
     return NULL;
 }
 

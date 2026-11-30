@@ -43,6 +43,9 @@ BLUFF_LEVEL = 8
 # partner falls). The peak's lose test boots straight into the fight at level 1.
 BRISTLE_SEED = 7
 BRISTLE_LEVEL = 15
+# Waterfall Cave's floors come from this seed; EoS's team reaches it at about L15.
+WATERFALL_SEED = 7
+WATERFALL_LEVEL = 15
 # Chapter 2's run: the level-1 debug team faints in Drenched Bluff on this seed's floor.
 CH2_SEED = 7
 
@@ -69,6 +72,9 @@ ROMS = {
                  driver=drivers.peak, frames=20000,
                  what="Mt. Bristle Peak from its debug boot, a level-1 team: the fight lost; the faint path, "
                       "Continue"),
+    "waterfall": dict(vars=["DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_DEBUG_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
+                            f"DEBUG_BOOT_LEVEL={WATERFALL_LEVEL}"], driver=drivers.waterfall, frames=40000,
+                      what="Waterfall Cave (chapter 5) B1F to B8F's stairs, the cleared event"),
     "ch2": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH2_START", f"DEBUG_BOOT_SEED={CH2_SEED}"], driver=drivers.ch2,
                 frames=66000, what="chapter 2 from its card to Drenched Bluff, fainting, the faint path back; Continue from both saves"),
     "ch3": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.ch3, frames=48000,

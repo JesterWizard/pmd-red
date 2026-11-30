@@ -307,6 +307,12 @@ enum GroundMapID
     MAP_SKY_WATERFALL_VISION,  /* EoS V05P01A: the vision at the waterfall (grey) */
     MAP_SKY_WATERFALL_VISION_2,  /* EoS V05P02A: the vision's leaves (grey) */
     MAP_SKY_HOT_SPRING_SKY,  /* EoS V05P03A: the sky over the Hot Spring */
+    MAP_SKY_GUILD_B2F_CH5,
+    MAP_SKY_GUILD_CREW_ROOM_CH5,
+    MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH5,
+    MAP_SKY_GUILD_WIGGLYTUFF_NIGHT_CH5,
+    MAP_SKY_TREASURE_TOWN_SQUARE_CH5,
+    MAP_SKY_TREASURE_TOWN_WEST_CH5,
 #endif
     MAP_COUNT,
 };

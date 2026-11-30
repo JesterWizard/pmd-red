@@ -1945,6 +1945,7 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L002[] = { /* 0x8125270
 #include "sky/sky_ch2_events.h"
 #include "sky/sky_ch3_events.h"
 #include "sky/sky_ch4_events.h"
+#include "sky/sky_ch5_events.h"
 
 static const struct ScriptCommand s_script_EVENT_M01E01A_L003[] = {
     DEBUGINFO_O(1881),
@@ -4279,6 +4280,29 @@ static const struct ScriptCommand s_script_GETOUT_M01E02B[] = { /* 0x812ab34 */
 #endif
 #line 4086
 
+#ifdef SKY_STORY
+/* Chapter 5: Waterfall Cave (Red's Sinister Woods, DUNGEON_ENTER 4) at
+ * scenario (6, x): cleared -> SKY_WATERFALL_CAVE_CLEARED_EVENT, fainted or
+ * left early -> SKY_WATERFALL_CAVE_FAINTED_EVENT (sky_ch5_events.h); else
+ * (a job's dungeon) the day ends. */
+static const struct ScriptCommand s_script_GETOUT_M01E03A[] = {
+    DEBUGINFO_O(4060),
+    CJUMP_VAR(DUNGEON_ENTER),
+    COND_EQUAL(4, /* to label */ 0),
+    JUMP_LABEL(2),
+  LABEL(0),
+    JUMPIF_EQUAL(SCENARIO_MAIN, 6, /* to label */ 1),
+    JUMP_LABEL(2),
+  LABEL(1),
+    JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 3),
+    JUMP_SCRIPT(SKY_WATERFALL_CAVE_FAINTED_EVENT),
+  LABEL(3),
+    JUMP_SCRIPT(SKY_WATERFALL_CAVE_CLEARED_EVENT),
+  LABEL(2),
+    JUMP_SCRIPT(SKY_DAY_END_EVENT),
+};
+#else
+#line 4087
 static const struct ScriptCommand s_script_GETOUT_M01E03A[] = { /* 0x812ae04 */
     DEBUGINFO_O(4060),
     CJUMP_VAR(DUNGEON_ENTER),
@@ -4326,6 +4350,8 @@ static const struct ScriptCommand s_script_GETOUT_M01E03A[] = { /* 0x812ae04 */
   LABEL(3), /* = 0x03 */
     JUMP_SCRIPT(EVENT_DIVIDE),
 };
+#endif
+#line 4134
 
 static const struct ScriptCommand s_script_GETOUT_M01E04A[] = { /* 0x812b0d4 */
     DEBUGINFO_O(4108),
@@ -5712,9 +5738,18 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E04B_L005] =           { EVENT_M01E04B_L005,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L005"),           s_script_EVENT_M01E04B_L005           },
     [EVENT_M01E04B_L006] =           { EVENT_M01E04B_L006,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L006"),           s_script_EVENT_M01E04B_L006           },
     [EVENT_M01E04B_L007] =           { EVENT_M01E04B_L007,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L007"),           s_script_EVENT_M01E04B_L007           },
+#ifdef SKY_STORY
+    /* Explorers of Sky chapter 5 (include/sky_story.h, src/data/ground/sky/sky_ch5_events.h) */
+    [EVENT_M01E05A_L000] =           { EVENT_M01E05A_L000,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L000"),           s_script_SKY_WATERFALL_CAVE_DEBUG     },
+    [EVENT_M01E05A_L001] =           { EVENT_M01E05A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L001"),           s_script_SKY_WATERFALL_CAVE_CLEARED   },
+    [EVENT_M01E05A_L002] =           { EVENT_M01E05A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L002"),           s_script_SKY_WATERFALL_CAVE_FAINTED   },
+#else
+#line 5461
     [EVENT_M01E05A_L000] =           { EVENT_M01E05A_L000,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L000"),           s_script_EVENT_M01E05A_L000           },
     [EVENT_M01E05A_L001] =           { EVENT_M01E05A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L001"),           s_script_EVENT_M01E05A_L001           },
     [EVENT_M01E05A_L002] =           { EVENT_M01E05A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L002"),           s_script_EVENT_M01E05A_L002           },
+#endif
+#line 5464
     [EVENT_M01E05A_L003] =           { EVENT_M01E05A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L003"),           s_script_EVENT_M01E05A_L003           },
     [EVENT_M01E05A_L004] =           { EVENT_M01E05A_L004,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L004"),           s_script_EVENT_M01E05A_L004           },
     [EVENT_M01E05A_L005] =           { EVENT_M01E05A_L005,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L005"),           s_script_EVENT_M01E05A_L005           },

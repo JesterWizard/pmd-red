@@ -81,8 +81,33 @@ and _06_09.
    Ocean1" are story songs 79-81 (`tools/eos_music/convert_eos_bgm.py`);
    "Waterfall Cave" and "I Saw Something Again..." play the Sky Jukebox's
    conversions (955, 954); `MUS_SKY_*` in `include/sky_story.h`.
-3. **The dungeon**: EoS's Waterfall Cave (dungeon 6) floors on a Red dungeon
-   slot (`tools/make_sky_dungeon_floors.py`), reachable from the crossroads.
+3. **The dungeon** (done): EoS's Waterfall Cave (dungeon 6) on Red's
+   Sinister Woods slot (`DUNGEON_SINISTER_WOODS`, `SCRIPT_DUNGEON_SINISTER_WOODS`,
+   named "Waterfall Cave" in the sky build):
+
+   ```bash
+   tools/make_sky_dungeon_floors.py EOS.nds 6 sWaterfallCave > src/data/sky_waterfall_cave_floors.h
+   tools/convert_eos_dungeon_tileset.py EOS.nds 4 sWaterfallCave > src/data/sky_waterfall_cave_tileset.h
+   ```
+
+   - Eight floors, B1F-B8F (descending: `IsStairDirectionUp`), no fixed
+     floor; EoS's spawns (Wooper, Tangela, Surskit, Psyduck, Poliwag, Lotad,
+     Grimer, Barboach, Whiscash), items and floor properties
+     (`sWaterfallCave` in `src/sky_story.c`).
+   - EoS tileset 4 (`src/sky_dungeon_tileset.c`) on Red's tileset id 0x09
+     (`SKY_WATERFALL_CAVE_TILESET`): Rock camouflage, Nature Power Rock
+     Slide, water terrain, as EoS's. Red marks a water dungeon's water as
+     terrain 3, which nobody crosses.
+   - Music: "Waterfall Cave" (`MUS_SKY_WATERFALL_CAVE`) on every floor.
+   - After the run GETOUT_M01E03A (sky version, `ground_event_data.h`) runs,
+     at scenario (6, x): cleared -> `SKY_WATERFALL_CAVE_CLEARED_EVENT`,
+     fainted or left early -> `SKY_WATERFALL_CAVE_FAINTED_EVENT`; other
+     scenarios end the day. The events are in
+     `src/data/ground/sky/sky_ch5_events.h` (Red's `EVENT_M01E05A_*` slots).
+   - `make DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_DEBUG_EVENT` enters B1F at
+     (6, 4). The regression ROM `waterfall` walks B1F-B8F
+     (`checks/waterfall.py`: tiles, floor properties, spawns, music, the
+     cleared result).
 4. **The scenes and the flow**: `eos_import.py --chapter5-station`,
    `src/data/ground/sky/sky_ch5_events.h`, the world map viewer; the demo end
    moves to (7, 0).
