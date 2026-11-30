@@ -30,7 +30,7 @@ Game starts at scenario (5, 0)).
 | 5 | EVENT_M04_01 (leaving the crew room at (5, 0)) | c00a0101 (sector 2), m04a0101, m02d0112, m04a0103, m04a0104, m04a0105, m04a0106 | gs182 2-8 | The address; "HEY, you two!": Loudred, Diglett, sentry duty; the gate's footprint check remembered; the hole; the guild cut away (V04P01A): Diglett's tunnel; "Understood?" (No: Loudred explains again, as EoS's loop); the dark tunnel to the sentry post |
 | 6 | EVENT_M04_02_03 | QUIZ01, m04a0201 | `SKY_SENTRY_DUTY`, gs182 9 | The mini-game (below); Chatot's review: dreadful / adequate / well done / perfect, the rewards |
 | 7 | | m04a0301, m04a0302 (failed) or c00a0501, c00a0601, c00a0301 | gs182 10-11, gs180 | No dinner (failed), or dinner; the night |
-| 8 | (5, 5)-(5, 8) | the um04 stations | gs181 free roam | The days after: two cleared jobs, then three more days; Loudred offers sentry duty again (HA_MIHARIBAN: the mini-game, c00a1701 at G01P04A, the day ends) |
+| 8 | (5, 5)-(5, 8) | the um04 stations | gs181 free roam | The days after: two cleared jobs, then three more days; the town's new folk (Team AWD: Arbok, Weavile, Drapion; Wynaut and Wobbuffet at the crossroads) |
 | end | M05_START, (6, 0) | `SKY_DEMO_END_EVENT` | | The save prompt, "The demo ends here. Look forward to updates!", the title |
 
 Debug boots: `make DEBUG_BOOT_EVENT=SKY_CH4_START` (scenario (5, 0), the
@@ -132,8 +132,14 @@ performers) is not drawn.
 Chapter 3's free roam generator adds EoS's sets for chapter 4's days:
 um03's sector 8 at (4, 7) (the morning after the dream) and um04's sector 3
 from (5, 5) (`STATION_SETS`, read from each map's station file with the
-actors' talk scripts). On B2F from (5, 5), Loudred's "Will you go on sentry
-duty?" starts `SKY_SENTRY_DUTY_EVENT`. Chapter 4's town shows Weavile,
+actors' talk scripts). On B2F at (5, 5)-(5, 8) Loudred says what EoS's um0401
+says there ("Diglett is on sentry duty today. GOOD THING!"): EoS offers sentry
+duty again ("Will you go on sentry duty?", HA_MIHARIBAN) only in later
+chapters' scenarios; the translator maps that offer to `SKY_SENTRY_DUTY_EVENT`
+for when they come (`make DEBUG_BOOT_EVENT=SKY_SENTRY_DUTY_EVENT` plays it).
+The station file keeps chapter 3's hand edits (Sharpedo Bluff, the crew
+quarters, the boards): chapter 4's sets were spliced in from the free roam
+draft rather than regenerating the whole file. Chapter 4's town shows Weavile,
 Arbok, Drapion (Team AWD), Wynaut and Wobbuffet (new ground actors).
 
 ## Maps, music and sounds
