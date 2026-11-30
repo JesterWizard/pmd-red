@@ -375,24 +375,23 @@ def _walk_run(d, prefix, limit=BLUFF_FLOOR_LIMIT):
 def bristle(run):
     """Mt. Bristle (chapter 3) 1F-9F, then (the cleared event enters it)
     Mt. Bristle Peak: the cutscene, then walk to Drowzee and attack until
-    the dungeon ends; then EVENT_M03_10_13 (the story presses) to the demo
-    end, its save, reset and Continue. Events as `_walk_run` ("floor_<n>",
+    the dungeon ends; then EVENT_M03_10_13 (the story presses) to the next
+    morning (4, 7) and its save (chapter 4's days: SkyChapter4.md), free
+    roam, reset and Continue. Events as `_walk_run` ("floor_<n>",
     "stairs_<n>"; "peak_floor_1", "peak_fight"), "left_bristle",
-    "peak_start" (the peak run's first frame), "left_peak", "demo_end",
-    "demo_end_continued"."""
+    "peak_start" (the peak run's first frame), "left_peak", "next_morning_free",
+    "next_morning_continued"."""
     d = D(run)
     game = run.game
     yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
     yield from _walk_run(d, "")
     d.post("left_bristle")
     yield from _peak(d)
-    yield from ch3_story(d, lambda f: game.print_state(f) in PRINT_WAITING and "demo ends here" in f.text,
-                         limit=30000)
-    d.post("demo_end")
+    yield from ch3_story(d, lambda f: game.scenario(f) == (4, 7) and game.ground_free(f), limit=30000)
+    d.post("next_morning_free")
     yield from d.idle(60)
-    yield from d.reset_and_continue("demo_end_continued",
-                                    lambda f: "save your adventure" in f.text or "demo ends here" in f.text)
-    yield from d.mash()
+    yield from d.reset_and_continue("next_morning_continued", lambda f: game.ground_free(f))
+    yield from d.idle(60)
 
 
 def _peak(d):

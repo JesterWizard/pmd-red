@@ -240,10 +240,11 @@ def ch3_outlaw(t):
 
 
 @check("bristle", "The peak won: EVENT_M03_10_13's scenes in order (Azurill saved, Magnezone, the reward, "
-                  "dinner, the storm, the Time Gears, the dream) to the demo end")
+                  "dinner, the storm, the Time Gears, the dream) to the next morning's crew room")
 def ch3_after_scenes(t):
     yield from t.wait_event("left_peak")
-    return (yield from maps_in_order(t, AFTER_MAPS, lambda f: demo_end(t, f)))
+    table = AFTER_MAPS + [("the next morning (c00a0201)", "MAP_SKY_GUILD_CREW_ROOM_CH3")]
+    return (yield from maps_in_order(t, table, lambda f: t.events.get("next_morning_free") == f.n))
 
 
 @check("bristle", "The storm (m03a1302, SKY_BACK_EFFECT 3 / 1): the crew room's palettes flash, then are restored")
@@ -299,16 +300,17 @@ def ch3_grovyle_run(t):
     return f"{len(offs)} scroll offsets; Grovyle ran {max(xs) - min(xs):.0f} tiles, on screen {shown} frames"
 
 
-@check("bristle", "The demo ends after m03a1314: the save prompt, 'The demo ends here.'; Continue: the demo end again")
-def ch3_demo_end(t):
+@check("bristle", "After m03a1314 the next morning (4, 7) asks to save (EoS EVENT_HA_KI: chapter 4's days); "
+                  "Continue comes back to the crew room's free roam")
+def ch3_next_morning(t):
     yield from t.wait_event("left_peak")
     f = yield from t.wait(lambda f: on_map(t, f, "MAP_SKY_GROVYLE_CLOSEUP"), "m03a1314")
-    f = yield from t.wait(lambda f: "save your adventure" in f.text, "the demo end's save prompt")
-    f = yield from t.wait(lambda f: demo_end(t, f), "'The demo ends here.'")
-    expect(t.game.scenario(f)[0] == 4, f"scenario {t.game.scenario(f)}")
-    yield from t.wait_event("demo_end_continued_reset")
-    f = yield from t.wait(lambda f: demo_end(t, f), "'The demo ends here.' after Continue")
-    return f"the demo end; Continue: the demo end again at frame {f.n}"
+    f = yield from t.wait(lambda f: "save your adventure" in f.text, "the next morning's save prompt")
+    expect(t.game.scenario(f) == (4, 7), f"scenario {t.game.scenario(f)}")
+    f = yield from t.wait_event("next_morning_continued")
+    where = t.run.data.get("next_morning_continued")
+    expect(where == "MAP_SKY_GUILD_CREW_ROOM_CH3", f"Continue went to {where}")
+    return f"the morning (4, 7), its save; Continue: {where}"
 
 
 @check("peak", "Fainting at the peak: EVENT_M03_07A (m03a0701, the morning's save) to the crew room; "

@@ -64,7 +64,7 @@ ROMS = {
     "bristle": dict(vars=["DEBUG_BOOT_EVENT=SKY_MT_BRISTLE_DEBUG_EVENT", f"DEBUG_BOOT_SEED={BRISTLE_SEED}",
                           f"DEBUG_BOOT_LEVEL={BRISTLE_LEVEL}"], driver=drivers.bristle, frames=50000,
                     what="Mt. Bristle (chapter 3) 1F to 9F's stairs, then the peak: Drowzee's cutscene and fight; "
-                         "EVENT_M03_10_13 to the demo end, Continue"),
+                         "EVENT_M03_10_13 to the next morning (4, 7), Continue"),
     "peak": dict(vars=["DEBUG_BOOT_EVENT=SKY_MT_BRISTLE_PEAK_DEBUG_EVENT", f"DEBUG_BOOT_SEED={BRISTLE_SEED}"],
                  driver=drivers.peak, frames=20000,
                  what="Mt. Bristle Peak from its debug boot, a level-1 team: the fight lost; the faint path, "
