@@ -42,6 +42,7 @@ bool8 CheckPKMNNewsSlot(u8 index);
 s32 CountFilledMailboxSlots(void);
 s32 CountJobsinDungeon(u8 dungeon);
 void GeneratePelipperJobs(void);
+s32 CountFilledPelipperBoardSlots(void);
 WonderMail *GetJobSlotInfo(u8 index);
 WonderMail *GetMailboxSlotInfo(u8 index);
 unkStruct_203B490 *GetMailInfo(void);

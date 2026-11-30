@@ -70,6 +70,21 @@ static EWRAM_DATA struct SkyActorEffect sEffects[EFF_SLOTS] = {0};
 static EWRAM_INIT bool8 sEffectsInit = FALSE;
 static EWRAM_INIT bool8 sEffectsLoaded = FALSE;
 static EWRAM_INIT s16 sEffectsBrightness = -1; /* the palette's fade as loaded */
+/* OBJ palette 15 before the effects took it (the text box's arrow, the
+ * thought bubbles): put back when the last effect ends */
+static EWRAM_INIT bool8 sTextPalSaved = FALSE;
+static EWRAM_DATA RGB_Array sTextPal[16] = {0};
+
+static void RestoreTextPalette(void)
+{
+    s32 i;
+
+    if (!sTextPalSaved)
+        return;
+    for (i = 0; i < 16; i++)
+        sub_8003810(EFF_PAL_BASE + i, sTextPal[i]);
+    sTextPalSaved = FALSE;
+}
 
 static void Init(void)
 {
@@ -87,6 +102,7 @@ void SkyActorEffect_StopAll(void)
     Init();
     sEffectsLoaded = FALSE;
     sEffectsBrightness = -1;
+    RestoreTextPalette();
     WaterPalette(FALSE);
 }
 
@@ -100,6 +116,11 @@ static void LoadPalette(s32 brightness)
 {
     s32 i;
 
+    if (!sTextPalSaved) {
+        for (i = 0; i < 16; i++)
+            sTextPal[i] = SkyPaletteFade_GetColor(EFF_PAL_BASE + i);
+        sTextPalSaved = TRUE;
+    }
     for (i = 0; i < 16; i++) {
         u16 c = sSkyEffPal[i];
         RGB_Array rgb = { .c = { (((c & 0x1F) << 3) * brightness) >> 8,
@@ -214,9 +235,9 @@ static void TimeGear_Update(void)
  * (24x16, flat on top, rounded below) covers the actor's body below its
  * waterline (px from the actor's position, its feet): OBJ priority 1, in front of the actor (2), and added after the
  * effect's rings (priority 1 too), so behind them. Waterlines
- * (px from the actor's centre, by depth); the patch's tiles (0x3F0-0x3F5) and
+ * (px from the actor's centre, by depth); the patch's tiles (0x3E8-0x3ED) and
  * colour (OBJ bank 14, colour 1: the spring's water, kept and put back). */
-#define WATER_TILE_NUM 0x3F0
+#define WATER_TILE_NUM 0x3E8   /* in the flood's range (never both); not 0x3F0: the text box's arrow */
 #define WATER_OBJ_PAL 14
 #define WATER_PAL_INDEX ((16 + WATER_OBJ_PAL) * 16 + 1)
 static const u32 sWaterPatchTiles[] = {
@@ -304,8 +325,14 @@ static void DrawEffects(void)
         if (sEffects[i].liveId >= 0)
             any = TRUE;
     }
-    if (!any)
+    if (!any) {
+        if (sEffectsLoaded) {   /* the last effect ended: the text's palette back */
+            sEffectsLoaded = FALSE;
+            sEffectsBrightness = -1;
+            RestoreTextPalette();
+        }
         return;
+    }
     if (!sEffectsLoaded)
         Load();
     else if (SkyPaletteFade_GetBrightness(16 + EFF_OBJ_PAL - 1) != sEffectsBrightness)

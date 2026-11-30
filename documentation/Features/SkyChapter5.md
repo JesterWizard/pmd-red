@@ -197,16 +197,74 @@ and _06_09.
    python3 tools/event_editor/ch5/free_roam_splice.py
    ```
 
+## Marowak Dojo
+
+EoS opens Marowak Dojo at (6, 0): the square's door (T01P01A enter03) reads
+its notice before that, plays EVENT_M00_05 (m00p0501, Marowak's first
+visitors) the first time ($SCENARIO_MAIN_BIT_FLAG[12]) and then enters the
+hall, T01P03A. The demake:
+
+- `MAP_SKY_MAROWAK_DOJO`: T01P03A converted (`ET0103A`, pixel-identical,
+  streamed), on station gs6, Red's Makuhita Dojo slot
+  ([`events/sky/scenes/sky_t01p05_scenes.scene`](../../events/sky/scenes/sky_t01p05_scenes.scene)):
+  group 0 the hall's free roam, group 1 m00p0501 (translated by
+  `eos_import.py`). Entries: 1 from the square, 3 the first visit, 4 after
+  it; the square's entry 8 is outside the Dojo's door.
+- Marowak (enter07): "Welcome to Marowak Dojo" with Info / Cancel and
+  EoS's Info lines. EoS leaves him silent at exactly (6, 0); the demake has
+  him talk from (6, 0).
+- The up-right doorway (enter02, EoS `main_EnterTraining`): Red's maze list
+  (`SPECIAL_TEXT_DOJO_LIST`, which in the sky build also stores the maze in
+  `DUNGEON_ENTER`), then EoS's caution and Yes / No; Yes enters the maze
+  (`DUNGEON_ENTER_VAR`, Red's command 0x07 with -1). The mazes are Red's
+  (every course listed, `all_makuhita_dojo`). Out of a maze, won or lost,
+  `GETOUT_T00E01A` and EVENT_DIVIDE bring the team back to the doorway.
+- T01P04A (the Final Maze's room, the hall's left doorway in EoS's
+  post-game) is not converted.
+
+## The guild's boards
+
+The sky build fills the Job Bulletin Board and the Outlaw Notice Board when
+they are opened (`refresh_bulletin_on_exit`, so the story's random sequence
+stays put). They used to be rolled again at every opening, so a taken job
+vanished and the list changed. Now they are rolled on the first opening
+after a day has passed (`SkyBoards_NewDay`, from the dungeon's return and the
+night: [`src/pelipper_board.c`](../../src/pelipper_board.c)), or when empty.
+A taken job stays listed, as EoS's "Job Taken", with the open envelope
+instead of Red's blank icon.
+
+## The crossroads' Destination marks
+
+EoS's dungeon list (P01P01A enter04, `main_EnterAdventure(-1)`, captured in
+melonDS) puts a grey "!" tile (`FONT/markfont.dat` 57) before the story's
+next dungeon, the one not open to jobs yet (`DUNGEON_REQUEST_LIST`); the
+names line up. The demake's "Where would you like to go?" lists use
+`{ICON_STORY_DUNGEON}`: Mt. Bristle at (4, 5)-(4, 6), Waterfall Cave from
+(6, 2). The other dungeons get `{JOB_MARK_<dungeon>}`, Red's envelope when
+the Job List has a job there and a blank otherwise
+([`src/custom_graphics.c`](../../src/custom_graphics.c), `GetSkyIconChar`).
+
+## Where the team stands after a scene
+
+`SKY_TEAM_POS(mode)` (special process 0x81): 1 saves the hero's and the
+partner's positions and directions, 2 puts them back, 3 puts them back and
+centres the view on the hero. Chapter 2's Chatot scene (m02a0301) and
+chapter 3's town events (Kecleon, the vision) use it, so the team is where
+it was in EoS instead of jumping to a map entry.
+
 ## Debug boots
 
 - `make DEBUG_BOOT_EVENT=SKY_CH5_START`: (6, 0), the morning with the card.
 - `make DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_ENTER_EVENT`: the crossroads'
   "Waterfall Cave" the first time (EVENT_M05_03 into the dungeon).
 - `make DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_DEBUG_EVENT`: straight into B1F.
+- `make DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT`: Marowak Dojo's first visit at (6, 2).
+- `make DEBUG_BOOT_EVENT=SKY_BOARDS_DEBUG_EVENT`: the guild's two boards, then
+  the crossroads' list with its marks, over and over.
 
 ## Tests
 
-`scripts/cloud/sky_regression.sh --rom waterfall --rom ch5 --rom ch5cave`
+`scripts/cloud/sky_regression.sh --rom waterfall --rom ch5 --rom ch5cave --rom dojo --rom boards`
 ([`checks/waterfall.py`](../../scripts/cloud/sky_regression/checks/waterfall.py),
 [`checks/chapter5.py`](../../scripts/cloud/sky_regression/checks/chapter5.py)):
 `waterfall` walks the dungeon (tiles, floor properties, spawns, music, the
@@ -214,7 +272,8 @@ cleared result); `ch5` plays the card, the morning, Continue and the briefing
 to (6, 2); `ch5cave` plays EVENT_M05_03, the dungeon, EVENT_M05_06_09 with the
 save, the night and the demo's end at (7, 0), checking each scene's map in
 EoS's order, the world map's marks, the flood and the bathers (their OBJs in
-OAM).
+OAM); `dojo` plays the Dojo's first visit to the hall's free roam; `boards`
+takes a job from each board (look at it with the snaps below).
 
 Debugging: `SKY_REG_EVENTS=1` prints the drivers' steps as they happen;
 `SKY_CH5_SNAPS=1 ... --rom ch5cave -k snaps` writes a frame of each new map

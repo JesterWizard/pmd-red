@@ -13,6 +13,8 @@
  *                    R=256 L=512).                -> "ok FRAME"
  *   read ADDR LEN    LEN bytes of GBA memory from ADDR (no side effects).
  *                                                 -> "ok LEN\n" + LEN bytes
+ *   write ADDR HEX   write the bytes HEX (two digits each) from ADDR
+ *                                                 -> "ok LEN"
  *   fb               the last frame as 240*160 RGB bytes.
  *                                                 -> "ok 115200\n" + bytes
  *   save PATH        write a save state to PATH     -> "ok"
@@ -314,6 +316,27 @@ int main(int argc, char** argv) {
 			printf("ok %llu\n", n);
 			fwrite(mem, 1, (size_t)n, stdout);
 			fflush(stdout);
+		} else if (strcmp(cmd, "write") == 0) {
+			/* write ADDR HEX: poke bytes (e.g. to set up a test state) */
+			size_t len = a2 ? strlen(a2) : 0;
+			if (!parse_num(a1, &v) || len == 0 || len % 2 || v > 0xFFFFFFFFull) {
+				reply("err usage: write ADDR HEX");
+				continue;
+			}
+			int bad = 0;
+			for (size_t i = 0; i < len / 2 && !bad; ++i) {
+				char hx[3] = {a2[2 * i], a2[2 * i + 1], 0};
+				char* end;
+				unsigned long b = strtoul(hx, &end, 16);
+				if (*end)
+					bad = 1;
+				else
+					core->rawWrite8(core, (uint32_t)v + (uint32_t)i, -1, (uint8_t)b);
+			}
+			if (bad)
+				reply("err bad hex");
+			else
+				reply("ok %zu", len / 2);
 		} else if (strcmp(cmd, "fb") == 0) {
 			const uint8_t* src = (const uint8_t*)buf;
 			size_t npix = (size_t)w * h;

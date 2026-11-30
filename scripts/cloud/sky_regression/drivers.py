@@ -408,6 +408,35 @@ def waterfall(run):
     yield from d.idle(600)
 
 
+def boards(run):
+    """The guild's boards (DEBUG_BOOT_EVENT=SKY_BOARDS_DEBUG_EVENT): on the Job
+    Bulletin Board, A on the first job, A (Accept), A through the messages;
+    then B out; the Outlaw Notice Board the same. Posts "board_open" when the
+    first list is up, "boards_done" at the end."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_GUILD_B1F_CH3" and f.n > 2700)
+    yield from d.idle(120)
+    d.post("board_open")
+    for _ in range(2):
+        for k in ("B", "A", "UP", "A", "A", "A", "A", "A", "DOWN", "A", "UP", "A", "A", "A", "B", "B", "B"):
+            yield from d.press(k, 4, 40)
+    d.post("boards_done")
+    yield from d.idle(60)
+
+
+def dojo(run):
+    """Marowak Dojo (DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT): mash through
+    m00p0501 to the hall's free roam. Posts "dojo_free" with the map name."""
+    d = D(run)
+    game = run.game
+    f = yield from d.mash_until(lambda f: game.ground_free(f) and game.map_name(f) == "MAP_SKY_MAROWAK_DOJO"
+                                and f.n > 1500)
+    run.data["dojo_free"] = game.map_name(f)
+    d.post("dojo_free")
+    yield from d.idle(60)
+
+
 def ch5(run):
     """Chapter 5 from its start (DEBUG_BOOT_EVENT=SKY_CH5_START, scenario (6, 0)):
     the card, the morning and its save; reset and Continue (the crew room); out

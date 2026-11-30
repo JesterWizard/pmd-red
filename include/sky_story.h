@@ -447,6 +447,10 @@ void SkyFlood_Draw(void);
 void SkyWorldMap_Mark(s32 what, s32 x, s32 y);
 void SkyWorldMap_Stop(void);
 void SkyWorldMap_Draw(void);
+/* SKY_TEAM_POS (src/ground_lives.c): 1 keeps the hero's and the partner's
+ * places and facings, 2 puts them back (and returns the hero's in heroOut). */
+struct PixelPos;
+bool8 GroundLives_SkyTeamPos(s32 mode, struct PixelPos *heroOut);
 /* src/ground_map.c: restart the map's palette animations (SKY_MAP_PAL_RESTART). */
 void GroundMap_SkyRestartPaletteAnims(void);
 /* src/ground_map.c: EoS back_SetBackEffect(n) (SKY_BACK_EFFECT): 3 plays the
@@ -572,6 +576,17 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_WATERFALL_CAVE_ENTER_EVENT   EVENT_M01E05A_L005
 #define SKY_CH5_START                    EVENT_M01E05A_L006
 #define SKY_CH5_NIGHT_EVENT              EVENT_M01E05B_L000
+/* make DEBUG_BOOT_EVENT=SKY_BOARDS_DEBUG_EVENT: the days of jobs (4, 7), the
+ * Job Bulletin Board, then the Outlaw Notice Board (the guild's boards'
+ * menus: src/pelipper_board.c), again and again */
+#define SKY_BOARDS_DEBUG_EVENT           EVENT_M01E05B_L001
+
+/* make DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT: Marowak Dojo's first visit at (6, 2)
+ * (m00p0501, then the hall: events/sky/scenes/sky_t01p05_scenes.scene). */
+#define SKY_DOJO_DEBUG_EVENT             EVENT_M01E05B_L002
+
+/* src/pelipper_board.c: a day passed; the boards roll new jobs when next opened. */
+void SkyBoards_NewDay(void);
 /* What Beach Cave's and Drenched Bluff's exits run outside their own
  * chapter: EVENT_DIVIDE, or in the sky build the end of a day (a single
  * line in ground_event_data.h, so the retail build's line numbers stay). */

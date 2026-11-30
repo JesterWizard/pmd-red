@@ -31,6 +31,20 @@
 #define POWER_STAR_HALF_CHR 0x8754
 #define MOVE_POWER_STAR_MAX 60 /* PMD2 Giga Impact base power */
 
+#ifdef SKY_STORY
+/* src/custom_graphics.c: the sky build's icon glyphs: the crossroads' Destination
+ * marks (charmap ICON_STORY_DUNGEON, JOB_MARK_*) and EoS's list buttons (SKY_ICON_*) */
+#define SKY_MARK_STORY_CHR 0x8755
+#define SKY_MARK_JOB_CHR 0x8756     /* + Red's dungeon id (DUNGEON_TINY_WOODS 0 ... DUNGEON_MT_STEEL 2) */
+#define SKY_MARK_JOB_COUNT 3
+/* EoS's buttons under a list (charmap SKY_ICON_*): list, close, page left, page right */
+#define SKY_ICON_LIST_CHR 0x8759
+#define SKY_ICON_CLOSE_CHR 0x875A
+#define SKY_ICON_LEFT_CHR 0x875B
+#define SKY_ICON_RIGHT_CHR 0x875C
+const unkChar *GetSkyIconChar(s32 chr);
+#endif
+
 /* Returns a replacement glyph for {POKE} when custom_graphics is on, else NULL. */
 const unkChar *GetCustomPokeCoinChar(s32 chr);
 

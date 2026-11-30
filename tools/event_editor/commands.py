@@ -138,6 +138,8 @@ _C = [
      "The dimensional scream: 1 the line, sparkle and burst to white (60 frames), 2 from white back to black (24 frames), 0 stop. No wait."),
     ("SKY_ACTOR_EFFECT", [("effect", "skyEffect"), ("dy", "int")], "Screen",
      "In an actor's script: loop EoS's effect over this actor (its attach point dy pixels above the actor's centre); NONE stops it. EoS SetEffect<actor>(EFFECT_..., 3)."),
+    ("SKY_TEAM_POS", [("mode", "int")], "Actors",
+     "The hero and the partner where the player left them: 1 keep their places, 2 put them back, 3 put them back and centre the view on the hero."),
     ("SKY_FLOOD", [("top", "int")], "Screen",
      "Chapter 5's flood: a band of water rushing in from the right, its crest top px down the screen (EoS SpecialActing(7)); 0 stops it."),
     ("SKY_WORLD_MARK", [("what", "int"), ("x", "int"), ("y", "int")], "Screen",

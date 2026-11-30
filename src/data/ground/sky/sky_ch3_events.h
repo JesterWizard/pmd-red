@@ -117,6 +117,7 @@ static const struct ScriptCommand s_script_SKY_CH3_KECLEON[] = {
     EXECUTE_SUBSTATION(MAP_SKY_TREASURE_TOWN_WEST, 33, 0),    /* m03d0313: "H-h-h...HELP!" */
     EXECUTE_SUBSTATION(MAP_SKY_MT_BRISTLE_PEAK, 34, 0),       /* c00a1701: out of it */
     EXECUTE_SUBSTATION(MAP_SKY_TREASURE_TOWN_WEST, 35, 0),    /* m03d0314 */
+    SKY_TEAM_POS(1),   /* free roam goes on where the scene left them (entry 5's actors moved there) */
     SKY_CH3_FREE_ROAM(MAP_SKY_TREASURE_TOWN_WEST, 5),
 };
 
@@ -130,6 +131,7 @@ static const struct ScriptCommand s_script_SKY_CH3_VISION[] = {
     EXECUTE_SUBSTATION(MAP_SKY_MT_BRISTLE_PEAK, 37, 0),       /* m03d0812 (sector 1): the vision */
     EXECUTE_SUBSTATION(MAP_SKY_MT_BRISTLE_PEAK, 34, 0),       /* c00a1701 */
     EXECUTE_SUBSTATION(MAP_SKY_TREASURE_TOWN_SQUARE, 38, 0),  /* m03a0403 */
+    SKY_TEAM_POS(1),   /* free roam goes on where the scene left them (entry 7's actors moved there) */
     SKY_CH3_FREE_ROAM(MAP_SKY_TREASURE_TOWN_SQUARE, 7),
 };
 

@@ -56,10 +56,16 @@ static const struct ScriptCommand s_script_SKY_CH5_BRIEFING[] = {
     EXECUTE_SUBSTATION(MAP_SKY_WATERFALL_VISION, 3, 0),         /* m05a0102: the vision */
     EXECUTE_SUBSTATION(MAP_SKY_WATERFALL_VISION_2, 4, 0),       /* m05a0103 */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH5, 5, 0),            /* m05a0104 */
-  LABEL(0),
     EXECUTE_SUBSTATION(MAP_SKY_WORLD_MAP, 6, 0),                /* m05a0202: the waterfall on the map */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH5, 7, 0),            /* m05a0203: "Understood?" (6, 2) */
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 6, 1, /* to label */ 0),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH5, 7, 0),            /* m05a0203: Understood? (sets (6, 2)) */
+    /* not understood (still (6, 1)): the map again (a loop, here forward jumps
+     * only, so the debug menu's scene list can start at each scene) */
+  LABEL(0),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 6, 1, /* to label */ 1),
+    EXECUTE_SUBSTATION(MAP_SKY_WORLD_MAP, 6, 0),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH5, 7, 0),
+    JUMP_LABEL(0),
+  LABEL(1),
     CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN: camera_MoveDefault(1.5) */
     SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),
 };
@@ -157,6 +163,34 @@ static const struct ScriptCommand s_script_SKY_WATERFALL_CAVE_FAINTED[] = {
     SET_PLACE_MODE(1),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_CH5, 13, 0),     /* m05a0401 */
     JUMP_SCRIPT(SKY_DAY_END_EVENT),
+};
+
+/* make DEBUG_BOOT_EVENT=SKY_BOARDS_DEBUG_EVENT: the guild's two boards, on
+ * B1F at (4, 7) (the days of jobs). */
+static const struct ScriptCommand s_script_SKY_DOJO_DEBUG[] = {
+    DEBUGINFO_O(5009),
+    SCENARIO_CALC(SCENARIO_MAIN,  6,  2),
+    UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_MAROWAK_DOJO),
+    UPDATE_VARINT(CALC_SET, GROUND_ENTER_LINK, 3),
+    EXECUTE_MAP_VAR(GROUND_ENTER),
+};
+
+static const struct ScriptCommand s_script_SKY_BOARDS_DEBUG[] = {
+    DEBUGINFO_O(5008),
+    SCENARIO_CALC(SCENARIO_MAIN,  4,  7),
+    SELECT_MAP(MAP_SKY_GUILD_B1F_CH3),
+    FADE_IN(TRUE, 0),
+  LABEL(0),
+    SPECIAL_TEXT(SPECIAL_TEXT_JOB_BOARD, 0, 0),
+    SPECIAL_TEXT(SPECIAL_TEXT_OUTLAW_BOARD, 0, 0),
+    /* the crossroads' list (gs181 g5_cross_exploration from (6, 2)): the marks of the jobs just taken */
+    ASK2(FALSE, /*default*/ -1, /* speaker */ -1, _("{CENTER_ALIGN}Where would you like to go?")),
+    CHOICE(/* label */ 0, _("{ICON_STORY_DUNGEON}Waterfall Cave")),
+    CHOICE(/* label */ 0, _("{JOB_MARK_MT_STEEL}Mt. Bristle")),
+    CHOICE(/* label */ 0, _("{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff")),
+    CHOICE(/* label */ 0, _("{JOB_MARK_TINY_WOODS}Beach Cave")),
+    CHOICE(/* label */ 0, _("Cancel")),
+    JUMP_LABEL(0),
 };
 
 /* make DEBUG_BOOT_EVENT=SKY_CH5_START: chapter 5 from its start (scenario

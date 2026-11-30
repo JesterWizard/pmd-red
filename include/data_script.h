@@ -41,6 +41,11 @@
 // TODO: CMD_BYTE_06
 
 // TODO: CMD_BYTE_07
+#ifdef SKY_STORY
+// Enter the dungeon in DUNGEON_ENTER (Red's maze command with -1), after f frames.
+// A COND_EQUAL(-1, label) after it catches a dungeon that cannot be entered.
+#define DUNGEON_ENTER_VAR(f)            { CMD_BYTE_07, 0, f, -1, 0, NULL }
+#endif
 
 // m: enum "GroundMapID".
 #define SELECT_MAP(m)                   { CMD_BYTE_08, 0, 0, m, 0, NULL }
@@ -245,6 +250,11 @@
 /* Chapter 5's flood (src/sky_flood.c, EoS SpecialActing(7)): the band's crest
  * `top` px down the screen, rushing in from the right; 0 stops it. No wait. */
 #define SKY_FLOOD(top)                  SPECIAL_PROCESS(0x7F, top)
+/* The hero and the partner where the player left them: 1 keep their places
+ * (free roam, before a scene / the end of a scene), 2 put them back (the
+ * actors of this map), 3 put them back and centre the view on the hero
+ * (EoS camera_SetMyPosition<PLAYER>). */
+#define SKY_TEAM_POS(mode)              SPECIAL_PROCESS(0x81, mode)
 /* EoS's world map marks (src/sky_world_map.c): 1 the mark, 2 the arrow at map
  * pixel (x, y) of MAP_SKY_WORLD_MAP; 3 the arrow off; 0 all off. */
 #define SKY_WORLD_MARK(what, x, y)      SPECIAL_PROCESS_EX(0x80, what, (x) | ((y) << 16))

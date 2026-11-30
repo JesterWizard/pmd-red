@@ -53,9 +53,6 @@ static void sub_8060890(DungeonPos *a0);
 static void SetSubMenuActions(Entity *a0);
 static void ChosenSubMenuToAction(ActionContainer *a0);
 static s32 sub_8060D64(s16 *a0, bool8 a1, bool8 a2, bool8 a3, Entity *a4);
-#ifdef SKY_STORY
-static void SkyPrintItemDescription(Entity *entity);
-#endif
 
 static bool8 IsDungeonBagPage(s32 pageId)
 {
@@ -87,9 +84,6 @@ bool8 ShowDungeonItemsMenu(Entity * a0, struct UnkMenuBitsStruct *a1)
     s32 i, i_r6;
     s32 r8;
     s32 inputAction = 0;
-#ifdef SKY_STORY
-    s32 skyDescIndex;
-#endif
 
     u8 var_34 = 1;
     u8 var_30 = 0;
@@ -167,9 +161,6 @@ bool8 ShowDungeonItemsMenu(Entity * a0, struct UnkMenuBitsStruct *a1)
             }
         }
         PrintOnDungeonItemsMenu(r8, a0, var_2C, var_30, &windows, &header);
-#ifdef SKY_STORY
-        skyDescIndex = gDungeonMenu.menuIndex;
-#endif
 
         id = sUnknown_202F248[gDungeonMenu.currPage];
         if (id >= DUNGEON_ITEM_PAGE_HELD0) {
@@ -182,12 +173,6 @@ bool8 ShowDungeonItemsMenu(Entity * a0, struct UnkMenuBitsStruct *a1)
         ChangeDungeonCameraPos(&r4->pos, 0, 1, 1);
 
         while (TRUE) {
-#ifdef SKY_STORY
-            if (!var_2C && skyDescIndex != gDungeonMenu.menuIndex) {
-                skyDescIndex = gDungeonMenu.menuIndex;
-                SkyPrintItemDescription(a0);
-            }
-#endif
             AddMenuCursorSprite(&gDungeonMenu);
             DungeonRunFrameActions(0x14);
             if (!var_30) {
@@ -303,12 +288,7 @@ bool8 ShowDungeonItemsMenu(Entity * a0, struct UnkMenuBitsStruct *a1)
 
             SetSubMenuActions(a0);
             sub_8060800(&header, gDungeonMenu.currPage);
-#ifdef SKY_STORY
-            /* Keep the description box up, as EoS does. */
-            CreateDungeonMenuSubWindowKeepWindow1(&windows.id[0], &windows.id[1], 0x16);
-#else
             CreateDungeonMenuSubWindow(&windows.id[0], 0x16);
-#endif
             while (TRUE) {
                 AddMenuCursorSprite(&gDungeonMenu);
                 DungeonRunFrameActions(0x14);
@@ -381,16 +361,31 @@ static const struct unkStruct_8090F58 gUnknown_8106B60 = {1, 1, 0, 80, 1};
 #ifdef SKY_STORY
 #include "runtime.h"
 #include "constants/colors.h"
-#include "data/sky_item_short_desc.h"
 
 /* EoS: "Treasure Bag" (its chapter 1 "One-Item Inventory" is Red's no-bag
  * state, where Items only shows held items), the page at the title's right,
  * its last pixel 2 px from the window's right edge as in EoS. */
 #define SKY_ITEM_ENTRY_X 21
 #define SKY_ITEM_PAGE_RIGHT 1
-#define SKY_ITEM_DESC_X 2
-#define SKY_ITEM_DESC_Y 3
-#define SKY_ITEM_DESC_MAX_WIDTH 26
+/* EoS's list ends with a separator and its touch buttons (the list button,
+ * the page arrows, close; src/custom_graphics.c's SKY_ICON_*): measured in
+ * melonDS, the separator 12 px under the last entry's top, the buttons 3 px
+ * under it, the list button 4 px in and close 3 px from the right. EoS's
+ * item description box under the list is left out: the GBA screen has no
+ * room for it, and the box gets its rows (SKY_BAG_HEIGHT tiles: the 8
+ * entries 12 px apart from y 16, EoS 13 px). */
+#define SKY_BAG_HEIGHT 16
+#define SKY_BAG_FIRST_ENTRY_Y 16
+#define SKY_BAG_ENTRY_HEIGHT 12
+#define SKY_BAG_SEPARATOR_Y (SKY_BAG_FIRST_ENTRY_Y + 7 * SKY_BAG_ENTRY_HEIGHT + 12)
+#define SKY_BAG_BUTTONS_Y (SKY_BAG_SEPARATOR_Y + 3)
+#define SKY_BAG_LIST_BUTTON_X 4
+#define SKY_BAG_CLOSE_RIGHT 3
+#define SKY_BAG_BUTTON_WIDTH 11
+#define SKY_BAG_PAGE_BUTTONS_GAP 8
+static const u8 sSkyListButton[] = _("{SKY_ICON_LIST}");
+static const u8 sSkyCloseButton[] = _("{SKY_ICON_CLOSE}");
+static const u8 sSkyPageButtons[] = _("{SKY_ICON_LEFT}{SKY_ICON_RIGHT}");
 static const u8 sSkyTreasureBag[] = _("Treasure Bag");
 static const u8 sSkyPageFmt[] = _("(%d/%d)");
 /* EoS's list entries: "[CS:I]%s[CR][CS:V](%d)[CR]", the name in its item
@@ -400,21 +395,6 @@ static const u8 sSkyItemNameFmt[] = _("{COLOR PINK}%s{RESET}");
 static const u8 sSkyItemCountFmt[] = _("{color CYAN}(%d){reset}");
 /* The name without Red's " 9" count (sub_8090E14's unk8). */
 static const struct unkStruct_8090F58 sSkyItemNameNoCount = {1, 1, 0, 80, 0};
-
-/* EoS's one-line description window under the list (EoS window params:
- * list (2,2) 18 wide, description (2,20) 18x2 on the 24-row screen): the
- * GBA's (2,17), its top frame over the list's bottom frame as in EoS. It
- * shows EoS's short description ("Restores HP."; text_e.str, see
- * tools/make_sky_item_short_desc.py), 2 px in as in EoS. */
-static const WindowTemplate sSkyItemDescWindow = {
-    .type = WINDOW_TYPE_NORMAL,
-    .pos = { 2, 17 },
-    .width = 18,
-    .height = 2,
-    .totalHeight = 2,
-    .unk12 = 0,
-    .header = NULL,
-};
 
 static void SkyFormatItemEntry(u8 *dst, Item *item)
 {
@@ -434,89 +414,6 @@ static void SkyFormatItemEntry(u8 *dst, Item *item)
     }
 }
 
-static Item *SkyGetSelectedItem(Entity *entity)
-{
-    s32 pageId = sUnknown_202F248[gDungeonMenu.currPage];
-
-    if (gDungeonMenu.menuIndex >= gDungeonMenu.currPageEntries)
-        return NULL;
-    if (pageId == DUNGEON_ITEM_PAGE_GROUND) {
-        Entity *object = GetTile(entity->pos.x, entity->pos.y)->object;
-
-        if (object == NULL || GetEntityType(object) != ENTITY_ITEM)
-            return NULL;
-        return GetItemInfo(object);
-    }
-    if (IsDungeonBagPage(pageId))
-        return &gTeamInventoryRef->teamItems[pageId * GetBagItemsPerPage() + gDungeonMenu.menuIndex];
-    if (pageId >= DUNGEON_ITEM_PAGE_HELD0) {
-        Entity *teamMon = gDungeon->teamPokemon[pageId - DUNGEON_ITEM_PAGE_HELD0];
-
-        if (EntityIsValid(teamMon))
-            return &GetEntInfo(teamMon)->heldItem;
-    }
-    return NULL;
-}
-
-static const u8 *SkyItemShortDesc(Item *item)
-{
-    if (item == NULL || !ItemExists(item) || item->id >= NUMBER_OF_ITEM_IDS)
-        return NULL;
-    return sSkyItemShortDesc[item->id];
-}
-
-static s32 SkyItemDescTextWidth(Item *item)
-{
-    const u8 *text = SkyItemShortDesc(item);
-
-    return text != NULL ? GetStringLineWidth(text) : 0;
-}
-
-/* EoS's box is 18 tiles; the PMD2 font is a little wider than EoS's, so a
- * few texts ('Treats the weather as "Clear."') need more. The box grows to
- * the widest text of every item the menu can show (the bag, the team's held
- * items, the item underfoot), so it keeps one width across pages. */
-static s32 SkyItemDescWindowWidth(Entity *entity)
-{
-    s32 i, w = 0;
-    Entity *object = GetTile(entity->pos.x, entity->pos.y)->object;
-
-    for (i = 0; i < INVENTORY_SIZE; i++) {
-        s32 iw = SkyItemDescTextWidth(&gTeamInventoryRef->teamItems[i]);
-        if (iw > w)
-            w = iw;
-    }
-    for (i = 0; i < MAX_TEAM_MEMBERS; i++) {
-        Entity *teamMon = gDungeon->teamPokemon[i];
-        if (EntityIsValid(teamMon)) {
-            s32 iw = SkyItemDescTextWidth(&GetEntInfo(teamMon)->heldItem);
-            if (iw > w)
-                w = iw;
-        }
-    }
-    if (object != NULL && GetEntityType(object) == ENTITY_ITEM) {
-        s32 iw = SkyItemDescTextWidth(GetItemInfo(object));
-        if (iw > w)
-            w = iw;
-    }
-    w = (w + SKY_ITEM_DESC_X * 2 + 7) / 8;
-    if (w < sSkyItemDescWindow.width)
-        w = sSkyItemDescWindow.width;
-    if (w > SKY_ITEM_DESC_MAX_WIDTH)
-        w = SKY_ITEM_DESC_MAX_WIDTH;
-    return w;
-}
-
-static void SkyPrintItemDescription(Entity *entity)
-{
-    const u8 *text = SkyItemShortDesc(SkyGetSelectedItem(entity));
-
-    CallPrepareTextbox_8008C54(1);
-    sub_80073B8(1);
-    if (text != NULL)
-        PrintFormattedStringOnWindow(SKY_ITEM_DESC_X, SKY_ITEM_DESC_Y, text, 1, 0);
-    sub_80073E0(1);
-}
 #define FORMAT_ITEM_ENTRY(buf, item) SkyFormatItemEntry(buf, item)
 #else
 #define FORMAT_ITEM_ENTRY(buf, item) sub_8090E14(buf, item, &gUnknown_8106B60)
@@ -563,13 +460,16 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
             if (IsDungeonBagPage(sUnknown_202F248[a0])) {
                 s32 perPage = GetBagItemsPerPage();
                 s32 bagHeight = (perPage <= 8) ? 14 : 16;
+#ifdef SKY_STORY
+                bagHeight = SKY_BAG_HEIGHT;
+#endif
 
                 windows->id[0].totalHeight = bagHeight;
                 windows->id[0].height = bagHeight;
                 header->width = 14;
                 gDungeonMenu.firstEntryY = 16;
 #ifdef SKY_STORY
-                gDungeonMenu.firstEntryY = SKY_MENU_FIRST_ENTRY_Y;
+                gDungeonMenu.firstEntryY = SKY_BAG_FIRST_ENTRY_Y;
 #endif
                 gDungeonMenu.entriesPerPage = perPage;
                 gDungeon->unk181e8.unk18212 = 1;
@@ -593,10 +493,6 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
     else {
         windows->id[0].pos.x = 2;
         windows->id[1] = windows->id[3];
-#ifdef SKY_STORY
-        windows->id[1] = sSkyItemDescWindow;
-        windows->id[1].width = SkyItemDescWindowWidth(a1);
-#endif
     }
 
     DungeonShowWindows(windows, 1);
@@ -614,6 +510,8 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
     entryX = SKY_ITEM_ENTRY_X;
     if (gDungeonMenu.firstEntryY == SKY_MENU_FIRST_ENTRY_Y)
         sub_80137B0(&gDungeonMenu, gDungeonMenu.entriesPerPage * SKY_MENU_ENTRY_HEIGHT);
+    else if (gDungeonMenu.firstEntryY == SKY_BAG_FIRST_ENTRY_Y)
+        sub_80137B0(&gDungeonMenu, gDungeonMenu.entriesPerPage * SKY_BAG_ENTRY_HEIGHT);
 #endif
     switch (sUnknown_202F248[a0])
     {
@@ -684,6 +582,20 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
         sprintfStatic(txtBuff, sSkyPageFmt, a0 + 1, sUnknown_202F258);
         PrintFormattedStringOnWindow(windows->id[0].width * 8 - SKY_ITEM_PAGE_RIGHT - GetStringLineWidth(txtBuff), 0, txtBuff, 0, 0);
     }
+    if (gDungeonMenu.firstEntryY == SKY_BAG_FIRST_ENTRY_Y) {
+        s32 w = windows->id[0].width * 8;
+        s32 closeX = w - SKY_BAG_CLOSE_RIGHT - SKY_BAG_BUTTON_WIDTH;
+        u8 lineTop, lineShadow;
+
+        /* the title's separator again (src/text_2.c) */
+        GetUiStyleHeaderLineColors(&lineTop, &lineShadow);
+        AddUnderScoreHighlight(0, SKY_MENU_SEPARATOR_INSET, SKY_BAG_SEPARATOR_Y, w - 2 * SKY_MENU_SEPARATOR_INSET, lineTop);
+        AddUnderScoreHighlight(0, SKY_MENU_SEPARATOR_INSET, SKY_BAG_SEPARATOR_Y + 1, w - 2 * SKY_MENU_SEPARATOR_INSET, lineShadow);
+        PrintFormattedStringOnWindow(SKY_BAG_LIST_BUTTON_X, SKY_BAG_BUTTONS_Y, sSkyListButton, 0, 0);
+        if (sUnknown_202F258 > 1)
+            PrintFormattedStringOnWindow(closeX - SKY_BAG_PAGE_BUTTONS_GAP - 2 * (SKY_BAG_BUTTON_WIDTH + 1), SKY_BAG_BUTTONS_Y, sSkyPageButtons, 0, 0);
+        PrintFormattedStringOnWindow(closeX, SKY_BAG_BUTTONS_Y, sSkyCloseButton, 0, 0);
+    }
 #endif
     if (gDungeonMenu.menuIndex >= gDungeonMenu.currPageEntries) {
         gDungeonMenu.menuIndex = 0;
@@ -694,11 +606,6 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
         PrintFormattedStringOnWindow(4, 2, gWhichTextPtr1, 1, 0);
         sub_80073E0(1);
     }
-#ifdef SKY_STORY
-    else {
-        SkyPrintItemDescription(a1);
-    }
-#endif
 }
 
 static s32 sub_8060800(WindowHeader *header, s32 a1)

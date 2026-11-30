@@ -961,6 +961,11 @@ const unkChar *GetCharacter(s32 chr)
 
     if (custom != NULL)
         return custom;
+#ifdef SKY_STORY
+    custom = GetSkyIconChar(chr);
+    if (custom != NULL)
+        return custom;
+#endif
 
     custom = GetPowerStarChar(chr);
     if (custom != NULL)

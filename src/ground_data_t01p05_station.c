@@ -1,5 +1,5 @@
-/* Red's story: not in the sky build (the demo ends after chapter 1). */
-#ifndef SKY_STORY
+/* Red's Makuhita Dojo (gs6). The sky build reuses the slot for Marowak Dojo
+ * (src/data/ground/sky/ground_data_t01p05_station.h). */
 #include "global.h"
 #include "data_script.h"
 
@@ -7,4 +7,3 @@
 
 #include "globaldata.h"
 #include "ground_data_t01p05_station.h"
-#endif

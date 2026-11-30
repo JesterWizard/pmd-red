@@ -480,6 +480,14 @@ B_BUTTON = 87 51
 DPAD = 87 52
 START_BUTTON = 87 53 87 71
 POWER_STAR_HALF = 87 54 @ left half of STAR_BULLET for move power display
+ICON_STORY_DUNGEON = 87 55 @ sky build: EoS's "!" before the story's next dungeon (src/custom_graphics.c)
+JOB_MARK_TINY_WOODS = 87 56 @ sky build: the mail mark when a job is taken there, else a blank
+JOB_MARK_THUNDERWAVE_CAVE = 87 57
+JOB_MARK_MT_STEEL = 87 58
+SKY_ICON_LIST = 87 59 @ sky build: EoS's buttons under its lists (list, close, page left / right)
+SKY_ICON_CLOSE = 87 5A
+SKY_ICON_LEFT = 87 5B
+SKY_ICON_RIGHT = 87 5C
 @ 87 5F ?????
 SELECT_BUTTON = 87 72 87 73
 L_BUTTON = 87 74

@@ -1013,6 +1013,10 @@ static void GroundLives_Delete(s32 id_)
     struct GroundLive *livesPtr = &gGroundLives->array[id];
 
     Log(0, "GroundLives Delete id %3d", id);
+#ifdef SKY_STORY
+    /* its effects end with it (a new actor in this slot must not carry them on) */
+    SkyActorEffect_Set(id, SKY_EFFECT_NONE, 0);
+#endif
     sub_80A74E4(&livesPtr->unk170);
     InitAction2(&livesPtr->action);
     livesPtr->unk2 = -1;
@@ -3208,3 +3212,50 @@ void sub_80ABA7C(void)
         }
     }
 }
+
+#ifdef SKY_STORY
+/* SKY_TEAM_POS (src/ground_script.c): EoS's scenes go on with the hero and
+ * the partner where the player left them, and free roam goes on where a
+ * scene left them. 1 keeps their places (hitbox centres) and facings, 2 puts
+ * the actors of this map there. The partner is lives kind 4 in free roam,
+ * 34 in the scenes. */
+static EWRAM_INIT bool8 sSkyTeamSaved = FALSE;
+static EWRAM_DATA PixelPos sSkyTeamPos[2] = {0};
+static EWRAM_DATA s8 sSkyTeamDir[2] = {0};
+
+static s32 SkyTeamLive(s32 who)
+{
+    s32 id;
+
+    if (who == 0)
+        return sub_80A7AE8(0);
+    id = sub_80A7AE8(4);
+    if (id < 0)
+        id = sub_80A7AE8(34);
+    return id;
+}
+
+/* the hero's saved place, for the camera (FALSE: none) */
+bool8 GroundLives_SkyTeamPos(s32 mode, PixelPos *heroOut)
+{
+    s32 who, id;
+
+    for (who = 0; who < 2; who++) {
+        id = SkyTeamLive(who);
+        if (id < 0)
+            continue;
+        if (mode == 1) {
+            CallbackLivesGetHitboxCenter(&gGroundLives->array[id], &sSkyTeamPos[who]);
+            CallbackLivesGetDirection(&gGroundLives->array[id], &sSkyTeamDir[who]);
+            sSkyTeamSaved = TRUE;
+        }
+        else if (mode == 2 && sSkyTeamSaved) {
+            CallbackLivesSetHitboxPos(&gGroundLives->array[id], &sSkyTeamPos[who]);
+            CallbackLivesSetDirection(&gGroundLives->array[id], sSkyTeamDir[who]);
+        }
+    }
+    if (heroOut != NULL && sSkyTeamSaved)
+        *heroOut = sSkyTeamPos[0];
+    return sSkyTeamSaved;
+}
+#endif

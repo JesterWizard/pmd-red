@@ -171,7 +171,11 @@ void DrawPelipperBoardJobMenu(void)
         sub_803B35C(mail, &local);
 
         if (IsMailinJobSlot(GetPelipperBoardSlotInfo(slotIndex)))
+#ifdef SKY_STORY
+            local.unk43 = 3;    /* a taken job (EoS's "Job Taken"): the open envelope, not Red's blank icon */
+#else
             local.unk43 = 2;
+#endif
 
         CreateRescueTitle(&local);
     }

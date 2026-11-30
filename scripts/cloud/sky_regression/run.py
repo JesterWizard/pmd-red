@@ -75,6 +75,10 @@ ROMS = {
     "waterfall": dict(vars=["DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_DEBUG_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
                             f"DEBUG_BOOT_LEVEL={WATERFALL_LEVEL}"], driver=drivers.waterfall, frames=40000,
                       what="Waterfall Cave (chapter 5) B1F to B8F's stairs, the cleared event"),
+    "boards": dict(vars=["DEBUG_BOOT_EVENT=SKY_BOARDS_DEBUG_EVENT"], driver=drivers.boards, frames=9000,
+                   what="the guild's boards: a job taken from each (the Job Bulletin Board, the Outlaw Notice Board)"),
+    "dojo": dict(vars=["DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT"], driver=drivers.dojo, frames=8000,
+                 what="Marowak Dojo's first visit at (6, 2): m00p0501, then the hall's free roam"),
     "ch5": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH5_START"], driver=drivers.ch5, frames=30000,
                 what="chapter 5 from its card: the morning, Continue, EVENT_M05_01_02 (the vision, the world map) "
                      "to free roam at (6, 2)"),

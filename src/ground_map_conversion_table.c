@@ -1815,6 +1815,14 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Hot Spring"),
     },
+    [MAP_SKY_MAROWAK_DOJO] = {
+        /* EoS T01P03A: Marowak Dojo, the hall; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_MAROWAK_DOJO,
+        .unk6 = -1,
+        .text = _("Marowak Dojo"),
+    },
     [MAP_SKY_WORLD_MAP] = {
         /* EoS S01P01A: the world map (Chatot's map); unk0 6: dual BG layers */
         .unk0 = 6,

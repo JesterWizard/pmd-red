@@ -4391,6 +4391,13 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
         case 0x80:
             SkyWorldMap_Mark((s16)r2, (s32)r3 & 0xFFFF, ((s32)r3 >> 16) & 0xFFFF);
             return 0;
+        case 0x81: {
+            PixelPos hero;
+
+            if (GroundLives_SkyTeamPos((s16)r2 == 1 ? 1 : 2, &hero) && (s16)r2 == 3)
+                SkyCamera_SetView(hero.x / 256 - DISPLAY_WIDTH / 2, hero.y / 256 - DISPLAY_HEIGHT / 2);
+            return 0;
+        }
         case 0x7E:
             /* SKY_SENTRY_DUTY(mode): EoS QUIZ01 */
             SetScriptVarValue(NULL, EVENT_LOCAL, SkySentryDuty_Play_Async((s32)r2));

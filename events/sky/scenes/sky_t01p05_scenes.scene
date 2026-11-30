@@ -1,0 +1,355 @@
+prefix s_gs6_
+debug_file src/data/ground/sky/ground_data_t01p05_station.h
+
+# Explorers of Sky demake: Marowak Dojo (EoS T01P03A), open from chapter 5's
+# scenario (6, 0) (documentation/Features/SkyChapter5.md, "Marowak Dojo").
+# gMapScriptTable points MAP_SKY_MAROWAK_DOJO at gs6, the slot of Red's
+# Makuhita Dojo, which the sky build does not use otherwise.
+#
+#   group 0  the hall's free roam (EoS T01P03A enter00 / enter07 / enter01 /
+#            enter02): Marowak, the way out to Treasure Town, the doorway to
+#            the training mazes (EoS main_EnterTraining: Red's maze list,
+#            src/textbox.c SPECIAL_TEXT_DOJO_LIST, then EoS's caution)
+#   group 1  m00p0501, the first visit (EoS EVENT_M00_05), translated by
+#            tools/event_editor/eos_import.py and tuned by hand
+#
+# Entries (GROUND_ENTER_LINK): 1 from Treasure Town, 3 the first visit (the
+# square's door: group 1), 4 where m00p0501 leaves the team. Back from a maze
+# (START_MODE: the dungeon won or lost; GETOUT_T00E01A -> EVENT_DIVIDE) the
+# team stands at the mazes' doorway.
+
+```c
+#include "sky_story.h"
+```
+
+```c
+#define NPC_PLAYER 0
+#define NPC_PARTNER 1
+#define NPC_MAROWAK 2
+#define NPC_TALK_A 9
+```
+
+# ROTATE_TO_LIVES takes a lives kind, not an NPC slot.
+```c
+#define LIVES_KIND_PLAYER 0
+#define LIVES_KIND_PARTNER 34
+```
+
+# ------------------------------------------------------------------------
+# group 0: the hall (EoS T01P03A)
+# ------------------------------------------------------------------------
+
+script g0_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # EoS T01P03A enter00
+    DEBUGINFO line=43
+    CJUMP_VAR GROUND_ENTER_LINK
+    COND_EQUAL 3 0   # the first visit: m00p0501
+    SELECT_MAP SKY_MAROWAK_DOJO
+    UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
+    SELECT_ENTITIES group=-1 sector=1   # Marowak
+    CJUMP_VAR START_MODE
+    COND_EQUAL STARTMODE_DUNGEON_WON 1
+    COND_EQUAL STARTMODE_DUNGEON_LOST 1
+    COND_EQUAL STARTMODE_10 1
+    COND_EQUAL STARTMODE_11 1
+    CJUMP_VAR GROUND_ENTER_LINK
+    COND_EQUAL 4 2
+    SELECT_LIVES group=-1 sector=2   # from Treasure Town (entry 1)
+    JUMP_LABEL 3
+  LABEL 1
+    SELECT_LIVES group=-1 sector=3   # back from a training maze: at its doorway
+    UPDATE_VARINT CALC_SET START_MODE 1   # once: a later visit comes in from the town
+    JUMP_LABEL 3
+  LABEL 2
+    SELECT_LIVES group=-1 sector=4   # where m00p0501 left them (entry 4)
+  LABEL 3
+    SELECT_EVENTS -1 0   # the way out, the mazes' doorway
+    BGM_SWITCH SKY_WIGGLYTUFFS_GUILD_REMIX   # EoS bgm_PlayFadeIn(BGM_WIGGLYTUFFS_GUILD_REMIX)
+    FADE_IN wait=FALSE frames=-1
+    RET
+  LABEL 0
+    JUMP_STATION 1 0
+end
+
+script g0_hero
+    DEBUGINFO line=74
+    SELECT_ANIMATION 2
+    CALL_SCRIPT WAIT_START_FUNC
+    RET
+end
+
+script g0_partner
+    DEBUGINFO line=81
+    SELECT_ANIMATION 2
+    CALL_SCRIPT WAIT_START_FUNC
+    RET
+end
+
+script g0_stand   # Marowak in the middle of the hall
+    DEBUGINFO line=88
+    SELECT_ANIMATION 4   # EoS's idle loop
+    HALT
+end
+
+script g0_exit_town control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS T01P03A enter01: to Treasure Town
+    DEBUGINFO line=94
+    BGM_FADEOUT 60
+    SKY_GOTO_MAP MAP_SKY_TREASURE_TOWN_SQUARE 8
+    HALT
+end
+
+script g0_maze_door control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS T01P03A enter02: the training mazes
+    DEBUGINFO line=101
+    WAIT 1
+    SPECIAL_TEXT SPECIAL_TEXT_DOJO_LIST 0 0   # EoS main_EnterTraining(-1): the mazes (sets DUNGEON_ENTER)
+    COND_EQUAL -1 0
+    MSG_INSTANT text="\n{CENTER_ALIGN}Caution!"
+    MSG_INSTANT text="{CENTER_ALIGN}If you enter here, all the items in\n{CENTER_ALIGN}your Treasure Bag will be lost."
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Will you enter, even though\n{CENTER_ALIGN}all your items will be lost?"
+    CHOICE label=1 text="Yes"
+    CHOICE label=2 text="No"
+    JUMP_LABEL 0   # (B / no choice)
+  LABEL 1
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 30
+    DUNGEON_ENTER_VAR 30   # EoS main_EnterTraining(251, 30)
+    COND_EQUAL -1 0
+    HALT
+  LABEL 2
+    TEXTBOX_CLEAR
+    MSG_INSTANT text="{CENTER_ALIGN}You should leave important items with\n{CENTER_ALIGN}Kangaskhan Storage before coming here."
+  LABEL 0
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+script g0_talk_marowak   # EoS T01P03A enter07 (NPC_GARAGARA), from (6, 0)
+    DEBUGINFO line=126
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_MAROWAK
+    WAIT 1
+  LABEL 0
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    ASK2 flag=FALSE default=-1 who=TALK_A text=" Welcome to Marowak Dojo.{WAIT_PRESS}\nTrain yourselves to become better explorers!"
+    CHOICE label=1 text="Info"
+    CHOICE label=2 text="Cancel"
+    JUMP_LABEL 2   # (B / no choice)
+  LABEL 1
+    TEXTBOX_CLEAR
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" The entrance to the training\nmazes is up to the right."
+    MSG_NPC who=TALK_A text=" I have to tell you one thing...{WAIT_PRESS}\nTraining mazes aren't like ordinary dungeons..."
+    MSG_NPC who=TALK_A text=" There's this icky part, you see.\nWhen you go in, you hand over everything\nthat's in your Treasure Bag."
+    MSG_NPC who=TALK_A text=" To avoid losing the items in your\nTreasure Bag, put them in Kangaskhan Storage\nbefore you go in."
+    MSG_NPC who=TALK_A text=" There's more!{WAIT_PRESS} If you get KO'd,\nyou don't lose the new money and items that\nyou found in the maze. You get to keep them!"
+    MSG_NPC who=TALK_A text=" There's no risk to you, so you\ncan go all out while you train."
+    MSG_NPC who=TALK_A text=" Train all you want here to\ntoughen yourselves up, you two!"
+    TEXTBOX_CLEAR
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    ASK2 flag=FALSE default=-1 who=TALK_A text=" So welcome to Marowak Dojo!{WAIT_PRESS}\nShow me how tough you are!"
+    CHOICE label=1 text="Info"
+    CHOICE label=2 text="Cancel"
+    JUMP_LABEL 2
+  LABEL 2
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+```c
+/* EoS T01P03A enter.sse: the way out (enter01), the mazes' doorway (enter02) */
+static const struct GroundEventData s_gs6_g0_s0_evts[] = {
+    { 11, 2, 0, 0, { 26, 42, 0, 0 }, &s_gs6_g0_exit_town_sref },
+    { 5, 2, 0, 0, { 35, 15, 0, 0 }, &s_gs6_g0_maze_door_sref },
+};
+```
+
+actors g0_s1_lives
+    actor kind=SKY_LIVES_MAROWAK facing=SOUTH x=31 y=25.5 script=g0_stand script2=g0_talk_marowak   # EoS NPC_GARAGARA
+end
+
+actors g0_s2_lives
+    actor kind=0 facing=NORTH x=31 y=38.5 script=g0_hero   # entry 1: from Treasure Town
+    actor kind=4 facing=NORTH x=31 y=40.5 script=g0_partner
+end
+
+actors g0_s3_lives
+    actor kind=0 facing=SOUTH x=37 y=19.5 script=g0_hero   # back from a maze: its doorway
+    actor kind=4 facing=SOUTH x=34 y=19.5 script=g0_partner
+end
+
+actors g0_s4_lives
+    actor kind=0 facing=NORTH x=31 y=28.5 script=g0_hero   # entry 4: after m00p0501, before Marowak
+    actor kind=4 facing=NORTH x=34 y=28.5 script=g0_partner
+end
+
+# ------------------------------------------------------------------------
+# group 1: EoS m00p0501 (T01P03A), the first visit
+# ------------------------------------------------------------------------
+
+script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=188
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=MAROWAK id=SKY_LIVES_MAROWAK   # the text names it
+    BGM_STOP
+    SET_ARRAYVAL SKY_SCENARIO_MAIN_BIT_FLAG 12 1   # EoS $SCENARIO_MAIN_BIT_FLAG[12] = 1;
+    SELECT_MAP SKY_MAROWAK_DOJO
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=136 y=192   # EoS camera_SetMyself<performer 0>
+    WAIT 1
+    AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    WAIT 30
+    AWAIT_CUE 67   # <- PARTNER done
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    AWAIT_CUE_COND 68 0   # -> MAROWAK (waits until it is ready)
+    AWAIT_CUE 69   # <- MAROWAK done
+    PORTRAIT place=MIDLEFT_TOP who=MAROWAK emotion=NORMAL
+    MSG_NPC who=MAROWAK text=" ...{WAIT_PRESS}V-{WAIT_PRESS}visitors...?"
+    MSG_NPC who=MAROWAK text=" F-finally...{WAIT_PRESS} M-my...{WAIT_PRESS}\nfirst visitors!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 458   # EoS se_Play(8975)
+    ALERT_CUE 68   # -> MAROWAK
+    AWAIT_CUE 69   # <- MAROWAK done
+    ALERT_CUE 68   # -> MAROWAK
+    WAIT 15
+    AWAIT_CUE_COND 68 0   # -> MAROWAK (waits until it is ready)
+    AWAIT_CUE 69   # <- MAROWAK done
+    BGM_SWITCH SKY_WIGGLYTUFFS_GUILD_REMIX
+    PORTRAIT place=CENTERLEFT_TOP who=MAROWAK emotion=NORMAL
+    MSG_NPC who=MAROWAK text=" Welcome to Marowak Dojo.{WAIT_PRESS}\nThis is my place! It's dedicated to the training\nof exploration teams!"
+    MSG_NPC who=MAROWAK text=" The dojo went to rack and ruin,\nthen to a pile of rubble, but...{WAIT_PRESS}it has now\nrisen from the dust to its former glory!"
+    MSG_NPC who=MAROWAK text=" But...{WAIT_PRESS}I haven't had any visitors..."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 470   # EoS se_Play(8972)
+    ALERT_CUE 68   # -> MAROWAK
+    AWAIT_CUE 69   # <- MAROWAK done
+    MSG_NPC who=MAROWAK text=" There hasn't been even one.{WAIT_PRESS}\nIt saddened me to my very marrow...{WAIT_PRESS} But then!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 68   # -> MAROWAK
+    AWAIT_CUE 69   # <- MAROWAK done
+    MSG_NPC who=MAROWAK text=" Along came you two!"
+    MSG_NPC who=MAROWAK text=" You are my first customers!{WAIT_PRESS}\nFrom my very marrow, I'm feeling overjoyed!"
+    MSG_NPC who=MAROWAK text=" I don't even want money!{WAIT_PRESS}\nKeep it! Just train here, that's all I ask!"
+    TEXTBOX_CLEAR
+    SKY_CAMERA_MOVE dy=-68 speed=256   # EoS MovePositionMark<performer 0>(1, Position<'m1', 31.5, 24.5>);
+    SKY_CAMERA_MOVE_X dx=4 speed=256
+    ALERT_CUE 68   # -> MAROWAK
+    WAIT 10
+    AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
+    WAIT 5
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE_COND 68 0   # -> MAROWAK (waits until it is ready)
+    AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 67   # <- PARTNER done
+    MSG_NPC who=MAROWAK text=" There's the entrance to the\ntraining mazes."
+    MSG_NPC who=MAROWAK text=" I have to tell you one thing...{WAIT_PRESS}\nTraining mazes aren't like ordinary dungeons..."
+    MSG_NPC who=MAROWAK text=" There's this icky part, you see.\nWhen you go in, you hand over everything\nthat's in your Treasure Bag."
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 68 0   # -> MAROWAK (waits until it is ready)
+    AWAIT_CUE 69   # <- MAROWAK done
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 67   # <- PARTNER done
+    MSG_NPC who=MAROWAK text=" To avoid losing the items in your\nTreasure Bag, put them in Kangaskhan Storage\nbefore you go in."
+    MSG_NPC who=MAROWAK text=" There's more!{WAIT_PRESS} If you get KO'd,\nyou don't lose the new money and items that\nyou found in the maze. You get to keep them!"
+    MSG_NPC who=MAROWAK text=" There's no risk to you, so you\ncan go all out while you train."
+    MSG_NPC who=MAROWAK text=" So, yes, make me happy. Train\nyour team here.{WAIT_PRESS} How about it?"
+    TEXTBOX_CLEAR
+    # EoS: supervision_ExecuteStationCommon(LEVEL_T01P03A, 1): the hall's free roam, where the scene left them
+    SKY_GOTO_MAP MAP_SKY_MAROWAK_DOJO 4
+    HALT
+end
+
+script g1_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=265
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=0 dy=-32
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=0 dy=-72
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHEAST
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    HALT
+end
+
+script g1_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=280
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=0 dy=-40
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=0 dy=-72
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHEAST
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    HALT
+end
+
+script g1_s0_marowak   # EoS actor NPC_GARAGARA, layer 0
+    DEBUGINFO line=297
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=MAROWAK id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    CALL_SCRIPT SHOCK_FUNC
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    EMOTION_EFFECT SMILE
+    CALL_SCRIPT JUMP_ANGRY_FUNC   # EoS CORO_JUMP_ANGRY_FUNC_SERIES
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    EMOTION_EFFECT NONE
+    AWAIT_CUE 68
+    WALK_RELATIVE speed=384 dx=4 dy=44   # EoS MovePositionMark to Position<'m0', 31.5, 31.5>
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    CALL_SCRIPT SWEAT_FUNC
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    CALL_SCRIPT JUMP_ANGRY_FUNC   # EoS CORO_JUMP_ANGRY_FUNC_SERIES
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    WALK_RELATIVE speed=256 dx=0 dy=-64   # EoS MovePositionMark to Position<'m2', 31.5, 23.5>
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHEAST
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    HALT
+end
+
+actors g1_s0_lives
+    actor kind=0 facing=NORTH x=33.5 y=39.5 script=g1_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=29.5 y=40.5 script=g1_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_MAROWAK facing=SOUTH x=31.5 y=26.5 script=g1_s0_marowak   # EoS NPC_GARAGARA
+end
+
+stations
+    g0_s0_station
+    g1_s0_station
+end
+
+sectors g0
+    sector events=g0_s0_evts station=0
+    sector actors=g0_s1_lives
+    sector actors=g0_s2_lives
+    sector actors=g0_s3_lives
+    sector actors=g0_s4_lives
+end
+
+sectors g1
+    sector actors=g1_s0_lives station=1
+end
+
+groups
+    g0
+    g1
+end

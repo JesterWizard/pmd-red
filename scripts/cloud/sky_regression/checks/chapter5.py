@@ -92,6 +92,12 @@ def ch5_cleared(t):
 
 
 
+@check("dojo", "Marowak Dojo's first visit (EoS EVENT_M00_05, m00p0501) ends in the hall's free roam")
+def dojo_first_visit(t):
+    yield from t.wait_event("dojo_free")
+    return f"free roam on {t.run.data['dojo_free']}"
+
+
 def _oam(f):
     """[(tile, palette)] of the shown OBJs (OBJ-window and hidden entries left out)."""
     import struct
@@ -139,10 +145,10 @@ def ch5_flood(t):
 
 
 @check("ch5cave", "The Hot Spring's bathers (m05a0603): EoS's water effect (EFFECT_STUCK_IN_YELLOW_WATER*) and a water "
-                  "patch over each body (OBJ tile 0x3F0, palette 14); no shadows (ResetOutputAttribute(256))")
+                  "patch over each body (OBJ tile 0x3E8, palette 14); no shadows (ResetOutputAttribute(256))")
 def ch5_bathers(t):
     def test(o):
-        patches = sum(1 for tl, pl in o if tl == 0x3F0 and pl == 14)
+        patches = sum(1 for tl, pl in o if tl == 0x3E8 and pl == 14)
         shadows = sum(1 for tl, _ in o if 0x1F0 <= tl < 0x1F7)
         return patches if patches >= 5 and shadows <= 1 else 0
     return (yield from _on_map(t, "MAP_SKY_HOT_SPRING", test, "bathers' patches (and at most one shadow)"))
@@ -166,10 +172,10 @@ if os.environ.get("SKY_CH5_SNAPS"):
             elif pending and f.n == pending[0]:
                 t.snap(f, pending[1])
                 pending = None
-            if name in _EVERY and f.n % 60 == 0:      # SKY_CH5_SNAP_MAPS: every second there
+            if (name in _EVERY or "ALL" in _EVERY) and f.n % int(os.environ.get("SKY_SNAP_EVERY", "60")) == 0:      # SKY_CH5_SNAP_MAPS: every second there
                 t.snap(f, f"{name}_every")
-            if os.environ.get("SKY_OAM_DUMP") and f.n == int(os.environ["SKY_OAM_DUMP"]):
-                open(os.path.join(t.run.out if hasattr(t.run, "out") else "build", f"oam_{f.n}.bin"), "wb").write(f.read(0x07000000, 1024) + f.read(0x06010000 + 0x3F0 * 32, 6 * 32) + f.read(0x05000200 + 14 * 32, 32))
+            if os.environ.get("SKY_OAM_DUMP") and str(f.n) in os.environ["SKY_OAM_DUMP"].split(","):
+                open(os.path.join(t.run.out if hasattr(t.run, "out") else "build", f"oam_{f.n}.bin"), "wb").write(f.read(0x07000000, 1024) + f.read(0x06010000 + 0x3F0 * 32, 16 * 32) + f.read(0x05000200, 512))
 
-    for _rom in ("ch5", "ch5cave"):
+    for _rom in os.environ.get("SKY_SNAP_ROMS", "ch5,ch5cave").split(","):
         check(_rom, "snaps: a frame into each new map", name=f"{_rom}_snaps")(_snaps)

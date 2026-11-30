@@ -14,6 +14,7 @@
 #include "pelipper_board.h"
 #include "pokemon.h"
 #include "runtime.h"
+#include "sky_story.h"
 #include "text_1.h"
 #include "text_2.h"
 #include "wonder_mail_802C10C.h"
@@ -103,6 +104,16 @@ void SetPelipperBoardDirectToJobs(bool8 direct)
     sPelipperBoardDirectToJobs = direct;
 }
 
+#ifdef SKY_STORY
+static EWRAM_INIT bool8 sSkyBoardsStale = TRUE;
+
+/* A day passed (back from a dungeon, a night): the boards' next open rolls new jobs. */
+void SkyBoards_NewDay(void)
+{
+    sSkyBoardsStale = TRUE;
+}
+#endif
+
 bool8 sub_802E864(void)
 {
     gPelipperBoard = MemoryAlloc(sizeof(struct unkStruct_203B308), MEMALLOC_GROUP_8);
@@ -110,8 +121,19 @@ bool8 sub_802E864(void)
     gPelipperBoard->menuAction2 = 0;
     gPelipperBoard->unk4 = 0;
     /* Regen on open — exit-time GeneratePelipperJobs stalls and leaves the menu cursor in OAM. */
+#ifdef SKY_STORY
+    /* EoS rerolls its boards once a day, and keeps a taken job listed ("Job
+     * Taken"): roll on the first open after a day passed (SkyBoards_NewDay),
+     * not on every open. Rolling here, not at the day's change, keeps the
+     * story's random sequence (the dungeons' seeds) where it was. */
+    if (gRuntimeConfig.refresh_bulletin_on_exit && (sSkyBoardsStale || CountFilledPelipperBoardSlots() == 0)) {
+        GeneratePelipperJobs();
+        sSkyBoardsStale = FALSE;
+    }
+#else
     if (gRuntimeConfig.refresh_bulletin_on_exit)
         GeneratePelipperJobs();
+#endif
 #ifdef SKY_STORY
     sPelipperBoardOpenedDirect = sPelipperBoardDirectToJobs;
 #endif

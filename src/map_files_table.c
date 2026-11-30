@@ -1857,5 +1857,12 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "ES0201Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_MAROWAK_DOJO] = {
+        /* t01p03a: Marowak Dojo, the hall */
+        .bplFileName = "ET0103A",
+        .bpcFileName = "ET0103Ac",
+        .bmaFileName = "ET0103Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

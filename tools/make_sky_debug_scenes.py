@@ -36,13 +36,17 @@ EVENT_DATA = "src/data/ground/ground_event_data.h"
 CH2 = "src/data/ground/sky/sky_ch2_events.h"
 CH3 = "src/data/ground/sky/sky_ch3_events.h"
 CH4 = "src/data/ground/sky/sky_ch4_events.h"
+CH5 = "src/data/ground/sky/sky_ch5_events.h"
 SCENES = {
     "d01p01": "events/sky/scenes/sky_d01p01_scenes.scene",   # gs178, chapter 1
     "d01p02": "events/sky/scenes/sky_d01p02_scenes.scene",   # gs179, Beach Cave's pit
     "d02p01": "events/sky/scenes/sky_d02p01_scenes.scene",   # gs180, chapter 2
     "d02p02": "events/sky/scenes/sky_d02p02_scenes.scene",   # gs181, chapter 3
     "d03p01": "events/sky/scenes/sky_d03p01_scenes.scene",   # gs182, chapter 4
+    "d04p01": "events/sky/scenes/sky_d04p01_scenes.scene",   # gs184, chapter 5
 }
+STATION_FILE = {"gs178": "d01p01", "gs179": "d01p02", "gs180": "d02p01", "gs181": "d02p02",
+                "gs182": "d03p01", "gs184": "d04p01"}
 # chapter 1's scene names (its scene file lists them in a header table)
 CH1_NAMES = {
     ("d01p01", 4): ("m01a0101", "Storm at sea"), ("d01p01", 5): ("m01a0103", "Washed ashore"),
@@ -66,6 +70,12 @@ NAMES = {
     "m04a0103": "the hole at the gate", "m04a0104": "the hole", "m04a0105": "the tunnel",
     "m04a0106": "to the sentry post", "m04a0201": "the results", "m04a0301": "no dinner",
     "m04a0302": "the night, hungry",
+    "m05a0103": "the vision: the leaves", "m05a0104": "the waterfall's secret", "m05a0202": "the world map",
+    "m05a0203": "Understood?", "m05a0302": "the vision in the cave", "m05a0501": "the waterfall again",
+    "m05d0314": "the vision at the falls", "m05d0614": "the vision in the depths", "m05a0705": "That shape...",
+    "m05d0335": "the night: the falls", "m05a0804": "the night", "m05a0806": "the night",
+    "m03d0412": "the night: the square", "m05a0808": "the night", "m05d0312": "the night: the falls",
+    "m05d0612": "the night: the depths", "m05a0811": "the night", "m05a0401": "That didn't end well...",
 }
 # scenes that start at another scenario than the one carried to them
 # ((list, group): scenario): the faint path's first night back (m02a0601-0603)
@@ -93,18 +103,34 @@ LISTS = [
     (3, "Fainted on Mt. Bristle", EVENT_DATA, "SKY_MT_BRISTLE_FAINTED", (4, 5), "d02p02", False),
     (4, "The card", CH4, "SKY_CH4_MORNING", (5, 0), "d03p01", True),
     (4, "Sentry duty", CH4, "SKY_CH4_SENTRY", (5, 0), "d03p01", False),
+    (5, "The card", CH5, "SKY_CH5_MORNING", (6, 0), "d04p01", False),
+    (5, "The briefing", CH5, "SKY_CH5_BRIEFING", (6, 0), "d04p01", False),
+    (5, "To Waterfall Cave", CH5, "SKY_WATERFALL_CAVE_ENTER", (6, 2), "d04p01", False),
+    (5, "Waterfall Cave cleared", CH5, "SKY_WATERFALL_CAVE_CLEARED", (6, 5), "d04p01", False),
+    (5, "The night", CH5, "SKY_CH5_NIGHT", (6, 6), "d04p01", False),
+    (5, "Fainted in Waterfall Cave", CH5, "SKY_WATERFALL_CAVE_FAINTED", (6, 5), "d04p01", False),
 ]
 # the dungeons, by their debug events: (chapter, name, script id, before which list)
 DUNGEONS = [
     (2, "Drenched Bluff (dungeon)", "SKY_DRENCHED_BLUFF_DEBUG_EVENT", "SKY_DRENCHED_BLUFF_CLEARED"),
     (3, "Mt. Bristle (dungeon)", "SKY_MT_BRISTLE_DEBUG_EVENT", "SKY_MT_BRISTLE_CLEARED"),
     (3, "Mt. Bristle's peak: Drowzee", "SKY_MT_BRISTLE_PEAK_DEBUG_EVENT", "SKY_MT_BRISTLE_PEAK_CLEARED"),
+    (5, "Waterfall Cave (dungeon)", "SKY_WATERFALL_CAVE_DEBUG_EVENT", "SKY_WATERFALL_CAVE_CLEARED"),
 ]
 LABEL_MAX = 30   # what fits the list window after the chapter (src/custom_debug_menu.c)
 MAP_SCENE_FILE = {"MAP_TINY_WOODS_END": "d01p02", "MAP_TINY_WOODS_ENTRY": "d01p01"}
 
 SUB = re.compile(r"EXECUTE_SUBSTATION\(\s*([\w-]+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)")
 CALC = re.compile(r"SCENARIO_CALC\(\s*SCENARIO_MAIN\s*,\s*(\d+)\s*,\s*(\d+)\s*\)")
+
+
+def map_stations() -> dict[str, str]:
+    """MAP_* -> its station's scene file key (src/map_script_table.c)"""
+    out = {}
+    for m in re.finditer(r"\[(MAP_\w+)\] = &gGroundScript_(gs\d+)", (ROOT / "src/map_script_table.c").read_text()):
+        if m.group(2) in STATION_FILE:
+            out[m.group(1)] = STATION_FILE[m.group(2)]
+    return out
 
 
 def script_body(path: str, name: str) -> list[str]:
@@ -163,6 +189,7 @@ def main() -> int:
     ap.add_argument("--list", action="store_true", help="print the scenes")
     args = ap.parse_args()
 
+    stations = map_stations()
     entries = []   # (chapter, label, description, scenario, script lines or None, jump id)
     scenario = None
     for chapter, title, path, name, entry, default_file, divide in LISTS:
@@ -182,7 +209,7 @@ def main() -> int:
             if not m:
                 continue
             map_name, group = m.group(1), int(m.group(2))
-            key = MAP_SCENE_FILE.get(map_name, default_file)
+            key = MAP_SCENE_FILE.get(map_name) or stations.get(map_name, default_file)
             comment = re.search(r"/\*\s*(.*?)\s*\*/", line)
             comment = comment.group(1) if comment else ""
             if "(gs180)" in comment:

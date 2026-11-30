@@ -10,6 +10,10 @@
 #include "structs/str_position.h"
 #include "text_1.h"
 #include "dungeon_vram.h"
+#ifdef SKY_STORY
+#include "code_80958E8.h"
+#include "constants/mailbox.h"
+#endif
 
 /*
  * Poké coin — see include/palette_owners.h (enforced by tools/check_palette_owners.py).
@@ -722,3 +726,164 @@ const unkChar *GetPowerStarChar(s32 chr)
         return &sPowerStarHalf;
     return NULL;
 }
+
+#ifdef SKY_STORY
+/*
+ * Explorers of Sky demake: the crossroads' "Destination" marks (EoS's
+ * dungeon list, measured in melonDS: FONT/markfont.dat's tile 57 before the
+ * story's next dungeon (one EoS has not opened to jobs yet); nothing, or the
+ * mail mark of a dungeon with jobs, before the others; the names line up).
+ *
+ *   SKY_MARK_STORY_CHR          the "!" tile (EoS's colours mapped on fontpal
+ *                               bank 0: 3 black, 6 yellow, 7 white, 8/10 greys)
+ *   SKY_MARK_JOB_CHR + dungeon  Red's {ENVELOPE_CLOSED} when the Job List has a
+ *                               job there, else a blank of the same width
+ */
+#define SKY_MARK_WIDTH 12    /* the icon and a 2-3 px gap, as EoS's list */
+
+static const u16 sSkyStoryMarkGlyph[] = {
+    0x0000, 0x0000, 0x0000,
+    0x7770, 0x8AAA, 0x0000,
+    0xAA77, 0xA66A, 0x0008,
+    0x6AA7, 0xA667, 0x0008,
+    0x6AA7, 0xA667, 0x0008,
+    0x6AA7, 0xA86A, 0x0008,
+    0x6AA7, 0xAA86, 0x0003,
+    0x8AA7, 0xAAA8, 0x0003,
+    0x66A7, 0xAAAA, 0x0003,
+    0x66AA, 0xAAAA, 0x0003,
+    0x88A8, 0x3AAA, 0x0003,
+    0x3380, 0x3333, 0x0000,
+};
+
+static const u16 sSkyBlankGlyph[36] = {0};
+
+/* Red's {ENVELOPE_CLOSED} (0x8487), with the marks' advance. */
+static const u16 sSkyJobMarkGlyph[] = {
+    0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000,
+    0x3333, 0x3333, 0x0033,
+    0x77A3, 0x7777, 0x0039,
+    0x7973, 0x9777, 0x0037,
+    0x9773, 0x7977, 0x0037,
+    0xA773, 0x7A99, 0x0037,
+    0x7A73, 0xA777, 0x0037,
+    0x77A3, 0x7777, 0x003A,
+    0x3333, 0x3333, 0x0033,
+    0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000,
+};
+
+static const unkChar sSkyStoryMark = {
+    .unk0 = sSkyStoryMarkGlyph,
+    .unk4 = SKY_MARK_STORY_CHR,
+    .width = SKY_MARK_WIDTH,
+    .unkA = 3,
+};
+
+static const unkChar sSkyBlankMark = {
+    .unk0 = sSkyBlankGlyph,
+    .unk4 = SKY_MARK_JOB_CHR,
+    .width = SKY_MARK_WIDTH,
+    .unkA = 3,
+};
+
+static const unkChar sSkyJobMark = {
+    .unk0 = sSkyJobMarkGlyph,
+    .unk4 = SKY_MARK_JOB_CHR,
+    .width = SKY_MARK_WIDTH,
+    .unkA = 3,
+};
+
+
+/* EoS's touch-screen buttons under its lists (FONT/markfont.dat tiles 18, 11,
+ * 14, 15: the list, close, page left / right), same colour mapping. */
+static const u16 sSkyListIconGlyph[] = {
+    0xAA70, 0xAAAA, 0x08AA,
+    0x7777, 0x7777, 0x8AA7,
+    0xA7A7, 0xAAAA, 0x8A87,
+    0x77A7, 0x7777, 0x8A87,
+    0xA7A7, 0xAAAA, 0x8A87,
+    0x77A7, 0x7777, 0x8A87,
+    0xA7A7, 0xAAAA, 0x3A87,
+    0xA7A7, 0xAAAA, 0x3A87,
+    0x77AA, 0x7777, 0x3A87,
+    0x8AA8, 0x8888, 0x3388,
+    0x3380, 0x3333, 0x0333,
+    0x0000, 0x0000, 0x0000,
+};
+static const u16 sSkyCloseIconGlyph[] = {
+    0x7770, 0x7777, 0x008A,
+    0xAA77, 0xAAAA, 0x08AA,
+    0xA7A7, 0xAAAA, 0x08A7,
+    0x78A7, 0x7AAA, 0x08A8,
+    0x8AA7, 0x87A7, 0x08AA,
+    0xAAA7, 0xA878, 0x03AA,
+    0xAAA7, 0xA787, 0x03AA,
+    0x7AA7, 0x78A8, 0x03AA,
+    0x87AA, 0x8AAA, 0x03A7,
+    0xA8A8, 0xAAAA, 0x0338,
+    0x3380, 0x3333, 0x0033,
+    0x0000, 0x0000, 0x0000,
+};
+static const u16 sSkyLeftIconGlyph[] = {
+    0x7770, 0xA777, 0x008A,
+    0xAA77, 0x7AAA, 0x08AA,
+    0xAAA7, 0x777A, 0x08AA,
+    0x7AA7, 0x7777, 0x08AA,
+    0x777A, 0x7777, 0x08AA,
+    0x788A, 0x7777, 0x03AA,
+    0x8AAA, 0x7778, 0x03AA,
+    0xAAAA, 0x788A, 0x03AA,
+    0xAAAA, 0x8AAA, 0x03AA,
+    0xAAA8, 0xAAAA, 0x033A,
+    0x3380, 0x3333, 0x0033,
+    0x0000, 0x0000, 0x0000,
+};
+static const u16 sSkyRightIconGlyph[] = {
+    0xAAA0, 0x777A, 0x008A,
+    0xA7A7, 0xAAAA, 0x08AA,
+    0x77A7, 0xAAA7, 0x08AA,
+    0x77AA, 0xA777, 0x08AA,
+    0x77AA, 0x7777, 0x08A7,
+    0x77AA, 0x8777, 0x03A8,
+    0x77AA, 0xA887, 0x03AA,
+    0x87AA, 0xAAA8, 0x03AA,
+    0xA8AA, 0xAAAA, 0x03AA,
+    0xAAA8, 0xAAAA, 0x038A,
+    0x3380, 0x3333, 0x0033,
+    0x0000, 0x0000, 0x0000,
+};
+
+static const unkChar sSkyButtonIcons[] = {
+    { .unk0 = sSkyListIconGlyph, .unk4 = SKY_ICON_LIST_CHR, .width = 13, .unkA = 3 },
+    { .unk0 = sSkyCloseIconGlyph, .unk4 = SKY_ICON_CLOSE_CHR, .width = 12, .unkA = 3 },
+    { .unk0 = sSkyLeftIconGlyph, .unk4 = SKY_ICON_LEFT_CHR, .width = 12, .unkA = 3 },
+    { .unk0 = sSkyRightIconGlyph, .unk4 = SKY_ICON_RIGHT_CHR, .width = 12, .unkA = 3 },
+};
+
+static bool8 SkyHasJobIn(s32 dungeon)
+{
+    s32 i;
+
+    for (i = 0; i < MAX_ACCEPTED_JOBS; i++) {
+        WonderMail *mail = GetJobSlotInfo(i);
+
+        if (mail->mailType != MAIL_TYPE_NONE && mail->dungeonSeed.location.id == dungeon)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+/* The mark's glyph, or NULL for any other character. */
+const unkChar *GetSkyIconChar(s32 chr)
+{
+    if (chr == SKY_MARK_STORY_CHR)
+        return &sSkyStoryMark;
+    if (chr >= SKY_MARK_JOB_CHR && chr < SKY_MARK_JOB_CHR + SKY_MARK_JOB_COUNT)
+        return SkyHasJobIn(chr - SKY_MARK_JOB_CHR) ? &sSkyJobMark : &sSkyBlankMark;
+    if (chr >= SKY_ICON_LIST_CHR && chr <= SKY_ICON_RIGHT_CHR)
+        return &sSkyButtonIcons[chr - SKY_ICON_LIST_CHR];
+    return NULL;
+}
+#endif

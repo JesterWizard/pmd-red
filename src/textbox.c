@@ -1598,6 +1598,11 @@ static bool8 sub_809B648(void)
                 switch(sub_80303AC(1)) {
                     case 3:
                         sTextbox->unk430 = sub_8030418();
+#ifdef SKY_STORY
+                        /* Marowak Dojo (EoS main_EnterTraining): the maze picked; the
+                         * script's DUNGEON_ENTER_VAR enters it after EoS's caution. */
+                        SetScriptVarValue(NULL, DUNGEON_ENTER, sTextbox->unk430);
+#endif
                         sub_8030480();
                         return 0;
                     case 2:
