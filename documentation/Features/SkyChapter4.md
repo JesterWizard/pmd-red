@@ -90,17 +90,26 @@ sprite) and the message box below. The GBA draws one 240x160 screen:
 
 - rows 0-63: the grate band (V04P03A centred on EoS's camera2 mark), the
   footprint (64x64 OBJ) whole in its middle (columns 88-151), the round, the
-  score (EoS's digit sprites), the lives, and the clock and 18 timer segments
+  score (EoS's digit sprites, given a black outline all round: EoS's only
+  have a shadow, lost on the white band), the lives, and the clock and 18 timer segments
   along the band's foot, nine either side of the footprint (EoS's bar is
   under it, on the top screen; here it would cover the bottom of the tall
   footprints);
 - rows 64-127: the four panels in a row, 60x64 each (EoS: 2x2, 120x64): EoS's
   panel art with its face box, the face at EoS's 40x40 (in a 64x64 OBJ), the
-  name under it; the small sprite (EoS's lit box beside the face) over the
-  face's bottom right; the yellow / blue bracket cursor at the panel's
+  name under it (EoS's small standing sprite in a lit box beside the face is
+  left out: no room); the yellow / blue bracket cursor at the panel's
   corners (left / right move it), the check, the cross, the red arrow over
   the face (EoS's sprites);
-- rows 128-159: a two-line message box.
+- rows 128-159: a two-line message box. Every line the mini-game can show
+  (the hints of all 101 visitors, the fixed lines, and the lines naming each
+  visitor) was measured in the game: the widest ends at x 223 of 234. The
+  hero's "The footprint is X's! The footprint is X's!" breaks after "The
+  footprint is" (EoS: after the first "X's!"), so the hero's nickname never
+  shares a line with a visitor's name.
+  To measure again, build with `#define SKY_SENTRY_TEXT_TEST` at the top of
+  src/sky_sentry_duty.c (`DEBUG_BOOT_EVENT=SKY_SENTRY_DUTY_EVENT`): the game
+  then shows every line in turn, counting them in `gSkySentryTextTest`.
 
 The faces are kaomado's entry `monster id - 1` (SkyTemple's portrait index);
 an earlier build read `monster id` and showed the next Pokémon's face.
@@ -113,8 +122,8 @@ The rules, measured in melonDS and read from overlay 14:
 - Each round: "Here comes a Pokémon!", the footprint, the partner's "Whose
   footprint is this?", then about 17 s (1020 frames, the bar going red from
   the right). The faces show after 120 frames, the first hint after 300, the
-  small sprites after 540, the second hint after 700 (each visitor's first
-  two hint lines in text_e.str).
+  second hint after 700 (each visitor's first two hint lines in text_e.str;
+  EoS also shows the small sprites after 540).
 - D-pad and A choose. Right: the hero shouts it, "Heard ya! Come in,
   visitor!", the check, "Yep! Looks like you're right!", 1500 points less one
   a frame. Wrong: the cross, "Try again!", a life lost; a third wrong answer
@@ -127,8 +136,7 @@ The rules, measured in melonDS and read from overlay 14:
 
 The data (`tools/make_sky_sentry_duty.py EOS.nds`): `graphics/custom/sky_sentry/`
 (the backdrop, the footprints `GROUND/a001-a101.wan`, the faces from
-`kaomado.kao` at 40x40, the small sprites from `monster.bin` (group 7
-facing down), the UI sprites from `GROUND/s08p01a1.wan` and
+`kaomado.kao` at 40x40, the UI sprites from `GROUND/s08p01a1.wan` and
 `v04p03a1.wan`) and `src/data/sky_sentry_duty_data.h` (the visitors, their
 hints, the lines). "Look at the footprint on the top screen" is "Look at the
 footprint" (one screen).

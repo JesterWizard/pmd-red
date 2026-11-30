@@ -24,9 +24,8 @@ What it reads (documentation/Features/SkyChapter4.md, "Sentry duty"):
     (rows 0-63, centred on the footprint as EoS's camera2 mark (19.5, 16.5)),
     the panels (rows 64-127: four 60x64 in a row, EoS's panel art rebuilt) and a message
     box (rows 128-159).
-  * FONT/kaomado.kao (each visitor's Normal face, 40x40 as in EoS) and
-    MONSTER/monster.bin (the visitor's standing sprite, group 7 facing down:
-    EoS's small sprite in the panel).
+  * FONT/kaomado.kao (each visitor's Normal face, 40x40 as in EoS). EoS's
+    small standing sprite beside the face is left out (no room on one screen).
 """
 from __future__ import annotations
 
@@ -44,7 +43,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 import convert_title_backgrounds as title  # noqa: E402
 import make_sky_eos_effects as fx  # noqa: E402
-import convert_eos_wan_to_ax as cw  # noqa: E402
+import convert_eos_wan_to_ax  # noqa: E402,F401  (its Pillow fix: skytemple's putpalette(itertools.chain))
 
 OUT = ROOT / "graphics" / "custom" / "sky_sentry"
 HDR = ROOT / "src" / "data" / "sky_sentry_duty_data.h"
@@ -55,8 +54,7 @@ HINTS_FIRST = 1782
 BAND_H, PANEL_Y, BOX_Y = 64, 64, 128
 PANEL_W, PANEL_H = 60, 64     # four panels in a row (EoS: 2x2 on the bottom screen)
 FACE = 40                     # EoS's faces at their size
-FACE_X, FACE_Y = 10, 4        # the face in its panel (the small sprite over its bottom right)
-SPRITE_X, SPRITE_Y = 26, 16   # the small sprite's 32x32 cell in its panel
+FACE_X, FACE_Y = 10, 4        # the face in its panel
 
 
 def rgb555(c):
@@ -79,12 +77,10 @@ def tiles_4bpp(img: Image.Image, pal: list) -> bytes:
     return bytes(out)
 
 
-def quantize15(img: Image.Image, size, corner=False):
-    """RGBA -> (index image size x size, 16 GBA colours: 0 transparent). Centred,
-    or in the bottom right corner (corner=True)."""
+def quantize15(img: Image.Image, size):
+    """RGBA -> (index image size x size, 16 GBA colours: 0 transparent), centred."""
     canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    at = (size - img.width, size - img.height) if corner else ((size - img.width) // 2, (size - img.height) // 2)
-    canvas.alpha_composite(img, at)
+    canvas.alpha_composite(img, ((size - img.width) // 2, (size - img.height) // 2))
     rgb = Image.new("RGB", canvas.size, (0, 0, 0))
     rgb.paste(canvas, mask=canvas.getchannel("A"))
     q = rgb.quantize(colors=15, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
@@ -192,8 +188,12 @@ def backdrop(rom) -> Image.Image:
     for x in range(8, panel.width - 8):      # the top and bottom edges: a clean column's
         for y in list(range(8)) + list(range(panel.height - 8, panel.height)):
             plain.putpixel((x, y), panel.getpixel((12, y)))
+    # the right edge: EoS's lit box (the small sprite's) reaches into it; the left edge,
+    # mirrored, has no such line
+    left = plain.crop((0, 0, 8, plain.height)).transpose(Image.FLIP_LEFT_RIGHT)
+    plain.paste(left, (plain.width - 8, 0))
     # EoS's panel at 58x62: its face box framing the 40x40 face (the name goes under it;
-    # the small sprite, shown late in a round, over the face's bottom right: no lit box)
+    # no lit box: the small sprites are left out)
     del lit_box
     p = nine_slice(plain, PANEL_W - 2, PANEL_H - 2, 8)
     p.paste(face_box.resize((FACE + 2, FACE + 2), Image.NEAREST), (FACE_X - 2, FACE_Y - 2))
@@ -250,7 +250,6 @@ def main() -> int:
     rom = ndspy.rom.NintendoDSRom.fromFile(a.rom)
     st = FileType.STR.deserialize(rom.getFileByName("MESSAGE/text_e.str")).strings
     kao = FileType.KAO.deserialize(rom.getFileByName("FONT/kaomado.kao"))
-    erom = cw.EosRom(a.rom)
     ids = struct.unpack_from(f"<{NUM_VISITORS}H", rom.arm9, MONSTER_IDS)
     first_name = st.index("Bulbasaur") - 1
     consts = species_consts()
@@ -271,7 +270,7 @@ def main() -> int:
 
     # footprints: one colour (EoS draws them black)
     feet = bytearray()
-    faces, face_pals, sprites, sprite_pals = bytearray(), bytearray(), bytearray(), bytearray()
+    faces, face_pals = bytearray(), bytearray()
     rows = []
     sheet = Image.new("RGBA", (NUM_VISITORS * 66, 108), (40, 40, 40, 255)) if chk else None
     for i, md in enumerate(ids):
@@ -288,22 +287,6 @@ def main() -> int:
         fidx, fpal = quantize15(face, FACE)
         faces += tiles_4bpp(fidx, None)
         face_pals += b"".join(struct.pack("<H", rgb555(c)) for c in fpal)
-        # the small sprite: standing, facing down (group 7, direction 0, frame 0)
-        spr = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
-        try:
-            model, _ = cw.wan_model_unquantised(erom.monster_wans(md))
-            seq = model.anims[7][0] if len(model.anims) > 7 and model.anims[7] else model.anims[0][0]
-            f0 = seq[0]
-            cw.render_pose(model, f0.pose, spr, 32 + f0.ox, 44 + f0.oy)
-        except Exception as ex:  # pragma: no cover
-            print(f"warning: {name}: no sprite ({ex})", file=sys.stderr)
-        bb = spr.getbbox() or (0, 0, 1, 1)
-        spr = spr.crop(bb)
-        if spr.width > 32 or spr.height > 32:
-            spr.thumbnail((32, 32), Image.NEAREST)
-        sidx, spal = quantize15(spr, 32, corner=True)
-        sprites += tiles_4bpp(sidx, None)
-        sprite_pals += b"".join(struct.pack("<H", rgb555(c)) for c in spal)
         rows.append((const_for(name, consts), md, name, c_text(st[HINTS_FIRST + 4 * i]),
                      c_text(st[HINTS_FIRST + 4 * i + 1])))
         if sheet:
@@ -312,8 +295,8 @@ def main() -> int:
     (OUT / "footprints.4bpp").write_bytes(bytes(feet))
     (OUT / "faces.4bpp").write_bytes(bytes(faces))
     (OUT / "faces.gbapal").write_bytes(bytes(face_pals))
-    (OUT / "sprites.4bpp").write_bytes(bytes(sprites))
-    (OUT / "sprites.gbapal").write_bytes(bytes(sprite_pals))
+    for old in ("sprites.4bpp", "sprites.gbapal"):   # the small sprites: no longer used
+        (OUT / old).unlink(missing_ok=True)
     if sheet:
         sheet.save(chk / "visitors.png")
 
@@ -330,6 +313,23 @@ def main() -> int:
 
 
 # UI pieces: (name, source, frame index, crop box in the frame or None, OBJ size)
+def outlined(im: Image.Image) -> Image.Image:
+    """EoS's digit with a 1-pixel black outline all round (EoS's has a shadow on its
+    bottom right only, which the GBA's white grate band swallows)."""
+    im = im.convert("RGBA")
+    out = im.copy()
+    w, h = im.size
+    a = im.getchannel("A").load()
+    for y in range(h):
+        for x in range(w):
+            if a[x, y] >= 128:
+                continue
+            if any(0 <= x + dx < w and 0 <= y + dy < h and a[x + dx, y + dy] >= 128
+                   for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                out.putpixel((x, y), (0, 0, 0, 255))
+    return out
+
+
 def build_ui(s08, v04, chk):
     pieces = {}
 
@@ -360,7 +360,7 @@ def build_ui(s08, v04, chk):
     pieces["seg_red"] = v04[2].crop(v04[2].getbbox())
     pieces["life"] = v04[12]
     for k in range(12):
-        pieces[f"digit{k}"] = v04[22 + k]
+        pieces[f"digit{k}"] = outlined(v04[22 + k])
 
     # one palette for all
     pal = [(0, 0, 0)]
@@ -425,6 +425,17 @@ FIXED = {
 }
 
 
+# Lines broken differently from EoS so they fit the GBA's box whatever the
+# nickname: the hero's name (up to 10 letters, any of them wide) shares a line
+# only with fixed text, never with a visitor's name.
+REFLOW = {
+    "sFootprintIs": {
+        '"{COLOR YELLOW_N}{NAME_0}{RESET}: The footprint is %s\'s!\\nThe footprint is %s\'s!"':
+        '"{COLOR YELLOW_N}{NAME_0}{RESET}: The footprint is\\n%s\'s! The footprint is %s\'s!"',
+    },
+}
+
+
 def write_header(rows, st, ui_offs):
     L = ["/* Generated by tools/make_sky_sentry_duty.py from an EoS ROM: do not edit. */",
          "/* Explorers of Sky's sentry duty (overlay 14, SENTRY_DUTY_MONSTER_IDS). */", ""]
@@ -440,6 +451,7 @@ def write_header(rows, st, ui_offs):
                      for pg in pages]
         else:
             texts = [c_text(pg, who) for pg in pages]
+        texts = [REFLOW.get(cname, {}).get(t, t) for t in texts]
         L.append(f"static const u8 *const {cname}[] = {{ " + ", ".join(f"_({t})" for t in texts) + ", NULL };")
     L.append("")
     L.append("static const struct SentryVisitor sSentryVisitors[SENTRY_VISITORS] = {")

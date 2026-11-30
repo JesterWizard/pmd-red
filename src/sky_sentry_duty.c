@@ -8,8 +8,8 @@
  * top screen; four answer panels and the message box on the bottom one. The
  * GBA has one screen: the grate band (rows 0-63: the footprint whole in its
  * middle, the round, score, lives and the timer around it), four panels in a
- * row (64-127: EoS's 40x40 faces, the names, the small sprites over the
- * faces) and a two-line message box (128-159), one 8bpp backdrop built from
+ * row (64-127: EoS's 40x40 faces and the names; EoS's small sprites beside
+ * the faces are left out) and a two-line message box (128-159), one 8bpp backdrop built from
  * EoS's levels (tools/make_sky_sentry_duty.py), the rest OBJs and text.
  *
  * The rules are EoS's (measured in melonDS, and overlay 14's state handlers
@@ -18,8 +18,8 @@
  *     partner's "Whose footprint is this?", then the timer (about 17 s, 18
  *     segments going red from the right);
  *   - the panels show the four names at once, the faces after 120 frames,
- *     the first hint after 300, the small sprites after 540 and the second
- *     hint after 700;
+ *     the first hint after 300 and the second after 700 (EoS also shows
+ *     the small sprites after 540: left out here);
  *   - a right answer scores what is left of 1500 (one point a frame); a wrong
  *     one costs a life ("You can get only two wrong") and the round goes on;
  *     a third wrong answer, or the time running out, shows the right answer
@@ -70,8 +70,6 @@ static const u8 sBackdropPal[] = INCBIN_U8("graphics/custom/sky_sentry/backdrop.
 static const u8 sFootprints[] = INCBIN_U8("graphics/custom/sky_sentry/footprints.4bpp");
 static const u8 sFaces[] = INCBIN_U8("graphics/custom/sky_sentry/faces.4bpp");
 static const u16 sFacePals[] = INCBIN_U16("graphics/custom/sky_sentry/faces.gbapal");
-static const u8 sSprites[] = INCBIN_U8("graphics/custom/sky_sentry/sprites.4bpp");
-static const u16 sSpritePals[] = INCBIN_U16("graphics/custom/sky_sentry/sprites.gbapal");
 static const u8 sUi[] = INCBIN_U8("graphics/custom/sky_sentry/ui.4bpp");
 static const u16 sUiPal[] = INCBIN_U16("graphics/custom/sky_sentry/ui.gbapal");
 
@@ -82,7 +80,6 @@ static const u16 sUiPal[] = INCBIN_U16("graphics/custom/sky_sentry/ui.gbapal");
 #define POINTS_MAX 1500
 #define FACES_AT 120
 #define HINT0_AT 300
-#define SPRITES_AT 540
 #define HINT1_AT 700
 #define PERFECT_BONUS 2000
 
@@ -91,25 +88,21 @@ static const u16 sUiPal[] = INCBIN_U16("graphics/custom/sky_sentry/ui.gbapal");
 #define TILE_FOOT (TILE_UI + 96)
 #define TILE_FACE (TILE_FOOT + 64)
 #define FACE_TILES 25
-#define TILE_SPRITE (TILE_FACE + 4 * 64)
 #define PAL_UI 1
 #define PAL_FOOT 2
 #define PAL_FACE 3
-#define PAL_SPRITE 7
 
 #define WIN_PANELS 0
 #define WIN_BOX 1
 
 /* four 60x64 panels in a row (EoS: 2x2 on the bottom screen): the face at
- * its 40x40, the name under it, the small sprite over the face's bottom
- * right (tools/make_sky_sentry_duty.py draws the panels the same way) */
+ * its 40x40, the name under it (tools/make_sky_sentry_duty.py draws the
+ * panels the same way) */
 #define PANEL_Y 64
 #define PANEL_W 60
 #define PANEL_H 64
 #define FACE_X 10
 #define FACE_Y 4
-#define SPRITE_X 26
-#define SPRITE_Y 16
 #define NAME_Y 46
 #define BOX_Y 128
 /* the footprint (64x64) in the band's middle; the HUD keeps out of its columns */
@@ -145,7 +138,7 @@ struct SentryState
     u8 lives;
     u8 wrong[4];       /* panels already tried this round */
     bool8 allRight;
-    bool8 showFoot, showFaces, showSprites;
+    bool8 showFoot, showFaces;
     u8 mark;           /* 0 none, 1 check, 2 cross, 3 arrow */
     u8 markPanel;
     bool8 chosen;      /* the blue brackets */
@@ -234,8 +227,6 @@ static void DrawSprites(void)
         Obj(TILE_FOOT, 0, 3, FOOT_X, 0, PAL_FOOT, 2);
     for (i = 0; i < 4; i++) {
         PanelXY(i, &x, &y);
-        if (s->showSprites)   /* over the face */
-            Obj(TILE_SPRITE + i * 16, 0, 2, x + SPRITE_X, y + SPRITE_Y, PAL_SPRITE + i, 1);
         if (s->showFaces)
             Obj(TILE_FACE + i * 64, 0, 3, x + FACE_X, y + FACE_Y, PAL_FACE + i, 2);
     }
@@ -373,21 +364,20 @@ static void LoadRound(void)
         CpuClear(dst, 64 * 32);
         for (j = 0; j < 5; j++)
             CpuCopy(dst + j * 8 * 32, sFaces + (s->choice[i] * FACE_TILES + j * 5) * 32, 5 * 32);
-        CpuCopy(OBJ_VRAM0 + (TILE_SPRITE + i * 16) * 32, sSprites + s->choice[i] * 512, 512);
         SetObjPal(PAL_FACE + i, sFacePals + s->choice[i] * 16);
-        SetObjPal(PAL_SPRITE + i, sSpritePals + s->choice[i] * 16);
         s->wrong[i] = FALSE;
     }
     CpuCopy(OBJ_VRAM0 + TILE_FOOT * 32, sFootprints + v * 2048, 2048);
     s->cursor = 0;
     s->chosen = FALSE;
     s->mark = 0;
-    s->showFoot = s->showFaces = s->showSprites = FALSE;
+    s->showFoot = s->showFaces = FALSE;
     s->timer = ROUND_FRAMES;
 }
 
 /* EoS's [kind:]: the visitor's name in place of each %s */
-static void Format1(const u8 *const *fmts, s32 visitor)
+/* fmts[0] with each %s as the visitor's name */
+static const u8 *FormatName(const u8 *const *fmts, s32 visitor)
 {
     static EWRAM_DATA u8 sFmt[300] = {0};
     u8 name[64];
@@ -406,8 +396,52 @@ static void Format1(const u8 *const *fmts, s32 visitor)
         }
     }
     sFmt[n] = '\0';
-    SayOne(sFmt, 60);
+    return sFmt;
 }
+
+static void Format1(const u8 *const *fmts, s32 visitor)
+{
+    SayOne(FormatName(fmts, visitor), 60);
+}
+
+#ifdef SKY_SENTRY_TEXT_TEST
+/* A test build (not shipped): every message the mini-game can show, in the
+ * box in turn, 3 frames each; gSkySentryTextTest counts them (-1: done) for
+ * a host to check that none runs past the box. */
+EWRAM_DATA s32 gSkySentryTextTest = 0;
+
+static void TextTestShow(const u8 *str)
+{
+    gSkySentryTextTest++;
+    BoxText(str);
+    Frames(3);
+}
+
+static void TextTestPages(const u8 *const *pages)
+{
+    for (; *pages != NULL; pages++)
+        TextTestShow(*pages);
+}
+
+static void TextTest(void)
+{
+    static const u8 *const *const sFixed[] = { sInstructions, sHereComes, sWhose, sOutOfTime, sTryAgain,
+                                               sComeIn, sRight, sKeepWaiting, sThatllDo };
+    s32 i;
+
+    for (i = 0; i < (s32)ARRAY_COUNT(sFixed); i++)
+        TextTestPages(sFixed[i]);
+    for (i = 0; i < SENTRY_VISITORS; i++) {
+        TextTestShow(sSentryVisitors[i].hint0);
+        TextTestShow(sSentryVisitors[i].hint1);
+        TextTestShow(FormatName(sFootprintIs, i));
+        TextTestShow(FormatName(sCorrectIs, i));
+    }
+    gSkySentryTextTest = -1;
+    while (TRUE)
+        Frame();
+}
+#endif
 
 static void PlayRound(void)
 {
@@ -426,8 +460,6 @@ static void PlayRound(void)
 
         if (elapsed == FACES_AT)
             s->showFaces = TRUE;
-        if (elapsed == SPRITES_AT)
-            s->showSprites = TRUE;
         if (elapsed == HINT0_AT)
             BoxText(sSentryVisitors[s->choice[s->answer]].hint0);
         if (elapsed == HINT1_AT)
@@ -492,7 +524,7 @@ static void PlayRound(void)
     s->showFoot = FALSE;
     s->mark = 0;
     s->chosen = FALSE;
-    s->showFaces = s->showSprites = FALSE;
+    s->showFaces = FALSE;
     s->timer = ROUND_FRAMES;
     Frames(20);
 }
@@ -529,7 +561,7 @@ s32 SkySentryDuty_Play_Async(s32 mode)
     s->cursor = 0;
     s->chosen = FALSE;
     s->mark = 0;
-    s->showFoot = s->showFaces = s->showSprites = FALSE;
+    s->showFoot = s->showFaces = FALSE;
 
     LoadFullscreenArt(sBackdropGfx);
     SetFullscreenArtBrightness((const RGB_Struct *)sBackdropPal, 0);
@@ -543,6 +575,9 @@ s32 SkySentryDuty_Play_Async(s32 mode)
     REG_DISPCNT |= DISPCNT_OBJ_ON;
     FadeInNewBGM_(MUS_SKY_THE_GATEKEEPERS, 30);
     Fade(TRUE);
+#ifdef SKY_SENTRY_TEXT_TEST
+    TextTest();
+#endif
     Say(sInstructions, 0);
     for (s->round = 0; s->round < ROUNDS; s->round++)
         PlayRound();
