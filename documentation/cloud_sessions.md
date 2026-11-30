@@ -167,8 +167,10 @@ The agent recipe is `.claude/skills/port-chapter/SKILL.md`.
 
 - `tools/event_editor/chapter_status.py baserom.nds --chapter N`: a static
   checklist (no emulator, a few seconds; decompiles cached in
-  `build/eos_cache/`). Per EoS script of the chapter: ported (which .scene
-  group), only mentioned, or MISSING; how many of its messages are on the GBA;
+  `build/eos_cache/`). Per EoS script of the chapter (the `mNNa*` acting
+  scripts and the `umNN*` station talk; for the talk, only the branches EoS
+  takes in the chapter's scenarios unless `--all-branches`): ported (which
+  .scene group or free-roam talk script), only mentioned, or MISSING; how many of its messages are on the GBA;
   `TODO eos` left; then unionall's `EVENT_MNN_*` coroutines. `--missing NAME`
   lists one script's lines the GBA lacks; `--dump DIR` writes every script as
   .exps to grep.
