@@ -51,14 +51,19 @@ static const struct ScriptCommand s_script_SKY_CH3_MORNING[] = {
  * then m03a0702: back to Mt. Bristle, by the crossroads' exploration exit). */
 static const struct ScriptCommand s_script_SKY_CH3_ADDRESS[] = {
     DEBUGINFO_O(4045),
+    /* chapter 4's first morning (5, 0): EoS EVENT_M04_01 (sky_ch4_events.h) */
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 5, 0, /* to label */ 2),
     SET_PLACE_MODE(1),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_ADDRESS, 0),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, 0),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH3, 21, 0),         /* c00a0101: the morning address */
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 4, 0, /* to label */ 1),
+    JUMPIF_SCENE_LT(SCENARIO_MAIN, 4, 5, /* to label */ 1),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 4, 6, /* to label */ 1),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH3, 66, 0),         /* m03a0702: "Hurry! We have to rescue Azurill!" */
   LABEL(1),
     SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),
+  LABEL(2),
+    JUMP_SCRIPT(SKY_CH4_SENTRY_EVENT),
 };
 
 /* EoS EVENT_M03_01B (B2F's triggers at (4, 0)): the outlaw board, out of the

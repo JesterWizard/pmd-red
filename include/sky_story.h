@@ -181,6 +181,12 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_EATING                      72 /* EoS BGM_EATING (bgm0126): dinner in the mess hall (c00a0601), a clip */
 #define MUS_SKY_STORM_INSIDE                73 /* EoS BGM_STORM_INSIDE (bgm0102): the storm heard from the crew room (chapter 3) */
 #define MUS_SKY_EARTHQUAKE1                 74 /* EoS BGM_EARTHQUAKE1 (bgm0103): the rumble at the outlaw board (chapter 3) */
+/* chapter 4 (documentation/Features/SkyChapter4.md): the sentry-duty results, by Chatot's verdict (m04a0201) */
+#define MUS_SKY_PERFECT_SENTRY_DUTY         75 /* EoS BGM_PERFECT_SENTRY_DUTY (bgm0065) */
+#define MUS_SKY_GOOD_SENTRY_DUTY            76 /* EoS BGM_GOOD_SENTRY_DUTY (bgm0066) */
+#define MUS_SKY_DECENT_SENTRY_DUTY          77 /* EoS BGM_DECENT_SENTRY_DUTY (bgm0067) */
+#define MUS_SKY_FAILED_SENTRY_DUTY          78 /* EoS BGM_FAILED_SENTRY_DUTY (bgm0068) */
+#define MUS_SKY_THE_GATEKEEPERS             952 /* EoS BGM_THE_GATEKEEPERS (bgm 4): sentry duty (the Sky Jukebox's) */
 /* Sky Jukebox range (src/data/sky_jukebox_data.h, SKY_JUKEBOX_FIRST_SONG):
  * chapter 2's songs play the jukebox's conversion. */
 #define MUS_SKY_WIGGLYTUFFS_GUILD           940 /* EoS BGM_WIGGLYTUFFS_GUILD (bgm 7) */
@@ -235,6 +241,9 @@ extern u8 gSkyBossExp;
 #define SE_SKY_THUNDER                      550 /* SE_NUM_EVENT_MAIN03_THUNDER_01 (0x1918) */
 #define SE_SKY_STOMACH                      551 /* SE_NUM_DUN_MOTION_HUNGRY (0x2210) */
 #define SE_SKY_NOTICE_3                     552 /* SE_NUM_EVENT_SIGN_NOTICE_03 (0x2306) */
+/* chapter 4's scene SEs (SkyChapter4.md) */
+#define SE_SKY_DIGLETT_POP                  553 /* SE_NUM_EVENT_MAIN04_DIGDA (0x1916): Diglett pops out under the sentry post */
+#define SE_SKY_APPLAUSE                     554 /* SE_NUM_EVENT_SUB01_CLAP_L (0x1F08): the crew applauds a perfect sentry duty */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
@@ -337,6 +346,8 @@ void SkyStorm_Draw(void);
 /* The dimensional scream (src/sky_scream.c): SKY_SCREAM(1) into a vision (ends
  * on white), SKY_SCREAM(2) out of one (from white); 0 stops it. */
 void SkyScream_Start(s32 mode);
+/* src/sky_sentry_duty.c: EoS QUIZ01 (SKY_SENTRY_DUTY); 0 failed .. 3 perfect */
+s32 SkySentryDuty_Play_Async(s32 mode);
 /* EoS's small effects on ground actors (src/sky_actor_effect.c, from your EoS
  * ROM at build time): SKY_ACTOR_EFFECT(effect, dy) in an actor's script. */
 enum
@@ -448,6 +459,37 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH3_VISION_EVENT       EVENT_M01E03A_L005
 #define SKY_CH3_OUTLAW_EVENT       EVENT_M01E03A_L006
 #define SKY_CH3_START              EVENT_M01E03A_L007
+/* Chapter 4 (documentation/Features/SkyChapter4.md, "What plays") runs in
+ * Red's chapter 5 event slots (EVENT_M01E04A_*), which the sky build never
+ * reaches; the events are in src/data/ground/sky/sky_ch4_events.h and play
+ * gs182's groups (events/sky/scenes/sky_d03p01_scenes.scene).
+ *   SKY_NEXT_MORNING_EVENT: after chapter 3's dream (m03a1314, (4, 7)): EoS
+ *     EVENT_HA_KI, the morning (c00a0201, the save), free roam.
+ *   SKY_DAY_END_EVENT: EoS EVENT_HA_YU_KI, from a dungeon's exit after (4, 7)
+ *     or a sentry duty: the scenario's job gates, dinner, the good night, the
+ *     next morning (chapter 4's card at (5, 0); the demo's end at (6, 0)).
+ *   SKY_CH4_MORNING_EVENT: (5, 0): chapter 4's card, the morning, the save.
+ *   SKY_CH4_SENTRY_EVENT: leaving the crew room at (5, 0): EoS EVENT_M04_01
+ *     and EVENT_M04_02_03 (the sentry duty, its results, the night).
+ *   SKY_SENTRY_DUTY_EVENT: Loudred's "Will you go on sentry duty?" from
+ *     (5, 5) (EoS HA_MIHARIBAN).
+ *   SKY_CH4_START / SKY_CH4_DAYS_START: make DEBUG_BOOT_EVENT=... (scenario
+ *     (5, 0) / (4, 7)). */
+#define SKY_NEXT_MORNING_EVENT     EVENT_M01E04A_L000
+#define SKY_DAY_END_EVENT          EVENT_M01E04A_L001
+#define SKY_CH4_MORNING_EVENT      EVENT_M01E04A_L002
+#define SKY_CH4_SENTRY_EVENT       EVENT_M01E04A_L003
+#define SKY_SENTRY_DUTY_EVENT      EVENT_M01E04A_L004
+#define SKY_CH4_START              EVENT_M01E04A_L005
+#define SKY_CH4_DAYS_START         EVENT_M01E04A_L006
+/* What Beach Cave's and Drenched Bluff's exits run outside their own
+ * chapter: EVENT_DIVIDE, or in the sky build the end of a day (a single
+ * line in ground_event_data.h, so the retail build's line numbers stay). */
+#ifdef SKY_STORY
+#define GETOUT_DUNGEON_NEXT        SKY_DAY_END_EVENT
+#else
+#define GETOUT_DUNGEON_NEXT        EVENT_DIVIDE
+#endif
 /* EoS's $SCENARIO_MAIN_BIT_FLAG (story flags kept in the save): Red's
  * EVENT_T01P01, Pokémon Square's flags, which the sky build has no use for
  * (no save-layout change). Bit 8 (EoS's): the good night of chapter 2 was
@@ -465,6 +507,10 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH3_FLAG_ADDRESS       1
 #define SKY_CH3_FLAG_MORNING       7
 #define SKY_CH3_FLAG_DONE          10
+/* Bit 12: the demo is done (EoS's chapter 5, scenario (6, 0), reached):
+ * Continue shows the demo end. (A save made at chapter 3's old demo end has
+ * bit 10 at (4, 7): Continue goes on with the next morning.) */
+#define SKY_DEMO_FLAG_DONE         12
 bool8 SkyStory_SaveGame(void);
 void SkyStory_DemoToTitle(void);
 void SkyBubbles_DrawCutaway(void);

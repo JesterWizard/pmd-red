@@ -213,15 +213,19 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                 break;
 #if defined(SKY_STORY) && !defined(DEBUG_BOOT_MAP)
             case STARTMODE_CONTINUE_GAME:
-                /* The demo ends after chapter 3: a finished save (EoS's
-                 * $SCENARIO_MAIN_BIT_FLAG[10], set after m03a1314) goes back to
-                 * the demo-end message. Earlier saves go on through
-                 * EVENT_DIVIDE: chapter 2's start or its morning; chapter 3's
-                 * morning (scenario (4, 0)) or its free roam (any other
-                 * (4, x): the map GROUND_ENTER, src/data/ground/sky/sky_ch3_events.h). */
+                /* The demo ends where EoS's chapter 5 starts: a finished save
+                 * (SKY_DEMO_FLAG_DONE) goes back to the demo-end message. A
+                 * save made at chapter 3's old demo end ($SCENARIO_MAIN_BIT_FLAG[10]
+                 * at (4, 7)) goes on with the next morning. Other saves go on
+                 * through EVENT_DIVIDE: chapter 2's start or its morning;
+                 * chapter 3's or 4's first morning ((4, 0), (5, 0)) or the free
+                 * roam (any other (4, x) / (5, x): the map GROUND_ENTER,
+                 * src/data/ground/sky/sky_ch3_events.h, sky_ch4_events.h). */
                 if (!ScriptVarScenarioBefore(SCENARIO_MAIN, 4, 0)) {
-                    if (GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_DONE))
+                    if (GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE))
                         scriptID = SKY_DEMO_END_EVENT;
+                    else if (GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_DONE))
+                        scriptID = SKY_NEXT_MORNING_EVENT;
                 }
                 /* Saved on the morning after fainting in Drenched Bluff
                  * (scenario (3, 3) to (3, 5)): back to the bluff from there

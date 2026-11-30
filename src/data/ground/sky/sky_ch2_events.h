@@ -88,7 +88,7 @@ static const struct ScriptCommand s_script_SKY_CH2_START[] = {
  * made here (src/ground_main.c). */
 static const struct ScriptCommand s_script_SKY_DEMO_END[] = {
     DEBUGINFO_O(1889),
-    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_DONE, 1), /* chapter 3 done: Continue comes back here */
+    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 1), /* the demo done: Continue comes back here */
     SET_PLACE_MODE(1),
     BGM_STOP,
     FADE_OUT(TRUE, 0),

@@ -1,0 +1,545 @@
+/*
+ * Explorers of Sky demake: sentry duty (EoS QUIZ01 at S08P01A, overlay 14:
+ * the guild's footprint mini-game), documentation/Features/SkyChapter4.md,
+ * "Sentry duty".
+ *
+ * EoS plays it over both screens: the grate seen from below with the
+ * visitor's footprint, the round, the score, the lives and the timer on the
+ * top screen; four answer panels and the message box on the bottom one. The
+ * GBA has one screen: the grate band (rows 0-63), the panels (64-127, 2x2) and
+ * a two-line message box (128-159), one 8bpp backdrop built from EoS's levels
+ * (tools/make_sky_sentry_duty.py), the rest OBJs and text.
+ *
+ * The rules are EoS's (measured in melonDS, and overlay 14's state handlers
+ * read with pmdsky-debug's symbols):
+ *   - 6 visitors; each round "Here comes a Pokémon!", the footprint, the
+ *     partner's "Whose footprint is this?", then the timer (about 17 s, 18
+ *     segments going red from the right);
+ *   - the panels show the four names at once, the faces after 120 frames,
+ *     the first hint after 300, the small sprites after 540 and the second
+ *     hint after 700;
+ *   - a right answer scores what is left of 1500 (one point a frame); a wrong
+ *     one costs a life ("You can get only two wrong") and the round goes on;
+ *     a third wrong answer, or the time running out, shows the right answer
+ *     and the round scores nothing;
+ *   - after the last round, all six right adds 2000 (SentryStateFinalizePoints);
+ *     the result (SentryStateFinalizeRound) is 3 when every answer was right,
+ *     else 2 over 7000 points, 1 over 4000, else 0 (EoS adds 4 for a new high
+ *     score: the same scenes, and the GBA keeps no score table).
+ */
+#include "global.h"
+
+#ifdef SKY_STORY
+
+#include "globaldata.h"
+#include "bg_control.h"
+#include "bg_palette_buffer.h"
+#include "cpu.h"
+#include "constants/input.h"
+#include "fullscreen_art.h"
+#include "input.h"
+#include "music_util.h"
+#include "palette_fade_util.h"
+#include "pokemon.h"
+#include "random.h"
+#include "sky_story.h"
+#include "sprite.h"
+#include "string_format.h"
+#include "structs/rgb.h"
+#include "structs/sprite_oam.h"
+#include "structs/str_text.h"
+#include "text_1.h"
+#include "text_2.h"
+#include "text_3.h"
+#include "constants/monster.h"
+#include "constants/sky_gen4.h"
+
+struct SentryVisitor
+{
+    s16 species;
+    const u8 *hint0;
+    const u8 *hint1;
+};
+
+#include "data/sky_sentry_duty_data.h"
+
+static const u8 sBackdropGfx[] = INCBIN_U8("graphics/custom/sky_sentry/backdrop.at4px");
+static const u8 sBackdropPal[] = INCBIN_U8("graphics/custom/sky_sentry/backdrop.pal");
+static const u8 sFootprints[] = INCBIN_U8("graphics/custom/sky_sentry/footprints.4bpp");
+static const u8 sFaces[] = INCBIN_U8("graphics/custom/sky_sentry/faces.4bpp");
+static const u16 sFacePals[] = INCBIN_U16("graphics/custom/sky_sentry/faces.gbapal");
+static const u8 sSprites[] = INCBIN_U8("graphics/custom/sky_sentry/sprites.4bpp");
+static const u16 sSpritePals[] = INCBIN_U16("graphics/custom/sky_sentry/sprites.gbapal");
+static const u8 sUi[] = INCBIN_U8("graphics/custom/sky_sentry/ui.4bpp");
+static const u16 sUiPal[] = INCBIN_U16("graphics/custom/sky_sentry/ui.gbapal");
+
+#define ROUNDS 6
+#define LIVES 2
+#define ROUND_FRAMES 1020
+#define SEGMENTS 18
+#define POINTS_MAX 1500
+#define FACES_AT 120
+#define HINT0_AT 300
+#define SPRITES_AT 540
+#define HINT1_AT 700
+#define PERFECT_BONUS 2000
+
+/* OBJ VRAM tiles and palettes */
+#define TILE_UI 512
+#define TILE_FOOT (TILE_UI + 96)
+#define TILE_FACE (TILE_FOOT + 64)
+#define TILE_SPRITE (TILE_FACE + 64)
+#define PAL_UI 1
+#define PAL_FOOT 2
+#define PAL_FACE 3
+#define PAL_SPRITE 7
+
+#define WIN_PANELS 0
+#define WIN_BOX 1
+
+#define PANEL_Y 64
+#define BOX_Y 128
+
+static const WindowTemplates sSentryWindows = {
+    .id = {
+        [WIN_PANELS] = {
+            .type = WINDOW_TYPE_ONLY_TEXT,
+            .pos = { 0, 8 },
+            .width = 30,
+            .height = 8,
+            .totalHeight = 8,
+        },
+        [WIN_BOX] = {
+            .type = WINDOW_TYPE_ONLY_TEXT,
+            .pos = { 0, 16 },
+            .width = 30,
+            .height = 4,
+            .totalHeight = 4,
+        },
+        [2] = WIN_TEMPLATE_DUMMY,
+        [3] = WIN_TEMPLATE_DUMMY,
+    },
+};
+
+struct SentryState
+{
+    u8 choice[4];      /* visitor indices on the panels */
+    u8 answer;         /* the right panel */
+    u8 cursor;
+    u8 round;
+    u8 lives;
+    u8 wrong[4];       /* panels already tried this round */
+    bool8 allRight;
+    bool8 showFoot, showFaces, showSprites;
+    u8 mark;           /* 0 none, 1 check, 2 cross, 3 arrow */
+    u8 markPanel;
+    bool8 chosen;      /* the blue brackets */
+    s32 timer;         /* frames left */
+    s32 score;
+    u16 used[(SENTRY_VISITORS + 15) / 16];
+};
+
+EWRAM_DATA struct SentryState gSkySentry = {0};
+#define sSentry gSkySentry
+
+/* ---------------------------------------------------------------- drawing */
+
+static void SetObjPal(s32 pal, const u16 *src)
+{
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        u16 c = src[i];
+        RGB_Struct rgb = { (c & 0x1F) << 3, ((c >> 5) & 0x1F) << 3, ((c >> 10) & 0x1F) << 3, 0 };
+
+        /* the OBJ half of the palette buffer RunFullscreenArtFrame transfers */
+        SetBGPaletteBufferColorRGB(256 + pal * 16 + i, &rgb, 31, NULL);
+    }
+}
+
+static void Obj(u16 tile, s32 shape, s32 size, s32 x, s32 y, s32 pal, s32 prio)
+{
+    SpriteOAM sprite;
+
+    sprite.attrib1 = 0;
+    sprite.attrib2 = 0;
+    sprite.attrib3 = 0;
+    sprite.unk6 = 0;
+    SpriteSetShape(&sprite, shape);
+    SpriteSetSize(&sprite, size);
+    SpriteSetPalNum(&sprite, pal);
+    SpriteSetPriority(&sprite, prio);
+    SpriteSetTileNum(&sprite, tile);
+    SpriteSetX(&sprite, x & 0x1FF);
+    SpriteSetY(&sprite, y & 0xFF);
+    AddSprite(&sprite, 0, NULL, NULL);
+}
+
+static void PanelXY(s32 i, s32 *x, s32 *y)
+{
+    *x = (i & 1) * 120;
+    *y = PANEL_Y + (i >> 1) * 32;
+}
+
+static void DrawNumber(s32 value, s32 rightX, s32 y)
+{
+    s32 x = rightX - 8;
+
+    Obj(TILE_UI + SENTRY_UI_DIGIT11, 2, 0, x, y, PAL_UI, 0);   /* 'P' */
+    do {
+        x -= 8;
+        Obj(TILE_UI + SENTRY_UI_DIGIT0 + (value % 10) * 2, 2, 0, x, y, PAL_UI, 0);
+        value /= 10;
+    } while (value != 0);
+}
+
+static void DrawSprites(void)
+{
+    struct SentryState *s = &sSentry;
+    s32 i, x, y;
+
+    /* the round "n/6" (top left), the score (top right), the lives under it */
+    Obj(TILE_UI + SENTRY_UI_DIGIT0 + ((s->round + 1) % 10) * 2, 2, 0, 6, 2, PAL_UI, 0);
+    Obj(TILE_UI + SENTRY_UI_DIGIT10, 2, 0, 14, 2, PAL_UI, 0);
+    Obj(TILE_UI + SENTRY_UI_DIGIT0 + ROUNDS * 2, 2, 0, 22, 2, PAL_UI, 0);
+    DrawNumber(s->score, 236, 2);
+    for (i = 0; i < s->lives; i++)
+        Obj(TILE_UI + SENTRY_UI_LIFE, 0, 1, 220 - i * 16, 20, PAL_UI, 0);
+    /* the timer: the clock, then the segments, going red from the right */
+    Obj(TILE_UI + SENTRY_UI_CLOCK, 0, 1, 26, 49, PAL_UI, 0);
+    for (i = 0; i < SEGMENTS; i++) {
+        bool8 red = i >= (s->timer * SEGMENTS + ROUND_FRAMES - 1) / ROUND_FRAMES;
+        Obj(TILE_UI + (red ? SENTRY_UI_SEG_RED : SENTRY_UI_SEG_YELLOW), 0, 1, 44 + i * 10, 49, PAL_UI, 1);
+    }
+    if (s->showFoot)
+        Obj(TILE_FOOT, 0, 3, 88, 0, PAL_FOOT, 2);
+    for (i = 0; i < 4; i++) {
+        PanelXY(i, &x, &y);
+        if (s->showFaces)
+            Obj(TILE_FACE + i * 16, 0, 2, x + 3, y + 1, PAL_FACE + i, 2);
+        if (s->showSprites)
+            Obj(TILE_SPRITE + i * 16, 0, 2, x + 33, y + 1, PAL_SPRITE + i, 2);
+    }
+    /* the cursor: EoS's brackets at the panel's corners (yellow, blue once chosen) */
+    PanelXY(s->cursor, &x, &y);
+    if (s->timer > 0 || s->chosen) {
+        u16 tl = s->chosen ? SENTRY_UI_BLUE_TL : SENTRY_UI_YELLOW_TL;
+        u16 br = s->chosen ? SENTRY_UI_BLUE_BR : SENTRY_UI_YELLOW_BR;
+
+        Obj(TILE_UI + tl, 0, 1, x, y, PAL_UI, 0);
+        Obj(TILE_UI + br, 0, 1, x + 104, y + 16, PAL_UI, 0);
+    }
+    if (s->mark != 0) {
+        PanelXY(s->markPanel, &x, &y);
+        if (s->mark == 1)
+            Obj(TILE_UI + SENTRY_UI_CHECK, 0, 2, x + 30, y, PAL_UI, 0);
+        else if (s->mark == 2)
+            Obj(TILE_UI + SENTRY_UI_CROSS, 0, 2, x + 30, y, PAL_UI, 0);
+        else
+            Obj(TILE_UI + SENTRY_UI_ARROW, 0, 1, x + 26, y + 12, PAL_UI, 0);
+    }
+}
+
+static void Frame(void)
+{
+    DrawSprites();
+    RunFullscreenArtFrame();
+}
+
+static void Frames(s32 n)
+{
+    while (n-- > 0)
+        Frame();
+}
+
+static void BoxText(const u8 *str)
+{
+    CallPrepareTextbox_8008C54(WIN_BOX);
+    sub_80073B8(WIN_BOX);
+    if (str != NULL)
+        PrintFormattedStringOnWindow(6, 4, str, WIN_BOX, 0);
+    sub_80073E0(WIN_BOX);
+}
+
+/* A line in the message box: `wait` frames (A skips after 20), or until A. */
+static void SayOne(const u8 *str, s32 wait)
+{
+    s32 f;
+
+    BoxText(str);
+    for (f = 0; wait == 0 || f < wait; f++) {
+        Frame();
+        if (f >= 20 && (gRealInputs.pressed & A_BUTTON))
+            break;
+    }
+}
+
+/* EoS's lines: their pages, one after the other */
+static void Say(const u8 *const *pages, s32 wait)
+{
+    for (; *pages != NULL; pages++)
+        SayOne(*pages, wait);
+}
+
+static void SpeciesName(u8 *dst, s32 visitor)
+{
+    CopyMonsterNameToBuffer(dst, sSentryVisitors[visitor].species);
+}
+
+static void PrintPanels(void)
+{
+    s32 i, x, y;
+    u8 name[64];
+
+    CallPrepareTextbox_8008C54(WIN_PANELS);
+    sub_80073B8(WIN_PANELS);
+    for (i = 0; i < 4; i++) {
+        PanelXY(i, &x, &y);
+        SpeciesName(name, sSentry.choice[i]);
+        PrintStringOnWindow(x + 64, y - PANEL_Y + 11, name, WIN_PANELS, 0);
+    }
+    sub_80073E0(WIN_PANELS);
+}
+
+/* ---------------------------------------------------------------- the rounds */
+
+static bool8 IsGrovyle(s32 v)
+{
+    return sSentryVisitors[v].species == MONSTER_GROVYLE;
+}
+
+static s32 PickVisitor(bool8 fresh)
+{
+    s32 v;
+
+    do {
+        v = RandInt(SENTRY_VISITORS);
+    } while (IsGrovyle(v) || (fresh && (sSentry.used[v >> 4] & (1 << (v & 15)))));
+    return v;
+}
+
+static void LoadRound(void)
+{
+    struct SentryState *s = &sSentry;
+    s32 i, j, v = PickVisitor(TRUE);
+
+    s->used[v >> 4] |= 1 << (v & 15);
+    s->answer = RandInt(4);
+    for (i = 0; i < 4; i++) {
+        if (i == s->answer) {
+            s->choice[i] = v;
+            continue;
+        }
+        while (TRUE) {
+            s32 d = PickVisitor(FALSE);
+            bool8 dup = (d == v);
+
+            for (j = 0; j < i; j++)
+                if (s->choice[j] == d)
+                    dup = TRUE;
+            if (!dup) {
+                s->choice[i] = d;
+                break;
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        CpuCopy(OBJ_VRAM0 + (TILE_FACE + i * 16) * 32, sFaces + s->choice[i] * 512, 512);
+        CpuCopy(OBJ_VRAM0 + (TILE_SPRITE + i * 16) * 32, sSprites + s->choice[i] * 512, 512);
+        SetObjPal(PAL_FACE + i, sFacePals + s->choice[i] * 16);
+        SetObjPal(PAL_SPRITE + i, sSpritePals + s->choice[i] * 16);
+        s->wrong[i] = FALSE;
+    }
+    CpuCopy(OBJ_VRAM0 + TILE_FOOT * 32, sFootprints + v * 2048, 2048);
+    s->cursor = 0;
+    s->chosen = FALSE;
+    s->mark = 0;
+    s->showFoot = s->showFaces = s->showSprites = FALSE;
+    s->timer = ROUND_FRAMES;
+}
+
+/* EoS's [kind:]: the visitor's name in place of each %s */
+static void Format1(const u8 *const *fmts, s32 visitor)
+{
+    static EWRAM_DATA u8 sFmt[300] = {0};
+    u8 name[64];
+    const u8 *src = fmts[0];
+    s32 n = 0, k;
+
+    SpeciesName(name, visitor);
+    while (*src != '\0' && n < (s32)sizeof(sFmt) - 64) {
+        if (src[0] == '%' && src[1] == 's') {
+            for (k = 0; name[k] != '\0'; k++)
+                sFmt[n++] = name[k];
+            src += 2;
+        }
+        else {
+            sFmt[n++] = *src++;
+        }
+    }
+    sFmt[n] = '\0';
+    SayOne(sFmt, 60);
+}
+
+static void PlayRound(void)
+{
+    struct SentryState *s = &sSentry;
+    s32 elapsed;
+    bool8 done = FALSE;
+
+    LoadRound();
+    PrintPanels();
+    Say(sHereComes, 0);
+    s->showFoot = TRUE;
+    Say(sWhose, 60);
+    BoxText(NULL);
+    for (elapsed = 0; !done; elapsed++) {
+        u16 pressed = gRealInputs.pressed;
+
+        if (elapsed == FACES_AT)
+            s->showFaces = TRUE;
+        if (elapsed == SPRITES_AT)
+            s->showSprites = TRUE;
+        if (elapsed == HINT0_AT)
+            BoxText(sSentryVisitors[s->choice[s->answer]].hint0);
+        if (elapsed == HINT1_AT)
+            BoxText(sSentryVisitors[s->choice[s->answer]].hint1);
+        if (pressed & DPAD_LEFT)
+            s->cursor &= ~1;
+        if (pressed & DPAD_RIGHT)
+            s->cursor |= 1;
+        if (pressed & DPAD_UP)
+            s->cursor &= ~2;
+        if (pressed & DPAD_DOWN)
+            s->cursor |= 2;
+        if (pressed & (DPAD_LEFT | DPAD_RIGHT | DPAD_UP | DPAD_DOWN))
+            PlayMenuSoundEffect(MENU_SFX_NAVIGATE);
+        if ((pressed & A_BUTTON) && !s->wrong[s->cursor]) {
+            s32 pick = s->cursor;
+
+            PlayMenuSoundEffect(MENU_SFX_ACCEPT);
+            s->chosen = TRUE;
+            Format1(sFootprintIs, s->choice[pick]);
+            if (pick == s->answer) {
+                Say(sComeIn, 30);
+                s->mark = 1;
+                s->markPanel = pick;
+                Say(sRight, 75);
+                s->score += POINTS_MAX - elapsed > 0 ? POINTS_MAX - elapsed : 0;
+                done = TRUE;
+            }
+            else {
+                s->mark = 2;
+                s->markPanel = pick;
+                s->wrong[pick] = TRUE;
+                s->allRight = FALSE;
+                if (s->lives == 0) {
+                    /* EoS: "Huh?! Looks wrong to me!", the right answer */
+                    s->mark = 3;
+                    s->markPanel = s->answer;
+                    Format1(sCorrectIs, s->choice[s->answer]);
+                    done = TRUE;
+                }
+                else {
+                    s->lives--;
+                    Say(sTryAgain, 0);
+                    s->mark = 0;
+                    s->chosen = FALSE;
+                    BoxText(NULL);
+                }
+            }
+            continue;
+        }
+        if (--s->timer <= 0) {
+            s->timer = 0;
+            s->allRight = FALSE;
+            Say(sOutOfTime, 75);
+            s->mark = 3;
+            s->markPanel = s->answer;
+            Format1(sCorrectIs, s->choice[s->answer]);
+            done = TRUE;
+            continue;
+        }
+        Frame();
+    }
+    s->showFoot = FALSE;
+    s->mark = 0;
+    s->chosen = FALSE;
+    s->showFaces = s->showSprites = FALSE;
+    s->timer = ROUND_FRAMES;
+    Frames(20);
+}
+
+static void Fade(bool8 in)
+{
+    s32 b, f;
+
+    for (b = 0; b <= 32; b += 2) {
+        SetFullscreenArtBrightness((const RGB_Struct *)sBackdropPal, in ? b : 32 - b);
+        for (f = 0; f < 2; f++) {
+            if (in ? b == 32 : FALSE)
+                Frame();
+            else
+                RunFullscreenArtFrame();
+        }
+    }
+}
+
+s32 SkySentryDuty_Play_Async(s32 mode)
+{
+    struct SentryState *s = &sSentry;
+    u32 savedLayers = (REG_DISPCNT >> 8) & 0x1F;
+    s32 result, i;
+
+    (void)mode;
+    for (i = 0; i < (s32)ARRAY_COUNT(s->used); i++)
+        s->used[i] = 0;
+    s->round = 0;
+    s->lives = LIVES;
+    s->score = 0;
+    s->allRight = TRUE;
+    s->timer = ROUND_FRAMES;
+    s->cursor = 0;
+    s->chosen = FALSE;
+    s->mark = 0;
+    s->showFoot = s->showFaces = s->showSprites = FALSE;
+
+    LoadFullscreenArt(sBackdropGfx);
+    SetFullscreenArtBrightness((const RGB_Struct *)sBackdropPal, 0);
+    ShowWindows(&sSentryWindows, TRUE, TRUE);
+    CpuCopy(OBJ_VRAM0 + TILE_UI * 32, sUi, sizeof(sUi) < 96 * 32 ? sizeof(sUi) : 96 * 32);
+    SetObjPal(PAL_UI, sUiPal);
+    {
+        static const u16 sFootPal[16] = { 0, 0 };   /* EoS's footprints are black */
+        SetObjPal(PAL_FOOT, sFootPal);
+    }
+    REG_DISPCNT |= DISPCNT_OBJ_ON;
+    FadeInNewBGM_(MUS_SKY_THE_GATEKEEPERS, 30);
+    Fade(TRUE);
+    Say(sInstructions, 0);
+    for (s->round = 0; s->round < ROUNDS; s->round++)
+        PlayRound();
+    if (s->allRight)
+        s->score += PERFECT_BONUS;
+    s->round = ROUNDS - 1;
+    Say(sKeepWaiting, 0);
+    Say(sThatllDo, 0);
+    FadeOutBGM_(30);
+    BoxText(NULL);
+    Fade(FALSE);
+
+    if (s->allRight)
+        result = 3;
+    else if (s->score > 7000)
+        result = 2;
+    else if (s->score > 4000)
+        result = 1;
+    else
+        result = 0;
+
+    UnloadFullscreenArt();
+    SetBGOBJEnableFlags(~savedLayers & 0x1F);
+    return result;
+}
+
+#endif /* SKY_STORY */

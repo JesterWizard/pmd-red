@@ -75,10 +75,10 @@ song seq_071,  0,  0
 song seq_072,  0,  0
 song seq_073,  0,  0
 song seq_074,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
+song seq_075,  0,  0
+song seq_076,  0,  0
+song seq_077,  0,  0
+song seq_078,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0

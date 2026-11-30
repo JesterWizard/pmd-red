@@ -71,6 +71,11 @@
 
 #define FAKE_FILENAME "../ground/ground_script.c"
 
+#ifdef SKY_STORY
+/* SKY_SHOW_MAP FALSE is in effect (cleared by SKY_SHOW_MAP TRUE or SELECT_MAP) */
+static EWRAM_DATA bool8 sSkyMapHidden = FALSE;
+#endif
+
 static EWRAM_DATA s16 gCurrentMap = 0;
 static EWRAM_DATA s16 gUnknown_2039A32 = 0; // See enum "GroundMapID"
 static EWRAM_DATA s16 gUnknown_2039A34 = 0; // See enum "GroundMapID"
@@ -1657,6 +1662,15 @@ static s32 ExecuteScriptCommand(Action *action)
                         Log(1,"    ground select %3d %3d[%s]", gCurrentMap, gUnknown_2039A32, gGroundMapConversionTable[gCurrentMap].text);
                 }
 
+#ifdef SKY_STORY
+                /* A map hidden by SKY_SHOW_MAP FALSE (EoS's black level, the
+                 * visions) shows again when a scene selects a map: a script that
+                 * ends on the black level leaves it hidden only until then. */
+                if (sSkyMapHidden) {
+                    sSkyMapHidden = FALSE;
+                    SetBGOBJEnableFlags(0);
+                }
+#endif
                 SetScriptVarValue(NULL,GROUND_MAP,gCurrentMap);
                 SetScriptVarValue(NULL,GROUND_PLACE,gGroundMapConversionTable[gCurrentMap].groundPlaceId);
                 GroundSprite_Reset(gUnknown_2039A32);
@@ -4269,6 +4283,7 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
         case 0x64:
             /* BG0/BG1 (windows) stay; BG2/BG3 (map) and OBJ (sprites) toggle. */
             SetBGOBJEnableFlags(r2 ? 0 : 0x1C);
+            sSkyMapHidden = !r2;
             return 0;
         case 0x65:
             SkyCamera_MoveBy(0, (s16)r2, r3);
@@ -4351,6 +4366,10 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
             /* SKY_ACTOR_EFFECT: only from a ground live's own script */
             if (action->callbacks != NULL && action->callbacks->maybeId == 1)
                 SkyActorEffect_Set(action->callbacks->getIndex(action->parentObject), (s16)r2, r3);
+            return 0;
+        case 0x7E:
+            /* SKY_SENTRY_DUTY(mode): EoS QUIZ01 */
+            SetScriptVarValue(NULL, EVENT_LOCAL, SkySentryDuty_Play_Async((s32)r2));
             return 0;
 #endif
         case 0x4B: {

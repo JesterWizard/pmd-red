@@ -292,6 +292,13 @@ enum GroundMapID
     MAP_SKY_GUILD_CREW_HALL,  /* EoS G01P08A: the crew quarters' corridor (from your EoS ROM at build time) */
     MAP_SKY_GUILD_SUNFLORA_ROOM,  /* EoS G01P09A: Sunflora's room (from your EoS ROM at build time) */
     MAP_SKY_GUILD_BIDOOF_ROOM,  /* EoS G01P10A: Bidoof's room (from your EoS ROM at build time) */
+    /* chapter 4 (documentation/Features/SkyChapter4.md) */
+    MAP_SKY_GUILD_CROSS_SECTION,  /* EoS V04P01A: the guild and the sentry tunnel, cut away (from your EoS ROM at build time) */
+    MAP_SKY_GUILD_B2F_CH4,
+    MAP_SKY_GUILD_DUSK_CH4,
+    MAP_SKY_GUILD_MESS_HALL_CH4,
+    MAP_SKY_GUILD_CREW_ROOM_CH4,
+    MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH4,
 #endif
     MAP_COUNT,
 };

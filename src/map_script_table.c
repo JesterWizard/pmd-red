@@ -876,5 +876,13 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_GUILD_CREW_HALL] = &gGroundScript_gs181,
     [MAP_SKY_GUILD_SUNFLORA_ROOM] = &gGroundScript_gs181,
     [MAP_SKY_GUILD_BIDOOF_ROOM] = &gGroundScript_gs181,
+    /* chapter 4: one station file, gs182 (Red's Mt. Steel entrance slot;
+     * documentation/Features/SkyChapter4.md) */
+    [MAP_SKY_GUILD_CROSS_SECTION] = &gGroundScript_gs182,
+    [MAP_SKY_GUILD_B2F_CH4] = &gGroundScript_gs182,
+    [MAP_SKY_GUILD_DUSK_CH4] = &gGroundScript_gs182,
+    [MAP_SKY_GUILD_MESS_HALL_CH4] = &gGroundScript_gs182,
+    [MAP_SKY_GUILD_CREW_ROOM_CH4] = &gGroundScript_gs182,
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH4] = &gGroundScript_gs182,
 #endif
 };

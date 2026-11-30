@@ -254,8 +254,8 @@ song sky_se_1915,  5,  5    @ 549: SE_NUM_EVENT_MAIN03_JUPUTORU_02
 song sky_se_1918,  5,  5    @ 550: SE_NUM_EVENT_MAIN03_THUNDER_01
 song sky_se_2210,  5,  5    @ 551: SE_NUM_DUN_MOTION_HUNGRY
 song sky_se_2306,  5,  5    @ 552: SE_NUM_EVENT_SIGN_NOTICE_03
-song empty_song,  0,  0
-song empty_song,  0,  0
+song sky_se_1916,  0,  0    @ 553: SE_NUM_EVENT_MAIN04_DIGDA
+song sky_se_1f08,  0,  0    @ 554: SE_NUM_EVENT_SUB01_CLAP_L
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0
