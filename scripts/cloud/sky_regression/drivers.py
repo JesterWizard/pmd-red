@@ -923,3 +923,31 @@ def debug_scenes(run):
         yield from ch3_story(d, lambda f: False, free_frames=30)
     d.post("scenes_done")
     yield from d.idle(30)
+
+
+def ch4(run):
+    """Chapter 4 from its start (DEBUG_BOOT_EVENT=SKY_CH4_START, scenario (5, 0)):
+    the card, the morning and its save; reset and Continue (the crew room); out
+    of the crew room: EVENT_M04_01 (Loudred, the gate's flashback, the tunnel,
+    the sentry post), the sentry-duty mini-game (A every 60 frames: some
+    answers right, some wrong, some out of time), Chatot's results, the night,
+    the next morning (5, 5) in the crew room. Posts "ch4_first_map",
+    "ch4_morning_free", "ch4_morning_continued", "ch4_sentry_start",
+    "ch4_day5_free"; "ch3_stuck" when a stretch runs out of frames."""
+    d = D(run)
+    game = run.game
+    not_free = lambda f: not game.ground_free(f)  # noqa: E731
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    d.post("ch4_first_map")
+    yield from ch3_story(d, lambda f: False, free_frames=30)
+    d.post("ch4_morning_free")
+    yield from d.idle(30)
+    yield from d.reset_and_continue("ch4_morning_continued", lambda f: game.ground_free(f))
+    yield from d.idle(20)
+    # the crew room's exit at (5, 0): EVENT_M04_01
+    yield from ch3_walk(d, "LEFT", 400, not_free)
+    d.post("ch4_sentry_start")
+    f = yield from ch3_story(d, lambda f: game.scenario(f) == (5, 5) and game.ground_free(f),
+                             free_frames=None, limit=40000)
+    d.post("ch4_day5_free")
+    yield from d.idle(60)

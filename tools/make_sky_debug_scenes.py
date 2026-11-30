@@ -35,11 +35,13 @@ ROOT = Path(__file__).resolve().parent.parent
 EVENT_DATA = "src/data/ground/ground_event_data.h"
 CH2 = "src/data/ground/sky/sky_ch2_events.h"
 CH3 = "src/data/ground/sky/sky_ch3_events.h"
+CH4 = "src/data/ground/sky/sky_ch4_events.h"
 SCENES = {
     "d01p01": "events/sky/scenes/sky_d01p01_scenes.scene",   # gs178, chapter 1
     "d01p02": "events/sky/scenes/sky_d01p02_scenes.scene",   # gs179, Beach Cave's pit
     "d02p01": "events/sky/scenes/sky_d02p01_scenes.scene",   # gs180, chapter 2
     "d02p02": "events/sky/scenes/sky_d02p02_scenes.scene",   # gs181, chapter 3
+    "d03p01": "events/sky/scenes/sky_d03p01_scenes.scene",   # gs182, chapter 4
 }
 # chapter 1's scene names (its scene file lists them in a header table)
 CH1_NAMES = {
@@ -60,6 +62,10 @@ NAMES = {
     "m03a1307": "the volcano's Time Gear", "m03a1308": "the flow of time", "m03a1309": "the storm again",
     "m03a1311": "awake again", "m03a1312": "the dream: the forest", "m03a1314": "Grovyle",
     "m03a0701": "That didn't end well...",
+    "m04a0101": "Loudred: sentry duty", "m02d0112": "the footprint, remembered",
+    "m04a0103": "the hole at the gate", "m04a0104": "the hole", "m04a0105": "the tunnel",
+    "m04a0106": "to the sentry post", "m04a0201": "the results", "m04a0301": "no dinner",
+    "m04a0302": "the night, hungry",
 }
 # scenes that start at another scenario than the one carried to them
 # ((list, group): scenario): the faint path's first night back (m02a0601-0603)
@@ -85,6 +91,8 @@ LISTS = [
     (3, "Mt. Bristle cleared", EVENT_DATA, "SKY_MT_BRISTLE_CLEARED", (4, 5), "d02p02", False),
     (3, "Drowzee beaten", EVENT_DATA, "SKY_MT_BRISTLE_PEAK_CLEARED", (4, 6), "d02p02", False),
     (3, "Fainted on Mt. Bristle", EVENT_DATA, "SKY_MT_BRISTLE_FAINTED", (4, 5), "d02p02", False),
+    (4, "The card", CH4, "SKY_CH4_MORNING", (5, 0), "d03p01", True),
+    (4, "Sentry duty", CH4, "SKY_CH4_SENTRY", (5, 0), "d03p01", False),
 ]
 # the dungeons, by their debug events: (chapter, name, script id, before which list)
 DUNGEONS = [

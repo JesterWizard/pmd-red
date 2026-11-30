@@ -37,7 +37,10 @@ import exps as X  # noqa: E402
 OUT = ROOT / "events/sky/draft/ch3/free_roam.scene"
 
 # chapter 3's free-roam scenarios and the sets EoS's stations tell apart
-SCN = [(4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)]
+SCN = [(4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6),
+       # chapter 4 (SkyChapter4.md, "Free roam"): the days after chapter 3's dream (4, 7) and
+       # chapter 4's days from (5, 5); (5, 0) is the morning of chapter 4's card (the story)
+       (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)]
 
 # ---------------------------------------------------------------- the maps
 # links: entry number -> (hero x, y, facing), (partner x, y). Link 0 is where the
@@ -48,7 +51,12 @@ SCN = [(4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)]
 # always: (EoS actor, x, y, facing, talk source or None).
 # sets: scenario set -> dict(npcs=[as always], triggers=[(x, y, w, h, event)]).
 TOWN1, TOWN2, OPEN, FAIL, MORNING = "town1", "town2", "open", "fail", "morning"
-SET_OF = {(4, 0): MORNING, (4, 1): TOWN1, (4, 2): TOWN2, (4, 3): OPEN, (4, 4): OPEN, (4, 5): FAIL, (4, 6): FAIL}
+AFTER, CH4 = "after", "ch4"
+SET_OF = {(4, 0): MORNING, (4, 1): TOWN1, (4, 2): TOWN2, (4, 3): OPEN, (4, 4): OPEN, (4, 5): FAIL, (4, 6): FAIL,
+          (4, 7): AFTER, (5, 0): None, (5, 5): CH4, (5, 6): CH4, (5, 7): CH4, (5, 8): CH4}
+# the station layer EoS shows in each of these sets: (station file, layer): um03's sector 8
+# from (4, 7), um04's sector 3 from (5, 5) (their um0300 / um0400)
+STATION_SETS = {AFTER: ("um03", 8), CH4: ("um04", 3)}
 
 MAPS = [
     dict(group=1, name="b2f", map="SKY_GUILD_B2F_CH3", level="G01P04A", bgm="SKY_WIGGLYTUFFS_GUILD",
@@ -510,6 +518,7 @@ def build(rom) -> str:
             out += [f"objects g{g}_s1_objs"] + objs + ["end", ""]
             s1 += f" objects=g{g}_s1_objs"
         # scenario sets: sectors 2..
+        add_station_sets(rom, m)
         setsec = {}
         for k, (setname, spec) in enumerate(m.get("sets", {}).items()):
             sec = 2 + k
@@ -575,7 +584,7 @@ def build(rom) -> str:
         if setsec:
             for sc in SCN:
                 s = SET_OF[sc]
-                if s in setsec:
+                if s is not None and s in setsec:
                     st.append(f"    JUMPIF_SCENE_EQ SCENARIO_MAIN {sc[0]} {sc[1]} {10 + setsec[s]}   # {s}")
             st.append("    JUMP_LABEL 1")
             for s, sec in setsec.items():
@@ -615,6 +624,41 @@ def build(rom) -> str:
     if talk.todo:
         print("TODO in talk scripts:\n  " + "\n  ".join(talk.todo), file=sys.stderr)
     return "\n".join(out) + "\n"
+
+
+FACING = {"Down": "SOUTH", "DownRight": "SOUTHEAST", "Right": "EAST", "UpRight": "NORTHEAST", "Up": "NORTH",
+          "UpLeft": "NORTHWEST", "Left": "WEST", "DownLeft": "SOUTHWEST"}
+# EoS ground y is the actor's feet: the free roam's rows put them 0.5 tile up (as the um03 sets above)
+STATION_Y = -0.5
+
+
+def add_station_sets(rom, m):
+    """The NPCs of EoS's um03 sector 8 / um04 sector 3 on this map (their talk scripts: the
+    station file's numbered scripts), as the sets AFTER / CH4."""
+    from skytemple_files.common.types.file_types import FileType
+    sets = m.setdefault("sets", {})
+    for setname, (sfile, layer) in STATION_SETS.items():
+        if setname in sets:
+            continue
+        try:
+            raw = rom.rom.getFileByName(f"SCRIPT/{m['level']}/{sfile}.sss")
+        except Exception:
+            continue
+        ssa = FileType.SSA.deserialize(raw, rom.cfg.script_data)
+        if layer >= len(ssa.layer_list):
+            continue
+        npcs = []
+        for a in ssa.layer_list[layer].actors:
+            nm = a.actor.name
+            if not nm.startswith("NPC_"):
+                continue
+            x = a.pos.x_relative + a.pos.x_offset / 2
+            y = a.pos.y_relative + a.pos.y_offset / 2 + STATION_Y
+            f = FACING.get(a.pos.direction.name if a.pos.direction else "Down", "SOUTH")
+            src = (m["level"], f"{sfile}{a.script_id:02d}") if a.script_id > 0 else None
+            npcs.append((nm, x, y, f, src))
+        if npcs:
+            sets[setname] = dict(npcs=npcs)
 
 
 def actor_row(talk, out, g, tag, eos, x, y, facing, src):

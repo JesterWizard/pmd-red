@@ -105,6 +105,12 @@ ACTORS = {
     "NPC_POCHIENA_B": ("POOCHYENA_B", "SKY_LIVES_POOCHYENA"),
     "NPC_POCHIENA_C": ("POOCHYENA_C", "SKY_LIVES_POOCHYENA"),
     "NPC_PATCHIIRU": ("SPINDA", "SKY_LIVES_SPINDA"),
+    # chapter 4's townsfolk (um04 stations; SkyChapter4.md, "Free roam")
+    "NPC_MANYUURA": ("WEAVILE", "SKY_LIVES_WEAVILE"),
+    "NPC_AABOKKU": ("ARBOK", "SKY_LIVES_ARBOK"),
+    "NPC_DORAPION": ("DRAPION", "SKY_LIVES_DRAPION"),
+    "NPC_SOONANO": ("WYNAUT", "SKY_LIVES_WYNAUT"),
+    "NPC_SOONANSU": ("WOBBUFFET", "SKY_LIVES_WOBBUFFET"),
 }
 
 # EoS object (SSA object name) -> object kind
@@ -218,7 +224,9 @@ SHOP_MENUS = {"MENU_KECLEON_SHOP": "SPECIAL_TEXT_GREEN_KECLEON_SHOP",
 # (src/data/ground/sky/sky_ch3_events.h, names in include/sky_story.h)
 CH3_EVENTS = {"CORO_EVENT_M03_01B": "SKY_CH3_TOWN_EVENT", "CORO_EVENT_M03_02": "SKY_CH3_DETOUR_EVENT",
               "CORO_EVENT_M03_03": "SKY_CH3_KECLEON_EVENT", "CORO_EVENT_M03_04": "SKY_CH3_VISION_EVENT",
-              "CORO_EVENT_M03_05_06": "SKY_CH3_OUTLAW_EVENT"}
+              "CORO_EVENT_M03_05_06": "SKY_CH3_OUTLAW_EVENT",
+              # chapter 4: Loudred's "Will you go on sentry duty?" (sky_ch4_events.h)
+              "CORO_HA_MIHARIBAN": "SKY_SENTRY_DUTY_EVENT"}
 # chapter 3 scenes that go on from free roam with the hero and partner where the player
 # left them, which their SSA does not place: where they stand (layer, SSA actor)
 INJECT_CH3 = {
@@ -1184,6 +1192,10 @@ class Translator:
             self.translated += 1
         elif m == "MENU_SAVE_MENU":
             rows.append("SKY_SAVE_GAME   # EoS message_Menu(MENU_SAVE_MENU)")
+            self.translated += 1
+        elif m == "MENU_GUILD_MINI_GAME_SCOREBOARD":
+            # Loudred's "Check High Score": the GBA keeps no sentry-duty score table
+            rows.append(f"# eos: {s.src.rstrip(' {}')} (the high scores: not kept on the GBA)")
             self.translated += 1
         elif m == "MENU_GUILD_F_A_Q_BOARD":
             # the guild's notice board: EoS lets the player pick a question; the GBA reads them in order

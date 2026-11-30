@@ -36,18 +36,21 @@ is never committed). The choreography and text follow the EoS scene scripts
 ![Chapter 1 in the GBA engine](images/sky_demake.png)
 
 It is the default story of the modern build on this branch (`STORY=sky`).
-The game is a demo of chapters 1 to 3: after chapter 1's beach epilogue
+The game is a demo of chapters 1 to 4: after chapter 1's beach epilogue
 ("And so...") it asks whether to save and goes on with chapter 2, "The New
 Guild Recruits" (Wigglytuff's Guild, the team's name, Drenched Bluff:
 [SkyChapter2.md](SkyChapter2.md#what-plays)); after chapter 2's good night
 chapter 3, "The Scream", starts with its card and the morning's save
 (Treasure Town, the visions, Mt. Bristle and Drowzee, the dream:
-[SkyChapter3.md](SkyChapter3.md#what-plays)). After chapter 3's last scene
-(m03a1314) it asks whether to save, shows "The demo ends here. Look forward
-to updates!" and returns to the title screen. Continuing a finished save
-shows the same ending again; a save made earlier (chapter 1's end, chapter
-2's good night, the morning after fainting in Drenched Bluff, chapter 3's
-mornings and the crew room's bed) goes on from there (`s_script_SKY_DEMO_END` in
+[SkyChapter3.md](SkyChapter3.md#what-plays)); after chapter 3's dream come
+EoS's days of jobs, then chapter 4, "The Gatekeepers" (sentry duty and its
+footprint mini-game: [SkyChapter4.md](SkyChapter4.md#what-plays)). Where EoS's
+chapter 5 begins (scenario (6, 0)) it asks whether to save, shows "The demo
+ends here. Look forward to updates!" and returns to the title screen.
+Continuing a finished save shows the same ending again; a save made earlier
+(chapter 1's end, chapter 2's good night, the morning after fainting in
+Drenched Bluff, chapters 3's and 4's mornings and the crew room's bed) goes
+on from there (`s_script_SKY_DEMO_END` in
 [`src/data/ground/sky/sky_ch2_events.h`](../../src/data/ground/sky/sky_ch2_events.h),
 `SKY_SAVE_GAME` / `SKY_DEMO_TO_TITLE` in [`src/sky_story.c`](../../src/sky_story.c),
 the Continue check in [`src/ground_main.c`](../../src/ground_main.c)).
