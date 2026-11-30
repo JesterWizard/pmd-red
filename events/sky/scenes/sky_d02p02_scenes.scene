@@ -575,8 +575,8 @@ actors g1_s4_lives
 end
 
 actors g1_s10_lives
-    actor kind=0 facing=WEST x=60 y=31.5 script=ch3_hero   # entry 0
-    actor kind=4 facing=WEST x=60 y=34.5 script=ch3_partner
+    actor kind=0 facing=WEST x=60.5 y=31.5 script=ch3_hero   # entry 0: where the address leaves them (measured)
+    actor kind=4 facing=WEST x=60.5 y=34 script=ch3_partner
 end
 
 actors g1_s11_lives
@@ -5112,10 +5112,10 @@ script g27_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
     SELECT_MAP SKY_TREASURE_TOWN_SQUARE
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
-    # eos: supervision_StationCommon(99); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=8 sector=1   # EoS supervision_StationCommon(99): enter.sse's layer 99, free roam's sector 1 (Duskull; Electivire and Chansey destroy themselves before scenario 8 / 12)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     # eos: supervision_LoadStation(LEVEL_T01P01A, 'UM03'): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
-    # eos: supervision_Station(10); (the map's own NPCs: none in a scene)
+    SELECT_LIVES group=8 sector=2   # EoS supervision_Station(10): UM03's layer 10, the townsfolk (free roam's sector 2)
     SKY_CAMERA_SET x=408 y=136   # EoS camera_SetMyself<performer 0>
     WAIT 1
     FADE_IN wait=FALSE frames=30
@@ -5238,10 +5238,10 @@ script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
     SELECT_MAP SKY_TREASURE_TOWN_WEST
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
-    # eos: supervision_StationCommon(99); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=9 sector=1   # EoS supervision_StationCommon(99): enter.sse's layer 99, free roam's sector 1 (Kangaskhan, the Kecleon brothers; Xatu destroys itself before scenario 12)
     # eos: supervision_Acting(0); (only the camera's performer)
     # eos: supervision_LoadStation(LEVEL_T01P02A, 'UM03'): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
-    # eos: supervision_Station(10); (the map's own NPCs: none in a scene)
+    SELECT_LIVES group=9 sector=2   # EoS supervision_Station(10): UM03's layer 10, the townsfolk (free roam's sector 2)
     SKY_CAMERA_SET x=312 y=88   # EoS camera_SetMyself<performer 0>
     WAIT 1
     SKY_CAMERA_MOVE dy=4 speed=384   # EoS MovePositionMark<performer 0>(1.5, Position<'m0', 42, 20.5>);
@@ -5280,10 +5280,10 @@ script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
     SELECT_MAP SKY_TREASURE_TOWN_SQUARE
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
-    # eos: supervision_StationCommon(99); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=8 sector=1   # EoS supervision_StationCommon(99): enter.sse's layer 99, free roam's sector 1 (Duskull; Electivire and Chansey destroy themselves before scenario 8 / 12)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     # eos: supervision_LoadStation(LEVEL_T01P01A, 'UM03'): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
-    # eos: supervision_Station(10); (the map's own NPCs: none in a scene)
+    SELECT_LIVES group=8 sector=2   # EoS supervision_Station(10): UM03's layer 10, the townsfolk (free roam's sector 2)
     SKY_CAMERA_SET x=240 y=136   # EoS camera_SetMyself<performer 0>
     WAIT 1
     FADE_IN wait=TRUE frames=30
@@ -5512,11 +5512,11 @@ script g31_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     ALERT_CUE 72   # -> AZURILL
     AWAIT_CUE 73   # <- AZURILL done
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=AZURILL emotion=NORMAL
-    MSG_NPC who=AZURILL text=" Hello. May I buy an Apple?"
+    MSG_NPC who=AZURILL text=" Hello. May I buy an {COLOR PINK}Apple{RESET}?"
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
     MSG_NPC who=KECLEON text=" Oh, most certainly!"
     TEXTBOX_CLEAR
-    MSG_INSTANT text="{CENTER_ALIGN}Marill and Azurill bought\n{CENTER_ALIGN}an Apple at Kecleon Market."   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}Marill and Azurill bought\n{CENTER_ALIGN}an {COLOR PINK}Apple{RESET} at Kecleon Market."   # EoS message_Mail
     TEXTBOX_CLEAR
     AWAIT_CUE_COND 70 0   # -> MARILL (waits until it is ready)
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=MARILL emotion=JOYOUS
@@ -5569,7 +5569,7 @@ script g31_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     TEXTBOX_CLEAR
     ALERT_CUE 72   # -> AZURILL
     AWAIT_CUE 73   # <- AZURILL done
-    MSG_NPC who=AZURILL text=" There was an extra Apple!"
+    MSG_NPC who=AZURILL text=" There was an extra {COLOR PINK}Apple{RESET}!"
     TEXTBOX_CLEAR
     PORTRAIT place=KEEP who=MARILL emotion=NORMAL
     # eos: message_FacePositionOffset(-3, -1); (the face stays at its place on the GBA)
@@ -5634,7 +5634,7 @@ script g31_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     TEXTBOX_CLEAR
     ALERT_CUE 74   # -> PLAYER
     AWAIT_CUE 75   # <- PLAYER done
-    MSG_INSTANT text="{CENTER_ALIGN}{NAME_0} gave the Apple\n{CENTER_ALIGN}back to Azurill."   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}{NAME_0} gave the {COLOR PINK}Apple{RESET}\n{CENTER_ALIGN}back to Azurill."   # EoS message_Mail
     MSG_INSTANT text="\n{CENTER_ALIGN}But then suddenly..."   # EoS message_Mail
     TEXTBOX_CLEAR
     FANFARE_PLAY2 SE_SKY_DIZZY   # EoS se_Play(5133)
@@ -8848,14 +8848,14 @@ script g48_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_NPC who=CHATOT text=" Here's your share for the job.{WAIT_PRESS}\nIt's yours to keep! ♪"
     TEXTBOX_CLEAR
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}{NAME_0}'s team received\n{CENTER_ALIGN}the 3,000 Poké bounty that was on\n{CENTER_ALIGN}the head of the captured outlaw!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}{NAME_0}'s team received\n{CENTER_ALIGN}the {COLOR CYAN}3,000{RESET}{POKE} bounty that was on\n{CENTER_ALIGN}the head of the captured outlaw!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     MSG_INSTANT text="{CENTER_ALIGN}However..."   # EoS message_Mail
-    MSG_INSTANT text="{CENTER_ALIGN}Because 2,700 Poké of that\n{CENTER_ALIGN}is the guild's share..."   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}Because {COLOR CYAN}2,700{RESET}{POKE} of that\n{CENTER_ALIGN}is the guild's share..."   # EoS message_Mail
     MSG_INSTANT text="{CENTER_ALIGN}That portion was withheld..."   # EoS message_Mail
     MSG_INSTANT text="{CENTER_ALIGN}As a result,\n{CENTER_ALIGN}{NAME_0}'s team..."   # EoS message_Mail
-    MSG_INSTANT text="{CENTER_ALIGN}Received only the\n{CENTER_ALIGN}remaining 300 Poké!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}Received only the\n{CENTER_ALIGN}remaining {COLOR CYAN}300{RESET}{POKE}!"   # EoS message_Mail
     TEXTBOX_CLEAR
     UPDATE_VARINT CALC_ADD GOLD 300   # EoS $CARRY_GOLD += 300;
     BGM_STOP

@@ -61,7 +61,7 @@ STATION_SETS = {AFTER: ("um03", 8), CH4: ("um04", 3)}
 MAPS = [
     dict(group=1, name="b2f", map="SKY_GUILD_B2F_CH3", level="G01P04A", bgm="SKY_WIGGLYTUFFS_GUILD",
          what="the guild's B2F (EoS G01P04A, station UM03)",
-         links={0: ((60, 31.5, "WEST"), (60, 34.5)), 1: ((40.5, 24.5, "SOUTH"), (40.5, 21.5)),
+         links={0: ((60.5, 31.5, "WEST"), (60.5, 34)), 1: ((40.5, 24.5, "SOUTH"), (40.5, 21.5)),
                 2: ((73, 35.5, "WEST"), (77, 35.5)), 3: ((52.5, 27.5, "SOUTH"), (52.5, 24.5)),
                 4: ((8, 35.5, "EAST"), (4, 35.5))},
          exits=[(39, 11, 3, 2, "to SKY_GUILD_B1F_CH3 2"), (0, 31, 2, 7, "to SKY_GUILD_MESS_HALL_CH3 1"),

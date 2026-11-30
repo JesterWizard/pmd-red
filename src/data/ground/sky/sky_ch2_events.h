@@ -54,7 +54,10 @@ static const struct ScriptCommand s_script_SKY_CH2[] = {
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT, 9, 0), /* m02a0113: good night (the save) */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM, 10, 0),      /* m02a0201: "UP AND AT 'EM!" */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F, 11, 0),            /* m02a0202: the morning address */
-    /* EoS: CORO_EVENT_END_MAPIN; main_SetGround(G01P04A); ExecuteStationCommon(G01P04A, 1) */
+    /* EoS: CORO_EVENT_END_MAPIN (camera_MoveDefault(1.5): the camera glides back
+     * to the hero); main_SetGround(G01P04A) (the map on screen: kept, not
+     * reloaded); ExecuteStationCommon(G01P04A, 1) */
+    CAMERA_MOVE_TO_PLAYER(384),
     UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_GUILD_B2F),
     UPDATE_VARINT(CALC_SET, GROUND_GETOUT, MAP_SKY_GUILD_B2F),
     EXECUTE_MAP_VAR(GROUND_ENTER),

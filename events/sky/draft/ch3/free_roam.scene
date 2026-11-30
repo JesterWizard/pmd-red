@@ -734,8 +734,8 @@ actors g1_s6_lives
 end
 
 actors g1_s10_lives
-    actor kind=0 facing=WEST x=60 y=31.5 script=ch3_hero   # entry 0
-    actor kind=4 facing=WEST x=60 y=34.5 script=ch3_partner
+    actor kind=0 facing=WEST x=60.5 y=31.5 script=ch3_hero   # entry 0: where the address leaves them (measured)
+    actor kind=4 facing=WEST x=60.5 y=34 script=ch3_partner
 end
 
 actors g1_s11_lives

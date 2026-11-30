@@ -124,7 +124,7 @@ end
 
 script g0_loudred_talk   # EoS um0201, scenario (3, 1)
     DEBUGINFO line=126
-    SELECT_ANIMATION 2
+    SELECT_ANIMATION 4   # back to the idle loop after the talk (EoS UM stations idle)
     UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
     WAIT 1
     PORTRAIT place=LEFT_BOTTOM_2 who=LOUDRED emotion=NORMAL
@@ -134,7 +134,7 @@ end
 
 script g0_diglett_talk   # EoS um0202, scenario (3, 1)
     DEBUGINFO line=136
-    SELECT_ANIMATION 2
+    SELECT_ANIMATION 4   # back to the idle loop after the talk (EoS UM stations idle)
     UPDATE_NAME kind=ACTOR_SELF who=DIGLETT id=0x0
     WAIT 1
     PORTRAIT place=LEFT_BOTTOM_2 who=DIGLETT emotion=NORMAL
@@ -144,7 +144,7 @@ end
 
 script g0_stand   # UM02's actors stand where they are (no wandering)
     DEBUGINFO line=146
-    SELECT_ANIMATION 4   # EoS's idle loop (group 7); 2 is a still pose
+    SELECT_ANIMATION 4   # EoS's idle loop (group 7), as a UM station's actors; 2 is a still pose
     HALT
 end
 
@@ -174,8 +174,8 @@ objects g0_s1_objs
 end
 
 actors g0_s2_lives
-    actor kind=0 facing=WEST x=60.5 y=31.5 script=g0_s2_hero   # where m02a0202 leaves them
-    actor kind=4 facing=WEST x=60.5 y=34 script=g0_s2_partner
+    actor kind=0 facing=WEST x=61 y=32 script=g0_s2_hero   # where m02a0202 leaves them (measured)
+    actor kind=4 facing=WEST x=61 y=34 script=g0_s2_partner
 end
 
 # ------------------------------------------------------------------------
@@ -1495,7 +1495,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 3
   LABEL 3
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="\n{CENTER_ALIGN}A Friend Bow was also inside!"   # EoS message_Mail
+    MSG_INSTANT text="\n{CENTER_ALIGN}A {COLOR PINK}Friend Bow{RESET} was also inside!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 428, 0); (item slot 0: Silver Bow)
@@ -1547,7 +1547,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
   LABEL 5
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="\n{CENTER_ALIGN}A Friend Bow was also inside!"   # EoS message_Mail
+    MSG_INSTANT text="\n{CENTER_ALIGN}A {COLOR PINK}Friend Bow{RESET} was also inside!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 429, 0); (item slot 0: Brown Bow)
@@ -1556,7 +1556,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 4
   LABEL 6
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="\n{CENTER_ALIGN}A Friend Bow was also inside!"   # EoS message_Mail
+    MSG_INSTANT text="\n{CENTER_ALIGN}A {COLOR PINK}Friend Bow{RESET} was also inside!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 430, 0); (item slot 0: Red Bow)
@@ -1565,7 +1565,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 4
   LABEL 7
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="\n{CENTER_ALIGN}A Friend Bow was also inside!"   # EoS message_Mail
+    MSG_INSTANT text="\n{CENTER_ALIGN}A {COLOR PINK}Friend Bow{RESET} was also inside!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 431, 0); (item slot 0: Pink Bow)
@@ -1574,7 +1574,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 4
   LABEL 8
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="\n{CENTER_ALIGN}An Friend Bow was also inside!"   # EoS message_Mail
+    MSG_INSTANT text="\n{CENTER_ALIGN}An {COLOR PINK}Friend Bow{RESET} was also inside!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 432, 0); (item slot 0: Orange Bow)
@@ -1583,7 +1583,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 4
   LABEL 9
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="\n{CENTER_ALIGN}A Friend Bow was also inside!"   # EoS message_Mail
+    MSG_INSTANT text="\n{CENTER_ALIGN}A {COLOR PINK}Friend Bow{RESET} was also inside!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 433, 0); (item slot 0: Yellow Bow)
@@ -1592,7 +1592,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 4
   LABEL 10
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="\n{CENTER_ALIGN}A Friend Bow was also inside!"   # EoS message_Mail
+    MSG_INSTANT text="\n{CENTER_ALIGN}A {COLOR PINK}Friend Bow{RESET} was also inside!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 434, 0); (item slot 0: Lime Bow)
@@ -1601,7 +1601,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 4
   LABEL 11
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="\n{CENTER_ALIGN}A Friend Bow was also inside!"   # EoS message_Mail
+    MSG_INSTANT text="\n{CENTER_ALIGN}A {COLOR PINK}Friend Bow{RESET} was also inside!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 435, 0); (item slot 0: Green Bow)
@@ -1610,7 +1610,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 4
   LABEL 12
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="\n{CENTER_ALIGN}A Friend Bow was also inside!"   # EoS message_Mail
+    MSG_INSTANT text="\n{CENTER_ALIGN}A {COLOR PINK}Friend Bow{RESET} was also inside!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 436, 0); (item slot 0: Viridian Bow)
@@ -1619,7 +1619,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 4
   LABEL 13
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="\n{CENTER_ALIGN}A Friend Bow was also inside!"   # EoS message_Mail
+    MSG_INSTANT text="\n{CENTER_ALIGN}A {COLOR PINK}Friend Bow{RESET} was also inside!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 437, 0); (item slot 0: Minty Bow)
@@ -1628,7 +1628,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 4
   LABEL 14
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="\n{CENTER_ALIGN}A Friend Bow was also inside!"   # EoS message_Mail
+    MSG_INSTANT text="\n{CENTER_ALIGN}A {COLOR PINK}Friend Bow{RESET} was also inside!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 438, 0); (item slot 0: Sky Blue Bow)
@@ -1637,7 +1637,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 4
   LABEL 15
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="\n{CENTER_ALIGN}A Friend Bow was also inside!"   # EoS message_Mail
+    MSG_INSTANT text="\n{CENTER_ALIGN}A {COLOR PINK}Friend Bow{RESET} was also inside!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 439, 0); (item slot 0: Blue Bow)
@@ -1646,7 +1646,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 4
   LABEL 16
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="\n{CENTER_ALIGN}A Friend Bow was also inside!"   # EoS message_Mail
+    MSG_INSTANT text="\n{CENTER_ALIGN}A {COLOR PINK}Friend Bow{RESET} was also inside!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 440, 0); (item slot 0: Cobalt Bow)
@@ -1655,7 +1655,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 4
   LABEL 17
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="\n{CENTER_ALIGN}A Friend Bow was also inside!"   # EoS message_Mail
+    MSG_INSTANT text="\n{CENTER_ALIGN}A {COLOR PINK}Friend Bow{RESET} was also inside!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 441, 0); (item slot 0: Purple Bow)
@@ -1664,7 +1664,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 4
   LABEL 18
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="\n{CENTER_ALIGN}A Friend Bow was also inside!"   # EoS message_Mail
+    MSG_INSTANT text="\n{CENTER_ALIGN}A {COLOR PINK}Friend Bow{RESET} was also inside!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 442, 0); (item slot 0: Violet Bow)
@@ -1673,7 +1673,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 4
   LABEL 19
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="\n{CENTER_ALIGN}A Friend Bow was also inside!"   # EoS message_Mail
+    MSG_INSTANT text="\n{CENTER_ALIGN}A {COLOR PINK}Friend Bow{RESET} was also inside!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 443, 0); (item slot 0: Fuchsia Bow)
@@ -3952,7 +3952,7 @@ script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 66 1   # -> PARTNER: batch 1
     AWAIT_CUE 65   # <- SPOINK done
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}{NAME_0}'s team was rewarded with\n{CENTER_ALIGN}a Protein!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}{NAME_0}'s team was rewarded with\n{CENTER_ALIGN}a {COLOR PINK}Protein{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: if ( variation ): never in the story (EoS's variation run)
@@ -3964,7 +3964,7 @@ script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 0
   LABEL 1
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}You also received a Calcium!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}You also received a {COLOR PINK}Calcium{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: if ( variation ): never in the story (EoS's variation run)
@@ -3976,7 +3976,7 @@ script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 2
   LABEL 3
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}You also received an Iron!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}You also received an {COLOR PINK}Iron{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: if ( variation ): never in the story (EoS's variation run)
@@ -3988,7 +3988,7 @@ script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 4
   LABEL 5
     FANFARE_PLAY 212   # EoS me_Play(9)
-    MSG_INSTANT text="{CENTER_ALIGN}You were also given\n{CENTER_ALIGN}2,000 Poké! Incredible!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}You were also given\n{CENTER_ALIGN}{COLOR CYAN}2,000{RESET}{POKE}! Incredible!"   # EoS message_Mail
     WAIT_FANFARE1 212
     TEXTBOX_CLEAR
     WAIT 15
@@ -3996,7 +3996,7 @@ script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 66 2   # -> PARTNER: batch 2
     AWAIT_CUE 67   # <- PARTNER done
     PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=SUPRISED
-    MSG_NPC who=PARTNER text=" Oh, wow! 2,000 Poké?!{WAIT_PRESS} We can\nhave all this money?"
+    MSG_NPC who=PARTNER text=" Oh, wow! {COLOR CYAN}2,000{RESET}{POKE}?!{WAIT_PRESS} We can\nhave all this money?"
     TEXTBOX_CLEAR
     PORTRAIT place=MIDRIGHT_TOP_FLIP who=SPOINK emotion=NORMAL
     # eos: message_FacePositionOffset(-4, 1); (the face stays at its place on the GBA)
@@ -4062,7 +4062,7 @@ script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FANFARE_PLAY2 455   # EoS se_Play(8974)
     AWAIT_CUE_COND 68 6   # -> PLAYER: batch 6
     AWAIT_CUE_COND 66 9   # -> PARTNER: batch 9
-    MSG_NPC who=PARTNER text=" Huh?!{WAIT_PRESS} We keep only 200 Poké?"
+    MSG_NPC who=PARTNER text=" Huh?!{WAIT_PRESS} We keep only {COLOR CYAN}200{RESET}{POKE}?"
     AWAIT_CUE 67   # <- PARTNER done
     TEXTBOX_CLEAR
     FANFARE_PLAY2 470   # EoS se_Play(8972)
@@ -5222,21 +5222,21 @@ script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 64 0   # -> CHATOT (waits until it is ready)
     WAIT 20
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}Wigglytuff gave you\n{CENTER_ALIGN}a Reviver Seed!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}Wigglytuff gave you\n{CENTER_ALIGN}a {COLOR PINK}Reviver Seed{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 73, 0); (item slot 0: Reviver Seed)
     SKY_GIVE_ITEM item=ITEM_REVIVER_SEED   # EoS item_Set(0, 73); message_Menu(MENU_GIVE_ITEM)
     WAIT 10
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}In addition, he also gave you an Oran Berry!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}In addition, he also gave you an {COLOR PINK}Oran Berry{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 70, 0); (item slot 0: Oran Berry)
     SKY_GIVE_ITEM item=ITEM_ORAN_BERRY   # EoS item_Set(0, 70); message_Menu(MENU_GIVE_ITEM)
     WAIT 10
     FANFARE_PLAY 203   # EoS me_Play(4)
-    MSG_INSTANT text="{CENTER_ALIGN}Incredibly, he also gave you a Max Elixir!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}Incredibly, he also gave you a {COLOR PINK}Max Elixir{RESET}!"   # EoS message_Mail
     WAIT_FANFARE1 203
     TEXTBOX_CLEAR
     # eos: item_Set(0, 99, 0); (item slot 0: Max Elixir)

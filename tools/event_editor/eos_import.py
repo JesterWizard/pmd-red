@@ -360,9 +360,14 @@ SE_PREFER = {0x230B: 457}
 
 TEXT_TAGS = {"K": "{WAIT_PRESS}", "CN": "{CENTER_ALIGN}", "hero": "{NAME_0}", "partner": "{NAME_1}",
              "player": "{NAME_0}", "team:": "{TEAM_NAME}", "CR": "",
-             "MP": ",", "M:S0": " Poké", "W:30": "",   # [MP] the thousands mark, [M:S0] the Poké sign
+             "MP": ",", "M:S0": "{POKE}", "W:30": "",   # [MP] the thousands mark, [M:S0] the Poké coin
              # EoS's button glyphs in its help texts (chapter 3's free roam): the GBA's buttons
              "M:B2": "A", "M:B4": "START", "M:B7": "A"}
+
+# EoS's text colours the GBA shows (measured in melonDS: [CS:I] item names are pink,
+# [CS:G] money amounts cyan): the colour's {COLOR}, and its [CR] -> {RESET}. The
+# other colours ([CS:N] names, [CS:K] shops, [CS:P] places) are left out.
+TEXT_COLORS = {"I": "{COLOR PINK}", "G": "{COLOR CYAN}"}
 
 # The hero's and partner's EoS ground animations past Red's table (62-76: lying in
 # bed, waking, eating...) are in EOS_RED_ANIM, as for any actor: every hero /
@@ -667,9 +672,13 @@ class Translator:
 
     def convert_text(self, s, rows=None):
         unknown = []
+        colour = [False]   # a TEXT_COLORS colour is open: its [CR] resets it
 
         def tag(m):
             t = m.group(1)
+            if t == "CR" and colour[0]:
+                colour[0] = False
+                return "{RESET}"
             if t in TEXT_TAGS:
                 if t in ("hero", "player"):
                     self.need_name("PLAYER")
@@ -677,7 +686,8 @@ class Translator:
                     self.need_name("PARTNER")
                 return TEXT_TAGS[t]
             if re.fullmatch(r"CS:.", t):
-                return ""        # colours: chapter 1 leaves them out
+                colour[0] = t[3] in TEXT_COLORS
+                return TEXT_COLORS.get(t[3], "")   # items and money; other colours left out
             if re.fullmatch(r"W:\d+", t):
                 return ""        # a pause inside the line (EoS [W:n]): the GBA prints on
             mm = re.fullmatch(r"c_(kind|name):(.+)", t)

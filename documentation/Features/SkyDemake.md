@@ -2127,6 +2127,7 @@ spots or colour counts in a region. No check compares whole-screen hashes.
 | `ch3_outlaw` | ch3 | walked to `MAP_SKY_GUILD_B1F_CH3`; after Bidoof EVENT_M03_05_06's maps in order (Dugtrio's tunnel, B1F, the crossroads, Mt. Bristle's foot), then Mt. Bristle 1F at (4, 5) |
 | `ch3_after_scenes` | bristle | after the peak: EVENT_M03_10_13's 20 maps in order up to "The demo ends here." |
 | `ch3_lightning` | bristle | the crew room at night (m03a1302): at least 4 BG palette states (the lightning) before the first box, and the map's own palettes again at that box |
+| `ch3_time_gear_pulse` | bristle | the forest's Time Gear (m03a1305): OBJ palettes 13 / 14 show all four of EoS's palette rows of the gear and of its glow |
 | `ch3_time_flow_blend` | bristle | v03p09a: BLDCNT BG2 over BG3 with BLDALPHA 8/8 on 120 frames or more |
 | `ch3_grovyle_run` | bristle | v03p11a: at least 30 values of the map's lower-layer scroll (`gGroundMapAction.unkF8`); Grovyle moves 20 tiles or more and is on screen on 10 frames or more |
 | `ch3_demo_end` | bristle | after m03a1314: the save prompt, "The demo ends here." at scenario (4, x); reset, Continue: the demo end again |
@@ -2138,6 +2139,7 @@ spots or colour counts in a region. No check compares whole-screen hashes.
 | `ch2_music` | ch2 | Fire Crackling (71) at the gate, Wigglytuff's Guild (940) on B1F and at the morning address, Guildmaster Wigglytuff (941), Goodnight (942), Drenched Bluff (944): each 120 frames in a row on its map |
 | `ch2_team_name` | ch2 | the name typed into `RENAME_TEAM` is the team's (`gRescueTeamInfoRef`), and the partner's and Wigglytuff's lines print it (`{TEAM_NAME}`) |
 | `ch2_free_roam` | ch2 | free roam is on B2F; walking off the address's spot runs m02a0301 ("wandering around") at `SCENARIO_MAIN` 3 |
+| `ch2_handback_smooth` | ch2 | after the morning address's 'HOORAY!': every frame to free roam is the last one moved (the camera's glide; no reloaded map in view), and no EoS actor idles during the address |
 | `ch2_continue_morning` | ch2 | reset after the good night's save (m02a0113), Continue: the crew room, Loudred's wake-up first, `SCENARIO_MAIN` 3 |
 | `ch2_bluff_entered` | ch2 | m02a0401 enters Drenched Bluff (dungeon 1, Thunderwave Cave's slot) with its music and `DUNGEON_ENTER` 1 |
 | `ch2_faint_path` | ch2 | after the team faints: m02a0501, c00a0501, c00a0601, c00a0301, c00a0201, c00a0101, m02a0701's maps in order, then the bluff again |

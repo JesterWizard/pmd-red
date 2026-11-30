@@ -115,6 +115,7 @@ const File gOrnamentFiles[ORNAMENT_FILES_COUNT] = {
     { "stoneimc", &gStoneimPal, },
     { "teamkitp", &gAxTeamkit, },
     { "timegearc", &gTimegearPal, },
+    { "timegearglowc", &gTimegearglowPal, },
     { "timegearglowp", &gAxTimegearglow, },
     { "timegearp", &gAxTimegear, },
     { "titlebg1", &gAxTitlebg1, },

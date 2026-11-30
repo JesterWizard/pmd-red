@@ -50,6 +50,21 @@ HEADER = '''# Explorers of Sky demake, chapter 3 (documentation/Features/SkyChap
 # (group, old, new): hand edits over the translator's output. `old` must occur
 # exactly once in that group.
 HAND = [
+    # The town tour (m03a0107-m03a0109): EoS's StationCommon(99) and Station(10) put the
+    # map's own NPCs and UM03's townsfolk on the map in these scenes (Duskull, Kangaskhan,
+    # the Kecleon brothers, Sunflora...); the translator leaves them out of scenes.
+    (27, "    # eos: supervision_StationCommon(99); (the map's own NPCs: none in a scene)\n",
+     "    SELECT_ENTITIES group=8 sector=1   # EoS supervision_StationCommon(99): enter.sse's layer 99, free roam's sector 1 (Duskull; Electivire and Chansey destroy themselves before scenario 8 / 12)\n"),
+    (27, "    # eos: supervision_Station(10); (the map's own NPCs: none in a scene)\n",
+     "    SELECT_LIVES group=8 sector=2   # EoS supervision_Station(10): UM03's layer 10, the townsfolk (free roam's sector 2)\n"),
+    (28, "    # eos: supervision_StationCommon(99); (the map's own NPCs: none in a scene)\n",
+     "    SELECT_ENTITIES group=9 sector=1   # EoS supervision_StationCommon(99): enter.sse's layer 99, free roam's sector 1 (Kangaskhan, the Kecleon brothers; Xatu destroys itself before scenario 12)\n"),
+    (28, "    # eos: supervision_Station(10); (the map's own NPCs: none in a scene)\n",
+     "    SELECT_LIVES group=9 sector=2   # EoS supervision_Station(10): UM03's layer 10, the townsfolk (free roam's sector 2)\n"),
+    (29, "    # eos: supervision_StationCommon(99); (the map's own NPCs: none in a scene)\n",
+     "    SELECT_ENTITIES group=8 sector=1   # EoS supervision_StationCommon(99): enter.sse's layer 99, free roam's sector 1 (Duskull; Electivire and Chansey destroy themselves before scenario 8 / 12)\n"),
+    (29, "    # eos: supervision_Station(10); (the map's own NPCs: none in a scene)\n",
+     "    SELECT_LIVES group=8 sector=2   # EoS supervision_Station(10): UM03's layer 10, the townsfolk (free roam's sector 2)\n"),
 ]
 
 

@@ -19,6 +19,33 @@
 IWRAM_INIT GroundMapAction *gGroundMapAction = {NULL};
 IWRAM_INIT GroundBg *gGroundMapDungeon_3001B70 = {NULL};
 
+#ifdef SKY_STORY
+/* CAMERA_MOVE_TO_PLAYER (EoS camera_MoveDefault in CORO_EVENT_END_MAPIN) marks
+ * the map on screen as kept: the next SELECT_MAP of it does not reload it. Any
+ * map load (GroundMap_Select) or the ground mode's end clears the mark. */
+static EWRAM_INIT bool8 sSkyKeepMap = FALSE;
+
+void SkyGroundMap_KeepNext(bool8 keep)
+{
+    sSkyKeepMap = keep;
+}
+
+s32 SkyGroundMap_KeptId(void)
+{
+    if (!sSkyKeepMap || gGroundMapAction == NULL || gGroundMapDungeon_3001B70 == NULL)
+        return -2;
+    return gGroundMapAction->groundMapId;
+}
+
+/* SELECT_MAP of the kept map: GroundMap_Select's work but the picture's */
+void SkyGroundMap_SelectKept(void)
+{
+    sSkyKeepMap = FALSE;
+    ClearScriptVarArray(NULL, MAP_LOCAL);
+    ClearScriptVarArray(NULL, MAP_LOCAL_DOOR);
+}
+#endif
+
 static u8* sub_80A5204(void *, const u8 *, BmaHeader *, s32);
 static void sub_80A56D8(const PixelPos *pos);
 
@@ -243,6 +270,9 @@ void AllocGroundMapAction(void)
 
 void FreeGroundMapAction(void)
 {
+#ifdef SKY_STORY
+    sSkyKeepMap = FALSE;
+#endif
     GroundMap_Reset();
     sub_80A5EBC();
     InitAction2(&gGroundMapAction->action);
@@ -437,6 +467,9 @@ void GroundMap_Select(s32 mapId_)
     s32 mapId = (s16) mapId_;
 
     Log(0, "GroundMap Select %3d", mapId);
+#ifdef SKY_STORY
+    sSkyKeepMap = FALSE;
+#endif
     /* New story chapter: title card while the previous scene is faded out. */
     ShowPendingChapterTitle_Async();
     ClearScriptVarArray(NULL, MAP_LOCAL);
