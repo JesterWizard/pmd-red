@@ -374,29 +374,65 @@ bool8 ShowDungeonItemsMenu(Entity * a0, struct UnkMenuBitsStruct *a1)
     return inputAction;
 }
 
+#ifndef SKY_STORY
 static const struct unkStruct_8090F58 gUnknown_8106B60 = {1, 1, 0, 80, 1};
+#endif
 
 #ifdef SKY_STORY
+#include "runtime.h"
+#include "constants/colors.h"
+#include "data/sky_item_short_desc.h"
+
 /* EoS: "Treasure Bag" (its chapter 1 "One-Item Inventory" is Red's no-bag
- * state, where Items only shows held items), the page at the title's right. */
+ * state, where Items only shows held items), the page at the title's right,
+ * its last pixel 2 px from the window's right edge as in EoS. */
 #define SKY_ITEM_ENTRY_X 21
+#define SKY_ITEM_PAGE_RIGHT 1
+#define SKY_ITEM_DESC_X 2
+#define SKY_ITEM_DESC_Y 3
+#define SKY_ITEM_DESC_MAX_WIDTH 26
 static const u8 sSkyTreasureBag[] = _("Treasure Bag");
 static const u8 sSkyPageFmt[] = _("(%d/%d)");
+/* EoS's list entries: "[CS:I]%s[CR][CS:V](%d)[CR]", the name in its item
+ * colour (light pink, the font's slot 11 in the sky build) and a stack's
+ * count in cyan right after it. */
+static const u8 sSkyItemNameFmt[] = _("{COLOR PINK}%s{RESET}");
+static const u8 sSkyItemCountFmt[] = _("{color CYAN}(%d){reset}");
+/* The name without Red's " 9" count (sub_8090E14's unk8). */
+static const struct unkStruct_8090F58 sSkyItemNameNoCount = {1, 1, 0, 80, 0};
 
-/* EoS's one-line description window under the list, at the bottom of the
- * screen like EoS's (2,20): the GBA's (2,17), its top frame over the list's
- * bottom frame as in EoS. Red has no short descriptions (EoS: "Restores
- * HP."), so it shows the first line of Red's description; those lines are
- * set for Red's 26-tile windows, so the box is 26 wide, not the list's 18. */
+/* EoS's one-line description window under the list (EoS window params:
+ * list (2,2) 18 wide, description (2,20) 18x2 on the 24-row screen): the
+ * GBA's (2,17), its top frame over the list's bottom frame as in EoS. It
+ * shows EoS's short description ("Restores HP."; text_e.str, see
+ * tools/make_sky_item_short_desc.py), 2 px in as in EoS. */
 static const WindowTemplate sSkyItemDescWindow = {
     .type = WINDOW_TYPE_NORMAL,
     .pos = { 2, 17 },
-    .width = 26,
+    .width = 18,
     .height = 2,
     .totalHeight = 2,
     .unk12 = 0,
     .header = NULL,
 };
+
+static void SkyFormatItemEntry(u8 *dst, Item *item)
+{
+    u8 name[80];
+    u8 category = GetItemCategory(item->id);
+
+    sub_8090E14(name, item, &sSkyItemNameNoCount);
+    if (gRuntimeConfig.pmd2_battle_info_colors)
+        sprintfStatic(dst, sSkyItemNameFmt, name);
+    else
+        strcpy(dst, name);
+    if (category == CATEGORY_THROWN_LINE || category == CATEGORY_THROWN_ARC) {
+        u8 count[16];
+
+        sprintfStatic(count, sSkyItemCountFmt, item->quantity);
+        strcat(dst, count);
+    }
+}
 
 static Item *SkyGetSelectedItem(Entity *entity)
 {
@@ -422,34 +458,68 @@ static Item *SkyGetSelectedItem(Entity *entity)
     return NULL;
 }
 
+static const u8 *SkyItemShortDesc(Item *item)
+{
+    if (item == NULL || !ItemExists(item) || item->id >= NUMBER_OF_ITEM_IDS)
+        return NULL;
+    return sSkyItemShortDesc[item->id];
+}
+
+static s32 SkyItemDescTextWidth(Item *item)
+{
+    const u8 *text = SkyItemShortDesc(item);
+
+    return text != NULL ? GetStringLineWidth(text) : 0;
+}
+
+/* EoS's box is 18 tiles; the PMD2 font is a little wider than EoS's, so a
+ * few texts ('Treats the weather as "Clear."') need more. The box grows to
+ * the widest text of every item the menu can show (the bag, the team's held
+ * items, the item underfoot), so it keeps one width across pages. */
+static s32 SkyItemDescWindowWidth(Entity *entity)
+{
+    s32 i, w = 0;
+    Entity *object = GetTile(entity->pos.x, entity->pos.y)->object;
+
+    for (i = 0; i < INVENTORY_SIZE; i++) {
+        s32 iw = SkyItemDescTextWidth(&gTeamInventoryRef->teamItems[i]);
+        if (iw > w)
+            w = iw;
+    }
+    for (i = 0; i < MAX_TEAM_MEMBERS; i++) {
+        Entity *teamMon = gDungeon->teamPokemon[i];
+        if (EntityIsValid(teamMon)) {
+            s32 iw = SkyItemDescTextWidth(&GetEntInfo(teamMon)->heldItem);
+            if (iw > w)
+                w = iw;
+        }
+    }
+    if (object != NULL && GetEntityType(object) == ENTITY_ITEM) {
+        s32 iw = SkyItemDescTextWidth(GetItemInfo(object));
+        if (iw > w)
+            w = iw;
+    }
+    w = (w + SKY_ITEM_DESC_X * 2 + 7) / 8;
+    if (w < sSkyItemDescWindow.width)
+        w = sSkyItemDescWindow.width;
+    if (w > SKY_ITEM_DESC_MAX_WIDTH)
+        w = SKY_ITEM_DESC_MAX_WIDTH;
+    return w;
+}
+
 static void SkyPrintItemDescription(Entity *entity)
 {
-    Item *item = SkyGetSelectedItem(entity);
-    u8 buf[96];
+    const u8 *text = SkyItemShortDesc(SkyGetSelectedItem(entity));
 
     CallPrepareTextbox_8008C54(1);
     sub_80073B8(1);
-    if (item != NULL && ItemExists(item)) {
-        const u8 *src = GetItemDescription(item->id);
-        s32 i;
-
-        for (i = 0; i < (s32)sizeof(buf) - 1 && src[i] != '\0' && src[i] != '\n'; i++) {
-            if (src[i] == '#' && src[i + 1] == 'n')
-                break;
-            buf[i] = src[i];
-        }
-        buf[i] = '\0';
-        while (GetStringLineWidth(buf) > sSkyItemDescWindow.width * 8 - 8) {
-            while (i > 0 && buf[i] != ' ')
-                i--;
-            if (i == 0)
-                break;
-            buf[i] = '\0';
-        }
-        PrintFormattedStringOnWindow(4, 3, buf, 1, 0);
-    }
+    if (text != NULL)
+        PrintFormattedStringOnWindow(SKY_ITEM_DESC_X, SKY_ITEM_DESC_Y, text, 1, 0);
     sub_80073E0(1);
 }
+#define FORMAT_ITEM_ENTRY(buf, item) SkyFormatItemEntry(buf, item)
+#else
+#define FORMAT_ITEM_ENTRY(buf, item) sub_8090E14(buf, item, &gUnknown_8106B60)
 #endif
 
 static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, bool8 a3, WindowTemplates *windows, WindowHeader *header)
@@ -525,6 +595,7 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
         windows->id[1] = windows->id[3];
 #ifdef SKY_STORY
         windows->id[1] = sSkyItemDescWindow;
+        windows->id[1].width = SkyItemDescWindowWidth(a1);
 #endif
     }
 
@@ -552,7 +623,7 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
             PrintFormattedStringOnWindow(x, 0, gFieldItemMenuGroundTextPtr, 0, 0);
             if (item->flags & ITEM_FLAG_EXISTS) {
                 gDungeonMenu.currPageEntries++;
-                sub_8090E14(txtBuff, item, &gUnknown_8106B60);
+                FORMAT_ITEM_ENTRY(txtBuff, item);
                 y = GetMenuEntryYCoord(&gDungeonMenu, 0);
                 PrintFormattedStringOnWindow(entryX, y, txtBuff, 0, 0);
             }
@@ -577,7 +648,7 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
                 for (i = 0; i < perPage; i++) {
                     if (ItemExists(&gTeamInventoryRef->teamItems[base + i])) {
                         gDungeonMenu.currPageEntries++;
-                        sub_8090E14(txtBuff, &gTeamInventoryRef->teamItems[base + i], &gUnknown_8106B60);
+                        FORMAT_ITEM_ENTRY(txtBuff, &gTeamInventoryRef->teamItems[base + i]);
                         y = GetMenuEntryYCoord(&gDungeonMenu, i);
                         PrintFormattedStringOnWindow(entryX, y, txtBuff, 0, 0);
                     }
@@ -595,7 +666,7 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
                     PrintFormattedStringOnWindow(x, 0, gUnknown_80FE940, 0, 0);
                     if (item->flags & ITEM_FLAG_EXISTS) {
                         gDungeonMenu.currPageEntries++;
-                        sub_8090E14(txtBuff, item, &gUnknown_8106B60);
+                        FORMAT_ITEM_ENTRY(txtBuff, item);
                         y = GetMenuEntryYCoord(&gDungeonMenu, 0);
                         PrintFormattedStringOnWindow(entryX, y, txtBuff, 0, 0);
                     }
@@ -611,7 +682,7 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
     gDungeonMenu.leftRightArrowsPos.x = 0;
     if (sUnknown_202F258 > 1) {
         sprintfStatic(txtBuff, sSkyPageFmt, a0 + 1, sUnknown_202F258);
-        PrintFormattedStringOnWindow(windows->id[0].width * 8 - SKY_MENU_TITLE_X - GetStringLineWidth(txtBuff), 0, txtBuff, 0, 0);
+        PrintFormattedStringOnWindow(windows->id[0].width * 8 - SKY_ITEM_PAGE_RIGHT - GetStringLineWidth(txtBuff), 0, txtBuff, 0, 0);
     }
 #endif
     if (gDungeonMenu.menuIndex >= gDungeonMenu.currPageEntries) {
