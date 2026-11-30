@@ -17,8 +17,8 @@
  * dungeon ends the day (EoS EVENT_HA_YU_KI): dinner, the good night, the next
  * morning. The morning after the third cleared job (CLEAR_COUNT, counted when
  * a job is done in the dungeon: src/dungeon_jobs.c) is (5, 0), chapter 4's
- * card. From (5, 5) two more cleared jobs, then three more days, lead to (6, 0),
- * where EoS's chapter 5 starts: there the demo ends.
+ * card. From (5, 5) the second cleared job leads straight to (6, 0), where
+ * EoS's chapter 5 starts: there the demo ends.
  */
 
 /* EoS EVENT_HA_KI's morning (c00a0201 on gs181: the save), then free roam in
@@ -42,9 +42,11 @@ static const struct ScriptCommand s_script_SKY_NEXT_MORNING[] = {
 };
 
 /* EoS EVENT_HA_YU_KI: a day ends (a dungeon left, the sentry duty done):
- * (4, 7) with three cleared jobs becomes (5, 0) (chapter 4), (5, 5) with two
- * becomes (5, 6), (5, 6) and (5, 7) go on a day, (5, 8) becomes (6, 0): EoS's
- * chapter 5, the demo's end. Then dinner (chapter 2's c00a0501, c00a0601), the
+ * (4, 7) with three cleared jobs becomes (5, 0) (chapter 4); (5, 5) with two
+ * becomes (6, 0), EoS's chapter 5, the demo's end. (EoS sets (5, 6) and jumps
+ * back into its checks, whose (5, 6), (5, 7) and (5, 8) cases all pass at once
+ * (`case >= 0`): the same day ends at (6, 0). A save at (5, 6)-(5, 8) from an
+ * earlier build gets there at its next day's end.) Then dinner (chapter 2's c00a0501, c00a0601), the
  * good night (c00a0301) and the morning: chapter 4's card at (5, 0), or the
  * morning of any day. Before (4, 7) a dungeon's exit goes to EVENT_DIVIDE. */
 static const struct ScriptCommand s_script_SKY_DAY_END[] = {
@@ -61,16 +63,11 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
     JUMPIF(JUDGE_LT, CLEAR_COUNT, 3, /* to label */ 10),
     SCENARIO_CALC(SCENARIO_MAIN, 5, 0),
     JUMP_LABEL(10),
-  LABEL(2),   /* LABEL_SET_M04_CLEAR00_END: two more */
+  LABEL(2),   /* LABEL_SET_M04_CLEAR00_END: two more; then EoS's CLEAR01_END,
+               * CLEAR02_END and M05_START in the same pass */
     JUMPIF(JUDGE_LT, CLEAR_COUNT, 2, /* to label */ 10),
-    SCENARIO_CALC(SCENARIO_MAIN, 5, 6),
-    JUMP_LABEL(10),
-  LABEL(3),   /* LABEL_SET_M04_CLEAR01_END */
-    SCENARIO_CALC(SCENARIO_MAIN, 5, 7),
-    JUMP_LABEL(10),
-  LABEL(4),   /* LABEL_SET_M04_CLEAR02_END */
-    SCENARIO_CALC(SCENARIO_MAIN, 5, 8),
-    JUMP_LABEL(10),
+  LABEL(3),
+  LABEL(4),
   LABEL(5),   /* M05_START: EoS's chapter 5 */
     SCENARIO_CALC(SCENARIO_MAIN, 6, 0),
   LABEL(10),

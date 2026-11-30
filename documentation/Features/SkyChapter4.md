@@ -31,7 +31,7 @@ Game starts at scenario (5, 0)).
 | 5 | EVENT_M04_01 (leaving the crew room at (5, 0)) | c00a0101 (sector 2), m04a0101, m02d0112, m04a0103, m04a0104, m04a0105, m04a0106 | gs182 2-8 | The address; "HEY, you two!": Loudred, Diglett, sentry duty; the gate's footprint check remembered; the hole; the guild cut away (V04P01A): Diglett's tunnel; "Understood?" (No: Loudred explains again, as EoS's loop); the dark tunnel to the sentry post |
 | 6 | EVENT_M04_02_03 | QUIZ01, m04a0201 | `SKY_SENTRY_DUTY`, gs182 9 | The mini-game (below); Chatot's review: dreadful / adequate / well done / perfect, the rewards |
 | 7 | | m04a0301, m04a0302 (failed) or c00a0501, c00a0601, c00a0301 | gs182 10-11, gs180 | No dinner (failed), or dinner; the night |
-| 8 | (5, 5)-(5, 8) | the um04 stations | gs181 free roam | The days after: two cleared jobs, then three more days; the town's new folk (Team AWD: Arbok, Weavile, Drapion; Wynaut and Wobbuffet at the crossroads) |
+| 8 | (5, 5) | the um04 stations | gs181 free roam | The days after: the second cleared job ends chapter 4 (EoS's (5, 6)-(5, 8) pass in the same day's end: `case >= 0`); the town's new folk (Team AWD: Arbok, Weavile, Drapion; Wynaut and Wobbuffet at the crossroads) |
 | end | M05_START, (6, 0) | `SKY_DEMO_END_EVENT` | | The save prompt, "The demo ends here. Look forward to updates!", the title |
 
 Debug boots: `make DEBUG_BOOT_EVENT=SKY_CH4_START` (scenario (5, 0), the
