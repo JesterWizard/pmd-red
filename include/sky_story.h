@@ -40,6 +40,10 @@
 #define SKY_OBJ_TIME_GEAR       83 /* EoS GROUND/v03p06a1.wan */
 #define SKY_OBJ_TIME_GEAR_GLOW  84 /* EoS GROUND/v03p06a2.wan */
 #define SKY_OBJ_CRUMBLING_ROCK  85 /* EoS GROUND/v03p11a1.wan */
+/* chapter 5 (documentation/Features/SkyChapter5.md) */
+#define SKY_OBJ_SPLASH          86 /* EoS GROUND/d04p11a1.wan: the splash at the waterfall */
+#define SKY_OBJ_LEAF            87 /* EoS GROUND/v05p02a1.wan: the vision's leaf */
+#define SKY_OBJ_GEYSER          88 /* EoS GROUND/v05p03a1.wan: the geyser under the Hot Spring */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -539,6 +543,19 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_WATERFALL_CAVE_DEBUG_EVENT   EVENT_M01E05A_L000
 #define SKY_WATERFALL_CAVE_CLEARED_EVENT EVENT_M01E05A_L001
 #define SKY_WATERFALL_CAVE_FAINTED_EVENT EVENT_M01E05A_L002
+/* SKY_CH5_MORNING_EVENT: (6, 0)'s morning (c00a0201: chapter 5's card, the
+ * save), after chapter 4's last day; SKY_CH5_BRIEFING_EVENT: leaving the crew
+ * room at (6, 0) (EoS EVENT_M05_01_02); SKY_WATERFALL_CAVE_ENTER_EVENT: the
+ * crossroads' "Waterfall Cave" from (6, 2) (EoS ENTER_SCENARIO_DUNGEON:
+ * EVENT_M05_03 the first time, EVENT_M05_05 after); SKY_CH5_NIGHT_EVENT: the
+ * second half of EVENT_M05_06_09, after the Hot Spring's save (Continue goes
+ * on there: SKY_CH5_FLAG_NIGHT); SKY_CH5_START: make DEBUG_BOOT_EVENT=... (the
+ * (6, 0) morning). */
+#define SKY_CH5_MORNING_EVENT            EVENT_M01E05A_L003
+#define SKY_CH5_BRIEFING_EVENT           EVENT_M01E05A_L004
+#define SKY_WATERFALL_CAVE_ENTER_EVENT   EVENT_M01E05A_L005
+#define SKY_CH5_START                    EVENT_M01E05A_L006
+#define SKY_CH5_NIGHT_EVENT              EVENT_M01E05B_L000
 /* What Beach Cave's and Drenched Bluff's exits run outside their own
  * chapter: EVENT_DIVIDE, or in the sky build the end of a day (a single
  * line in ground_event_data.h, so the retail build's line numbers stay). */
@@ -574,6 +591,10 @@ void GroundMap_SkyBackEffect(s32 effect);
  * EVENT_HA_YU_KI); leaving the crew room after the morning address plays c00a1501
  * and clears it (EoS EVENT_HA_CHO). */
 #define SKY_CH4_FLAG_ASSIGNMENT    13
+/* Bit 8 (EoS's) at (6, 6): the Hot Spring's save (m05a0606) was made;
+ * Continue goes on with the night (SKY_CH5_NIGHT_EVENT), which clears it.
+ * (Chapter 2's SKY_CH2_FLAG_MORNING is the same bit, read only at (3, x).) */
+#define SKY_CH5_FLAG_NIGHT         8
 bool8 SkyStory_SaveGame(void);
 void SkyStory_DemoToTitle(void);
 void SkyBubbles_DrawCutaway(void);

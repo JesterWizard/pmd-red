@@ -5,43 +5,44 @@ debug_file src/data/ground/sky/ground_data_d04p01_station.h
 # Draft: translated by tools/event_editor/eos_import.py --chapter5-station; group 0
 # is a placeholder. Hand-tune it; `TODO eos` marks what was not translated.
 #
-#   group 1  m05a0101  (EoS SCRIPT/G01P04A/m05a0101.ssb)
-#   group 2  m05a0102  (EoS SCRIPT/V05P01A/m05a0102.ssb)
-#   group 3  m05a0103  (EoS SCRIPT/V05P02A/m05a0103.ssb)
-#   group 4  m05a0104  (EoS SCRIPT/G01P04A/m05a0104.ssb)
-#   group 5  m05a0202  (EoS SCRIPT/S01P01A/m05a0202.ssb)
-#   group 6  m05a0203  (EoS SCRIPT/G01P04A/m05a0203.ssb)
-#   group 7  m05a0301  (EoS SCRIPT/D04P11A/m05a0301.ssb)
-#   group 8  m05d0314  (EoS SCRIPT/D04P11A/m05d0314.ssb)
-#   group 9  m05a0302  (EoS SCRIPT/D04P12A/m05a0302.ssb)
-#   group 10  m05a0303  (EoS SCRIPT/D04P11A/m05a0303.ssb)
-#   group 11  m05a0304  (EoS SCRIPT/D04P12A/m05a0304.ssb)
-#   group 12  m05a0401  (EoS SCRIPT/G01P07A/m05a0401.ssb)
-#   group 13  m05a0501  (EoS SCRIPT/D04P11A/m05a0501.ssb)
-#   group 14  m05a0502  (EoS SCRIPT/D04P12A/m05a0502.ssb)
-#   group 15  m05a0601  (EoS SCRIPT/D04P31A/m05a0601.ssb)
-#   group 16  m05d0615  (EoS SCRIPT/D04P31A/m05d0615.ssb)
-#   group 17  m05d0616  (EoS SCRIPT/D04P31A/m05d0616.ssb)
-#   group 18  m05a0602  (EoS SCRIPT/V05P03A/m05a0602.ssb)
-#   group 19  m05a0603  (EoS SCRIPT/P02P01A/m05a0603.ssb)
-#   group 20  m05a0604  (EoS SCRIPT/S01P01A/m05a0604.ssb)
-#   group 21  m05a0606  (EoS SCRIPT/P02P01A/m05a0606.ssb)
-#   group 22  m05a0701  (EoS SCRIPT/G01P04A/m05a0701.ssb)
-#   group 23  m05d0314  (EoS SCRIPT/D04P11A/m05d0314.ssb)
-#   group 24  m05d0614  (EoS SCRIPT/D04P31A/m05d0614.ssb)
-#   group 25  m05a0704  (EoS SCRIPT/S02P01A/m05a0704.ssb)
-#   group 26  m05a0705  (EoS SCRIPT/G01P04A/m05a0705.ssb)
-#   group 27  m05a0802  (EoS SCRIPT/G01P07C/m05a0802.ssb)
-#   group 28  m05d0335  (EoS SCRIPT/D04P11A/m05d0335.ssb)
-#   group 29  m05a0804  (EoS SCRIPT/G01P07C/m05a0804.ssb)
-#   group 30  m03d0312  (EoS SCRIPT/T01P02A/m03d0312.ssb)
-#   group 31  m05a0806  (EoS SCRIPT/G01P07C/m05a0806.ssb)
-#   group 32  m03d0412  (EoS SCRIPT/T01P01A/m03d0412.ssb)
-#   group 33  m05a0808  (EoS SCRIPT/G01P07C/m05a0808.ssb)
-#   group 34  m05d0312  (EoS SCRIPT/D04P11A/m05d0312.ssb)
-#   group 35  m05d0612  (EoS SCRIPT/D04P31A/m05d0612.ssb)
-#   group 36  m05a0811  (EoS SCRIPT/G01P07C/m05a0811.ssb)
-#   group 37  m05a0911  (EoS SCRIPT/G01P05C/m05a0911.ssb)
+#   group 1  c00a0201  (EoS SCRIPT/G01P07A/c00a0201.ssb)
+#   group 2  m05a0101  (EoS SCRIPT/G01P04A/m05a0101.ssb)
+#   group 3  m05a0102  (EoS SCRIPT/V05P01A/m05a0102.ssb)
+#   group 4  m05a0103  (EoS SCRIPT/V05P02A/m05a0103.ssb)
+#   group 5  m05a0104  (EoS SCRIPT/G01P04A/m05a0104.ssb)
+#   group 6  m05a0202  (EoS SCRIPT/S01P01A/m05a0202.ssb)
+#   group 7  m05a0203  (EoS SCRIPT/G01P04A/m05a0203.ssb)
+#   group 8  m05a0301  (EoS SCRIPT/D04P11A/m05a0301.ssb)
+#   group 9  m05d0314  (EoS SCRIPT/D04P11A/m05d0314.ssb)
+#   group 10  m05a0302  (EoS SCRIPT/D04P12A/m05a0302.ssb)
+#   group 11  m05a0303  (EoS SCRIPT/D04P11A/m05a0303.ssb)
+#   group 12  m05a0304  (EoS SCRIPT/D04P12A/m05a0304.ssb)
+#   group 13  m05a0401  (EoS SCRIPT/G01P07A/m05a0401.ssb)
+#   group 14  m05a0501  (EoS SCRIPT/D04P11A/m05a0501.ssb)
+#   group 15  m05a0502  (EoS SCRIPT/D04P12A/m05a0502.ssb)
+#   group 16  m05a0601  (EoS SCRIPT/D04P31A/m05a0601.ssb)
+#   group 17  m05d0615  (EoS SCRIPT/D04P31A/m05d0615.ssb)
+#   group 18  m05d0616  (EoS SCRIPT/D04P31A/m05d0616.ssb)
+#   group 19  m05a0602  (EoS SCRIPT/V05P03A/m05a0602.ssb)
+#   group 20  m05a0603  (EoS SCRIPT/P02P01A/m05a0603.ssb)
+#   group 21  m05a0604  (EoS SCRIPT/S01P01A/m05a0604.ssb)
+#   group 22  m05a0606  (EoS SCRIPT/P02P01A/m05a0606.ssb)
+#   group 23  m05a0701  (EoS SCRIPT/G01P04A/m05a0701.ssb)
+#   group 24  m05d0314  (EoS SCRIPT/D04P11A/m05d0314.ssb)
+#   group 25  m05d0614  (EoS SCRIPT/D04P31A/m05d0614.ssb)
+#   group 26  m05a0704  (EoS SCRIPT/S02P01A/m05a0704.ssb)
+#   group 27  m05a0705  (EoS SCRIPT/G01P04A/m05a0705.ssb)
+#   group 28  m05a0802  (EoS SCRIPT/G01P07C/m05a0802.ssb)
+#   group 29  m05d0335  (EoS SCRIPT/D04P11A/m05d0335.ssb)
+#   group 30  m05a0804  (EoS SCRIPT/G01P07C/m05a0804.ssb)
+#   group 31  m03d0312  (EoS SCRIPT/T01P02A/m03d0312.ssb)
+#   group 32  m05a0806  (EoS SCRIPT/G01P07C/m05a0806.ssb)
+#   group 33  m03d0412  (EoS SCRIPT/T01P01A/m03d0412.ssb)
+#   group 34  m05a0808  (EoS SCRIPT/G01P07C/m05a0808.ssb)
+#   group 35  m05d0312  (EoS SCRIPT/D04P11A/m05d0312.ssb)
+#   group 36  m05d0612  (EoS SCRIPT/D04P31A/m05d0612.ssb)
+#   group 37  m05a0811  (EoS SCRIPT/G01P07C/m05a0811.ssb)
+#   group 38  m05a0911  (EoS SCRIPT/G01P05C/m05a0911.ssb)
 
 ```c
 #include "sky_story.h"
@@ -60,19 +61,17 @@ debug_file src/data/ground/sky/ground_data_d04p01_station.h
 #define NPC_MARILL 2
 #define NPC_PRIMEAPE 2
 #define NPC_TORKOAL 2
-#define NPC_UNIT_NPC1 2
-#define NPC_UNIT_NPC2 2
 #define NPC_URSARING 2
 #define NPC_VIGOROTH 2
 #define NPC_CORPHISH 3
 #define NPC_TEDDIURSA 3
 #define NPC_WIGGLYTUFF 3
-#define NPC_SUNFLORA 4
-#define NPC_BIDOOF 5
-#define NPC_DIGLETT 5
-#define NPC_CHIMECHO 6
-#define NPC_DUGTRIO 7
-#define NPC_LOUDRED 8
+#define NPC_DIGLETT 4
+#define NPC_LOUDRED 4
+#define NPC_SUNFLORA 5
+#define NPC_BIDOOF 6
+#define NPC_CHIMECHO 7
+#define NPC_DUGTRIO 8
 ```
 
 # ROTATE_TO_LIVES takes a lives kind, not an NPC slot.
@@ -88,10 +87,257 @@ script g0_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # placeholder (
 end
 
 # ------------------------------------------------------------------------
-# group 1: EoS m05a0101 (G01P04A)
+# group 1: EoS c00a0201 (G01P07A)
 # ------------------------------------------------------------------------
 
 script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    UPDATE_NAME kind=ACTOR_TYPE who=LOUDRED id=SKY_LIVES_LOUDRED   # the text names it
+    BGM_STOP
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0   # EoS scenario numbers
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 6   # EoS scenario numbers
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 6 0 7   # EoS scenario numbers
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 7 0 8   # EoS scenario numbers
+    JUMP_LABEL 2
+    JUMP_LABEL 9
+  LABEL 0
+  LABEL 1
+    # eos: a later chapter's card "The Scream" (back_SetBanner2(LEVEL_S21P01A, 0, 128, 96, 3,): not this chapter's (5)
+    FADE_IN wait=TRUE frames=45
+    SET_PLACE_MODE 4
+    WAIT 160
+    FADE_OUT wait=TRUE frames=45
+    WAIT 15
+  LABEL 2
+    SET_ARRAYVAL SKY_SCENARIO_MAIN_BIT_FLAG 1 1   # EoS $SCENARIO_MAIN_BIT_FLAG[1] = 1;
+    FADE2_OUT wait=TRUE frames=0   # the text on black (message_Narration)
+    MSG_ON_BG_AUTO frames=30 text="{CENTER_ALIGN}The next morning..."
+    TEXTBOX_CLEAR
+    WAIT 1
+    FADE2_IN wait=TRUE frames=0   # the text layer back after the text on black
+    WAIT 30
+    PORTRAIT place=LEFT_BOTTOM_2 who=LOUDRED emotion=NORMAL
+    MSG_NPC who=LOUDRED text=" UP AND AT 'EM!{WAIT_PRESS} IT'S MORNING!"
+    TEXTBOX_CLEAR
+    SELECT_MAP SKY_GUILD_CREW_ROOM_CH5
+    # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=64 y=108   # EoS camera_SetMyself<performer 0>
+    AWAIT_CUE_COND 64 1   # -> PLAYER: batch 1
+    AWAIT_CUE_COND 66 1   # -> PARTNER: batch 1
+    FADE_IN wait=TRUE frames=30
+    FANFARE_PLAY2 457   # EoS se_Play(8971)
+    CAMERA_SHAKE mode=CUSTOM amp=2 period=3   # EoS camera_SetEffect(2, 2, 3.0);
+    AWAIT_CUE_COND 68 1   # -> LOUDRED: batch 1
+    AWAIT_CUE 69   # <- LOUDRED done
+    AWAIT_CUE_COND 68 2   # -> LOUDRED: batch 2
+    CAMERA_SHAKE mode=OFF amp=0 period=0
+    WAIT 10
+    AWAIT_CUE_COND 68 3   # -> LOUDRED: batch 3
+    AWAIT_CUE 69   # <- LOUDRED done
+    AWAIT_CUE_COND 68 4   # -> LOUDRED: batch 4
+    AWAIT_CUE_COND 66 2   # -> PARTNER: batch 2
+    AWAIT_CUE 67   # <- PARTNER done
+    WAIT 2
+    AWAIT_CUE_COND 64 2   # -> PLAYER: batch 2
+    AWAIT_CUE_COND 66 3   # -> PARTNER: batch 3
+    AWAIT_CUE 67   # <- PARTNER done
+    WAIT 2
+    AWAIT_CUE_COND 64 3   # -> PLAYER: batch 3
+    AWAIT_CUE_COND 66 4   # -> PARTNER: batch 4
+    AWAIT_CUE 67   # <- PARTNER done
+    WAIT 2
+    AWAIT_CUE_COND 64 4   # -> PLAYER: batch 4
+    AWAIT_CUE_COND 66 5   # -> PARTNER: batch 5
+    AWAIT_CUE 67   # <- PARTNER done
+    WAIT 2
+    AWAIT_CUE_COND 64 5   # -> PLAYER: batch 5
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=DIZZY
+    MSG_NPC who=PARTNER text=" Ugh! Good morning,\n{NAME_0}..."
+    TEXTBOX_CLEAR
+    WAIT 30
+    BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
+    AWAIT_CUE_COND 64 6   # -> PLAYER: batch 6
+    AWAIT_CUE_COND 66 6   # -> PARTNER: batch 6
+    WAIT 10
+    AWAIT_CUE_COND 64 7   # -> PLAYER: batch 7
+    AWAIT_CUE_COND 66 7   # -> PARTNER: batch 7
+    WAIT 30
+    # eos: main_SetGround(LEVEL_G01P07A): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
+    SET_ARRAYVAL SKY_SCENARIO_MAIN_BIT_FLAG 7 1   # EoS $SCENARIO_MAIN_BIT_FLAG[7] = 1;
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Would you like to save your adventure?"
+    CHOICE label=3 text="Save"
+    CHOICE label=5 text="Don't save"
+  LABEL 3
+    TEXTBOX_CLEAR
+    SKY_SAVE_GAME   # EoS CORO_HANYOU_SAVE_FUNC
+    COND_EQUAL 0 4
+    MSG_INSTANT text="{CENTER_ALIGN}Your adventure has been saved."
+    JUMP_LABEL 5
+  LABEL 4
+    MSG_INSTANT text="{CENTER_ALIGN}The data could not be saved."
+  LABEL 5
+    TEXTBOX_CLEAR
+    # eos: CallCommon(CORO_EVENT_END_MAPIN): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
+    # eos: supervision_ExecuteStationCommon(LEVEL_G01P07A, 1): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
+    RET
+    JUMP_LABEL 9
+  LABEL 6
+    # eos: a later chapter's card "The Gatekeepers" (back_SetBanner2(LEVEL_V04P02A, 0, 156, 136, 4,): not this chapter's (5)
+    FADE_IN wait=TRUE frames=45
+    WAIT 160
+    FADE_OUT wait=TRUE frames=45
+    WAIT 15
+    JUMP_LABEL 2
+    JUMP_LABEL 9
+  LABEL 7
+    SKY_CHAPTER_CARD 5   # EoS chapter card "The First Official Exploration" (back_SetBanner2(LEVEL_D04P11A, 0, 252, 180, 5,)
+    SELECT_MAP SKY_GUILD_CREW_ROOM_CH5   # the chapter card shows at this map load
+    # eos: screen_FadeIn(1, 45); (the chapter card's)
+    # eos: Wait(160); (the chapter card's)
+    # eos: screen_FadeOut(1, 45); (the chapter card's)
+    # eos: Wait(15); (the chapter card's)
+    JUMP_LABEL 2
+    JUMP_LABEL 9
+  LABEL 8
+    # eos: a later chapter's card "Team Skull" (back_SetBanner2(LEVEL_D05P31A, 0, 276, 128, 6,): not this chapter's (5)
+    FADE_IN wait=TRUE frames=45
+    WAIT 160
+    FADE_OUT wait=TRUE frames=45
+    WAIT 15
+    JUMP_LABEL 2
+    JUMP_LABEL 9
+  LABEL 9
+    RET
+end
+
+script g1_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+  LABEL 0
+    AWAIT_CUE 64
+    COND_EQUAL 1 1
+    COND_EQUAL 2 2
+    COND_EQUAL 3 3
+    COND_EQUAL 4 4
+    COND_EQUAL 5 5
+    COND_EQUAL 6 6
+    COND_EQUAL 7 7
+    JUMP_LABEL 0
+  LABEL 1
+    SELECT_ANIMATION 52   # EoS SetAnimation(76)
+    JUMP_LABEL 0
+  LABEL 2
+    MOVE_RELATIVE speed=256 dx=1 dy=0
+    JUMP_LABEL 0
+  LABEL 3
+    MOVE_RELATIVE speed=256 dx=-1 dy=0
+    JUMP_LABEL 0
+  LABEL 4
+    MOVE_RELATIVE speed=256 dx=1 dy=0
+    JUMP_LABEL 0
+  LABEL 5
+    MOVE_RELATIVE speed=256 dx=-1 dy=0
+    JUMP_LABEL 0
+  LABEL 6
+    SELECT_ANIMATION 23   # EoS SetAnimation(63)
+    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
+    JUMP_LABEL 0
+  LABEL 7
+    SELECT_ANIMATION 2
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    JUMP_LABEL 0
+end
+
+script g1_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+  LABEL 0
+    AWAIT_CUE 66
+    COND_EQUAL 1 1
+    COND_EQUAL 2 2
+    COND_EQUAL 3 3
+    COND_EQUAL 4 4
+    COND_EQUAL 5 5
+    COND_EQUAL 6 6
+    COND_EQUAL 7 7
+    JUMP_LABEL 0
+  LABEL 1
+    SELECT_ANIMATION 52   # EoS SetAnimation(76)
+    JUMP_LABEL 0
+  LABEL 2
+    MOVE_RELATIVE speed=256 dx=1 dy=0
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 3
+    MOVE_RELATIVE speed=256 dx=-1 dy=0
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 4
+    MOVE_RELATIVE speed=256 dx=1 dy=0
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 5
+    MOVE_RELATIVE speed=256 dx=-1 dy=0
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 6
+    SELECT_ANIMATION 23   # EoS SetAnimation(63)
+    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
+    JUMP_LABEL 0
+  LABEL 7
+    SELECT_ANIMATION 2
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    JUMP_LABEL 0
+end
+
+script g1_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+  LABEL 0
+    AWAIT_CUE 68
+    COND_EQUAL 1 1
+    COND_EQUAL 2 2
+    COND_EQUAL 3 3
+    COND_EQUAL 4 4
+    JUMP_LABEL 0
+  LABEL 1
+    SELECT_ANIMATION 18
+    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 2
+    SELECT_ANIMATION 2
+    JUMP_LABEL 0
+  LABEL 3
+    WALK_RELATIVE speed=384 dx=-96 dy=0
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 4
+    END_DELETE
+end
+
+actors g1_s0_lives
+    actor kind=0 facing=EAST x=25.5 y=23 script=g1_s0_player   # EoS PLAYER
+    actor kind=34 facing=WEST x=19.5 y=23 script=g1_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_LOUDRED facing=EAST x=14 y=22.5 script=g1_s0_loudred   # EoS NPC_DOGOOMU
+end
+
+# ------------------------------------------------------------------------
+# group 2: EoS m05a0101 (G01P04A)
+# ------------------------------------------------------------------------
+
+script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -148,7 +394,7 @@ script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g1_s0_player   # EoS actor PLAYER, layer 0
+script g2_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -157,7 +403,7 @@ script g1_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g1_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g2_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -166,14 +412,14 @@ script g1_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-script g1_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
+script g2_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-script g1_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
+script g2_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
@@ -181,7 +427,7 @@ script g1_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
     HALT
 end
 
-script g1_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
+script g2_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -191,7 +437,7 @@ script g1_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
     HALT
 end
 
-script g1_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
+script g2_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -200,7 +446,7 @@ script g1_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
     HALT
 end
 
-script g1_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
+script g2_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -209,7 +455,7 @@ script g1_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
     HALT
 end
 
-script g1_s0_corphish   # EoS actor NPC_HEIGANI, layer 0
+script g2_s0_corphish   # EoS actor NPC_HEIGANI, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CORPHISH id=0x0
@@ -222,7 +468,7 @@ script g1_s0_corphish   # EoS actor NPC_HEIGANI, layer 0
     HALT
 end
 
-script g1_s0_sunflora   # EoS actor NPC_KIMAWARI, layer 0
+script g2_s0_sunflora   # EoS actor NPC_KIMAWARI, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SUNFLORA id=0x0
@@ -235,7 +481,7 @@ script g1_s0_sunflora   # EoS actor NPC_KIMAWARI, layer 0
     HALT
 end
 
-script g1_s0_diglett   # EoS actor NPC_DIGUDA, layer 0
+script g2_s0_diglett   # EoS actor NPC_DIGUDA, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DIGLETT id=0x0
@@ -243,7 +489,7 @@ script g1_s0_diglett   # EoS actor NPC_DIGUDA, layer 0
     HALT
 end
 
-script g1_s0_dugtrio   # EoS actor NPC_DAGUTORIO, layer 0
+script g2_s0_dugtrio   # EoS actor NPC_DAGUTORIO, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -252,7 +498,7 @@ script g1_s0_dugtrio   # EoS actor NPC_DAGUTORIO, layer 0
     HALT
 end
 
-script g1_s0_croagunk   # EoS actor NPC_GUREGGURU, layer 0
+script g2_s0_croagunk   # EoS actor NPC_GUREGGURU, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -261,26 +507,26 @@ script g1_s0_croagunk   # EoS actor NPC_GUREGGURU, layer 0
     HALT
 end
 
-actors g1_s0_lives
-    actor kind=0 facing=NORTHWEST x=60.5 y=31.5 script=g1_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTHWEST x=60.5 y=34 script=g1_s0_partner   # EoS ATTENDANT1
-    actor kind=SKY_LIVES_WIGGLYTUFF facing=SOUTH x=52.5 y=26 script=g1_s0_wigglytuff   # EoS NPC_PUKURIN
-    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=g1_s0_chatot   # EoS NPC_PERAPPU
-    actor kind=SKY_LIVES_LOUDRED facing=NORTH x=52.5 y=34 script=g1_s0_loudred   # EoS NPC_DOGOOMU
-    actor kind=SKY_LIVES_BIDOOF facing=NORTH x=52.5 y=31.5 script=g1_s0_bidoof   # EoS NPC_BIPPA
-    actor kind=SKY_LIVES_CHIMECHO facing=NORTH x=48.5 y=31.5 script=g1_s0_chimecho   # EoS NPC_CHIRIIN
-    actor kind=SKY_LIVES_CORPHISH facing=NORTH x=48.5 y=34 script=g1_s0_corphish   # EoS NPC_HEIGANI
-    actor kind=SKY_LIVES_SUNFLORA facing=NORTH x=56.5 y=31.5 script=g1_s0_sunflora   # EoS NPC_KIMAWARI
-    actor kind=SKY_LIVES_DIGLETT facing=NORTH x=56.5 y=34 script=g1_s0_diglett   # EoS NPC_DIGUDA
-    actor kind=SKY_LIVES_DUGTRIO facing=NORTHEAST x=44.5 y=34 script=g1_s0_dugtrio   # EoS NPC_DAGUTORIO
-    actor kind=SKY_LIVES_CROAGUNK facing=NORTHEAST x=44.5 y=31.5 script=g1_s0_croagunk   # EoS NPC_GUREGGURU
+actors g2_s0_lives
+    actor kind=0 facing=NORTHWEST x=60.5 y=31.5 script=g2_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTHWEST x=60.5 y=34 script=g2_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_WIGGLYTUFF facing=SOUTH x=52.5 y=26 script=g2_s0_wigglytuff   # EoS NPC_PUKURIN
+    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=g2_s0_chatot   # EoS NPC_PERAPPU
+    actor kind=SKY_LIVES_LOUDRED facing=NORTH x=52.5 y=34 script=g2_s0_loudred   # EoS NPC_DOGOOMU
+    actor kind=SKY_LIVES_BIDOOF facing=NORTH x=52.5 y=31.5 script=g2_s0_bidoof   # EoS NPC_BIPPA
+    actor kind=SKY_LIVES_CHIMECHO facing=NORTH x=48.5 y=31.5 script=g2_s0_chimecho   # EoS NPC_CHIRIIN
+    actor kind=SKY_LIVES_CORPHISH facing=NORTH x=48.5 y=34 script=g2_s0_corphish   # EoS NPC_HEIGANI
+    actor kind=SKY_LIVES_SUNFLORA facing=NORTH x=56.5 y=31.5 script=g2_s0_sunflora   # EoS NPC_KIMAWARI
+    actor kind=SKY_LIVES_DIGLETT facing=NORTH x=56.5 y=34 script=g2_s0_diglett   # EoS NPC_DIGUDA
+    actor kind=SKY_LIVES_DUGTRIO facing=NORTHEAST x=44.5 y=34 script=g2_s0_dugtrio   # EoS NPC_DAGUTORIO
+    actor kind=SKY_LIVES_CROAGUNK facing=NORTHEAST x=44.5 y=31.5 script=g2_s0_croagunk   # EoS NPC_GUREGGURU
 end
 
 # ------------------------------------------------------------------------
-# group 2: EoS m05a0102 (V05P01A)
+# group 3: EoS m05a0102 (V05P01A)
 # ------------------------------------------------------------------------
 
-script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -302,10 +548,10 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 # ------------------------------------------------------------------------
-# group 3: EoS m05a0103 (V05P02A)
+# group 4: EoS m05a0103 (V05P02A)
 # ------------------------------------------------------------------------
 
-script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g4_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -326,21 +572,21 @@ script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g3_s0_obj0_v05p02a1   # EoS object V05P02A1_206, layer 0
+script g4_s0_obj0_v05p02a1   # EoS object V05P02A1_206, layer 0
     DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-objects g3_s0_objs
-    object kind=SKY_OBJ_V05P02A1 w=2 h=1 x=15 y=14.5 script=g3_s0_obj0_v05p02a1   # EoS V05P02A1_206
+objects g4_s0_objs
+    object kind=SKY_OBJ_LEAF w=2 h=1 x=15 y=14.5 script=g4_s0_obj0_v05p02a1   # EoS V05P02A1_206
 end
 
 # ------------------------------------------------------------------------
-# group 4: EoS m05a0104 (G01P04A)
+# group 5: EoS m05a0104 (G01P04A)
 # ------------------------------------------------------------------------
 
-script g4_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -549,12 +795,12 @@ script g4_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     TEXTBOX_CLEAR
     MSG_INSTANT text="{CENTER_ALIGN}{NAME_0} opened\n{CENTER_ALIGN}the Wonder Map."   # EoS message_Mail
     TEXTBOX_CLEAR
-    FANFARE_PLAY2 SE_SKY_EVENT_MAIN08_MAP_01   # EoS se_Play(6667) = SE_NUM_EVENT_MAIN08_MAP_01: not converted yet
+    FANFARE_PLAY2 SE_SKY_MAP_MARK   # EoS se_Play(6667)
     FADE_OUT wait=TRUE frames=15
     RET
 end
 
-script g4_s0_player   # EoS actor PLAYER, layer 0
+script g5_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -578,7 +824,7 @@ script g4_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g4_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g5_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -609,7 +855,7 @@ script g4_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-script g4_s1_wigglytuff   # EoS actor NPC_PUKURIN, layer 1
+script g5_s1_wigglytuff   # EoS actor NPC_PUKURIN, layer 1
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -619,7 +865,7 @@ script g4_s1_wigglytuff   # EoS actor NPC_PUKURIN, layer 1
     END_DELETE
 end
 
-script g4_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
+script g5_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
@@ -651,7 +897,7 @@ script g4_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
     END_DELETE   # EoS supervision_RemoveActing(1)
 end
 
-script g4_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
+script g5_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
@@ -678,7 +924,7 @@ script g4_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
     END_DELETE   # EoS supervision_RemoveActing(1)
 end
 
-script g4_s1_chimecho   # EoS actor NPC_CHIRIIN, layer 1
+script g5_s1_chimecho   # EoS actor NPC_CHIRIIN, layer 1
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHIMECHO id=0x0
@@ -705,7 +951,7 @@ script g4_s1_chimecho   # EoS actor NPC_CHIRIIN, layer 1
     END_DELETE   # EoS supervision_RemoveActing(1)
 end
 
-script g4_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
+script g5_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CORPHISH id=0x0
@@ -735,7 +981,7 @@ script g4_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
     END_DELETE   # EoS supervision_RemoveActing(1)
 end
 
-script g4_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
+script g5_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SUNFLORA id=0x0
@@ -768,7 +1014,7 @@ script g4_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
     END_DELETE   # EoS supervision_RemoveActing(1)
 end
 
-script g4_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
+script g5_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -792,7 +1038,7 @@ script g4_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
     END_DELETE
 end
 
-script g4_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
+script g5_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DUGTRIO id=0x0
@@ -828,7 +1074,7 @@ script g4_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
     END_DELETE
 end
 
-script g4_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
+script g5_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -853,7 +1099,7 @@ script g4_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
     END_DELETE   # EoS supervision_RemoveActing(1)
 end
 
-script g4_s2_chatot   # EoS actor NPC_PERAPPU, layer 2
+script g5_s2_chatot   # EoS actor NPC_PERAPPU, layer 2
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
@@ -870,74 +1116,75 @@ script g4_s2_chatot   # EoS actor NPC_PERAPPU, layer 2
     HALT
 end
 
-actors g4_s0_lives
-    actor kind=0 facing=WEST x=60.5 y=31.5 script=g4_s0_player   # EoS PLAYER
-    actor kind=34 facing=WEST x=60.5 y=34 script=g4_s0_partner   # EoS ATTENDANT1
+actors g5_s0_lives
+    actor kind=0 facing=WEST x=60.5 y=31.5 script=g5_s0_player   # EoS PLAYER
+    actor kind=34 facing=WEST x=60.5 y=34 script=g5_s0_partner   # EoS ATTENDANT1
 end
 
-actors g4_s1_lives
-    actor kind=SKY_LIVES_WIGGLYTUFF facing=SOUTH x=52.5 y=26 script=g4_s1_wigglytuff   # EoS NPC_PUKURIN
-    actor kind=SKY_LIVES_LOUDRED facing=NORTHEAST x=52.5 y=34 script=g4_s1_loudred   # EoS NPC_DOGOOMU
-    actor kind=SKY_LIVES_BIDOOF facing=SOUTHEAST x=52.5 y=31.5 script=g4_s1_bidoof   # EoS NPC_BIPPA
-    actor kind=SKY_LIVES_CHIMECHO facing=WEST x=48.5 y=31.5 script=g4_s1_chimecho   # EoS NPC_CHIRIIN
-    actor kind=SKY_LIVES_CORPHISH facing=WEST x=48.5 y=34 script=g4_s1_corphish   # EoS NPC_HEIGANI
-    actor kind=SKY_LIVES_SUNFLORA facing=SOUTH x=56.5 y=31.5 script=g4_s1_sunflora   # EoS NPC_KIMAWARI
-    actor kind=SKY_LIVES_DIGLETT facing=NORTH x=56.5 y=34 script=g4_s1_diglett   # EoS NPC_DIGUDA
-    actor kind=SKY_LIVES_DUGTRIO facing=EAST x=44.5 y=34 script=g4_s1_dugtrio   # EoS NPC_DAGUTORIO
-    actor kind=SKY_LIVES_CROAGUNK facing=EAST x=44.5 y=31.5 script=g4_s1_croagunk   # EoS NPC_GUREGGURU
+actors g5_s1_lives
+    actor kind=SKY_LIVES_WIGGLYTUFF facing=SOUTH x=52.5 y=26 script=g5_s1_wigglytuff   # EoS NPC_PUKURIN
+    actor kind=SKY_LIVES_LOUDRED facing=NORTHEAST x=52.5 y=34 script=g5_s1_loudred   # EoS NPC_DOGOOMU
+    actor kind=SKY_LIVES_BIDOOF facing=SOUTHEAST x=52.5 y=31.5 script=g5_s1_bidoof   # EoS NPC_BIPPA
+    actor kind=SKY_LIVES_CHIMECHO facing=WEST x=48.5 y=31.5 script=g5_s1_chimecho   # EoS NPC_CHIRIIN
+    actor kind=SKY_LIVES_CORPHISH facing=WEST x=48.5 y=34 script=g5_s1_corphish   # EoS NPC_HEIGANI
+    actor kind=SKY_LIVES_SUNFLORA facing=SOUTH x=56.5 y=31.5 script=g5_s1_sunflora   # EoS NPC_KIMAWARI
+    actor kind=SKY_LIVES_DIGLETT facing=NORTH x=56.5 y=34 script=g5_s1_diglett   # EoS NPC_DIGUDA
+    actor kind=SKY_LIVES_DUGTRIO facing=EAST x=44.5 y=34 script=g5_s1_dugtrio   # EoS NPC_DAGUTORIO
+    actor kind=SKY_LIVES_CROAGUNK facing=EAST x=44.5 y=31.5 script=g5_s1_croagunk   # EoS NPC_GUREGGURU
 end
 
-actors g4_s2_lives
-    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=g4_s2_chatot   # EoS NPC_PERAPPU
+actors g5_s2_lives
+    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=g5_s2_chatot   # EoS NPC_PERAPPU
 end
 
 # ------------------------------------------------------------------------
-# group 5: EoS m05a0202 (S01P01A)
+# group 6: EoS m05a0202 (S01P01A)
 # ------------------------------------------------------------------------
 
-script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
-    SELECT_MAP SKY_S01P01A   # EoS: the scene goes on on the map as it is
+    SELECT_MAP SKY_WORLD_MAP   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
     BGM_SWITCH SKY_WIGGLYTUFFS_GUILD_REMIX
-    # TODO eos: worldmap_SetMode(4);
-    # TODO eos: worldmap_SetLevel(1);
+    # eos: worldmap_SetMode(4); (MAP_SKY_WORLD_MAP is the level-1 panel)
+    # eos: worldmap_SetLevel(1); (MAP_SKY_WORLD_MAP is the level-1 panel)
     # eos: back2_SetMode(3); (the top screen)
-    # TODO eos: WaitSubScreen();
-    # TODO eos: worldmap_SetCamera(184);
+    # eos: WaitSubScreen(); (the top screen)
+    SKY_CAMERA_SET x=95 y=115   # EoS worldmap_SetCamera(184);
     WAIT 30
-    # TODO eos: worldmap_SetMark(184);
-    # TODO eos: worldmap_SetArrow(184);
+    # eos: worldmap_SetMark(184); (the map's own icon marks the place)
+    # eos: worldmap_SetArrow(184); (the map's own icon marks the place)
     PORTRAIT place=LEFT_BOTTOM_2 who=CHATOT emotion=NORMAL
     MSG_NPC who=CHATOT text=" Treasure Town is here."
     # eos: message_KeyWait(); (the line above waits for a button)
-    # TODO eos: worldmap_DeleteArrow();
+    # eos: worldmap_DeleteArrow(); (the map's own icon marks the place)
     MSG_NPC who=CHATOT text=" And...over here is where we\nwould like you to investigate."
     TEXTBOX_CLEAR
-    # TODO eos: worldmap_MoveCamera(7);
-    # TODO eos: WaitSubScreen();
-    # TODO eos: worldmap_SetArrow(7);
+    SKY_CAMERA_MOVE dy=-67 speed=512   # EoS worldmap_MoveCamera(7);
+    SKY_CAMERA_MOVE_X dx=31 speed=512
+    # eos: WaitSubScreen(); (the top screen)
+    # eos: worldmap_SetArrow(7); (the map's own icon marks the place)
     MSG_NPC who=CHATOT text=" See? There is a waterfall\nflowing here. ♪"
     MSG_NPC who=CHATOT text=" By all appearances, it's just an\nordinary waterfall."
     MSG_NPC who=CHATOT text=" But we've received intelligence\nthat the waterfall may conceal a secret."
     MSG_NPC who=CHATOT text=" And that's where you come in.\nWe want you lot to investigate the waterfall\nand determine what's there."
     TEXTBOX_CLEAR
-    FANFARE_PLAY2 SE_SKY_EVENT_MAIN08_MAP_01   # EoS se_Play(6667) = SE_NUM_EVENT_MAIN08_MAP_01: not converted yet
+    FANFARE_PLAY2 SE_SKY_MAP_MARK   # EoS se_Play(6667)
     # eos: screen2_FadeOut(1, 15); (the top screen)
     # eos: back2_SetMode(0); (the top screen)
     RET
 end
 
 # ------------------------------------------------------------------------
-# group 6: EoS m05a0203 (G01P04A)
+# group 7: EoS m05a0203 (G01P04A)
 # ------------------------------------------------------------------------
 
-script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -1019,7 +1266,7 @@ script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 66 5   # -> PLAYER: batch 5
     AWAIT_CUE_COND 68 5   # -> PARTNER: batch 5
     WAIT 30
-    # TODO eos: dungeon_mode(6) = DMODE_OPEN;   (script variable)
+    CMD_UNK_AF RESCUE_DUNGEON_SINISTER_WOODS TRUE   # EoS dungeon_mode(6) = DMODE_OPEN;
     RET
   LABEL 2
     TEXTBOX_CLEAR
@@ -1033,14 +1280,14 @@ script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     TEXTBOX_CLEAR
     MSG_INSTANT text="{CENTER_ALIGN}{NAME_0} opened\n{CENTER_ALIGN}the Wonder Map."   # EoS message_Mail
     TEXTBOX_CLEAR
-    FANFARE_PLAY2 SE_SKY_EVENT_MAIN08_MAP_01   # EoS se_Play(6667) = SE_NUM_EVENT_MAIN08_MAP_01: not converted yet
+    FANFARE_PLAY2 SE_SKY_MAP_MARK   # EoS se_Play(6667)
     FADE_OUT wait=TRUE frames=15
     RET
   LABEL 3
     RET
 end
 
-script g6_s0_player   # EoS actor PLAYER, layer 0
+script g7_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -1073,7 +1320,7 @@ script g6_s0_player   # EoS actor PLAYER, layer 0
     JUMP_LABEL 0
 end
 
-script g6_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g7_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -1132,7 +1379,7 @@ script g6_s0_partner   # EoS actor ATTENDANT1, layer 0
     JUMP_LABEL 6
 end
 
-script g6_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
+script g7_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
@@ -1172,17 +1419,17 @@ script g6_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
     JUMP_LABEL 0
 end
 
-actors g6_s0_lives
-    actor kind=0 facing=NORTH x=59 y=31 script=g6_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTH x=55 y=31 script=g6_s0_partner   # EoS ATTENDANT1
-    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=g6_s0_chatot   # EoS NPC_PERAPPU
+actors g7_s0_lives
+    actor kind=0 facing=NORTH x=59 y=31 script=g7_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=55 y=31 script=g7_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=g7_s0_chatot   # EoS NPC_PERAPPU
 end
 
 # ------------------------------------------------------------------------
-# group 7: EoS m05a0301 (D04P11A)
+# group 8: EoS m05a0301 (D04P11A)
 # ------------------------------------------------------------------------
 
-script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -1207,7 +1454,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     TEXTBOX_CLEAR
     AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
     AWAIT_CUE 67   # <- PARTNER done
-    FANFARE_PLAY2 SE_SKY_EVENT_EFF_FLASH_LIGHT   # EoS se_Play(5127) = SE_NUM_EVENT_EFF_FLASH_LIGHT: not converted yet
+    FANFARE_PLAY2 SE_SKY_FLASH_LIGHT   # EoS se_Play(5127)
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=3 color=RGB_U32(0xFF, 0xFF, 0xFF)
     WAIT 2
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=3 color=RGB_U32(0xFF, 0xFF, 0xFF)
@@ -1238,7 +1485,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     TEXTBOX_CLEAR
     ALERT_CUE 64   # -> PLAYER
     AWAIT_CUE 65   # <- PLAYER done
-    FANFARE_PLAY2 SE_SKY_EVENT_EFF_FLASH_LIGHT   # EoS se_Play(5127) = SE_NUM_EVENT_EFF_FLASH_LIGHT: not converted yet
+    FANFARE_PLAY2 SE_SKY_FLASH_LIGHT   # EoS se_Play(5127)
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=3 color=RGB_U32(0xFF, 0xFF, 0xFF)
     WAIT 2
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=3 color=RGB_U32(0xFF, 0xFF, 0xFF)
@@ -1288,7 +1535,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g7_s0_player   # EoS actor PLAYER, layer 0
+script g8_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -1332,7 +1579,7 @@ script g7_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g7_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g8_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -1378,16 +1625,16 @@ script g7_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-actors g7_s0_lives
-    actor kind=0 facing=NORTH x=33.5 y=47.5 script=g7_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTH x=29.5 y=45.5 script=g7_s0_partner   # EoS ATTENDANT1
+actors g8_s0_lives
+    actor kind=0 facing=NORTH x=33.5 y=47.5 script=g8_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=29.5 y=45.5 script=g8_s0_partner   # EoS ATTENDANT1
 end
 
 # ------------------------------------------------------------------------
-# group 8: EoS m05d0314 (D04P11A)
+# group 9: EoS m05d0314 (D04P11A)
 # ------------------------------------------------------------------------
 
-script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -1398,7 +1645,9 @@ script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 7
   LABEL 0
   LABEL 1
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback: EoS's scene stays lit)
+    FADE_OUT wait=TRUE frames=0
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     BGM_SWITCH SKY_THAT_SHAPE
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
@@ -1411,7 +1660,7 @@ script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 60
     SKY_CAMERA_MOVE dy=-64 speed=640   # EoS MovePositionOffset<performer 0>(2.5, 0, -64);
     AWAIT_CUE_COND 64 2   # -> WIGGLYTUFF: batch 2
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_DARK_PUKURIN>(256);
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_DARK_PUKURIN>(256); (back to the default drawing)
     AWAIT_CUE 65   # <- WIGGLYTUFF done
     SELECT_OBJECTS group=-1 sector=1   # EoS supervision_Acting(1)
     AWAIT_CUE_COND 66 1   # -> D04P11A1_18: batch 1
@@ -1421,7 +1670,7 @@ script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 3
     FADE_OUT wait=TRUE frames=30
   LABEL 4
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     RET
   LABEL 5
     WAIT 15
@@ -1430,7 +1679,7 @@ script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 6
     JUMP_LABEL 8
   LABEL 7
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=6 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushOut(1, 0, 6, 0, 0, 0); (the flashback: EoS's scene stays lit)
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=5 color=RGB_U32(0xFF, 0xFF, 0xFF)
     WAIT 30
     WAIT 80
@@ -1439,7 +1688,7 @@ script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g8_s0_wigglytuff   # EoS actor NPC_DARK_PUKURIN, layer 0
+script g9_s0_wigglytuff   # EoS actor NPC_DARK_PUKURIN, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1464,7 +1713,7 @@ script g8_s0_wigglytuff   # EoS actor NPC_DARK_PUKURIN, layer 0
     END_DELETE
 end
 
-script g8_s1_obj0_d04p11a1   # EoS object D04P11A1_18, layer 1
+script g9_s1_obj0_d04p11a1   # EoS object D04P11A1_18, layer 1
     DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
   LABEL 0
@@ -1476,19 +1725,19 @@ script g8_s1_obj0_d04p11a1   # EoS object D04P11A1_18, layer 1
     JUMP_LABEL 0
 end
 
-actors g8_s0_lives
-    actor kind=SKY_LIVES_WIGGLYTUFF_ANGRY facing=NORTH x=31.5 y=27.5 script=g8_s0_wigglytuff   # EoS NPC_DARK_PUKURIN
+actors g9_s0_lives
+    actor kind=SKY_LIVES_WIGGLYTUFF_ANGRY facing=NORTH x=31.5 y=27.5 script=g9_s0_wigglytuff   # EoS NPC_DARK_PUKURIN
 end
 
-objects g8_s1_objs
-    object kind=SKY_OBJ_D04P11A1 w=2 h=1 x=31.5 y=18.5 script=g8_s1_obj0_d04p11a1   # EoS D04P11A1_18
+objects g9_s1_objs
+    object kind=SKY_OBJ_SPLASH w=2 h=1 x=31.5 y=18.5 script=g9_s1_obj0_d04p11a1   # EoS D04P11A1_18
 end
 
 # ------------------------------------------------------------------------
-# group 9: EoS m05a0302 (D04P12A)
+# group 10: EoS m05a0302 (D04P12A)
 # ------------------------------------------------------------------------
 
-script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -1496,7 +1745,9 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_WATERFALL_CAVE
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=88 y=320   # EoS camera_SetMyself<performer 0>
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=6 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushOut(1, 0, 6, 0, 0, 0); (the flashback: EoS's scene stays lit)
+    FADE_OUT wait=TRUE frames=0
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     FADE_IN wait=TRUE frames=15
     SET_PLACE_MODE 4
     WAIT 30
@@ -1515,11 +1766,11 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 80
     FANFARE_PLAY2 SE_SKY_VISION_CUT   # EoS se_Play(5139)
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=5 color=RGB_U32(0xFF, 0xFF, 0xFF)
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     RET
 end
 
-script g9_s0_wigglytuff   # EoS actor NPC_DARK_PUKURIN, layer 0
+script g10_s0_wigglytuff   # EoS actor NPC_DARK_PUKURIN, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1539,15 +1790,15 @@ script g9_s0_wigglytuff   # EoS actor NPC_DARK_PUKURIN, layer 0
     END_DELETE
 end
 
-actors g9_s0_lives
-    actor kind=SKY_LIVES_WIGGLYTUFF_ANGRY facing=NORTH x=25.5 y=66.5 script=g9_s0_wigglytuff   # EoS NPC_DARK_PUKURIN
+actors g10_s0_lives
+    actor kind=SKY_LIVES_WIGGLYTUFF_ANGRY facing=NORTH x=25.5 y=66.5 script=g10_s0_wigglytuff   # EoS NPC_DARK_PUKURIN
 end
 
 # ------------------------------------------------------------------------
-# group 10: EoS m05a0303 (D04P11A)
+# group 11: EoS m05a0303 (D04P11A)
 # ------------------------------------------------------------------------
 
-script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -1679,11 +1930,11 @@ script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SKY_CAMERA_MOVE dy=-64 speed=640   # EoS Move2PositionOffset<performer 0>(2.5, 0, -64);
     ALERT_CUE 64   # -> PLAYER
     ALERT_CUE 66   # -> PARTNER
-    # TODO eos: ResetOutputAttribute<actor ACTOR_PLAYER>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_ATTENDANT1>(256);
+    # eos: ResetOutputAttribute<actor ACTOR_PLAYER>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_ATTENDANT1>(256); (back to the default drawing)
     AWAIT_CUE 65   # <- PLAYER done
     AWAIT_CUE 67   # <- PARTNER done
-    FANFARE_PLAY2 SE_SKY_EVENT_MAIN05_TOBIKOMU   # EoS se_Play(6675) = SE_NUM_EVENT_MAIN05_TOBIKOMU: not converted yet
+    FANFARE_PLAY2 SE_SKY_WATERFALL_DASH   # EoS se_Play(6675)
     SELECT_OBJECTS group=-1 sector=1   # EoS supervision_Acting(1)
     AWAIT_CUE_COND 68 0   # -> D04P11A1_18 (waits until it is ready)
     ALERT_CUE 64   # -> PLAYER
@@ -1701,7 +1952,7 @@ script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g10_s0_player   # EoS actor PLAYER, layer 0
+script g11_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -1736,7 +1987,7 @@ script g10_s0_player   # EoS actor PLAYER, layer 0
     END_DELETE
 end
 
-script g10_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g11_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -1818,13 +2069,13 @@ script g10_s0_partner   # EoS actor ATTENDANT1, layer 0
     END_DELETE
 end
 
-script g10_s1_obj0_d04p11a1   # EoS object D04P11A1_18, layer 1
+script g11_s1_obj0_d04p11a1   # EoS object D04P11A1_18, layer 1
     DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-script g10_s1_obj1_d04p11a1   # EoS object D04P11A1_18, layer 1
+script g11_s1_obj1_d04p11a1   # EoS object D04P11A1_18, layer 1
     DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -1832,21 +2083,21 @@ script g10_s1_obj1_d04p11a1   # EoS object D04P11A1_18, layer 1
     HALT
 end
 
-actors g10_s0_lives
-    actor kind=0 facing=WEST x=33.5 y=29.5 script=g10_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTH x=29.5 y=29.5 script=g10_s0_partner   # EoS ATTENDANT1
+actors g11_s0_lives
+    actor kind=0 facing=WEST x=33.5 y=29.5 script=g11_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=29.5 y=29.5 script=g11_s0_partner   # EoS ATTENDANT1
 end
 
-objects g10_s1_objs
-    object kind=SKY_OBJ_D04P11A1 w=2 h=1 x=29.5 y=20.5 script=g10_s1_obj0_d04p11a1   # EoS D04P11A1_18
-    object kind=SKY_OBJ_D04P11A1 w=2 h=1 x=33.5 y=20.5 script=g10_s1_obj1_d04p11a1   # EoS D04P11A1_18
+objects g11_s1_objs
+    object kind=SKY_OBJ_SPLASH w=2 h=1 x=29.5 y=20.5 script=g11_s1_obj0_d04p11a1   # EoS D04P11A1_18
+    object kind=SKY_OBJ_SPLASH w=2 h=1 x=33.5 y=20.5 script=g11_s1_obj1_d04p11a1   # EoS D04P11A1_18
 end
 
 # ------------------------------------------------------------------------
-# group 11: EoS m05a0304 (D04P12A)
+# group 12: EoS m05a0304 (D04P12A)
 # ------------------------------------------------------------------------
 
-script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -1858,7 +2109,7 @@ script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
-    FANFARE_PLAY2 SE_SKY_EVENT_MAIN05_ROLLING   # EoS se_Play(6657) = SE_NUM_EVENT_MAIN05_ROLLING: not converted yet
+    FANFARE_PLAY2 SE_SKY_BOULDER_ROLL   # EoS se_Play(6657)
     AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
     AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
     AWAIT_CUE 67   # <- PARTNER done
@@ -1915,7 +2166,7 @@ script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g11_s0_player   # EoS actor PLAYER, layer 0
+script g12_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -1954,7 +2205,7 @@ script g11_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g11_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g12_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -2006,16 +2257,16 @@ script g11_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-actors g11_s0_lives
-    actor kind=0 facing=NORTH x=27.5 y=66.5 script=g11_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTH x=23.5 y=66.5 script=g11_s0_partner   # EoS ATTENDANT1
+actors g12_s0_lives
+    actor kind=0 facing=NORTH x=27.5 y=66.5 script=g12_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=23.5 y=66.5 script=g12_s0_partner   # EoS ATTENDANT1
 end
 
 # ------------------------------------------------------------------------
-# group 12: EoS m05a0401 (G01P07A)
+# group 13: EoS m05a0401 (G01P07A)
 # ------------------------------------------------------------------------
 
-script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -2038,14 +2289,14 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g12_s0_player   # EoS actor PLAYER, layer 0
+script g13_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-script g12_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g13_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -2053,16 +2304,16 @@ script g12_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-actors g12_s0_lives
-    actor kind=0 facing=SOUTH x=20 y=22.5 script=g12_s0_player   # EoS PLAYER
-    actor kind=34 facing=SOUTH x=26 y=22.5 script=g12_s0_partner   # EoS ATTENDANT1
+actors g13_s0_lives
+    actor kind=0 facing=SOUTH x=20 y=22.5 script=g13_s0_player   # EoS PLAYER
+    actor kind=34 facing=SOUTH x=26 y=22.5 script=g13_s0_partner   # EoS ATTENDANT1
 end
 
 # ------------------------------------------------------------------------
-# group 13: EoS m05a0501 (D04P11A)
+# group 14: EoS m05a0501 (D04P11A)
 # ------------------------------------------------------------------------
 
-script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -2093,11 +2344,11 @@ script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SKY_CAMERA_MOVE dy=-64 speed=640   # EoS Move2PositionOffset<performer 0>(2.5, 0, -64);
     ALERT_CUE 66   # -> PLAYER
     ALERT_CUE 64   # -> PARTNER
-    # TODO eos: ResetOutputAttribute<actor ACTOR_PLAYER>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_ATTENDANT1>(256);
+    # eos: ResetOutputAttribute<actor ACTOR_PLAYER>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_ATTENDANT1>(256); (back to the default drawing)
     AWAIT_CUE 67   # <- PLAYER done
     AWAIT_CUE 65   # <- PARTNER done
-    FANFARE_PLAY2 SE_SKY_EVENT_MAIN05_TOBIKOMU   # EoS se_Play(6675) = SE_NUM_EVENT_MAIN05_TOBIKOMU: not converted yet
+    FANFARE_PLAY2 SE_SKY_WATERFALL_DASH   # EoS se_Play(6675)
     SELECT_OBJECTS group=-1 sector=1   # EoS supervision_Acting(1)
     AWAIT_CUE_COND 68 0   # -> D04P11A1_18 (waits until it is ready)
     ALERT_CUE 66   # -> PLAYER
@@ -2105,11 +2356,11 @@ script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     BGM_FADEOUT 60
     SKY_AMBIENCE_FADEOUT 60
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=15 color=RGB_U32(0xFF, 0xFF, 0xFF)
-    WAIT_FANFARE2 SE_SKY_EVENT_MAIN05_TOBIKOMU
+    WAIT_FANFARE2 SE_SKY_WATERFALL_DASH
     RET
 end
 
-script g13_s0_player   # EoS actor PLAYER, layer 0
+script g14_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -2128,7 +2379,7 @@ script g13_s0_player   # EoS actor PLAYER, layer 0
     END_DELETE
 end
 
-script g13_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g14_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -2148,13 +2399,13 @@ script g13_s0_partner   # EoS actor ATTENDANT1, layer 0
     END_DELETE
 end
 
-script g13_s1_obj0_d04p11a1   # EoS object D04P11A1_18, layer 1
+script g14_s1_obj0_d04p11a1   # EoS object D04P11A1_18, layer 1
     DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-script g13_s1_obj1_d04p11a1   # EoS object D04P11A1_18, layer 1
+script g14_s1_obj1_d04p11a1   # EoS object D04P11A1_18, layer 1
     DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -2162,21 +2413,21 @@ script g13_s1_obj1_d04p11a1   # EoS object D04P11A1_18, layer 1
     HALT
 end
 
-actors g13_s0_lives
-    actor kind=0 facing=NORTH x=33.5 y=34.5 script=g13_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTH x=29.5 y=34.5 script=g13_s0_partner   # EoS ATTENDANT1
+actors g14_s0_lives
+    actor kind=0 facing=NORTH x=33.5 y=34.5 script=g14_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=29.5 y=34.5 script=g14_s0_partner   # EoS ATTENDANT1
 end
 
-objects g13_s1_objs
-    object kind=SKY_OBJ_D04P11A1 w=2 h=1 x=29.5 y=20.5 script=g13_s1_obj0_d04p11a1   # EoS D04P11A1_18
-    object kind=SKY_OBJ_D04P11A1 w=2 h=1 x=33.5 y=20.5 script=g13_s1_obj1_d04p11a1   # EoS D04P11A1_18
+objects g14_s1_objs
+    object kind=SKY_OBJ_SPLASH w=2 h=1 x=29.5 y=20.5 script=g14_s1_obj0_d04p11a1   # EoS D04P11A1_18
+    object kind=SKY_OBJ_SPLASH w=2 h=1 x=33.5 y=20.5 script=g14_s1_obj1_d04p11a1   # EoS D04P11A1_18
 end
 
 # ------------------------------------------------------------------------
-# group 14: EoS m05a0502 (D04P12A)
+# group 15: EoS m05a0502 (D04P12A)
 # ------------------------------------------------------------------------
 
-script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -2188,7 +2439,7 @@ script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
-    FANFARE_PLAY2 SE_SKY_EVENT_MAIN05_ROLLING   # EoS se_Play(6657) = SE_NUM_EVENT_MAIN05_ROLLING: not converted yet
+    FANFARE_PLAY2 SE_SKY_BOULDER_ROLL   # EoS se_Play(6657)
     AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
     AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
     AWAIT_CUE 67   # <- PARTNER done
@@ -2224,7 +2475,7 @@ script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g14_s0_player   # EoS actor PLAYER, layer 0
+script g15_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -2257,7 +2508,7 @@ script g14_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g14_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g15_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -2292,16 +2543,16 @@ script g14_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-actors g14_s0_lives
-    actor kind=0 facing=NORTH x=27.5 y=66.5 script=g14_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTH x=23.5 y=66.5 script=g14_s0_partner   # EoS ATTENDANT1
+actors g15_s0_lives
+    actor kind=0 facing=NORTH x=27.5 y=66.5 script=g15_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=23.5 y=66.5 script=g15_s0_partner   # EoS ATTENDANT1
 end
 
 # ------------------------------------------------------------------------
-# group 15: EoS m05a0601 (D04P31A)
+# group 16: EoS m05a0601 (D04P31A)
 # ------------------------------------------------------------------------
 
-script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -2317,8 +2568,8 @@ script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 4
     AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
     AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
-    AWAIT_CUE_COND 68 0   # -> UNIT_NPC1 (waits until it is ready)
-    AWAIT_CUE_COND 70 0   # -> UNIT_NPC2 (waits until it is ready)
+    # eos: MovePositionMark<actor ACTOR_UNIT_NPC1>(1, Position<'m2', 31.5, 39.5>); (the team's other members: not on the GBA)
+    # eos: MovePositionMark<actor ACTOR_UNIT_NPC2>(1, Position<'m3', 36, 39.5>); (the team's other members: not on the GBA)
     AWAIT_CUE 67   # <- PLAYER done
     AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
     AWAIT_CUE 65   # <- PARTNER done
@@ -2342,8 +2593,10 @@ script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     ALERT_CUE 64   # -> PARTNER
     WAIT 10
     AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
-    AWAIT_CUE_COND 68 0   # -> UNIT_NPC1 (waits until it is ready)
-    AWAIT_CUE_COND 70 0   # -> UNIT_NPC2 (waits until it is ready)
+    # eos: MovePositionMark<actor ACTOR_UNIT_NPC1>(1, Position<'m7', 25.5, 31.5>); (the team's other members: not on the GBA)
+    # eos: MovePositionMark<actor ACTOR_UNIT_NPC2>(1, Position<'m8', 37.5, 31.5>); (the team's other members: not on the GBA)
+    # eos: Turn2Direction<actor ACTOR_UNIT_NPC1>(4, 10, DIR_UP); (the team's other members: not on the GBA)
+    # eos: Turn2Direction<actor ACTOR_UNIT_NPC2>(4, 10, DIR_UP); (the team's other members: not on the GBA)
     AWAIT_CUE 67   # <- PLAYER done
     WAIT 30
     AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
@@ -2468,7 +2721,7 @@ script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g15_s0_player   # EoS actor PLAYER, layer 0
+script g16_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -2522,7 +2775,7 @@ script g15_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g15_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g16_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -2597,49 +2850,25 @@ script g15_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-script g15_s0_unit_npc1   # EoS actor UNIT_NPC1, layer 0
-    DEBUGINFO
-    SELECT_ANIMATION 2
-    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
-    AWAIT_CUE 68
-    WALK_RELATIVE speed=256 dx=4 dy=-108   # EoS MovePositionMark to Position<'m2', 31.5, 39.5>
-    AWAIT_CUE 68
-    WALK_RELATIVE speed=256 dx=-48 dy=-64   # EoS MovePositionMark to Position<'m7', 25.5, 31.5>
-    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
-    HALT
-end
-
-script g15_s0_unit_npc2   # EoS actor UNIT_NPC2, layer 0
-    DEBUGINFO
-    SELECT_ANIMATION 2
-    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
-    AWAIT_CUE 70
-    WALK_RELATIVE speed=256 dx=8 dy=-108   # EoS MovePositionMark to Position<'m3', 36, 39.5>
-    AWAIT_CUE 70
-    WALK_RELATIVE speed=256 dx=12 dy=-64   # EoS MovePositionMark to Position<'m8', 37.5, 31.5>
-    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
-    HALT
-end
-
-actors g15_s0_lives
-    actor kind=0 facing=NORTH x=34.5 y=51.5 script=g15_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTH x=29 y=49.5 script=g15_s0_partner   # EoS ATTENDANT1
-    actor kind=SKY_LIVES_UNIT_NPC1 facing=NORTH x=31.5 y=53.5 script=g15_s0_unit_npc1   # EoS UNIT_NPC1
-    actor kind=SKY_LIVES_UNIT_NPC2 facing=NORTH x=35 y=53.5 script=g15_s0_unit_npc2   # EoS UNIT_NPC2
+actors g16_s0_lives
+    actor kind=0 facing=NORTH x=34.5 y=51.5 script=g16_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=29 y=49.5 script=g16_s0_partner   # EoS ATTENDANT1
 end
 
 # ------------------------------------------------------------------------
-# group 16: EoS m05d0615 (D04P31A)
+# group 17: EoS m05d0615 (D04P31A)
 # ------------------------------------------------------------------------
 
-script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_WATERFALL_CAVE_DEPTHS
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=136 y=120   # EoS camera_SetMyself<performer 0>
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=6 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushOut(1, 0, 6, 0, 0, 0); (the flashback: EoS's scene stays lit)
+    FADE_OUT wait=TRUE frames=0
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     FADE_IN wait=TRUE frames=5
     SET_PLACE_MODE 4
     WAIT 30
@@ -2652,7 +2881,7 @@ script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     ALERT_CUE 64   # -> WIGGLYTUFF
     AWAIT_CUE 65   # <- WIGGLYTUFF done
     WAIT 30
-    FANFARE_PLAY2 SE_SKY_EVENT_MAIN05_SWITCH   # EoS se_Play(6658) = SE_NUM_EVENT_MAIN05_SWITCH: not converted yet
+    FANFARE_PLAY2 SE_SKY_CAVE_SWITCH   # EoS se_Play(6658)
     WAIT 30
     ALERT_CUE 64   # -> WIGGLYTUFF
     AWAIT_CUE 65   # <- WIGGLYTUFF done
@@ -2670,7 +2899,7 @@ script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     ALERT_CUE 64   # -> WIGGLYTUFF
     AWAIT_CUE 65   # <- WIGGLYTUFF done
     WAIT 15
-    # TODO eos: supervision_SpecialActing(7, 0, 0);
+    # eos: supervision_SpecialActing(7, 0, 0); (a screen effect: not on the GBA)
     ALERT_CUE 64   # -> WIGGLYTUFF
     AWAIT_CUE 65   # <- WIGGLYTUFF done
     ALERT_CUE 64   # -> WIGGLYTUFF
@@ -2682,12 +2911,12 @@ script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FANFARE_PLAY2 SE_SKY_VISION_CUT   # EoS se_Play(5139)
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=5 color=RGB_U32(0xFF, 0xFF, 0xFF)
     CAMERA_SHAKE mode=OFF amp=0 period=0
-    # TODO eos: supervision_SpecialActing(3, 0, 0);
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: supervision_SpecialActing(3, 0, 0); (a screen effect: not on the GBA)
+    # eos: screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     RET
 end
 
-script g16_s0_wigglytuff   # EoS actor NPC_DARK_PUKURIN, layer 0
+script g17_s0_wigglytuff   # EoS actor NPC_DARK_PUKURIN, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2741,15 +2970,15 @@ script g16_s0_wigglytuff   # EoS actor NPC_DARK_PUKURIN, layer 0
     HALT
 end
 
-actors g16_s0_lives
-    actor kind=SKY_LIVES_WIGGLYTUFF_ANGRY facing=NORTH x=31.5 y=38.5 script=g16_s0_wigglytuff   # EoS NPC_DARK_PUKURIN
+actors g17_s0_lives
+    actor kind=SKY_LIVES_WIGGLYTUFF_ANGRY facing=NORTH x=31.5 y=38.5 script=g17_s0_wigglytuff   # EoS NPC_DARK_PUKURIN
 end
 
 # ------------------------------------------------------------------------
-# group 17: EoS m05d0616 (D04P31A)
+# group 18: EoS m05d0616 (D04P31A)
 # ------------------------------------------------------------------------
 
-script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -2792,7 +3021,7 @@ script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE 65   # <- PARTNER done
     MSG_INSTANT text="{CENTER_ALIGN}{NAME_1} just happened\n{CENTER_ALIGN}to push the gigantic gem!"   # EoS message_Mail
     TEXTBOX_CLEAR
-    FANFARE_PLAY2 SE_SKY_EVENT_MAIN05_SWITCH   # EoS se_Play(6658) = SE_NUM_EVENT_MAIN05_SWITCH: not converted yet
+    FANFARE_PLAY2 SE_SKY_CAVE_SWITCH   # EoS se_Play(6658)
     WAIT 30
     FANFARE_PLAY2 463   # EoS se_Play(8968)
     ALERT_CUE 66   # -> PLAYER
@@ -2803,14 +3032,14 @@ script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE 65   # <- PARTNER done
     ALERT_CUE 64   # -> PARTNER
     WAIT 60
-    FANFARE_PLAY2 SE_SKY_EVENT_EFF_QUAKE_LIGHT_L   # EoS se_Play(5131) = SE_NUM_EVENT_EFF_QUAKE_LIGHT_L: not converted yet
+    FANFARE_PLAY2 SE_SKY_QUAKE_LIGHT   # EoS se_Play(5131)
     CAMERA_SHAKE mode=CUSTOM amp=1 period=1   # EoS camera_SetEffect(2, 1, 1);
     WAIT 30
     ALERT_CUE 66   # -> PLAYER
     AWAIT_CUE 67   # <- PLAYER done
     ALERT_CUE 66   # -> PLAYER
-    AWAIT_CUE_COND 68 0   # -> UNIT_NPC1 (waits until it is ready)
-    AWAIT_CUE_COND 70 0   # -> UNIT_NPC2 (waits until it is ready)
+    # eos: SetEffect<actor ACTOR_UNIT_NPC1>(EFFECT_EXCLAMATION_MARK, 3); (the team's other members: not on the GBA)
+    # eos: SetEffect<actor ACTOR_UNIT_NPC2>(EFFECT_EXCLAMATION_MARK, 3); (the team's other members: not on the GBA)
     AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
     AWAIT_CUE 65   # <- PARTNER done
     PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
@@ -2821,48 +3050,48 @@ script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 15
     ALERT_CUE 64   # -> PARTNER
     WAIT 2
-    AWAIT_CUE_COND 68 0   # -> UNIT_NPC1 (waits until it is ready)
+    # eos: ExecuteCommon<actor ACTOR_UNIT_NPC1>(CORO_LOOK_AROUND_LEFT_FUNC_SERIES, 0); (the team's other members: not on the GBA)
     WAIT 5
-    AWAIT_CUE_COND 70 0   # -> UNIT_NPC2 (waits until it is ready)
+    # eos: ExecuteCommon<actor ACTOR_UNIT_NPC2>(CORO_LOOK_AROUND_DOWN_FUNC_SERIES, 0); (the team's other members: not on the GBA)
     AWAIT_CUE 65   # <- PARTNER done
-    FANFARE_PLAY2 SE_SKY_EVENT_EFF_QUAKE_HEAVY_L   # EoS se_Play(5130) = SE_NUM_EVENT_EFF_QUAKE_HEAVY_L: not converted yet
+    FANFARE_PLAY2 SE_SKY_QUAKE_HEAVY   # EoS se_Play(5130)
     CAMERA_SHAKE mode=CUSTOM amp=3 period=1   # EoS camera_SetEffect(2, 3, 1);
     WAIT 30
     AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
     AWAIT_CUE 67   # <- PLAYER done
     ALERT_CUE 64   # -> PARTNER
     AWAIT_CUE 65   # <- PARTNER done
-    AWAIT_CUE_COND 68 0   # -> UNIT_NPC1 (waits until it is ready)
-    AWAIT_CUE_COND 70 0   # -> UNIT_NPC2 (waits until it is ready)
+    # eos: Turn2Direction<actor ACTOR_UNIT_NPC1>(1, 10, DIR_RIGHT); (the team's other members: not on the GBA)
+    # eos: Turn2Direction<actor ACTOR_UNIT_NPC2>(1, 10, DIR_RIGHT); (the team's other members: not on the GBA)
     WAIT 15
     ALERT_CUE 64   # -> PARTNER
-    AWAIT_CUE_COND 68 0   # -> UNIT_NPC1 (waits until it is ready)
-    AWAIT_CUE_COND 70 0   # -> UNIT_NPC2 (waits until it is ready)
+    # eos: SetEffect<actor ACTOR_UNIT_NPC1>(EFFECT_SHOCKED_MIRRORED, 3); (the team's other members: not on the GBA)
+    # eos: SetEffect<actor ACTOR_UNIT_NPC2>(EFFECT_SHOCKED_MIRRORED, 3); (the team's other members: not on the GBA)
     AWAIT_CUE 65   # <- PARTNER done
     PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
     MSG_NPC who=PARTNER text=" Waaah! It's a flood!"
     TEXTBOX_CLEAR
     BGM_SWITCH SKY_STORMY_OCEAN1
-    # TODO eos: supervision_SpecialActing(7, 0, 0);
+    # eos: supervision_SpecialActing(7, 0, 0); (a screen effect: not on the GBA)
     ALERT_CUE 66   # -> PLAYER
-    AWAIT_CUE_COND 70 0   # -> UNIT_NPC2 (waits until it is ready)
+    # eos: MovePositionOffset<actor ACTOR_UNIT_NPC2>(1.5, -96, 0); (the team's other members: not on the GBA)
     WAIT 10
     ALERT_CUE 64   # -> PARTNER
     WAIT 20
-    AWAIT_CUE_COND 68 0   # -> UNIT_NPC1 (waits until it is ready)
+    # eos: MovePositionOffset<actor ACTOR_UNIT_NPC1>(1.1992, -40, 0); (the team's other members: not on the GBA)
     AWAIT_CUE 67   # <- PLAYER done
     ALERT_CUE 66   # -> PLAYER
-    AWAIT_CUE_COND 70 0   # -> UNIT_NPC2 (waits until it is ready)
+    # eos: SlidePositionOffset<actor ACTOR_UNIT_NPC2>(2, -180, 0); (the team's other members: not on the GBA)
     AWAIT_CUE 65   # <- PARTNER done
     ALERT_CUE 64   # -> PARTNER
-    AWAIT_CUE_COND 68 0   # -> UNIT_NPC1 (waits until it is ready)
+    # eos: SlidePositionOffset<actor ACTOR_UNIT_NPC1>(2, -180, 0); (the team's other members: not on the GBA)
     PORTRAIT place=LEFT_BOTTOM_FLIP who=PARTNER emotion=SHOUTING
     MSG_NPC who=PARTNER text=" Waaaaaaah!"
     WAIT 30
     FADE_OUT wait=TRUE frames=30
-    # TODO eos: supervision_SpecialActing(3, 0, 0);
+    # eos: supervision_SpecialActing(3, 0, 0); (a screen effect: not on the GBA)
     WAIT 60
-    FANFARE_FADEOUT2 120 SE_SKY_EVENT_EFF_QUAKE_HEAVY_L
+    FANFARE_FADEOUT2 120 SE_SKY_QUAKE_HEAVY
     BGM_FADEOUT 120
     FADE_OUT wait=TRUE frames=60
     FADE2_OUT wait=TRUE frames=0
@@ -2872,7 +3101,7 @@ script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g17_s0_player   # EoS actor PLAYER, layer 0
+script g18_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -2901,7 +3130,7 @@ script g17_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g17_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g18_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -2960,56 +3189,16 @@ script g17_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-script g17_s0_unit_npc1   # EoS actor UNIT_NPC1, layer 0
-    DEBUGINFO
-    SELECT_ANIMATION 2
-    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
-    AWAIT_CUE 68
-    EMOTION_EFFECT NOTICE
-    AWAIT_CUE 68
-    CALL_SCRIPT LOOK_AROUND_LEFT_FUNC   # EoS CORO_LOOK_AROUND_LEFT_FUNC_SERIES
-    AWAIT_CUE 68
-    ROTATE_TO speed=1 turn=DIR_TRANS_10 direction=EAST
-    AWAIT_CUE 68
-    EMOTION_EFFECT SHOCK
-    AWAIT_CUE 68
-    WALK_RELATIVE speed=307 dx=-40 dy=0
-    AWAIT_CUE 68
-    MOVE_RELATIVE speed=512 dx=-180 dy=0
-    HALT
-end
-
-script g17_s0_unit_npc2   # EoS actor UNIT_NPC2, layer 0
-    DEBUGINFO
-    SELECT_ANIMATION 2
-    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
-    AWAIT_CUE 70
-    EMOTION_EFFECT NOTICE
-    AWAIT_CUE 70
-    CALL_SCRIPT LOOK_AROUND_DOWN_FUNC   # EoS CORO_LOOK_AROUND_DOWN_FUNC_SERIES
-    AWAIT_CUE 70
-    ROTATE_TO speed=1 turn=DIR_TRANS_10 direction=EAST
-    AWAIT_CUE 70
-    EMOTION_EFFECT SHOCK
-    AWAIT_CUE 70
-    WALK_RELATIVE speed=384 dx=-96 dy=0
-    AWAIT_CUE 70
-    MOVE_RELATIVE speed=512 dx=-180 dy=0
-    HALT
-end
-
-actors g17_s0_lives
-    actor kind=0 facing=WEST x=35.5 y=24.5 script=g17_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTH x=31.5 y=20.5 script=g17_s0_partner   # EoS ATTENDANT1
-    actor kind=SKY_LIVES_UNIT_NPC1 facing=NORTH x=25.5 y=31.5 script=g17_s0_unit_npc1   # EoS UNIT_NPC1
-    actor kind=SKY_LIVES_UNIT_NPC2 facing=NORTH x=37.5 y=31.5 script=g17_s0_unit_npc2   # EoS UNIT_NPC2
+actors g18_s0_lives
+    actor kind=0 facing=WEST x=35.5 y=24.5 script=g18_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=31.5 y=20.5 script=g18_s0_partner   # EoS ATTENDANT1
 end
 
 # ------------------------------------------------------------------------
-# group 18: EoS m05a0602 (V05P03A)
+# group 19: EoS m05a0602 (V05P03A)
 # ------------------------------------------------------------------------
 
-script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -3025,7 +3214,7 @@ script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     FADE2_IN wait=TRUE frames=0
-    FANFARE_PLAY2 SE_SKY_EVENT_MAIN05_FLY   # EoS se_Play(6659) = SE_NUM_EVENT_MAIN05_FLY: not converted yet
+    FANFARE_PLAY2 SE_SKY_GEYSER_FLY   # EoS se_Play(6659)
     SELECT_OBJECTS group=-1 sector=1   # EoS supervision_Acting(1)
     SKY_CAMERA_MOVE dy=-80 speed=512   # EoS MovePositionMark<performer 0>(2, Position<'m0', 19.5, 43.5>);
     SKY_CAMERA_MOVE_X dx=4 speed=512
@@ -3041,17 +3230,17 @@ script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE2_OUT wait=TRUE frames=0
     # eos: supervision2_SpecialActing(3, 0, 0); (the top screen)
     # eos: back2_SetMode(0); (the top screen)
-    FANFARE_FADEOUT2 90 SE_SKY_EVENT_MAIN05_FLY
-    WAIT_FANFARE2 SE_SKY_EVENT_MAIN05_FLY
-    FANFARE_PLAY2 SE_SKY_EVENT_MAIN05_SPLASH   # EoS se_Play(6660) = SE_NUM_EVENT_MAIN05_SPLASH: not converted yet
-    WAIT_FANFARE2 SE_SKY_EVENT_MAIN05_SPLASH
+    FANFARE_FADEOUT2 90 SE_SKY_GEYSER_FLY
+    WAIT_FANFARE2 SE_SKY_GEYSER_FLY
+    FANFARE_PLAY2 SE_SKY_SPLASH   # EoS se_Play(6660)
+    WAIT_FANFARE2 SE_SKY_SPLASH
     TEXTBOX_CLEAR
     # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
     FADE2_IN wait=TRUE frames=0   # the text layer back for the next scene
     RET
 end
 
-script g18_s1_obj0_v05p03a1   # EoS object V05P03A1_207, layer 1
+script g19_s1_obj0_v05p03a1   # EoS object V05P03A1_207, layer 1
     DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -3063,15 +3252,15 @@ script g18_s1_obj0_v05p03a1   # EoS object V05P03A1_207, layer 1
     HALT
 end
 
-objects g18_s1_objs
-    object kind=SKY_OBJ_V05P03A1 w=2 h=1 x=19.5 y=55.5 script=g18_s1_obj0_v05p03a1   # EoS V05P03A1_207
+objects g19_s1_objs
+    object kind=SKY_OBJ_GEYSER w=2 h=1 x=19.5 y=55.5 script=g19_s1_obj0_v05p03a1   # EoS V05P03A1_207
 end
 
 # ------------------------------------------------------------------------
-# group 19: EoS m05a0603 (P02P01A)
+# group 20: EoS m05a0603 (P02P01A)
 # ------------------------------------------------------------------------
 
-script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g20_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -3086,20 +3275,20 @@ script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
     WAIT 5
     AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
-    # TODO eos: ResetOutputAttribute<actor ACTOR_PLAYER>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_ATTENDANT1>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_HIMEGUMA>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_RINGUMA>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_YARUKIMONO>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_MANKII>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_OKORIZARU>(256);
-    # TODO eos: SetEffect<actor ACTOR_PLAYER>(EFFECT_STUCK_IN_YELLOW_WATER, 4);
-    # TODO eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_STUCK_IN_YELLOW_WATER, 4);
-    # TODO eos: SetEffect<actor ACTOR_NPC_HIMEGUMA>(EFFECT_STUCK_IN_YELLOW_WATER, 4);
-    # TODO eos: SetEffect<actor ACTOR_NPC_RINGUMA>(EFFECT_STUCK_IN_YELLOW_WATER_DEEP, 4);
-    # TODO eos: SetEffect<actor ACTOR_NPC_YARUKIMONO>(EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM, 4);
-    # TODO eos: SetEffect<actor ACTOR_NPC_MANKII>(EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM2, 4);
-    # TODO eos: SetEffect<actor ACTOR_NPC_OKORIZARU>(EFFECT_STUCK_IN_YELLOW_WATER_DEEP2, 4);
+    # eos: ResetOutputAttribute<actor ACTOR_PLAYER>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_ATTENDANT1>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_HIMEGUMA>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_RINGUMA>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_YARUKIMONO>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_MANKII>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_OKORIZARU>(256); (back to the default drawing)
+    # eos: SetEffect<actor ACTOR_PLAYER>(EFFECT_STUCK_IN_YELLOW_WATER, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_STUCK_IN_YELLOW_WATER, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_NPC_HIMEGUMA>(EFFECT_STUCK_IN_YELLOW_WATER, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_NPC_RINGUMA>(EFFECT_STUCK_IN_YELLOW_WATER_DEEP, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_NPC_YARUKIMONO>(EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_NPC_MANKII>(EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM2, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_NPC_OKORIZARU>(EFFECT_STUCK_IN_YELLOW_WATER_DEEP2, 4); (in the Hot Spring's water: drawn whole on the GBA)
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 60
@@ -3168,12 +3357,12 @@ script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
     MSG_NPC who=TORKOAL text=" Unfold it for me."
     TEXTBOX_CLEAR
-    FANFARE_PLAY2 SE_SKY_EVENT_MAIN08_MAP_01   # EoS se_Play(6667) = SE_NUM_EVENT_MAIN08_MAP_01: not converted yet
+    FANFARE_PLAY2 SE_SKY_MAP_MARK   # EoS se_Play(6667)
     FADE_OUT wait=TRUE frames=30
     RET
 end
 
-script g19_s0_player   # EoS actor PLAYER, layer 0
+script g20_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3195,7 +3384,7 @@ script g19_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g19_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g20_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -3218,7 +3407,7 @@ script g19_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-script g19_s0_teddiursa   # EoS actor NPC_HIMEGUMA, layer 0
+script g20_s0_teddiursa   # EoS actor NPC_HIMEGUMA, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=TEDDIURSA id=0x0
@@ -3234,14 +3423,14 @@ script g19_s0_teddiursa   # EoS actor NPC_HIMEGUMA, layer 0
     HALT
 end
 
-script g19_s0_ursaring   # EoS actor NPC_RINGUMA, layer 0
+script g20_s0_ursaring   # EoS actor NPC_RINGUMA, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-script g19_s0_mankey   # EoS actor NPC_MANKII, layer 0
+script g20_s0_mankey   # EoS actor NPC_MANKII, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3250,21 +3439,21 @@ script g19_s0_mankey   # EoS actor NPC_MANKII, layer 0
     HALT
 end
 
-script g19_s0_primeape   # EoS actor NPC_OKORIZARU, layer 0
+script g20_s0_primeape   # EoS actor NPC_OKORIZARU, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-script g19_s0_vigoroth   # EoS actor NPC_YARUKIMONO, layer 0
+script g20_s0_vigoroth   # EoS actor NPC_YARUKIMONO, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-script g19_s0_torkoal   # EoS actor NPC_KOOTASU, layer 0
+script g20_s0_torkoal   # EoS actor NPC_KOOTASU, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=TORKOAL id=0x0
@@ -3279,91 +3468,77 @@ script g19_s0_torkoal   # EoS actor NPC_KOOTASU, layer 0
     HALT
 end
 
-script g19_s0_unit_npc1   # EoS actor UNIT_NPC1, layer 0
-    DEBUGINFO
-    SELECT_ANIMATION 2
-    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
-    HALT
-end
-
-script g19_s0_unit_npc2   # EoS actor UNIT_NPC2, layer 0
-    DEBUGINFO
-    SELECT_ANIMATION 2
-    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
-    HALT
-end
-
-actors g19_s0_lives
-    actor kind=0 facing=EAST x=35 y=25.5 script=g19_s0_player   # EoS PLAYER
-    actor kind=34 facing=WEST x=30 y=25.5 script=g19_s0_partner   # EoS ATTENDANT1
-    actor kind=SKY_LIVES_TEDDIURSA facing=SOUTH x=27.5 y=21.5 script=g19_s0_teddiursa   # EoS NPC_HIMEGUMA
-    actor kind=SKY_LIVES_URSARING facing=NORTHWEST x=37.5 y=29.5 script=g19_s0_ursaring   # EoS NPC_RINGUMA
-    actor kind=SKY_LIVES_MANKEY facing=SOUTHWEST x=37.5 y=22.5 script=g19_s0_mankey   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=NORTHEAST x=25.5 y=28.5 script=g19_s0_primeape   # EoS NPC_OKORIZARU
-    actor kind=SKY_LIVES_VIGOROTH facing=NORTH x=32.5 y=30.5 script=g19_s0_vigoroth   # EoS NPC_YARUKIMONO
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTHWEST x=39.5 y=16.5 script=g19_s0_torkoal   # EoS NPC_KOOTASU
-    actor kind=SKY_LIVES_UNIT_NPC1 facing=NORTHEAST x=18.5 y=31.5 script=g19_s0_unit_npc1   # EoS UNIT_NPC1
-    actor kind=SKY_LIVES_UNIT_NPC2 facing=NORTHWEST x=47.5 y=31.5 script=g19_s0_unit_npc2   # EoS UNIT_NPC2
+actors g20_s0_lives
+    actor kind=0 facing=EAST x=35 y=25.5 script=g20_s0_player   # EoS PLAYER
+    actor kind=34 facing=WEST x=30 y=25.5 script=g20_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_TEDDIURSA facing=SOUTH x=27.5 y=21.5 script=g20_s0_teddiursa   # EoS NPC_HIMEGUMA
+    actor kind=SKY_LIVES_URSARING facing=NORTHWEST x=37.5 y=29.5 script=g20_s0_ursaring   # EoS NPC_RINGUMA
+    actor kind=SKY_LIVES_MANKEY facing=SOUTHWEST x=37.5 y=22.5 script=g20_s0_mankey   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=NORTHEAST x=25.5 y=28.5 script=g20_s0_primeape   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_VIGOROTH facing=NORTH x=32.5 y=30.5 script=g20_s0_vigoroth   # EoS NPC_YARUKIMONO
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTHWEST x=39.5 y=16.5 script=g20_s0_torkoal   # EoS NPC_KOOTASU
 end
 
 # ------------------------------------------------------------------------
-# group 20: EoS m05a0604 (S01P01A)
+# group 21: EoS m05a0604 (S01P01A)
 # ------------------------------------------------------------------------
 
-script g20_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g21_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=TORKOAL id=SKY_LIVES_TORKOAL   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
-    SELECT_MAP SKY_S01P01A   # EoS: the scene goes on on the map as it is
+    SELECT_MAP SKY_WORLD_MAP   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
     BGM_SWITCH SKY_HEARTWARMING
-    # TODO eos: worldmap_SetMode(4);
-    # TODO eos: worldmap_SetLevel(1);
+    # eos: worldmap_SetMode(4); (MAP_SKY_WORLD_MAP is the level-1 panel)
+    # eos: worldmap_SetLevel(1); (MAP_SKY_WORLD_MAP is the level-1 panel)
     # eos: back2_SetMode(3); (the top screen)
-    # TODO eos: WaitSubScreen();
-    # TODO eos: worldmap_SetCamera(192);
+    # eos: WaitSubScreen(); (the top screen)
+    SKY_CAMERA_SET x=158 y=98   # EoS worldmap_SetCamera(192);
     WAIT 30
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=TORKOAL emotion=NORMAL
     MSG_NPC who=TORKOAL text=" There.{WAIT_PRESS} We are here."
     TEXTBOX_CLEAR
-    # TODO eos: worldmap_SetArrow(192);
+    # eos: worldmap_SetArrow(192); (the map's own icon marks the place)
     MSG_NPC who=TORKOAL text=" This is the Hot Spring's location."
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
     PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
     MSG_NPC who=PARTNER text=" Oh. OK."
     TEXTBOX_CLEAR
-    # TODO eos: worldmap_DeleteArrow();
-    # TODO eos: worldmap_MoveCamera(7);
-    # TODO eos: WaitSubScreen();
-    # TODO eos: worldmap_SetArrow(7);
+    # eos: worldmap_DeleteArrow(); (the map's own icon marks the place)
+    SKY_CAMERA_MOVE dy=-50 speed=512   # EoS worldmap_MoveCamera(7);
+    SKY_CAMERA_MOVE_X dx=-32 speed=512
+    # eos: WaitSubScreen(); (the top screen)
+    # eos: worldmap_SetArrow(7); (the map's own icon marks the place)
     MSG_NPC who=PARTNER text=" The waterfall's located here,\nso..."
     TEXTBOX_CLEAR
     WAIT 30
     PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
     MSG_NPC who=PARTNER text=" Hey! Check this out,\n{NAME_0}!"
     TEXTBOX_CLEAR
-    # TODO eos: worldmap_DeleteArrow();
-    # TODO eos: worldmap_MoveCamera(192);
-    # TODO eos: WaitSubScreen();
-    # TODO eos: worldmap_SetArrow(192);
+    # eos: worldmap_DeleteArrow(); (the map's own icon marks the place)
+    SKY_CAMERA_MOVE dy=50 speed=512   # EoS worldmap_MoveCamera(192);
+    SKY_CAMERA_MOVE_X dx=32 speed=512
+    # eos: WaitSubScreen(); (the top screen)
+    # eos: worldmap_SetArrow(192); (the map's own icon marks the place)
     MSG_NPC who=PARTNER text=" The water carried us all the way\nover here."
     TEXTBOX_CLEAR
-    FANFARE_PLAY2 SE_SKY_EVENT_MAIN08_MAP_01   # EoS se_Play(6667) = SE_NUM_EVENT_MAIN08_MAP_01: not converted yet
+    FANFARE_PLAY2 SE_SKY_MAP_MARK   # EoS se_Play(6667)
     # eos: screen2_FadeOut(1, 15); (the top screen)
     # eos: back2_SetMode(0); (the top screen)
     RET
 end
 
 # ------------------------------------------------------------------------
-# group 21: EoS m05a0606 (P02P01A)
+# group 22: EoS m05a0606 (P02P01A)
 # ------------------------------------------------------------------------
 
-script g21_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g22_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -3375,24 +3550,24 @@ script g21_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 0
   LABEL 1
     BGM_SWITCH SKY_HEARTWARMING
-    SELECT_LIVES group=-1 sector=8   # EoS supervision_Acting(8)
+    # eos: supervision_Acting(8); (only the camera's performer)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=144 y=140   # EoS camera_SetMyself<performer 0>
     WAIT 1
-    # TODO eos: ResetOutputAttribute<actor ACTOR_PLAYER>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_ATTENDANT1>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_HIMEGUMA>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_RINGUMA>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_YARUKIMONO>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_MANKII>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_OKORIZARU>(256);
-    # TODO eos: SetEffect<actor ACTOR_PLAYER>(EFFECT_STUCK_IN_YELLOW_WATER, 4);
-    # TODO eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_STUCK_IN_YELLOW_WATER, 4);
-    # TODO eos: SetEffect<actor ACTOR_NPC_HIMEGUMA>(EFFECT_STUCK_IN_YELLOW_WATER, 4);
-    # TODO eos: SetEffect<actor ACTOR_NPC_RINGUMA>(EFFECT_STUCK_IN_YELLOW_WATER_DEEP, 4);
-    # TODO eos: SetEffect<actor ACTOR_NPC_YARUKIMONO>(EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM, 4);
-    # TODO eos: SetEffect<actor ACTOR_NPC_MANKII>(EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM2, 4);
-    # TODO eos: SetEffect<actor ACTOR_NPC_OKORIZARU>(EFFECT_STUCK_IN_YELLOW_WATER_DEEP2, 4);
+    # eos: ResetOutputAttribute<actor ACTOR_PLAYER>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_ATTENDANT1>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_HIMEGUMA>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_RINGUMA>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_YARUKIMONO>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_MANKII>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_OKORIZARU>(256); (back to the default drawing)
+    # eos: SetEffect<actor ACTOR_PLAYER>(EFFECT_STUCK_IN_YELLOW_WATER, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_STUCK_IN_YELLOW_WATER, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_NPC_HIMEGUMA>(EFFECT_STUCK_IN_YELLOW_WATER, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_NPC_RINGUMA>(EFFECT_STUCK_IN_YELLOW_WATER_DEEP, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_NPC_YARUKIMONO>(EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_NPC_MANKII>(EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM2, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_NPC_OKORIZARU>(EFFECT_STUCK_IN_YELLOW_WATER_DEEP2, 4); (in the Hot Spring's water: drawn whole on the GBA)
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
@@ -3450,24 +3625,26 @@ script g21_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 9
     JUMP_LABEL 11
   LABEL 10
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback: EoS's scene stays lit)
+    FADE_OUT wait=TRUE frames=0
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=144 y=140   # EoS camera_SetMyself<performer 0>
     WAIT 1
-    # TODO eos: ResetOutputAttribute<actor ACTOR_PLAYER>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_ATTENDANT1>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_HIMEGUMA>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_RINGUMA>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_YARUKIMONO>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_MANKII>(256);
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_OKORIZARU>(256);
-    # TODO eos: SetEffect<actor ACTOR_PLAYER>(EFFECT_STUCK_IN_YELLOW_WATER, 4);
-    # TODO eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_STUCK_IN_YELLOW_WATER, 4);
-    # TODO eos: SetEffect<actor ACTOR_NPC_HIMEGUMA>(EFFECT_STUCK_IN_YELLOW_WATER, 4);
-    # TODO eos: SetEffect<actor ACTOR_NPC_RINGUMA>(EFFECT_STUCK_IN_YELLOW_WATER_DEEP, 4);
-    # TODO eos: SetEffect<actor ACTOR_NPC_YARUKIMONO>(EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM, 4);
-    # TODO eos: SetEffect<actor ACTOR_NPC_MANKII>(EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM2, 4);
-    # TODO eos: SetEffect<actor ACTOR_NPC_OKORIZARU>(EFFECT_STUCK_IN_YELLOW_WATER_DEEP2, 4);
+    # eos: ResetOutputAttribute<actor ACTOR_PLAYER>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_ATTENDANT1>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_HIMEGUMA>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_RINGUMA>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_YARUKIMONO>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_MANKII>(256); (back to the default drawing)
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_OKORIZARU>(256); (back to the default drawing)
+    # eos: SetEffect<actor ACTOR_PLAYER>(EFFECT_STUCK_IN_YELLOW_WATER, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_ATTENDANT1>(EFFECT_STUCK_IN_YELLOW_WATER, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_NPC_HIMEGUMA>(EFFECT_STUCK_IN_YELLOW_WATER, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_NPC_RINGUMA>(EFFECT_STUCK_IN_YELLOW_WATER_DEEP, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_NPC_YARUKIMONO>(EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_NPC_MANKII>(EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM2, 4); (in the Hot Spring's water: drawn whole on the GBA)
+    # eos: SetEffect<actor ACTOR_NPC_OKORIZARU>(EFFECT_STUCK_IN_YELLOW_WATER_DEEP2, 4); (in the Hot Spring's water: drawn whole on the GBA)
     FADE_IN wait=TRUE frames=30
     WAIT 30
     AWAIT_CUE_COND 64 3   # -> TORKOAL: batch 3
@@ -3477,7 +3654,7 @@ script g21_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g21_s0_player   # EoS actor PLAYER, layer 0
+script g22_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3490,7 +3667,7 @@ script g21_s0_player   # EoS actor PLAYER, layer 0
     JUMP_LABEL 0
 end
 
-script g21_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g22_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -3515,7 +3692,7 @@ script g21_s0_partner   # EoS actor ATTENDANT1, layer 0
     JUMP_LABEL 0
 end
 
-script g21_s0_teddiursa   # EoS actor NPC_HIMEGUMA, layer 0
+script g22_s0_teddiursa   # EoS actor NPC_HIMEGUMA, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3528,14 +3705,14 @@ script g21_s0_teddiursa   # EoS actor NPC_HIMEGUMA, layer 0
     JUMP_LABEL 0
 end
 
-script g21_s0_ursaring   # EoS actor NPC_RINGUMA, layer 0
+script g22_s0_ursaring   # EoS actor NPC_RINGUMA, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-script g21_s0_mankey   # EoS actor NPC_MANKII, layer 0
+script g22_s0_mankey   # EoS actor NPC_MANKII, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3548,21 +3725,21 @@ script g21_s0_mankey   # EoS actor NPC_MANKII, layer 0
     JUMP_LABEL 0
 end
 
-script g21_s0_primeape   # EoS actor NPC_OKORIZARU, layer 0
+script g22_s0_primeape   # EoS actor NPC_OKORIZARU, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-script g21_s0_vigoroth   # EoS actor NPC_YARUKIMONO, layer 0
+script g22_s0_vigoroth   # EoS actor NPC_YARUKIMONO, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-script g21_s0_torkoal   # EoS actor NPC_KOOTASU, layer 0
+script g22_s0_torkoal   # EoS actor NPC_KOOTASU, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=TORKOAL id=0x0
@@ -3586,41 +3763,22 @@ script g21_s0_torkoal   # EoS actor NPC_KOOTASU, layer 0
     JUMP_LABEL 0
 end
 
-script g21_s8_unit_npc1   # EoS actor UNIT_NPC1, layer 8
-    DEBUGINFO
-    SELECT_ANIMATION 2
-    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
-    HALT
-end
-
-script g21_s8_unit_npc2   # EoS actor UNIT_NPC2, layer 8
-    DEBUGINFO
-    SELECT_ANIMATION 2
-    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
-    HALT
-end
-
-actors g21_s0_lives
-    actor kind=0 facing=NORTH x=35 y=25.5 script=g21_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTH x=30 y=25.5 script=g21_s0_partner   # EoS ATTENDANT1
-    actor kind=SKY_LIVES_TEDDIURSA facing=NORTHEAST x=27.5 y=23.5 script=g21_s0_teddiursa   # EoS NPC_HIMEGUMA
-    actor kind=SKY_LIVES_URSARING facing=NORTHWEST x=37.5 y=29.5 script=g21_s0_ursaring   # EoS NPC_RINGUMA
-    actor kind=SKY_LIVES_MANKEY facing=NORTHWEST x=37.5 y=22.5 script=g21_s0_mankey   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=NORTHEAST x=25.5 y=28.5 script=g21_s0_primeape   # EoS NPC_OKORIZARU
-    actor kind=SKY_LIVES_VIGOROTH facing=NORTH x=32.5 y=30.5 script=g21_s0_vigoroth   # EoS NPC_YARUKIMONO
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=32.5 y=18.5 script=g21_s0_torkoal   # EoS NPC_KOOTASU
-end
-
-actors g21_s8_lives
-    actor kind=SKY_LIVES_UNIT_NPC1 facing=NORTHEAST x=18.5 y=31.5 script=g21_s8_unit_npc1   # EoS UNIT_NPC1
-    actor kind=SKY_LIVES_UNIT_NPC2 facing=NORTHWEST x=47.5 y=31.5 script=g21_s8_unit_npc2   # EoS UNIT_NPC2
+actors g22_s0_lives
+    actor kind=0 facing=NORTH x=35 y=25.5 script=g22_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=30 y=25.5 script=g22_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_TEDDIURSA facing=NORTHEAST x=27.5 y=23.5 script=g22_s0_teddiursa   # EoS NPC_HIMEGUMA
+    actor kind=SKY_LIVES_URSARING facing=NORTHWEST x=37.5 y=29.5 script=g22_s0_ursaring   # EoS NPC_RINGUMA
+    actor kind=SKY_LIVES_MANKEY facing=NORTHWEST x=37.5 y=22.5 script=g22_s0_mankey   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=NORTHEAST x=25.5 y=28.5 script=g22_s0_primeape   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_VIGOROTH facing=NORTH x=32.5 y=30.5 script=g22_s0_vigoroth   # EoS NPC_YARUKIMONO
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=32.5 y=18.5 script=g22_s0_torkoal   # EoS NPC_KOOTASU
 end
 
 # ------------------------------------------------------------------------
-# group 22: EoS m05a0701 (G01P04A)
+# group 23: EoS m05a0701 (G01P04A)
 # ------------------------------------------------------------------------
 
-script g22_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -3687,7 +3845,7 @@ script g22_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g22_s0_player   # EoS actor PLAYER, layer 0
+script g23_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -3698,7 +3856,7 @@ script g22_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g22_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g23_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -3718,7 +3876,7 @@ script g22_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-script g22_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
+script g23_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
@@ -3742,17 +3900,17 @@ script g22_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
     HALT
 end
 
-actors g22_s0_lives
-    actor kind=0 facing=NORTH x=59 y=31.5 script=g22_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTH x=55 y=31.5 script=g22_s0_partner   # EoS ATTENDANT1
-    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=g22_s0_chatot   # EoS NPC_PERAPPU
+actors g23_s0_lives
+    actor kind=0 facing=NORTH x=59 y=31.5 script=g23_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=55 y=31.5 script=g23_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=g23_s0_chatot   # EoS NPC_PERAPPU
 end
 
 # ------------------------------------------------------------------------
-# group 23: EoS m05d0314 (D04P11A)
+# group 24: EoS m05d0314 (D04P11A)
 # ------------------------------------------------------------------------
 
-script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g24_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -3763,7 +3921,9 @@ script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 0
   LABEL 0
   LABEL 1
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback: EoS's scene stays lit)
+    FADE_OUT wait=TRUE frames=0
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     BGM_SWITCH SKY_THAT_SHAPE
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
@@ -3776,7 +3936,7 @@ script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 60
     SKY_CAMERA_MOVE dy=-64 speed=640   # EoS MovePositionOffset<performer 0>(2.5, 0, -64);
     AWAIT_CUE_COND 64 2   # -> WIGGLYTUFF: batch 2
-    # TODO eos: ResetOutputAttribute<actor ACTOR_NPC_DARK_PUKURIN>(256);
+    # eos: ResetOutputAttribute<actor ACTOR_NPC_DARK_PUKURIN>(256); (back to the default drawing)
     AWAIT_CUE 65   # <- WIGGLYTUFF done
     SELECT_OBJECTS group=-1 sector=1   # EoS supervision_Acting(1)
     AWAIT_CUE_COND 66 1   # -> D04P11A1_18: batch 1
@@ -3786,7 +3946,7 @@ script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 3
     FADE_OUT wait=TRUE frames=30
   LABEL 4
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     RET
   LABEL 5
     WAIT 15
@@ -3795,7 +3955,7 @@ script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 6
     JUMP_LABEL 8
   LABEL 7
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=6 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushOut(1, 0, 6, 0, 0, 0); (the flashback: EoS's scene stays lit)
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=5 color=RGB_U32(0xFF, 0xFF, 0xFF)
     WAIT 30
     WAIT 80
@@ -3804,7 +3964,7 @@ script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g23_s0_wigglytuff   # EoS actor NPC_DARK_PUKURIN, layer 0
+script g24_s0_wigglytuff   # EoS actor NPC_DARK_PUKURIN, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3829,7 +3989,7 @@ script g23_s0_wigglytuff   # EoS actor NPC_DARK_PUKURIN, layer 0
     END_DELETE
 end
 
-script g23_s1_obj0_d04p11a1   # EoS object D04P11A1_18, layer 1
+script g24_s1_obj0_d04p11a1   # EoS object D04P11A1_18, layer 1
     DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
   LABEL 0
@@ -3841,19 +4001,19 @@ script g23_s1_obj0_d04p11a1   # EoS object D04P11A1_18, layer 1
     JUMP_LABEL 0
 end
 
-actors g23_s0_lives
-    actor kind=SKY_LIVES_WIGGLYTUFF_ANGRY facing=NORTH x=31.5 y=27.5 script=g23_s0_wigglytuff   # EoS NPC_DARK_PUKURIN
+actors g24_s0_lives
+    actor kind=SKY_LIVES_WIGGLYTUFF_ANGRY facing=NORTH x=31.5 y=27.5 script=g24_s0_wigglytuff   # EoS NPC_DARK_PUKURIN
 end
 
-objects g23_s1_objs
-    object kind=SKY_OBJ_D04P11A1 w=2 h=1 x=31.5 y=18.5 script=g23_s1_obj0_d04p11a1   # EoS D04P11A1_18
+objects g24_s1_objs
+    object kind=SKY_OBJ_SPLASH w=2 h=1 x=31.5 y=18.5 script=g24_s1_obj0_d04p11a1   # EoS D04P11A1_18
 end
 
 # ------------------------------------------------------------------------
-# group 24: EoS m05d0614 (D04P31A)
+# group 25: EoS m05d0614 (D04P31A)
 # ------------------------------------------------------------------------
 
-script g24_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g25_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -3866,7 +4026,9 @@ script g24_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 0
   LABEL 0
   LABEL 1
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback: EoS's scene stays lit)
+    FADE_OUT wait=TRUE frames=0
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
@@ -3881,7 +4043,7 @@ script g24_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 64 4   # -> WIGGLYTUFF: batch 4
     AWAIT_CUE 65   # <- WIGGLYTUFF done
     WAIT 15
-    # TODO eos: supervision_SpecialActing(7, 0, 0);
+    # eos: supervision_SpecialActing(7, 0, 0); (a screen effect: not on the GBA)
     AWAIT_CUE_COND 64 5   # -> WIGGLYTUFF: batch 5
     AWAIT_CUE 65   # <- WIGGLYTUFF done
     AWAIT_CUE_COND 64 6   # -> WIGGLYTUFF: batch 6
@@ -3891,11 +4053,13 @@ script g24_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 64 8   # -> WIGGLYTUFF: batch 8
     WAIT 30
     FADE_OUT wait=TRUE frames=30
-    # TODO eos: supervision_SpecialActing(3, 0, 0);
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: supervision_SpecialActing(3, 0, 0); (a screen effect: not on the GBA)
+    # eos: screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     RET
   LABEL 3
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=6 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushOut(1, 0, 6, 0, 0, 0); (the flashback: EoS's scene stays lit)
+    FADE_OUT wait=TRUE frames=0
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     FADE_IN wait=TRUE frames=30
     WAIT 30
     JUMP_LABEL 2
@@ -3903,7 +4067,7 @@ script g24_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g24_s0_wigglytuff   # EoS actor NPC_DARK_PUKURIN, layer 0
+script g25_s0_wigglytuff   # EoS actor NPC_DARK_PUKURIN, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3960,25 +4124,27 @@ script g24_s0_wigglytuff   # EoS actor NPC_DARK_PUKURIN, layer 0
     JUMP_LABEL 0
 end
 
-actors g24_s0_lives
-    actor kind=SKY_LIVES_WIGGLYTUFF_ANGRY facing=EAST x=31.5 y=23 script=g24_s0_wigglytuff   # EoS NPC_DARK_PUKURIN
+actors g25_s0_lives
+    actor kind=SKY_LIVES_WIGGLYTUFF_ANGRY facing=EAST x=31.5 y=23 script=g25_s0_wigglytuff   # EoS NPC_DARK_PUKURIN
 end
 
 # ------------------------------------------------------------------------
-# group 25: EoS m05a0704 (S02P01A)
+# group 26: EoS m05a0704 (S02P01A)
 # ------------------------------------------------------------------------
 
-script g25_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g26_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     BGM_SWITCH SKY_THAT_SHAPE
-    SELECT_MAP SKY_S02P01A
+    SELECT_MAP SKY_THAT_SHAPE
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=64 y=32   # EoS camera_SetMyself<performer 0>
     WAIT 1
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=6 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushOut(1, 0, 6, 0, 0, 0); (the flashback: EoS's scene stays lit)
+    FADE_OUT wait=TRUE frames=0
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     AWAIT_CUE_COND 64 0   # -> WIGGLYTUFF (waits until it is ready)
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
     FADE_IN wait=TRUE frames=30
@@ -3999,7 +4165,7 @@ script g25_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 64 0   # -> WIGGLYTUFF (waits until it is ready)
     AWAIT_CUE 65   # <- WIGGLYTUFF done
     FANFARE_PLAY2 SE_SKY_NOTICE_3   # EoS se_Play(8966)
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     ALERT_CUE 64   # -> WIGGLYTUFF
     WAIT_FANFARE2 SE_SKY_NOTICE_3
     # eos: message_SetActor(ACTOR_PLAYER);
@@ -4013,7 +4179,7 @@ script g25_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g25_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
+script g26_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4028,15 +4194,15 @@ script g25_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
     HALT
 end
 
-actors g25_s0_lives
-    actor kind=SKY_LIVES_WIGGLYTUFF facing=SOUTH x=22.5 y=12.5 script=g25_s0_wigglytuff   # EoS NPC_PUKURIN
+actors g26_s0_lives
+    actor kind=SKY_LIVES_WIGGLYTUFF facing=SOUTH x=22.5 y=12.5 script=g26_s0_wigglytuff   # EoS NPC_PUKURIN
 end
 
 # ------------------------------------------------------------------------
-# group 26: EoS m05a0705 (G01P04A)
+# group 27: EoS m05a0705 (G01P04A)
 # ------------------------------------------------------------------------
 
-script g26_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g27_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -4210,7 +4376,7 @@ script g26_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g26_s0_player   # EoS actor PLAYER, layer 0
+script g27_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -4248,7 +4414,7 @@ script g26_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g26_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g27_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -4283,7 +4449,7 @@ script g26_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-script g26_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
+script g27_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
@@ -4351,17 +4517,17 @@ script g26_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
     HALT
 end
 
-actors g26_s0_lives
-    actor kind=0 facing=NORTHEAST x=59 y=31.5 script=g26_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTH x=55 y=31.5 script=g26_s0_partner   # EoS ATTENDANT1
-    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=g26_s0_chatot   # EoS NPC_PERAPPU
+actors g27_s0_lives
+    actor kind=0 facing=NORTHEAST x=59 y=31.5 script=g27_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=55 y=31.5 script=g27_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=g27_s0_chatot   # EoS NPC_PERAPPU
 end
 
 # ------------------------------------------------------------------------
-# group 27: EoS m05a0802 (G01P07C)
+# group 28: EoS m05a0802 (G01P07C)
 # ------------------------------------------------------------------------
 
-script g27_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -4454,7 +4620,7 @@ script g27_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g27_s0_player   # EoS actor PLAYER, layer 0
+script g28_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -4469,7 +4635,7 @@ script g27_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g27_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g28_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -4507,27 +4673,27 @@ script g27_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-script g27_s1_obj0_g01p01a1   # EoS object G01P01A1_93, layer 1
+script g28_s1_obj0_g01p01a1   # EoS object G01P01A1_93, layer 1
     DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
     END_DELETE   # EoS supervision_RemoveActing(1)
 end
 
-actors g27_s0_lives
-    actor kind=0 facing=WEST x=25.5 y=23 script=g27_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTH x=21 y=20 script=g27_s0_partner   # EoS ATTENDANT1
+actors g28_s0_lives
+    actor kind=0 facing=WEST x=25.5 y=23 script=g28_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=21 y=20 script=g28_s0_partner   # EoS ATTENDANT1
 end
 
-objects g27_s1_objs
-    object kind=SKY_OBJ_RELIC_FRAGMENT w=2 h=1 x=23 y=21.5 script=g27_s1_obj0_g01p01a1   # EoS G01P01A1_93
+objects g28_s1_objs
+    object kind=SKY_OBJ_RELIC_FRAGMENT w=2 h=1 x=23 y=21.5 script=g28_s1_obj0_g01p01a1   # EoS G01P01A1_93
 end
 
 # ------------------------------------------------------------------------
-# group 28: EoS m05d0335 (D04P11A)
+# group 29: EoS m05d0335 (D04P11A)
 # ------------------------------------------------------------------------
 
-script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -4535,7 +4701,9 @@ script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_WATERFALL
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=136 y=188   # EoS camera_SetMyself<performer 0>
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback: EoS's scene stays lit)
+    FADE_OUT wait=TRUE frames=0
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
@@ -4545,18 +4713,18 @@ script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE 65   # <- PARTNER done
     TEXTBOX_CLEAR
     FADE_OUT wait=TRUE frames=30
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     RET
 end
 
-script g28_s0_player   # EoS actor PLAYER, layer 0
+script g29_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-script g28_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g29_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -4567,33 +4735,33 @@ script g28_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-script g28_s1_obj0_d04p11a1   # EoS object D04P11A1_18, layer 1
+script g29_s1_obj0_d04p11a1   # EoS object D04P11A1_18, layer 1
     DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-script g28_s1_obj1_d04p11a1   # EoS object D04P11A1_18, layer 1
+script g29_s1_obj1_d04p11a1   # EoS object D04P11A1_18, layer 1
     DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-actors g28_s0_lives
-    actor kind=0 facing=NORTH x=33.5 y=34.5 script=g28_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTH x=29.5 y=34.5 script=g28_s0_partner   # EoS ATTENDANT1
+actors g29_s0_lives
+    actor kind=0 facing=NORTH x=33.5 y=34.5 script=g29_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=29.5 y=34.5 script=g29_s0_partner   # EoS ATTENDANT1
 end
 
-objects g28_s1_objs
-    object kind=SKY_OBJ_D04P11A1 w=2 h=1 x=29.5 y=20.5 script=g28_s1_obj0_d04p11a1   # EoS D04P11A1_18
-    object kind=SKY_OBJ_D04P11A1 w=2 h=1 x=33.5 y=20.5 script=g28_s1_obj1_d04p11a1   # EoS D04P11A1_18
+objects g29_s1_objs
+    object kind=SKY_OBJ_SPLASH w=2 h=1 x=29.5 y=20.5 script=g29_s1_obj0_d04p11a1   # EoS D04P11A1_18
+    object kind=SKY_OBJ_SPLASH w=2 h=1 x=33.5 y=20.5 script=g29_s1_obj1_d04p11a1   # EoS D04P11A1_18
 end
 
 # ------------------------------------------------------------------------
-# group 29: EoS m05a0804 (G01P07C)
+# group 30: EoS m05a0804 (G01P07C)
 # ------------------------------------------------------------------------
 
-script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g30_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -4634,7 +4802,7 @@ script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g29_s0_player   # EoS actor PLAYER, layer 0
+script g30_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -4645,7 +4813,7 @@ script g29_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g29_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g30_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -4656,16 +4824,16 @@ script g29_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-actors g29_s0_lives
-    actor kind=0 facing=NORTHWEST x=25.5 y=23 script=g29_s0_player   # EoS PLAYER
-    actor kind=34 facing=SOUTHEAST x=21 y=20 script=g29_s0_partner   # EoS ATTENDANT1
+actors g30_s0_lives
+    actor kind=0 facing=NORTHWEST x=25.5 y=23 script=g30_s0_player   # EoS PLAYER
+    actor kind=34 facing=SOUTHEAST x=21 y=20 script=g30_s0_partner   # EoS ATTENDANT1
 end
 
 # ------------------------------------------------------------------------
-# group 30: EoS m03d0312 (T01P02A)
+# group 31: EoS m03d0312 (T01P02A)
 # ------------------------------------------------------------------------
 
-script g30_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g31_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -4674,7 +4842,9 @@ script g30_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     # eos: supervision_Acting(1); (only the camera's performer)
     SKY_CAMERA_SET x=220 y=120   # EoS camera_SetMyself<performer 0>
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback: EoS's scene stays lit)
+    FADE_OUT wait=TRUE frames=0
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
     FADE_IN wait=FALSE frames=30
     SET_PLACE_MODE 4
@@ -4707,12 +4877,12 @@ script g30_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=30
     FADE2_OUT wait=TRUE frames=0
     # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     FADE2_IN wait=TRUE frames=0   # the text layer back for the next scene
     RET
 end
 
-script g30_s0_player   # EoS actor PLAYER, layer 0
+script g31_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4722,7 +4892,7 @@ script g30_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g30_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g31_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4731,7 +4901,7 @@ script g30_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-script g30_s0_kecleon_purple   # EoS actor NPC_KAKUREON2, layer 0
+script g31_s0_kecleon_purple   # EoS actor NPC_KAKUREON2, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4740,21 +4910,21 @@ script g30_s0_kecleon_purple   # EoS actor NPC_KAKUREON2, layer 0
     HALT
 end
 
-script g30_s0_kecleon   # EoS actor NPC_TEST001, layer 0
+script g31_s0_kecleon   # EoS actor NPC_TEST001, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-script g30_s0_marill   # EoS actor NPC_MARIRU, layer 0
+script g31_s0_marill   # EoS actor NPC_MARIRU, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-script g30_s0_azurill   # EoS actor NPC_RURIRI, layer 0
+script g31_s0_azurill   # EoS actor NPC_RURIRI, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=AZURILL id=0x0
@@ -4778,7 +4948,7 @@ script g30_s0_azurill   # EoS actor NPC_RURIRI, layer 0
     HALT
 end
 
-script g30_s2_obj0_p03p02a1   # EoS object P03P02A1_128, layer 2
+script g31_s2_obj0_p03p02a1   # EoS object P03P02A1_128, layer 2
     DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -4790,24 +4960,24 @@ script g30_s2_obj0_p03p02a1   # EoS object P03P02A1_128, layer 2
     END_DELETE
 end
 
-actors g30_s0_lives
-    actor kind=0 facing=EAST x=39 y=24.5 script=g30_s0_player   # EoS PLAYER
-    actor kind=34 facing=EAST x=39 y=26.5 script=g30_s0_partner   # EoS ATTENDANT1
-    actor kind=SKY_LIVES_KECLEON_PURPLE facing=SOUTHEAST x=43.5 y=20.5 script=g30_s0_kecleon_purple   # EoS NPC_KAKUREON2
-    actor kind=SKY_LIVES_KECLEON facing=SOUTHEAST x=40.5 y=20.5 script=g30_s0_kecleon   # EoS NPC_TEST001
-    actor kind=SKY_LIVES_MARILL facing=EAST x=61 y=24.5 script=g30_s0_marill   # EoS NPC_MARIRU
-    actor kind=SKY_LIVES_AZURILL facing=EAST x=52 y=26.5 script=g30_s0_azurill   # EoS NPC_RURIRI
+actors g31_s0_lives
+    actor kind=0 facing=EAST x=39 y=24.5 script=g31_s0_player   # EoS PLAYER
+    actor kind=34 facing=EAST x=39 y=26.5 script=g31_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_KECLEON_PURPLE facing=SOUTHEAST x=43.5 y=20.5 script=g31_s0_kecleon_purple   # EoS NPC_KAKUREON2
+    actor kind=SKY_LIVES_KECLEON facing=SOUTHEAST x=40.5 y=20.5 script=g31_s0_kecleon   # EoS NPC_TEST001
+    actor kind=SKY_LIVES_MARILL facing=EAST x=61 y=24.5 script=g31_s0_marill   # EoS NPC_MARIRU
+    actor kind=SKY_LIVES_AZURILL facing=EAST x=52 y=26.5 script=g31_s0_azurill   # EoS NPC_RURIRI
 end
 
-objects g30_s2_objs
-    object kind=SKY_OBJ_APPLE w=2 h=1 x=51.5 y=24.5 script=g30_s2_obj0_p03p02a1   # EoS P03P02A1_128
+objects g31_s2_objs
+    object kind=SKY_OBJ_APPLE w=2 h=1 x=51.5 y=24.5 script=g31_s2_obj0_p03p02a1   # EoS P03P02A1_128
 end
 
 # ------------------------------------------------------------------------
-# group 31: EoS m05a0806 (G01P07C)
+# group 32: EoS m05a0806 (G01P07C)
 # ------------------------------------------------------------------------
 
-script g31_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g32_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -4826,7 +4996,7 @@ script g31_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g31_s0_player   # EoS actor PLAYER, layer 0
+script g32_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -4834,23 +5004,23 @@ script g31_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g31_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g32_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-actors g31_s0_lives
-    actor kind=0 facing=NORTHWEST x=25.5 y=23 script=g31_s0_player   # EoS PLAYER
-    actor kind=34 facing=SOUTHEAST x=21 y=20 script=g31_s0_partner   # EoS ATTENDANT1
+actors g32_s0_lives
+    actor kind=0 facing=NORTHWEST x=25.5 y=23 script=g32_s0_player   # EoS PLAYER
+    actor kind=34 facing=SOUTHEAST x=21 y=20 script=g32_s0_partner   # EoS ATTENDANT1
 end
 
 # ------------------------------------------------------------------------
-# group 32: EoS m03d0412 (T01P01A)
+# group 33: EoS m03d0412 (T01P01A)
 # ------------------------------------------------------------------------
 
-script g32_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g33_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -4861,7 +5031,9 @@ script g32_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: supervision_LoadStation(LEVEL_T01P01A, 'UM03'): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
     # eos: supervision_Station(10); (the map's own NPCs: none in a scene)
     SKY_CAMERA_SET x=240 y=104   # EoS camera_SetMyself<performer 0>
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback: EoS's scene stays lit)
+    FADE_OUT wait=TRUE frames=0
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     WAIT 1
     AWAIT_CUE_COND 64 0   # -> DROWZEE (waits until it is ready)
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
@@ -4879,12 +5051,12 @@ script g32_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=30
     FADE2_OUT wait=TRUE frames=0
     # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     FADE2_IN wait=TRUE frames=0   # the text layer back for the next scene
     RET
 end
 
-script g32_s0_player   # EoS actor PLAYER, layer 0
+script g33_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4895,14 +5067,14 @@ script g32_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g32_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g33_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-script g32_s0_drowzee   # EoS actor NPC_SURIIPU, layer 0
+script g33_s0_drowzee   # EoS actor NPC_SURIIPU, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DROWZEE id=0x0
@@ -4916,17 +5088,17 @@ script g32_s0_drowzee   # EoS actor NPC_SURIIPU, layer 0
     HALT
 end
 
-actors g32_s0_lives
-    actor kind=0 facing=EAST x=47 y=23.5 script=g32_s0_player   # EoS PLAYER
-    actor kind=34 facing=EAST x=43 y=23.5 script=g32_s0_partner   # EoS ATTENDANT1
-    actor kind=SKY_LIVES_DROWZEE facing=EAST x=45 y=20.5 script=g32_s0_drowzee   # EoS NPC_SURIIPU
+actors g33_s0_lives
+    actor kind=0 facing=EAST x=47 y=23.5 script=g33_s0_player   # EoS PLAYER
+    actor kind=34 facing=EAST x=43 y=23.5 script=g33_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_DROWZEE facing=EAST x=45 y=20.5 script=g33_s0_drowzee   # EoS NPC_SURIIPU
 end
 
 # ------------------------------------------------------------------------
-# group 33: EoS m05a0808 (G01P07C)
+# group 34: EoS m05a0808 (G01P07C)
 # ------------------------------------------------------------------------
 
-script g33_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g34_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -4945,7 +5117,7 @@ script g33_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g33_s0_player   # EoS actor PLAYER, layer 0
+script g34_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -4953,23 +5125,23 @@ script g33_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g33_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g34_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
-actors g33_s0_lives
-    actor kind=0 facing=NORTHWEST x=25.5 y=23 script=g33_s0_player   # EoS PLAYER
-    actor kind=34 facing=SOUTHEAST x=21 y=20 script=g33_s0_partner   # EoS ATTENDANT1
+actors g34_s0_lives
+    actor kind=0 facing=NORTHWEST x=25.5 y=23 script=g34_s0_player   # EoS PLAYER
+    actor kind=34 facing=SOUTHEAST x=21 y=20 script=g34_s0_partner   # EoS ATTENDANT1
 end
 
 # ------------------------------------------------------------------------
-# group 34: EoS m05d0312 (D04P11A)
+# group 35: EoS m05d0312 (D04P11A)
 # ------------------------------------------------------------------------
 
-script g34_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g35_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -4977,7 +5149,9 @@ script g34_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_WATERFALL
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=136 y=144   # EoS camera_SetMyself<performer 0>
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback: EoS's scene stays lit)
+    FADE_OUT wait=TRUE frames=0
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
@@ -4994,11 +5168,11 @@ script g34_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE 65   # <- PLAYER done
     TEXTBOX_CLEAR
     FADE_OUT wait=TRUE frames=30
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     RET
 end
 
-script g34_s0_player   # EoS actor PLAYER, layer 0
+script g35_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -5018,7 +5192,7 @@ script g34_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g34_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g35_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5028,16 +5202,16 @@ script g34_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-actors g34_s0_lives
-    actor kind=0 facing=NORTH x=33.5 y=26.5 script=g34_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTH x=29.5 y=29.5 script=g34_s0_partner   # EoS ATTENDANT1
+actors g35_s0_lives
+    actor kind=0 facing=NORTH x=33.5 y=26.5 script=g35_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=29.5 y=29.5 script=g35_s0_partner   # EoS ATTENDANT1
 end
 
 # ------------------------------------------------------------------------
-# group 35: EoS m05d0612 (D04P31A)
+# group 36: EoS m05d0612 (D04P31A)
 # ------------------------------------------------------------------------
 
-script g35_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g36_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -5046,7 +5220,9 @@ script g35_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_WATERFALL_CAVE_DEPTHS
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=136 y=120   # EoS camera_SetMyself<performer 0>
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback: EoS's scene stays lit)
+    FADE_OUT wait=TRUE frames=0
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
@@ -5060,11 +5236,11 @@ script g35_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE 67   # <- PLAYER done
     WAIT 30
     FADE_OUT wait=TRUE frames=30
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    # eos: screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     RET
 end
 
-script g35_s0_player   # EoS actor PLAYER, layer 0
+script g36_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -5075,7 +5251,7 @@ script g35_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g35_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g36_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -5087,16 +5263,16 @@ script g35_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-actors g35_s0_lives
-    actor kind=0 facing=NORTHWEST x=34.5 y=25.5 script=g35_s0_player   # EoS PLAYER
-    actor kind=34 facing=SOUTHEAST x=31.5 y=20.5 script=g35_s0_partner   # EoS ATTENDANT1
+actors g36_s0_lives
+    actor kind=0 facing=NORTHWEST x=34.5 y=25.5 script=g36_s0_player   # EoS PLAYER
+    actor kind=34 facing=SOUTHEAST x=31.5 y=20.5 script=g36_s0_partner   # EoS ATTENDANT1
 end
 
 # ------------------------------------------------------------------------
-# group 36: EoS m05a0811 (G01P07C)
+# group 37: EoS m05a0811 (G01P07C)
 # ------------------------------------------------------------------------
 
-script g36_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g37_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -5173,7 +5349,7 @@ script g36_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g36_s0_player   # EoS actor PLAYER, layer 0
+script g37_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -5186,7 +5362,7 @@ script g36_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g36_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g37_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -5204,7 +5380,7 @@ script g36_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-script g36_s1_chatot   # EoS actor NPC_PERAPPU, layer 1
+script g37_s1_chatot   # EoS actor NPC_PERAPPU, layer 1
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
@@ -5215,20 +5391,20 @@ script g36_s1_chatot   # EoS actor NPC_PERAPPU, layer 1
     HALT
 end
 
-actors g36_s0_lives
-    actor kind=0 facing=NORTHWEST x=25.5 y=23 script=g36_s0_player   # EoS PLAYER
-    actor kind=34 facing=SOUTHEAST x=21 y=20 script=g36_s0_partner   # EoS ATTENDANT1
+actors g37_s0_lives
+    actor kind=0 facing=NORTHWEST x=25.5 y=23 script=g37_s0_player   # EoS PLAYER
+    actor kind=34 facing=SOUTHEAST x=21 y=20 script=g37_s0_partner   # EoS ATTENDANT1
 end
 
-actors g36_s1_lives
-    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=1 y=22.5 script=g36_s1_chatot   # EoS NPC_PERAPPU
+actors g37_s1_lives
+    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=1 y=22.5 script=g37_s1_chatot   # EoS NPC_PERAPPU
 end
 
 # ------------------------------------------------------------------------
-# group 37: EoS m05a0911 (G01P05C)
+# group 38: EoS m05a0911 (G01P05C)
 # ------------------------------------------------------------------------
 
-script g37_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g38_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
@@ -5368,7 +5544,7 @@ script g37_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g37_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
+script g38_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=WIGGLYTUFF id=0x0
@@ -5379,7 +5555,7 @@ script g37_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
     HALT
 end
 
-script g37_s0_player   # EoS actor PLAYER, layer 0
+script g38_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
@@ -5417,7 +5593,7 @@ script g37_s0_player   # EoS actor PLAYER, layer 0
     HALT
 end
 
-script g37_s0_partner   # EoS actor ATTENDANT1, layer 0
+script g38_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
@@ -5469,7 +5645,7 @@ script g37_s0_partner   # EoS actor ATTENDANT1, layer 0
     HALT
 end
 
-script g37_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
+script g38_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
     DEBUGINFO
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
@@ -5498,11 +5674,11 @@ script g37_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
     HALT
 end
 
-actors g37_s0_lives
-    actor kind=SKY_LIVES_WIGGLYTUFF facing=NORTH x=25.5 y=24.5 script=g37_s0_wigglytuff   # EoS NPC_PUKURIN
-    actor kind=0 facing=NORTH x=27.5 y=30.5 script=g37_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTH x=23.5 y=30.5 script=g37_s0_partner   # EoS ATTENDANT1
-    actor kind=SKY_LIVES_CHATOT facing=NORTHWEST x=31 y=28.5 script=g37_s0_chatot   # EoS NPC_PERAPPU
+actors g38_s0_lives
+    actor kind=SKY_LIVES_WIGGLYTUFF facing=NORTH x=25.5 y=24.5 script=g38_s0_wigglytuff   # EoS NPC_PUKURIN
+    actor kind=0 facing=NORTH x=27.5 y=30.5 script=g38_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=23.5 y=30.5 script=g38_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_CHATOT facing=NORTHWEST x=31 y=28.5 script=g38_s0_chatot   # EoS NPC_PERAPPU
 end
 
 stations
@@ -5544,6 +5720,7 @@ stations
     g35_s0_station
     g36_s0_station
     g37_s0_station
+    g38_s0_station
 end
 
 sectors g0
@@ -5555,25 +5732,25 @@ sectors g1
 end
 
 sectors g2
-    sector station=2
+    sector actors=g2_s0_lives station=2
 end
 
 sectors g3
-    sector objects=g3_s0_objs station=3
+    sector station=3
 end
 
 sectors g4
-    sector actors=g4_s0_lives station=4
-    sector actors=g4_s1_lives
-    sector actors=g4_s2_lives
+    sector objects=g4_s0_objs station=4
 end
 
 sectors g5
-    sector station=5
+    sector actors=g5_s0_lives station=5
+    sector actors=g5_s1_lives
+    sector actors=g5_s2_lives
 end
 
 sectors g6
-    sector actors=g6_s0_lives station=6
+    sector station=6
 end
 
 sectors g7
@@ -5582,20 +5759,20 @@ end
 
 sectors g8
     sector actors=g8_s0_lives station=8
-    sector objects=g8_s1_objs
 end
 
 sectors g9
     sector actors=g9_s0_lives station=9
+    sector objects=g9_s1_objs
 end
 
 sectors g10
     sector actors=g10_s0_lives station=10
-    sector objects=g10_s1_objs
 end
 
 sectors g11
     sector actors=g11_s0_lives station=11
+    sector objects=g11_s1_objs
 end
 
 sectors g12
@@ -5604,11 +5781,11 @@ end
 
 sectors g13
     sector actors=g13_s0_lives station=13
-    sector objects=g13_s1_objs
 end
 
 sectors g14
     sector actors=g14_s0_lives station=14
+    sector objects=g14_s1_objs
 end
 
 sectors g15
@@ -5624,41 +5801,41 @@ sectors g17
 end
 
 sectors g18
-    sector station=18
-    sector objects=g18_s1_objs
+    sector actors=g18_s0_lives station=18
 end
 
 sectors g19
-    sector actors=g19_s0_lives station=19
+    sector station=19
+    sector objects=g19_s1_objs
 end
 
 sectors g20
-    sector station=20
+    sector actors=g20_s0_lives station=20
 end
 
 sectors g21
-    sector actors=g21_s0_lives station=21
-    sector
-    sector
-    sector
-    sector
-    sector
-    sector
-    sector
-    sector actors=g21_s8_lives
+    sector station=21
 end
 
 sectors g22
     sector actors=g22_s0_lives station=22
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
 end
 
 sectors g23
     sector actors=g23_s0_lives station=23
-    sector objects=g23_s1_objs
 end
 
 sectors g24
     sector actors=g24_s0_lives station=24
+    sector objects=g24_s1_objs
 end
 
 sectors g25
@@ -5671,7 +5848,6 @@ end
 
 sectors g27
     sector actors=g27_s0_lives station=27
-    sector objects=g27_s1_objs
 end
 
 sectors g28
@@ -5681,16 +5857,17 @@ end
 
 sectors g29
     sector actors=g29_s0_lives station=29
+    sector objects=g29_s1_objs
 end
 
 sectors g30
     sector actors=g30_s0_lives station=30
-    sector
-    sector objects=g30_s2_objs
 end
 
 sectors g31
     sector actors=g31_s0_lives station=31
+    sector
+    sector objects=g31_s2_objs
 end
 
 sectors g32
@@ -5711,11 +5888,15 @@ end
 
 sectors g36
     sector actors=g36_s0_lives station=36
-    sector actors=g36_s1_lives
 end
 
 sectors g37
     sector actors=g37_s0_lives station=37
+    sector actors=g37_s1_lives
+end
+
+sectors g38
+    sector actors=g38_s0_lives station=38
 end
 
 groups
@@ -5757,4 +5938,5 @@ groups
     g35
     g36
     g37
+    g38
 end

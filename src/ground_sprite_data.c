@@ -50,6 +50,9 @@ const char *const gUnknown_81178F4[] = {
     "timegearc",   /* 43: 0x12B */
     "crumblingrockc", /* 44: 0x12C */
     "timegearglowc", /* 45: 0x12D */
+    "splashc",     /* 46: 0x12E */
+    "leafc",       /* 47: 0x12F */
+    "geyserc",     /* 48: 0x130 */
 #endif
     NULL
 };
@@ -166,6 +169,13 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 1, 0x12B, "timegearp" },
     { 8, 0x12D, "timegearglowp" },
     { 2, 0x12C, "crumblingrockp" },
+    /* Chapter 5 (documentation/Features/SkyChapter5.md): the splash at the
+     * waterfall (GROUND/d04p11a1.wan, 64 tiles), the vision's leaf
+     * (v05p02a1.wan) and the Hot Spring's geyser (v05p03a1.wan, 252 tiles),
+     * each on its own EoS palette. */
+    { 4, 0x12E, "splashp" },
+    { 1, 0x12F, "leafp" },
+    { 16, 0x130, "geyserp" },
 #endif
     { -1, 0x000, NULL }
 };

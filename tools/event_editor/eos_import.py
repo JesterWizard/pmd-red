@@ -144,6 +144,7 @@ OBJECTS = {
     "v03p06a1": "SKY_OBJ_TIME_GEAR",
     "v03p06a2": "SKY_OBJ_TIME_GEAR_GLOW",
     "v03p11a1": "SKY_OBJ_CRUMBLING_ROCK",
+    "d04p11a1": "SKY_OBJ_SPLASH", "v05p02a1": "SKY_OBJ_LEAF", "v05p03a1": "SKY_OBJ_GEYSER",
     # chapter 2 (SkyChapter2.md, Sprites: Objects)
     "g01p01a3": "SKY_OBJ_GUILD_GATE",
     "g01p05a1": "SKY_OBJ_EXPLORATION_KIT",
@@ -192,8 +193,14 @@ LEVELS.update({"D04P11A": "SKY_WATERFALL", "D04P12A": "SKY_WATERFALL_CAVE", "D04
 LEVELS_CH5 = {"G01P04A": "SKY_GUILD_B2F_CH5", "G01P07A": "SKY_GUILD_CREW_ROOM_CH5",
               "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH5", "G01P05C": "SKY_GUILD_WIGGLYTUFF_NIGHT_CH5",
               "T01P01A": "SKY_TREASURE_TOWN_SQUARE_CH5", "T01P02A": "SKY_TREASURE_TOWN_WEST_CH5"}
+# EoS's world map marks (worldmap_SetCamera / MoveCamera / SetMark ids) on MAP_SKY_WORLD_MAP
+# (S01P01A's level-1 panel, 504x336 px): the place's icon, read off the map
+WORLD_MAP_MARKS = {184: (215, 195),   # Treasure Town (the guild, the town)
+                   7: (246, 128),     # the waterfall (Waterfall Cave)
+                   192: (278, 178)}   # the Hot Spring
+LEVELS.update({"S01P01A": "SKY_WORLD_MAP", "S02P01A": "SKY_THAT_SHAPE"})
 # chapter cards a chapter's own station plays (c00a0201's back_SetBanner2 by scenario)
-CARDS = {3: "The Scream", 4: "The Gatekeepers", 5: "The Waterfall Cave"}
+CARDS = {3: "The Scream", 4: "The Gatekeepers", 5: "The First Official Exploration"}
 LEVELS_CH3 = {"G01P02A": "SKY_GUILD_1F_CH3", "G01P03A": "SKY_GUILD_B1F_CH3", "G01P04A": "SKY_GUILD_B2F_CH3",
               "G01P05A": "SKY_GUILD_WIGGLYTUFF_CH3", "G01P07A": "SKY_GUILD_CREW_ROOM_CH3",
               "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH3"}
@@ -229,7 +236,8 @@ MUSIC_SUBST = {}
 # Woods, Drenched Bluff Red's Thunderwave Cave (SkyChapter2.md, Drenched Bluff);
 # -1 (EoS's $DUNGEON_ENTER) is chapter 2's dungeon
 DUNGEONS = {1: "TINY_WOODS", 3: "THUNDERWAVE_CAVE", -1: "THUNDERWAVE_CAVE"}
-DUNGEON_OPEN = {3: "RESCUE_DUNGEON_THUNDERWAVE_CAVE"}
+DUNGEON_OPEN = {3: "RESCUE_DUNGEON_THUNDERWAVE_CAVE",
+                6: "RESCUE_DUNGEON_SINISTER_WOODS"}   # chapter 5: Waterfall Cave (Red's Sinister Woods)
 # chapter 3: the event scripts (sky_ch3_events.h) enter Mt. Bristle (Red's Mt. Steel run)
 # and its peak (SCRIPT_DUNGEON_3), SkyChapter3.md "Mt. Bristle": the scene ends there
 DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3",
@@ -606,6 +614,8 @@ class Translator:
         for li, layer in enumerate(ssa["layers"]):
             row = []
             for i, a in enumerate(layer["actors"]):
+                if re.fullmatch(r"UNIT_NPC\d", str(a.get("name"))):
+                    continue      # EoS's other team members: the GBA team is the hero and the partner
                 row.append(Entity(self, li, i, a, False))
             for i, o in enumerate(layer["objects"]):
                 row.append(Entity(self, li, i, o, True))
@@ -1367,6 +1377,11 @@ class Translator:
     def call(self, s, me, rows, nxt):
         n = s.name
         a = s.args
+        names = ([str(s.target[1])] if s.target else []) + [str(x[1]) for x in a if isinstance(x, tuple) and len(x) > 1]
+        if any(re.fullmatch(r"(ACTOR_)?UNIT_NPC\d", x) for x in names):
+            # EoS's other team members (beyond the hero and the partner): the GBA team has none
+            rows.append(f"# eos: {s.src} (the team's other members: not on the GBA)")
+            return
         h = getattr(self, "c_" + n, None)
         if h is None:
             return self.todo_row(s, rows)
@@ -1700,9 +1715,19 @@ class Translator:
             return False
         self.emit(e, me, rows, f"SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute({ival(a[0])}): drawn over the map's front layer")
 
+    def c_ResetOutputAttribute(self, s, a, me, rows, nxt):
+        rows.append(f"# eos: {s.src} (back to the default drawing)")
+
+    def c_WaitSubScreen(self, s, a, me, rows, nxt):
+        rows.append(f"# eos: {s.src} (the top screen)")
+
     def c_SetEffect(self, s, a, me, rows, nxt):
         e = self.target(s, me)
         nm = re.sub(r"^EFFECT_", "", a[0][1]) if a and a[0][0] == "name" else None
+        if nm and nm.startswith("STUCK_IN_YELLOW_WATER"):
+            # chapter 5's Hot Spring: EoS draws the bather's lower half under the water
+            rows.append(f"# eos: {s.src} (in the Hot Spring's water: drawn whole on the GBA)")
+            return
         if isinstance(e, tuple) and nm == "VERY_HEAVY_RAIN":
             # the rain over the whole screen (chapter 1's storm: SKY_BUBBLES_RAIN)
             rows.append(f"SKY_BUBBLES RAIN   # EoS {s.src}")
@@ -2086,10 +2111,16 @@ class Translator:
         # screen_FlushOut(wait, ?, frames, r, g, b)
         w, f = ival(a[0]), ival(a[2])
         col = ", ".join(f"0x{ival(x):02X}" for x in a[3:6])
-        if self.chapter4 and all(ival(x) == 0 for x in a[3:6]):
-            # chapter 4's flashback (m02d0112, m04a0103 at the gate): EoS's scene stays lit
-            # (melonDS), the flush only frames the memory
+        if (self.chapter4 or self.chapter5) and all(ival(x) == 0 for x in a[3:6]):
+            # chapter 4's flashback (m02d0112, m04a0103 at the gate) and chapter 5's visions
+            # (m05d0314, m05a0302, m05d0614-0616, m05a0704): EoS's scene stays lit (melonDS),
+            # the flush only frames the memory
             rows.append(f"# eos: {s.src} (the flashback: EoS's scene stays lit)")
+            if self.chapter5 and self.screen == "black":
+                # a vision after the scream (c00a0701 leaves the screen white): clear the
+                # white under the black, as chapter 3's m03d0313
+                rows.append("FADE_OUT wait=TRUE frames=0")
+                rows.append("FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)")
             self.flush_skipped = True
             return
         rows.append(f"FLASH_TO wait={'TRUE' if w else 'FALSE'} kind=PALUTIL_KIND_05 frames={f} color=RGB_U32({col})")
@@ -2258,6 +2289,10 @@ class Translator:
     def c_supervision_SpecialActing(self, s, a, me, rows, nxt):
         k = tuple(ival(x) for x in a)
         mode = {(4, -4, 8): "KRABBY_SAND", (5, -2, 4): "KRABBY_SUNSET"}.get(k)   # chapter 1
+        if mode is None and k in ((3, 0, 0), (7, 0, 0)):
+            # chapter 5's depths (m05d0614-0616, m05a0602): EoS's screen effect 7, 3 ends it
+            rows.append(f"# eos: {s.src} (a screen effect: not on the GBA)")
+            return
         if mode is None:
             return False
         rows.append(f"SKY_BUBBLES {mode}   # EoS {s.src}")
@@ -2298,6 +2333,42 @@ class Translator:
         if self.camera and self.camera[0] == "ent":
             self.emit(self.camera[1], me, rows, "CAMERA_END_PAN")
         self.camera = None
+
+    # -- EoS's world map (S01P01A: MAP_SKY_WORLD_MAP, the level-1 panel; chapter 5)
+    def wm_view(self, a):
+        m = WORLD_MAP_MARKS.get(ival(a[0]))
+        if m is None:
+            return None
+        # the view centred on the mark, inside the 504x336 map
+        return (max(0, min(504 - 240, m[0] - 120)), max(0, min(336 - 160, m[1] - 80)))
+
+    def c_worldmap_SetCamera(self, s, a, me, rows, nxt):
+        v = self.wm_view(a)
+        if v is None:
+            return False
+        self.wm_cam = v
+        rows.append(f"SKY_CAMERA_SET x={v[0]} y={v[1]}   # EoS {s.src}")
+
+    def c_worldmap_MoveCamera(self, s, a, me, rows, nxt):
+        v, old = self.wm_view(a), getattr(self, "wm_cam", None)
+        if v is None or old is None:
+            return False
+        self.wm_cam = v
+        dx, dy = v[0] - old[0], v[1] - old[1]
+        if dy:
+            rows.append(f"SKY_CAMERA_MOVE dy={dy} speed=512   # EoS {s.src}")
+        if dx:
+            rows.append(f"SKY_CAMERA_MOVE_X dx={dx} speed=512" + ("" if dy else f"   # EoS {s.src}"))
+
+    def c_worldmap_SetMode(self, s, a, me, rows, nxt):
+        rows.append(f"# eos: {s.src} (MAP_SKY_WORLD_MAP is the level-1 panel)")
+
+    c_worldmap_SetLevel = c_worldmap_SetMode
+
+    def c_worldmap_SetMark(self, s, a, me, rows, nxt):
+        rows.append(f"# eos: {s.src} (the map's own icon marks the place)")
+
+    c_worldmap_SetArrow = c_worldmap_DeleteArrow = c_worldmap_SetMark
 
     def c_camera_SetMyPosition(self, s, a, me, rows, nxt):
         t = self.target(s, me)
@@ -2997,6 +3068,8 @@ def chapter4_station(rom, out: Path) -> int:
 # chapter 2's (gs180 17 / 18).
 CHAPTER5_FIRST_GROUP = 1
 CHAPTER5_STATION = [
+    # the morning at (6, 0): the card (EVENT_HA_KI after EVENT_HA_YU_KI)
+    ("G01P07A", "c00a0201", 0),
     # EVENT_M05_01_02: leaving the crew room at (6, 0)
     ("G01P04A", "m05a0101", 0), ("V05P01A", "m05a0102", 0), ("V05P02A", "m05a0103", 0),
     ("G01P04A", "m05a0104", 0), ("S01P01A", "m05a0202", 0), ("G01P04A", "m05a0203", 0),

@@ -1815,6 +1815,22 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Hot Spring"),
     },
+    [MAP_SKY_WORLD_MAP] = {
+        /* EoS S01P01A: the world map (Chatot's map); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WORLD_MAP,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_THAT_SHAPE] = {
+        /* EoS S02P01A: "That shape...": the red backdrop; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_THAT_SHAPE,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
     [MAP_SKY_GUILD_B2F_CH5] = {
         /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
          * selects chapter 5's station (gs184) */

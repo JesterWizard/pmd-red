@@ -1,11 +1,11 @@
-# Sky demake: chapter 5 (in progress)
+# Sky demake: chapter 5, "The First Official Exploration"
 
 Explorers of Sky's chapter 5: the guild's expedition to the Waterfall Cave.
 Chatot shows the waterfall on the map, the hero's vision there (the
 dimensional scream: a Pokémon pushing through the falls), the cave behind
 the waterfall, its depths, the Hot Spring it leads to, "That shape...", and
 Wigglytuff's fury that night. Chapter 5 is scenario (6, x); EoS's chapter 6
-starts at (7, 0), where the demo will end.
+starts at (7, 0), where the demo now ends.
 
 Same pipeline as chapters 3 and 4 (SkyChapter3.md, SkyChapter4.md). Read
 from the ROM: `tools/event_editor/chapter_status.py baserom.nds --chapter 5`
@@ -108,7 +108,78 @@ and _06_09.
      (6, 4). The regression ROM `waterfall` walks B1F-B8F
      (`checks/waterfall.py`: tiles, floor properties, spawns, music, the
      cleared result).
-4. **The scenes and the flow**: `eos_import.py --chapter5-station`,
-   `src/data/ground/sky/sky_ch5_events.h`, the world map viewer; the demo end
-   moves to (7, 0).
-5. **Free roam** for chapter 5's days (um05), tests, the comparison with EoS.
+4. **The scenes and the flow** (done):
+
+   ```bash
+   python3 tools/event_editor/eos_import.py EOS.nds --chapter5-station events/sky/draft/ch5/sky_d04p01_scenes.scene
+   python3 tools/event_editor/ch5/station.py     # -> events/sky/scenes/sky_d04p01_scenes.scene
+   ```
+
+   38 groups on gs184 (`CHAPTER5_STATION`, the list is in
+   `src/data/ground/sky/sky_ch5_events.h`), 1 `TODO eos` left (a Kecleon's
+   turn in m03d0312). The event scripts, in Red's `EVENT_M01E05A_*` slots:
+
+   | Event | EoS | What |
+   |---|---|---|
+   | `SKY_CH5_MORNING_EVENT` | EVENT_HA_KI at (6, 0) | chapter 4's last good night leads here (`SKY_DAY_END`); c00a0201 with chapter 5's card (over the waterfall, `tools/make_sky_chapter_cards.py`), the save, free roam in the crew room |
+   | `SKY_CH5_BRIEFING_EVENT` | EVENT_M05_01_02 | leaving the crew room at (6, 0) (`SKY_CH3_ADDRESS`): m05a0101-0104, the world map (m05a0202) and m05a0203 until (6, 2); free roam on B2F |
+   | `SKY_WATERFALL_CAVE_ENTER_EVENT` | ENTER_SCENARIO_DUNGEON: EVENT_M05_03 / _05 | the crossroads' "Waterfall Cave" from (6, 2): the first time (6, 4), m05a0301, the scream (chapter 3's gs181 groups 32 / 34), the vision, m05a0302-0304, into the dungeon at (6, 5); after that m05a0501 / 0502 |
+   | `SKY_WATERFALL_CAVE_CLEARED_EVENT` | EVENT_M05_06_09 (first half) | the depths (6, 6), the vision, the geyser, the Hot Spring, the world map, m05a0606's save |
+   | `SKY_CH5_NIGHT_EVENT` | EVENT_M05_06_09 (after the save) | the report, "That shape...", dinner, the night (with chapter 3's m03d0312 / m03d0412), Wigglytuff (7, 0); the demo's end |
+   | `SKY_WATERFALL_CAVE_FAINTED_EVENT` | EVENT_M05_04 | m05a0401, then the day's end |
+
+   Continue: a save at the Hot Spring (`SKY_CH5_FLAG_NIGHT`, EoS's bit 8)
+   goes on with the night; an older save made at the old demo end (6, 0) goes
+   on with chapter 5's morning. EVENT_DIVIDE: (6, 0) is the morning unless it
+   was saved, any other (6, x) the free roam's map, (7, x) the demo's end.
+
+   Not on the GBA: EoS's world map markers and arrow (the camera centres on
+   the place's own icon: `WORLD_MAP_MARKS` in `eos_import.py`, read off the
+   map, and `MAP_SKY_WORLD_MAP` is S01P01A's level-1 panel only); the Hot
+   Spring's bathers drawn half under the water (`EFFECT_STUCK_IN_YELLOW_WATER*`);
+   EoS's screen effect `supervision_SpecialActing(7)` in the depths; the
+   team's extra members (`UNIT_NPC1/2`). EoS's black `screen_FlushOut` in the
+   visions leaves the scene lit (as chapter 4's flashback); after the scream
+   the vision clears its white first.
+
+   New maps for the scenes: `MAP_SKY_WORLD_MAP` (S01P01A, cropped to its
+   level-1 panel: `--crop-chunks 21 0 21 14`), `MAP_SKY_THAT_SHAPE`
+   (S02P01A), and the guild's and Treasure Town's maps under gs184 map ids
+   (`MAP_SKY_*_CH5`). Objects: `SKY_OBJ_SPLASH` (86, d04p11a1), `SKY_OBJ_LEAF`
+   (87, v05p02a1), `SKY_OBJ_GEYSER` (88, v05p03a1, 252 tiles). Scene SEs
+   555-563 (`SE_SKY_FLASH_LIGHT` .. `SE_SKY_WATERFALL_DASH`,
+   `tools/eos_music/sky_red_se_map.py`).
+
+   `tools/add_sky_ground_map.py` registers a converted map in every table
+   (enum, file tables, LZ copies, conversion and script tables) in one step:
+
+   ```bash
+   tools/convert_eos_ground_map.py EOS.nds s02p01a ES0201A
+   tools/add_sky_ground_map.py MAP_SKY_THAT_SHAPE ES0201A S02P01A --station gs184 \
+       --after MAP_SKY_WORLD_MAP --what "the red backdrop" --text "Wigglytuff's Guild"
+   ```
+
+5. **Free roam** for chapter 5's days (um05: the townsfolk's lines at (6, x))
+   is still chapter 3's; the comparison with EoS in melonDS is still to do.
+
+## Debug boots
+
+- `make DEBUG_BOOT_EVENT=SKY_CH5_START`: (6, 0), the morning with the card.
+- `make DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_ENTER_EVENT`: the crossroads'
+  "Waterfall Cave" the first time (EVENT_M05_03 into the dungeon).
+- `make DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_DEBUG_EVENT`: straight into B1F.
+
+## Tests
+
+`scripts/cloud/sky_regression.sh --rom waterfall --rom ch5 --rom ch5cave`
+([`checks/waterfall.py`](../../scripts/cloud/sky_regression/checks/waterfall.py),
+[`checks/chapter5.py`](../../scripts/cloud/sky_regression/checks/chapter5.py)):
+`waterfall` walks the dungeon (tiles, floor properties, spawns, music, the
+cleared result); `ch5` plays the card, the morning, Continue and the briefing
+to (6, 2); `ch5cave` plays EVENT_M05_03, the dungeon, EVENT_M05_06_09 with the
+save, the night and the demo's end at (7, 0), checking each scene's map in
+EoS's order.
+
+Debugging: `SKY_REG_EVENTS=1` prints the drivers' steps as they happen;
+`SKY_CH5_SNAPS=1 ... --rom ch5cave -k snaps` writes a frame of each new map
+to `build/sky_tests/shots/`.

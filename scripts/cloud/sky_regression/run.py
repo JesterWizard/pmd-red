@@ -75,6 +75,13 @@ ROMS = {
     "waterfall": dict(vars=["DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_DEBUG_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
                             f"DEBUG_BOOT_LEVEL={WATERFALL_LEVEL}"], driver=drivers.waterfall, frames=40000,
                       what="Waterfall Cave (chapter 5) B1F to B8F's stairs, the cleared event"),
+    "ch5": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH5_START"], driver=drivers.ch5, frames=30000,
+                what="chapter 5 from its card: the morning, Continue, EVENT_M05_01_02 (the vision, the world map) "
+                     "to free roam at (6, 2)"),
+    "ch5cave": dict(vars=["DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_ENTER_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
+                          f"DEBUG_BOOT_LEVEL={WATERFALL_LEVEL}"], driver=drivers.ch5cave, frames=90000,
+                    what="chapter 5's expedition: EVENT_M05_03, Waterfall Cave B1F-B8F, EVENT_M05_06_09 to "
+                         "the Hot Spring's save, the night, the demo's end (7, 0)"),
     "ch2": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH2_START", f"DEBUG_BOOT_SEED={CH2_SEED}"], driver=drivers.ch2,
                 frames=66000, what="chapter 2 from its card to Drenched Bluff, fainting, the faint path back; Continue from both saves"),
     "ch3": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.ch3, frames=48000,

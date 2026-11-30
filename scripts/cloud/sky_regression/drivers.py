@@ -7,6 +7,7 @@ sent the frame that was just emulated. It can post named events
 frame counts and game state, so runs are deterministic.
 """
 
+import os
 import numpy as np
 
 from emu import keymask
@@ -103,6 +104,8 @@ class D:
 
     def post(self, name, value=None):
         self.run.events[name] = self.n
+        if os.environ.get("SKY_REG_EVENTS"):   # debugging: the driver's steps as they happen
+            print(f"    [{self.run.name if hasattr(self.run, 'name') else ''}] {self.n}: {name} {value!r}", flush=True)
         if value is not None:
             self.run.data[name] = value
 
@@ -403,6 +406,50 @@ def waterfall(run):
     yield from _walk_run(d, "")
     d.post("left_waterfall")
     yield from d.idle(600)
+
+
+def ch5(run):
+    """Chapter 5 from its start (DEBUG_BOOT_EVENT=SKY_CH5_START, scenario (6, 0)):
+    the card, the morning and its save; reset and Continue (the crew room); out
+    of the crew room: EVENT_M05_01_02 (the address, the vision, the world map,
+    "Understood?") to free roam on B2F at (6, 2). Posts "ch5_first_map",
+    "ch5_morning_free", "ch5_morning_continued", "ch5_briefing_start",
+    "ch5_briefing_free"."""
+    d = D(run)
+    game = run.game
+    not_free = lambda f: not game.ground_free(f)  # noqa: E731
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    d.post("ch5_first_map")
+    yield from ch3_story(d, lambda f: False, free_frames=30)
+    d.post("ch5_morning_free")
+    yield from d.idle(30)
+    yield from d.reset_and_continue("ch5_morning_continued", lambda f: game.ground_free(f))
+    yield from d.idle(20)
+    yield from ch3_walk(d, "LEFT", 400, not_free)
+    d.post("ch5_briefing_start")
+    yield from ch3_story(d, lambda f: game.scenario(f) == (6, 2) and game.ground_free(f),
+                         free_frames=None, limit=30000)
+    d.post("ch5_briefing_free", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
+def ch5cave(run):
+    """Chapter 5's expedition (DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_ENTER_EVENT,
+    the crossroads' "Waterfall Cave"): EVENT_M05_03's scenes into the dungeon,
+    B1F-B8F (events as `_walk_run`), EVENT_M05_06_09 to the Hot Spring's save
+    (A: save), the night, Wigglytuff (7, 0), the demo's end. Posts
+    "ch5_cave_start", "ch5_left_cave", "ch5_saved", "ch5_demo_end"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
+    d.post("ch5_cave_start", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from _walk_run(d, "")
+    d.post("ch5_left_cave")
+    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING and "adventure has been saved" in f.text)
+    d.post("ch5_saved")
+    yield from d.mash_until(lambda f: "demo ends here" in f.text)
+    d.post("ch5_demo_end", game.scenario(d.f))
+    yield from d.idle(60)
 
 
 def _peak(d):

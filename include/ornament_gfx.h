@@ -34,6 +34,12 @@ extern const RGB_Struct gTimegearglowPal[];
 extern const SiroArchive gAxTimegearglow;
 extern const SiroArchive gAxCrumblingrock;
 extern const RGB_Struct gCrumblingrockPal[];
+extern const SiroArchive gAxSplash;
+extern const RGB_Struct gSplashPal[];
+extern const SiroArchive gAxLeaf;
+extern const RGB_Struct gLeafPal[];
+extern const SiroArchive gAxGeyser;
+extern const RGB_Struct gGeyserPal[];
 #endif
 extern const SiroArchive gAxFlag00;
 extern const RGB_Struct gFlag01Pal[];

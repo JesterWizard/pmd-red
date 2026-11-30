@@ -43,6 +43,9 @@ python3 tools/event_editor/chapter_status.py baserom.nds --chapter N --dump buil
 
 ## 2. Draft and build
 
+New EoS maps: `tools/convert_eos_ground_map.py` then `tools/add_sky_ground_map.py`
+(registers the map in every table in one step; SkyChapter5.md shows both).
+
 `tools/event_editor/eos_import.py` translates scripts to .scene drafts
 (see the chapter docs for the station pattern). Run its `compare` report
 rather than diffing drafts by eye. `scenes.py check` before building.

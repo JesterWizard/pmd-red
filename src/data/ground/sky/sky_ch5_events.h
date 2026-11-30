@@ -1,10 +1,24 @@
 /*
  * Explorers of Sky demake, chapter 5's flow (documentation/Features/SkyChapter5.md,
- * "What plays"): EoS's coroutines EVENT_M05_01_02 .. EVENT_M05_06_09
- * (SCRIPT/COMMON/unionall.ssb) as event scripts in Red's chapter 6 slots
- * (EVENT_M01E05A_*, include/sky_story.h). Included by
+ * "What plays"): EoS's coroutines EVENT_M05_01_02, EVENT_M05_03, EVENT_M05_04,
+ * EVENT_M05_05 and EVENT_M05_06_09 (SCRIPT/COMMON/unionall.ssb) as the event
+ * scripts that run the scenes on chapter 5's station gs184
+ * (events/sky/scenes/sky_d04p01_scenes.scene), on chapter 3's gs181 (the
+ * scream, c00a0701 / c00a1701, groups 32 / 34; the free roam) and on chapter
+ * 2's gs180 (dinner). In Red's chapter 6 slots (EVENT_M01E05A_*,
+ * EVENT_M01E05B_L000; include/sky_story.h). Included by
  * src/data/ground/ground_event_data.h in its sky-only block, after
  * sky_ch4_events.h.
+ *
+ * gs184's groups: 1 c00a0201 (the card at (6, 0)), 2 m05a0101, 3 m05a0102,
+ * 4 m05a0103, 5 m05a0104, 6 m05a0202 (the world map), 7 m05a0203,
+ * 8 m05a0301, 9 m05d0314 (sector 1), 10 m05a0302 (sector 1), 11 m05a0303,
+ * 12 m05a0304, 13 m05a0401, 14 m05a0501, 15 m05a0502, 16 m05a0601,
+ * 17 m05d0615, 18 m05d0616, 19 m05a0602, 20 m05a0603, 21 m05a0604 (the world
+ * map), 22 m05a0606 (the save), 23 m05a0701, 24 m05d0314 (sector 0),
+ * 25 m05d0614, 26 m05a0704, 27 m05a0705, 28 m05a0802, 29 m05d0335,
+ * 30 m05a0804, 31 m03d0312, 32 m05a0806, 33 m03d0412, 34 m05a0808,
+ * 35 m05d0312, 36 m05d0612, 37 m05a0811, 38 m05a0911.
  *
  * Waterfall Cave is Red's Sinister Woods (SCRIPT_DUNGEON_SINISTER_WOODS,
  * DUNGEON_ENTER 4). After it GETOUT_M01E03A (the sky version, next to Red's
@@ -14,28 +28,141 @@
  * (EoS EVENT_M05_04).
  */
 
-/* m05a0301 ends with main_EnterDungeon(6, ...) at scn[6, 4]. */
-static const struct ScriptCommand s_script_SKY_WATERFALL_CAVE_DEBUG[] = {
+/* (6, 0): EoS EVENT_HA_KI after chapter 4's last day: c00a0201 with chapter
+ * 5's card ("The First Official Exploration"), the morning, the save; then
+ * free roam in the crew room. Leaving it runs SKY_CH5_BRIEFING_EVENT
+ * (sky_ch3_events.h, SKY_CH3_ADDRESS). */
+static const struct ScriptCommand s_script_SKY_CH5_MORNING[] = {
+    DEBUGINFO_O(5000),
+    SET_PLACE_MODE(1),
+    UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_GUILD_CREW_ROOM_CH3),
+    UPDATE_VARINT(CALC_SET, GROUND_ENTER_LINK, 2),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_CH5, 1, 0),      /* c00a0201: the card, the morning (the save) */
+    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_CREW_ROOM_CH3, 2),
+};
+
+/* EoS EVENT_M05_01_02 (leaving the crew room at (6, 0)): the morning address
+ * and Chatot's news (m05a0101: (6, 1)), the hero's vision at the waterfall
+ * (m05a0102, m05a0103), m05a0104; then the world map (m05a0202) and "Did you
+ * understand?" (m05a0203: (6, 2) when the team did) until it did. Then free
+ * roam on B2F (EoS ExecuteStationCommon(G01P04A, 1)): the crossroads lead to
+ * Waterfall Cave (SKY_WATERFALL_CAVE_ENTER_EVENT). */
+static const struct ScriptCommand s_script_SKY_CH5_BRIEFING[] = {
     DEBUGINFO_O(5001),
-    SCENARIO_CALC(SCENARIO_MAIN,  6,  4),
+    SET_PLACE_MODE(1),
+    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_ADDRESS, 0),
+    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, 0),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH5, 2, 0),            /* m05a0101 (6, 1): the address, Chatot's news */
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL_VISION, 3, 0),         /* m05a0102: the vision */
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL_VISION_2, 4, 0),       /* m05a0103 */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH5, 5, 0),            /* m05a0104 */
+  LABEL(0),
+    EXECUTE_SUBSTATION(MAP_SKY_WORLD_MAP, 6, 0),                /* m05a0202: the waterfall on the map */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH5, 7, 0),            /* m05a0203: "Understood?" (6, 2) */
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 6, 1, /* to label */ 0),
+    CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN: camera_MoveDefault(1.5) */
+    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),
+};
+
+/* The crossroads' "Waterfall Cave" from (6, 2) (EoS ENTER_SCENARIO_DUNGEON):
+ * the first time EoS EVENT_M05_03: the waterfall (m05a0301: (6, 4)), the
+ * scream, the vision (m05d0314, sector 1, and m05a0302), the dash through
+ * the falls (m05a0303), the cave (m05a0304: (6, 5), into the dungeon); after
+ * that EVENT_M05_05 (m05a0501, m05a0502: into the dungeon). */
+static const struct ScriptCommand s_script_SKY_WATERFALL_CAVE_ENTER[] = {
+    DEBUGINFO_O(5002),
+    SET_PLACE_MODE(1),
+    BGM_FADEOUT(60),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 6, 4, /* to label */ 1),
+    SCENARIO_CALC(SCENARIO_MAIN, 6, 4),
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL, 8, 0),                /* m05a0301: the waterfall */
+    EXECUTE_SUBSTATION(MAP_SKY_MT_BRISTLE_PEAK, 32, 0),         /* c00a0701: the dizzy spell (gs181, black) */
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL, 9, 0),                /* m05d0314 (sector 1): the vision */
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL_CAVE, 10, 0),          /* m05a0302 (sector 1) */
+    EXECUTE_SUBSTATION(MAP_SKY_MT_BRISTLE_PEAK, 34, 0),         /* c00a1701: out of it (gs181) */
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL, 11, 0),               /* m05a0303: through the falls */
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL_CAVE, 12, 0),          /* m05a0304 (6, 5): into Waterfall Cave */
+    HALT,
+  LABEL(1),
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL, 14, 0),               /* m05a0501 */
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL_CAVE, 15, 0),          /* m05a0502: into Waterfall Cave */
+    HALT,
+};
+
+/* make DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_DEBUG_EVENT: into the dungeon at
+ * (6, 5), as after m05a0304. */
+static const struct ScriptCommand s_script_SKY_WATERFALL_CAVE_DEBUG[] = {
+    DEBUGINFO_O(5003),
+    SCENARIO_CALC(SCENARIO_MAIN,  6,  5),
     CMD_UNK_AF(RESCUE_DUNGEON_SINISTER_WOODS, TRUE),
     NEXT_DUNGEON(0, SCRIPT_DUNGEON_SINISTER_WOODS),
     RET,
 };
 
-/* EoS EVENT_M05_06_09: the cave's depths, the Hot Spring, the night; then
- * EVENT_DIVIDE at (7, 0), chapter 6: the demo's end. */
+/* EoS EVENT_M05_06_09, its first half: the cave's depths (m05a0601: (6, 6)),
+ * the scream and the vision (m05d0615, m05d0616), the geyser (m05a0602), the
+ * Hot Spring (m05a0603), the world map (m05a0604), m05a0606 (the save:
+ * SKY_CH5_FLAG_NIGHT); then the night (SKY_CH5_NIGHT_EVENT). */
 static const struct ScriptCommand s_script_SKY_WATERFALL_CAVE_CLEARED[] = {
-    DEBUGINFO_O(5002),
+    DEBUGINFO_O(5004),
     SET_RESCUE_CONQUERED(RESCUE_DUNGEON_SINISTER_WOODS),
     SET_PLACE_MODE(1),
-    SCENARIO_CALC(SCENARIO_MAIN,  7,  0),
-    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL_CAVE_DEPTHS, 16, 0),   /* m05a0601 (6, 6): the depths */
+    EXECUTE_SUBSTATION(MAP_SKY_MT_BRISTLE_PEAK, 32, 0),         /* c00a0701 (gs181) */
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL_CAVE_DEPTHS, 17, 0),   /* m05d0615: the vision */
+    EXECUTE_SUBSTATION(MAP_SKY_MT_BRISTLE_PEAK, 34, 0),         /* c00a1701 (gs181) */
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL_CAVE_DEPTHS, 18, 0),   /* m05d0616: the switch, the geyser */
+    EXECUTE_SUBSTATION(MAP_SKY_HOT_SPRING_SKY, 19, 0),          /* m05a0602: up and away */
+    EXECUTE_SUBSTATION(MAP_SKY_HOT_SPRING, 20, 0),              /* m05a0603: the Hot Spring */
+    EXECUTE_SUBSTATION(MAP_SKY_WORLD_MAP, 21, 0),               /* m05a0604: where they are */
+    EXECUTE_SUBSTATION(MAP_SKY_HOT_SPRING, 22, 0),              /* m05a0606: the save */
+    JUMP_SCRIPT(SKY_CH5_NIGHT_EVENT),
 };
 
-/* EoS EVENT_M05_04 (fainted in Waterfall Cave): m05a0401, then the day's end. */
-static const struct ScriptCommand s_script_SKY_WATERFALL_CAVE_FAINTED[] = {
-    DEBUGINFO_O(5003),
+/* EoS EVENT_M05_06_09 after its save ($SCENARIO_MAIN_BIT_FLAG[8]): the report
+ * (m05a0701), "That shape..." (m05d0314, m05d0614, m05a0704 on its red
+ * backdrop), m05a0705, dinner (chapter 2's c00a0501 and c00a0601 on gs180),
+ * the night: the storm, the visions again (m05a0802-m05a0811, with chapter
+ * 3's m03d0312 and m03d0412 in Treasure Town), Wigglytuff's fury
+ * (m05a0911: (7, 0)); then EVENT_DIVIDE: EoS's chapter 6, the demo's end. */
+static const struct ScriptCommand s_script_SKY_CH5_NIGHT[] = {
+    DEBUGINFO_O(5005),
+    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH5_FLAG_NIGHT, 0),
     SET_PLACE_MODE(1),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH5, 23, 0),           /* m05a0701: the report */
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL, 24, 0),               /* m05d0314 (sector 0) */
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL_CAVE_DEPTHS, 25, 0),   /* m05d0614 */
+    EXECUTE_SUBSTATION(MAP_SKY_THAT_SHAPE, 26, 0),              /* m05a0704: "That shape..." */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH5, 27, 0),           /* m05a0705 */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F, 17, 0),               /* c00a0501: "Dinner's on!" (gs180) */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_MESS_HALL, 18, 0),         /* c00a0601: dinner (gs180) */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH5, 28, 0), /* m05a0802: the night */
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL, 29, 0),               /* m05d0335 */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH5, 30, 0), /* m05a0804 */
+    EXECUTE_SUBSTATION(MAP_SKY_TREASURE_TOWN_WEST_CH5, 31, 0),  /* m03d0312: the Kecleon Shop */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH5, 32, 0), /* m05a0806 */
+    EXECUTE_SUBSTATION(MAP_SKY_TREASURE_TOWN_SQUARE_CH5, 33, 0), /* m03d0412 */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH5, 34, 0), /* m05a0808 */
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL, 35, 0),               /* m05d0312 */
+    EXECUTE_SUBSTATION(MAP_SKY_WATERFALL_CAVE_DEPTHS, 36, 0),   /* m05d0612 */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH5, 37, 0), /* m05a0811 */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_WIGGLYTUFF_NIGHT_CH5, 38, 0), /* m05a0911 (7, 0): Wigglytuff's fury */
+    JUMP_SCRIPT(SKY_DEMO_END_EVENT),                            /* EoS EVENT_DIVIDE: chapter 6 */
+};
+
+/* EoS EVENT_M05_04 (fainted in Waterfall Cave, or left it early): m05a0401,
+ * then the day's end (EVENT_HA_YU_KI: dinner, the good night, the morning). */
+static const struct ScriptCommand s_script_SKY_WATERFALL_CAVE_FAINTED[] = {
+    DEBUGINFO_O(5006),
+    SET_PLACE_MODE(1),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_CH5, 13, 0),     /* m05a0401 */
     JUMP_SCRIPT(SKY_DAY_END_EVENT),
+};
+
+/* make DEBUG_BOOT_EVENT=SKY_CH5_START: chapter 5 from its start (scenario
+ * (6, 0), as after chapter 4's last day): the morning (the card). */
+static const struct ScriptCommand s_script_SKY_CH5_START[] = {
+    DEBUGINFO_O(5007),
+    SCENARIO_CALC(SCENARIO_MAIN,  6,  0),
+    JUMP_SCRIPT(SKY_CH5_MORNING_EVENT),
 };

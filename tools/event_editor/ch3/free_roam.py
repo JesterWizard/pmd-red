@@ -707,6 +707,20 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     # from (4, 5) (EoS: its world map, "Where would you like to go?"): Mt. Bristle
     # and the dungeons already explored. Their exits (GETOUT_M01E01A / 02A) go
     # through EVENT_DIVIDE outside their own chapter: back to this free roam.
+    # From (6, 2) (chapter 5: Chatot's briefing done) Waterfall Cave first: its
+    # event plays EoS's EVENT_M05_03 / _05 and enters it (sky_ch5_events.h).
+    JUMPIF_SCENE_LT SCENARIO_MAIN 6 2 5
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
+    CHOICE label=6 text="Waterfall Cave"
+    CHOICE label=1 text="Mt. Bristle"
+    CHOICE label=3 text="Drenched Bluff"
+    CHOICE label=4 text="Beach Cave"
+    CHOICE label=2 text="Cancel"
+    JUMP_LABEL 2
+  LABEL 6
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT SKY_WATERFALL_CAVE_ENTER_EVENT
+  LABEL 5
     ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
     CHOICE label=1 text="Mt. Bristle"
     CHOICE label=3 text="Drenched Bluff"

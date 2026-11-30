@@ -33,4 +33,8 @@
 #include "data/ornament/timegear.h"
 #include "data/ornament/timegearglow.h"
 #include "data/ornament/crumblingrock.h"
+/* Chapter 5's objects (documentation/Features/SkyChapter5.md). */
+#include "data/ornament/splash.h"
+#include "data/ornament/leaf.h"
+#include "data/ornament/geyser.h"
 #endif

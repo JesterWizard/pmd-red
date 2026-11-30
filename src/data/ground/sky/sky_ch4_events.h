@@ -18,7 +18,7 @@
  * morning. The morning after the third cleared job (CLEAR_COUNT, counted when
  * a job is done in the dungeon: src/dungeon_jobs.c) is (5, 0), chapter 4's
  * card. From (5, 5) the second cleared job leads straight to (6, 0), where
- * EoS's chapter 5 starts: there the demo ends.
+ * EoS's chapter 5 starts (sky_ch5_events.h).
  */
 
 /* EoS EVENT_HA_KI's morning (c00a0201 on gs181: the save), then free roam in
@@ -43,7 +43,7 @@ static const struct ScriptCommand s_script_SKY_NEXT_MORNING[] = {
 
 /* EoS EVENT_HA_YU_KI: a day ends (a dungeon left, the sentry duty done):
  * (4, 7) with three cleared jobs becomes (5, 0) (chapter 4); (5, 5) with two
- * becomes (6, 0), EoS's chapter 5, the demo's end. (EoS sets (5, 6) and jumps
+ * becomes (6, 0), EoS's chapter 5 (sky_ch5_events.h). (EoS sets (5, 6) and jumps
  * back into its checks, whose (5, 6), (5, 7) and (5, 8) cases all pass at once
  * (`case >= 0`): the same day ends at (6, 0). A save at (5, 6)-(5, 8) from an
  * earlier build gets there at its next day's end.) Then dinner (chapter 2's c00a0501, c00a0601), the
@@ -78,11 +78,14 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT, 24, 0),   /* c00a0301: good night (gs180) */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 6, 0, /* to label */ 11),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 5, 0, /* to label */ 12),
+    /* chapter 5's days (a faint in Waterfall Cave): no assignment */
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 5, 8, /* to label */ 13),
     /* another day of jobs: EoS sets $SCENARIO_MAIN_BIT_FLAG[10] (Chatot's assignment) */
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH4_FLAG_ASSIGNMENT, 1),
+  LABEL(13),
     SKY_CH4_MORNING_ROWS,
   LABEL(11),
-    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
+    JUMP_SCRIPT(SKY_CH5_MORNING_EVENT),                         /* (6, 0): chapter 5 (sky_ch5_events.h) */
   LABEL(12),
     JUMP_SCRIPT(SKY_CH4_MORNING_EVENT),
   LABEL(0),

@@ -3,7 +3,7 @@
 Explorers of Sky's chapter 4, "The Gatekeepers", on the GBA: the days of jobs
 after chapter 3's dream, chapter 4's card, Loudred and Diglett, the sentry
 post, the sentry-duty mini-game, Chatot's results, the night, and the days
-after it; the demo ends where EoS's chapter 5 begins. Same pipeline as
+after it; chapter 5 follows ([SkyChapter5.md](SkyChapter5.md)). Same pipeline as
 chapters 2 and 3: maps (`tools/convert_eos_ground_map.py`), the scenes
 (`tools/event_editor/eos_import.py --chapter4-station`, then
 `tools/event_editor/ch4/station.py`), the free roam (chapter 3's generator,
@@ -32,7 +32,7 @@ Game starts at scenario (5, 0)).
 | 6 | EVENT_M04_02_03 | QUIZ01, m04a0201 | `SKY_SENTRY_DUTY`, gs182 9 | The mini-game (below); Chatot's review: dreadful / adequate / well done / perfect, the rewards |
 | 7 | | m04a0301, m04a0302 (failed) or c00a0501, c00a0601, c00a0301 | gs182 10-11, gs180 | No dinner (failed), or dinner; the night |
 | 8 | (5, 5) | the um04 stations | gs181 free roam | The days after: the second cleared job ends chapter 4 (EoS's (5, 6)-(5, 8) pass in the same day's end: `case >= 0`); the town's new folk (Team AWD: Arbok, Weavile, Drapion; Wynaut and Wobbuffet at the crossroads) |
-| end | M05_START, (6, 0) | `SKY_DEMO_END_EVENT` | | The save prompt, "The demo ends here. Look forward to updates!", the title |
+| end | M05_START, (6, 0) | `SKY_CH5_MORNING_EVENT` | | Chapter 5's morning and card ([SkyChapter5.md](SkyChapter5.md)) |
 
 Debug boots: `make DEBUG_BOOT_EVENT=SKY_CH4_START` (scenario (5, 0), the
 card), `SKY_CH4_DAYS_START` (the morning at (4, 7)), `SKY_SENTRY_DUTY_EVENT`

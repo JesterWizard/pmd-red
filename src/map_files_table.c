@@ -1843,5 +1843,19 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EV0503Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_WORLD_MAP] = {
+        /* s01p01a: the world map (Chatot's map) */
+        .bplFileName = "ES0101A",
+        .bpcFileName = "ES0101Ac",
+        .bmaFileName = "ES0101Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_THAT_SHAPE] = {
+        /* s02p01a: "That shape...": the red backdrop */
+        .bplFileName = "ES0201A",
+        .bpcFileName = "ES0201Ac",
+        .bmaFileName = "ES0201Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

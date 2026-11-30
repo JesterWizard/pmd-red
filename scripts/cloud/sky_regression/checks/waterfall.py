@@ -1,7 +1,7 @@
 """Waterfall Cave (chapter 5, Red's Sinister Woods slot).
 
 The `waterfall` ROM boots into Waterfall Cave (SKY_WATERFALL_CAVE_DEBUG_EVENT)
-at scenario (6, 4) and walks B1F to B8F's stairs. The expected floors come
+at scenario (6, 5) and walks B1F to B8F's stairs. The expected floors come
 from src/data/sky_waterfall_cave_floors.h (tools/make_sky_dungeon_floors.py,
 EoS's mappa_s.bin dungeon 6)."""
 
@@ -18,14 +18,14 @@ MUS_WATERFALL_CAVE = 955       # MUS_SKY_WATERFALL_CAVE
 END_WAIT = 900
 
 
-@check("waterfall", "Debug boot (SKY_WATERFALL_CAVE_DEBUG_EVENT) enters Waterfall Cave B1F at (6, 4)")
+@check("waterfall", "Debug boot (SKY_WATERFALL_CAVE_DEBUG_EVENT) enters Waterfall Cave B1F at (6, 5)")
 def waterfall_boots(t):
     f = yield from t.wait_event("floor_1")
     loc = t.game.dungeon_location(f)
     expect(loc == (DUNGEON_ID, 1), f"dungeon/floor {loc}, expected ({DUNGEON_ID}, 1)")
     expect(t.game.script_var(f, "DUNGEON_ENTER") == SCRIPT_SINISTER_WOODS,
            f"DUNGEON_ENTER {t.game.script_var(f, 'DUNGEON_ENTER')}, expected SCRIPT_DUNGEON_SINISTER_WOODS")
-    expect(t.game.scenario(f) == (6, 4), f"scenario {t.game.scenario(f)}, expected (6, 4)")
+    expect(t.game.scenario(f) == (6, 5), f"scenario {t.game.scenario(f)}, expected (6, 5)")
     return f"Waterfall Cave B1F at frame {f.n}"
 
 

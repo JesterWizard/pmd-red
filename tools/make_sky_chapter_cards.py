@@ -75,10 +75,12 @@ class Banner:
 # EoS back_SetBanner2(LEVEL, 0, x, y, lines, text) shows the level around
 # (x, y): m01a0101 Sharpedo Bluff (V01P02A, 120, 96), m02a0101 the crew
 # room at night (G01P07C, 148, 168), c00a0201 (chapter 3) S21P01A (128, 96),
-# (chapter 4) the grate seen from the sentry post (V04P02A, 156, 136).
+# (chapter 4) the grate seen from the sentry post (V04P02A, 156, 136),
+# (chapter 5) the waterfall (D04P11A, 252, 180).
 BACKGROUNDS = {1: ("v01p02a", 0.44, (120, 96)), 2: ("g01p07c", 0.44, (148, 168)),
                3: ("s21p01a", 0.44, (128, 96)),  # c00a0201: back_SetBanner2(LEVEL_S21P01A, 0, 128, 96, 3)
-               4: ("v04p02a", 0.44, (156, 136))}  # c00a0201: back_SetBanner2(LEVEL_V04P02A, 0, 156, 136, 4)
+               4: ("v04p02a", 0.44, (156, 136)),  # c00a0201: back_SetBanner2(LEVEL_V04P02A, 0, 156, 136, 4)
+               5: ("d04p11a", 0.44, (252, 180))}  # c00a0201: back_SetBanner2(LEVEL_D04P11A, 0, 252, 180, 5)
 LINE_GAP = 22  # a two-line title's second line, under the first
 
 
@@ -102,7 +104,13 @@ def render_level(rom, name: str) -> Image.Image:
     bma = FileType.BMA.deserialize(rom.getFileByName(f"MAP_BG/{name}.bma"))
     bpc = FileType.BPC.deserialize(rom.getFileByName(f"MAP_BG/{name}.bpc"))
     bpl = FileType.BPL.deserialize(rom.getFileByName(f"MAP_BG/{name}.bpl"))
-    img = bma.to_pil(bpc, bpl, [None] * 8, False, False)
+    try:
+        img = bma.to_pil(bpc, bpl, [None] * 8, False, False)
+    except AssertionError:
+        # a level with tile animations (BPAs, e.g. d04p11a's waterfall): our renderer
+        sys.path.insert(0, str(ROOT / "tools"))
+        import convert_eos_ground_map as gm
+        return gm.render_eos_image(Path(sys.argv[1]), name).convert("RGB")
     if isinstance(img, list):
         img = img[0]
     return img.convert("RGB")
