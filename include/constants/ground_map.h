@@ -299,6 +299,14 @@ enum GroundMapID
     MAP_SKY_GUILD_MESS_HALL_CH4,
     MAP_SKY_GUILD_CREW_ROOM_CH4,
     MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH4,
+    /* chapter 5 (documentation/Features/SkyChapter5.md) */
+    MAP_SKY_WATERFALL,  /* EoS D04P11A: the waterfall, outside */
+    MAP_SKY_WATERFALL_CAVE,  /* EoS D04P12A: the cave behind the waterfall */
+    MAP_SKY_WATERFALL_CAVE_DEPTHS,  /* EoS D04P31A: the cave's depths, its pool */
+    MAP_SKY_HOT_SPRING,  /* EoS P02P01A: the Hot Spring */
+    MAP_SKY_WATERFALL_VISION,  /* EoS V05P01A: the vision at the waterfall (grey) */
+    MAP_SKY_WATERFALL_VISION_2,  /* EoS V05P02A: the vision's leaves (grey) */
+    MAP_SKY_HOT_SPRING_SKY,  /* EoS V05P03A: the sky over the Hot Spring */
 #endif
     MAP_COUNT,
 };

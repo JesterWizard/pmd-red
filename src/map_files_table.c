@@ -1793,5 +1793,55 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EV0401Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    /* chapter 5 (documentation/Features/SkyChapter5.md) */
+    [MAP_FILE_ID_SKY_WATERFALL] = {
+        /* d04p11a: the waterfall, outside */
+        .bplFileName = "ED0411A",
+        .bpcFileName = "ED0411Ac",
+        .bmaFileName = "ED0411Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_WATERFALL_CAVE] = {
+        /* d04p12a: the cave behind the waterfall */
+        .bplFileName = "ED0412A",
+        .bpcFileName = "ED0412Ac",
+        .bmaFileName = "ED0412Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_WATERFALL_CAVE_DEPTHS] = {
+        /* d04p31a: the cave's depths, its pool */
+        .bplFileName = "ED0431A",
+        .bpcFileName = "ED0431Ac",
+        .bmaFileName = "ED0431Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_HOT_SPRING] = {
+        /* p02p01a: the Hot Spring */
+        .bplFileName = "EP0201A",
+        .bpcFileName = "EP0201Ac",
+        .bmaFileName = "EP0201Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_WATERFALL_VISION] = {
+        /* v05p01a: the vision at the waterfall (grey) */
+        .bplFileName = "EV0501A",
+        .bpcFileName = "EV0501Ac",
+        .bmaFileName = "EV0501Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_WATERFALL_VISION_2] = {
+        /* v05p02a: the vision's leaves (grey) */
+        .bplFileName = "EV0502A",
+        .bpcFileName = "EV0502Ac",
+        .bmaFileName = "EV0502Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_HOT_SPRING_SKY] = {
+        /* v05p03a: the sky over the Hot Spring */
+        .bplFileName = "EV0503A",
+        .bpcFileName = "EV0503Ac",
+        .bmaFileName = "EV0503Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

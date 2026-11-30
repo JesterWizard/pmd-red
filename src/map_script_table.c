@@ -884,5 +884,13 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_GUILD_MESS_HALL_CH4] = &gGroundScript_gs182,
     [MAP_SKY_GUILD_CREW_ROOM_CH4] = &gGroundScript_gs182,
     [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH4] = &gGroundScript_gs182,
+    /* chapter 5: one station file, gs184 (Red's Sinister Woods entrance slot) */
+    [MAP_SKY_WATERFALL] = &gGroundScript_gs184,
+    [MAP_SKY_WATERFALL_CAVE] = &gGroundScript_gs184,
+    [MAP_SKY_WATERFALL_CAVE_DEPTHS] = &gGroundScript_gs184,
+    [MAP_SKY_HOT_SPRING] = &gGroundScript_gs184,
+    [MAP_SKY_WATERFALL_VISION] = &gGroundScript_gs184,
+    [MAP_SKY_WATERFALL_VISION_2] = &gGroundScript_gs184,
+    [MAP_SKY_HOT_SPRING_SKY] = &gGroundScript_gs184,
 #endif
 };

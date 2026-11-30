@@ -1,0 +1,30 @@
+prefix s_gs184_
+debug_file src/data/ground/sky/ground_data_d04p01_station.h
+
+# Explorers of Sky demake, chapter 5 (documentation/Features/SkyChapter5.md):
+# the station of chapter 5's scenes (the Waterfall Cave, the Hot Spring, the
+# visions). gMapScriptTable points their maps at gs184, Red's Sinister Woods
+# entrance slot, which the sky build does not use otherwise. Group 0 is a
+# placeholder (the event scripts select every map).
+
+```c
+#include "sky_story.h"
+```
+
+script g0_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # placeholder (made by hand)
+    DEBUGINFO line=15
+    SELECT_MAP SKY_GUILD_B2F
+    JUMP_SCRIPT COMMON_ENTER
+end
+
+stations
+    g0_s0_station
+end
+
+sectors g0
+    sector station=0
+end
+
+groups
+    g0
+end

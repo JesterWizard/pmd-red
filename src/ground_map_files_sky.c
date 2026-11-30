@@ -204,4 +204,28 @@ const u8 gFileEG0110A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EG0110A1.bpa")
 const u8 gFileEV0401A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0401A.bpl");
 const u8 gFileEV0401Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0401Ac.bpc");
 const u8 gFileEV0401Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0401Am.bma.lz");
+
+/* Chapter 5 (documentation/Features/SkyChapter5.md): the Waterfall Cave, the
+ * Hot Spring, the visions. */
+const u8 gFileED0411A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0411A.bpl");
+const u8 gFileED0411Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0411Ac.bpc");
+const u8 gFileED0411Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0411Am.bma.lz");
+const u8 gFileED0412A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0412A.bpl");
+const u8 gFileED0412Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0412Ac.bpc");
+const u8 gFileED0412Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0412Am.bma.lz");
+const u8 gFileED0431A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0431A.bpl");
+const u8 gFileED0431Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0431Ac.bpc");
+const u8 gFileED0431Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0431Am.bma.lz");
+const u8 gFileEP0201A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP0201A.bpl");
+const u8 gFileEP0201Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP0201Ac.bpc");
+const u8 gFileEP0201Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0201Am.bma.lz");
+const u8 gFileEV0501A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0501A.bpl");
+const u8 gFileEV0501Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0501Ac.bpc");
+const u8 gFileEV0501Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0501Am.bma.lz");
+const u8 gFileEV0502A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0502A.bpl");
+const u8 gFileEV0502Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0502Ac.bpc");
+const u8 gFileEV0502Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0502Am.bma.lz");
+const u8 gFileEV0503A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0503A.bpl");
+const u8 gFileEV0503Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0503Ac.bpc");
+const u8 gFileEV0503Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0503Am.bma.lz");
 #endif /* SKY_STORY */

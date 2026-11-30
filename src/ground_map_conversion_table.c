@@ -1759,6 +1759,62 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
+    [MAP_SKY_WATERFALL] = {
+        /* EoS D04P11A: the waterfall, outside; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WATERFALL,
+        .unk6 = -1,
+        .text = _("Waterfall Cave"),
+    },
+    [MAP_SKY_WATERFALL_CAVE] = {
+        /* EoS D04P12A: the cave behind the waterfall; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WATERFALL_CAVE,
+        .unk6 = -1,
+        .text = _("Waterfall Cave"),
+    },
+    [MAP_SKY_WATERFALL_CAVE_DEPTHS] = {
+        /* EoS D04P31A: the cave's depths, its pool; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WATERFALL_CAVE_DEPTHS,
+        .unk6 = -1,
+        .text = _("Waterfall Cave"),
+    },
+    [MAP_SKY_HOT_SPRING] = {
+        /* EoS P02P01A: the Hot Spring; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_HOT_SPRING,
+        .unk6 = -1,
+        .text = _("Hot Spring"),
+    },
+    [MAP_SKY_WATERFALL_VISION] = {
+        /* EoS V05P01A: the vision at the waterfall (grey); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WATERFALL_VISION,
+        .unk6 = -1,
+        .text = _("Waterfall Cave"),
+    },
+    [MAP_SKY_WATERFALL_VISION_2] = {
+        /* EoS V05P02A: the vision's leaves (grey); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WATERFALL_VISION_2,
+        .unk6 = -1,
+        .text = _("Waterfall Cave"),
+    },
+    [MAP_SKY_HOT_SPRING_SKY] = {
+        /* EoS V05P03A: the sky over the Hot Spring; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_HOT_SPRING_SKY,
+        .unk6 = -1,
+        .text = _("Hot Spring"),
+    },
     [MAP_SKY_STORM_WAVES] = {
         /* unk0 6: dual BG layers (waves and clouds in front, sky behind) */
         .unk0 = 6,
