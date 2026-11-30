@@ -9,6 +9,7 @@
 *.gbapal
 *.pmdpal
 *.lz
+*.lzr
 !data/map_bg_lz/
 !data/map_bg_lz/*.lz
 !graphics/ax/anim_lz/**/*.lz

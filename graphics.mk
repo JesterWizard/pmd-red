@@ -2,6 +2,14 @@
 %.pmdpal: %.pal  ; $(GBAGFX) $< $@
 %.gbapal: %.pal  ; $(GBAGFX) $< $@
 
+# Chunked LZ packs (tools/lz_chunks.py): one BIOS-LZ77 blob per piece the game
+# loads on its own: a scroll picture's tile row (30 8bpp tiles, 1920 bytes) and
+# a sentry-duty footprint (64x64 4bpp, 2048 bytes).
+%.tiles.lzr: %.tiles tools/lz_chunks.py
+	GBAGFX=$(GBAGFX) python3 tools/lz_chunks.py $< $@ 1920
+graphics/custom/sky_sentry/footprints.4bpp.lzr: graphics/custom/sky_sentry/footprints.4bpp tools/lz_chunks.py
+	GBAGFX=$(GBAGFX) python3 tools/lz_chunks.py $< $@ 2048
+
 # Poké coin PNG palettes are often packed; remap RGB → town bank indices.
 graphics/custom/poke_coin.4bpp: graphics/custom/poke_coin.png
 	python3 tools/convert_poke_coin.py $< $@

@@ -48,9 +48,10 @@
  * the map from its top edge down to the scene's first view (as EoS's two
  * screens), raw 8bpp tiles, 30 per row. */
 #include "data/sky_scrolls.h"
-static const u8 sScrollBeachTiles[] = INCBIN_U8("graphics/custom/sky_scrolls/beach.tiles");
+/* one LZ77 blob per tile row (tools/lz_chunks.py, graphics.mk) */
+static const u32 sScrollBeachTiles[] = INCBIN_U32("graphics/custom/sky_scrolls/beach.tiles.lzr");
 static const u8 sScrollBeachPal[] = INCBIN_U8("graphics/custom/sky_scrolls/beach.pal");
-static const u8 sScrollGuildTiles[] = INCBIN_U8("graphics/custom/sky_scrolls/guild.tiles");
+static const u32 sScrollGuildTiles[] = INCBIN_U32("graphics/custom/sky_scrolls/guild.tiles.lzr");
 static const u8 sScrollGuildPal[] = INCBIN_U8("graphics/custom/sky_scrolls/guild.pal");
 
 /* Covers (tools/make_sky_cutaway_scrolls.py): each pan's last view as the
@@ -93,13 +94,18 @@ static u16 ScrollSlot(s32 row, s32 col)
     return n < SCROLL_MAIN_SLOTS ? ART_8BPP_TILE_BASE + n : 32 + (n - SCROLL_MAIN_SLOTS);
 }
 
-void SkyCutaway_LoadScrollRow(const u8 *tiles, s32 row)
+/* `rows`: a tools/lz_chunks.py pack, one LZ77 blob per row of SCROLL_COLS 8bpp
+ * tiles: the row is unpacked into a buffer, then its tiles go to their slots
+ * (a row can straddle the two slot areas). */
+void SkyCutaway_LoadScrollRow(const u32 *rows, s32 row)
 {
+    static EWRAM_DATA u8 sRowBuf[SCROLL_COLS * 64] ALIGNED(4) = {0};
     s32 c;
 
+    LZ77UnCompWram((const u8 *)rows + rows[1 + row], sRowBuf);
     for (c = 0; c < SCROLL_COLS; c++) {
         u16 slot = ScrollSlot(row, c);
-        CpuCopy((void *)(VRAM + 0x4000 + slot * 64), &tiles[(row * SCROLL_COLS + c) * 64], 64);
+        CpuCopy((void *)(VRAM + 0x4000 + slot * 64), &sRowBuf[c * 64], 64);
         gBgTilemaps[3][row % 32][c] = slot;
     }
     ScheduleBgTilemapCopy(3);
@@ -199,7 +205,7 @@ void SkyCutaway_UpdateCover(void)
 /* Fade in on the CG (or arrive on it from the cutaway already shown), hold,
  * then ease down until the screen shows exactly the map's first view. The
  * map is rebuilt behind one black frame; the script shows it at once. */
-static void ScrollConnected(const u8 *tiles, const u8 *pal, s32 rows, s32 hold, bool8 fadeIn, const struct SkyCover *cover)
+static void ScrollConnected(const u32 *tiles, const u8 *pal, s32 rows, s32 hold, bool8 fadeIn, const struct SkyCover *cover)
 {
     s32 r, f, y, loaded;
     s32 dist = rows * 8 - 160;
@@ -266,7 +272,7 @@ static const struct SkyCgPan sPanGuild = { SKY_CG_PAN_GUILD_DIR, SKY_CG_PAN_GUIL
 /* Fade in (or not), hold, then pan. Down ends exactly on the map's first view
  * and hands over to the cover (as the shipped pan); up (from the map's view to
  * the CG) and none (the CG only) fade out on the CG instead. */
-static void ScrollConnected(const u8 *tiles, const u8 *pal, s32 rows, s32 hold, const struct SkyCgPan *pan, const struct SkyCover *cover)
+static void ScrollConnected(const u32 *tiles, const u8 *pal, s32 rows, s32 hold, const struct SkyCgPan *pan, const struct SkyCover *cover)
 {
     s32 r, f, lo, hi, y;
     s32 dist = rows * 8 - 160;

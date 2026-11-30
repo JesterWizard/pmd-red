@@ -321,7 +321,7 @@ extern const u16 gSkyPressStartPal[];
 extern const u8 gSkyPressStartPos[3];
 void SkyStory_ShowCutaway_Async(s32 id, s32 frames);
 void SkyCutaway_UpdateCover(void);
-void SkyCutaway_LoadScrollRow(const u8 *tiles, s32 row);
+void SkyCutaway_LoadScrollRow(const u32 *rows, s32 row);   /* a tools/lz_chunks.py pack */
 void SkyOpening_Play(void);
 /* The opening's scenes use BG2/BG3 as 4bpp layers (src/reg_control.c), and
  * the title fades in from white after the whole opening (as EoS's does). */

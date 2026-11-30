@@ -83,6 +83,28 @@ The custom art was linked as **AT4PN**, an uncompressed container.
   render in-game (the Squirtle-construction team base room and the
   Thunderwave Cave end). The smoke test passes.
 
+### 2026-11-30: per-chunk LZ for the sky story's streamed art: −390,384 bytes
+
+By then the sky story had grown the ROM to 28,571,229 bytes (85.1% of 32 MiB,
+4,983,203 bytes free). Data the game loads a piece at a time is now one BIOS
+LZ77 blob per piece (`tools/lz_chunks.py`, rules in `graphics.mk`, packs built
+from the committed `.tiles` / `.4bpp`):
+
+| Data | Piece | Before | After | Loaded by |
+| --- | --- | ---: | ---: | --- |
+| `sky_opening/sky.tiles` | a tile row (1920 B) | 126,720 | 46,656 | `SkyCutaway_LoadScrollRow` (`LZ77UnCompWram` to a row buffer) |
+| `sky_scrolls/beach.tiles` | a tile row | 97,920 | 25,012 | same |
+| `sky_scrolls/guild.tiles` | a tile row | 103,680 | 39,000 | same |
+| `sky_sentry/footprints.4bpp` | a footprint (2048 B) | 206,848 | 34,108 | `LoadRound` (`LZ77UnCompVram`) |
+
+ROM: 28,571,229 → **28,180,845 bytes** (84.0%; 5,373,587 free). Checked by
+comparing framebuffers with the previous build for 8,400 frames: identical,
+except that the opening's sky scene (and its music, which starts after the
+first rows load) begins 2 frames later; one row a frame while scrolling costs
+no frames. Not done: the opening's scene blobs (`sOpBlob_*`, ~0.66 MB, ~45%
+under LZ) are read cell by cell from anywhere in the blob, so they need a
+streaming format first.
+
 ## Current ROM by category
 
 Measured from `pmd_red.map` (ROM addresses only). Shares are of the full

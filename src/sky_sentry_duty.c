@@ -67,7 +67,8 @@ struct SentryVisitor
 
 static const u8 sBackdropGfx[] = INCBIN_U8("graphics/custom/sky_sentry/backdrop.at4px");
 static const u8 sBackdropPal[] = INCBIN_U8("graphics/custom/sky_sentry/backdrop.pal");
-static const u8 sFootprints[] = INCBIN_U8("graphics/custom/sky_sentry/footprints.4bpp");
+/* one LZ77 blob per footprint (tools/lz_chunks.py, graphics.mk) */
+static const u32 sFootprints[] = INCBIN_U32("graphics/custom/sky_sentry/footprints.4bpp.lzr");
 static const u8 sFaces[] = INCBIN_U8("graphics/custom/sky_sentry/faces.4bpp");
 static const u16 sFacePals[] = INCBIN_U16("graphics/custom/sky_sentry/faces.gbapal");
 static const u8 sUi[] = INCBIN_U8("graphics/custom/sky_sentry/ui.4bpp");
@@ -367,7 +368,7 @@ static void LoadRound(void)
         SetObjPal(PAL_FACE + i, sFacePals + s->choice[i] * 16);
         s->wrong[i] = FALSE;
     }
-    CpuCopy(OBJ_VRAM0 + TILE_FOOT * 32, sFootprints + v * 2048, 2048);
+    LZ77UnCompVram((const u8 *)sFootprints + sFootprints[1 + v], OBJ_VRAM0 + TILE_FOOT * 32);
     s->cursor = 0;
     s->chosen = FALSE;
     s->mark = 0;

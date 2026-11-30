@@ -72,7 +72,7 @@ struct SkyOpeningFrame
 
 #include "data/sky_opening.h"
 
-static const u8 sSkyTiles[] = INCBIN_U8("graphics/custom/sky_opening/sky.tiles");
+static const u32 sSkyTiles[] = INCBIN_U32("graphics/custom/sky_opening/sky.tiles.lzr");   /* per-row LZ77 */
 static const u8 sSkyPal[] = INCBIN_U8("graphics/custom/sky_opening/sky.pal"); /* 240 RGBX */
 static const u8 sFlareGfx[] = INCBIN_U8("graphics/custom/sky_opening/flare.4bpp");
 static const u16 sFlarePal[] = INCBIN_U16("graphics/custom/sky_opening/flare.gbapal");
