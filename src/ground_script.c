@@ -71,11 +71,6 @@
 
 #define FAKE_FILENAME "../ground/ground_script.c"
 
-#ifdef SKY_STORY
-/* SKY_SHOW_MAP FALSE is in effect (cleared by SKY_SHOW_MAP TRUE or SELECT_MAP) */
-static EWRAM_DATA bool8 sSkyMapHidden = FALSE;
-#endif
-
 static EWRAM_DATA s16 gCurrentMap = 0;
 static EWRAM_DATA s16 gUnknown_2039A32 = 0; // See enum "GroundMapID"
 static EWRAM_DATA s16 gUnknown_2039A34 = 0; // See enum "GroundMapID"
@@ -1536,6 +1531,11 @@ s16 HandleAction(Action *action, const DebugLocation *debug)
 
 // overlay_0000.bin::021497FC
 // Return value is enum "ESC_RetID"
+#ifdef SKY_STORY
+/* SKY_SHOW_MAP FALSE is in effect (cleared by SKY_SHOW_MAP TRUE or SELECT_MAP) */
+static EWRAM_DATA bool8 sSkyMapHidden = FALSE;
+#endif
+
 static s32 ExecuteScriptCommand(Action *action)
 {
     ScriptCommand curCmd;
