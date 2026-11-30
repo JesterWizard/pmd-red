@@ -349,6 +349,9 @@ def ch2_handback_smooth(t):
         anim = int.from_bytes(e[0x168:0x16A], "little", signed=True)
         if idn != -1 and kind >= 147 and anim & 0xF00 == 0x800 and anim & 0xFF == 7:
             still.append(f"kind {kind} idles ({anim:#x})")
+    while f.text:   # from the box's closing on
+        f = yield from t.next("the 'HOORAY!' box closed")
+    f = yield from t.next("the frame after the box")
     prev, bad, worst, n = np.array(f.fb), [], 0.0, 0
     while not t.game.ground_free(f) and n < 900:
         f = yield from t.next("free roam after the address")
