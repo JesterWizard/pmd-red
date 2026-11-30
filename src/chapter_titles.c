@@ -58,9 +58,17 @@ static const ChapterTitle sChapterTitles[CHAPTER_TITLE_COUNT] = {
 #else
     {  5, FRIEND_AREA_SECRETIVE_FOREST, _("Chapter 3"),  _("Into Sinister Woods") },       /* Sinister Woods */
 #endif
+#ifdef SKY_STORY
+    /* EoS c00a0201: chapter 4's card shows on the morning at scenario (5, 0)
+     * (SKY_CHAPTER_CARD 4); chapters 5 and 6 are EoS's next titles (not played). */
+    {  0, FRIEND_AREA_THUNDER_MEADOW,   _("Chapter 4"),  _("The Gatekeepers") },
+    {  0, FRIEND_AREA_RAINBOW_PEAK,     _("Chapter 5"),  _("The First Official Exploration") },
+    {  0, FRIEND_AREA_MT_MOONVIEW,      _("Chapter 6"),  _("Team Skull") },
+#else
     {  6, FRIEND_AREA_THUNDER_MEADOW,   _("Chapter 4"),  _("Thunder on the Mountain") },   /* Silent Chasm, Mt. Thunder */
     {  8, FRIEND_AREA_RAINBOW_PEAK,     _("Chapter 5"),  _("The Hill of the Ancients") },  /* Great Canyon */
     { 10, FRIEND_AREA_MT_MOONVIEW,      _("Chapter 6"),  _("The Ninetales Legend") },
+#endif
     { 11, FRIEND_AREA_SCORCHED_PLAINS,  _("Chapter 7"),  _("On the Run") },                /* Lapis Cave, Mt. Blaze */
     { 13, FRIEND_AREA_ICE_FLOE_BEACH,   _("Chapter 8"),  _("The Frozen North") },          /* Frosty Forest, Mt. Freeze */
     { 15, FRIEND_AREA_CRATER,           _("Chapter 9"),  _("Heart of the Volcano") },      /* Magma Cavern */

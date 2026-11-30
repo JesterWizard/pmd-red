@@ -44,7 +44,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_SPEAROW - 1] = { "ax021", &gAxSpearow,},
     [MONSTER_FEAROW - 1] = { "ax022", &gAxFearow,},
     [MONSTER_EKANS - 1] = { "ax023", &gAxEkans,},
+#ifdef SKY_STORY
+    [MONSTER_ARBOK - 1] = { "ax024", &gAxArboksky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_ARBOK - 1] = { "ax024", &gAxArbok,},
+#endif
 #ifdef SKY_STORY
     [MONSTER_PIKACHU - 1] = { "ax025", &gAxPikachusky,}, /* Red sprite + EoS ground groups */
 #else
@@ -335,7 +339,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_UNOWN_X - 1] = { "ax224", &gAxUnownX,},
     [MONSTER_UNOWN_Y - 1] = { "ax225", &gAxUnownY,},
     [MONSTER_UNOWN_Z - 1] = { "ax226", &gAxUnownZ,},
+#ifdef SKY_STORY
+    [MONSTER_WOBBUFFET - 1] = { "ax227", &gAxWobbuffetsky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_WOBBUFFET - 1] = { "ax227", &gAxWobbuffet,},
+#endif
     [MONSTER_GIRAFARIG - 1] = { "ax228", &gAxGirafarig,},
     [MONSTER_PINECO - 1] = { "ax229", &gAxPineco,},
     [MONSTER_FORRETRESS - 1] = { "ax230", &gAxForretress,},
@@ -584,7 +592,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_CHIMECHO - 1] = { "ax386", &gAxChimecho,},
 #endif
     [MONSTER_ABSOL - 1] = { "ax387", &gAxAbsol,},
+#ifdef SKY_STORY
+    [MONSTER_WYNAUT - 1] = { "ax388", &gAxWynautsky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_WYNAUT - 1] = { "ax388", &gAxWynaut,},
+#endif
     [MONSTER_SNORUNT - 1] = { "ax389", &gAxSnorunt,},
     [MONSTER_GLALIE - 1] = { "ax390", &gAxGlalie,},
     [MONSTER_SPHEAL - 1] = { "ax391", &gAxSpheal,},

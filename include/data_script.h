@@ -246,6 +246,10 @@
  * attach point dy pixels above the actor's centre; SKY_EFFECT_NONE stops it
  * (EoS SetEffect<actor>(EFFECT_..., 3)). No wait. */
 #define SKY_ACTOR_EFFECT(effect, dy)    SPECIAL_PROCESS_EX(0x7D, effect, dy)
+/* EoS QUIZ01 (src/sky_sentry_duty.c): the sentry-duty mini-game; sets
+ * EVENT_LOCAL to the result (0 failed, 1 decent, 2 good, 3 perfect). mode 0:
+ * chapter 4's first sentry duty, 1: a later one (Loudred's offer). */
+#define SKY_SENTRY_DUTY(mode)           SPECIAL_PROCESS(0x7E, mode)
 /* Go to another ground map (CMD_BYTE_01, Red's "ground select": the walk off
  * a map's edge): the map's enter script then runs with GROUND_ENTER = map,
  * GROUND_GETOUT = the map left and GROUND_ENTER_LINK = link (the entry). */
@@ -615,7 +619,10 @@
 
 // TODO: CMD_BYTE_9C
 
-// TODO: CMD_BYTE_9D
+// Glide the camera to lives index 0 (the player) at spd/256 pixels a frame and
+// follow it; waits until it is there (EoS camera_MoveDefault). Sky build: the
+// next SELECT_MAP of the map on screen then keeps it (EoS CORO_EVENT_END_MAPIN).
+#define CAMERA_MOVE_TO_PLAYER(spd)      { CMD_BYTE_9D, 0, spd, 0, 0, NULL }
 
 // TODO: CMD_BYTE_9E
 

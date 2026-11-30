@@ -1531,6 +1531,11 @@ s16 HandleAction(Action *action, const DebugLocation *debug)
 
 // overlay_0000.bin::021497FC
 // Return value is enum "ESC_RetID"
+#ifdef SKY_STORY
+/* SKY_SHOW_MAP FALSE is in effect (cleared by SKY_SHOW_MAP TRUE or SELECT_MAP) */
+static EWRAM_DATA bool8 sSkyMapHidden = FALSE;
+#endif
+
 static s32 ExecuteScriptCommand(Action *action)
 {
     ScriptCommand curCmd;
@@ -1657,6 +1662,15 @@ static s32 ExecuteScriptCommand(Action *action)
                         Log(1,"    ground select %3d %3d[%s]", gCurrentMap, gUnknown_2039A32, gGroundMapConversionTable[gCurrentMap].text);
                 }
 
+#ifdef SKY_STORY
+                /* A map hidden by SKY_SHOW_MAP FALSE (EoS's black level, the
+                 * visions) shows again when a scene selects a map: a script that
+                 * ends on the black level leaves it hidden only until then. */
+                if (sSkyMapHidden) {
+                    sSkyMapHidden = FALSE;
+                    SetBGOBJEnableFlags(0);
+                }
+#endif
                 SetScriptVarValue(NULL,GROUND_MAP,gCurrentMap);
                 SetScriptVarValue(NULL,GROUND_PLACE,gGroundMapConversionTable[gCurrentMap].groundPlaceId);
                 GroundSprite_Reset(gUnknown_2039A32);
@@ -1666,7 +1680,22 @@ static s32 ExecuteScriptCommand(Action *action)
                 DeleteGroundObjects();
                 DeleteGroundEffects();
                 sub_809C770(gCurrentMap, gGroundMapConversionTable[gCurrentMap].groundPlaceId);
+#ifdef SKY_STORY
+                /* EoS CORO_EVENT_END_MAPIN, then main_SetGround of the level on
+                 * screen (the morning address handing over to free roam on B2F):
+                 * after CAMERA_MOVE_TO_PLAYER the next SELECT_MAP of the map that
+                 * is shown keeps it. Reloading it in view drew half-loaded tiles
+                 * for about 10 frames. Only then: other same-map selects (a menu
+                 * closing over the map, a reload behind a fade) reload as before. */
+                if (curCmd.op == CMD_BYTE_08 && SkyGroundMap_KeptId() == gUnknown_2039A32
+                    && SkyPaletteFade_GetBrightness(0) != 0)
+                    SkyGroundMap_SelectKept();
+                else
+#endif
                 GroundMap_Select(gUnknown_2039A32);
+#ifdef SKY_STORY
+                SkyGroundMap_KeepNext(FALSE);
+#endif
                 GroundLink_Select(gUnknown_2039A32);
                 GroundLives_Select(gUnknown_2039A32,0,0);
                 GroundObject_Select(gUnknown_2039A32,0,0);
@@ -2791,6 +2820,9 @@ static s32 ExecuteScriptCommand(Action *action)
                 break;
             }
             case CMD_BYTE_9D: {
+#ifdef SKY_STORY
+                SkyGroundMap_KeepNext(TRUE);   /* EoS CORO_EVENT_END_MAPIN: see SELECT_MAP */
+#endif
                 sub_809D1A8(1, 0, curCmd.argShort);
                 return ESC_RET_02;
             }
@@ -4269,6 +4301,7 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
         case 0x64:
             /* BG0/BG1 (windows) stay; BG2/BG3 (map) and OBJ (sprites) toggle. */
             SetBGOBJEnableFlags(r2 ? 0 : 0x1C);
+            sSkyMapHidden = !r2;
             return 0;
         case 0x65:
             SkyCamera_MoveBy(0, (s16)r2, r3);
@@ -4351,6 +4384,10 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
             /* SKY_ACTOR_EFFECT: only from a ground live's own script */
             if (action->callbacks != NULL && action->callbacks->maybeId == 1)
                 SkyActorEffect_Set(action->callbacks->getIndex(action->parentObject), (s16)r2, r3);
+            return 0;
+        case 0x7E:
+            /* SKY_SENTRY_DUTY(mode): EoS QUIZ01 */
+            SetScriptVarValue(NULL, EVENT_LOCAL, SkySentryDuty_Play_Async((s32)r2));
             return 0;
 #endif
         case 0x4B: {

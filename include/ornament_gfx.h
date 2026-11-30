@@ -30,6 +30,7 @@ extern const SiroArchive gAxBoardback;
 extern const SiroArchive gAxDugtriohole;
 extern const SiroArchive gAxTimegear;
 extern const RGB_Struct gTimegearPal[];
+extern const RGB_Struct gTimegearglowPal[];
 extern const SiroArchive gAxTimegearglow;
 extern const SiroArchive gAxCrumblingrock;
 extern const RGB_Struct gCrumblingrockPal[];

@@ -86,6 +86,11 @@ take any detours..." lines).
   closes the board, as in EoS (Red's Pelipper menu joining the two is not
   shown). Jobs are only for the demo's dungeons (Beach Cave, Drenched Bluff,
   Mt. Bristle), rolled when a board opens. Check: `ch3_job_boards`.
+  A job on a floor past Red's tables for that slot (Drenched Bluff B4F-B6F)
+  draws only Plain Seeds, so "draw the extra rewards until they differ"
+  (`src/code_803C1B4.c`) could loop for ever: the board froze and the
+  softlock watchdog reset the game, depending on the roll. The sky build gives
+  up after 32 draws (`SKY_REWARD_RETRY_CAP`; the extra item may repeat).
 
 ### Sentry duty
 
@@ -259,10 +264,64 @@ tools/convert_eos_wan_to_ax.py convert EOS.nds 383 kecleonsky --palette 3 --grou
   Magnezone keeps the Gen 4 batch's cropping (20 frames).
 - **Not converted**: the town's Electivire, Chansey and Xatu (T01P01A and
   T01P02A `enter.sse`, layer 99) destroy themselves before scenario 8 / 12
-  (chapter 3 is scenario 4). Chapter 2's kinds cover the rest of the free roam
+  (chapter 3 is scenario 4; checked again in `enter00.ssb`: `def 4 for actor
+  ACTOR_NPC_EREKIBURU` runs `Destroy()` below [8, 0], and m03a0107 says
+  "It looks as if Electivire isn't around today").
+- **The town tour** (m03a0107-m03a0109) shows the town's NPCs as EoS does:
+  its `supervision_StationCommon(99)` (Duskull; Kangaskhan and the Kecleon
+  brothers on the west side) and `supervision_Station(10)` (UM03's
+  townsfolk) are the free roam's sectors 1 and 2 of the square's / west
+  side's group (`SELECT_ENTITIES group=8 sector=1`, `SELECT_LIVES group=8
+  sector=2`, groups 9 for m03a0108), from `HAND` in
+  `tools/event_editor/ch3/station.py`. The translator leaves a scene's
+  station NPCs out, so they were missing. Chapter 2's kinds cover the rest of the free roam
   (Chatot, Loudred, Diglett, Dugtrio, Wigglytuff, Chimecho, Sunflora, Bidoof,
   Corphish, Spoink, Pidgey, Seedot, Swellow, Wurmple, Ledyba). `UNIT_NPC*`,
   `ADVENTURE_NPC*` and `PLAYER_APPOINT` are the team.
+
+### Chapter 4's townsfolk
+
+Chapter 4's free roam (the `um04.sss` stations, scenario 5) shows five more
+folk, added the same way (kind 187 is chapter 3's `SKY_LIVES_MAGNEMITE2`):
+
+| Kind | No. | EoS actor | EoS md | Sprite | Groups (ground-only) | Palette | Where | Faces (um04 uses) |
+|---|---|---|---|---|---|---|---|---|
+| `SKY_LIVES_WEAVILE` | 188 | NPC_MANYUURA | 503 | `gAxWeavile` | 15 (13-14) | 2 | T01P02A um0403 | Normal (Gen 4 set) |
+| `SKY_LIVES_ARBOK` | 189 | NPC_AABOKKU | 24 | `gAxArboksky` | 15 (13-14) | 2 | T01P02A um0404 | Normal (EoS: Normal, Pained, Angry, Surprised) |
+| `SKY_LIVES_DRAPION` | 190 | NPC_DORAPION | 494 | `gAxDrapion` | 15 (13-14) | 7 | T01P02A um0405 | Normal (Gen 4 set) |
+| `SKY_LIVES_WYNAUT` | 191 | NPC_SOONANO | 392 | `gAxWynautsky` | 14 (13) | 5 | P01P01A um0403, um0404 | Normal (EoS has only Normal) |
+| `SKY_LIVES_WOBBUFFET` | 192 | NPC_SOONANSU | 829 | `gAxWobbuffetsky` | 16 (13-15) | 5 | P01P01A um0403, um0404 | Normal, Happy (EoS: both) |
+
+```bash
+tools/convert_eos_wan_to_ax.py convert EOS.nds 503 weavile --palette 2 --ground-groups all
+tools/convert_eos_wan_to_ax.py convert EOS.nds 24 arboksky --palette 2 --ground-groups all --max-tiles 0
+tools/convert_eos_wan_to_ax.py convert EOS.nds 494 drapion --palette 7 --ground-groups all --max-tiles 32
+tools/convert_eos_wan_to_ax.py convert EOS.nds 392 wynautsky --palette 5 --ground-groups all
+tools/convert_eos_wan_to_ax.py convert EOS.nds 829 wobbuffetsky --palette 5 --ground-groups all
+```
+
+- **NPC_MANYUURA is Weavile** (マニューラ; md 1103, the female, which
+  shares the male's sprite 389 and has no faces of its own), Team AWD with
+  Arbok and Drapion. Weavile and Drapion are Gen 4, so their batch headers
+  are regenerated in place with the ground groups. Weavile keeps the batch's
+  cropping (only attack groups 1, 2 and 8 are cropped).
+- **Ground slots.** A ground actor gets 16 OBJ tiles per body-size unit
+  (`sub_80A62F0`). EoS's Arbok walks in frames of up to 24 tiles and idles in
+  20 (Red's own Arbok has 22-tile attack frames, so `--max-tiles 0`);
+  Drapion walks and idles in 24 (the batch's 16-tile cropping left only the
+  tail of its walk east / west; `--max-tiles 32` crops only 15 attack frames,
+  Kangaskhan's largest). So `sub_80A7428`
+  ([`src/ground_sprite_monster.c`](../../src/ground_sprite_monster.c), sky
+  build only) gives the kinds `SKY_LIVES_ARBOK` and `SKY_LIVES_DRAPION` two
+  slots; the species' body size stays 1.
+- **Wobbuffet** is EoS's female (md 829, the one P01P01A places: her own
+  sprite 247 and her own faces), as Bibarel is: the sky build's Wobbuffet
+  sprite and faces are hers (`SKY_RED_MD` in
+  [`tools/make_sky_gen4_portraits.py`](../../tools/make_sky_gen4_portraits.py)).
+  um0403 / um0404 give her `SetAnimation(22)` (group 13 once, the nod) and
+  `4` (group 7 loop); the others only `2`.
+- Every palette is the species' Red overworld palette (the Gen 4 batch's for
+  Weavile and Drapion) and the converter's own pick.
 
 ### Animation ids
 
@@ -318,7 +377,7 @@ and hold, 7-14 loop sequence 0-7).
 | `SKY_OBJ_BOARD_PANEL_BACK` | 81 | `v03p03a1` | `boardbackp` (`--rest-first`) | 3 (36) | 4 (shared) | v03p03a (18, 15): m03a0505 |
 | `SKY_OBJ_DUGTRIO_HOLE` | 82 | `v03p03a2` | `dugtrioholep` | 2 (32) | 1 (shared) | v03p03a (19, 20): m03a0505 |
 | `SKY_OBJ_TIME_GEAR` | 83 | `v03p06a1` | `timegearp` | 1 (16) | 0x12B `timegearc` | v03p06a (25, 14), v03p07a / v03p08a (19, 13-14): m03a1305-1307, m03a1313 |
-| `SKY_OBJ_TIME_GEAR_GLOW` | 84 | `v03p06a2` | `timegearglowp` | 8 (120) | 10 (shared) | with the Time Gear |
+| `SKY_OBJ_TIME_GEAR_GLOW` | 84 | `v03p06a2` | `timegearglowp` | 8 (120) | 0x12D `timegearglowc` | with the Time Gear |
 | `SKY_OBJ_CRUMBLING_ROCK` | 85 | `v03p11a1` | `crumblingrockp` | 2 (32) | 0x12C `crumblingrockc` | v03p11a (18, 29): m03a1312 |
 
 States and the scripts' calls:
@@ -328,7 +387,7 @@ States and the scripts' calls:
 | Outlaw board panel | 0 the job side (1), 1 flips to the outlaw side (4), 2 the outlaw side held (5), 3 flips back (6) | m03a0502: `SetAnimation(18)` + `WaitAnimation` flips it, `11` holds the outlaw side; m03a0506: `11`, then `20` + `WaitAnimation` flips it back, `9` rests |
 | Apple | 0-3: EoS's four bounces (1 loops 0; 6 plays 3 once) | m03a0301 / m03d0312: slides to (42, 24.5), `SetAnimation(18)` + `WaitAnimation`, then `Destroy` |
 | Board panel from behind | 0 at rest (EoS's first frame), 1 and 2 its two spins (4, 5) | m03a0505: `9` rests, `17` and `18` + `WaitAnimation` spin it (EoS sequences 0 and 1) |
-| Time Gear, its glow | 0 (default) | `SetAnimation(3)` (0x300: the first frame held) |
+| Time Gear, its glow | 0 (default; the palette cycles, below) | `SetAnimation(3)`: in EoS the pictures loop sequence 2 (palette rows 3, 2, 1, 0, 1, 2) |
 | Totem poles, dojo warp, hole, crumbling rock | 0 (default, looping) | no `SetAnimation` |
 
 The EoS column is read from the scenes (what the panel shows when the partner
@@ -349,9 +408,16 @@ says it flipped), not from a rule: by EoS's table values (18 and 20 are
   own-palette objects. **More than two at once fails**: in the test below,
   a batch that loaded a third and fourth extend palette while two were in
   use reset the game.
-- `v03p06a1` / `v03p06a2` animate their palette (frames on WAN palette rows
-  1-3); the converter takes row 0. The scenes only hold their first frame
-  (`SetAnimation(3)`).
+- `v03p06a1` / `v03p06a2` (the Time Gear and its glow) animate their
+  palette: their four frames are one picture on WAN palette rows 0-3, and in
+  EoS's scenes both loop sequence 2 in step, rows 3, 2, 1, 0, 1, 2, 12 frames
+  each (a 72-frame pulse; measured in melonDS at m03a1305, an EoS patched to
+  start EVENT_M03_10_13). The ornaments hold one frame, each on its own
+  extend palette (gear 0x12B, glow 0x12D: `--own-palette`; the two are the
+  only extend palettes on those maps), and `src/sky_actor_effect.c`
+  (`TimeGear_Update`) writes the row of the moment into them every frame
+  through the palette buffer, so fades still apply. The rows and the loop are
+  in `src/data/sky_eos_effects.h` (`tools/make_sky_eos_effects.py`).
 - **Not converted.** `v01p07b1` (the storm clouds, `SetAnimation(18)` in
   m03a1301 / 1303 / 1309 at V03P05C) is chapter 1's lightning, already
   played by `SKY_STORM_BOLT` ([`src/sky_storm.c`](../../src/sky_storm.c)).
@@ -418,10 +484,15 @@ in the repository root the Makefile does all of this itself, at build time.)
 - **Dinner (c00a0601)**: the eaters' crumbs (EoS `EFFECT_EATING` 642,
   `EFFECT_EATING_SLOW` 643) and Wigglytuff's apple (`EFFECT_APPLE_ON_HEAD` 624)
   are EoS's own sprites: `tools/make_sky_eos_effects.py` reads them from
-  `EFFECT/effect.bin` at build time (overlay 10's effect table gives each
+  `EFFECT/effect.bin` (overlay 10's effect table gives each
   effect's file and animation; the files are "type 2" WANs: each frame piece
   names its tiles, one image per 128-byte OBJ slot, checked against melonDS's
-  OAM and VRAM) into `src/data/sky_eos_effects.h` (gitignored).
+  OAM and VRAM) into `src/data/sky_eos_effects.h`. The header is committed
+  (like the other converted EoS art), so a build without `baserom.nds` has
+  the apple and crumbs too; with the ROM the build writes it again. Their
+  palette (OBJ 15, the text layer's, which a map fade leaves alone) follows
+  the map sprites' fade, so nothing shows on the black screen before the
+  dinner fades in.
   `src/sky_actor_effect.c` loops them over their actors:
   `SKY_ACTOR_EFFECT effect=EATING dy=8` in an actor's script (EoS
   `SetEffect<actor>(EFFECT_EATING, 3)`). Every EoS call of the dinner is

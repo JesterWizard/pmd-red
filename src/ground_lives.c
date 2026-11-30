@@ -158,6 +158,11 @@ static const struct GroundLiveTypeData sSkyLivesTypeData[SKY_LIVES_KIND_COUNT] =
     [SKY_LIVES_POOCHYENA - SKY_LIVES_KIND_FIRST]  = { 5, MONSTER_POOCHYENA,  "", 2, 1 },
     [SKY_LIVES_SPINDA - SKY_LIVES_KIND_FIRST]     = { 5, MONSTER_SPINDA,     "", 2, 1 },
     [SKY_LIVES_MAGNEMITE2 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_MAGNEMITE,  "", 2, 1 },
+    [SKY_LIVES_WEAVILE - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_WEAVILE,    "", 2, 1 },
+    [SKY_LIVES_ARBOK - SKY_LIVES_KIND_FIRST]      = { 5, MONSTER_ARBOK,      "", 2, 1 },
+    [SKY_LIVES_DRAPION - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_DRAPION,    "", 2, 1 },
+    [SKY_LIVES_WYNAUT - SKY_LIVES_KIND_FIRST]     = { 5, MONSTER_WYNAUT,     "", 2, 1 },
+    [SKY_LIVES_WOBBUFFET - SKY_LIVES_KIND_FIRST]  = { 5, MONSTER_WOBBUFFET,  "", 2, 1 },
 };
 
 static inline const struct GroundLiveTypeData *GetLivesTypeData(s32 kind)
@@ -1813,11 +1818,13 @@ static bool8 sub_80A9750(struct GroundLive *livesPtr, u16 a1)
             }
             else
 #ifdef SKY_STORY
-            /* EoS's actors (EoS sprites: every one has an idle loop, group 7)
-             * breathe when they stand, as in EoS; Red's species list below
-             * names the Red sprites that have one. */
+            /* EoS's actors hold still on animation 2 (EoS SetAnimation(2)),
+             * as in EoS's scenes (measured in melonDS: Chatot and Wigglytuff
+             * at the morning address, Loudred and Diglett in m04a0101 do not
+             * move until a script animates them). Free roam's actors select
+             * the idle loop (4) themselves, as EoS's stations' actors idle. */
             if (livesPtr->unk2 >= SKY_LIVES_KIND_FIRST) {
-                r2 = 0x807;
+                r2 = 0x300;
             }
             else
 #endif

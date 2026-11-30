@@ -215,7 +215,7 @@ C_SOURCES := $(foreach src,$(C_SRCS_IN),$(if $(findstring .inc.c,$(src)),,$(src)
 # Sky-only C files added after the vanilla ROM was pinned: even an empty object
 # moves the vanilla link, so the other builds leave them out.
 SKY_ONLY_C_SOURCES := $(C_SUBDIR)/sky_storm.c $(C_SUBDIR)/sky_debug_scene.c $(C_SUBDIR)/sky_scream.c $(C_SUBDIR)/sky_actor_effect.c $(C_SUBDIR)/sky_dungeon_talk.c $(C_SUBDIR)/sky_opening.c $(C_SUBDIR)/sky_boss_wipe.c \
-	$(C_SUBDIR)/dungeon_cutscene_mt_bristle.c
+	$(C_SUBDIR)/dungeon_cutscene_mt_bristle.c $(C_SUBDIR)/sky_sentry_duty.c
 ifneq ($(GROUND_STORY_DIR),sky)
   C_SOURCES := $(filter-out $(SKY_ONLY_C_SOURCES),$(C_SOURCES))
 endif
@@ -243,10 +243,10 @@ C_ASM_SOURCES := $(wildcard src/*.s)
 SONG_SRCS := $(wildcard sound/songs/*.s)
 # The EoS jingles (sky_me_*), sound effects (sky_se_*) and the songs added after Red's ids
 # (seq_069: EoS Storm, seq_070: EoS Ocean1, seq_071: EoS Fire Crackling, seq_072: EoS Eating, seq_073: EoS Storm (Inside),
-# seq_074: EoS Earthquake1) are sky-only; leaving their (empty) objects out of the other links keeps
+# seq_074: EoS Earthquake1, seq_075-078: EoS the sentry-duty results) are sky-only; leaving their (empty) objects out of the other links keeps
 # those builds byte-identical (a new object reorders the linker's long-call stubs).
 ifneq ($(GROUND_STORY_DIR),sky)
-  SONG_SRCS := $(filter-out sound/songs/sky_me_%.s sound/songs/sky_se_%.s sound/songs/seq_069.s sound/songs/seq_070.s sound/songs/seq_071.s sound/songs/seq_072.s sound/songs/seq_073.s sound/songs/seq_074.s,$(SONG_SRCS))
+  SONG_SRCS := $(filter-out sound/songs/sky_me_%.s sound/songs/sky_se_%.s sound/songs/seq_069.s sound/songs/seq_070.s sound/songs/seq_071.s sound/songs/seq_072.s sound/songs/seq_073.s sound/songs/seq_074.s sound/songs/seq_075.s sound/songs/seq_076.s sound/songs/seq_077.s sound/songs/seq_078.s,$(SONG_SRCS))
 endif
 # The sky build's song table plays EoS SEs for most of Red's SE ids
 # (sound/sky_red_se_table.inc); the Red SE sequences it no longer names are
@@ -290,9 +290,7 @@ SONG_OBJS := $(addprefix $(BUILD_DIR)/, $(SONG_SRCS:%.s=%.o))
 ALL_OBJECTS := $(C_OBJECTS) $(ASM_OBJECTS) $(C_ASM_OBJECTS) $(SONG_OBJS) $(CONFIG_OBJECTS)
 OBJS_REL := $(patsubst $(BUILD_DIR)/%,%,$(ALL_OBJECTS))
 
-# EH0199A* (Sharpedo Bluff) and EG0108A-EG0110A* (the crew quarters) are made at build time from baserom.nds
-# (SKY_EOS_ASSET_STAMP, which also writes their .bma.lz): not listed here.
-GROUND_MAP_RAW_ASSETS := $(filter-out data/map_bg/EH0199A% data/map_bg/EG0108A% data/map_bg/EG0109A% data/map_bg/EG0110A%,$(wildcard data/map_bg/*))
+GROUND_MAP_RAW_ASSETS := $(wildcard data/map_bg/*)
 GROUND_MAP_COMPRESSED_ASSETS := $(patsubst data/map_bg/%,data/map_bg_lz/%.lz,$(GROUND_MAP_RAW_ASSETS))
 GROUND_MAP_OBJECTS := $(filter $(C_BUILDDIR)/ground_map_files_%.o,$(C_OBJECTS))
 
@@ -490,11 +488,6 @@ $(SKY_EOS_ASSET_STAMP): $(EOS_ROM) Makefile tools/make_sky_shop_text.py tools/ma
 	python3 tools/make_sky_shop_text.py $(EOS_ROM)
 	python3 tools/make_sky_gen4_portraits.py $(EOS_ROM) --extra-only
 	python3 tools/make_sky_eos_effects.py $(EOS_ROM)   # the dinner's apple and crumbs
-	python3 tools/convert_eos_ground_map.py $(EOS_ROM) h01p99a EH0199A   # Sharpedo Bluff
-	python3 tools/convert_eos_ground_map.py $(EOS_ROM) g01p08a EG0108A   # the crew quarters' corridor
-	python3 tools/convert_eos_ground_map.py $(EOS_ROM) g01p09a EG0109A   # Sunflora's room
-	python3 tools/convert_eos_ground_map.py $(EOS_ROM) g01p10a EG0110A   # Bidoof's room
-	python3 compress_ground_assets.py   # its data/map_bg_lz/*.lz
 	@touch $@
 $(GROUND_LZ_STAMP): $(SKY_EOS_ASSET_STAMP)
 $(C_BUILDDIR)/common_strings.o: $(SKY_EOS_ASSET_STAMP)

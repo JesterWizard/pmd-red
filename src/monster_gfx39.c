@@ -15,6 +15,8 @@
 #include "data/ax/chimecho.h"
 #endif
 #include "data/ax/absol.h"
+#ifndef SKY_STORY /* the sky build uses gAxWynautsky (monster_gfx_sky.c) */
 #include "data/ax/wynaut.h"
+#endif
 #include "data/ax/snorunt.h"
 #include "data/ax/glalie.h"

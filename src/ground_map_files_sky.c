@@ -181,23 +181,13 @@ const u8 gFileEV0208A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0208A.bpl");
 const u8 gFileEV0208Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0208Ac.bpc");
 const u8 gFileEV0208Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0208Am.bma.lz");
 
-/* Sharpedo Bluff (h01p99a): converted at build time from your own EoS ROM,
- * baserom.nds (Makefile, SKY_EOS_ASSETS; not in git). Without it the map
- * shows Treasure Town's west half. */
-#ifdef SKY_EOS_ASSETS
+/* Sharpedo Bluff (h01p99a), converted by tools/convert_eos_ground_map.py. */
 const u8 gFileEH0199A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0199A.bpl");
 const u8 gFileEH0199Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0199Ac.bpc");
 const u8 gFileEH0199Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EH0199Am.bma.lz");
-#else
-extern const u8 gFileEH0199A[sizeof(gFileET0102A)] __attribute__((alias("gFileET0102A")));
-extern const u8 gFileEH0199Ac[sizeof(gFileET0102Ac)] __attribute__((alias("gFileET0102Ac")));
-extern const u8 gFileEH0199Am[sizeof(gFileET0102Am)] __attribute__((alias("gFileET0102Am")));
-#endif
 
 /* The crew quarters (g01p08a corridor, g01p09a Sunflora's room, g01p10a
- * Bidoof's room): converted at build time from your EoS ROM, as Sharpedo
- * Bluff; without it they show the crew room. */
-#ifdef SKY_EOS_ASSETS
+ * Bidoof's room): converted from EoS, as Sharpedo Bluff. */
 const u8 gFileEG0108A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0108A.bpl");
 const u8 gFileEG0108Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0108Ac.bpc");
 const u8 gFileEG0108Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0108Am.bma.lz");
@@ -208,16 +198,10 @@ const u8 gFileEG0110A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0110A.bpl");
 const u8 gFileEG0110Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0110Ac.bpc");
 const u8 gFileEG0110Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0110Am.bma.lz");
 const u8 gFileEG0110A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EG0110A1.bpa");
-#else
-extern const u8 gFileEG0108A[sizeof(gFileEG0107A)] __attribute__((alias("gFileEG0107A")));
-extern const u8 gFileEG0108Ac[sizeof(gFileEG0107Ac)] __attribute__((alias("gFileEG0107Ac")));
-extern const u8 gFileEG0108Am[sizeof(gFileEG0107Am)] __attribute__((alias("gFileEG0107Am")));
-extern const u8 gFileEG0109A[sizeof(gFileEG0107A)] __attribute__((alias("gFileEG0107A")));
-extern const u8 gFileEG0109Ac[sizeof(gFileEG0107Ac)] __attribute__((alias("gFileEG0107Ac")));
-extern const u8 gFileEG0109Am[sizeof(gFileEG0107Am)] __attribute__((alias("gFileEG0107Am")));
-extern const u8 gFileEG0110A[sizeof(gFileEG0107A)] __attribute__((alias("gFileEG0107A")));
-extern const u8 gFileEG0110Ac[sizeof(gFileEG0107Ac)] __attribute__((alias("gFileEG0107Ac")));
-extern const u8 gFileEG0110Am[sizeof(gFileEG0107Am)] __attribute__((alias("gFileEG0107Am")));
-extern const u8 gFileEG0110A1[sizeof(gFileEG0107A)] __attribute__((alias("gFileEG0107A")));
-#endif
+
+/* Chapter 4 (documentation/Features/SkyChapter4.md): v04p01a, the guild and
+ * the sentry tunnel cut away (m04a0105). */
+const u8 gFileEV0401A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0401A.bpl");
+const u8 gFileEV0401Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0401Ac.bpc");
+const u8 gFileEV0401Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0401Am.bma.lz");
 #endif /* SKY_STORY */

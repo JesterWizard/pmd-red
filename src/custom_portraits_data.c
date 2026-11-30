@@ -887,6 +887,7 @@ static const PortraitGfx sEkansPortraits = {
 
 const SiroArchive gCustomKaoEkans = { "SIRO", &sEkansPortraits };
 
+#ifndef SKY_STORY
 static const u8 sArbokNormalPal[] = INCBIN_U8("graphics/portraits/arbok/Normal.pal");
 static const u8 sArbokNormalGfx[] = INCBIN_U8("graphics/portraits/arbok/Normal.at4px");
 
@@ -909,6 +910,38 @@ static const PortraitGfx sArbokPortraits = {
 };
 
 const SiroArchive gCustomKaoArbok = { "SIRO", &sArbokPortraits };
+#endif
+
+#ifdef SKY_STORY
+static const u8 sSkyArbokNormalPal[] = INCBIN_U8("graphics/portraits_sky/arbok/Normal.pal");
+static const u8 sSkyArbokNormalGfx[] = INCBIN_U8("graphics/portraits_sky/arbok/Normal.at4px");
+static const u8 sSkyArbokPainedPal[] = INCBIN_U8("graphics/portraits_sky/arbok/Pained.pal");
+static const u8 sSkyArbokPainedGfx[] = INCBIN_U8("graphics/portraits_sky/arbok/Pained.at4px");
+static const u8 sSkyArbokAngryPal[] = INCBIN_U8("graphics/portraits_sky/arbok/Angry.pal");
+static const u8 sSkyArbokAngryGfx[] = INCBIN_U8("graphics/portraits_sky/arbok/Angry.at4px");
+static const u8 sSkyArbokSurprisedPal[] = INCBIN_U8("graphics/portraits_sky/arbok/Surprised.pal");
+static const u8 sSkyArbokSurprisedGfx[] = INCBIN_U8("graphics/portraits_sky/arbok/Surprised.at4px");
+
+static const PortraitGfx sSkyArbokPortraits = {
+    .sprites = {
+        { (const RGB_Struct *)sSkyArbokNormalPal, sSkyArbokNormalGfx },
+        { NULL, NULL },
+        { (const RGB_Struct *)sSkyArbokPainedPal, sSkyArbokPainedGfx },
+        { (const RGB_Struct *)sSkyArbokAngryPal, sSkyArbokAngryGfx },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { (const RGB_Struct *)sSkyArbokSurprisedPal, sSkyArbokSurprisedGfx },
+    },
+};
+
+const SiroArchive gCustomKaoSkyArbok = { "SIRO", &sSkyArbokPortraits };
+#endif
 
 #ifndef SKY_STORY
 static const u8 sPikachuNormalPal[] = INCBIN_U8("graphics/portraits/pikachu/Normal.pal");
@@ -6442,6 +6475,7 @@ static const PortraitGfx sUnownPortraits = {
 
 const SiroArchive gCustomKaoUnown = { "SIRO", &sUnownPortraits };
 
+#ifndef SKY_STORY
 static const u8 sWobbuffetNormalPal[] = INCBIN_U8("graphics/portraits/wobbuffet/Normal.pal");
 static const u8 sWobbuffetNormalGfx[] = INCBIN_U8("graphics/portraits/wobbuffet/Normal.at4px");
 
@@ -6464,6 +6498,34 @@ static const PortraitGfx sWobbuffetPortraits = {
 };
 
 const SiroArchive gCustomKaoWobbuffet = { "SIRO", &sWobbuffetPortraits };
+#endif
+
+#ifdef SKY_STORY
+static const u8 sSkyWobbuffetNormalPal[] = INCBIN_U8("graphics/portraits_sky/wobbuffet/Normal.pal");
+static const u8 sSkyWobbuffetNormalGfx[] = INCBIN_U8("graphics/portraits_sky/wobbuffet/Normal.at4px");
+static const u8 sSkyWobbuffetHappyPal[] = INCBIN_U8("graphics/portraits_sky/wobbuffet/Happy.pal");
+static const u8 sSkyWobbuffetHappyGfx[] = INCBIN_U8("graphics/portraits_sky/wobbuffet/Happy.at4px");
+
+static const PortraitGfx sSkyWobbuffetPortraits = {
+    .sprites = {
+        { (const RGB_Struct *)sSkyWobbuffetNormalPal, sSkyWobbuffetNormalGfx },
+        { (const RGB_Struct *)sSkyWobbuffetHappyPal, sSkyWobbuffetHappyGfx },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+    },
+};
+
+const SiroArchive gCustomKaoSkyWobbuffet = { "SIRO", &sSkyWobbuffetPortraits };
+#endif
 
 static const u8 sGirafarigNormalPal[] = INCBIN_U8("graphics/portraits/girafarig/Normal.pal");
 static const u8 sGirafarigNormalGfx[] = INCBIN_U8("graphics/portraits/girafarig/Normal.at4px");
@@ -11115,6 +11177,7 @@ static const PortraitGfx sAbsolPortraits = {
 
 const SiroArchive gCustomKaoAbsol = { "SIRO", &sAbsolPortraits };
 
+#ifndef SKY_STORY
 static const u8 sWynautNormalPal[] = INCBIN_U8("graphics/portraits/wynaut/Normal.pal");
 static const u8 sWynautNormalGfx[] = INCBIN_U8("graphics/portraits/wynaut/Normal.at4px");
 
@@ -11137,6 +11200,32 @@ static const PortraitGfx sWynautPortraits = {
 };
 
 const SiroArchive gCustomKaoWynaut = { "SIRO", &sWynautPortraits };
+#endif
+
+#ifdef SKY_STORY
+static const u8 sSkyWynautNormalPal[] = INCBIN_U8("graphics/portraits_sky/wynaut/Normal.pal");
+static const u8 sSkyWynautNormalGfx[] = INCBIN_U8("graphics/portraits_sky/wynaut/Normal.at4px");
+
+static const PortraitGfx sSkyWynautPortraits = {
+    .sprites = {
+        { (const RGB_Struct *)sSkyWynautNormalPal, sSkyWynautNormalGfx },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+    },
+};
+
+const SiroArchive gCustomKaoSkyWynaut = { "SIRO", &sSkyWynautPortraits };
+#endif
 
 static const u8 sSnoruntNormalPal[] = INCBIN_U8("graphics/portraits/snorunt/Normal.pal");
 static const u8 sSnoruntNormalGfx[] = INCBIN_U8("graphics/portraits/snorunt/Normal.at4px");
@@ -14836,7 +14925,12 @@ const s16 gCustomPortraitSpecies[CUSTOM_PORTRAIT_COUNT] = {
     21, /* spearow */
     22, /* fearow */
     23, /* ekans */
+#ifndef SKY_STORY
     24, /* arbok */
+#endif
+#ifdef SKY_STORY
+    24, /* arbok */
+#endif
 #ifndef SKY_STORY
     25, /* pikachu */
 #endif
@@ -15139,7 +15233,12 @@ const s16 gCustomPortraitSpecies[CUSTOM_PORTRAIT_COUNT] = {
     199, /* slowking */
     200, /* misdreavus */
     201, /* unown */
+#ifndef SKY_STORY
     227, /* wobbuffet */
+#endif
+#ifdef SKY_STORY
+    227, /* wobbuffet */
+#endif
     228, /* girafarig */
     229, /* pineco */
     230, /* forretress */
@@ -15407,7 +15506,12 @@ const s16 gCustomPortraitSpecies[CUSTOM_PORTRAIT_COUNT] = {
     386, /* chimecho */
 #endif
     387, /* absol */
+#ifndef SKY_STORY
     388, /* wynaut */
+#endif
+#ifdef SKY_STORY
+    388, /* wynaut */
+#endif
     389, /* snorunt */
     390, /* glalie */
     391, /* spheal */
@@ -15806,7 +15910,12 @@ const CustomPortraitMask gCustomPortraitMasks[CUSTOM_PORTRAIT_COUNT] = {
     0x0001, /* spearow */
     0x0001, /* fearow */
     0x0001, /* ekans */
+#ifndef SKY_STORY
     0x0001, /* arbok */
+#endif
+#ifdef SKY_STORY
+    0x100D, /* arbok */
+#endif
 #ifndef SKY_STORY
     0x0001, /* pikachu */
 #endif
@@ -16109,7 +16218,12 @@ const CustomPortraitMask gCustomPortraitMasks[CUSTOM_PORTRAIT_COUNT] = {
     0x0001, /* slowking */
     0x0001, /* misdreavus */
     0x0001, /* unown */
+#ifndef SKY_STORY
     0x0001, /* wobbuffet */
+#endif
+#ifdef SKY_STORY
+    0x0003, /* wobbuffet */
+#endif
     0x0001, /* girafarig */
     0x0001, /* pineco */
     0x0001, /* forretress */
@@ -16377,7 +16491,12 @@ const CustomPortraitMask gCustomPortraitMasks[CUSTOM_PORTRAIT_COUNT] = {
     0x1003, /* chimecho */
 #endif
     0x0001, /* absol */
+#ifndef SKY_STORY
     0x0001, /* wynaut */
+#endif
+#ifdef SKY_STORY
+    0x0001, /* wynaut */
+#endif
     0x0001, /* snorunt */
     0x0001, /* glalie */
     0x0001, /* spheal */
@@ -16773,7 +16892,12 @@ static const File sCustomPortraitFiles[CUSTOM_PORTRAIT_COUNT] = {
     { "ckao021", &gCustomKaoSpearow },
     { "ckao022", &gCustomKaoFearow },
     { "ckao023", &gCustomKaoEkans },
+#ifndef SKY_STORY
     { "ckao024", &gCustomKaoArbok },
+#endif
+#ifdef SKY_STORY
+    { "ckao024", &gCustomKaoSkyArbok },
+#endif
 #ifndef SKY_STORY
     { "ckao025", &gCustomKaoPikachu },
 #endif
@@ -17076,7 +17200,12 @@ static const File sCustomPortraitFiles[CUSTOM_PORTRAIT_COUNT] = {
     { "ckao199", &gCustomKaoSlowking },
     { "ckao200", &gCustomKaoMisdreavus },
     { "ckao201", &gCustomKaoUnown },
+#ifndef SKY_STORY
     { "ckao227", &gCustomKaoWobbuffet },
+#endif
+#ifdef SKY_STORY
+    { "ckao227", &gCustomKaoSkyWobbuffet },
+#endif
     { "ckao228", &gCustomKaoGirafarig },
     { "ckao229", &gCustomKaoPineco },
     { "ckao230", &gCustomKaoForretress },
@@ -17344,7 +17473,12 @@ static const File sCustomPortraitFiles[CUSTOM_PORTRAIT_COUNT] = {
     { "ckao386", &gCustomKaoSkyChimecho },
 #endif
     { "ckao387", &gCustomKaoAbsol },
+#ifndef SKY_STORY
     { "ckao388", &gCustomKaoWynaut },
+#endif
+#ifdef SKY_STORY
+    { "ckao388", &gCustomKaoSkyWynaut },
+#endif
     { "ckao389", &gCustomKaoSnorunt },
     { "ckao390", &gCustomKaoGlalie },
     { "ckao391", &gCustomKaoSpheal },

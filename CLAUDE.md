@@ -4,9 +4,9 @@
 
 - Decompilation of Pokémon Mystery Dungeon: Red Rescue Team (GBA), plus a ROM hack.
 - Default build (`MODERN=1`) is the **modern hack build** → `pmd_red.gba`.
-- This branch: the modern build plays the **Explorers of Sky demake, chapters 1–3**
+- This branch: the modern build plays the **Explorers of Sky demake, chapters 1–4**
   (`STORY=sky`, default; `make STORY=vanilla` for Red's story). See
-  `documentation/Features/SkyDemake.md`.
+  `documentation/Features/SkyDemake.md` (chapter 4: `SkyChapter4.md`).
 - `MODERN=0` is the **retail-matching** build (agbcc, pinned layout). Its gate is
   `make MODERN=0 compare`.
 - `RescueEditor/` is a separate C# tool with its own tests.
@@ -45,5 +45,6 @@ scripts/cloud/build_emulators.sh # mGBA + melonDS from third_party/ -> build/too
 - `.claude/agents/haiku-worker.md`: the worker brief and CHECK-IN format.
 - `.claude/skills/rom-screenshot`: boot the ROM and look at it in-game.
 - Save-layout changes follow `.cursor/skills/save-sram-layout/SKILL.md`.
+- `scripts/cloud/melonds/`: headless melonDS (`build/tools/melonds_shot`) for EoS reference captures.
 - Sky scenes, story CGs and opening timings are text under `events/sky/` (compiled by the build;
   editor: `python3 tools/event_editor/serve.py`): `documentation/EventEditor.md`.

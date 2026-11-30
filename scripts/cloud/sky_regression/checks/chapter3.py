@@ -240,10 +240,11 @@ def ch3_outlaw(t):
 
 
 @check("bristle", "The peak won: EVENT_M03_10_13's scenes in order (Azurill saved, Magnezone, the reward, "
-                  "dinner, the storm, the Time Gears, the dream) to the demo end")
+                  "dinner, the storm, the Time Gears, the dream) to the next morning's crew room")
 def ch3_after_scenes(t):
     yield from t.wait_event("left_peak")
-    return (yield from maps_in_order(t, AFTER_MAPS, lambda f: demo_end(t, f)))
+    table = AFTER_MAPS + [("the next morning (c00a0201)", "MAP_SKY_GUILD_CREW_ROOM_CH3")]
+    return (yield from maps_in_order(t, table, lambda f: t.events.get("next_morning_free") == f.n))
 
 
 @check("bristle", "The storm (m03a1302, SKY_BACK_EFFECT 3 / 1): the crew room's palettes flash, then are restored")
@@ -280,6 +281,31 @@ def ch3_time_flow_blend(t):
     return f"BG3 alone on {upper_only} frames"
 
 
+@check("bristle", "The Time Gear in the forest (m03a1305): the gear's and the glow's extend palettes (OBJ 13, 14) "
+                  "cycle through EoS's four palette rows (a 72-frame pulse), not one held frame")
+def ch3_time_gear_pulse(t):
+    yield from t.wait_event("left_peak")
+    f = yield from t.wait(lambda f: on_map(t, f, "MAP_SKY_TIME_GEAR_FOREST"), "v03p06a")
+    import re
+    src = (ROOT / "src/data/sky_eos_effects.h").read_text()
+    body = src[src.index("sSkyTimeGearPals"):src.index("sSkyTimeGearLoop")]
+    rows = [tuple(int(v) for v in r.split(",")[1:4]) for r in re.findall(r"\{ ([0-9, ]+) \}", body)]
+    want = {"gear": set(rows[0:4]), "glow": set(rows[4:8])}   # colours 1-3 of each WAN row
+    seen = {"gear": set(), "glow": set()}
+    n = 0
+    while on_map(t, f, "MAP_SKY_TIME_GEAR_FOREST") and n < 600:
+        for p in (13, 14):
+            c = tuple(f.obj_palette(p)[1:4])
+            for k in want:
+                if c in want[k]:
+                    seen[k].add(c)
+        f = yield from t.next("the forest's Time Gear")
+        n += 1
+    counts = {k: len(v) for k, v in seen.items()}
+    expect(all(c == 4 for c in counts.values()), f"EoS palette rows shown (of 4): {counts}")
+    return f"all four palette rows of the gear and the glow shown in {n} frames"
+
+
 @check("bristle", "The dream (m03a1310, SKY_BACK_SCROLL): the forest scrolls; Grovyle runs across the screen")
 def ch3_grovyle_run(t):
     yield from t.wait_event("left_peak")
@@ -299,16 +325,17 @@ def ch3_grovyle_run(t):
     return f"{len(offs)} scroll offsets; Grovyle ran {max(xs) - min(xs):.0f} tiles, on screen {shown} frames"
 
 
-@check("bristle", "The demo ends after m03a1314: the save prompt, 'The demo ends here.'; Continue: the demo end again")
-def ch3_demo_end(t):
+@check("bristle", "After m03a1314 the next morning (4, 7) asks to save (EoS EVENT_HA_KI: chapter 4's days); "
+                  "Continue comes back to the crew room's free roam")
+def ch3_next_morning(t):
     yield from t.wait_event("left_peak")
     f = yield from t.wait(lambda f: on_map(t, f, "MAP_SKY_GROVYLE_CLOSEUP"), "m03a1314")
-    f = yield from t.wait(lambda f: "save your adventure" in f.text, "the demo end's save prompt")
-    f = yield from t.wait(lambda f: demo_end(t, f), "'The demo ends here.'")
-    expect(t.game.scenario(f)[0] == 4, f"scenario {t.game.scenario(f)}")
-    yield from t.wait_event("demo_end_continued_reset")
-    f = yield from t.wait(lambda f: demo_end(t, f), "'The demo ends here.' after Continue")
-    return f"the demo end; Continue: the demo end again at frame {f.n}"
+    f = yield from t.wait(lambda f: "save your adventure" in f.text, "the next morning's save prompt")
+    expect(t.game.scenario(f) == (4, 7), f"scenario {t.game.scenario(f)}")
+    f = yield from t.wait_event("next_morning_continued")
+    where = t.run.data.get("next_morning_continued")
+    expect(where == "MAP_SKY_GUILD_CREW_ROOM_CH3", f"Continue went to {where}")
+    return f"the morning (4, 7), its save; Continue: {where}"
 
 
 @check("peak", "Fainting at the peak: EVENT_M03_07A (m03a0701, the morning's save) to the crew room; "

@@ -122,6 +122,9 @@ SE_MAP = {
     550: (0x1918, "SE_NUM_EVENT_MAIN03_THUNDER_01: thunder in the night (EoS m03a1302, m03a1303 se_Play(6424))"),
     551: (0x2210, "SE_NUM_DUN_MOTION_HUNGRY: a stomach growls (EoS m03a1203 se_Play(8720))"),
     552: (0x2306, "SE_NUM_EVENT_SIGN_NOTICE_03: a notice (EoS m03a0506 se_Play(8966))"),
+    # 553..554: chapter 4 scene SEs (documentation/Features/SkyChapter4.md), the same way.
+    553: (0x1916, "SE_NUM_EVENT_MAIN04_DIGDA: Diglett pops out (EoS m04a0101 se_Play(6422))"),
+    554: (0x1F08, "SE_NUM_EVENT_SUB01_CLAP_L: the crew applauds a perfect sentry duty (EoS m04a0201 se_Play(7944))"),
     600: (0x101C, "SE_NUM_EFF_NIGHTMARE: effect animation #1 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     601: (0x0705, "SE_NUM_EFF_DIVE: effect animation #2 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     602: (0x0704, "SE_NUM_EFF_DIG: effect animation #3 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),

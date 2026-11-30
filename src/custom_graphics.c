@@ -40,6 +40,15 @@ static EWRAM_DATA s32 sPokeCoinObjCount = {0};
 static const RGB_Struct sItemPinkColor = {
     ITEM_PINK_R, ITEM_PINK_G, ITEM_PINK_B, 0x80
 }; /* must match palette_owners.h / check_palette_owners.py */
+#ifdef SKY_STORY
+/* EoS's item colour (the Treasure Bag's names, the log's item names). */
+static const RGB_Struct sSkyItemPinkColor = {
+    SKY_ITEM_PINK_R, SKY_ITEM_PINK_G, SKY_ITEM_PINK_B, 0x80
+};
+#define ITEM_PINK_COLOR sSkyItemPinkColor
+#else
+#define ITEM_PINK_COLOR sItemPinkColor
+#endif
 
 /* Slot 0 = BG transparent. Slot 1 = menu window fill (fontpal / town bank). */
 #define POKE_COIN_SLOT_WINDOW_FILL 1
@@ -649,7 +658,7 @@ void ApplyCustomPokeCoinPalette(void)
     /* Town bank-14 load is deferred to glyph draw. Dungeon coin is OBJ. */
     if (gRuntimeConfig.pmd2_battle_info_colors) {
         for (bank = 0; bank < 8; bank++)
-            gFontPalette[bank * 16 + ITEM_PINK_SLOT] = sItemPinkColor;
+            gFontPalette[bank * 16 + ITEM_PINK_SLOT] = ITEM_PINK_COLOR;
         RefreshActiveFontPalette();
     }
 }

@@ -701,6 +701,9 @@ extern const u8 gFileEV0203Am[];
 extern const u8 gFileEV0208A[];
 extern const u8 gFileEV0208Ac[];
 extern const u8 gFileEV0208Am[];
+extern const u8 gFileEV0401A[];
+extern const u8 gFileEV0401Ac[];
+extern const u8 gFileEV0401Am[];
 #endif
 
 const File gGroundFiles[GROUND_FILES_COUNT] = {
@@ -2675,6 +2678,9 @@ const File gGroundFiles[GROUND_FILES_COUNT] = {
     [527] = { "EV0312A", &gFileEV0312A, },
     [528] = { "EV0312Ac", &gFileEV0312Ac, },
     [529] = { "EV0312Am", &gFileEV0312Am, },
+    [530] = { "EV0401A", &gFileEV0401A, },
+    [531] = { "EV0401Ac", &gFileEV0401Ac, },
+    [532] = { "EV0401Am", &gFileEV0401Am, },
 #endif
 #ifdef SKY_STORY
     [396 + SKY_GROUND_FILES] = { "H01P01", &gFileED0111A, }, /* sky: Red story file not linked */

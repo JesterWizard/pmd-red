@@ -86,6 +86,12 @@ SONGS = [
     # EoS bgm0103 "Earthquake1" (BGM_EARTHQUAKE1): the rumble under the outlaw
     # board (chapter 3: m03a0502, m03a0506 on the second BGM player).
     (74, 103, "sky_earthquake"),
+    # EoS bgm0065-0068, the sentry-duty results (chapter 4: m04a0201, by
+    # Chatot's verdict: perfect, good, decent, failed).
+    (75, 65, "sky_perfect_sentry_duty"),
+    (76, 66, "sky_good_sentry_duty"),
+    (77, 67, "sky_decent_sentry_duty"),
+    (78, 68, "sky_failed_sentry_duty"),
 ]
 
 RENDER_SECONDS = 90

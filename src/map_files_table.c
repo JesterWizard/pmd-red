@@ -1786,5 +1786,12 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EG0110Am",
         .bpaFileNames = {"EG0110A1", NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_GUILD_CROSS_SECTION] = {
+        /* v04p01a: the guild and the sentry tunnel, cut away (m04a0105) */
+        .bplFileName = "EV0401A",
+        .bpcFileName = "EV0401Ac",
+        .bmaFileName = "EV0401Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

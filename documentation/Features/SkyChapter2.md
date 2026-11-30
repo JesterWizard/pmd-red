@@ -56,6 +56,23 @@ line numbers do not move). The events live in Red's chapter-2 slots
 | EVENT_M02_05_07A | `GETOUT_M01E02A` → `SKY_DRENCHED_BLUFF_FAINTED_EVENT` (`L004`) | 20, 17, 18, then 21-23 (the first night after a faint, scn[3, 4]) or 24; 25 | scolded, dinner, the night, the morning (save) |
 | EVENT_M02_07B | the same event, from its label 3 | 26, 27 | the morning address; back to the bluff (`NEXT_DUNGEON`) |
 
+**The hand-back after the morning address** (m02a0202 to B2F's free roam;
+chapter 3's c00a0101 / m03a0702 the same way) follows EoS's
+`CORO_EVENT_END_MAPIN`: the camera glides back to the hero at 1.5 px a frame
+(`CAMERA_MOVE_TO_PLAYER(384)`, Red's `CMD_BYTE_9D`, in the event lists), and
+the free-roam station's `SELECT_MAP` of the map on screen keeps it
+(`SkyGroundMap_KeepNext` / `SkyGroundMap_SelectKept`,
+[`src/ground_map.c`](../../src/ground_map.c)): reloading it in view drew
+about 10 frames of half-loaded tiles. Free roam places the team where the
+address leaves it (B2F (61, 32) / (61, 34); chapter 3 (60.5, 31.5) /
+(60.5, 34)), so the camera does not jump. Check: `ch2_handback_smooth`.
+
+**Standing actors.** EoS's scenes hold standing actors still (measured in
+melonDS: Chatot and Wigglytuff at the morning address, Loudred and Diglett in
+m04a0101), so EoS actors on animation 2 hold their first frame again
+(`src/ground_lives.c`); a free-roam station's actors play their idle loop as
+in EoS (Chatot in UM04 bobs on a 50-frame cycle): the stand scripts select 4.
+
 `GETOUT_M01E02A` sends a clear (`STARTMODE_DUNGEON_WON`) to the cleared event
 and every other result to the fainted one: EoS treats leaving early (an
 Escape Orb, Red's `STARTMODE_10`) as a failure too.
@@ -823,6 +840,14 @@ m02a0801's layer of the end map D02P31A, which the partner spots ("This has
 to be Spoink's pearl!"). m02a1001's rewards are `item_Set` Protein / Calcium
 / Iron. So nothing was added to the item table; the pearl is a
 `SKY_OBJ_*` ground object for the sprites agent (naming contract above).
+
+The reward texts show money and items as EoS does: the amount in cyan
+followed by the Poké coin (`{COLOR CYAN}2,000{RESET}{POKE}`, EoS
+`[CS:G]2[MP]000[CR][M:S0]`; the dungeon's coin glyph) and item names in
+EoS's light pink (`{COLOR PINK}`, `[CS:I]`; the sky build's font slot 11 is
+EoS's (251, 203, 203), measured in melonDS). The translator writes them
+([EventEditor.md](../EventEditor.md#import-from-eos)); the same goes for
+m02a0110's bows, m02a0603's gifts and chapter 3's Apple and bounty.
 
 ### The end: hook for the scenes
 

@@ -49,6 +49,7 @@ const char *const gUnknown_81178F4[] = {
     "dojowarpc",   /* 42: 0x12A */
     "timegearc",   /* 43: 0x12B */
     "crumblingrockc", /* 44: 0x12C */
+    "timegearglowc", /* 45: 0x12D */
 #endif
     NULL
 };
@@ -156,13 +157,14 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 5, 0x12A, "dojowarpp" },
     /* The visions: the Outlaw Notice Board's panel seen from behind and
      * Dugtrio's hole (GROUND/v03p03a1.wan, v03p03a2.wan: shared palettes 4, 1),
-     * the Time Gear and its glow (v03p06a1.wan on its own palette, v03p06a2.wan
-     * on shared palette 10, 120 tiles) and the crumbling rock
+     * the Time Gear and its glow (v03p06a1.wan and v03p06a2.wan, 120 tiles,
+     * each on its own palette, which src/sky_time_gear.c cycles through the
+     * WANs' four palette rows as EoS does) and the crumbling rock
      * (v03p11a1.wan, its own palette). */
     { 3, 0x004, "boardbackp" },
     { 2, 0x001, "dugtrioholep" },
     { 1, 0x12B, "timegearp" },
-    { 8, 0x00A, "timegearglowp" },
+    { 8, 0x12D, "timegearglowp" },
     { 2, 0x12C, "crumblingrockp" },
 #endif
     { -1, 0x000, NULL }

@@ -572,6 +572,23 @@ void GroundSprite_ExtendPaletteAdd(struct UnkGroundSpriteStruct *ptr, u16 a1)
     }
 }
 
+#ifdef SKY_STORY
+/* The extend palette slot (0 or 1: OBJ palette 13 or 14, palette buffer
+ * 464 + 16 * slot) that holds ornament palette `id` (0x12B...), or -1. */
+s32 SkyGroundSprite_ExtendPaletteSlot(u16 id)
+{
+    s32 i;
+
+    if (gUnknown_3001B7C == NULL)
+        return -1;
+    for (i = 0; i < UNK_3001B7C_SUB108_COUNT; i++) {
+        if (gUnknown_3001B7C->unk108[i].unk0 == id && gUnknown_3001B7C->unk108[i].unk2 > 0)
+            return i;
+    }
+    return -1;
+}
+#endif
+
 void GroundSprite_ExtendPaletteDelete(struct UnkGroundSpriteStruct *ptr)
 {
     s32 r5;

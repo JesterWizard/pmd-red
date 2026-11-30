@@ -38,6 +38,7 @@
 #include "event_flag.h"
 #include "adventure_info.h"
 #include "menu_input.h"
+#include "music_util.h"
 #include "save.h"
 #include "random.h"
 #include "pokemon_3.h"
@@ -535,6 +536,12 @@ bool8 SkyStory_SaveGame(void)
     if (sub_8011C34() == -1)
         sub_8011C40(Rand32Bit());
     SetDungeonLocationInfo(&dl);
+    /* sub_80140DC stops the sound driver (m4aSoundVSyncOff) for the flash
+     * write and only starts a fade of the sound effects, which then never
+     * runs: the "Save" menu sound's PSG square (SE 302 on channel 1, no
+     * envelope) went on sounding at 1.5 kHz until the save was written, about
+     * 4 seconds. Stopping the effects first turns the PSG channels off. */
+    StopSound(STOP_SOUND_EFFECT);
     sub_80140DC();
     status = WriteSavetoPak(&unused, 1);
     if (status == SAVE_COMPLETED)

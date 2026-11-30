@@ -270,7 +270,10 @@ FACE → EMOTION; KEEP when the place is unchanged, nothing when the face is),
 variant, a close followed by another line → nothing (the lines run on),
 `[K]` → `{WAIT_PRESS}`, `[hero]` / `[partner]` → `{NAME_0}` / `{NAME_1}`,
 `[c_kind:X]` / `[c_name:X]` → `{POKEMON_n}` / `{NAME_n}`, `[CN]` →
-`{CENTER_ALIGN}`, `[team:]` → `{TEAM_NAME}`, colours left out; `se_Play(id)`
+`{CENTER_ALIGN}`, `[team:]` → `{TEAM_NAME}`, `[M:S0]` (the money sign) → `{POKE}`
+(the Poké coin), `[CS:I]` (items) → `{COLOR PINK}` and `[CS:G]` (money) →
+`{COLOR CYAN}` with their `[CR]` → `{RESET}` (EoS's colours, measured in melonDS),
+other colours left out; `se_Play(id)`
 → the Red id that plays that EoS SE (`tools/eos_music/sky_red_se_map.py`,
 `SE_SKY_*`), `me_Play` → Red's jingle id, `BGM_X` → `MUS_SKY_X`;
 `Move*` / `Slide*` → `WALK_RELATIVE` / `MOVE_RELATIVE` (speed × 256, marks as
