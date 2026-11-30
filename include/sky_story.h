@@ -119,7 +119,8 @@
 #define SKY_LIVES_ELECTIVIRE       204 /* NPC_EREKIBURU */
 #define SKY_LIVES_GALLADE          205 /* NPC_ERUREIDO */
 #define SKY_LIVES_WIGGLYTUFF_ANGRY 206 /* NPC_DARK_PUKURIN */
-#define SKY_LIVES_KIND_COUNT 60
+#define SKY_LIVES_SKUNTANK         207 /* NPC_SUKATANKU (chapter 6) */
+#define SKY_LIVES_KIND_COUNT 61
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -226,6 +227,9 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_THAT_SHAPE                  79 /* EoS BGM_THAT_SHAPE (bgm0192) */
 #define MUS_SKY_RAIN2                       80 /* EoS BGM_RAIN2 (bgm0125): the night's rain */
 #define MUS_SKY_STORMY_OCEAN1               81 /* EoS BGM_STORMY_OCEAN1 (bgm0128) */
+#define MUS_SKY_TEAM_SKULL                  957 /* EoS BGM_TEAM_SKULL (bgm 134; the Sky Jukebox's): chapter 6 */
+#define MUS_SKY_EARTHQUAKE2                 82 /* EoS BGM_EARTHQUAKE2 (bgm0104): Wigglytuff's YOOM (m06a0501) */
+#define MUS_SKY_EARTHQUAKE3                 83 /* EoS BGM_EARTHQUAKE3 (bgm0105) */
 #define MUS_SKY_I_SAW_SOMETHING_AGAIN       954 /* EoS BGM_I_SAW_SOMETHING_AGAIN (the Sky Jukebox's) */
 #define MUS_SKY_WATERFALL_CAVE              955 /* EoS BGM_WATERFALL_CAVE (bgm 24; the Sky Jukebox's) */
 /* Sky Jukebox range (src/data/sky_jukebox_data.h, SKY_JUKEBOX_FIRST_SONG):
@@ -298,6 +302,8 @@ extern u8 gSkyBossExp;
 /* sentry duty (src/sky_sentry_duty.c): EoS's [se_play:0] in its lines */
 #define SE_SKY_MINIGAME_OK                  564 /* SE_NUM_EVENT_MINIGAME_OK (0x2310): a right answer */
 #define SE_SKY_MINIGAME_NG                  565 /* SE_NUM_EVENT_MINIGAME_NG (0x2311): a wrong one */
+/* chapter 6's scene SEs (SkyChapter6.md) */
+#define SE_SKY_SKUNTANK_GAS                 566 /* EoS se 0x1A05: Skuntank's gas */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
@@ -453,6 +459,21 @@ void SkyWorldMap_Draw(void);
 /* src/sky_confetti.c: EoS EFFECT_CONFETTI, a burst at a map pixel (SKY_CONFETTI) */
 void SkyConfetti_Burst(s32 x, s32 y);
 void SkyConfetti_Draw(void);
+/* Skuntank's gas (src/sky_gas.c): SKY_GAS / SKY_GAS_MOVE */
+void SkyGas_Start(s32 x, s32 y);
+void SkyGas_Move(s32 dx, s32 dy);
+void SkyGas_Draw(void);
+void SkyGas_Reset(void);
+void SkyConfetti_Reset(void);
+/* the pieces the confetti and the gas share (never on the same map) */
+#define SKY_PARTICLE_MAX 48
+struct ConfettiPiece
+{
+    s32 x, y;       /* map pixels, 8.8 */
+    s16 vx, vy;     /* 8.8 per frame */
+    u8 life;
+    u8 shape;       /* the confetti's colour / the gas: 1 a big puff */
+};
 /* SKY_TEAM_POS (src/ground_lives.c): 1 keeps the hero's and the partner's
  * places and facings, 2 puts them back (and returns the hero's in heroOut). */
 struct PixelPos;
@@ -591,6 +612,22 @@ void GroundMap_SkyBackEffect(s32 effect);
  * (m00p0501, then the hall: events/sky/scenes/sky_t01p05_scenes.scene). */
 #define SKY_DOJO_DEBUG_EVENT             EVENT_M01E05B_L002
 
+/* Chapter 6 (documentation/Features/SkyChapter6.md) runs in Red's slots
+ * EVENT_M01E05B_L004, _L005 and EVENT_M01E06A_* (not reached in the sky
+ * build), src/data/ground/sky/sky_ch6_events.h:
+ *   SKY_CH6_MORNING_EVENT: (7, 0)'s morning (c00a0201: chapter 6's card, the
+ *     save), after chapter 5's night;
+ *   SKY_CH6_ADDRESS_EVENT: leaving the crew room on a (7, x) morning (EoS
+ *     EVENT_M06_01, _03, _04 and _05 by the day);
+ *   SKY_CH6_B1F_EVENT: the way up to B1F at (7, 1) (EoS EVENT_M06_02);
+ *   SKY_CH6_START / SKY_CH6_SENTRY_START: make DEBUG_BOOT_EVENT=... ((7, 0)'s
+ *     morning / (7, 2) after EVENT_M06_03: the sentry duty, then Team Skull). */
+#define SKY_CH6_MORNING_EVENT            EVENT_M01E05B_L004
+#define SKY_CH6_ADDRESS_EVENT            EVENT_M01E05B_L005
+#define SKY_CH6_B1F_EVENT                EVENT_M01E06A_L001
+#define SKY_CH6_START                    EVENT_M01E06A_L002
+#define SKY_CH6_SENTRY_START             EVENT_M01E06A_L003
+
 /* src/pelipper_board.c: a day passed; the boards roll new jobs when next opened. */
 void SkyBoards_NewDay(void);
 /* What Beach Cave's and Drenched Bluff's exits run outside their own
@@ -632,6 +669,9 @@ void SkyBoards_NewDay(void);
  * Continue goes on with the night (SKY_CH5_NIGHT_EVENT), which clears it.
  * (Chapter 2's SKY_CH2_FLAG_MORNING is the same bit, read only at (3, x).) */
 #define SKY_CH5_FLAG_NIGHT         8
+/* Chapter 6: bit 14, the first (7, 2) morning played EoS EVENT_M06_03: the
+ * next one plays EVENT_M06_04 (sentry duty). */
+#define SKY_CH6_FLAG_JOBS          14
 bool8 SkyStory_SaveGame(void);
 void SkyStory_DemoToTitle(void);
 void SkyBubbles_DrawCutaway(void);

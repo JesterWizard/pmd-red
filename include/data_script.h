@@ -260,6 +260,8 @@
 #define SKY_WORLD_MARK(what, x, y)      SPECIAL_PROCESS_EX(0x80, what, (x) | ((y) << 16))
 // EoS EFFECT_CONFETTI: a burst of confetti at map pixel (x, y) (src/sky_confetti.c)
 #define SKY_CONFETTI(x, y)              SPECIAL_PROCESS_EX(0x82, x, y)
+#define SKY_GAS(x, y)                   SPECIAL_PROCESS_EX(0x83, x, y)
+#define SKY_GAS_MOVE(dx, dy)            SPECIAL_PROCESS_EX(0x84, dx, dy)
 /* In an actor's script: loop EoS's effect (SKY_EFFECT_*) over this actor, its
  * attach point dy pixels above the actor's centre; SKY_EFFECT_NONE stops it
  * (EoS SetEffect<actor>(EFFECT_..., 3)). No wait. */

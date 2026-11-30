@@ -901,5 +901,11 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_GUILD_WIGGLYTUFF_NIGHT_CH5] = &gGroundScript_gs184,
     [MAP_SKY_TREASURE_TOWN_SQUARE_CH5] = &gGroundScript_gs184,
     [MAP_SKY_TREASURE_TOWN_WEST_CH5] = &gGroundScript_gs184,
+    /* chapter 6: one station file, gs185 (Red's Sinister Woods end slot) */
+    [MAP_SKY_GUILD_B1F_CH6] = &gGroundScript_gs185,
+    [MAP_SKY_GUILD_B2F_CH6] = &gGroundScript_gs185,
+    [MAP_SKY_GUILD_CREW_ROOM_CH6] = &gGroundScript_gs185,
+    [MAP_SKY_BEACH_CAVE_PIT_CH6] = &gGroundScript_gs185,
+    [MAP_SKY_GUILD_CROSS_SECTION_CH6] = &gGroundScript_gs185,
 #endif
 };

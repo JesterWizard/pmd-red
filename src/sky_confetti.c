@@ -28,7 +28,7 @@
 #define CONFETTI_SHAPES 6
 #define CONFETTI_OBJ_PAL 14
 #define CONFETTI_PAL_BASE ((16 + CONFETTI_OBJ_PAL) * 16)
-#define CONFETTI_MAX 48
+#define CONFETTI_MAX SKY_PARTICLE_MAX
 #define CONFETTI_PER_BURST 12
 #define CONFETTI_LIFE 120
 
@@ -51,19 +51,17 @@ static const u8 sConfettiRgb[CONFETTI_SHAPES][3] = {
     { 64, 128, 248 }, { 248, 128, 200 }, { 248, 248, 248 },
 };
 
-struct ConfettiPiece
-{
-    s32 x, y;       /* map pixels, 8.8 */
-    s16 vx, vy;     /* 8.8 per frame */
-    u8 life;
-    u8 shape;
-};
 
-static EWRAM_DATA struct ConfettiPiece sPieces[CONFETTI_MAX] = {0};
+/* the pieces and the saved palette bank are shared with Skuntank's gas
+ * (src/sky_gas.c: never on the same map): whichever starts takes them over */
+EWRAM_DATA struct ConfettiPiece gSkyParticles[SKY_PARTICLE_MAX] = {0};
+EWRAM_DATA RGB_Array gSkyParticleSavedPal[16] = {0};
+EWRAM_INIT u8 gSkyParticleOwner = 0;   /* 0 none, 1 confetti, 2 gas */
+#define sPieces gSkyParticles
+#define sSavedPal gSkyParticleSavedPal
 static EWRAM_INIT bool8 sActive = FALSE;
 static EWRAM_INIT u32 sSeed = 0x2545F491;
 static EWRAM_INIT bool8 sPalSaved = FALSE;
-static EWRAM_DATA RGB_Array sSavedPal[16] = {0};
 static EWRAM_INIT s16 sMap = -1;
 
 static s32 Rand(s32 n)
@@ -84,6 +82,14 @@ static void Stop(void)
     for (i = 0; i < CONFETTI_MAX; i++)
         sPieces[i].life = 0;
     sActive = FALSE;
+    gSkyParticleOwner = 0;
+}
+
+/* the gas takes the pieces over: put the palette back, drop the pieces */
+void SkyConfetti_Reset(void)
+{
+    if (sActive)
+        Stop();
 }
 
 void SkyConfetti_Burst(s32 x, s32 y)
@@ -92,6 +98,10 @@ void SkyConfetti_Burst(s32 x, s32 y)
 
     if (gGroundMapAction == NULL)
         return;
+    if (gSkyParticleOwner != 1) {
+        SkyGas_Reset();
+        gSkyParticleOwner = 1;
+    }
     if (!sPalSaved) {
         for (i = 0; i < 16; i++)
             sSavedPal[i] = SkyPaletteFade_GetColor(CONFETTI_PAL_BASE + i);
@@ -133,6 +143,11 @@ void SkyConfetti_Draw(void)
 
     if (!sActive)
         return;
+    if (gSkyParticleOwner != 1) {
+        sActive = FALSE;
+        sPalSaved = FALSE;
+        return;
+    }
     if (gGroundMapAction == NULL || gGroundMapAction->groundMapId != sMap) {
         Stop();
         return;

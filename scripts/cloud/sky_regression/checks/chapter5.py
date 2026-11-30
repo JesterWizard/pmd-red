@@ -5,7 +5,7 @@ the vision, the world map, "Understood?") to free roam at (6, 2); the
 `ch5cave` ROM starts at the crossroads' "Waterfall Cave"
 (SKY_WATERFALL_CAVE_ENTER_EVENT) and plays EVENT_M05_03 into the dungeon,
 B1F-B8F, EVENT_M05_06_09 to the Hot Spring's save, the night, Wigglytuff
-(7, 0) and the demo's end."""
+(7, 0) and chapter 6's morning (SkyChapter6.md)."""
 
 import os
 
@@ -81,11 +81,11 @@ def ch5_enter(t):
 
 
 @check("ch5cave", "Waterfall Cave cleared: EVENT_M05_06_09's scenes in order (the depths, the Hot Spring, "
-                  "the save, 'That shape...', the night, Wigglytuff); the demo ends at (7, 0)")
+                  "the save, 'That shape...', the night, Wigglytuff); chapter 6's morning at (7, 0)")
 def ch5_cleared(t):
     yield from t.wait_event("ch5_left_cave")
-    r = yield from maps_in_order(t, CLEARED_MAPS, lambda f: t.events.get("ch5_demo_end") == f.n)
-    sc = t.run.data["ch5_demo_end"]
+    r = yield from maps_in_order(t, CLEARED_MAPS, lambda f: t.events.get("ch5_next_chapter") == f.n)
+    sc, where = t.run.data["ch5_next_chapter"]
     expect(sc == (7, 0), f"scenario {sc}")
     expect("ch5_saved" in t.events, "no save at the Hot Spring")
     return r

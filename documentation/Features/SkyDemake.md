@@ -46,8 +46,10 @@ chapter 3, "The Scream", starts with its card and the morning's save
 EoS's days of jobs, then chapter 4, "The Gatekeepers" (sentry duty and its
 footprint mini-game: [SkyChapter4.md](SkyChapter4.md#what-plays)), and chapter
 5, "The First Official Exploration" (Waterfall Cave, the Hot Spring, the
-night: [SkyChapter5.md](SkyChapter5.md)). Where EoS's
-chapter 6 begins (scenario (7, 0)) it asks whether to save, shows "The demo
+night: [SkyChapter5.md](SkyChapter5.md)), and chapter 6, "Team Skull" (the
+expedition announced, Team Skull, sentry duty again:
+[SkyChapter6.md](SkyChapter6.md)). Where EoS's
+chapter 7 begins (scenario (8, 0)) it asks whether to save, shows "The demo
 ends here. Look forward to updates!" and returns to the title screen.
 Continuing a finished save shows the same ending again; a save made earlier
 (chapter 1's end, chapter 2's good night, the morning after fainting in

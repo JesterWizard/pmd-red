@@ -98,6 +98,11 @@ SONGS = [
     (79, 192, "sky_that_shape"),
     (80, 125, "sky_rain2"),
     (81, 128, "sky_stormy_ocean"),
+    # chapter 6 (documentation/Features/SkyChapter6.md): EoS bgm0104
+    # / bgm0105 "Earthquake2" / "Earthquake3"
+    # (Wigglytuff's YOOM, m06a0501). Team Skull (bgm0134) is the Sky Jukebox's.
+    (82, 104, "sky_earthquake2"),
+    (83, 105, "sky_earthquake3"),
 ]
 
 RENDER_SECONDS = 90

@@ -42,7 +42,10 @@ SCN = [(4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6),
        # chapter 4's days from (5, 5); (5, 0) is the morning of chapter 4's card (the story)
        (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8),
        # chapter 5 (SkyChapter5.md, "Free roam"): EoS's um05 sector 7 from (6, 0)
-       (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)]
+       (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6),
+       # chapter 6 (SkyChapter6.md, "Free roam"): EoS's um06 sectors 2 (after m06a0101),
+       # 3 (from m06a0201) and 5 (Team Skull in the guild, from m06a0501)
+       (7, 0), (7, 1), (7, 2), (7, 3), (7, 4), (7, 5), (7, 6)]
 
 # ---------------------------------------------------------------- the maps
 # links: entry number -> (hero x, y, facing), (partner x, y). Link 0 is where the
@@ -54,12 +57,15 @@ SCN = [(4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6),
 # sets: scenario set -> dict(npcs=[as always], triggers=[(x, y, w, h, event)]).
 TOWN1, TOWN2, OPEN, FAIL, MORNING = "town1", "town2", "open", "fail", "morning"
 AFTER, CH4, CH5 = "after", "ch4", "ch5"
+CH6A, CH6B, CH6C = "ch6a", "ch6b", "ch6c"
 SET_OF = {(4, 0): MORNING, (4, 1): TOWN1, (4, 2): TOWN2, (4, 3): OPEN, (4, 4): OPEN, (4, 5): FAIL, (4, 6): FAIL,
           (4, 7): AFTER, (5, 0): None, (5, 5): CH4, (5, 6): CH4, (5, 7): CH4, (5, 8): CH4,
-          (6, 0): CH5, (6, 1): CH5, (6, 2): CH5, (6, 3): CH5, (6, 4): CH5, (6, 5): CH5, (6, 6): CH5}
+          (6, 0): CH5, (6, 1): CH5, (6, 2): CH5, (6, 3): CH5, (6, 4): CH5, (6, 5): CH5, (6, 6): CH5,
+          (7, 0): CH6A, (7, 1): CH6A, (7, 2): CH6B, (7, 3): CH6B, (7, 4): CH6B, (7, 5): CH6B, (7, 6): CH6C}
 # the station layer EoS shows in each of these sets: (station file, layer): um03's sector 8
 # from (4, 7), um04's sector 3 from (5, 5) (their um0300 / um0400)
-STATION_SETS = {AFTER: ("um03", 8), CH4: ("um04", 3), CH5: ("um05", 7)}
+STATION_SETS = {AFTER: ("um03", 8), CH4: ("um04", 3), CH5: ("um05", 7),
+                CH6A: ("um06", 2), CH6B: ("um06", 3), CH6C: ("um06", 5)}
 
 MAPS = [
     dict(group=1, name="b2f", map="SKY_GUILD_B2F_CH3", level="G01P04A", bgm="SKY_WIGGLYTUFFS_GUILD",

@@ -2231,5 +2231,50 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Beach"),
     },
+    [MAP_SKY_GUILD_B1F_CH6] = {
+        /* MAP_SKY_GUILD_B1F's files; a map id of its own so that SELECT_MAP
+         * selects chapter 6's station (gs185) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B1F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_B2F_CH6] = {
+        /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
+         * selects chapter 6's station (gs185) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_CREW_ROOM_CH6] = {
+        /* MAP_SKY_GUILD_CREW_ROOM's files; a map id of its own so that SELECT_MAP
+         * selects chapter 6's station (gs185) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_BEACH_CAVE_PIT_CH6] = {
+        /* MAP_SKY_BEACH_CAVE_PIT's files; a map id of its own so that SELECT_MAP
+         * selects chapter 6's station (gs185) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BEACH_CAVE_PIT,
+        .unk6 = -1,
+        .text = _("Beach Cave Pit"),
+    },
+    [MAP_SKY_GUILD_CROSS_SECTION_CH6] = {
+        /* MAP_SKY_GUILD_CROSS_SECTION's files; a map id of its own so that SELECT_MAP
+         * selects chapter 6's station (gs185) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CROSS_SECTION,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
 #endif
 };

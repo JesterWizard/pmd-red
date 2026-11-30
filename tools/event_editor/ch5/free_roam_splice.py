@@ -59,6 +59,11 @@ def renumber(script):
 
 
 def main():
+    splice("ch5", CH5, "chapter 5")
+
+
+def splice(tag, scns, what):
+    """Copy the draft's set `tag` (scenarios scns) into the station file (see above)."""
     draft = DRAFT.read_text()
     out = OUT.read_text()
     added = []
@@ -66,7 +71,7 @@ def main():
         g = int(m.group(1))
         a, b = block(draft, draft[m.start():draft.index("\n", m.start())])
         station = draft[a:b]
-        sel = re.search(r"SELECT_LIVES group=-1 sector=(\d+)   # ch5: who is there", station)
+        sel = re.search(rf"SELECT_LIVES group=-1 sector=(\d+)   # {tag}: who is there", station)
         if not sel:
             continue
         lives_hdr = f"actors g{g}_s{sel.group(1)}_lives"
@@ -79,7 +84,7 @@ def main():
             continue
         oa, ob = block(out, hdr_m.group(0))
         ostation = out[oa:ob]
-        if "# ch5" in ostation:
+        if f"# {tag}" in ostation:
             continue
         jumps = list(re.finditer(r"^    JUMPIF_SCENE_EQ SCENARIO_MAIN \d+ \d+ \d+   # .*$", ostation, re.M))
         if not jumps:
@@ -90,11 +95,11 @@ def main():
         new_label = max(int(x) for x in re.findall(r"LABEL (\d+)", ostation)) + 1
         sa, sb = block(out, f"sectors g{g}")
         sector = out[sa:sb].count("\n    sector")
-        jl = "".join(f"\n    JUMPIF_SCENE_EQ SCENARIO_MAIN {x} {y} {new_label}   # ch5 (chapter 5)" for x, y in CH5)
+        jl = "".join(f"\n    JUMPIF_SCENE_EQ SCENARIO_MAIN {x} {y} {new_label}   # {tag} ({what})" for x, y in scns)
         ostation = (ostation[:jumps[-1].end()] + jl + ostation[jumps[-1].end():])
         tail = f"  LABEL {done_label}\n"
         i = ostation.index(tail)
-        ostation = (ostation[:i] + f"  LABEL {new_label}\n    SELECT_LIVES group=-1 sector={sector}   # ch5: who is there\n"
+        ostation = (ostation[:i] + f"  LABEL {new_label}\n    SELECT_LIVES group=-1 sector={sector}   # {tag}: who is there\n"
                     f"    JUMP_LABEL {done_label}\n" + ostation[i:])
         out = out[:oa] + ostation + out[ob:]
         # the sector and its actors
@@ -109,7 +114,7 @@ def main():
             new = [renumber(draft[ta:tb])] + new
         anchor = out.index("\nstations\n")
         out = out[:anchor] + "\n" + "\n".join(new) + out[anchor:]
-        added.append(f"g{g}: sector {sector}, {len(rows)} townsfolk, {len(talks)} talk scripts")
+        added.append(f"{tag} g{g}: sector {sector}, {len(rows)} townsfolk, {len(talks)} talk scripts")
     lines = out.split("\n")
     for i, ln in enumerate(lines):
         mm = re.fullmatch(r"    DEBUGINFO(?: line=\d+)?(\s*#.*)?", ln)

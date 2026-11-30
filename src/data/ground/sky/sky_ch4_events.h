@@ -58,6 +58,9 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 5, 6, /* to label */ 3),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 5, 7, /* to label */ 4),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 5, 8, /* to label */ 5),
+    /* chapter 6 (sky_ch6_events.h): EoS's (7, 6) case: (8, 0), EVENT_DIVIDE
+     * before dinner: EoS's chapter 7, the demo's end */
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 7, 6, /* to label */ 14),
     JUMP_LABEL(10),
   LABEL(1),   /* M03_CLEAR00: three jobs cleared -> M04_START */
     JUMPIF(JUDGE_LT, CLEAR_COUNT, 3, /* to label */ 10),
@@ -88,6 +91,10 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
     JUMP_SCRIPT(SKY_CH5_MORNING_EVENT),                         /* (6, 0): chapter 5 (sky_ch5_events.h) */
   LABEL(12),
     JUMP_SCRIPT(SKY_CH4_MORNING_EVENT),
+  LABEL(14),
+    SCENARIO_CALC(SCENARIO_MAIN, 8, 0),
+    UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
+    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
   LABEL(0),
     JUMP_SCRIPT(EVENT_DIVIDE),
 };
@@ -128,6 +135,8 @@ static const struct ScriptCommand s_script_SKY_CH4_SENTRY[] = {
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 5, 2, /* to label */ 1),
     JUMP_LABEL(0),
   LABEL(1),
+    UPDATE_NAME(UPDATE_NAME_ACTOR_TYPE, 0x0, 0x21),            /* {NAME_0}, {NAME_1} in its lines */
+    UPDATE_NAME(UPDATE_NAME_ACTOR_TYPE, 0x1, 0x22),
     SKY_SENTRY_DUTY(0),                                         /* EoS QUIZ01: the mini-game (EVENT_LOCAL) */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH4, 9, 0),            /* m04a0201: the results (5, 3) / (5, 4) */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 5, 4, /* to label */ 2),
@@ -150,6 +159,10 @@ static const struct ScriptCommand s_script_SKY_CH4_SENTRY[] = {
 static const struct ScriptCommand s_script_SKY_SENTRY_DUTY[] = {
     DEBUGINFO_O(4064),
     SET_PLACE_MODE(1),
+    /* the mini-game's lines name the hero and the partner ({NAME_0},
+     * {NAME_1}): bound here, as after a Continue no morning scene has */
+    UPDATE_NAME(UPDATE_NAME_ACTOR_TYPE, 0x0, 0x21),
+    UPDATE_NAME(UPDATE_NAME_ACTOR_TYPE, 0x1, 0x22),
     SKY_SENTRY_DUTY(1),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH4, 12, 0),           /* c00a1701: the results */
     JUMP_SCRIPT(SKY_DAY_END_EVENT),

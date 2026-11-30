@@ -4,9 +4,9 @@
 
 - Decompilation of Pokémon Mystery Dungeon: Red Rescue Team (GBA), plus a ROM hack.
 - Default build (`MODERN=1`) is the **modern hack build** → `pmd_red.gba`.
-- This branch: the modern build plays the **Explorers of Sky demake, chapters 1–5**
+- This branch: the modern build plays the **Explorers of Sky demake, chapters 1–6**
   (`STORY=sky`, default; `make STORY=vanilla` for Red's story). See
-  `documentation/Features/SkyDemake.md` (chapter 5: `SkyChapter5.md`).
+  `documentation/Features/SkyDemake.md` (chapters 5, 6: `SkyChapter5.md`, `SkyChapter6.md`).
 - `MODERN=0` is the **retail-matching** build (agbcc, pinned layout). Its gate is
   `make MODERN=0 compare`.
 - `RescueEditor/` is a separate C# tool with its own tests.

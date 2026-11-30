@@ -86,6 +86,12 @@ ROMS = {
                           f"DEBUG_BOOT_LEVEL={WATERFALL_LEVEL}"], driver=drivers.ch5cave, frames=90000,
                     what="chapter 5's expedition: EVENT_M05_03, Waterfall Cave B1F-B8F, EVENT_M05_06_09 to "
                          "the Hot Spring's save, the night, the demo's end (7, 0)"),
+    "ch6": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH6_START"], driver=drivers.ch6, frames=40000,
+                what="chapter 6 from its card: the morning, Continue, EVENT_M06_01 to free roam on B2F (7, 1), "
+                     "up to B1F: EVENT_M06_02 (Team Skull) to free roam at (7, 2)"),
+    "ch6sentry": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH6_SENTRY_START"], driver=drivers.ch6sentry, frames=60000,
+                      what="chapter 6's last days: EVENT_M06_04 (sentry duty), the morning at (7, 5), "
+                           "EVENT_M06_05 (Team Skull joins) to free roam at (7, 6)"),
     "ch2": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH2_START", f"DEBUG_BOOT_SEED={CH2_SEED}"], driver=drivers.ch2,
                 frames=66000, what="chapter 2 from its card to Drenched Bluff, fainting, the faint path back; Continue from both saves"),
     "ch3": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.ch3, frames=48000,

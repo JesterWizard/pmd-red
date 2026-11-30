@@ -462,12 +462,74 @@ def ch5(run):
     yield from d.idle(60)
 
 
+def ch6(run):
+    """Chapter 6 from its start (DEBUG_BOOT_EVENT=SKY_CH6_START, scenario (7, 0)):
+    the card, the morning and its save; reset and Continue (the crew room); out
+    of the crew room: EVENT_M06_01 (m06a0101) to free roam on B2F at (7, 1); up
+    the B2F ladder: EVENT_M06_02 (m06a0201, the Beach Cave pit, Team Skull) to
+    free roam on B1F at (7, 2). Posts "ch6_first_map", "ch6_morning_free",
+    "ch6_morning_continued", "ch6_address_start", "ch6_b2f_free",
+    "ch6_b1f_start", "ch6_b1f_free"."""
+    d = D(run)
+    game = run.game
+    not_free = lambda f: not game.ground_free(f)  # noqa: E731
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    d.post("ch6_first_map")
+    yield from ch3_story(d, lambda f: False, free_frames=30)
+    d.post("ch6_morning_free", game.map_name(d.f))
+    yield from d.idle(30)
+    yield from d.reset_and_continue("ch6_morning_continued", lambda f: game.ground_free(f))
+    yield from d.idle(20)
+    yield from ch3_walk(d, "LEFT", 400, not_free)
+    d.post("ch6_address_start")
+    yield from ch3_story(d, lambda f: game.scenario(f) == (7, 1) and game.ground_free(f),
+                         free_frames=None, limit=20000)
+    d.post("ch6_b2f_free", (game.scenario(d.f), game.map_name(d.f)))
+    yield from ch3_settle(d)
+    # to the ladder up to B1F (as the peak run's way to the boards): the trigger
+    # in front of it starts EVENT_M06_02
+    yield from ch3_goto(d, 60, None)
+    yield from ch3_goto(d, None, 31.5)
+    yield from ch3_goto(d, 40.5, None)
+    yield from ch3_walk(d, "UP", 600, not_free)
+    d.post("ch6_b1f_start", game.map_name(d.f))
+    yield from ch3_story(d, lambda f: game.scenario(f) == (7, 2) and game.ground_free(f),
+                         free_frames=None, limit=30000)
+    d.post("ch6_b1f_free", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
+def ch6sentry(run):
+    """Chapter 6's last days (DEBUG_BOOT_EVENT=SKY_CH6_SENTRY_START, scenario
+    (7, 2) after EVENT_M06_03): EVENT_M06_04 (the address, Loudred's sentry
+    duty, the mini-game, its results), the day's end, the morning at (7, 5) in
+    the crew room; out of it: EVENT_M06_05 (Team Skull joins, Wigglytuff) to
+    free roam at (7, 6). Posts "ch6s_first_map", "ch6s_morning_free",
+    "ch6_skull_start", "ch6_skull_free"."""
+    d = D(run)
+    game = run.game
+    not_free = lambda f: not game.ground_free(f)  # noqa: E731
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    d.post("ch6s_first_map")
+    yield from ch3_story(d, lambda f: game.scenario(f) == (7, 5) and game.ground_free(f),
+                         free_frames=None, limit=40000)
+    d.post("ch6s_morning_free", (game.scenario(d.f), game.map_name(d.f)))
+    yield from ch3_settle(d)
+    yield from ch3_walk(d, "LEFT", 400, not_free)
+    d.post("ch6_skull_start")
+    yield from ch3_story(d, lambda f: game.scenario(f) == (7, 6) and game.ground_free(f),
+                         free_frames=None, limit=30000)
+    d.post("ch6_skull_free", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
 def ch5cave(run):
     """Chapter 5's expedition (DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_ENTER_EVENT,
     the crossroads' "Waterfall Cave"): EVENT_M05_03's scenes into the dungeon,
     B1F-B8F (events as `_walk_run`), EVENT_M05_06_09 to the Hot Spring's save
-    (A: save), the night, Wigglytuff (7, 0), the demo's end. Posts
-    "ch5_cave_start", "ch5_left_cave", "ch5_saved", "ch5_demo_end"."""
+    (A: save), the night, Wigglytuff (7, 0), chapter 6's morning (its crew
+    room map). Posts "ch5_cave_start", "ch5_left_cave", "ch5_saved",
+    "ch5_next_chapter"."""
     d = D(run)
     game = run.game
     yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
@@ -476,8 +538,8 @@ def ch5cave(run):
     d.post("ch5_left_cave")
     yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING and "adventure has been saved" in f.text)
     d.post("ch5_saved")
-    yield from d.mash_until(lambda f: "demo ends here" in f.text)
-    d.post("ch5_demo_end", game.scenario(d.f))
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_GUILD_CREW_ROOM_CH6")
+    d.post("ch5_next_chapter", (game.scenario(d.f), game.map_name(d.f)))
     yield from d.idle(60)
 
 

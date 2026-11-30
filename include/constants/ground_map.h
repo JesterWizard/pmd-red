@@ -316,6 +316,13 @@ enum GroundMapID
     MAP_SKY_TREASURE_TOWN_SQUARE_CH5,
     MAP_SKY_TREASURE_TOWN_WEST_CH5,
     MAP_SKY_MAROWAK_DOJO,  /* EoS T01P03A: Marowak Dojo, the hall */
+    /* chapter 6 (documentation/Features/SkyChapter6.md): earlier maps under
+     * map ids of their own that run gs185 */
+    MAP_SKY_GUILD_B1F_CH6,
+    MAP_SKY_GUILD_B2F_CH6,
+    MAP_SKY_GUILD_CREW_ROOM_CH6,
+    MAP_SKY_BEACH_CAVE_PIT_CH6,
+    MAP_SKY_GUILD_CROSS_SECTION_CH6,
 #endif
     MAP_COUNT,
 };

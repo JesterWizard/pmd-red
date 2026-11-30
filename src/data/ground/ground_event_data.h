@@ -1428,7 +1428,21 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_FIRST[] = { /* 0x8122eb8
   LABEL(30),
     EXECUTE_MAP_VAR(GROUND_ENTER),
   LABEL(5), /* = 0x05 */
-    /* (7, 0): EoS's chapter 6, the demo's end */
+    /* Explorers of Sky chapter 6 (src/data/ground/sky/sky_ch6_events.h): (7, 0),
+     * chapter 5's night, is EoS's EVENT_HA_KI (chapter 6's card, the morning)
+     * unless that morning was saved; any other (7, x) is a map of the free
+     * roam. */
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 7, 0, /* to label */ 32),
+    EXECUTE_MAP_VAR(GROUND_ENTER),
+  LABEL(32),
+    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, /* to label */ 33),
+    JUMP_SCRIPT(SKY_CH6_MORNING_EVENT),
+  LABEL(33),
+    EXECUTE_MAP_VAR(GROUND_ENTER),
+  LABEL(6), /* = 0x06 */
+  LABEL(7), /* = 0x07 */
+  LABEL(8), /* = 0x08 */
+    /* (8, 0) and on: EoS's chapter 7, the demo's end */
     JUMP_SCRIPT(SKY_DEMO_END_EVENT),
 #else
 #line 1384
@@ -1966,6 +1980,7 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L002[] = { /* 0x8125270
 #include "sky/sky_ch3_events.h"
 #include "sky/sky_ch4_events.h"
 #include "sky/sky_ch5_events.h"
+#include "sky/sky_ch6_events.h"
 
 static const struct ScriptCommand s_script_EVENT_M01E01A_L003[] = {
     DEBUGINFO_O(1881),
@@ -5770,6 +5785,13 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E05B_L000] =           { EVENT_M01E05B_L000,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L000"),           s_script_SKY_CH5_NIGHT                },
     [EVENT_M01E05B_L001] =           { EVENT_M01E05B_L001,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L001"),           s_script_SKY_BOARDS_DEBUG             },
     [EVENT_M01E05B_L002] =           { EVENT_M01E05B_L002,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L002"),           s_script_SKY_DOJO_DEBUG               },
+    [EVENT_M01E05B_L003] =           { EVENT_M01E05B_L003,           SCRIPT_TYPE_12, _("EVENT_M01E05B_L003"),           s_script_EVENT_M01E05B_L003           },
+    /* Explorers of Sky chapter 6 (include/sky_story.h, src/data/ground/sky/sky_ch6_events.h) */
+    [EVENT_M01E05B_L004] =           { EVENT_M01E05B_L004,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L004"),           s_script_SKY_CH6_MORNING              },
+    [EVENT_M01E05B_L005] =           { EVENT_M01E05B_L005,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L005"),           s_script_SKY_CH6_ADDRESS              },
+    [EVENT_M01E06A_L001] =           { EVENT_M01E06A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E06A_L001"),           s_script_SKY_CH6_B1F                  },
+    [EVENT_M01E06A_L002] =           { EVENT_M01E06A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E06A_L002"),           s_script_SKY_CH6_START                },
+    [EVENT_M01E06A_L003] =           { EVENT_M01E06A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E06A_L003"),           s_script_SKY_CH6_SENTRY_START         },
 #else
 #line 5461
     [EVENT_M01E05A_L000] =           { EVENT_M01E05A_L000,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L000"),           s_script_EVENT_M01E05A_L000           },
@@ -5783,7 +5805,6 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E05B_L001] =           { EVENT_M01E05B_L001,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L001"),           s_script_EVENT_M01E05B_L001           },
 #line 5470
     [EVENT_M01E05B_L002] =           { EVENT_M01E05B_L002,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L002"),           s_script_EVENT_M01E05B_L002           },
-#endif
 #line 5471
     [EVENT_M01E05B_L003] =           { EVENT_M01E05B_L003,           SCRIPT_TYPE_12, _("EVENT_M01E05B_L003"),           s_script_EVENT_M01E05B_L003           },
     [EVENT_M01E05B_L004] =           { EVENT_M01E05B_L004,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L004"),           s_script_EVENT_M01E05B_L004           },
@@ -5791,6 +5812,8 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E06A_L001] =           { EVENT_M01E06A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E06A_L001"),           s_script_EVENT_M01E06A_L001           },
     [EVENT_M01E06A_L002] =           { EVENT_M01E06A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E06A_L002"),           s_script_EVENT_M01E06A_L002           },
     [EVENT_M01E06A_L003] =           { EVENT_M01E06A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E06A_L003"),           s_script_EVENT_M01E06A_L003           },
+#endif
+#line 5477
     [EVENT_M01E07A_L001] =           { EVENT_M01E07A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L001"),           s_script_EVENT_M01E07A_L001           },
     [EVENT_M01E07A_L002] =           { EVENT_M01E07A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L002"),           s_script_EVENT_M01E07A_L002           },
     [EVENT_M01E07A_L003] =           { EVENT_M01E07A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L003"),           s_script_EVENT_M01E07A_L003           },

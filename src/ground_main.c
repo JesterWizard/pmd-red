@@ -213,7 +213,7 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                 break;
 #if defined(SKY_STORY) && !defined(DEBUG_BOOT_MAP)
             case STARTMODE_CONTINUE_GAME:
-                /* The demo ends where EoS's chapter 6 starts: a finished save
+                /* The demo ends where EoS's chapter 7 starts: a finished save
                  * (SKY_DEMO_FLAG_DONE) goes back to the demo-end message. A
                  * save made at chapter 3's old demo end ($SCENARIO_MAIN_BIT_FLAG[10]
                  * at (4, 7)) goes on with the next morning. Other saves go on
@@ -223,11 +223,15 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                  * src/data/ground/sky/sky_ch3_events.h, sky_ch4_events.h). */
                 if (!ScriptVarScenarioBefore(SCENARIO_MAIN, 4, 0)) {
                     if (GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE)) {
-                        /* An older demo ended at (6, 0): its save goes on with
-                         * chapter 5's morning now. */
+                        /* An older demo ended at (6, 0) or (7, 0): its save goes
+                         * on with chapter 5's or chapter 6's morning now. */
                         if (ScriptVarScenarioBefore(SCENARIO_MAIN, 7, 0)) {
                             SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
                             scriptID = SKY_CH5_MORNING_EVENT;
+                        }
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 8, 0)) {
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_CH6_MORNING_EVENT;
                         }
                         else
                             scriptID = SKY_DEMO_END_EVENT;
@@ -427,6 +431,7 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
             SkyFlood_Draw();      /* before the actors' effects: the bathers' water over the flood (never both) */
             SkyWorldMap_Draw();
             SkyConfetti_Draw();
+            SkyGas_Draw();
             SkyActorEffect_Draw();
             SkyDebugScene_Poll();
             SkyBubbles_Draw();

@@ -4394,6 +4394,12 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
         case 0x82:
             SkyConfetti_Burst((s16)r2, (s32)r3);
             return 0;
+        case 0x83:
+            SkyGas_Start((s16)r2, (s32)r3);
+            return 0;
+        case 0x84:
+            SkyGas_Move((s16)r2, (s32)r3);
+            return 0;
         case 0x81: {
             PixelPos hero;
 

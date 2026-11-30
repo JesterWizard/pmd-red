@@ -130,7 +130,7 @@ static const struct ScriptCommand s_script_SKY_WATERFALL_CAVE_CLEARED[] = {
  * backdrop), m05a0705, dinner (chapter 2's c00a0501 and c00a0601 on gs180),
  * the night: the storm, the visions again (m05a0802-m05a0811, with chapter
  * 3's m03d0312 and m03d0412 in Treasure Town), Wigglytuff's fury
- * (m05a0911: (7, 0)); then EVENT_DIVIDE: EoS's chapter 6, the demo's end. */
+ * (m05a0911: (7, 0)); then EVENT_DIVIDE: EoS's chapter 6 (sky_ch6_events.h). */
 static const struct ScriptCommand s_script_SKY_CH5_NIGHT[] = {
     DEBUGINFO_O(5005),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH5_FLAG_NIGHT, 0),
@@ -153,7 +153,7 @@ static const struct ScriptCommand s_script_SKY_CH5_NIGHT[] = {
     EXECUTE_SUBSTATION(MAP_SKY_WATERFALL_CAVE_DEPTHS, 36, 0),   /* m05d0612 */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH5, 37, 0), /* m05a0811 */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_WIGGLYTUFF_NIGHT_CH5, 38, 0), /* m05a0911 (7, 0): Wigglytuff's fury */
-    JUMP_SCRIPT(SKY_DEMO_END_EVENT),                            /* EoS EVENT_DIVIDE: chapter 6 */
+    JUMP_SCRIPT(SKY_CH6_MORNING_EVENT),                         /* EoS EVENT_DIVIDE: chapter 6 (sky_ch6_events.h) */
 };
 
 /* EoS EVENT_M05_04 (fainted in Waterfall Cave, or left it early): m05a0401,

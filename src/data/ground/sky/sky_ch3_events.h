@@ -57,6 +57,8 @@ static const struct ScriptCommand s_script_SKY_CH3_ADDRESS[] = {
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 5, 0, /* to label */ 2),
     /* chapter 5's first morning (6, 0): EoS EVENT_M05_01_02 (sky_ch5_events.h) */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 6, 0, /* to label */ 5),
+    /* chapter 6's mornings (7, x): EoS EVENT_M06_01, _03, _04, _05 (sky_ch6_events.h) */
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 6, 6, /* to label */ 6),
     SET_PLACE_MODE(1),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_ADDRESS, 0),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, 0),
@@ -74,6 +76,8 @@ static const struct ScriptCommand s_script_SKY_CH3_ADDRESS[] = {
     JUMP_SCRIPT(SKY_CH4_SENTRY_EVENT),
   LABEL(5),
     JUMP_SCRIPT(SKY_CH5_BRIEFING_EVENT),
+  LABEL(6),
+    JUMP_SCRIPT(SKY_CH6_ADDRESS_EVENT),
   LABEL(3),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH4_FLAG_ASSIGNMENT, 0),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH4, 13, 0),         /* c00a1501: "Let me give you your assignment for today..." */

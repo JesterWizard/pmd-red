@@ -214,7 +214,7 @@ C_SRCS_IN := $(wildcard $(C_SUBDIR)/*.c $(C_SUBDIR)/*/*.c $(C_SUBDIR)/*/*/*.c)
 C_SOURCES := $(foreach src,$(C_SRCS_IN),$(if $(findstring .inc.c,$(src)),,$(src)))
 # Sky-only C files added after the vanilla ROM was pinned: even an empty object
 # moves the vanilla link, so the other builds leave them out.
-SKY_ONLY_C_SOURCES := $(C_SUBDIR)/sky_storm.c $(C_SUBDIR)/sky_flood.c $(C_SUBDIR)/sky_world_map.c $(C_SUBDIR)/sky_confetti.c $(C_SUBDIR)/sky_debug_scene.c $(C_SUBDIR)/sky_scream.c $(C_SUBDIR)/sky_actor_effect.c $(C_SUBDIR)/sky_dungeon_talk.c $(C_SUBDIR)/sky_opening.c $(C_SUBDIR)/sky_boss_wipe.c \
+SKY_ONLY_C_SOURCES := $(C_SUBDIR)/sky_storm.c $(C_SUBDIR)/sky_flood.c $(C_SUBDIR)/sky_world_map.c $(C_SUBDIR)/sky_confetti.c $(C_SUBDIR)/sky_gas.c $(C_SUBDIR)/sky_debug_scene.c $(C_SUBDIR)/sky_scream.c $(C_SUBDIR)/sky_actor_effect.c $(C_SUBDIR)/sky_dungeon_talk.c $(C_SUBDIR)/sky_opening.c $(C_SUBDIR)/sky_boss_wipe.c \
 	$(C_SUBDIR)/dungeon_cutscene_mt_bristle.c $(C_SUBDIR)/sky_sentry_duty.c
 ifneq ($(GROUND_STORY_DIR),sky)
   C_SOURCES := $(filter-out $(SKY_ONLY_C_SOURCES),$(C_SOURCES))
@@ -244,10 +244,10 @@ SONG_SRCS := $(wildcard sound/songs/*.s)
 # The EoS jingles (sky_me_*), sound effects (sky_se_*) and the songs added after Red's ids
 # (seq_069: EoS Storm, seq_070: EoS Ocean1, seq_071: EoS Fire Crackling, seq_072: EoS Eating, seq_073: EoS Storm (Inside),
 # seq_074: EoS Earthquake1, seq_075-078: EoS the sentry-duty results, seq_079-081: chapter 5's That Shape, Rain2,
-# Stormy Ocean1) are sky-only; leaving their (empty) objects out of the other links keeps
+# Stormy Ocean1, seq_082-083: chapter 6's Earthquake2, Earthquake3) are sky-only; leaving their (empty) objects out of the other links keeps
 # those builds byte-identical (a new object reorders the linker's long-call stubs).
 ifneq ($(GROUND_STORY_DIR),sky)
-  SONG_SRCS := $(filter-out sound/songs/sky_me_%.s sound/songs/sky_se_%.s sound/songs/seq_069.s sound/songs/seq_070.s sound/songs/seq_071.s sound/songs/seq_072.s sound/songs/seq_073.s sound/songs/seq_074.s sound/songs/seq_075.s sound/songs/seq_076.s sound/songs/seq_077.s sound/songs/seq_078.s sound/songs/seq_079.s sound/songs/seq_080.s sound/songs/seq_081.s,$(SONG_SRCS))
+  SONG_SRCS := $(filter-out sound/songs/sky_me_%.s sound/songs/sky_se_%.s sound/songs/seq_069.s sound/songs/seq_070.s sound/songs/seq_071.s sound/songs/seq_072.s sound/songs/seq_073.s sound/songs/seq_074.s sound/songs/seq_075.s sound/songs/seq_076.s sound/songs/seq_077.s sound/songs/seq_078.s sound/songs/seq_079.s sound/songs/seq_080.s sound/songs/seq_081.s sound/songs/seq_082.s sound/songs/seq_083.s,$(SONG_SRCS))
 endif
 # The sky build's song table plays EoS SEs for most of Red's SE ids
 # (sound/sky_red_se_table.inc); the Red SE sequences it no longer names are

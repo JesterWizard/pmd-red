@@ -5,7 +5,7 @@ Chatot shows the waterfall on the map, the hero's vision there (the
 dimensional scream: a Pokémon pushing through the falls), the cave behind
 the waterfall, its depths, the Hot Spring it leads to, "That shape...", and
 Wigglytuff's fury that night. Chapter 5 is scenario (6, x); EoS's chapter 6
-starts at (7, 0), where the demo now ends.
+starts at (7, 0) (SkyChapter6.md).
 
 Same pipeline as chapters 3 and 4 (SkyChapter3.md, SkyChapter4.md). Read
 from the ROM: `tools/event_editor/chapter_status.py baserom.nds --chapter 5`
@@ -124,7 +124,7 @@ and _06_09.
    | `SKY_CH5_BRIEFING_EVENT` | EVENT_M05_01_02 | leaving the crew room at (6, 0) (`SKY_CH3_ADDRESS`): m05a0101-0104, the world map (m05a0202) and m05a0203 until (6, 2); free roam on B2F |
    | `SKY_WATERFALL_CAVE_ENTER_EVENT` | ENTER_SCENARIO_DUNGEON: EVENT_M05_03 / _05 | the crossroads' "Waterfall Cave" from (6, 2): the first time (6, 4), m05a0301, the scream (chapter 3's gs181 groups 32 / 34), the vision, m05a0302-0304, into the dungeon at (6, 5); after that m05a0501 / 0502 |
    | `SKY_WATERFALL_CAVE_CLEARED_EVENT` | EVENT_M05_06_09 (first half) | the depths (6, 6), the vision, the geyser, the Hot Spring, the world map, m05a0606's save |
-   | `SKY_CH5_NIGHT_EVENT` | EVENT_M05_06_09 (after the save) | the report, "That shape...", dinner, the night (with chapter 3's m03d0312 / m03d0412), Wigglytuff (7, 0); the demo's end |
+   | `SKY_CH5_NIGHT_EVENT` | EVENT_M05_06_09 (after the save) | the report, "That shape...", dinner, the night (with chapter 3's m03d0312 / m03d0412), Wigglytuff (7, 0); chapter 6's morning (SkyChapter6.md) |
    | `SKY_WATERFALL_CAVE_FAINTED_EVENT` | EVENT_M05_04 | m05a0401, then the day's end |
 
    Continue: a save at the Hot Spring (`SKY_CH5_FLAG_NIGHT`, EoS's bit 8)
@@ -270,7 +270,7 @@ it was in EoS instead of jumping to a map entry.
 `waterfall` walks the dungeon (tiles, floor properties, spawns, music, the
 cleared result); `ch5` plays the card, the morning, Continue and the briefing
 to (6, 2); `ch5cave` plays EVENT_M05_03, the dungeon, EVENT_M05_06_09 with the
-save, the night and the demo's end at (7, 0), checking each scene's map in
+save, the night and chapter 6's morning at (7, 0) (SkyChapter6.md), checking each scene's map in
 EoS's order, the world map's marks, the flood and the bathers (their OBJs in
 OAM); `dojo` plays the Dojo's first visit to the hall's free roam; `boards`
 takes a job from each board (look at it with the snaps below).
