@@ -179,3 +179,40 @@ if os.environ.get("SKY_CH5_SNAPS"):
 
     for _rom in os.environ.get("SKY_SNAP_ROMS", "ch5,ch5cave").split(","):
         check(_rom, "snaps: a frame into each new map", name=f"{_rom}_snaps")(_snaps)
+
+
+# Debugging (not a regression check): SKY_EMOTE_SNAPS=rom1,rom2 ... -k emote
+# writes every 4th frame showing an emote (Red's emotion effects: OBJ tiles
+# 0x260-0x2FF) to build/sky_tests/shots/.
+if os.environ.get("SKY_EMOTE_SNAPS"):
+    def _emote_snaps(t):
+        n = 0
+        while True:
+            f = yield
+            if f is None:
+                return f"{n} frames"
+            if f.n % 4:
+                continue
+            import struct
+            d = f.read(0x07000000, 1024)
+            for i in range(128):
+                a0, a1, a2 = struct.unpack_from("<HHH", d, i * 8)
+                if (a0 & 0xFF) == 160 or (a0 >> 8) & 3 == 2 or not 0x260 <= (a2 & 0x3FF) < 0x300:
+                    continue
+                name = t.game.map_name(f) if t.game.map_id(f) is not None else "none"
+                if "SENTRY" in name or "KIT" in name:
+                    break
+                x, y = a1 & 0x1FF, a0 & 0xFF
+                x = x - 512 if x > 255 else x
+                y = y - 256 if y > 159 else y
+                box = (max(0, x - 24), max(0, y - 16), min(240, x + 40), min(160, y + 48))
+                if box[2] <= box[0] or box[3] <= box[1]:
+                    continue
+                os.makedirs(os.path.join(str(ROOT), "build/sky_tests/shots"), exist_ok=True)
+                Image.fromarray(f.fb).crop(box).resize(((box[2] - box[0]) * 4, (box[3] - box[1]) * 4), Image.NEAREST).save(
+                    os.path.join(str(ROOT), "build/sky_tests/shots", f"{t.run.name}_emotecrop_{name}_f{f.n}.png"))
+                n += 1
+                break
+
+    for _rom in os.environ["SKY_EMOTE_SNAPS"].split(","):
+        check(_rom, "emote snaps", name=f"{_rom}_emote")(_emote_snaps)

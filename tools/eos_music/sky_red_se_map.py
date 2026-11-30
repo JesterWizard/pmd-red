@@ -135,6 +135,8 @@ SE_MAP = {
     561: (0x1A04, "SE_NUM_EVENT_MAIN05_SPLASH: the team lands in the Hot Spring (EoS m05a0602 se_Play(6660))"),
     562: (0x1A0B, "SE_NUM_EVENT_MAIN08_MAP_01: a mark on the map (EoS m05a0104, m05a0202, m05a0203, m05a0603, m05a0604 se_Play(6667))"),
     563: (0x1A13, "SE_NUM_EVENT_MAIN05_TOBIKOMU: a dash into the waterfall (EoS m05a0303, m05a0501 se_Play(6675))"),
+    564: (0x2310, "SE_NUM_EVENT_MINIGAME_OK: sentry duty, a right answer (overlay 14 refers to 0x2310: the [se_play:0] of 'Yep! Looks like you're right!')"),
+    565: (0x2311, "SE_NUM_EVENT_MINIGAME_NG: sentry duty, a wrong answer / out of time / the right answer shown (overlay 14 refers to 0x2311 twice)"),
     600: (0x101C, "SE_NUM_EFF_NIGHTMARE: effect animation #1 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     601: (0x0705, "SE_NUM_EFF_DIVE: effect animation #2 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     602: (0x0704, "SE_NUM_EFF_DIG: effect animation #3 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),

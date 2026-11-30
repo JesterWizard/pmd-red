@@ -265,8 +265,8 @@ song sky_se_1a03,  5,  5    @ 560: SE_NUM_EVENT_MAIN05_FLY
 song sky_se_1a04,  5,  5    @ 561: SE_NUM_EVENT_MAIN05_SPLASH
 song sky_se_1a0b,  5,  5    @ 562: SE_NUM_EVENT_MAIN08_MAP_01
 song sky_se_1a13,  5,  5    @ 563: SE_NUM_EVENT_MAIN05_TOBIKOMU
-song empty_song,  0,  0
-song empty_song,  0,  0
+song sky_se_2310,  0,  0    @ 564: SE_NUM_EVENT_MINIGAME_OK
+song sky_se_2311,  0,  0    @ 565: SE_NUM_EVENT_MINIGAME_NG
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0

@@ -102,7 +102,9 @@ def wan_frame(w: fx.Wan, mf: int) -> Image.Image:
     x0 = min(q["x"] for q in ps); y0 = min(q["y"] for q in ps)
     x1 = max(q["x"] + q["w"] for q in ps); y1 = max(q["y"] + q["h"] for q in ps)
     img = Image.new("RGBA", (x1 - x0, y1 - y0), (0, 0, 0, 0))
-    for q in ps:
+    # the DS draws a frame's first piece in front (the lowest OAM index): paint
+    # them last to first (the check's and the cross's black shadow is a later piece)
+    for q in reversed(ps):
         pix = w.piece_pixels(q)
         tw = q["w"] // 8
         for i, v in enumerate(pix):
@@ -229,15 +231,17 @@ def const_for(name: str, consts: dict) -> str:
 
 def c_text(s: str, speaker: str | None = None) -> str:
     """EoS text -> a C string for the GBA font (\\n kept; tags mapped)."""
+    s = re.sub(r"\[CS:V\](.*?)\[CR\]", r"{COLOR CYAN}\1{RESET}", s)   # EoS's [CS:V]: cyan
     s = re.sub(r"\[CS:[A-Z]\](.*?)\[CR\]", r"{COLOR YELLOW_N}\1{RESET}", s)
     s = re.sub(r"\[(?:W|se_play|K|C|P):?[^\]]*\]", "", s)
     s = s.replace("[partner]", "{NAME_1}").replace("[hero]", "{NAME_0}").replace("[kind:]", "%s")
     s = s.replace("[kind:0]", "%s")
+    s = s.replace("%s", "{COLOR GREEN}%s{RESET}")   # EoS shows the visitor's species in green
     s = s.strip(" \n")
     # the GBA's one screen: EoS's "on the top screen"
     s = s.replace(" on the top\nscreen, OK?", ", OK?").replace(" on the top screen", "")
     if speaker:
-        s = "{COLOR YELLOW_N}" + speaker + "{RESET}: " + s
+        s = "{COLOR CYAN}" + speaker + "{RESET}: " + s   # EoS: an NPC speaker's name in cyan
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
 
 
@@ -419,21 +423,15 @@ FIXED = {
     "sFootprintIs": (1771, "hero"),
     "sComeIn": (1772, "Loudred"),
     "sRight": (1775, "Loudred"),
+    "sLooksWrong": (1776, "Loudred"),
     "sCorrectIs": (1777, "Loudred"),
     "sKeepWaiting": (1778, "Diglett"),
     "sThatllDo": (1779, "Loudred"),
 }
 
 
-# Lines broken differently from EoS so they fit the GBA's box whatever the
-# nickname: the hero's name (up to 10 letters, any of them wide) shares a line
-# only with fixed text, never with a visitor's name.
-REFLOW = {
-    "sFootprintIs": {
-        '"{COLOR YELLOW_N}{NAME_0}{RESET}: The footprint is %s\'s!\\nThe footprint is %s\'s!"':
-        '"{COLOR YELLOW_N}{NAME_0}{RESET}: The footprint is\\n%s\'s! The footprint is %s\'s!"',
-    },
-}
+# EoS's own line breaks are kept: src/sky_sentry_duty.c wraps a line that
+# is too wide for the GBA's box (BoxText).
 
 
 def write_header(rows, st, ui_offs):
@@ -447,11 +445,11 @@ def write_header(rows, st, ui_offs):
         pages = st[sid].split("[C]")
         if who in ("partner", "hero"):
             # EoS: the speaker's name, then the line
-            texts = ['"{COLOR YELLOW_N}{NAME_%d}{RESET}: ' % (1 if who == "partner" else 0) + c_text(pg)[1:]
+            # {NAME_n} has its own colour (a {COLOR} around it would leave the line in it)
+            texts = ['"{NAME_%d}: ' % (1 if who == "partner" else 0) + c_text(pg)[1:]
                      for pg in pages]
         else:
             texts = [c_text(pg, who) for pg in pages]
-        texts = [REFLOW.get(cname, {}).get(t, t) for t in texts]
         L.append(f"static const u8 *const {cname}[] = {{ " + ", ".join(f"_({t})" for t in texts) + ", NULL };")
     L.append("")
     L.append("static const struct SentryVisitor sSentryVisitors[SENTRY_VISITORS] = {")

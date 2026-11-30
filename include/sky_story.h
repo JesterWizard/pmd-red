@@ -295,6 +295,9 @@ extern u8 gSkyBossExp;
 #define SE_SKY_SPLASH                       561 /* SE_NUM_EVENT_MAIN05_SPLASH (0x1A04) */
 #define SE_SKY_MAP_MARK                     562 /* SE_NUM_EVENT_MAIN08_MAP_01 (0x1A0B) */
 #define SE_SKY_WATERFALL_DASH               563 /* SE_NUM_EVENT_MAIN05_TOBIKOMU (0x1A13) */
+/* sentry duty (src/sky_sentry_duty.c): EoS's [se_play:0] in its lines */
+#define SE_SKY_MINIGAME_OK                  564 /* SE_NUM_EVENT_MINIGAME_OK (0x2310): a right answer */
+#define SE_SKY_MINIGAME_NG                  565 /* SE_NUM_EVENT_MINIGAME_NG (0x2311): a wrong one */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
@@ -447,6 +450,9 @@ void SkyFlood_Draw(void);
 void SkyWorldMap_Mark(s32 what, s32 x, s32 y);
 void SkyWorldMap_Stop(void);
 void SkyWorldMap_Draw(void);
+/* src/sky_confetti.c: EoS EFFECT_CONFETTI, a burst at a map pixel (SKY_CONFETTI) */
+void SkyConfetti_Burst(s32 x, s32 y);
+void SkyConfetti_Draw(void);
 /* SKY_TEAM_POS (src/ground_lives.c): 1 keeps the hero's and the partner's
  * places and facings, 2 puts them back (and returns the hero's in heroOut). */
 struct PixelPos;

@@ -106,3 +106,29 @@ def sentry_game(t):
             expect(top_round == 5, f"rounds reached {top_round + 1} of 6")
             return "the panels shown, six rounds, then the results"
     fail("the results scene never came")
+
+
+@check("perfect", "Every answer right: the results scene (c00a1701) is the perfect one ('The reward will be "
+                  "special') and EoS's confetti falls (src/sky_confetti.c: OBJ tiles 0x388-0x38D, palette 14)")
+def sentry_perfect(t):
+    import struct
+    said = confetti = None
+    while True:
+        f = yield
+        if f is None:
+            break
+        if said is None and ("completely perfect" in f.text or "will be special" in f.text):
+            said = f.n
+        if confetti is None and f.n % 4 == 0:
+            d = f.read(0x07000000, 1024)
+            n = 0
+            for i in range(128):
+                a0, _a1, a2 = struct.unpack_from("<HHH", d, i * 8)
+                if (a0 & 0xFF) != 160 and 0x388 <= (a2 & 0x3FF) < 0x38E and a2 >> 12 == 14:
+                    n += 1
+            if n >= 8:
+                confetti = (f.n, n)
+                t.snap(f, "confetti")
+        if said is not None and confetti is not None:
+            return f"the perfect result at {said}; {confetti[1]} pieces of confetti at {confetti[0]}"
+    fail("no perfect result" if said is None else "no confetti in the perfect result")

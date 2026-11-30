@@ -4391,6 +4391,9 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
         case 0x80:
             SkyWorldMap_Mark((s16)r2, (s32)r3 & 0xFFFF, ((s32)r3 >> 16) & 0xFFFF);
             return 0;
+        case 0x82:
+            SkyConfetti_Burst((s16)r2, (s32)r3);
+            return 0;
         case 0x81: {
             PixelPos hero;
 

@@ -39,6 +39,8 @@
 #include "cpu.h"
 #include "constants/input.h"
 #include "fullscreen_art.h"
+#include "memory.h"
+#include "graphics_memory.h"
 #include "input.h"
 #include "music_util.h"
 #include "palette_fade_util.h"
@@ -264,25 +266,103 @@ static void Frames(s32 n)
         Frame();
 }
 
-static void BoxText(const u8 *str)
+/* EoS's lines are broken for its 256 px screen: a line wider than the GBA's
+ * box breaks at its last space that fits (the words after go on the next
+ * line). */
+#define BOX_TEXT_X 6
+#define BOX_TEXT_WIDTH (240 - 2 * BOX_TEXT_X)
+#define BOX_LINES 2
+
+static EWRAM_DATA u8 sWrapped[400] = {0};
+
+static const u8 *WrapText(const u8 *src)
+{
+    s32 n = 0, lineStart = 0, lastSpace = -1;
+
+    while (*src != '\0' && n < (s32)sizeof(sWrapped) - 2) {
+        u8 c = *src++;
+
+        sWrapped[n++] = c;
+        sWrapped[n] = '\0';
+        if (c == '\n') {
+            lineStart = n;
+            lastSpace = -1;
+            continue;
+        }
+        if (GetStringLineWidth(sWrapped + lineStart) > BOX_TEXT_WIDTH && lastSpace >= lineStart) {
+            sWrapped[lastSpace] = '\n';
+            lineStart = lastSpace + 1;
+            lastSpace = -1;
+        }
+        if (c == ' ')
+            lastSpace = n - 1;
+    }
+    sWrapped[n] = '\0';
+    return sWrapped;
+}
+
+/* The start of line `line` in s (or its end). */
+static const u8 *LineAt(const u8 *s, s32 line)
+{
+    while (line > 0 && *s != '\0') {
+        if (*s++ == '\n')
+            line--;
+    }
+    return s;
+}
+
+static void BoxTextRaw(const u8 *str)
 {
     CallPrepareTextbox_8008C54(WIN_BOX);
     sub_80073B8(WIN_BOX);
     if (str != NULL)
-        PrintFormattedStringOnWindow(6, 4, str, WIN_BOX, 0);
+        PrintFormattedStringOnWindow(BOX_TEXT_X, 4, str, WIN_BOX, 0);
     sub_80073E0(WIN_BOX);
 }
 
-/* A line in the message box: `wait` frames (A skips after 20), or until A. */
+/* The box shows two lines: the first two of str, wrapped. */
+static void BoxText(const u8 *str)
+{
+    u8 two[400];
+    const u8 *w, *end;
+    s32 k;
+
+    if (str == NULL) {
+        BoxTextRaw(NULL);
+        return;
+    }
+    w = WrapText(str);
+    end = LineAt(w, BOX_LINES);
+    for (k = 0; w + k < end && k < (s32)sizeof(two) - 1; k++)
+        two[k] = w[k];
+    if (k > 0 && two[k - 1] == '\n')
+        k--;
+    two[k] = '\0';
+    BoxTextRaw(two);
+}
+
+/* A line in the message box: `wait` frames (A skips after 20), or until A.
+ * A line wrapped to more than two shows them two at a time. */
 static void SayOne(const u8 *str, s32 wait)
 {
-    s32 f;
+    u8 rest[400];
+    s32 f, k;
+    const u8 *more;
 
-    BoxText(str);
-    for (f = 0; wait == 0 || f < wait; f++) {
-        Frame();
-        if (f >= 20 && (gRealInputs.pressed & A_BUTTON))
+    for (;;) {
+        BoxText(str);
+        more = LineAt(sWrapped, BOX_LINES);
+        for (f = 0; wait == 0 || f < wait; f++) {
+            Frame();
+            if (f >= 20 && (gRealInputs.pressed & A_BUTTON))
+                break;
+        }
+        if (*more == '\0')
             break;
+        for (k = 0; more[k] != '\0' && k < (s32)sizeof(rest) - 1; k++)
+            rest[k] = more[k];
+        rest[k] = '\0';
+        str = rest;
     }
 }
 
@@ -484,6 +564,7 @@ static void PlayRound(void)
                 Say(sComeIn, 30);
                 s->mark = 1;
                 s->markPanel = pick;
+                PlaySound(SE_SKY_MINIGAME_OK);   /* EoS: the check and [se_play:0] */
                 Say(sRight, 75);
                 s->score += POINTS_MAX - elapsed > 0 ? POINTS_MAX - elapsed : 0;
                 done = TRUE;
@@ -491,10 +572,12 @@ static void PlayRound(void)
             else {
                 s->mark = 2;
                 s->markPanel = pick;
+                PlaySound(SE_SKY_MINIGAME_NG);   /* EoS: the cross */
                 s->wrong[pick] = TRUE;
                 s->allRight = FALSE;
                 if (s->lives == 0) {
                     /* EoS: "Huh?! Looks wrong to me!", the right answer */
+                    Say(sLooksWrong, 50);
                     s->mark = 3;
                     s->markPanel = s->answer;
                     Format1(sCorrectIs, s->choice[s->answer]);
@@ -513,6 +596,7 @@ static void PlayRound(void)
         if (--s->timer <= 0) {
             s->timer = 0;
             s->allRight = FALSE;
+            PlaySound(SE_SKY_MINIGAME_NG);   /* EoS: "[se_play:0]Out of time!" */
             Say(sOutOfTime, 75);
             s->mark = 3;
             s->markPanel = s->answer;
@@ -528,6 +612,53 @@ static void PlayRound(void)
     s->showFaces = FALSE;
     s->timer = ROUND_FRAMES;
     Frames(20);
+}
+
+/* EoS's mini-game text is white with a black shadow (measured in melonDS):
+ * the text palette's shadow colour (BG 15, slot 8; Red's grey) is black
+ * while the game runs. */
+#define TEXT_SHADOW_SLOT (15 * 16 + 8)
+
+static void TextShadow(bool8 black)
+{
+    static const RGB_Struct sBlack = { 0, 0, 0, 0x80 };
+    const RGB_Struct *bank = sub_80063B0() == 1 ? &gFontPalette[0] : &gFontPalette[16];
+
+    SetBGPaletteBufferColorArray(TEXT_SHADOW_SLOT, black ? &sBlack : &bank[8]);
+}
+
+/* The game's sprites go over the ground's OBJ tiles 512-1023 (the emotes'
+ * among them: they showed as black squares in m04a0201) and OBJ palettes
+ * 1-3; the ground's are put back when it ends. */
+#define SAVED_TILES_START 512
+#define SAVED_TILES_SIZE ((1024 - SAVED_TILES_START) * 32)
+#define SAVED_PALS 3
+
+static EWRAM_DATA u8 *sSavedTiles = NULL;
+static EWRAM_DATA RGB_Array sSavedObjPals[SAVED_PALS * 16] = {0};
+
+static void SaveGround(void)
+{
+    s32 i;
+
+    sSavedTiles = MemoryAlloc(SAVED_TILES_SIZE, MEMALLOC_GROUP_8);
+    if (sSavedTiles != NULL)
+        CpuCopy(sSavedTiles, (void *)(OBJ_VRAM0 + SAVED_TILES_START * 32), SAVED_TILES_SIZE);
+    for (i = 0; i < SAVED_PALS * 16; i++)
+        sSavedObjPals[i] = SkyPaletteFade_GetColor(256 + 16 + i);
+}
+
+static void RestoreGround(void)
+{
+    s32 i;
+
+    if (sSavedTiles != NULL) {
+        CpuCopy((void *)(OBJ_VRAM0 + SAVED_TILES_START * 32), sSavedTiles, SAVED_TILES_SIZE);
+        MemoryFree(sSavedTiles);
+        sSavedTiles = NULL;
+    }
+    for (i = 0; i < SAVED_PALS * 16; i++)
+        sub_8003810(256 + 16 + i, sSavedObjPals[i]);
 }
 
 static void Fade(bool8 in)
@@ -564,9 +695,11 @@ s32 SkySentryDuty_Play_Async(s32 mode)
     s->mark = 0;
     s->showFoot = s->showFaces = FALSE;
 
+    SaveGround();
     LoadFullscreenArt(sBackdropGfx);
     SetFullscreenArtBrightness((const RGB_Struct *)sBackdropPal, 0);
     ShowWindows(&sSentryWindows, TRUE, TRUE);
+    TextShadow(TRUE);
     CpuCopy(OBJ_VRAM0 + TILE_UI * 32, sUi, sizeof(sUi) < 96 * 32 ? sizeof(sUi) : 96 * 32);
     SetObjPal(PAL_UI, sUiPal);
     {
@@ -585,6 +718,7 @@ s32 SkySentryDuty_Play_Async(s32 mode)
     if (s->allRight)
         s->score += PERFECT_BONUS;
     s->round = ROUNDS - 1;
+    PlaySound(SE_SKY_DIGLETT_POP);   /* EoS: "[se_play:0]Sorry to keep you waiting." */
     Say(sKeepWaiting, 0);
     Say(sThatllDo, 0);
     FadeOutBGM_(30);
@@ -600,7 +734,9 @@ s32 SkySentryDuty_Play_Async(s32 mode)
     else
         result = 0;
 
+    TextShadow(FALSE);
     UnloadFullscreenArt();
+    RestoreGround();
     SetBGOBJEnableFlags(~savedLayers & 0x1F);
     return result;
 }

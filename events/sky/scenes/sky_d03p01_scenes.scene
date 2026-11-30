@@ -1957,25 +1957,21 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     PORTRAIT place=KEEP who=CHATOT emotion=JOYOUS
     MSG_NPC who=CHATOT text=" You identified every visitor\ncorrectly! ♪"
     FANFARE_PLAY2 SE_SKY_APPLAUSE   # EoS se_Play(7944)
-    # TODO eos: SetEffect<performer 3>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=176 y=220   # EoS SetEffect<performer 3>(EFFECT_CONFETTI, 3);
     WAIT 10
-    # TODO eos: SetEffect<performer 4>(EFFECT_CONFETTI, 3);
-    # TODO eos: SetEffect<performer 5>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=164 y=252   # EoS SetEffect<performer 4>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=188 y=252   # EoS SetEffect<performer 5>(EFFECT_CONFETTI, 3);
     WAIT 10
-    # TODO eos: SetEffect<performer 6>(EFFECT_CONFETTI, 3);
-    # TODO eos: SetEffect<performer 7>(EFFECT_CONFETTI, 3);
-    # TODO eos: WaitEffect<performer 3>();
-    # TODO eos: WaitEffect<performer 4>();
-    # TODO eos: WaitEffect<performer 5>();
+    SKY_CONFETTI x=176 y=236   # EoS SetEffect<performer 6>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=176 y=268   # EoS SetEffect<performer 7>(EFFECT_CONFETTI, 3);
+    WAIT 60   # EoS WaitEffect<performer 3..5>(): the confetti's first fall
     # eos: SetPositionMark<performer 3>(Position<'m0', 21.5, 35.5>); (a performer the camera does not follow)
     # eos: SetPositionMark<performer 4>(Position<'m1', 18, 35.5>); (a performer the camera does not follow)
     # eos: SetPositionMark<performer 5>(Position<'m2', 25, 35.5>); (a performer the camera does not follow)
-    # TODO eos: SetEffect<performer 3>(EFFECT_CONFETTI, 3);
-    # TODO eos: SetEffect<performer 4>(EFFECT_CONFETTI, 3);
-    # TODO eos: SetEffect<performer 5>(EFFECT_CONFETTI, 3);
-    # TODO eos: WaitEffect<performer 3>();
-    # TODO eos: WaitEffect<performer 4>();
-    # TODO eos: WaitEffect<performer 5>();
+    SKY_CONFETTI x=172 y=284   # EoS SetEffect<performer 3>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=144 y=284   # EoS SetEffect<performer 4>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=200 y=284   # EoS SetEffect<performer 5>(EFFECT_CONFETTI, 3);
+    WAIT 60   # EoS WaitEffect<performer 3..5>(): the confetti's first fall
     # eos: WaitExecutePerformer(5); (the camera has arrived)
     # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
     # eos: SetEffect<performer 4>(EFFECT_NONE, 3); (nothing on)
@@ -2090,7 +2086,7 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g9_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=2093
+    DEBUGINFO line=2089
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2222,7 +2218,7 @@ script g9_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g9_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=2225
+    DEBUGINFO line=2221
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2370,7 +2366,7 @@ script g9_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g9_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
-    DEBUGINFO line=2373
+    DEBUGINFO line=2369
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2535,7 +2531,7 @@ script g9_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
 end
 
 script g9_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
-    DEBUGINFO line=2538
+    DEBUGINFO line=2534
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2695,7 +2691,7 @@ script g9_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
 end
 
 script g9_s0_croagunk   # EoS actor NPC_GUREGGURU, layer 0
-    DEBUGINFO line=2698
+    DEBUGINFO line=2694
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -2717,7 +2713,7 @@ end
 # ------------------------------------------------------------------------
 
 script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2720
+    DEBUGINFO line=2716
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -2814,7 +2810,7 @@ script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g10_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=2817
+    DEBUGINFO line=2813
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 84
@@ -2826,7 +2822,7 @@ script g10_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g10_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=2829
+    DEBUGINFO line=2825
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2843,7 +2839,7 @@ script g10_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g10_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
-    DEBUGINFO line=2846
+    DEBUGINFO line=2842
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2860,7 +2856,7 @@ script g10_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
 end
 
 script g10_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
-    DEBUGINFO line=2863
+    DEBUGINFO line=2859
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 74
@@ -2870,7 +2866,7 @@ script g10_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
 end
 
 script g10_s0_corphish   # EoS actor NPC_HEIGANI, layer 0
-    DEBUGINFO line=2873
+    DEBUGINFO line=2869
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 72
@@ -2880,7 +2876,7 @@ script g10_s0_corphish   # EoS actor NPC_HEIGANI, layer 0
 end
 
 script g10_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
-    DEBUGINFO line=2883
+    DEBUGINFO line=2879
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 78
@@ -2890,7 +2886,7 @@ script g10_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
 end
 
 script g10_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
-    DEBUGINFO line=2893
+    DEBUGINFO line=2889
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2901,7 +2897,7 @@ script g10_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
 end
 
 script g10_s0_diglett   # EoS actor NPC_DIGUDA, layer 0
-    DEBUGINFO line=2904
+    DEBUGINFO line=2900
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -2911,7 +2907,7 @@ script g10_s0_diglett   # EoS actor NPC_DIGUDA, layer 0
 end
 
 script g10_s0_dugtrio   # EoS actor NPC_DAGUTORIO, layer 0
-    DEBUGINFO line=2914
+    DEBUGINFO line=2910
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -2921,7 +2917,7 @@ script g10_s0_dugtrio   # EoS actor NPC_DAGUTORIO, layer 0
 end
 
 script g10_s0_croagunk   # EoS actor NPC_GUREGGURU, layer 0
-    DEBUGINFO line=2924
+    DEBUGINFO line=2920
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 76
@@ -2931,7 +2927,7 @@ script g10_s0_croagunk   # EoS actor NPC_GUREGGURU, layer 0
 end
 
 script g10_s0_sunflora   # EoS actor NPC_KIMAWARI, layer 0
-    DEBUGINFO line=2934
+    DEBUGINFO line=2930
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 70
@@ -2941,7 +2937,7 @@ script g10_s0_sunflora   # EoS actor NPC_KIMAWARI, layer 0
 end
 
 script g10_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
-    DEBUGINFO line=2944
+    DEBUGINFO line=2940
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for actor NPC_PUKURIN)
@@ -2960,7 +2956,7 @@ script g10_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
 end
 
 script g10_s0_obj0_g01p06b1   # EoS object G01P06B1_107, layer 0
-    DEBUGINFO line=2963
+    DEBUGINFO line=2959
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 80
     SELECT_ANIMATION 19
@@ -2991,7 +2987,7 @@ end
 # ------------------------------------------------------------------------
 
 script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2994
+    DEBUGINFO line=2990
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -3023,7 +3019,7 @@ script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g11_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=3026
+    DEBUGINFO line=3022
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -3032,7 +3028,7 @@ script g11_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g11_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=3035
+    DEBUGINFO line=3031
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3043,7 +3039,7 @@ script g11_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g11_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
-    DEBUGINFO line=3046
+    DEBUGINFO line=3042
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3064,7 +3060,7 @@ end
 # ------------------------------------------------------------------------
 
 script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3067
+    DEBUGINFO line=3063
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -3388,25 +3384,21 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     PORTRAIT place=KEEP who=CHATOT emotion=JOYOUS
     MSG_NPC who=CHATOT text=" You identified every visitor\ncorrectly! ♪"
     FANFARE_PLAY2 SE_SKY_APPLAUSE   # EoS se_Play(7944)
-    # TODO eos: SetEffect<performer 3>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=176 y=220   # EoS SetEffect<performer 3>(EFFECT_CONFETTI, 3);
     WAIT 10
-    # TODO eos: SetEffect<performer 4>(EFFECT_CONFETTI, 3);
-    # TODO eos: SetEffect<performer 5>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=164 y=252   # EoS SetEffect<performer 4>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=188 y=252   # EoS SetEffect<performer 5>(EFFECT_CONFETTI, 3);
     WAIT 10
-    # TODO eos: SetEffect<performer 6>(EFFECT_CONFETTI, 3);
-    # TODO eos: SetEffect<performer 7>(EFFECT_CONFETTI, 3);
-    # TODO eos: WaitEffect<performer 3>();
-    # TODO eos: WaitEffect<performer 4>();
-    # TODO eos: WaitEffect<performer 5>();
+    SKY_CONFETTI x=176 y=236   # EoS SetEffect<performer 6>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=176 y=268   # EoS SetEffect<performer 7>(EFFECT_CONFETTI, 3);
+    WAIT 60   # EoS WaitEffect<performer 3..5>(): the confetti's first fall
     # eos: SetPositionMark<performer 3>(Position<'m0', 21.5, 35.5>); (a performer the camera does not follow)
     # eos: SetPositionMark<performer 4>(Position<'m1', 18, 35.5>); (a performer the camera does not follow)
     # eos: SetPositionMark<performer 5>(Position<'m2', 25, 35.5>); (a performer the camera does not follow)
-    # TODO eos: SetEffect<performer 3>(EFFECT_CONFETTI, 3);
-    # TODO eos: SetEffect<performer 4>(EFFECT_CONFETTI, 3);
-    # TODO eos: SetEffect<performer 5>(EFFECT_CONFETTI, 3);
-    # TODO eos: WaitEffect<performer 3>();
-    # TODO eos: WaitEffect<performer 4>();
-    # TODO eos: WaitEffect<performer 5>();
+    SKY_CONFETTI x=172 y=284   # EoS SetEffect<performer 3>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=144 y=284   # EoS SetEffect<performer 4>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=200 y=284   # EoS SetEffect<performer 5>(EFFECT_CONFETTI, 3);
+    WAIT 60   # EoS WaitEffect<performer 3..5>(): the confetti's first fall
     # eos: WaitExecutePerformer(5); (the camera has arrived)
     # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
     # eos: SetEffect<performer 4>(EFFECT_NONE, 3); (nothing on)
@@ -3733,25 +3725,21 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     PORTRAIT place=KEEP who=CHATOT emotion=JOYOUS
     MSG_NPC who=CHATOT text=" Ah, yes, this is impressive!{WAIT_PRESS}\nYou've beaten the previous high score! ♪"
     FANFARE_PLAY2 SE_SKY_APPLAUSE   # EoS se_Play(7944)
-    # TODO eos: SetEffect<performer 3>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=172 y=284   # EoS SetEffect<performer 3>(EFFECT_CONFETTI, 3);
     WAIT 10
-    # TODO eos: SetEffect<performer 4>(EFFECT_CONFETTI, 3);
-    # TODO eos: SetEffect<performer 5>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=144 y=284   # EoS SetEffect<performer 4>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=200 y=284   # EoS SetEffect<performer 5>(EFFECT_CONFETTI, 3);
     WAIT 10
-    # TODO eos: SetEffect<performer 6>(EFFECT_CONFETTI, 3);
-    # TODO eos: SetEffect<performer 7>(EFFECT_CONFETTI, 3);
-    # TODO eos: WaitEffect<performer 3>();
-    # TODO eos: WaitEffect<performer 4>();
-    # TODO eos: WaitEffect<performer 5>();
+    SKY_CONFETTI x=176 y=236   # EoS SetEffect<performer 6>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=176 y=268   # EoS SetEffect<performer 7>(EFFECT_CONFETTI, 3);
+    WAIT 60   # EoS WaitEffect<performer 3..5>(): the confetti's first fall
     # eos: SetPositionMark<performer 3>(Position<'m3', 21.5, 35.5>); (a performer the camera does not follow)
     # eos: SetPositionMark<performer 4>(Position<'m4', 18, 35.5>); (a performer the camera does not follow)
     # eos: SetPositionMark<performer 5>(Position<'m5', 25, 35.5>); (a performer the camera does not follow)
-    # TODO eos: SetEffect<performer 3>(EFFECT_CONFETTI, 3);
-    # TODO eos: SetEffect<performer 4>(EFFECT_CONFETTI, 3);
-    # TODO eos: SetEffect<performer 5>(EFFECT_CONFETTI, 3);
-    # TODO eos: WaitEffect<performer 3>();
-    # TODO eos: WaitEffect<performer 4>();
-    # TODO eos: WaitEffect<performer 5>();
+    SKY_CONFETTI x=172 y=284   # EoS SetEffect<performer 3>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=144 y=284   # EoS SetEffect<performer 4>(EFFECT_CONFETTI, 3);
+    SKY_CONFETTI x=200 y=284   # EoS SetEffect<performer 5>(EFFECT_CONFETTI, 3);
+    WAIT 60   # EoS WaitEffect<performer 3..5>(): the confetti's first fall
     # eos: WaitExecutePerformer(5); (the camera has arrived)
     FANFARE_FADEOUT2 15 SE_SKY_APPLAUSE
     # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
@@ -3858,7 +3846,7 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g12_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=3861
+    DEBUGINFO line=3849
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4090,7 +4078,7 @@ script g12_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g12_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=4093
+    DEBUGINFO line=4081
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4344,7 +4332,7 @@ script g12_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g12_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
-    DEBUGINFO line=4347
+    DEBUGINFO line=4335
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4621,7 +4609,7 @@ script g12_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
 end
 
 script g12_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
-    DEBUGINFO line=4624
+    DEBUGINFO line=4612
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4862,7 +4850,7 @@ script g12_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
 end
 
 script g12_s0_croagunk   # EoS actor NPC_GUREGGURU, layer 0
-    DEBUGINFO line=4865
+    DEBUGINFO line=4853
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
@@ -4881,7 +4869,7 @@ end
 # ------------------------------------------------------------------------
 
 script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=4884
+    DEBUGINFO line=4872
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
@@ -4918,7 +4906,7 @@ script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g13_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=4921
+    DEBUGINFO line=4909
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -4930,7 +4918,7 @@ script g13_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g13_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=4933
+    DEBUGINFO line=4921
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -4942,7 +4930,7 @@ script g13_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g13_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
-    DEBUGINFO line=4945
+    DEBUGINFO line=4933
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision

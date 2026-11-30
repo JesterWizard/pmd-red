@@ -1011,6 +1011,26 @@ def debug_scenes(run):
     yield from d.idle(30)
 
 
+def sentry_perfect(run):
+    """Loudred's sentry duty (DEBUG_BOOT_EVENT=SKY_SENTRY_DUTY_EVENT) answered
+    right every round: the cursor steered to the right panel (gSkySentry's
+    answer, offset 4; cursor 5) and A; the story presses otherwise. The
+    perfect result's scene (c00a1701: the confetti, the rewards) follows."""
+    d = D(run)
+    game = run.game
+    addr = game.syms["gSkySentry"]
+    while True:
+        f = yield from d.step(0)
+        raw = f.read(addr, 8)
+        answer, cursor = raw[4], raw[5]
+        playing = f.read(addr + 13, 1)[0]   # showFoot: a round is on (A already counts)
+        if playing:
+            key = "RIGHT" if cursor < answer else "LEFT" if cursor > answer else "A"
+            yield from d.press(key, 4, 8)
+        else:
+            yield from d.step(story_keys(d.n + 1 - d.base))
+
+
 def ch4(run):
     """Chapter 4 from its start (DEBUG_BOOT_EVENT=SKY_CH4_START, scenario (5, 0)):
     the card, the morning and its save; reset and Continue (the crew room); out

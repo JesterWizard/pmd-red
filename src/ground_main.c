@@ -426,6 +426,7 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
             SkyScream_Draw();
             SkyFlood_Draw();      /* before the actors' effects: the bathers' water over the flood (never both) */
             SkyWorldMap_Draw();
+            SkyConfetti_Draw();
             SkyActorEffect_Draw();
             SkyDebugScene_Poll();
             SkyBubbles_Draw();

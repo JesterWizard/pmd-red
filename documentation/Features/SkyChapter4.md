@@ -71,6 +71,9 @@ Translator notes (`eos_import.py`, chapter 4 mode):
 - B2F's scenes call `supervision_StationCommon(99)` (G01P04A enter.sse layer
   99: Croagunk); m04a0101 also has Chatot at his post (EoS shows him; checked
   in melonDS).
+- `EFFECT_CONFETTI` (the perfect result in m04a0201 and c00a1701, at five
+  performers over the crew) is `SKY_CONFETTI x y`: a burst of paper bits
+  thrown up and fluttering down (src/sky_confetti.c).
 - `MENU_GIVE_ITEM2` gives the item like `MENU_GIVE_ITEM`. EoS's Nectar (the
   good result's reward) is Red's Wonder Gummi (both raise IQ): the text says
   Wonder Gummi.
@@ -101,15 +104,30 @@ sprite) and the message box below. The GBA draws one 240x160 screen:
   left out: no room); the yellow / blue bracket cursor at the panel's
   corners (left / right move it), the check, the cross, the red arrow over
   the face (EoS's sprites);
-- rows 128-159: a two-line message box. Every line the mini-game can show
-  (the hints of all 101 visitors, the fixed lines, and the lines naming each
-  visitor) was measured in the game: the widest ends at x 223 of 234. The
-  hero's "The footprint is X's! The footprint is X's!" breaks after "The
-  footprint is" (EoS: after the first "X's!"), so the hero's nickname never
-  shares a line with a visitor's name.
-  To measure again, build with `#define SKY_SENTRY_TEXT_TEST` at the top of
+- rows 128-159: a two-line message box. EoS's lines are broken for its
+  256 px screen: `BoxText` (src/sky_sentry_duty.c) breaks a line that is
+  wider than the GBA's box at its last space that fits, and a line wrapped
+  to more than two shows two at a time. The text is EoS's: white with a
+  black shadow (the text palette's shadow colour, Red's grey, is black
+  while the game runs), NPC speakers (Loudred, Diglett) in cyan, the team's
+  names in their own colour, the visitor's species in green, EoS's
+  `[CS:V]` ("two wrong") in cyan (measured in melonDS). Every line was
+  measured in the game with `#define SKY_SENTRY_TEXT_TEST` at the top of
   src/sky_sentry_duty.c (`DEBUG_BOOT_EVENT=SKY_SENTRY_DUTY_EVENT`): the game
   then shows every line in turn, counting them in `gSkySentryTextTest`.
+- Sounds: EoS's lines carry `[se_play:0]`; overlay 14 refers to
+  SE_NUM_EVENT_MINIGAME_OK (0x2310) and _NG (0x2311): OK with the check,
+  NG with the cross, "Out of time!" and the right answer shown
+  (`SE_SKY_MINIGAME_OK` / `_NG`, 564 / 565); Diglett's pop before "Sorry to
+  keep you waiting". On a third wrong answer Loudred says EoS's
+  "......Huh?! Looks wrong to me!" before the right answer.
+- The UI sprites come from `GROUND/s08p01a1.wan`; the DS draws a frame's
+  first piece in front, so the tool paints the pieces last to first: the
+  check is green and the cross red over their black shadow, as in EoS (an
+  earlier build painted them in list order and showed them black).
+- The game's sprites use the ground's OBJ tiles 512-1023 and OBJ palettes
+  1-3; they are saved before it and put back after it (the emotes of the
+  scene after it, m04a0201, showed as black squares).
 
 The faces are kaomado's entry `monster id - 1` (SkyTemple's portrait index);
 an earlier build read `monster id` and showed the next Pokémon's face.
@@ -192,8 +210,11 @@ order, the ending about 15 800 frames in EoS and 15 100 on the GBA.
 
 ## Tests
 
-`scripts/cloud/sky_regression.sh --rom ch4 --rom sentry`: the `ch4` ROM plays
+`scripts/cloud/sky_regression.sh --rom ch4 --rom sentry --rom perfect`: the `ch4` ROM plays
 the card, the morning, Continue, EVENT_M04_01 to the sentry post, the
 mini-game, the review and the next morning (5, 5); the `sentry` ROM the
-mini-game alone. Checks:
+mini-game alone; the `perfect` ROM answers every round right (the driver reads
+`gSkySentry`'s answer) and checks the perfect result and its confetti.
+`SKY_EMOTE_SNAPS=ch4 ... -k emote` (checks/chapter5.py, debugging) saves a
+close-up of every emote on screen. Checks:
 [`scripts/cloud/sky_regression/checks/chapter4.py`](../../scripts/cloud/sky_regression/checks/chapter4.py).

@@ -26,17 +26,18 @@
 #define SENTRY_UI_DIGIT11 90   /* 8x16 */
 #define SENTRY_VISITORS 101
 
-static const u8 *const sInstructions[] = { _("{COLOR YELLOW_N}Loudred{RESET}: Look at the footprint, OK? Then identify the Pokémon!"), _("{COLOR YELLOW_N}Loudred{RESET}: You can get only {COLOR YELLOW_N}two wrong{RESET}, OK?\n{NAME_1} will keep an eye on things!"), NULL };
-static const u8 *const sHereComes[] = { _("{COLOR YELLOW_N}Loudred{RESET}: Here comes a Pokémon! Check\nits footprint and tell me what it is!"), NULL };
-static const u8 *const sWhose[] = { _("{COLOR YELLOW_N}{NAME_1}{RESET}: Whose footprint is this?"), NULL };
-static const u8 *const sOutOfTime[] = { _("{COLOR YELLOW_N}Loudred{RESET}: Out of time! Pick up the pace!"), NULL };
-static const u8 *const sTryAgain[] = { _("{COLOR YELLOW_N}Loudred{RESET}: Huh? I don't think so. Try again!"), NULL };
-static const u8 *const sFootprintIs[] = { _("{COLOR YELLOW_N}{NAME_0}{RESET}: The footprint is\n%s's! The footprint is %s's!"), NULL };
-static const u8 *const sComeIn[] = { _("{COLOR YELLOW_N}Loudred{RESET}: Heard ya! Come in, visitor!"), NULL };
-static const u8 *const sRight[] = { _("{COLOR YELLOW_N}Loudred{RESET}: ......Yep! Looks like you're right!"), NULL };
-static const u8 *const sCorrectIs[] = { _("{COLOR YELLOW_N}Loudred{RESET}: The correct answer is\n%s! Buck up! And snap to it!"), NULL };
-static const u8 *const sKeepWaiting[] = { _("{COLOR YELLOW_N}Diglett{RESET}: Sorry to keep you waiting."), NULL };
-static const u8 *const sThatllDo[] = { _("{COLOR YELLOW_N}Loudred{RESET}: {NAME_1} and {NAME_0}!"), _("{COLOR YELLOW_N}Loudred{RESET}: That'll do it! Now get back here!"), NULL };
+static const u8 *const sInstructions[] = { _("{COLOR CYAN}Loudred{RESET}: Look at the footprint, OK? Then identify the Pokémon!"), _("{COLOR CYAN}Loudred{RESET}: You can get only {COLOR CYAN}two wrong{RESET}, OK?\n{NAME_1} will keep an eye on things!"), NULL };
+static const u8 *const sHereComes[] = { _("{COLOR CYAN}Loudred{RESET}: Here comes a Pokémon! Check\nits footprint and tell me what it is!"), NULL };
+static const u8 *const sWhose[] = { _("{NAME_1}: Whose footprint is this?"), NULL };
+static const u8 *const sOutOfTime[] = { _("{COLOR CYAN}Loudred{RESET}: Out of time! Pick up the pace!"), NULL };
+static const u8 *const sTryAgain[] = { _("{COLOR CYAN}Loudred{RESET}: Huh? I don't think so. Try again!"), NULL };
+static const u8 *const sFootprintIs[] = { _("{NAME_0}: The footprint is {COLOR GREEN}%s{RESET}'s!\nThe footprint is {COLOR GREEN}%s{RESET}'s!"), NULL };
+static const u8 *const sComeIn[] = { _("{COLOR CYAN}Loudred{RESET}: Heard ya! Come in, visitor!"), NULL };
+static const u8 *const sRight[] = { _("{COLOR CYAN}Loudred{RESET}: ......Yep! Looks like you're right!"), NULL };
+static const u8 *const sLooksWrong[] = { _("{COLOR CYAN}Loudred{RESET}: ......Huh?! Looks wrong to me!"), NULL };
+static const u8 *const sCorrectIs[] = { _("{COLOR CYAN}Loudred{RESET}: The correct answer is\n{COLOR GREEN}%s{RESET}! Buck up! And snap to it!"), NULL };
+static const u8 *const sKeepWaiting[] = { _("{COLOR CYAN}Diglett{RESET}: Sorry to keep you waiting."), NULL };
+static const u8 *const sThatllDo[] = { _("{COLOR CYAN}Loudred{RESET}: {NAME_1} and {NAME_0}!"), _("{COLOR CYAN}Loudred{RESET}: That'll do it! Now get back here!"), NULL };
 
 static const struct SentryVisitor sSentryVisitors[SENTRY_VISITORS] = {
     { MONSTER_TORCHIC, _("It totters around on unsteady feet."), _("It is covered in a fluffy coat of down.") },   /* EoS 283 Torchic */

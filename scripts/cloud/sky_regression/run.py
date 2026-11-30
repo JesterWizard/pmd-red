@@ -94,6 +94,9 @@ ROMS = {
     "ch4": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH4_START"], driver=drivers.ch4, frames=36000,
                 what="chapter 4 from its card: the morning, Continue, EVENT_M04_01 to the sentry post, "
                      "the sentry-duty mini-game, Chatot's results, the next morning (5, 5)"),
+    "perfect": dict(vars=["DEBUG_BOOT_EVENT=SKY_SENTRY_DUTY_EVENT"], driver=drivers.sentry_perfect, frames=16000,
+                    what="the sentry-duty mini-game answered right every round: the perfect result's scene "
+                         "(confetti, the rewards)"),
     "sentry": dict(vars=["DEBUG_BOOT_EVENT=SKY_SENTRY_DUTY_EVENT"], driver=drivers.story, frames=9000,
                    what="the sentry-duty mini-game alone (Loudred's offer), mashed through"),
     "scenes": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.debug_scenes, frames=40000,

@@ -142,6 +142,8 @@ _C = [
      "The hero and the partner where the player left them: 1 keep their places, 2 put them back, 3 put them back and centre the view on the hero."),
     ("SKY_FLOOD", [("top", "int")], "Screen",
      "Chapter 5's flood: a band of water rushing in from the right, its crest top px down the screen (EoS SpecialActing(7)); 0 stops it."),
+    ("SKY_CONFETTI", [("x", "int"), ("y", "int")], "Screen",
+     "EoS EFFECT_CONFETTI: a burst of confetti thrown up and fluttering down at map pixel (x, y)."),
     ("SKY_WORLD_MARK", [("what", "int"), ("x", "int"), ("y", "int")], "Screen",
      "The world map's marks: 1 the mark, 2 the arrow at map pixel (x, y); 3 the arrow off; 0 all off."),
     ("SKY_VISION_TINT", [("on", "bool")], "Screen", "A scream's vision: the map and sprites tinted violet (EoS screen_FlushOut), or not."),
