@@ -3,6 +3,12 @@
 #include "monster_files_table.h"
 #include "monster_gfx.h"
 #include "decompress_sir.h"
+#ifdef SKY_STORY
+/* The sprites the story cannot show open the Decoy doll (tools/sky_sprite_keep.py,
+ * documentation/sky_sprite_reachability.md); their names stay. */
+#define SKY_SPRITE_KEEP_REMAP
+#include "sky_sprite_keep.h"
+#endif
 
 const File gMonsterFiles[MONSTER_FILES_COUNT] = {
 #ifdef SKY_STORY

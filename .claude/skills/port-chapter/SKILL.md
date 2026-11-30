@@ -93,6 +93,12 @@ scripts/cloud/compare/side_by_side.py --eos-rom $SCRATCH/eos_chN.nds \
 
 ## 5. Before finishing
 
+New dungeons and actors bring their sprites back on their own (the sky build
+links only the sprites its story names: `tools/sky_sprite_keep.py`). If a
+`*_sprites_linked` check fails, it names the `axNNN` file opened: add that
+species to the source that shows it, or to `tools/sky_sprite_keep_extra.txt`.
+
+
 `scripts/cloud/sky_regression.sh` (the sky regression suite) and the
 chapter doc's Tests section. Re-run `chapter_status.py` to show the
 checklist moved.

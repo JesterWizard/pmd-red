@@ -105,6 +105,14 @@ no frames. Not done: the opening's scene blobs (`sOpBlob_*`, ~0.66 MB, ~45%
 under LZ) are read cell by cell from anywhere in the blob, so they need a
 streaming format first.
 
+### 2026-11-30: link only the monster sprites the sky story can show: −10,882,372 bytes
+
+[`sky_sprite_reachability.md`](sky_sprite_reachability.md): of the 528 monster
+sprites, the sky build links the 86 its story can show; the other 442 open
+the Decoy doll (an audit counter and a regression check per story ROM make
+sure none is opened). ROM: 28,180,845 → **17,298,473 bytes** (51.6% of
+32 MiB; 16,255,959 bytes free). The vanilla build is unchanged.
+
 ## Current ROM by category
 
 Measured from `pmd_red.map` (ROM addresses only). Shares are of the full

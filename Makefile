@@ -620,6 +620,15 @@ define SKY_SCENE_DEPS
 $(C_BUILDDIR)/ground_data_$(1)_station.o $(C_BUILDDIR)/ground_data_$(1)_station.d: $(SKY_GEN_DIR)/sky_$(1)_scenes.h
 endef
 $(foreach s,$(SKY_SCENE_SOURCES),$(eval $(call SKY_SCENE_DEPS,$(patsubst sky_%_scenes,%,$(basename $(notdir $(s)))))))
+# The monster sprites the story can show (documentation/sky_sprite_reachability.md):
+# the rest are left out of the link and their gMonsterFiles entries open the Decoy.
+# The header is rewritten only when it changes.
+SKY_SPRITE_KEEP_DEPS := $(shell python3 tools/sky_sprite_keep.py --deps)
+$(SKY_GEN_DIR)/sky_sprite_keep.h: $(SKY_SPRITE_KEEP_DEPS)
+	@mkdir -p $(dir $@)
+	python3 tools/sky_sprite_keep.py $@
+SKY_SPRITE_KEEP_USERS := $(patsubst src/%.c,%,$(wildcard src/monster_gfx*.c)) monster_files_table
+$(foreach u,$(SKY_SPRITE_KEEP_USERS),$(C_BUILDDIR)/$(u).o $(C_BUILDDIR)/$(u).d): $(SKY_GEN_DIR)/sky_sprite_keep.h
 endif
 
 # The song table's #include chain (sound/*.inc: the sky BGM / SE / jukebox tables)

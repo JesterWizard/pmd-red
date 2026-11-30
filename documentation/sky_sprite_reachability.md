@@ -51,23 +51,32 @@ does not count.)
 The droppable 9.9 MB is an upper bound for chapters 1-4. Each later chapter
 adds its dungeons' spawns and its actors back.
 
-## Plan (not done yet)
+## Done (2026-11-30): the sky build links only these
 
-1. **Keep list built from the sources above** (a tool run by the build), so
-   a new chapter's spawn lists and actors bring their sprites back without
-   hand edits.
-2. **A placeholder for everything else.** Every `gMonsterFiles` entry stays.
-   One not on the list points at one shared sprite (the Decoy doll is the
-   natural choice), so a species this study missed shows the placeholder
-   instead of crashing. Debug-menu features that can make any species fall
-   under this too.
-3. **Audit before shipping**: log every sprite opened that is not on the
-   keep list (a test build), and play the regression suite's story drivers
-   (chapters 1-4, the three dungeons, the sentry duty). It should log none.
-4. `make STORY=vanilla` keeps every sprite and stays byte-identical.
+- `tools/sky_sprite_keep.py` builds the keep list from the sources above at
+  build time (`$(SKY_GEN_DIR)/sky_sprite_keep.h`, Makefile). A new chapter's
+  spawn lists, actors and scenes bring their sprites back with no hand edit;
+  anything else goes in `tools/sky_sprite_keep_extra.txt` (one `MONSTER_`
+  name a line). EoS sprites made for the story (`gAx*sky`) are always kept.
+- `src/monster_gfx*.c`: each sprite's `#include "data/ax/<file>.h"` is inside
+  `#ifndef SKY_DROP_ax_<file>`; the header defines that for the left-out ones.
+- `src/monster_files_table.c`: a left-out entry keeps its name (`axNNN`) and
+  opens `gAxDecoy` (the header's `#define gAx<Name> gAxDecoy`, with
+  `SKY_SPRITE_KEEP_REMAP`), so a species this study missed shows the Decoy
+  doll instead of crashing.
+- `src/file_system.c` (sky build only) counts every left-out sprite opened
+  (`gSkySpriteMissCount`, `gSkySpriteMissLast`), and the sky regression suite
+  fails any run that opens one (`scripts/cloud/sky_regression/checks/sprites.py`,
+  one check per story ROM: 15). If a new chapter trips it, the failure names
+  the file (`axNNN`); add the species to the source that shows it or to the
+  extra list.
+- The vanilla build includes none of this: `make STORY=vanilla` stays
+  byte-identical (the suite's `vanilla_sha1`).
 
-Expected: about −9.9 MB with today's chapters, bringing the ROM to roughly
-18.3 MB (about 55% of 32 MiB).
+ROM: 28,180,845 → **17,298,473 bytes (−10,882,372)**, 51.6% of 32 MiB,
+16,255,959 bytes free. 86 sprites linked, 442 left out. All 139 regression
+checks pass.
 
 The script that produced these numbers reads `pmd_red.gba` / `pmd_red.elf`
-and the sources listed above. Step 1 of the plan turns it into the build tool.
+and the sources listed above (`tools/rom_size/sky_sprite_reachability.py`, the first, conservative
+pass); the build tool is `tools/sky_sprite_keep.py`.

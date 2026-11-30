@@ -8,6 +8,18 @@ EWRAM_DATA OpenedFile gFileCache[64] = { 0 };
 
 static EWRAM_INIT u32 sFileCacheCursorPosition = { 0 };
 
+#ifdef SKY_STORY
+#include "def_filearchives.h"
+#include "monster_gfx.h"
+/* The sky build leaves out the monster sprites its story cannot show (their
+ * gMonsterFiles entries open the Decoy doll: tools/sky_sprite_keep.py,
+ * documentation/sky_sprite_reachability.md). Each time one is opened all
+ * the same, these count it and keep its file index; the sky regression suite
+ * fails a run that opens any. */
+EWRAM_DATA u32 gSkySpriteMissCount = 0;
+EWRAM_DATA s32 gSkySpriteMissLast = -1;
+#endif
+
 void InitFileSystem(void)
 {
     s32 i;
@@ -73,6 +85,12 @@ OpenedFile *OpenFile(const u8 *filename, const FileArchive *arc)
         sprintf(buffer, _("not find file [%s]\n"), filename);
         return NULL;
     }
+#ifdef SKY_STORY
+    if (arc == &gMonsterFileArchive && file->data == (const void *)&gAxDecoy && strcmp(file->name, "ax421") != 0) {
+        gSkySpriteMissCount++;
+        gSkySpriteMissLast = left;
+    }
+#endif
 
     cursor = sFileCacheCursorPosition;
 

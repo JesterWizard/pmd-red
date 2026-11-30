@@ -49,5 +49,8 @@ tools/event_editor/chapter_status.py EOS.nds --chapter N   # static: what of cha
 - Save-layout changes follow `.cursor/skills/save-sram-layout/SKILL.md`.
 - `scripts/cloud/melonds/`: headless melonDS (`build/tools/melonds_shot`) for EoS reference captures.
 - `.claude/skills/port-chapter`: porting / comparing an EoS chapter cheaply (text reports before images).
+- The sky build links only the monster sprites its story can show (`tools/sky_sprite_keep.py`;
+  `documentation/sky_sprite_reachability.md`): a `*_sprites_linked` regression failure names a
+  sprite to keep.
 - Sky scenes, story CGs and opening timings are text under `events/sky/` (compiled by the build;
   editor: `python3 tools/event_editor/serve.py`): `documentation/EventEditor.md`.
