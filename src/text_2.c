@@ -7,6 +7,7 @@
 #include "custom_graphics.h"
 #include "dungeon_vram.h"
 #include "pmd2_font.h"
+#include "runtime.h"
 #include "ui_style.h"
 
 static void AddUnderScoreHighlightInternal(Window *windows, u32 windowId, s32 x, s32 y, s32 width, u32 color);
@@ -168,6 +169,13 @@ u32 DrawCharOnWindowInternal(Window *windows, s32 x, s32 y, u32 chr, u32 color, 
         else if (chr == 0x8199)
             y -= 2;
     }
+#ifdef SKY_STORY
+    /* The PMD2 font has no accented letters, so é ("Pokémon") is Red's
+     * glyph, whose letter sits 1 px lower than the PMD2 lowercase: it hung
+     * below the line and lost its bottom row in one-line windows. */
+    if (gCurrentCharmap == 0 && chr >= 0xE0 && chr <= 0xFF && y > 0 && gRuntimeConfig.pmd2_font)
+        y -= 1;
+#endif
 
     sp0 = GetCharacter(chr);
     local_44 = sp0->unk0;

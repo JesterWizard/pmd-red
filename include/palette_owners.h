@@ -95,6 +95,11 @@
 #define ITEM_PINK_R 255
 #define ITEM_PINK_G 119
 #define ITEM_PINK_B 199
+/* Sky build: EoS's item colour ([CS:I]: item names in the Treasure Bag and
+ * the dungeon log), measured on melonDS as F8C8C8. */
+#define SKY_ITEM_PINK_R 248
+#define SKY_ITEM_PINK_G 200
+#define SKY_ITEM_PINK_B 200
 
 #if POKE_COIN_NUM_GOLD_TONES != 4
 #error "Poké coin must keep all 4 gold tones (town and dungeon)"
