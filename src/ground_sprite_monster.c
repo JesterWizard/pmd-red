@@ -37,6 +37,10 @@ void sub_80A7428(struct UnkGroundSpriteStruct *ptr, s32 a1_, s32 monsterId_, s32
      * actors take two (the species' own body size stays 1). */
     if (a1 == SKY_LIVES_ARBOK || a1 == SKY_LIVES_DRAPION)
         spStruct.unk0 = 2;
+    /* Dusknoir's poses (his tail below his body) take up to 36 tiles: three
+     * units, uncropped (src/data/ax/dusknoir.h, --max-tiles 0). */
+    if (monsterId == MONSTER_DUSKNOIR)
+        spStruct.unk0 = 3;
 #endif
     if (monsterId == MONSTER_STATUE) {
         spStruct.unk2 = 0x122;

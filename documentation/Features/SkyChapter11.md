@@ -44,6 +44,10 @@ A day ends as EoS's do: after a dungeon (`SKY_DAY_END`, which goes on with
   scene stalled at his first "!").
 - **Actors**: Dusknoir (`SKY_LIVES_DUSKNOIR`, 223) and Spinda's Café's
   Sneasel (`SKY_LIVES_SNEASEL`, 224).
+  Dusknoir's sprite is uncropped (`convert ... 519 dusknoir --max-tiles 0`:
+  his poses take up to 36 tiles, his tail below his body; at EoS's body size
+  1, 16 tiles, the tail was cut off), and a ground actor of his takes three
+  VRAM units (src/ground_sprite_monster.c, as Arbok's and Drapion's two).
 - **Card**: `tools/make_sky_chapter_cards.py`, EoS's chapter 10 card over
   V02P02A (156, 140).
 - **Sound**: EoS se 0x1411 (the guild's applause, loops) as slot 591.

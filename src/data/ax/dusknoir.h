@@ -7,42 +7,52 @@ const SiroArchive gAxDusknoir = {"SIRO", &sAxMainDusknoir};
 
 static const ax_pose sDusknoirPose0[] = {
 	AX_POSE(0, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(1, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose1[] = {
 	AX_POSE(2, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(3, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose2[] = {
 	AX_POSE(4, OAM1(217, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(5, OAM1(249, ST_OAM_H_RECTANGLE, 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose3[] = {
 	AX_POSE(6, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(245, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(7, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(245, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose4[] = {
 	AX_POSE(8, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(245, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(9, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(245, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose5[] = {
 	AX_POSE(10, OAM1(217, ST_OAM_SQUARE     , 1), OAM2(246, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(11, OAM1(249, ST_OAM_H_RECTANGLE, 1), OAM2(246, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose6[] = {
 	AX_POSE(12, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(241, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(13, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(241, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose7[] = {
 	AX_POSE(14, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(245, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(15, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(245, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose8[] = {
 	AX_POSE(16, OAM1(217, ST_OAM_SQUARE     , 1), OAM2(242, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(17, OAM1(249, ST_OAM_H_RECTANGLE, 1), OAM2(242, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose9[] = {
 	AX_POSE(18, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(245, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(19, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(245, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose10[] = {
@@ -55,18 +65,22 @@ static const ax_pose sDusknoirPose11[] = {
 };
 static const ax_pose sDusknoirPose12[] = {
 	AX_POSE(22, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(23, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose13[] = {
 	AX_POSE(24, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(25, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose14[] = {
 	AX_POSE(26, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(241, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(27, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(241, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose15[] = {
 	AX_POSE(18, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(19, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(236, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose16[] = {
@@ -79,290 +93,431 @@ static const ax_pose sDusknoirPose17[] = {
 };
 static const ax_pose sDusknoirPose18[] = {
 	AX_POSE(12, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(13, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose19[] = {
 	AX_POSE(14, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(15, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(236, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose20[] = {
 	AX_POSE(16, OAM1(217, ST_OAM_SQUARE     , 1), OAM2(239, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(17, OAM1(249, ST_OAM_H_RECTANGLE, 1), OAM2(239, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose21[] = {
 	AX_POSE(6, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(7, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(236, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose22[] = {
 	AX_POSE(8, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(9, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(236, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose23[] = {
 	AX_POSE(10, OAM1(217, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(11, OAM1(249, ST_OAM_H_RECTANGLE, 1), OAM2(235, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose24[] = {
 	AX_POSE(28, OAM1(220, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(29, OAM1(220, ST_OAM_V_RECTANGLE, 1), OAM2(268, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(30, OAM1(220, ST_OAM_V_RECTANGLE, 1), OAM2(276, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(20, 3, 6)),
+	AX_POSE(31, OAM1(252, ST_OAM_H_RECTANGLE, 1), OAM2(236, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(24, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose25[] = {
 	AX_POSE(32, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(245, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(33, OAM1(251, ST_OAM_H_RECTANGLE, 1), OAM2(245, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose26[] = {
 	AX_POSE(34, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(241, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(35, OAM1(214, ST_OAM_H_RECTANGLE, 1), OAM2(241, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose27[] = {
 	AX_POSE(36, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(245, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(37, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(245, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose28[] = {
 	AX_POSE(38, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(237, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(39, OAM1(224, ST_OAM_V_RECTANGLE, 1), OAM2(269, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose29[] = {
 	AX_POSE(36, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(37, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(236, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose30[] = {
 	AX_POSE(34, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(35, OAM1(214, ST_OAM_H_RECTANGLE, 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose31[] = {
 	AX_POSE(32, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(33, OAM1(251, ST_OAM_H_RECTANGLE, 1), OAM2(235, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose32[] = {
 	AX_POSE(40, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(41, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose33[] = {
-	AX_POSE(44, OAM1(223, ST_OAM_SQUARE     , 1), OAM2(246, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(42, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(237, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(43, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(237, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(44, OAM1(223, ST_OAM_SQUARE     , 1), OAM2(246, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(20, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose34[] = {
-	AX_POSE(45, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(244, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(44, OAM1(223, ST_OAM_SQUARE     , 1), OAM2(246, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose35[] = {
-	AX_POSE(49, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(238, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(45, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(244, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(46, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(244, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose36[] = {
-	AX_POSE(50, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(245, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(47, OAM1(220, ST_OAM_SQUARE     , 1), OAM2(250, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(48, OAM1(252, ST_OAM_H_RECTANGLE, 1), OAM2(250, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(49, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(238, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(20, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose37[] = {
-	AX_POSE(53, OAM1(223, ST_OAM_SQUARE     , 1), OAM2(241, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(49, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(238, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose38[] = {
-	AX_POSE(54, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(245, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(50, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(245, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(51, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(245, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose39[] = {
-	AX_POSE(57, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(243, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(52, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(249, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(53, OAM1(223, ST_OAM_SQUARE     , 1), OAM2(241, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose40[] = {
-	AX_POSE(59, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(241, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(53, OAM1(223, ST_OAM_SQUARE     , 1), OAM2(241, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose41[] = {
-	AX_POSE(62, OAM1(221, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(54, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(245, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(55, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(245, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(56, OAM1(216, ST_OAM_V_RECTANGLE, 1), OAM2(237, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(20, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose42[] = {
-	AX_POSE(21, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(57, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(243, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(58, OAM1(214, ST_OAM_SQUARE     , 1), OAM2(243, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose43[] = {
-	AX_POSE(54, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(57, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(243, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose44[] = {
-	AX_POSE(57, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(237, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(59, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(241, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(60, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(241, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(61, OAM1(216, ST_OAM_V_RECTANGLE, 1), OAM2(273, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(20, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose45[] = {
-	AX_POSE(18, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(62, OAM1(221, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(63, OAM1(253, ST_OAM_H_RECTANGLE, 1), OAM2(235, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(64, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(239, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(20, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose46[] = {
-	AX_POSE(16, OAM1(217, ST_OAM_SQUARE     , 1), OAM2(238, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(62, OAM1(221, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(63, OAM1(253, ST_OAM_H_RECTANGLE, 1), OAM2(235, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose47[] = {
-	AX_POSE(50, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(21, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose48[] = {
-	AX_POSE(53, OAM1(223, ST_OAM_SQUARE     , 1), OAM2(239, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(54, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(55, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(235, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(56, OAM1(216, ST_OAM_V_RECTANGLE, 1), OAM2(267, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(20, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose49[] = {
-	AX_POSE(12, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(239, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(57, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(237, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(58, OAM1(214, ST_OAM_SQUARE     , 1), OAM2(237, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose50[] = {
-	AX_POSE(10, OAM1(217, ST_OAM_SQUARE     , 1), OAM2(234, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(57, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(237, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose51[] = {
-	AX_POSE(45, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(18, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(19, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(235, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose52[] = {
-	AX_POSE(49, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(242, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(16, OAM1(217, ST_OAM_SQUARE     , 1), OAM2(238, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(17, OAM1(249, ST_OAM_H_RECTANGLE, 1), OAM2(238, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose53[] = {
-	AX_POSE(6, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(50, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(51, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(235, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose54[] = {
-	AX_POSE(36, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(246, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(52, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(231, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(53, OAM1(223, ST_OAM_SQUARE     , 1), OAM2(239, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose55[] = {
-	AX_POSE(36, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(53, OAM1(223, ST_OAM_SQUARE     , 1), OAM2(239, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose56[] = {
-	AX_POSE(65, OAM1(220, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(12, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(239, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(13, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(239, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose57[] = {
-	AX_POSE(32, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(246, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(10, OAM1(217, ST_OAM_SQUARE     , 1), OAM2(234, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(11, OAM1(249, ST_OAM_H_RECTANGLE, 1), OAM2(234, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose58[] = {
-	AX_POSE(67, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(246, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(45, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(46, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(236, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose59[] = {
-	AX_POSE(68, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(241, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(47, OAM1(220, ST_OAM_SQUARE     , 1), OAM2(230, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(48, OAM1(252, ST_OAM_H_RECTANGLE, 1), OAM2(230, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(49, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(242, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(20, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose60[] = {
-	AX_POSE(69, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(246, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(49, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(242, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose61[] = {
-	AX_POSE(38, OAM1(221, ST_OAM_SQUARE     , 1), OAM2(237, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(6, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(7, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(235, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose62[] = {
-	AX_POSE(70, OAM1(221, ST_OAM_SQUARE     , 1), OAM2(237, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(36, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(246, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(37, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(246, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose63[] = {
-	AX_POSE(69, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(36, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(37, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(235, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose64[] = {
-	AX_POSE(68, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(65, OAM1(220, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(66, OAM1(220, ST_OAM_V_RECTANGLE, 1), OAM2(268, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(30, OAM1(220, ST_OAM_V_RECTANGLE, 1), OAM2(276, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(20, 3, 6)),
+	AX_POSE(31, OAM1(252, ST_OAM_H_RECTANGLE, 1), OAM2(236, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(24, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose65[] = {
-	AX_POSE(32, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(234, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(32, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(246, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(33, OAM1(251, ST_OAM_H_RECTANGLE, 1), OAM2(246, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose66[] = {
-	AX_POSE(67, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(234, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(67, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(246, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(33, OAM1(251, ST_OAM_H_RECTANGLE, 1), OAM2(246, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose67[] = {
-	AX_POSE(72, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(239, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(35, OAM1(214, ST_OAM_H_RECTANGLE, 1), OAM2(241, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(34, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(241, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(4, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose68[] = {
-	AX_POSE(74, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(239, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(35, OAM1(214, ST_OAM_H_RECTANGLE, 1), OAM2(241, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(68, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(241, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(4, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose69[] = {
-	AX_POSE(76, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(69, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(246, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(37, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(246, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose70[] = {
-	AX_POSE(79, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(243, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(38, OAM1(221, ST_OAM_SQUARE     , 1), OAM2(237, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(39, OAM1(221, ST_OAM_V_RECTANGLE, 1), OAM2(269, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose71[] = {
-	AX_POSE(82, OAM1(218, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(70, OAM1(221, ST_OAM_SQUARE     , 1), OAM2(237, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(71, OAM1(221, ST_OAM_V_RECTANGLE, 1), OAM2(269, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose72[] = {
-	AX_POSE(85, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(242, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(69, OAM1(216, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(37, OAM1(248, ST_OAM_H_RECTANGLE, 1), OAM2(235, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose73[] = {
-	AX_POSE(87, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(35, OAM1(214, ST_OAM_H_RECTANGLE, 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(34, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(4, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose74[] = {
-	AX_POSE(85, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(238, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(35, OAM1(214, ST_OAM_H_RECTANGLE, 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(68, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(4, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose75[] = {
-	AX_POSE(82, OAM1(218, ST_OAM_SQUARE     , 1), OAM2(244, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(32, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(234, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(33, OAM1(251, ST_OAM_H_RECTANGLE, 1), OAM2(234, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose76[] = {
-	AX_POSE(79, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(237, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(67, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(234, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(33, OAM1(251, ST_OAM_H_RECTANGLE, 1), OAM2(234, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose77[] = {
-	AX_POSE(90, OAM1(220, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(72, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(239, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(73, OAM1(251, ST_OAM_H_RECTANGLE, 1), OAM2(239, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose78[] = {
-	AX_POSE(91, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(74, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(239, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(75, OAM1(251, ST_OAM_H_RECTANGLE, 1), OAM2(239, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose79[] = {
-	AX_POSE(93, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(241, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(76, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(77, OAM1(215, ST_OAM_V_RECTANGLE, 1), OAM2(268, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(78, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(236, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(20, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose80[] = {
-	AX_POSE(95, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(79, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(243, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(80, OAM1(215, ST_OAM_V_RECTANGLE, 1), OAM2(235, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(81, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(243, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(20, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose81[] = {
-	AX_POSE(97, OAM1(223, ST_OAM_SQUARE     , 1), OAM2(237, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(82, OAM1(218, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(83, OAM1(250, ST_OAM_H_RECTANGLE, 1), OAM2(236, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose82[] = {
-	AX_POSE(95, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(245, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(84, OAM1(216, ST_OAM_H_RECTANGLE, 1), OAM2(242, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(85, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(242, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(4, 3, 6)),
+	AX_POSE(86, OAM1(216, ST_OAM_V_RECTANGLE, 1), OAM2(234, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(20, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose83[] = {
-	AX_POSE(93, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(87, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(88, OAM1(219, ST_OAM_V_RECTANGLE, 1), OAM2(268, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(89, OAM1(251, ST_OAM_H_RECTANGLE, 1), OAM2(236, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(20, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose84[] = {
-	AX_POSE(91, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(245, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(84, OAM1(216, ST_OAM_H_RECTANGLE, 1), OAM2(238, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(85, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(238, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(4, 3, 6)),
+	AX_POSE(86, OAM1(216, ST_OAM_V_RECTANGLE, 1), OAM2(270, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(20, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose85[] = {
-	AX_POSE(93, OAM1(223, ST_OAM_SQUARE     , 1), OAM2(241, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(82, OAM1(218, ST_OAM_SQUARE     , 1), OAM2(244, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(83, OAM1(250, ST_OAM_H_RECTANGLE, 1), OAM2(244, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose86[] = {
-	AX_POSE(95, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(246, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(79, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(237, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(80, OAM1(215, ST_OAM_V_RECTANGLE, 1), OAM2(269, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(81, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(237, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(20, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose87[] = {
-	AX_POSE(97, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(237, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(90, OAM1(220, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(29, OAM1(220, ST_OAM_V_RECTANGLE, 1), OAM2(268, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(30, OAM1(220, ST_OAM_V_RECTANGLE, 1), OAM2(276, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(20, 3, 6)),
+	AX_POSE(31, OAM1(252, ST_OAM_H_RECTANGLE, 1), OAM2(236, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(24, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose88[] = {
-	AX_POSE(95, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(91, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(92, OAM1(251, ST_OAM_H_RECTANGLE, 1), OAM2(235, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sDusknoirPose89[] = {
+	AX_POSE(93, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(241, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(94, OAM1(214, ST_OAM_H_RECTANGLE, 1), OAM2(241, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE_TERMINATOR
+};
+static const ax_pose sDusknoirPose90[] = {
+	AX_POSE(95, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(96, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(236, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE_TERMINATOR
+};
+static const ax_pose sDusknoirPose91[] = {
+	AX_POSE(97, OAM1(223, ST_OAM_SQUARE     , 1), OAM2(237, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(39, OAM1(223, ST_OAM_V_RECTANGLE, 1), OAM2(269, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(98, OAM1(255, ST_OAM_H_RECTANGLE, 1), OAM2(237, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(20, 3, 6)),
+	AX_POSE_TERMINATOR
+};
+static const ax_pose sDusknoirPose92[] = {
+	AX_POSE(95, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(245, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(96, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(245, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE_TERMINATOR
+};
+static const ax_pose sDusknoirPose93[] = {
+	AX_POSE(93, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(94, OAM1(214, ST_OAM_H_RECTANGLE, 1), OAM2(240, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE_TERMINATOR
+};
+static const ax_pose sDusknoirPose94[] = {
+	AX_POSE(91, OAM1(219, ST_OAM_SQUARE     , 1), OAM2(245, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(92, OAM1(251, ST_OAM_H_RECTANGLE, 1), OAM2(245, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE_TERMINATOR
+};
+static const ax_pose sDusknoirPose95[] = {
+	AX_POSE(90, OAM1(220, ST_OAM_SQUARE     , 1), OAM2(236, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(99, OAM1(228, ST_OAM_SQUARE     , 1), OAM2(268, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(31, OAM1(252, ST_OAM_H_RECTANGLE, 1), OAM2(236, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(20, 3, 6)),
+	AX_POSE_TERMINATOR
+};
+static const ax_pose sDusknoirPose96[] = {
+	AX_POSE(93, OAM1(223, ST_OAM_SQUARE     , 1), OAM2(241, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(94, OAM1(215, ST_OAM_H_RECTANGLE, 1), OAM2(241, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE_TERMINATOR
+};
+static const ax_pose sDusknoirPose97[] = {
+	AX_POSE(95, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(246, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(96, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(246, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE_TERMINATOR
+};
+static const ax_pose sDusknoirPose98[] = {
+	AX_POSE(97, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(237, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(39, OAM1(222, ST_OAM_V_RECTANGLE, 1), OAM2(269, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE(98, OAM1(254, ST_OAM_H_RECTANGLE, 1), OAM2(237, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(20, 3, 6)),
+	AX_POSE_TERMINATOR
+};
+static const ax_pose sDusknoirPose99[] = {
+	AX_POSE(95, OAM1(215, ST_OAM_SQUARE     , 1), OAM2(235, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(96, OAM1(247, ST_OAM_H_RECTANGLE, 1), OAM2(235, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
+	AX_POSE_TERMINATOR
+};
+static const ax_pose sDusknoirPose100[] = {
 	AX_POSE(93, OAM1(223, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 6)),
+	AX_POSE(94, OAM1(215, ST_OAM_H_RECTANGLE, 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 6)),
 	AX_POSE_TERMINATOR
 };
 
@@ -415,8 +570,8 @@ static const u8 sDusknoirAnims_7_5[] ALIGNED(4) = INCBIN_U8("graphics/ax/anim_lz
 static const u8 sDusknoirAnims_7_6[] ALIGNED(4) = INCBIN_U8("graphics/ax/anim_lz/dusknoir/sDusknoirAnims_7_6.lz");
 static const u8 sDusknoirAnims_7_7[] ALIGNED(4) = INCBIN_U8("graphics/ax/anim_lz/dusknoir/sDusknoirAnims_7_7.lz");
 static const ax_anim sDusknoirAnims_7_8[] = {
-	{ .frames = 2, .unkFlags = 0, .poseId = 76, .offset = {2, -2}, .shadow = {2, -2} },
-	{ .frames = 8, .unkFlags = 0, .poseId = 76, .offset = {3, -3}, .shadow = {3, -3} },
+	{ .frames = 2, .unkFlags = 0, .poseId = 86, .offset = {2, -2}, .shadow = {2, -2} },
+	{ .frames = 8, .unkFlags = 0, .poseId = 86, .offset = {3, -3}, .shadow = {3, -3} },
 	AX_ANIM_TERMINATOR
 };
 static const u8 sDusknoirAnims_8_1[] ALIGNED(4) = INCBIN_U8("graphics/ax/anim_lz/dusknoir/sDusknoirAnims_8_1.lz");
@@ -1060,6 +1215,17 @@ static const ax_pose *const sAxPosesDusknoir[] = {
 	sDusknoirPose87,
 	sDusknoirPose88,
 	sDusknoirPose89,
+	sDusknoirPose90,
+	sDusknoirPose91,
+	sDusknoirPose92,
+	sDusknoirPose93,
+	sDusknoirPose94,
+	sDusknoirPose95,
+	sDusknoirPose96,
+	sDusknoirPose97,
+	sDusknoirPose98,
+	sDusknoirPose99,
+	sDusknoirPose100,
 };
 
 static const struct PositionSets sAxPositionsDusknoir[] = {
@@ -1097,62 +1263,73 @@ static const struct PositionSets sAxPositionsDusknoir[] = {
 	[31] = { .set = { {-5, -13}, {-18, -31}, {6, -15}, {-3, -15} } },
 	[32] = { .set = { {-2, -23}, {-12, -34}, {4, -13}, {0, -17} } },
 	[33] = { .set = { {3, -18}, {7, -8}, {17, -18}, {2, -15} } },
-	[34] = { .set = { {4, -25}, {9, -38}, {2, -14}, {2, -18} } },
-	[35] = { .set = { {2, -18}, {6, -7}, {-14, -16}, {-1, -13} } },
-	[36] = { .set = { {4, -25}, {-4, -38}, {15, -16}, {0, -17} } },
-	[37] = { .set = { {7, -20}, {9, -5}, {-11, -12}, {2, -13} } },
-	[38] = { .set = { {1, -27}, {-15, -34}, {16, -26}, {-2, -16} } },
-	[39] = { .set = { {6, -25}, {6, -11}, {10, -13}, {-2, -17} } },
-	[40] = { .set = { {-1, -27}, {12, -27}, {-11, -31}, {-1, -17} } },
-	[41] = { .set = { {-4, -23}, {-5, -16}, {-15, -14}, {0, -15} } },
-	[42] = { .set = { {-4, -26}, {2, -30}, {-17, -23}, {-1, -16} } },
-	[43] = { .set = { {-2, -27}, {14, -34}, {-17, -26}, {1, -16} } },
-	[44] = { .set = { {-7, -25}, {-7, -11}, {-11, -13}, {1, -17} } },
-	[45] = { .set = { {-4, -26}, {2, -28}, {-16, -21}, {-2, -16} } },
-	[46] = { .set = { {-6, -24}, {-10, -23}, {-14, -13}, {-3, -15} } },
-	[47] = { .set = { {-5, -25}, {3, -38}, {-16, -16}, {-1, -17} } },
-	[48] = { .set = { {-8, -20}, {-10, -5}, {10, -12}, {-3, -13} } },
-	[49] = { .set = { {-6, -24}, {-13, -24}, {-11, -12}, {-4, -14} } },
-	[50] = { .set = { {-5, -23}, {-14, -19}, {-5, -10}, {-4, -15} } },
-	[51] = { .set = { {-5, -25}, {-10, -38}, {-3, -14}, {-3, -18} } },
-	[52] = { .set = { {-3, -18}, {-7, -7}, {13, -16}, {0, -13} } },
-	[53] = { .set = { {-5, -23}, {-15, -18}, {1, -9}, {-4, -14} } },
-	[54] = { .set = { {4, -17}, {-5, -36}, {16, -26}, {0, -17} } },
-	[55] = { .set = { {-4, -17}, {5, -36}, {-16, -26}, {0, -17} } },
-	[56] = { .set = { {0, -12}, {-16, -24}, {16, -24}, {0, -16} } },
-	[57] = { .set = { {5, -13}, {18, -31}, {-6, -15}, {3, -15} } },
-	[58] = { .set = { {6, -12}, {18, -31}, {-6, -15}, {3, -15} } },
-	[59] = { .set = { {7, -14}, {9, -35}, {5, -18}, {1, -14} } },
-	[60] = { .set = { {4, -17}, {-5, -36}, {16, -26}, {0, -17} } },
-	[61] = { .set = { {0, -19}, {15, -30}, {-16, -30}, {0, -17} } },
-	[62] = { .set = { {0, -19}, {15, -30}, {-16, -30}, {0, -17} } },
+	[34] = { .set = { {3, -18}, {7, -8}, {17, -18}, {2, -15} } },
+	[35] = { .set = { {4, -25}, {9, -38}, {2, -14}, {2, -18} } },
+	[36] = { .set = { {2, -18}, {6, -7}, {-14, -16}, {-1, -13} } },
+	[37] = { .set = { {2, -18}, {6, -7}, {-14, -16}, {-1, -13} } },
+	[38] = { .set = { {4, -25}, {-4, -38}, {15, -16}, {0, -17} } },
+	[39] = { .set = { {7, -20}, {9, -5}, {-11, -12}, {2, -13} } },
+	[40] = { .set = { {7, -20}, {9, -5}, {-11, -12}, {2, -13} } },
+	[41] = { .set = { {1, -27}, {-15, -34}, {16, -26}, {-2, -16} } },
+	[42] = { .set = { {6, -25}, {6, -11}, {10, -13}, {-2, -17} } },
+	[43] = { .set = { {6, -25}, {6, -11}, {10, -13}, {-2, -17} } },
+	[44] = { .set = { {-1, -27}, {12, -27}, {-11, -31}, {-1, -17} } },
+	[45] = { .set = { {-4, -23}, {-5, -16}, {-15, -14}, {0, -15} } },
+	[46] = { .set = { {-4, -23}, {-5, -16}, {-15, -14}, {0, -15} } },
+	[47] = { .set = { {-4, -26}, {2, -30}, {-17, -23}, {-1, -16} } },
+	[48] = { .set = { {-2, -27}, {14, -34}, {-17, -26}, {1, -16} } },
+	[49] = { .set = { {-7, -25}, {-7, -11}, {-11, -13}, {1, -17} } },
+	[50] = { .set = { {-7, -25}, {-7, -11}, {-11, -13}, {1, -17} } },
+	[51] = { .set = { {-4, -26}, {2, -28}, {-16, -21}, {-2, -16} } },
+	[52] = { .set = { {-6, -24}, {-10, -23}, {-14, -13}, {-3, -15} } },
+	[53] = { .set = { {-5, -25}, {3, -38}, {-16, -16}, {-1, -17} } },
+	[54] = { .set = { {-8, -20}, {-10, -5}, {10, -12}, {-3, -13} } },
+	[55] = { .set = { {-8, -20}, {-10, -5}, {10, -12}, {-3, -13} } },
+	[56] = { .set = { {-6, -24}, {-13, -24}, {-11, -12}, {-4, -14} } },
+	[57] = { .set = { {-5, -23}, {-14, -19}, {-5, -10}, {-4, -15} } },
+	[58] = { .set = { {-5, -25}, {-10, -38}, {-3, -14}, {-3, -18} } },
+	[59] = { .set = { {-3, -18}, {-7, -7}, {13, -16}, {0, -13} } },
+	[60] = { .set = { {-3, -18}, {-7, -7}, {13, -16}, {0, -13} } },
+	[61] = { .set = { {-5, -23}, {-15, -18}, {1, -9}, {-4, -14} } },
+	[62] = { .set = { {4, -17}, {-5, -36}, {16, -26}, {0, -17} } },
 	[63] = { .set = { {-4, -17}, {5, -36}, {-16, -26}, {0, -17} } },
-	[64] = { .set = { {-7, -14}, {-9, -35}, {-5, -18}, {-1, -14} } },
-	[65] = { .set = { {-6, -13}, {-19, -31}, {5, -15}, {-4, -15} } },
-	[66] = { .set = { {-7, -12}, {-19, -31}, {5, -15}, {-4, -15} } },
-	[67] = { .set = { {-3, -20}, {-14, -13}, {7, -5}, {-1, -15} } },
-	[68] = { .set = { {-5, -19}, {-14, -11}, {7, -4}, {-2, -15} } },
-	[69] = { .set = { {0, -21}, {-16, -18}, {16, -18}, {0, -18} } },
-	[70] = { .set = { {0, -20}, {14, -21}, {-9, -12}, {-1, -17} } },
-	[71] = { .set = { {2, -21}, {6, -25}, {4, -11}, {-3, -18} } },
-	[72] = { .set = { {2, -22}, {-8, -30}, {14, -19}, {-4, -16} } },
-	[73] = { .set = { {0, -21}, {16, -20}, {-14, -20}, {0, -13} } },
-	[74] = { .set = { {-3, -22}, {7, -30}, {-15, -19}, {3, -16} } },
-	[75] = { .set = { {-3, -21}, {-7, -25}, {-5, -11}, {2, -18} } },
-	[76] = { .set = { {-1, -20}, {-15, -21}, {8, -12}, {0, -17} } },
-	[77] = { .set = { {0, -24}, {-16, -24}, {16, -24}, {0, -17} } },
-	[78] = { .set = { {-4, -25}, {-18, -30}, {7, -14}, {-1, -17} } },
-	[79] = { .set = { {-3, -26}, {-9, -36}, {-4, -18}, {1, -19} } },
-	[80] = { .set = { {-1, -27}, {6, -36}, {-15, -26}, {1, -19} } },
-	[81] = { .set = { {0, -27}, {15, -28}, {-15, -28}, {0, -16} } },
-	[82] = { .set = { {1, -27}, {-6, -36}, {15, -26}, {-1, -19} } },
-	[83] = { .set = { {3, -26}, {9, -36}, {4, -18}, {-1, -19} } },
-	[84] = { .set = { {3, -25}, {17, -30}, {-8, -14}, {0, -17} } },
-	[85] = { .set = { {4, -25}, {10, -35}, {5, -17}, {0, -18} } },
-	[86] = { .set = { {2, -27}, {-5, -36}, {16, -26}, {0, -19} } },
-	[87] = { .set = { {0, -28}, {15, -29}, {-15, -29}, {0, -17} } },
-	[88] = { .set = { {-2, -27}, {5, -36}, {-16, -26}, {0, -19} } },
-	[89] = { .set = { {-4, -25}, {-10, -35}, {-5, -17}, {0, -18} } },
+	[64] = { .set = { {0, -12}, {-16, -24}, {16, -24}, {0, -16} } },
+	[65] = { .set = { {5, -13}, {18, -31}, {-6, -15}, {3, -15} } },
+	[66] = { .set = { {6, -12}, {18, -31}, {-6, -15}, {3, -15} } },
+	[67] = { .set = { {7, -14}, {9, -35}, {5, -18}, {1, -14} } },
+	[68] = { .set = { {7, -14}, {9, -35}, {5, -18}, {1, -14} } },
+	[69] = { .set = { {4, -17}, {-5, -36}, {16, -26}, {0, -17} } },
+	[70] = { .set = { {0, -19}, {15, -30}, {-16, -30}, {0, -17} } },
+	[71] = { .set = { {0, -19}, {15, -30}, {-16, -30}, {0, -17} } },
+	[72] = { .set = { {-4, -17}, {5, -36}, {-16, -26}, {0, -17} } },
+	[73] = { .set = { {-7, -14}, {-9, -35}, {-5, -18}, {-1, -14} } },
+	[74] = { .set = { {-7, -14}, {-9, -35}, {-5, -18}, {-1, -14} } },
+	[75] = { .set = { {-6, -13}, {-19, -31}, {5, -15}, {-4, -15} } },
+	[76] = { .set = { {-7, -12}, {-19, -31}, {5, -15}, {-4, -15} } },
+	[77] = { .set = { {-3, -20}, {-14, -13}, {7, -5}, {-1, -15} } },
+	[78] = { .set = { {-5, -19}, {-14, -11}, {7, -4}, {-2, -15} } },
+	[79] = { .set = { {0, -21}, {-16, -18}, {16, -18}, {0, -18} } },
+	[80] = { .set = { {0, -20}, {14, -21}, {-9, -12}, {-1, -17} } },
+	[81] = { .set = { {2, -21}, {6, -25}, {4, -11}, {-3, -18} } },
+	[82] = { .set = { {2, -22}, {-8, -30}, {14, -19}, {-4, -16} } },
+	[83] = { .set = { {0, -21}, {16, -20}, {-14, -20}, {0, -13} } },
+	[84] = { .set = { {-3, -22}, {7, -30}, {-15, -19}, {3, -16} } },
+	[85] = { .set = { {-3, -21}, {-7, -25}, {-5, -11}, {2, -18} } },
+	[86] = { .set = { {-1, -20}, {-15, -21}, {8, -12}, {0, -17} } },
+	[87] = { .set = { {0, -24}, {-16, -24}, {16, -24}, {0, -17} } },
+	[88] = { .set = { {-4, -25}, {-18, -30}, {7, -14}, {-1, -17} } },
+	[89] = { .set = { {-3, -26}, {-9, -36}, {-4, -18}, {1, -19} } },
+	[90] = { .set = { {-1, -27}, {6, -36}, {-15, -26}, {1, -19} } },
+	[91] = { .set = { {0, -27}, {15, -28}, {-15, -28}, {0, -16} } },
+	[92] = { .set = { {1, -27}, {-6, -36}, {15, -26}, {-1, -19} } },
+	[93] = { .set = { {3, -26}, {9, -36}, {4, -18}, {-1, -19} } },
+	[94] = { .set = { {3, -25}, {17, -30}, {-8, -14}, {0, -17} } },
+	[95] = { .set = { {0, -24}, {-16, -24}, {16, -24}, {0, -17} } },
+	[96] = { .set = { {4, -25}, {10, -35}, {5, -17}, {0, -18} } },
+	[97] = { .set = { {2, -27}, {-5, -36}, {16, -26}, {0, -19} } },
+	[98] = { .set = { {0, -28}, {15, -29}, {-15, -29}, {0, -17} } },
+	[99] = { .set = { {-2, -27}, {5, -36}, {-16, -26}, {0, -19} } },
+	[100] = { .set = { {-4, -25}, {-10, -35}, {-5, -17}, {0, -18} } },
 };
 
 static const ax_anim *const sDusknoirAnimTable1[] = {
