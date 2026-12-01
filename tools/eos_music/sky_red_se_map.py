@@ -167,6 +167,8 @@ SE_MAP = {
     588: (0x1B15, "SE_NUM_EVENT_MAIN10_HOUKOU_02: a roar from afar (EoS m10a0701) se_Play(6933)"),
     589: (0x1B16, "SE_NUM_EVENT_MAIN10_HOUKOU_03: a roar from afar (EoS m10a0501) se_Play(6934)"),
     590: (0x1B17, "SE_NUM_EVENT_MAIN10_ASHIOTO_03: Groudon's footstep (EoS m10a1001) se_Play(6935)"),
+    # 591: chapter 11 scene SEs (documentation/Features/SkyChapter11.md), the same way.
+    591: (0x1411, "SE_NUM_EVENT_MOTION_CLAP_01_L: the guild applauds, looped (EoS m11a0201 se_Play(5137), se_FadeOut)"),
     600: (0x101C, "SE_NUM_EFF_NIGHTMARE: effect animation #1 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     601: (0x0705, "SE_NUM_EFF_DIVE: effect animation #2 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     602: (0x0704, "SE_NUM_EFF_DIG: effect animation #3 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
@@ -500,7 +502,7 @@ SE_MAP = {
 # Music player (song table player fields) for the SEs put in slots that are
 # empty in Red (empty_song, player 0 = the BGM player): SE player 5, the one
 # Red's own ground-scene sounds (464, 466, 473, 482, ...) use.
-SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 591)]}
+SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 592)]}
 # Team Skull's apples repeat under the whole of m09a0701 (SCENE_SE_REPEAT) while
 # the scene's other SEs play: on player 5 the next one (525, an actor's motion)
 # took its place (on player 4, an actor's motion sound did), so it has player 7
@@ -508,7 +510,7 @@ SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 591)]}
 # own. m09a0701 stops it by its id (FANFARE_STOP2).
 SCENE_SE_PLAYERS[576] = 7
 # Scene SEs in those slots that loop as EoS's do (the script stops them: se_FadeOut / se_Stop)
-SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571, 572, 579}
+SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571, 572, 579, 591}
 # Scene SEs EoS repeats whole until the scene stops it: their sequence has no
 # loop point of its own (EoS's _L name), so it loops from its first tick.
 SCENE_SE_REPEAT = {576}

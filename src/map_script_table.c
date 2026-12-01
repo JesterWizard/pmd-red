@@ -931,6 +931,7 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_FOGBOUND_LAKE] = &gGroundScript_gs189,
     [MAP_SKY_FOGBOUND_LAKE_GEYSERS] = &gGroundScript_gs189,
     [MAP_SKY_FOGBOUND_LAKE_TIME_GEAR] = &gGroundScript_gs189,
+    [MAP_SKY_GUILD_ENTRANCE_NIGHT] = &gGroundScript_gs190,
     [MAP_SKY_GUILD_B2F_CH8] = &gGroundScript_gs187,
     [MAP_SKY_GUILD_MESS_HALL_CH8] = &gGroundScript_gs187,
     [MAP_SKY_GUILD_CREW_ROOM_CH8] = &gGroundScript_gs187,
@@ -946,5 +947,15 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_TIME_FLOW_CH10] = &gGroundScript_gs189,
     [MAP_SKY_STEAM_CAVE_CH3] = &gGroundScript_gs181,
     [MAP_SKY_UPPER_STEAM_CAVE_CH3] = &gGroundScript_gs181,
+    /* chapter 11: one station file, gs190 (Red's Mt. Thunder end slot) */
+    [MAP_SKY_GUILD_CREW_ROOM_CH11] = &gGroundScript_gs190,
+    [MAP_SKY_GUILD_B2F_CH11] = &gGroundScript_gs190,
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH11] = &gGroundScript_gs190,
+    [MAP_SKY_TREASURE_TOWN_WEST_CH11] = &gGroundScript_gs190,
+    [MAP_SKY_GUILD_MESS_HALL_CH11] = &gGroundScript_gs190,
+    [MAP_SKY_TIME_FLOW_CH11] = &gGroundScript_gs190,
+    [MAP_SKY_STEAM_CAVE_PEAK_CH11] = &gGroundScript_gs190,
+    [MAP_SKY_FOGBOUND_LAKE_CH11] = &gGroundScript_gs190,
+    [MAP_SKY_GROVYLE_CLOSEUP_CH11] = &gGroundScript_gs190,
 #endif
 };

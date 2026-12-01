@@ -1927,6 +1927,14 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Fogbound Lake"),
     },
+    [MAP_SKY_GUILD_ENTRANCE_NIGHT] = {
+        /* EoS G01P01C: Wigglytuff's Guild, the gate at night; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_ENTRANCE_NIGHT,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
     [MAP_SKY_SPINDA_CAFE] = {
         /* EoS P01P04A: Spinda's Café; unk0 6: dual BG layers */
         .unk0 = 6,
@@ -2576,6 +2584,87 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .mapFileTableId = MAP_FILE_ID_SKY_UPPER_STEAM_CAVE,
         .unk6 = -1,
         .text = _("Upper Steam Cave"),
+    },
+    [MAP_SKY_GUILD_CREW_ROOM_CH11] = {
+        /* MAP_SKY_GUILD_CREW_ROOM's files; a map id of its own so that SELECT_MAP
+         * selects chapter 11's station (gs190) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_B2F_CH11] = {
+        /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
+         * selects chapter 11's station (gs190) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH11] = {
+        /* MAP_SKY_GUILD_CREW_ROOM_NIGHT's files; a map id of its own so that SELECT_MAP
+         * selects chapter 11's station (gs190) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_NIGHT,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_TREASURE_TOWN_WEST_CH11] = {
+        /* MAP_SKY_TREASURE_TOWN_WEST's files; a map id of its own so that SELECT_MAP
+         * selects chapter 11's station (gs190) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_WEST,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_GUILD_MESS_HALL_CH11] = {
+        /* MAP_SKY_GUILD_MESS_HALL's files; a map id of its own so that SELECT_MAP
+         * selects chapter 11's station (gs190) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_MESS_HALL,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_TIME_FLOW_CH11] = {
+        /* MAP_SKY_TIME_FLOW's files; a map id of its own so that SELECT_MAP
+         * selects chapter 11's station (gs190) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TIME_FLOW,
+        .unk6 = -1,
+        .text = _("Time Gear"),
+    },
+    [MAP_SKY_STEAM_CAVE_PEAK_CH11] = {
+        /* MAP_SKY_STEAM_CAVE_PEAK's files; a map id of its own so that SELECT_MAP
+         * selects chapter 11's station (gs190) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_STEAM_CAVE_PEAK,
+        .unk6 = -1,
+        .text = _("Steam Cave Peak"),
+    },
+    [MAP_SKY_FOGBOUND_LAKE_CH11] = {
+        /* MAP_SKY_FOGBOUND_LAKE's files; a map id of its own so that SELECT_MAP
+         * selects chapter 11's station (gs190) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FOGBOUND_LAKE,
+        .unk6 = -1,
+        .text = _("Fogbound Lake"),
+    },
+    [MAP_SKY_GROVYLE_CLOSEUP_CH11] = {
+        /* MAP_SKY_GROVYLE_CLOSEUP's files; a map id of its own so that SELECT_MAP
+         * selects chapter 11's station (gs190) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GROVYLE_CLOSEUP,
+        .unk6 = -1,
+        .text = _("Time Gear"),
     },
 #endif
 };

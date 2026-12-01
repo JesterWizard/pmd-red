@@ -81,7 +81,10 @@ RED_WALL = 2          # impassable wall
 RED_PLAYER_SPAWN = 4  # gDungeon->playerSpawn (a room without one fails generation)
 RED_TEAM = [22, 23, 24, 25, 26, 27]  # team slots 1-6 (gDungeon->unkE220: leader, partner, ...)
 EOS_TILE_TO_RED = {0x00: RED_FLOOR, 0x02: RED_WALL, 0x04: RED_TEAM[0], 0x60: RED_TEAM[1],
-                   0x61: RED_TEAM[2], 0x62: RED_TEAM[3]}
+                   0x61: RED_TEAM[2], 0x62: RED_TEAM[3],
+                   # Amp Clearing's room (fixed floor 4): EoS's hallway walls and floor
+                   0x01: RED_WALL, 0x03: RED_WALL, 0x0E: RED_WALL, 0x0F: RED_WALL, 0x09: RED_FLOOR,
+                   0x63: RED_FLOOR}
 
 
 def constants(path, prefix):

@@ -39,6 +39,7 @@ CH4 = "src/data/ground/sky/sky_ch4_events.h"
 CH5 = "src/data/ground/sky/sky_ch5_events.h"
 CH9 = "src/data/ground/sky/sky_ch9_events.h"
 CH10 = "src/data/ground/sky/sky_ch10_events.h"
+CH11 = "src/data/ground/sky/sky_ch11_events.h"
 SCENES = {
     "d01p01": "events/sky/scenes/sky_d01p01_scenes.scene",   # gs178, chapter 1
     "d01p02": "events/sky/scenes/sky_d01p02_scenes.scene",   # gs179, Beach Cave's pit
@@ -48,9 +49,10 @@ SCENES = {
     "d04p01": "events/sky/scenes/sky_d04p01_scenes.scene",   # gs184, chapter 5
     "d06p01": "events/sky/scenes/sky_d06p01_scenes.scene",   # gs188, chapter 9
     "d06p02": "events/sky/scenes/sky_d06p02_scenes.scene",   # gs189, chapter 10
+    "d06p03": "events/sky/scenes/sky_d06p03_scenes.scene",   # gs190, chapter 11
 }
 STATION_FILE = {"gs178": "d01p01", "gs179": "d01p02", "gs180": "d02p01", "gs181": "d02p02",
-                "gs182": "d03p01", "gs184": "d04p01", "gs188": "d06p01", "gs189": "d06p02"}
+                "gs182": "d03p01", "gs184": "d04p01", "gs188": "d06p01", "gs189": "d06p02", "gs190": "d06p03"}
 # chapter 1's scene names (its scene file lists them in a header table)
 CH1_NAMES = {
     ("d01p01", 4): ("m01a0101", "Storm at sea"), ("d01p01", 5): ("m01a0103", "Washed ashore"),
@@ -88,7 +90,11 @@ NAMES = {
     "m10a1209": "the Time Gear", "m10a0901": "the peak", "m10a0902": "the guild at the lake",
     "m10a0903": "Groudon", "m10a1201": "Uxie's lake at night", "m10a1204": "Behold!",
     "m10a1206": "Uxie's story", "m10a1207": "the lights", "m10a1208": "the guild arrives",
-    "m10a1210": "the lake's glow", "m10a1211": "the Time Gear's glow", "m10a1212": "time restored", "m10d0952": "Groudon's heart, remembered",
+    "m10a1210": "the lake's glow", "m11a0201": "Dusknoir's coming!", "m11a0301": "the night",
+    "m11a0303": "the gate at night", "m11a0401": "Dusknoir in town?", "m11a0501": "Dusknoir",
+    "m11a0502": "the guild's welcome", "m11a0601": "dinner with Dusknoir", "m11a0702": "the night",
+    "m11a0703": "time's flow", "m11a0704": "the hero's doubts", "m11a0705": "Groudon, remembered",
+    "m11a0706": "Uxie, remembered", "m11a0707": "the dream: Grovyle", "m11d0512": "Dusknoir, remembered", "m10a1211": "the Time Gear's glow", "m10a1212": "time restored", "m10d0952": "Groudon's heart, remembered",
 }
 # scenes that start at another scenario than the one carried to them
 # ((list, group): scenario): the faint path's first night back (m02a0601-0603)
@@ -135,6 +141,11 @@ LISTS = [
     (10, "Fogbound Lake", CH10, "SKY_CH10_AFTER_SAVE", (11, 5), "d06p02", False),
     # EoS plays this one in its chapter 20 (not in the demo's story)
     (10, "Flashback (EoS chapter 20)", CH10, "SKY_CH10_FLASHBACKS", (11, 5), "d06p02", False),
+    (11, "The morning: Dusknoir", CH11, "SKY_CH11_ARRIVAL", (12, 0), "d06p03", True),
+    (11, "The address", CH11, "SKY_CH11_ADDRESS", (12, 0), "d06p03", False),
+    (11, "Dusknoir in town", CH11, "SKY_CH11_TOWN", (12, 3), "d06p03", False),
+    (11, "The night", CH11, "SKY_CH11_DAY_END", (12, 1), "d06p03", False),
+    (11, "Flashback (a later chapter)", CH11, "SKY_CH11_FLASHBACKS", (12, 4), "d06p03", False),
 ]
 # the dungeons, by their debug events: (chapter, name, script id, before which list)
 DUNGEONS = [

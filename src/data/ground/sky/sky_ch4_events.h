@@ -119,6 +119,9 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
      * days -> (8, 8) ($SCENARIO_MAIN_BIT_FLAG[11]); (8, 8) with a cleared job
      * -> (8, 9); (8, 9) -> (9, 0) and EVENT_DIVIDE: EoS's chapter 8
      * (sky_ch8_events.h). (8, 4) and (8, 5), which EoS steps elsewhere, go on to (8, 6). */
+    /* chapter 11 (sky_ch11_events.h): (12, 1) EoS EVENT_M11_03, (12, 4) EVENT_M11_06_07 */
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 1, /* to label */ 25),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 4, /* to label */ 25),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 4, /* to label */ 16),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 5, /* to label */ 16),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 6, /* to label */ 17),
@@ -127,6 +130,8 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 9, /* to label */ 20),
     /* (9, 0)-(9, 1): a day of jobs before the expedition leaves */
     JUMP_LABEL(21),
+  LABEL(25),
+    JUMP_SCRIPT(SKY_CH11_DAY_END_EVENT),
   LABEL(16),
     SCENARIO_CALC(SCENARIO_MAIN, 8, 6),
     JUMP_LABEL(21),

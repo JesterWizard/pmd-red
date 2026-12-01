@@ -130,5 +130,6 @@ python3 tools/event_editor/ch10/camps.py EOS.nds
 ([`checks/chapter10.py`](../../scripts/cloud/sky_regression/checks/chapter10.py)):
 `ch10` plays the arrival, the free roam and the way on (m10a0301) into Steam
 Cave; `ch10peak` plays EVENT_M10_09 in EoS's order, wins the Groudon fight,
-saves at m10a1101, Continues through Fogbound Lake to (12, 0). `ch9forest` now
+saves at m10a1101, Continues through Fogbound Lake to (12, 0) and chapter
+11's crew room. `ch9forest` now
 ends with chapter 10's arrival.

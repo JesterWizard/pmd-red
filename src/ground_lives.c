@@ -193,6 +193,8 @@ static const struct GroundLiveTypeData sSkyLivesTypeData[SKY_LIVES_KIND_COUNT] =
     [SKY_LIVES_ILLUMISE2 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ILLUMISE, "", 2, 1 },
     [SKY_LIVES_ILLUMISE3 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ILLUMISE, "", 2, 1 },
     [SKY_LIVES_ILLUMISE4 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ILLUMISE, "", 2, 1 },
+    [SKY_LIVES_DUSKNOIR - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_DUSKNOIR, "", 2, 1 },
+    [SKY_LIVES_SNEASEL - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_SNEASEL, "", 2, 1 },
 };
 
 static inline const struct GroundLiveTypeData *GetLivesTypeData(s32 kind)

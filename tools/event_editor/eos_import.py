@@ -143,6 +143,9 @@ ACTORS = {
     "NPC_IRUMIIZE2": ("ILLUMISE2", "SKY_LIVES_ILLUMISE2"),
     "NPC_IRUMIIZE3": ("ILLUMISE3", "SKY_LIVES_ILLUMISE3"),
     "NPC_IRUMIIZE4": ("ILLUMISE4", "SKY_LIVES_ILLUMISE4"),
+    # chapter 11
+    "NPC_YONOWAARU": ("DUSKNOIR", "SKY_LIVES_DUSKNOIR"),
+    "NPC_NYUURA": ("SNEASEL", "SKY_LIVES_SNEASEL"),
 }
 
 # EoS object (SSA object name) -> object kind
@@ -266,8 +269,15 @@ LEVELS.update({"D09P11A": "SKY_STEAM_CAVE", "D10P21A": "SKY_UPPER_STEAM_CAVE", "
                "P04P01C": "SKY_FOGBOUND_LAKE", "V10P01C": "SKY_FOGBOUND_LAKE_GEYSERS",
                "V10P03C": "SKY_FOGBOUND_LAKE_TIME_GEAR"})
 LEVELS_CH10 = {"P03P02A": "SKY_FOGGY_FOREST_END_CH10", "V03P09A": "SKY_TIME_FLOW_CH10"}
-LEVELS_CHAPTER = {10: LEVELS_CH10}
-BLACK_MAPS = {10: "SKY_UPPER_STEAM_CAVE"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
+# chapter 11 (SkyChapter11.md): its scenes are on gs190 (Red's Mt. Thunder end slot)
+LEVELS.update({"G01P01C": "SKY_GUILD_ENTRANCE_NIGHT"})
+LEVELS_CH11 = {"G01P07A": "SKY_GUILD_CREW_ROOM_CH11", "G01P04A": "SKY_GUILD_B2F_CH11",
+               "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH11", "T01P02A": "SKY_TREASURE_TOWN_WEST_CH11",
+               "G01P06B": "SKY_GUILD_MESS_HALL_CH11", "V03P09A": "SKY_TIME_FLOW_CH11",
+               "D10P41A": "SKY_STEAM_CAVE_PEAK_CH11", "P04P01C": "SKY_FOGBOUND_LAKE_CH11",
+               "V03P12A": "SKY_GROVYLE_CLOSEUP_CH11"}
+LEVELS_CHAPTER = {10: LEVELS_CH10, 11: LEVELS_CH11}
+BLACK_MAPS = {10: "SKY_UPPER_STEAM_CAVE", 11: "SKY_GUILD_B2F_CH11"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
 LEVELS_CH7 = {"G01P03A": "SKY_GUILD_B1F_CH7", "G01P04A": "SKY_GUILD_B2F_CH7",
               "G01P07A": "SKY_GUILD_CREW_ROOM_CH7", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH7",
               "G01P06B": "SKY_GUILD_MESS_HALL_CH7", "G01P05C": "SKY_GUILD_WIGGLYTUFF_NIGHT_CH7"}
@@ -3503,6 +3513,45 @@ def chapter10_station(rom, out: Path) -> int:
     return 0
 
 
+# Chapter 11 (EoS's M11: Dusknoir comes to Treasure Town) in play order (SkyChapter11.md).
+# The morning address (c00a0101), dinner (c00a0501, c00a0601) and the morning
+# (c00a0201) are chapter 3's / 2's scenes (gs181, gs180).
+CHAPTER11_FIRST_GROUP = 1
+CHAPTER11_STATION = [
+    # EVENT_M11_01 at (12, 0): the card; EVENT_M11_02: the address's news ((12, 1))
+    ("G01P07A", "m11a0101", 0), ("G01P04A", "m11a0201", 0),
+    # EVENT_M11_03 (the day's end at (12, 1)): the night ((12, 2)), the gate at night
+    ("G01P07C", "m11a0301", 0), ("G01P01C", "m11a0303", 0),
+    # EVENT_M11_04: the address ((12, 3)); EVENT_M11_05: Dusknoir in Treasure Town ((12, 4))
+    ("G01P04A", "m11a0401", 0), ("T01P02A", "m11a0501", 0), ("G01P04A", "m11a0502", 0),
+    # EVENT_M11_06_07 (the day's end at (12, 4)): dinner with Dusknoir, the night, the dream ((13, 0))
+    ("G01P06B", "m11a0601", 0), ("G01P07C", "m11a0702", 0), ("V03P09A", "m11a0703", 0),
+    ("G01P07C", "m11a0704", 0), ("D10P41A", "m11a0705", 0), ("P04P01C", "m11a0706", 0),
+    ("V03P12A", "m11a0707", 0),
+    # a flashback EoS plays in a later chapter (the debug menu's Scenes)
+    ("T01P02A", "m11d0512", 0),
+]
+
+
+def chapter11_station(rom, out: Path) -> int:
+    """All of chapter 11 as one draft of gs190's scene file (groups CHAPTER11_FIRST_GROUP.., in play order)."""
+    if rom is None:
+        raise SystemExit("--chapter11-station needs the EoS ROM")
+    sf = SceneFile("D06P03", rom, prefix="s_gs190_", debug_file="src/data/ground/sky/ground_data_d06p03_station.h",
+                   first_group=CHAPTER11_FIRST_GROUP, chapter=11)
+    load_items(rom, sf)
+    for level, name, sector in CHAPTER11_STATION:
+        sf.add(*rom.load(f"SCRIPT/{level}/{name}"), sector=sector)
+    out.write_text(sf.text(["Explorers of Sky chapter 11 (EoS's M11 scripts) on its station gs190 (SkyChapter11.md),",
+                            "in play order. Draft: translated by tools/event_editor/eos_import.py --chapter11-station;",
+                            "group 0 is a placeholder. Hand-tune it; `TODO eos` marks what was not translated."]))
+    st = sf.stats()
+    print(f"{out}: {len(sf.groups)} groups, {st['translated']} commands translated, {st['todo']} TODO")
+    for n in sf.notes:
+        print(f"note: {n}", file=sys.stderr)
+    return 0
+
+
 def chapter8_station(rom, out: Path) -> int:
     """All of chapter 8 as one draft of gs187's scene file (groups CHAPTER8_FIRST_GROUP.., in play order)."""
     if rom is None:
@@ -3631,6 +3680,8 @@ def main(argv=None) -> int:
                     help="all of chapter 9 in play order as one draft of gs188's scene file (CHAPTER9_STATION)")
     ap.add_argument("--chapter10-station", metavar="FILE",
                     help="all of chapter 10 in play order as one draft of gs189's scene file (CHAPTER10_STATION)")
+    ap.add_argument("--chapter11-station", metavar="FILE",
+                    help="all of chapter 11 in play order as one draft of gs190's scene file (CHAPTER11_STATION)")
     ap.add_argument("--chapter7-station", metavar="FILE",
                     help="all of chapter 7 in play order as one draft of gs186's scene file (CHAPTER7_STATION)")
     args = ap.parse_args(argv)
@@ -3649,6 +3700,8 @@ def main(argv=None) -> int:
         return chapter9_station(rom, Path(args.chapter9_station))
     if args.chapter10_station:
         return chapter10_station(rom, Path(args.chapter10_station))
+    if args.chapter11_station:
+        return chapter11_station(rom, Path(args.chapter11_station))
     if args.chapter3_station:
         return chapter3_station(rom, Path(args.chapter3_station))
     if args.chapter2:

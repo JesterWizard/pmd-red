@@ -3,7 +3,7 @@ documentation/Features/SkyChapter10.md): `ch10` boots at (11, 0)
 (DEBUG_BOOT_EVENT=SKY_CH10_START): EVENT_M10_01 (the card, Steam Cave's way in),
 the free roam, the way on, EVENT_M10_03 (the guild at the lake) into Steam Cave;
 `ch10peak` plays EVENT_M10_09 into Steam Cave Peak, the Groudon fight,
-m10a1101's save, Continue, Fogbound Lake and the demo's end at (12, 0)."""
+m10a1101's save, Continue, Fogbound Lake and chapter 11's start at (12, 0)."""
 
 from harness import check, expect
 
@@ -63,13 +63,14 @@ def ch10_groudon(t):
 
 
 @check("ch10peak", "Continue from m10a1101's save plays Fogbound Lake's scenes in EoS's order (m10a1201 .. "
-                   "m10a1213), then (12, 0): the demo's end")
+                   "m10a1213), then (12, 0): chapter 11's card and crew room")
 def ch10_lake(t):
     yield from t.wait_event("ch10_continued")
-    r = yield from maps_in_order(t, LAKE_MAPS, lambda f: t.events.get("ch10_demo_end") == f.n)
-    sc = t.run.data["ch10_demo_end"]
+    r = yield from maps_in_order(t, LAKE_MAPS + [("m11a0101", "MAP_SKY_GUILD_CREW_ROOM_CH11")],
+                                 lambda f: t.events.get("ch10_next_chapter") == f.n)
+    sc, where = t.run.data["ch10_next_chapter"]
     expect(sc == (12, 0), f"scenario {sc}")
-    return f"{r}; the demo ends at {sc}"
+    return f"{r}; chapter 11: {where} at {sc}"
 
 
 @check("ch10rest", "Upper Steam Cave's rest stop (a one-layer EoS map) draws, and its way on (m10a0601) enters "

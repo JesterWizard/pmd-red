@@ -362,6 +362,17 @@ enum GroundMapID
     MAP_SKY_FOGBOUND_LAKE,  /* EoS P04P01C: Fogbound Lake */
     MAP_SKY_FOGBOUND_LAKE_GEYSERS,  /* EoS V10P01C: Fogbound Lake, the geysers */
     MAP_SKY_FOGBOUND_LAKE_TIME_GEAR,  /* EoS V10P03C: Fogbound Lake, the Time Gear */
+    MAP_SKY_GUILD_ENTRANCE_NIGHT,  /* EoS G01P01C: Wigglytuff's Guild, the gate at night */
+    /* chapter 11's maps under ids of their own (gs190) */
+    MAP_SKY_GUILD_CREW_ROOM_CH11,
+    MAP_SKY_GUILD_B2F_CH11,
+    MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH11,
+    MAP_SKY_TREASURE_TOWN_WEST_CH11,
+    MAP_SKY_GUILD_MESS_HALL_CH11,
+    MAP_SKY_TIME_FLOW_CH11,
+    MAP_SKY_STEAM_CAVE_PEAK_CH11,
+    MAP_SKY_FOGBOUND_LAKE_CH11,
+    MAP_SKY_GROVYLE_CLOSEUP_CH11,
     /* chapter 10's maps under ids of their own (gs189), and its free-roam
      * maps (gs181) */
     MAP_SKY_FOGGY_FOREST_END_CH10,

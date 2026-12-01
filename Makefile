@@ -44,6 +44,9 @@ DEBUG_BOOT_FLOOR ?=
 DEBUG_BOOT_SEED ?=
 # Test hook: make DEBUG_BOOT_EVENT=... DEBUG_BOOT_LEVEL=8 → the team DEBUG_BOOT_EVENT creates starts at that level.
 DEBUG_BOOT_LEVEL ?=
+# Test hook: make DEBUG_BOOT_EVENT=... DEBUG_BOOT_SCENARIO=12,4 → SCENARIO_MAIN is (12, 4) when the event starts.
+DEBUG_BOOT_SCENARIO ?=
+comma := ,
 
 PREFIX := arm-none-eabi-
 OBJCOPY := $(PREFIX)objcopy
@@ -168,6 +171,9 @@ CPPFLAGS += -DDEBUG_BOOT_FLOOR=$(DEBUG_BOOT_FLOOR)
 endif
 ifneq ($(DEBUG_BOOT_SEED),)
 CPPFLAGS += -DDEBUG_BOOT_SEED=$(DEBUG_BOOT_SEED)
+endif
+ifneq ($(DEBUG_BOOT_SCENARIO),)
+CPPFLAGS += -DDEBUG_BOOT_SCENARIO=$(DEBUG_BOOT_SCENARIO)
 endif
 
 #### Files ####
@@ -304,7 +310,7 @@ GROUND_STORY_STAMP := $(BUILD_DIR)/.ground_story_$(GROUND_STORY_DIR)
 # Songs and asm (song table, sky-only seq_*/sky_bgm_* songs) test SKY_STORY too.
 SKY_STORY_OBJECTS := $(C_OBJECTS) $(SONG_OBJS) $(ASM_OBJECTS)
 $(if $(wildcard $(GROUND_STORY_STAMP)),,$(shell mkdir -p $(BUILD_DIR) && rm -f $(BUILD_DIR)/.ground_story_* && touch $(GROUND_STORY_STAMP)))
-DEBUG_BOOT_STAMP := $(BUILD_DIR)/.debug_boot_$(if $(DEBUG_BOOT_MAP),$(DEBUG_BOOT_MAP),none)_$(if $(DEBUG_BOOT_EVENT),$(DEBUG_BOOT_EVENT),none)_$(if $(DEBUG_BOOT_FLOOR),$(DEBUG_BOOT_FLOOR),none)_$(DEBUG_BOOT_STARTER)_$(DEBUG_BOOT_PARTNER)$(if $(DEBUG_BOOT_SEED),_seed$(DEBUG_BOOT_SEED))$(if $(DEBUG_BOOT_LEVEL),_lv$(DEBUG_BOOT_LEVEL))
+DEBUG_BOOT_STAMP := $(BUILD_DIR)/.debug_boot_$(if $(DEBUG_BOOT_MAP),$(DEBUG_BOOT_MAP),none)_$(if $(DEBUG_BOOT_EVENT),$(DEBUG_BOOT_EVENT),none)_$(if $(DEBUG_BOOT_FLOOR),$(DEBUG_BOOT_FLOOR),none)_$(DEBUG_BOOT_STARTER)_$(DEBUG_BOOT_PARTNER)$(if $(DEBUG_BOOT_SEED),_seed$(DEBUG_BOOT_SEED))$(if $(DEBUG_BOOT_LEVEL),_lv$(DEBUG_BOOT_LEVEL))$(if $(DEBUG_BOOT_SCENARIO),_scn$(subst $(comma),_,$(DEBUG_BOOT_SCENARIO)))
 # GNU make skips a missing prerequisite that has a recipe when the target already
 # exists (the .SECONDARY: above), so the rule below would never run after a flip.
 # Create a missing stamp at parse time instead; the new mtime forces main_loops.o.
@@ -398,7 +404,7 @@ $(GROUND_STORY_STAMP):
 	@echo "Ground story pack: $(GROUND_STORY_DIR) (custom_story=$(CUSTOM_STORY_FLAG))"
 
 # Rebuild main_loops when the DEBUG_BOOT_MAP test hook flips
-$(C_BUILDDIR)/main_loops.o $(C_BUILDDIR)/ground_main.o $(C_BUILDDIR)/ground_script.o $(C_BUILDDIR)/run_dungeon.o: $(DEBUG_BOOT_STAMP)
+$(C_BUILDDIR)/main_loops.o $(C_BUILDDIR)/ground_main.o $(C_BUILDDIR)/ground_script.o $(C_BUILDDIR)/run_dungeon.o $(C_BUILDDIR)/ground_event_data.o: $(DEBUG_BOOT_STAMP)
 $(DEBUG_BOOT_STAMP):
 	@mkdir -p $(BUILD_DIR)
 	@rm -f $(BUILD_DIR)/.debug_boot_*

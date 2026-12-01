@@ -1962,5 +1962,12 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EV1003Cm",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_GUILD_ENTRANCE_NIGHT] = {
+        /* g01p01c: Wigglytuff's Guild, the gate at night */
+        .bplFileName = "EG0101C",
+        .bpcFileName = "EG0101Cc",
+        .bmaFileName = "EG0101Cm",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

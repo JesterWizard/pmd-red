@@ -155,7 +155,10 @@
 #define SKY_LIVES_ILLUMISE2       220 /* NPC_IRUMIIZE2 */
 #define SKY_LIVES_ILLUMISE3       221 /* NPC_IRUMIIZE3 */
 #define SKY_LIVES_ILLUMISE4       222 /* NPC_IRUMIIZE4 */
-#define SKY_LIVES_KIND_COUNT 76
+/* Chapter 11 (documentation/Features/SkyChapter11.md) */
+#define SKY_LIVES_DUSKNOIR        223 /* NPC_YONOWAARU */
+#define SKY_LIVES_SNEASEL         224 /* NPC_NYUURA (the Hot Spring, chapter 11) */
+#define SKY_LIVES_KIND_COUNT 78
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -418,6 +421,8 @@ extern u8 gSkyBossExp;
 #define SE_SKY_GROUDON_ROAR_FAR                588 /* SE_NUM_EVENT_MAIN10_HOUKOU_02 (0x1B15) */
 #define SE_SKY_GROUDON_ROAR_FAR_2              589 /* SE_NUM_EVENT_MAIN10_HOUKOU_03 (0x1B16) */
 #define SE_SKY_GROUDON_STEP_3                  590 /* SE_NUM_EVENT_MAIN10_ASHIOTO_03 (0x1B17) */
+/* chapter 11 (documentation/Features/SkyChapter11.md) */
+#define SE_SKY_GUILD_CLAP                   591 /* SE_NUM_EVENT_MOTION_CLAP_01_L (0x1411): the guild applauds, loops */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
@@ -848,7 +853,24 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH10_START                   EVENT_M01E09A_L010
 #define SKY_REST_STOP_DEBUG_EVENT        EVENT_M01E09A_L011
 #define SKY_STEAM_CAVE_PEAK_DEBUG_EVENT  EVENT_M01E09A_L012
-#define SKY_CH10_NEXT_EVENT              SKY_DEMO_END_EVENT
+#define SKY_CH10_NEXT_EVENT              SKY_CH11_ARRIVAL_EVENT
+
+/* Chapter 11 (EoS's M11 scripts, "Dusknoir": documentation/Features/SkyChapter11.md)
+ * runs in Red's slots EVENT_M01E09A_L013 .. EVENT_M01E10A_L002,
+ * src/data/ground/sky/sky_ch11_events.h:
+ *   SKY_CH11_ARRIVAL_EVENT: (12, 0), after m10a1213 (EoS EVENT_M11_01);
+ *   SKY_CH11_ADDRESS_EVENT: leaving the crew room from (12, 0) (EVENT_M11_02,
+ *     _04, and chapter 12's EVENT_M12_01, _03B; SKY_CH3_ADDRESS);
+ *   SKY_CH11_TOWN_EVENT: on the way to the west side at (12, 3) (EVENT_M11_05);
+ *   SKY_CH11_DAY_END_EVENT: (12, 1)'s and (12, 4)'s ends (EVENT_M11_03, _06_07);
+ *   SKY_CH11_START: make DEBUG_BOOT_EVENT=... ((12, 0)).
+ * SKY_CH11_NEXT_EVENT: what (13, 0) goes on with. */
+#define SKY_CH11_ARRIVAL_EVENT           EVENT_M01E09A_L013
+#define SKY_CH11_ADDRESS_EVENT           EVENT_M01E09A_L014
+#define SKY_CH11_TOWN_EVENT              EVENT_M01E09A_L015
+#define SKY_CH11_DAY_END_EVENT           EVENT_M01E10A_L001
+#define SKY_CH11_START                   EVENT_M01E10A_L002
+#define SKY_CH11_NEXT_EVENT              SKY_DEMO_END_EVENT
 
 /* src/pelipper_board.c: a day passed; the boards roll new jobs when next opened. */
 void SkyBoards_NewDay(void);

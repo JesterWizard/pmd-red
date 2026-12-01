@@ -1,0 +1,86 @@
+# Sky demake: chapter 11, "Dusknoir"
+
+`chapter_status.py --chapter 11` means EoS's M11 scripts: the first half of
+EoS's in-game chapter 10, "Dusknoir" (its card is in m11a0101). Back at the
+guild after the expedition, the crew hears that the famous explorer Dusknoir
+is coming, meets him in Treasure Town, and has dinner with him; that night the
+hero dreams of Grovyle. After m11a0707 the scenario is (13, 0): our chapter 12
+([SkyChapter12.md](SkyChapter12.md)).
+
+Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
+--chapter 11` (every M11 scene ported; m11d0512 is a flashback EoS plays in a
+later chapter: the debug menu's Scenes plays it; the townsfolk's um11 talks
+are in the free roam).
+
+## What plays (EoS)
+
+| Coroutine | When (EoS) | Scripts |
+|---|---|---|
+| EVENT_M11_01 | (12, 0): after m10a1213 | m11a0101 (G01P07A: the card); the crew room |
+| EVENT_M11_02 | leaving the crew room at (12, 0) | c00a0101 (the address), m11a0201 (Dusknoir is coming: (12, 1)); B2F |
+| EVENT_M11_03 | the day's end at (12, 1) | c00a0501, c00a0601 (dinner), m11a0301 ((12, 2)), m11a0303 (G01P01C: the gate at night), c00a0201 (the morning) |
+| EVENT_M11_04 | leaving the crew room at (12, 2) | c00a0101, m11a0401 ((12, 3)); B2F |
+| EVENT_M11_05 | on the way to the west side at (12, 3) (T01P01A enter02, H01P99A enter01) | m11a0501 (T01P02A: Dusknoir, (12, 4)), m11a0502 (B2F) |
+| EVENT_M11_06_07 | the day's end at (12, 4) | m11a0601 (dinner with Dusknoir), m11a0702 .. m11a0707 (the night, the dream: (13, 0)); EVENT_DIVIDE |
+
+A day ends as EoS's do: after a dungeon (`SKY_DAY_END`, which goes on with
+`SKY_CH11_DAY_END_EVENT` at (12, 1) and (12, 4)).
+
+## How it is built
+
+- **Maps**: `MAP_SKY_GUILD_ENTRANCE_NIGHT` (G01P01C, pixel-identical); the
+  guild's maps, Treasure Town's west side, the time flow, Steam Cave's peak,
+  Fogbound Lake and Grovyle's close-up under gs190 ids (`MAP_SKY_*_CH11`).
+  Station: gs190 (Red's Mt. Thunder end slot),
+  [`events/sky/scenes/sky_d06p03_scenes.scene`](../../events/sky/scenes/sky_d06p03_scenes.scene):
+
+  ```bash
+  python3 tools/event_editor/ch11/station.py EOS.nds   # eos_import.py --chapter11-station + its touches
+  ```
+
+  Its touches: EoS's calls with no GBA counterpart (the camera's default, the
+  music's volume, background effects and weather) as comments; Dusknoir's
+  emotes play without their `WAIT_EFFECT` (his sprite never ends one: the
+  scene stalled at his first "!").
+- **Actors**: Dusknoir (`SKY_LIVES_DUSKNOIR`, 223) and Spinda's Café's
+  Sneasel (`SKY_LIVES_SNEASEL`, 224).
+- **Card**: `tools/make_sky_chapter_cards.py`, EoS's chapter 10 card over
+  V02P02A (156, 140).
+- **Sound**: EoS se 0x1411 (the guild's applause, loops) as slot 591.
+- **Flow**: [`src/data/ground/sky/sky_ch11_events.h`](../../src/data/ground/sky/sky_ch11_events.h)
+  in Red's `EVENT_M01E09A_L013` .. `EVENT_M01E10A_L002`. m10a1213 goes on
+  with `SKY_CH11_ARRIVAL_EVENT`; EVENT_DIVIDE_SECOND at (12, 0) plays it, any
+  other (12, x) is the free roam; leaving the crew room from (12, 0) runs
+  `SKY_CH11_ADDRESS_EVENT` (`SKY_CH3_ADDRESS`; also chapter 12's mornings).
+  A save from the old demo end at (12, 0) goes on with chapter 11.
+
+## Free roam
+
+`tools/event_editor/ch11/free_roam_splice.py` (after `ch3/free_roam.py`, which
+now has chapter 11's sets):
+
+```bash
+python3 tools/event_editor/ch3/free_roam.py EOS.nds
+python3 tools/event_editor/ch11/free_roam_splice.py EOS.nds
+```
+
+- EoS's um11 sectors 2 ((12, 1)-(12, 2)), 4 ((12, 3)) and 5 (from (12, 4))
+  in the guild and Treasure Town; Spinda's Café (sector 2), the Hot Spring
+  (2 / 4 / 5) and Sharpedo Bluff (2 / 5) as sectors of their own.
+- The square's west exit and Sharpedo Bluff's way back run
+  `SKY_CH11_TOWN_EVENT` at (12, 3) (EoS T01P01A enter02, H01P99A enter01).
+
+## Debug boots
+
+- `make DEBUG_BOOT_EVENT=SKY_CH11_START`: (12, 0).
+- New: `make DEBUG_BOOT_EVENT=... DEBUG_BOOT_SCENARIO=M,S` sets SCENARIO_MAIN
+  before the event (`SKY_FREE_ROAM_DEBUG_EVENT` then keeps it): e.g.
+  `DEBUG_BOOT_EVENT=SKY_CH11_DAY_END_EVENT DEBUG_BOOT_SCENARIO=12,4`.
+
+## Tests
+
+`scripts/cloud/sky_regression.sh --rom ch11 --rom ch11night --rom ch11town --rom ch11dusk`
+([`checks/chapter11.py`](../../scripts/cloud/sky_regression/checks/chapter11.py)):
+the card and EVENT_M11_02; (12, 1)'s end to the morning and EVENT_M11_04; the
+square's west exit at (12, 3) (EVENT_M11_05); (12, 4)'s end to (13, 0).
+`ch10peak` now ends at chapter 11's crew room.
