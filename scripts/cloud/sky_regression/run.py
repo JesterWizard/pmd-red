@@ -47,6 +47,7 @@ BRISTLE_LEVEL = 15
 WATERFALL_SEED = 7
 WATERFALL_LEVEL = 15
 APPLE_WOODS_LEVEL = 18   # EoS's Apple Woods is harder than Waterfall Cave (12 floors)
+GROUDON_LEVEL = 45   # Steam Cave Peak: Groudon (L30, EoS's boss stats) with A-press attacks
 # Chapter 2's run: the level-1 debug team faints in Drenched Bluff on this seed's floor.
 CH2_SEED = 7
 ROCK_PATH_SEED = 11   # seed 7's Rock Path B5F stops the stairs walker
@@ -124,11 +125,20 @@ ROMS = {
     "ch9": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH9_START"], driver=drivers.ch9, frames=30000,
                 what="chapter 9 from (10, 0): the card, the base camp, Chatot, the way on into Foggy Forest"),
     "ch9forest": dict(vars=["DEBUG_BOOT_EVENT=SKY_FOGGY_FOREST_DEBUG_EVENT", f"DEBUG_BOOT_SEED={ROCK_PATH_SEED}",
-                            f"DEBUG_BOOT_LEVEL={APPLE_WOODS_LEVEL}"], driver=drivers.ch9forest, frames=90000,
-                      what="Foggy Forest 1F-11F, EVENT_M09_06_07 to its save, Continue: m09a0701, the demo's end (11, 0)"),
+                            f"DEBUG_BOOT_LEVEL={APPLE_WOODS_LEVEL}"], driver=drivers.ch9forest, frames=110000,
+                      what="Foggy Forest 1F-11F, EVENT_M09_06_07 to its save, Continue: m09a0701, (11, 0): chapter 10's arrival"),
     "ch9path": dict(vars=["DEBUG_BOOT_EVENT=SKY_BASE_CAMP_DEBUG_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
                           f"DEBUG_BOOT_LEVEL={APPLE_WOODS_LEVEL}"], driver=drivers.ch9path, frames=40000,
                     what="the base camp at (10, 2): Forest Path 1F-5F, EVENT_M09_03 back to the camp (10, 3)"),
+    "ch10": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH10_START"], driver=drivers.ch10, frames=30000,
+                 what="chapter 10 from (11, 0): the card, Steam Cave's way in, the way on, the guild at the lake, "
+                      "into Steam Cave"),
+    "ch10rest": dict(vars=["DEBUG_BOOT_EVENT=SKY_REST_STOP_DEBUG_EVENT"], driver=drivers.ch10rest, frames=12000,
+                     what="Upper Steam Cave's rest stop at (11, 4): the free roam, the way on into Upper Steam Cave"),
+    "ch10peak": dict(vars=["DEBUG_BOOT_EVENT=SKY_STEAM_CAVE_PEAK_DEBUG_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
+                           f"DEBUG_BOOT_LEVEL={GROUDON_LEVEL}"], driver=drivers.ch10peak, frames=110000,
+                     what="Upper Steam Cave cleared (11, 4): EVENT_M10_09, the Groudon fight, m10a1101's save, "
+                          "Continue: Fogbound Lake, the demo's end (12, 0)"),
     "ch8horn": dict(vars=["DEBUG_BOOT_EVENT=SKY_HORN_CAMP_DEBUG_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
                           f"DEBUG_BOOT_LEVEL={APPLE_WOODS_LEVEL}"], driver=drivers.ch8horn, frames=90000,
                     what="Mt. Horn's camp at (9, 4): the way on, Mt. Horn 1F-14F, (10, 0): chapter 9's base camp"),

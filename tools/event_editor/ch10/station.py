@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Chapter 10's station file (documentation/Features/SkyChapter10.md):
+
+    python3 tools/event_editor/ch10/station.py EOS.nds
+
+translates EoS's M10 scenes (eos_import.py --chapter10-station) into
+events/sky/scenes/sky_d06p02_scenes.scene (station gs189) with the hand-made
+touches below, then checks the names:
+
+  * group 0's map (a placeholder: the event scripts select every map);
+  * m10a0201 / m10a0601's supervision_ExecuteCommon(CORO_EVENT_M10_03 / _07):
+    the event script that plays it (EXECUTE_FUNCTION, as chapter 8's Chatot);
+  * m10a1213: EoS's Treasure Bag reward and the Special Episode's unlock
+    (Igglybuff the Prodigy, LEVEL_P17P01A) have no counterpart in the demo
+    (Red's bag keeps its size; there are no Special Episodes): left out, the
+    save stays;
+  * EoS's effects with no GBA counterpart (SetEffect 244 / the light that
+    engulfs Uxie, back_SetEffect(7), the second screen's white) as comments.
+"""
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "events/sky/scenes/sky_d06p02_scenes.scene"
+
+COMMENTS = {
+    "screen2_WhiteOut(0, 30);": "(the second screen: none on the GBA)",
+    "SetEffect<performer 3>(244, 3);": "(an effect the GBA has no counterpart for)",
+    "WaitEffect<performer 3>();": "(with it)",
+    "SetEffect<performer 3>(EFFECT_LIGHT_ENGULFING2, 3);": "(the light engulfing Uxie: no GBA counterpart)",
+    "back_SetEffect(7, 0);": "(a background effect the GBA has no counterpart for)",
+    "worldmap_ChangeLevel(2);": "(the world map's next level: the demo has no world map screen there)",
+}
+
+
+def main():
+    if len(sys.argv) != 2:
+        raise SystemExit(__doc__)
+    py = [sys.executable, str(ROOT / "tools/event_editor/eos_import.py")]
+    subprocess.run(py + [sys.argv[1], "--chapter10-station", str(OUT)], check=True)
+    s = OUT.read_text()
+    for call, why in COMMENTS.items():
+        s = s.replace(f"    # TODO eos: {call}", f"    # eos: {call} {why}")
+    s = s.replace("    # TODO eos: supervision_ExecuteCommon(CORO_EVENT_M10_03);\n",
+                  "    EXECUTE_FUNCTION SKY_CH10_LAKESHORE_EVENT   # EoS supervision_ExecuteCommon(CORO_EVENT_M10_03)\n")
+    s = s.replace("    # TODO eos: supervision_ExecuteCommon(CORO_EVENT_M10_07);\n",
+                  "    EXECUTE_FUNCTION SKY_CH10_VISION_EVENT   # EoS supervision_ExecuteCommon(CORO_EVENT_M10_07)\n")
+    # m10a1213: the Treasure Bag and the Special Episode (no counterpart): from the
+    # first reward box to the fade before the save
+    a = s.index('    MSG_NPC who=-1 text="{CENTER_ALIGN}{NAME_0}\'s team was rewarded!')
+    b = s.index("    FADE_OUT wait=TRUE frames=30\n", s.index("SELECT_MAP SKY_P17P01A", a))
+    s = (s[:a] + "    # eos: the Treasure Bag grows and the Special Episode \"Igglybuff the Prodigy\" is\n"
+         "    # unlocked (LEVEL_P17P01A): neither is in the demo (Red's bag keeps its size)\n" + s[b:])
+    s = s.replace("# group 0 is a placeholder. Hand-tune it; `TODO eos` marks what was not translated.",
+                  "# group 0 is a placeholder (the event scripts, src/data/ground/sky/sky_ch10_events.h, select\n"
+                  "# every map). Made by tools/event_editor/ch10/station.py.")
+    s = s.replace("    SELECT_MAP SKY_GUILD_B2F\n    JUMP_SCRIPT COMMON_ENTER", "    SELECT_MAP SKY_STEAM_CAVE\n    JUMP_SCRIPT COMMON_ENTER", 1)
+    lines = s.split("\n")
+    for i, ln in enumerate(lines):
+        m = re.fullmatch(r"    DEBUGINFO(?: line=\d+)?(\s*#.*)?", ln)
+        if m:
+            lines[i] = f"    DEBUGINFO line={i + 1}" + (m.group(1) or "")
+    s = "\n".join(lines)
+    OUT.write_text(s)
+    print(f"{OUT}: {s.count('TODO eos:')} TODO left")
+    subprocess.run([sys.executable, str(ROOT / "tools/event_editor/scenes.py"), "check", "--names", str(OUT)], check=True)
+
+
+if __name__ == "__main__":
+    main()

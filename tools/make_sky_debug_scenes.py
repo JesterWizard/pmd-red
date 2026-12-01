@@ -38,6 +38,7 @@ CH3 = "src/data/ground/sky/sky_ch3_events.h"
 CH4 = "src/data/ground/sky/sky_ch4_events.h"
 CH5 = "src/data/ground/sky/sky_ch5_events.h"
 CH9 = "src/data/ground/sky/sky_ch9_events.h"
+CH10 = "src/data/ground/sky/sky_ch10_events.h"
 SCENES = {
     "d01p01": "events/sky/scenes/sky_d01p01_scenes.scene",   # gs178, chapter 1
     "d01p02": "events/sky/scenes/sky_d01p02_scenes.scene",   # gs179, Beach Cave's pit
@@ -46,9 +47,10 @@ SCENES = {
     "d03p01": "events/sky/scenes/sky_d03p01_scenes.scene",   # gs182, chapter 4
     "d04p01": "events/sky/scenes/sky_d04p01_scenes.scene",   # gs184, chapter 5
     "d06p01": "events/sky/scenes/sky_d06p01_scenes.scene",   # gs188, chapter 9
+    "d06p02": "events/sky/scenes/sky_d06p02_scenes.scene",   # gs189, chapter 10
 }
 STATION_FILE = {"gs178": "d01p01", "gs179": "d01p02", "gs180": "d02p01", "gs181": "d02p02",
-                "gs182": "d03p01", "gs184": "d04p01", "gs188": "d06p01"}
+                "gs182": "d03p01", "gs184": "d04p01", "gs188": "d06p01", "gs189": "d06p02"}
 # chapter 1's scene names (its scene file lists them in a header table)
 CH1_NAMES = {
     ("d01p01", 4): ("m01a0101", "Storm at sea"), ("d01p01", 5): ("m01a0103", "Washed ashore"),
@@ -81,6 +83,12 @@ NAMES = {
     "m09d0612": "the voices: That's it!", "m09d0613": "Whose voice was that?",
     "m09d0614": "the voices: the Drought Stone", "m09d0615": "only a voice",
     "m09d0212": "the camp: the red stone", "m09a0606": "Fogbound Lake", "m09a0701": "Team Skull's apples",
+    "m10a0201": "Are you ready?", "m10a0904": "the base camp in the rain", "m10a0905": "Groudon",
+    "m10a1101": "Uxie", "m10a1202": "the lake's lights", "m10a1205": "the flow of time",
+    "m10a1209": "the Time Gear", "m10a0901": "the peak", "m10a0902": "the guild at the lake",
+    "m10a0903": "Groudon", "m10a1201": "Uxie's lake at night", "m10a1204": "Behold!",
+    "m10a1206": "Uxie's story", "m10a1207": "the lights", "m10a1208": "the guild arrives",
+    "m10a1210": "the lake's glow", "m10a1211": "the Time Gear's glow", "m10a1212": "time restored", "m10d0952": "Groudon's heart, remembered",
 }
 # scenes that start at another scenario than the one carried to them
 # ((list, group): scenario): the faint path's first night back (m02a0601-0603)
@@ -119,6 +127,14 @@ LISTS = [
     (9, "After the save", CH9, "SKY_CH9_AFTER_SAVE", (10, 2), "d06p01", False),
     # EoS plays these two in its chapters 15 and 19 (not in the demo's story)
     (9, "Flashbacks (EoS chapters 15, 19)", CH9, "SKY_CH9_FLASHBACKS", (10, 2), "d06p01", False),
+    (10, "Steam Cave", CH10, "SKY_CH10_ARRIVAL", (11, 0), "d06p02", True),
+    (10, "The guild at the lake", CH10, "SKY_CH10_LAKESHORE", (11, 1), "d06p02", False),
+    (10, "The vision", CH10, "SKY_CH10_VISION", (11, 3), "d06p02", False),
+    (10, "The peak: Groudon", CH10, "SKY_STEAM_CAVE_PEAK", (11, 4), "d06p02", False),
+    (10, "Groudon beaten", CH10, "SKY_GROUDON_BEATEN", (11, 5), "d06p02", False),
+    (10, "Fogbound Lake", CH10, "SKY_CH10_AFTER_SAVE", (11, 5), "d06p02", False),
+    # EoS plays this one in its chapter 20 (not in the demo's story)
+    (10, "Flashback (EoS chapter 20)", CH10, "SKY_CH10_FLASHBACKS", (11, 5), "d06p02", False),
 ]
 # the dungeons, by their debug events: (chapter, name, script id, before which list)
 DUNGEONS = [
@@ -127,6 +143,7 @@ DUNGEONS = [
     (3, "Mt. Bristle's peak: Drowzee", "SKY_MT_BRISTLE_PEAK_DEBUG_EVENT", "SKY_MT_BRISTLE_PEAK_CLEARED"),
     (5, "Waterfall Cave (dungeon)", "SKY_WATERFALL_CAVE_DEBUG_EVENT", "SKY_WATERFALL_CAVE_CLEARED"),
     (9, "Foggy Forest (dungeon)", "SKY_FOGGY_FOREST_DEBUG_EVENT", "SKY_FOGGY_FOREST_CLEARED"),
+    (10, "Upper Steam Cave's rest stop", "SKY_REST_STOP_DEBUG_EVENT", "SKY_STEAM_CAVE_PEAK"),
 ]
 LABEL_MAX = 30   # what fits the list window after the chapter (src/custom_debug_menu.c)
 MAP_SCENE_FILE = {"MAP_TINY_WOODS_END": "d01p02", "MAP_TINY_WOODS_ENTRY": "d01p01"}

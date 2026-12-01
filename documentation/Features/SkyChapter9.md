@@ -5,8 +5,8 @@ chapter 8, "Groudon's Heart" (its card is in m09a0101). The expedition reaches
 its base camp past Mt. Horn; the team searches Foggy Forest (or takes Forest
 Path), finds the rune stone behind the Groudon statue, the hero's dizzy spells
 show what the Dimensional Scream saw, the fog clears over Fogbound Lake, and
-Team Skull comes along. After m09a0701 EoS's chapter 10 begins (scenario
-(11, 0)), where the demo now ends.
+Team Skull comes along. After m09a0701 EoS's chapter 9 begins (scenario
+(11, 0)): our chapter 10 ([SkyChapter10.md](SkyChapter10.md)).
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
 --chapter 9` (every M09 scene ported, the flashbacks m09d0112 and m09d0652
@@ -83,9 +83,11 @@ A second clear of Forest Path goes back to the camp, as EoS.
   `SKY_FOGGY_FOREST_CLEARED_EVENT`, `SKY_CH9_AFTER_SAVE_EVENT` (Continue goes
   on there: `SKY_CH9_FLAG_SAVED`, EoS's bit 8 at (10, x)). Mt. Horn cleared
   now leads to (10, 0); EVENT_DIVIDE / Continue at (10, 0) plays the arrival,
-  any other (10, x) is the camp's free roam; (11, x) is the demo's end. A save
-  from the old demo end at (10, 0) goes on with the arrival. The demo end's
-  save is made on the forest's map, as EoS's: the scripted save
+  any other (10, x) is the camp's free roam; m09a0701 goes on with chapter 10's
+  arrival (`SKY_CH10_ARRIVAL_EVENT`; its chapter card lets the forest's map go
+  first, `GroundMap_Select`: the card's art did not fit beside it). A save
+  from the old demo end at (10, 0) goes on with the arrival. A save on the
+  forest's map works as EoS's: the scripted save
   (`SkyStory_SaveGame`, `src/sky_story.c`) lets the map's collision buffer go
   for the write and rebuilds it after, as Red's save menu does (the save's
   24 KB did not fit beside the forest's 35 KB of collision).
@@ -119,7 +121,7 @@ python3 tools/event_editor/ch9/camp.py EOS.nds
 ([`checks/chapter9.py`](../../scripts/cloud/sky_regression/checks/chapter9.py)):
 `ch9` plays the arrival, Chatot's talk and the way on into Foggy Forest;
 `ch9forest` walks Foggy Forest and plays EVENT_M09_06_07 in EoS's order to its
-save, Continue, m09a0701 and the demo's end at (11, 0); `ch9path` takes Forest
+save, Continue, m09a0701 and chapter 10's arrival at (11, 0); `ch9path` takes Forest
 Path from the camp, its first clear (10, 3), and saves at the camp's rock.
 The dungeon walker (drivers.py `_walk_run`) now also gets past a recruit's
 nickname keyboard.

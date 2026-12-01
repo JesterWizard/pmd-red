@@ -69,6 +69,9 @@ ITEM_EOS_TO_RED = {
     "All-Hit Orb": None,
     "Foe-Seal Orb": None,
     "Foe-Fear Orb": None,
+    "Pure Seed": None,     # EoS: to the stairs; Red has none
+    "All-Mach Orb": None,
+    "Foe-Hold Orb": "ITEM_PETRIFY_ORB",   # EoS renamed Red's Petrify Orb
     "Poké": "ITEM_POKE",
 }
 
@@ -89,6 +92,7 @@ def constants(path, prefix):
 
 def const_name(name, prefix):
     s = name.upper().replace("É", "E").replace("♀", "_F").replace("♂", "_M")
+    s = s.replace("'", "")   # Farfetch'd: MONSTER_FARFETCHD
     s = re.sub(r"[^A-Z0-9]+", "_", s).strip("_")
     return prefix + s
 

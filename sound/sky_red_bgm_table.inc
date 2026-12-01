@@ -84,9 +84,9 @@ song seq_080,  0,  0
 song seq_081,  0,  0
 song seq_082,  0,  0
 song seq_083,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
+song seq_084,  0,  0
+song seq_085,  0,  0
+song seq_086,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0

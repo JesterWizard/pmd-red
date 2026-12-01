@@ -120,6 +120,9 @@ struct SkyFloor {
 #include "data/sky_rock_path_floors.h"
 #include "data/sky_foggy_forest_floors.h"
 #include "data/sky_forest_path_floors.h"
+#include "data/sky_steam_cave_floors.h"
+#include "data/sky_upper_steam_cave_floors.h"
+#include "data/sky_steam_cave_peak_floors.h"
 
 _Static_assert(sizeof(FloorProperties) == 0x1C, "FloorProperties is EoS's floor layout (0x00-0x1B)");
 
@@ -190,6 +193,26 @@ static const struct SkyDungeon sForestPath = {
     MUS_SKY_CAVE_AND_SIDE_PATH, /* EoS mappa music 7 on every floor */
 };
 
+/* Chapter 10 (documentation/Features/SkyChapter10.md): Steam Cave on Red's
+ * Frosty Forest, Upper Steam Cave on Frosty Grotto (both EoS tileset 12),
+ * Steam Cave Peak on Magma Cavern Pit: EoS's fixed floor 3 (Groudon) in Red's
+ * Skarmory room, as Mt. Bristle Peak. */
+static const struct SkyDungeon sSteamCave = {
+    sSteamCaveFloors, sSteamCaveFloorCount, SKY_STEAM_CAVE_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_STEAM_CAVE, /* EoS mappa music 10 on every floor */
+};
+
+static const struct SkyDungeon sUpperSteamCave = {
+    sUpperSteamCaveFloors, sUpperSteamCaveFloorCount, SKY_STEAM_CAVE_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_UPPER_STEAM_CAVE, /* EoS mappa music 11 on every floor */
+};
+
+static const struct SkyDungeon sSteamCavePeak = {
+    sSteamCavePeakFloors, sSteamCavePeakFloorCount, SKY_STEAM_CAVE_PEAK_TILESET,
+    FIXED_ROOM_MT_STEEL_SKARMORY, 0,
+    MUS_SKY_BOSS_BATTLE, /* EoS: silence, then the cutscene's Boss Battle! */
+};
+
 bool8 SkyStory_IsBeachCave(u8 dungeonId)
 {
     return dungeonId == DUNGEON_TINY_WOODS;
@@ -228,13 +251,25 @@ bool8 SkyStory_IsChapter9Dungeon(u8 dungeonId)
     return dungeonId == DUNGEON_MT_BLAZE || dungeonId == DUNGEON_MT_BLAZE_PEAK;
 }
 
+bool8 SkyStory_IsChapter10Dungeon(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_FROSTY_FOREST || dungeonId == DUNGEON_FROSTY_GROTTO
+        || dungeonId == DUNGEON_MAGMA_CAVERN_PIT;
+}
+
+bool8 SkyStory_IsSteamCavePeak(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_MAGMA_CAVERN_PIT;
+}
+
 /* EoS's own direction (its dungeon restrictions): Drenched Bluff, Craggy
  * Coast, Side Path and Rock Path go down like Beach Cave and Waterfall Cave;
  * Mt. Bristle, Apple Woods, Mt. Horn, Foggy Forest and Forest Path go up. */
 bool8 SkyStory_GoesUp(u8 dungeonId)
 {
     return SkyStory_IsMtBristle(dungeonId) || SkyStory_IsAppleWoods(dungeonId)
-        || dungeonId == DUNGEON_GREAT_CANYON || SkyStory_IsChapter9Dungeon(dungeonId);
+        || dungeonId == DUNGEON_GREAT_CANYON || SkyStory_IsChapter9Dungeon(dungeonId)
+        || SkyStory_IsChapter10Dungeon(dungeonId);
 }
 
 bool8 SkyStory_IsMtBristlePeakRun(void)
@@ -264,6 +299,12 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sFoggyForest;
     if (dungeonId == DUNGEON_MT_BLAZE_PEAK)
         return &sForestPath;
+    if (dungeonId == DUNGEON_FROSTY_FOREST)
+        return &sSteamCave;
+    if (dungeonId == DUNGEON_FROSTY_GROTTO)
+        return &sUpperSteamCave;
+    if (dungeonId == DUNGEON_MAGMA_CAVERN_PIT)
+        return &sSteamCavePeak;
     return NULL;
 }
 

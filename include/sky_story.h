@@ -54,6 +54,13 @@
 /* Sharpedo Bluff (EoS H01P99A): the greenery over the cave's mouth (enter.sse
  * layer 10), there until the team moves in (EoS's chapter 21, after the demo). */
 #define SKY_OBJ_SHARPEDO_BOULDER 93 /* EoS GROUND/h01p99d1.wan */
+#define SKY_OBJ_LAKE_LIGHT_1     94 /* EoS GROUND/v10p01c1.wan: Fogbound Lake: a light (m10a1202) */
+#define SKY_OBJ_LAKE_LIGHT_2     95 /* EoS GROUND/v10p01c2.wan: Fogbound Lake: a light */
+#define SKY_OBJ_LAKE_LIGHT_3     96 /* EoS GROUND/v10p01c3.wan: Fogbound Lake: a light */
+#define SKY_OBJ_LAKE_WATER       97 /* EoS GROUND/v10p03c1.wan: Fogbound Lake: the water over the Time Gear (m10a1209) */
+#define SKY_OBJ_SKULL_GAS        98 /* EoS GROUND/g01p03a2.wan: Team Skull's gas (m10a0301) */
+#define SKY_OBJ_STEAM_2          99 /* EoS GROUND/d09p11a2.wan: Steam Cave: a steam vent */
+#define SKY_OBJ_STEAM_3          100 /* EoS GROUND/d09p11a3.wan: Steam Cave: a steam vent */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -135,7 +142,20 @@
 #define SKY_LIVES_PACHIRISU       210 /* NPC_PACHIRISU (Spinda's Café) */
 #define SKY_LIVES_HERACROSS       211 /* NPC_HERAKUROSU (Spinda's Café) */
 #define SKY_LIVES_ZIGZAGOON       212 /* NPC_JIGUZAGUMA (Spinda's Café) */
-#define SKY_LIVES_KIND_COUNT 66
+/* Chapter 10 (documentation/Features/SkyChapter10.md): Groudon, Uxie, and
+ * Fogbound Lake's Volbeat and Illumise (four of each on screen: a kind each,
+ * as SKY_LIVES_MAGNEMITE2) */
+#define SKY_LIVES_GROUDON         213 /* NPC_GURAADON */
+#define SKY_LIVES_UXIE            214 /* NPC_YUKUSHII */
+#define SKY_LIVES_VOLBEAT1        215 /* NPC_BARUBIITO1 */
+#define SKY_LIVES_VOLBEAT2        216 /* NPC_BARUBIITO2 */
+#define SKY_LIVES_VOLBEAT3        217 /* NPC_BARUBIITO3 */
+#define SKY_LIVES_VOLBEAT4        218 /* NPC_BARUBIITO4 */
+#define SKY_LIVES_ILLUMISE1       219 /* NPC_IRUMIIZE1 */
+#define SKY_LIVES_ILLUMISE2       220 /* NPC_IRUMIIZE2 */
+#define SKY_LIVES_ILLUMISE3       221 /* NPC_IRUMIIZE3 */
+#define SKY_LIVES_ILLUMISE4       222 /* NPC_IRUMIIZE4 */
+#define SKY_LIVES_KIND_COUNT 76
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -169,6 +189,8 @@ bool8 SkyStory_IsAppleWoods(u8 dungeonId);
 bool8 SkyStory_IsChapter8Dungeon(u8 dungeonId);
 /* Chapter 9's: Mt. Blaze Foggy Forest, Mt. Blaze Peak Forest Path (EoS 12, 13). */
 bool8 SkyStory_IsChapter9Dungeon(u8 dungeonId);
+bool8 SkyStory_IsChapter10Dungeon(u8 dungeonId);
+bool8 SkyStory_IsSteamCavePeak(u8 dungeonId);
 bool8 SkyStory_GoesUp(u8 dungeonId);
 /* GetDungeonFloorCount for a dungeon that plays an EoS dungeon (floors + 1),
  * 0 for any other. */
@@ -214,6 +236,12 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
  * 11 on Red ids with Grass camouflage: Foggy Forest 0x0A, Forest Path 0x0E. */
 #define SKY_FOGGY_FOREST_TILESET 0x0A
 #define SKY_FOREST_PATH_TILESET 0x0E
+/* Chapter 10's (documentation/Features/SkyChapter10.md): Steam Cave and Upper
+ * Steam Cave draw EoS tileset 12 on Red's Magma Cavern id 0x2E (lava, Rock
+ * camouflage); the peak EoS's fixed-floor background 2 (tileset 172) on the
+ * pre-drawn background id 0x43. */
+#define SKY_STEAM_CAVE_TILESET 0x2E
+#define SKY_STEAM_CAVE_PEAK_TILESET 0x43
 void SkyStory_LoadDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, u16 (*cel)[9], u8 *cex);
 void SkyStory_LoadGroundDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, void *tiles, void *cel, u8 *cex);
 bool8 SkyStory_IsSkyTilesetFile(const struct OpenedFile *file);
@@ -277,6 +305,19 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_MT_HORN                     963 /* EoS BGM_MT_HORN (dungeon music 8) */
 #define MUS_SKY_FOGGY_FOREST                964 /* EoS BGM_FOGGY_FOREST (dungeon music 10; the Sky Jukebox's) */
 #define MUS_SKY_SPINDAS_CAFE                958 /* EoS BGM_SPINDAS_CAFE (the Sky Jukebox's): Spinda's Café */
+/* chapters 10-12 (SkyChapter10.md .. SkyChapter12.md): the Sky Jukebox's
+ * conversions, and three ambience tracks of their own (story songs 84-86) */
+#define MUS_SKY_STEAM_CAVE                  965 /* EoS BGM_STEAM_CAVE */
+#define MUS_SKY_UPPER_STEAM_CAVE            966 /* EoS BGM_UPPER_STEAM_CAVE */
+#define MUS_SKY_AMP_PLAINS                  967 /* EoS BGM_AMP_PLAINS */
+#define MUS_SKY_FAR_AMP_PLAINS              968 /* EoS BGM_FAR_AMP_PLAINS */
+#define MUS_SKY_HIDDEN_HIGHLAND             990 /* EoS BGM_HIDDEN_HIGHLAND */
+#define MUS_SKY_TIME_GEAR                   992 /* EoS BGM_TIME_GEAR */
+#define MUS_SKY_TIME_RESTORED               1001 /* EoS BGM_TIME_RESTORED */
+#define MUS_SKY_MEMORIES_RETURNED           1006 /* EoS BGM_MEMORIES_RETURNED */
+#define MUS_SKY_RAIN1                       84 /* EoS BGM_RAIN1 (bgm0106): the rain at the base camp (m10a0904) */
+#define MUS_SKY_OCEAN3                      85 /* EoS BGM_OCEAN3 (bgm0182): the sea at night (m12a0102) */
+#define MUS_SKY_STATIC_NOISE                86 /* EoS BGM_STATIC_NOISE (bgm0112): Amp Clearing's storm (m12a1001) */
 /* Sky Jukebox range (src/data/sky_jukebox_data.h, SKY_JUKEBOX_FIRST_SONG):
  * chapter 2's songs play the jukebox's conversion. */
 #define MUS_SKY_WIGGLYTUFFS_GUILD           940 /* EoS BGM_WIGGLYTUFFS_GUILD (bgm 7) */
@@ -362,6 +403,21 @@ extern u8 gSkyBossExp;
 #define SE_SKY_STATUE_FLASH                 574 /* SE_NUM_EVENT_MAIN09_FLASH_01 (0x1A10) */
 #define SE_SKY_STATUE_FLASH_2               575 /* SE_NUM_EVENT_MAIN09_FLASH_02 (0x1A11) */
 #define SE_SKY_APPLES_ROLL                  576 /* SE_NUM_EVENT_MAIN09_RINGO_L (0x1A12), played once */
+/* chapter 10 (documentation/Features/SkyChapter10.md) */
+#define SE_SKY_GROUDON_STEP                    577 /* SE_NUM_EVENT_MAIN10_ASHIOTO_01 (0x1B02) */
+#define SE_SKY_GROUDON_STEP_2                  578 /* SE_NUM_EVENT_MAIN10_ASHIOTO_02 (0x1B03) */
+#define SE_SKY_GUILD_CHARGE                    579 /* SE_NUM_EVENT_MAIN10_TOTSUNYUU_L (0x1B04) */
+#define SE_SKY_GROUDON_BLAST                   580 /* SE_NUM_EVENT_MAIN10_BOMB (0x1B05) */
+#define SE_SKY_GROUDON_FALLS                   581 /* SE_NUM_EVENT_MAIN10_DOWN (0x1B06) */
+#define SE_SKY_GROUDON_VANISHES                582 /* SE_NUM_EVENT_MAIN10_BANISH (0x1B07) */
+#define SE_SKY_UXIE_APPEARS                    583 /* SE_NUM_EVENT_MAIN10_APPEAR_01 (0x1B08) */
+#define SE_SKY_LAKE_LIGHT                      584 /* SE_NUM_EVENT_MAIN10_LIGHT (0x1B09) */
+#define SE_SKY_UXIE_APPEARS_2                  585 /* SE_NUM_EVENT_MAIN10_APPEAR_02 (0x1B0A) */
+#define SE_SKY_GROUDON_ROAR                    586 /* SE_NUM_EVENT_MAIN10_HOUKOU (0x1B12) */
+#define SE_SKY_UXIE_FADES                      587 /* SE_NUM_EVENT_MAIN10_HANTOUMEI (0x1B13) */
+#define SE_SKY_GROUDON_ROAR_FAR                588 /* SE_NUM_EVENT_MAIN10_HOUKOU_02 (0x1B15) */
+#define SE_SKY_GROUDON_ROAR_FAR_2              589 /* SE_NUM_EVENT_MAIN10_HOUKOU_03 (0x1B16) */
+#define SE_SKY_GROUDON_STEP_3                  590 /* SE_NUM_EVENT_MAIN10_ASHIOTO_03 (0x1B17) */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
@@ -765,6 +821,35 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_BASE_CAMP_DEBUG_EVENT        EVENT_M01E08B_T001
 #define SKY_FOGGY_FOREST_DEBUG_EVENT     EVENT_M01E08B_T002
 
+/* Chapter 10 (EoS's M10 scripts, "The Mystery of Fogbound Lake":
+ * documentation/Features/SkyChapter10.md) runs in Red's slots EVENT_M01E09A_*,
+ * src/data/ground/sky/sky_ch10_events.h:
+ *   SKY_CH10_ARRIVAL_EVENT: (11, 0), after m09a0701 (EoS EVENT_M10_01);
+ *   SKY_STEAM_CAVE_WAY_ON_EVENT / SKY_CH10_LAKESHORE_EVENT: Steam Cave's way on
+ *     (EVENT_M10_02 / _03);
+ *   SKY_REST_STOP_WAY_ON_EVENT / SKY_CH10_VISION_EVENT: Upper Steam Cave's
+ *     (EVENT_M10_06 / _07);
+ *   SKY_CH10_GETOUT_EVENT: after Steam Cave / Upper Steam Cave / the peak;
+ *   SKY_STEAM_CAVE_PEAK_EVENT: EVENT_M10_09 (the peak, Groudon);
+ *   SKY_GROUDON_BEATEN_EVENT / SKY_CH10_AFTER_SAVE_EVENT: EVENT_M10_11_12
+ *     before / after its save (Continue goes on there: SKY_CH10_FLAG_SAVED);
+ *   SKY_CH10_START / SKY_REST_STOP_DEBUG_EVENT / SKY_STEAM_CAVE_PEAK_DEBUG_EVENT:
+ *     make DEBUG_BOOT_EVENT=... ((11, 0) / the rest stop at (11, 4) / the peak).
+ * SKY_CH10_NEXT_EVENT: what (12, 0) goes on with. */
+#define SKY_CH10_ARRIVAL_EVENT           EVENT_M01E09A_L001
+#define SKY_STEAM_CAVE_WAY_ON_EVENT      EVENT_M01E09A_L002
+#define SKY_CH10_LAKESHORE_EVENT         EVENT_M01E09A_L003
+#define SKY_REST_STOP_WAY_ON_EVENT       EVENT_M01E09A_L004
+#define SKY_CH10_VISION_EVENT            EVENT_M01E09A_L005
+#define SKY_CH10_GETOUT_EVENT            EVENT_M01E09A_L006
+#define SKY_STEAM_CAVE_PEAK_EVENT        EVENT_M01E09A_L007
+#define SKY_GROUDON_BEATEN_EVENT         EVENT_M01E09A_L008
+#define SKY_CH10_AFTER_SAVE_EVENT        EVENT_M01E09A_L009
+#define SKY_CH10_START                   EVENT_M01E09A_L010
+#define SKY_REST_STOP_DEBUG_EVENT        EVENT_M01E09A_L011
+#define SKY_STEAM_CAVE_PEAK_DEBUG_EVENT  EVENT_M01E09A_L012
+#define SKY_CH10_NEXT_EVENT              SKY_DEMO_END_EVENT
+
 /* src/pelipper_board.c: a day passed; the boards roll new jobs when next opened. */
 void SkyBoards_NewDay(void);
 /* What Beach Cave's and Drenched Bluff's exits run outside their own
@@ -836,6 +921,9 @@ void SkyBoards_NewDay(void);
 /* Chapter 9: bit 8 (EoS's) at (10, x): m09a0608's compulsory save was made;
  * Continue goes on with m09a0701 (SKY_CH9_AFTER_SAVE_EVENT). */
 #define SKY_CH9_FLAG_SAVED         8
+/* Chapter 10: bit 8 (EoS's) at (11, 5): m10a1101's compulsory save was made;
+ * Continue goes on with Fogbound Lake (SKY_CH10_AFTER_SAVE_EVENT). */
+#define SKY_CH10_FLAG_SAVED        8
 bool8 SkyStory_SaveGame(void);
 void SkyStory_DemoToTitle(void);
 void SkyBubbles_DrawCutaway(void);
@@ -852,6 +940,12 @@ bool8 SkyStory_TrySetMtBristlePeakCutscene(void);
 void SkyStory_MtBristlePeakSetup(void);
 void SkyStory_MtBristlePeakPreFightDialogue(void);
 void SkyStory_HandleMtBristlePeakBossFaint(u8 monsterBehavior);
+/* Steam Cave Peak (src/dungeon_cutscene_steam_cave.c): the boss battle
+ * transition, Boss Battle!; the dungeon is won once Groudon is down. */
+bool8 SkyStory_TrySetSteamCavePeakCutscene(void);
+void SkyStory_SteamCavePeakSetup(void);
+void SkyStory_SteamCavePeakPreFightDialogue(void);
+void SkyStory_HandleSteamCavePeakBossFaint(u8 monsterBehavior);
 #endif
 
 #endif /* GUARD_SKY_STORY_H */

@@ -54,8 +54,10 @@ the Perfect Apples, Apple Woods: [SkyChapter7.md](SkyChapter7.md)), and
 chapter 7, "The Guild's Big Expedition" (EoS's M08 scripts: Craggy Coast or
 Side Path, Mt. Horn or Rock Path: [SkyChapter8.md](SkyChapter8.md)), and
 chapter 8, "Groudon's Heart" (EoS's M09 scripts: the base camp, Foggy Forest,
-Fogbound Lake: [SkyChapter9.md](SkyChapter9.md)). Where EoS's chapter 10
-begins (scenario (11, 0)) it asks whether to save, shows "The demo
+Fogbound Lake: [SkyChapter9.md](SkyChapter9.md)), and chapter 9, "The
+Mystery of Fogbound Lake" (EoS's M10 scripts: Steam Cave, Groudon, Uxie, the
+Time Gear: [SkyChapter10.md](SkyChapter10.md)). Where EoS's chapter 10
+begins (scenario (12, 0)) it asks whether to save, shows "The demo
 ends here. Look forward to updates!" and returns to the title screen.
 Continuing a finished save shows the same ending again; a save made earlier
 (chapter 1's end, chapter 2's good night, the morning after fainting in

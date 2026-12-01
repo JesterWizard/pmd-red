@@ -278,20 +278,20 @@ song sky_se_1a0f,  5,  5    @ 573: SE_NUM_EVENT_MAIN09_HIDERIISHI_02
 song sky_se_1a10,  5,  5    @ 574: SE_NUM_EVENT_MAIN09_FLASH_01
 song sky_se_1a11,  5,  5    @ 575: SE_NUM_EVENT_MAIN09_FLASH_02
 song sky_se_1a12,  7,  7    @ 576: SE_NUM_EVENT_MAIN09_RINGO_L
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
+song sky_se_1b02,  5,  5    @ 577: SE_NUM_EVENT_MAIN10_ASHIOTO_01
+song sky_se_1b03,  5,  5    @ 578: SE_NUM_EVENT_MAIN10_ASHIOTO_02
+song sky_se_1b04,  5,  5    @ 579: SE_NUM_EVENT_MAIN10_TOTSUNYUU_L
+song sky_se_1b05,  5,  5    @ 580: SE_NUM_EVENT_MAIN10_BOMB
+song sky_se_1b06,  5,  5    @ 581: SE_NUM_EVENT_MAIN10_DOWN
+song sky_se_1b07,  5,  5    @ 582: SE_NUM_EVENT_MAIN10_BANISH
+song sky_se_1b08,  5,  5    @ 583: SE_NUM_EVENT_MAIN10_APPEAR_01
+song sky_se_1b09,  5,  5    @ 584: SE_NUM_EVENT_MAIN10_LIGHT
+song sky_se_1b0a,  5,  5    @ 585: SE_NUM_EVENT_MAIN10_APPEAR_02
+song sky_se_1b12,  5,  5    @ 586: SE_NUM_EVENT_MAIN10_HOUKOU
+song sky_se_1b13,  5,  5    @ 587: SE_NUM_EVENT_MAIN10_HANTOUMEI
+song sky_se_1b15,  5,  5    @ 588: SE_NUM_EVENT_MAIN10_HOUKOU_02
+song sky_se_1b16,  5,  5    @ 589: SE_NUM_EVENT_MAIN10_HOUKOU_03
+song sky_se_1b17,  5,  5    @ 590: SE_NUM_EVENT_MAIN10_ASHIOTO_03
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0

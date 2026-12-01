@@ -128,6 +128,17 @@ RENDER_SHA1 = {
     "MAP_SKY_FOGGY_FOREST_END": "8c956f7734f393a9842847e58ed24895f797c256",  # EoS P03P01A (P03P02A's too), pixel-identical to EoS (--compare)
     "MAP_SKY_FOGBOUND_LAKE_VIEW": "32c0e7e4a0887791708bcc5cc11dc2bf4dc59f9b",  # EoS V09P04A, pixel-identical to EoS (--compare)
     "MAP_SKY_BASE_CAMP_CH3": "60638c1cbd8dbbb622c9bcf756eb932bd51f4c49",  # MAP_SKY_BASE_CAMP's files, gs181 script (the camp)
+    # chapter 10 (documentation/Features/SkyChapter10.md)
+    "MAP_SKY_STEAM_CAVE": "574cf5a97a4dfae52c95a7eb9ab0f54758ccd0b3",  # EoS D09P11A, pixel-identical to EoS (--compare)
+    "MAP_SKY_UPPER_STEAM_CAVE": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # EoS D10P21A, pixel-identical to EoS (--compare)
+    "MAP_SKY_STEAM_CAVE_PEAK": "895c38b4caba014e2f22e039939d04a9abac1a1c",  # EoS D10P41A, pixel-identical to EoS (--compare)
+    "MAP_SKY_FOGBOUND_LAKE": "e3b3967c94973e5511385d02b8b710fda10b3e59",  # EoS P04P01C, pixel-identical to EoS (--compare)
+    "MAP_SKY_FOGBOUND_LAKE_GEYSERS": "89eb3b0f74bbc8dc3540c23380e10a0499f77ae8",  # EoS V10P01C, pixel-identical to EoS (--compare)
+    "MAP_SKY_FOGBOUND_LAKE_TIME_GEAR": "4af3e7cca6d030e19b1df3216323d2bf59ced976",  # EoS V10P03C, pixel-identical to EoS (--compare)
+    "MAP_SKY_FOGGY_FOREST_END_CH10": "8c956f7734f393a9842847e58ed24895f797c256",  # MAP_SKY_FOGGY_FOREST_END's files, gs189 script
+    "MAP_SKY_STEAM_CAVE_CH3": "574cf5a97a4dfae52c95a7eb9ab0f54758ccd0b3",  # MAP_SKY_STEAM_CAVE's files, gs181 script (the free roam)
+    "MAP_SKY_UPPER_STEAM_CAVE_CH3": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # MAP_SKY_UPPER_STEAM_CAVE's files, gs181 script (the free roam)
+    "MAP_SKY_TIME_FLOW_CH10": "603a05db6248ae0e445aae2a297440421dfe85bc",  # MAP_SKY_TIME_FLOW's files, gs189 script
 }
 
 STREAM_MAX_TILES = 4096  # GROUND_STREAM_MAX_SOURCE_TILES (sky build), 12-bit ids

@@ -33,5 +33,8 @@ void ChapterTitles_NotifyScenarioMain(s32 oldMain, s32 oldSub, s32 newMain, s32 
 
 /* Shows the queued chapter card, if any (no-op when the toggle is off). */
 void ShowPendingChapterTitle_Async(void);
+#ifdef SKY_STORY
+bool8 ChapterTitles_IsPending(void);
+#endif
 
 #endif /* GUARD_CHAPTER_TITLES_H */

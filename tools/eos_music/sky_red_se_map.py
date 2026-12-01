@@ -152,6 +152,21 @@ SE_MAP = {
     574: (0x1A10, "SE_NUM_EVENT_MAIN09_FLASH_01: the statue flashes (EoS m09a0601 se_Play(6672))"),
     575: (0x1A11, "SE_NUM_EVENT_MAIN09_FLASH_02: the statue flashes again (EoS m09a0601 se_Play(6673))"),
     576: (0x1A12, "SE_NUM_EVENT_MAIN09_RINGO_L: Team Skull's apples, repeated until the scene ends (EoS m09a0701 se_Play(6674); the scene stops it)"),
+    # 577..590: chapter 10 scene SEs (documentation/Features/SkyChapter10.md), the same way.
+    577: (0x1B02, "SE_NUM_EVENT_MAIN10_ASHIOTO_01: Groudon's footstep (EoS m10a0901, m10a0905) se_Play(6914)"),
+    578: (0x1B03, "SE_NUM_EVENT_MAIN10_ASHIOTO_02: Groudon's footstep, nearer (EoS m10a09xx) se_Play(6915)"),
+    579: (0x1B04, "SE_NUM_EVENT_MAIN10_TOTSUNYUU_L: the guild members charge in, looped (EoS m10a0904, m10a1208; se_FadeOut) se_Play(6916)"),
+    580: (0x1B05, "SE_NUM_EVENT_MAIN10_BOMB: an explosion (EoS m10a1101) se_Play(6917)"),
+    581: (0x1B06, "SE_NUM_EVENT_MAIN10_DOWN: Groudon falls (EoS m10a1101) se_Play(6918)"),
+    582: (0x1B07, "SE_NUM_EVENT_MAIN10_BANISH: Groudon vanishes (EoS m10a1101) se_Play(6919)"),
+    583: (0x1B08, "SE_NUM_EVENT_MAIN10_APPEAR_01: Uxie appears (EoS m10a1101) se_Play(6920)"),
+    584: (0x1B09, "SE_NUM_EVENT_MAIN10_LIGHT: the lake's light (EoS m10a12xx) se_Play(6921)"),
+    585: (0x1B0A, "SE_NUM_EVENT_MAIN10_APPEAR_02: Uxie appears again (EoS m10a12xx) se_Play(6922)"),
+    586: (0x1B12, "SE_NUM_EVENT_MAIN10_HOUKOU: Groudon's roar (EoS m10a0901, m10a0903, m10a0905) se_Play(6930)"),
+    587: (0x1B13, "SE_NUM_EVENT_MAIN10_HANTOUMEI: Uxie fades in (EoS m10a1101) se_Play(6931)"),
+    588: (0x1B15, "SE_NUM_EVENT_MAIN10_HOUKOU_02: a roar from afar (EoS m10a0701) se_Play(6933)"),
+    589: (0x1B16, "SE_NUM_EVENT_MAIN10_HOUKOU_03: a roar from afar (EoS m10a0501) se_Play(6934)"),
+    590: (0x1B17, "SE_NUM_EVENT_MAIN10_ASHIOTO_03: Groudon's footstep (EoS m10a1001) se_Play(6935)"),
     600: (0x101C, "SE_NUM_EFF_NIGHTMARE: effect animation #1 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     601: (0x0705, "SE_NUM_EFF_DIVE: effect animation #2 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     602: (0x0704, "SE_NUM_EFF_DIG: effect animation #3 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
@@ -485,7 +500,7 @@ SE_MAP = {
 # Music player (song table player fields) for the SEs put in slots that are
 # empty in Red (empty_song, player 0 = the BGM player): SE player 5, the one
 # Red's own ground-scene sounds (464, 466, 473, 482, ...) use.
-SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 577)]}
+SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 591)]}
 # Team Skull's apples repeat under the whole of m09a0701 (SCENE_SE_REPEAT) while
 # the scene's other SEs play: on player 5 the next one (525, an actor's motion)
 # took its place (on player 4, an actor's motion sound did), so it has player 7
@@ -493,7 +508,7 @@ SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 577)]}
 # own. m09a0701 stops it by its id (FANFARE_STOP2).
 SCENE_SE_PLAYERS[576] = 7
 # Scene SEs in those slots that loop as EoS's do (the script stops them: se_FadeOut / se_Stop)
-SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571, 572}
+SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571, 572, 579}
 # Scene SEs EoS repeats whole until the scene stops it: their sequence has no
 # loop point of its own (EoS's _L name), so it loops from its first tick.
 SCENE_SE_REPEAT = {576}

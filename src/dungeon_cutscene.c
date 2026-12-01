@@ -121,7 +121,8 @@ void sub_80847D4(void)
     UpdateMinimap();
 
 #ifdef SKY_STORY
-    if (SkyStory_TrySetBeachCavePitCutscene() || SkyStory_TrySetMtBristlePeakCutscene()) {
+    if (SkyStory_TrySetBeachCavePitCutscene() || SkyStory_TrySetMtBristlePeakCutscene()
+        || SkyStory_TrySetSteamCavePeakCutscene()) {
         FlushTempCutsceneFlags();
         return;
     }
@@ -205,6 +206,9 @@ void sub_80848F0(void)
             break;
         case CUTSCENE_MT_BRISTLE_PEAK:
             SkyStory_MtBristlePeakSetup();
+            break;
+        case CUTSCENE_STEAM_CAVE_PEAK:
+            SkyStory_SteamCavePeakSetup();
             break;
 #endif
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT1:
@@ -387,6 +391,9 @@ void DisplayPreFightDialogue(void)
             break;
         case CUTSCENE_MT_BRISTLE_PEAK:
             SkyStory_MtBristlePeakPreFightDialogue();
+            break;
+        case CUTSCENE_STEAM_CAVE_PEAK:
+            SkyStory_SteamCavePeakPreFightDialogue();
             break;
 #endif
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT1:
@@ -583,6 +590,9 @@ void HandleBossFaint_Async(Entity *entity, u8 monsterBehavior, bool8 transformed
             break;
         case CUTSCENE_MT_BRISTLE_PEAK:
             SkyStory_HandleMtBristlePeakBossFaint(monsterBehavior);
+            break;
+        case CUTSCENE_STEAM_CAVE_PEAK:
+            SkyStory_HandleSteamCavePeakBossFaint(monsterBehavior);
             break;
 #endif
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT1:

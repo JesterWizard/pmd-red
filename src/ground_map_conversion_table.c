@@ -1879,6 +1879,54 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Fogbound Lake"),
     },
+    [MAP_SKY_STEAM_CAVE] = {
+        /* EoS D09P11A: Steam Cave, the way in; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_STEAM_CAVE,
+        .unk6 = -1,
+        .text = _("Steam Cave"),
+    },
+    [MAP_SKY_UPPER_STEAM_CAVE] = {
+        /* EoS D10P21A: Upper Steam Cave, the rest stop; unk0 6: dual BG layers */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_UPPER_STEAM_CAVE,
+        .unk6 = -1,
+        .text = _("Upper Steam Cave"),
+    },
+    [MAP_SKY_STEAM_CAVE_PEAK] = {
+        /* EoS D10P41A: Steam Cave's peak (Groudon); unk0 6: dual BG layers */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_STEAM_CAVE_PEAK,
+        .unk6 = -1,
+        .text = _("Steam Cave Peak"),
+    },
+    [MAP_SKY_FOGBOUND_LAKE] = {
+        /* EoS P04P01C: Fogbound Lake; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FOGBOUND_LAKE,
+        .unk6 = -1,
+        .text = _("Fogbound Lake"),
+    },
+    [MAP_SKY_FOGBOUND_LAKE_GEYSERS] = {
+        /* EoS V10P01C: Fogbound Lake, the geysers; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FOGBOUND_LAKE_GEYSERS,
+        .unk6 = -1,
+        .text = _("Fogbound Lake"),
+    },
+    [MAP_SKY_FOGBOUND_LAKE_TIME_GEAR] = {
+        /* EoS V10P03C: Fogbound Lake, the Time Gear; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FOGBOUND_LAKE_TIME_GEAR,
+        .unk6 = -1,
+        .text = _("Fogbound Lake"),
+    },
     [MAP_SKY_SPINDA_CAFE] = {
         /* EoS P01P04A: Spinda's Café; unk0 6: dual BG layers */
         .unk0 = 6,
@@ -2492,6 +2540,42 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .mapFileTableId = MAP_FILE_ID_SKY_BASE_CAMP,
         .unk6 = -1,
         .text = _("Base Camp"),
+    },
+    [MAP_SKY_FOGGY_FOREST_END_CH10] = {
+        /* MAP_SKY_FOGGY_FOREST_END's files; a map id of its own so that SELECT_MAP
+         * selects chapter 10's station (gs189) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FOGGY_FOREST_END,
+        .unk6 = -1,
+        .text = _("Foggy Forest"),
+    },
+    [MAP_SKY_TIME_FLOW_CH10] = {
+        /* MAP_SKY_TIME_FLOW's files; a map id of its own so that SELECT_MAP
+         * selects chapter 10's station (gs189) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TIME_FLOW,
+        .unk6 = -1,
+        .text = _("Time Gear"),
+    },
+    [MAP_SKY_STEAM_CAVE_CH3] = {
+        /* MAP_SKY_STEAM_CAVE's files; a map id of its own so that SELECT_MAP
+         * selects the free roam's station (gs181): Steam Cave's way in */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_STEAM_CAVE,
+        .unk6 = -1,
+        .text = _("Steam Cave"),
+    },
+    [MAP_SKY_UPPER_STEAM_CAVE_CH3] = {
+        /* MAP_SKY_UPPER_STEAM_CAVE's files; a map id of its own so that SELECT_MAP
+         * selects the free roam's station (gs181): the rest stop */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_UPPER_STEAM_CAVE,
+        .unk6 = -1,
+        .text = _("Upper Steam Cave"),
     },
 #endif
 };

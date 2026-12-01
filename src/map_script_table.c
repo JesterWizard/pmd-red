@@ -925,6 +925,12 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_BASE_CAMP] = &gGroundScript_gs188,
     [MAP_SKY_FOGGY_FOREST_END] = &gGroundScript_gs188,
     [MAP_SKY_FOGBOUND_LAKE_VIEW] = &gGroundScript_gs188,
+    [MAP_SKY_STEAM_CAVE] = &gGroundScript_gs189,
+    [MAP_SKY_UPPER_STEAM_CAVE] = &gGroundScript_gs189,
+    [MAP_SKY_STEAM_CAVE_PEAK] = &gGroundScript_gs189,
+    [MAP_SKY_FOGBOUND_LAKE] = &gGroundScript_gs189,
+    [MAP_SKY_FOGBOUND_LAKE_GEYSERS] = &gGroundScript_gs189,
+    [MAP_SKY_FOGBOUND_LAKE_TIME_GEAR] = &gGroundScript_gs189,
     [MAP_SKY_GUILD_B2F_CH8] = &gGroundScript_gs187,
     [MAP_SKY_GUILD_MESS_HALL_CH8] = &gGroundScript_gs187,
     [MAP_SKY_GUILD_CREW_ROOM_CH8] = &gGroundScript_gs187,
@@ -936,5 +942,9 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_CRAGGY_COAST_CH3] = &gGroundScript_gs181,
     [MAP_SKY_MT_HORN_CH3] = &gGroundScript_gs181,
     [MAP_SKY_BASE_CAMP_CH3] = &gGroundScript_gs181,
+    [MAP_SKY_FOGGY_FOREST_END_CH10] = &gGroundScript_gs189,
+    [MAP_SKY_TIME_FLOW_CH10] = &gGroundScript_gs189,
+    [MAP_SKY_STEAM_CAVE_CH3] = &gGroundScript_gs181,
+    [MAP_SKY_UPPER_STEAM_CAVE_CH3] = &gGroundScript_gs181,
 #endif
 };

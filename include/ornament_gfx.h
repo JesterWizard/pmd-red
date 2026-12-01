@@ -49,6 +49,18 @@ extern const RGB_Struct gRunestonePal[];
 extern const SiroArchive gAxRunestonestill;
 extern const SiroArchive gAxSharpedoboulder;
 extern const RGB_Struct gSharpedoboulderPal[];
+extern const SiroArchive gAxLakelight1;
+extern const RGB_Struct gLakelight1Pal[];
+extern const SiroArchive gAxLakelight2;
+extern const SiroArchive gAxLakelight3;
+extern const SiroArchive gAxLakewater;
+extern const RGB_Struct gLakewaterPal[];
+extern const SiroArchive gAxSkullgas;
+extern const RGB_Struct gSkullgasPal[];
+extern const SiroArchive gAxSteam2;
+extern const RGB_Struct gSteam2Pal[];
+extern const SiroArchive gAxSteam3;
+extern const RGB_Struct gSteam3Pal[];
 #endif
 extern const SiroArchive gAxFlag00;
 extern const RGB_Struct gFlag01Pal[];

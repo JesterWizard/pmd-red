@@ -470,6 +470,15 @@ void GroundMap_Select(s32 mapId_)
 #ifdef SKY_STORY
     sSkyKeepMap = FALSE;
 #endif
+#ifdef SKY_STORY
+    /* A chapter card's art needs the heap the previous map holds (chapter 9's
+     * forest, 3179 tiles, left no room for chapter 10's card): the scene is
+     * faded out, so let the map go first. */
+    if (ChapterTitles_IsPending() && gGroundMapDungeon_3001B70 != NULL) {
+        GroundBg_FreeAll(gGroundMapDungeon_3001B70);
+        FREE_AND_SET_NULL(gGroundMapDungeon_3001B70);
+    }
+#endif
     /* New story chapter: title card while the previous scene is faded out. */
     ShowPendingChapterTitle_Async();
     ClearScriptVarArray(NULL, MAP_LOCAL);

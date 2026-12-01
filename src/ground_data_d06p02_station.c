@@ -1,5 +1,5 @@
-/* Red's story: not in the sky build (the demo ends after chapter 1). */
-#ifndef SKY_STORY
+/* Red's Mt. Thunder middle (gs189). The sky build reuses the slot for
+ * chapter 10's station (src/data/ground/sky/ground_data_d06p02_station.h). */
 #include "global.h"
 #include "data_script.h"
 
@@ -7,4 +7,3 @@
 
 #include "globaldata.h"
 #include "ground_data_d06p02_station.h"
-#endif

@@ -830,8 +830,8 @@ def ch9(run):
 def ch9forest(run):
     """Foggy Forest (DEBUG_BOOT_EVENT=SKY_FOGGY_FOREST_DEBUG_EVENT, (10, 2)): 1F-11F (as
     `_walk_run`), EVENT_M09_06_07 to m09a0608's save; reset and Continue: m09a0701,
-    (11, 0): the demo's end. Posts "forest_left", "ch9_saved", "ch9_saved_continued",
-    "ch9_demo_end"."""
+    (11, 0): chapter 10's arrival at Steam Cave. Posts "forest_left", "ch9_saved",
+    "ch9_saved_continued", "ch9_apples_last_line", "ch9_next_chapter"."""
     d = D(run)
     game = run.game
     yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
@@ -843,12 +843,60 @@ def ch9forest(run):
                                     lambda f: game.map_name(f) == "MAP_SKY_FOGGY_FOREST_END")
     yield from d.mash_until(lambda f: "Is finished!" in (f.text or ""))
     d.post("ch9_apples_last_line", game.any_se_playing(d.f, 576))
-    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING and "adventure has been saved" in (f.text or ""))
-    d.post("ch9_demo_saved", (game.map_name(d.f), game.any_se_playing(d.f, 576)))
-    yield from d.mash_until(lambda f: "demo ends here" in (f.text or ""))
-    d.post("ch9_demo_end", game.scenario(d.f))
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_STEAM_CAVE_CH3" and game.ground_free(f))
+    d.post("ch9_next_chapter", (game.scenario(d.f), game.map_name(d.f), game.any_se_playing(d.f, 576)))
     yield from d.idle(60)
 
+
+def ch10(run):
+    """Chapter 10 from its start (DEBUG_BOOT_EVENT=SKY_CH10_START, (11, 0)):
+    EVENT_M10_01 (the card, Steam Cave's way in: (11, 1)); the free roam; the way on
+    (m10a0201: "Yes"), EVENT_M10_03 (m10a0301: the guild at the lake, (11, 2)) into
+    Steam Cave. Posts "ch10_free", "ch10_dungeon"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_STEAM_CAVE_CH3" and game.ground_free(f))
+    yield from ch3_settle(d)
+    d.post("ch10_free", (game.scenario(d.f), game.map_name(d.f), game.hero_tile(d.f)))
+    yield from _camp_way_on(d, 32, 25)
+    d.post("ch10_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(60)
+
+
+
+def ch10rest(run):
+    """Upper Steam Cave's rest stop at (11, 4) (DEBUG_BOOT_EVENT=SKY_REST_STOP_DEBUG_EVENT):
+    the free roam, the way on (m10a0601: "Yes") into Upper Steam Cave. Posts
+    "rest_free" (scenario, map, the screen's colours), "rest_dungeon"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_UPPER_STEAM_CAVE_CH3" and game.ground_free(f))
+    yield from ch3_settle(d)
+    d.post("rest_free", (game.scenario(d.f), game.map_name(d.f), len({tuple(p) for row in d.f.fb[::8, ::8] for p in row})))
+    yield from _camp_way_on(d, 26, 13)   # left of the rock (29.5, 29), then up
+    d.post("rest_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(60)
+
+def ch10peak(run):
+    """Upper Steam Cave cleared at (11, 4) (DEBUG_BOOT_EVENT=SKY_STEAM_CAVE_PEAK_DEBUG_EVENT):
+    EVENT_M10_09 (the peak, the guild at the lake, the base camp, Groudon: (11, 5)) into
+    Steam Cave Peak; the Groudon fight (as `_walk_run`); EVENT_M10_11_12: m10a1101 to
+    its save; reset and Continue: Fogbound Lake, the Time Gear, (12, 0): the demo's end.
+    Posts "ch10_peak", "ch10_peak_left", "ch10_saved", "ch10_continued", "ch10_demo_end"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.dungeon_location(f)[1] >= 1
+                            and game.input_waits(f) > 0)
+    d.post("ch10_peak", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from _walk_run(d, "ch10peak_")
+    d.post("ch10_peak_left")
+    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING and "adventure has been saved" in (f.text or ""))
+    d.post("ch10_saved", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(120)
+    yield from d.reset_and_continue("ch10_continued", lambda f: game.map_name(f) == "MAP_SKY_FOGBOUND_LAKE")
+    yield from d.mash_until(lambda f: "demo ends here" in (f.text or ""))
+    d.post("ch10_demo_end", game.scenario(d.f))
+    yield from d.idle(60)
 
 def crossave(run):
     """The crossroads' watering hole (EoS P01P01A enter42, across from Spinda's

@@ -1920,5 +1920,47 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EV0904Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_STEAM_CAVE] = {
+        /* d09p11a: Steam Cave, the way in */
+        .bplFileName = "ED0911A",
+        .bpcFileName = "ED0911Ac",
+        .bmaFileName = "ED0911Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_UPPER_STEAM_CAVE] = {
+        /* d10p21a: Upper Steam Cave, the rest stop */
+        .bplFileName = "ED1021A",
+        .bpcFileName = "ED1021Ac",
+        .bmaFileName = "ED1021Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_STEAM_CAVE_PEAK] = {
+        /* d10p41a: Steam Cave's peak (Groudon) */
+        .bplFileName = "ED1041A",
+        .bpcFileName = "ED1041Ac",
+        .bmaFileName = "ED1041Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_FOGBOUND_LAKE] = {
+        /* p04p01c: Fogbound Lake */
+        .bplFileName = "EP0401C",
+        .bpcFileName = "EP0401Cc",
+        .bmaFileName = "EP0401Cm",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_FOGBOUND_LAKE_GEYSERS] = {
+        /* v10p01c: Fogbound Lake, the geysers */
+        .bplFileName = "EV1001C",
+        .bpcFileName = "EV1001Cc",
+        .bmaFileName = "EV1001Cm",
+        .bpaFileNames = {"EV1001C1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_FOGBOUND_LAKE_TIME_GEAR] = {
+        /* v10p03c: Fogbound Lake, the Time Gear */
+        .bplFileName = "EV1003C",
+        .bpcFileName = "EV1003Cc",
+        .bmaFileName = "EV1003Cm",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

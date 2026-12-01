@@ -807,6 +807,15 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_MT_BLAZE] = { _("Mt. Blaze"), _("Mt. Blaze")},
     [DUNGEON_MT_BLAZE_PEAK] = { _("Mt. Blaze Peak"), _("Mt. Blaze Peak")},
 #endif
+#ifdef SKY_STORY
+    [DUNGEON_FROSTY_FOREST] = { _("Steam Cave"), _("Steam Cave")},   /* chapter 10 */
+    [DUNGEON_FROSTY_GROTTO] = { _("Upper Steam Cave"), _("Upper Steam Cave")},
+    [DUNGEON_MT_FREEZE] = { _("Amp Plains"), _("Amp Plains")},   /* chapter 12 */
+    [DUNGEON_MT_FREEZE_PEAK] = { _("Far Amp Plains"), _("Far Amp Plains")},
+    [DUNGEON_MAGMA_CAVERN] = { _("Magma Cavern"), _("Magma Cavern")},
+    [DUNGEON_MAGMA_CAVERN_PIT] = { _("Steam Cave Peak"), _("Steam Cave Peak")},   /* chapter 10 */
+    [DUNGEON_SKY_TOWER] = { _("Amp Clearing"), _("Amp Clearing")},   /* chapter 12 */
+#else
     [DUNGEON_FROSTY_FOREST] = { _("Frosty Forest"), _("Frosty Forest")},
     [DUNGEON_FROSTY_GROTTO] = { _("Frosty Grotto"), _("Frosty Grotto")},
     [DUNGEON_MT_FREEZE] = { _("Mt. Freeze"), _("Mt. Freeze")},
@@ -814,6 +823,7 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_MAGMA_CAVERN] = { _("Magma Cavern"), _("Magma Cavern")},
     [DUNGEON_MAGMA_CAVERN_PIT] = { _("Magma Cavern Pit"), _("Magma Cavern Pit")},
     [DUNGEON_SKY_TOWER] = { _("Sky Tower"), _("Sky Tower")},
+#endif
     [DUNGEON_SKY_TOWER_SUMMIT] = { _("Sky Tower Summit"), _("Sky Tower Summit")},
     [DUNGEON_STORMY_SEA] = { _("Stormy Sea"), _("Stormy Sea")},
     [DUNGEON_SILVER_TRENCH] = { _("Silver Trench"), _("Silver Trench")},

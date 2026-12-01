@@ -57,6 +57,11 @@ const char *const gUnknown_81178F4[] = {
     "campsparklec", /* 50: 0x132 */
     "runestonec",  /* 51: 0x133 */
     "sharpedoboulderc", /* 52: 0x134 */
+    "lakelight1c", /* 53: 0x135 */
+    "lakewaterc", /* 54: 0x136 */
+    "skullgasc", /* 55: 0x137 */
+    "steam2c", /* 56: 0x138 */
+    "steam3c", /* 57: 0x139 */
 #endif
     NULL
 };
@@ -192,6 +197,20 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     /* Sharpedo Bluff's greenery over the cave (GROUND/h01p99d1.wan), on its own
      * EoS palette (Red's shared ones turn its leaves orange). */
     { 3, 0x134, "sharpedoboulderp" },
+    /* Fogbound Lake: a light (m10a1202) (EoS GROUND/v10p01c1.wan) */
+    { 1, 0x135, "lakelight1p" },
+    /* Fogbound Lake: a light (EoS GROUND/v10p01c2.wan) */
+    { 1, 0x135, "lakelight2p" },
+    /* Fogbound Lake: a light (EoS GROUND/v10p01c3.wan) */
+    { 1, 0x135, "lakelight3p" },
+    /* Fogbound Lake: the water over the Time Gear (m10a1209) (EoS GROUND/v10p03c1.wan) */
+    { 11, 0x136, "lakewaterp" },
+    /* Team Skull's gas (m10a0301) (EoS GROUND/g01p03a2.wan) */
+    { 6, 0x137, "skullgasp" },
+    /* Steam Cave: a steam vent (EoS GROUND/d09p11a2.wan) */
+    { 1, 0x138, "steam2p" },
+    /* Steam Cave: a steam vent (EoS GROUND/d09p11a3.wan) */
+    { 1, 0x139, "steam3p" },
 #endif
     { -1, 0x000, NULL }
 };

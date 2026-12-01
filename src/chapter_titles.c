@@ -82,8 +82,16 @@ static const ChapterTitle sChapterTitles[CHAPTER_TITLE_COUNT] = {
 #else
     { 13, FRIEND_AREA_ICE_FLOE_BEACH,   _("Chapter 8"),  _("The Frozen North") },          /* Frosty Forest, Mt. Freeze */
 #endif
+#ifdef SKY_STORY
+    /* EoS m10a0101 / m11a0101 (our chapters 10 and 11: SkyChapter10.md,
+     * SkyChapter11.md) show EoS's chapter 9 and 10 cards (SKY_CHAPTER_CARD 9,
+     * 10); our chapter 12 goes on with EoS's chapter 10 (no card) */
+    {  0, FRIEND_AREA_CRATER,           _("Chapter 9"),  _("The Mystery of Fogbound Lake") },
+    {  0, FRIEND_AREA_STRATOS_LOOKOUT,  _("Chapter 10"), _("Dusknoir") },
+#else
     { 15, FRIEND_AREA_CRATER,           _("Chapter 9"),  _("Heart of the Volcano") },      /* Magma Cavern */
     { 16, FRIEND_AREA_STRATOS_LOOKOUT,  _("Chapter 10"), _("Toward the Sky") },            /* Sky Tower */
+#endif
 };
 
 static const WindowTemplates sChapterTitleWindows = {
@@ -168,6 +176,13 @@ static void ShowSkyChapterCard_Async(const ChapterCardAssets *card)
         RunFullscreenArtFrame();
     UnloadFullscreenArt();
     SetBGOBJEnableFlags(~savedLayers & 0x1F);
+}
+#endif
+
+#ifdef SKY_STORY
+bool8 ChapterTitles_IsPending(void)
+{
+    return sPendingChapter != 0 && gRuntimeConfig.chapter_titles;
 }
 #endif
 

@@ -132,6 +132,17 @@ ACTORS = {
     "NPC_PACHIRISU": ("PACHIRISU", "SKY_LIVES_PACHIRISU"),
     "NPC_HERAKUROSU": ("HERACROSS", "SKY_LIVES_HERACROSS"),
     "NPC_JIGUZAGUMA": ("ZIGZAGOON", "SKY_LIVES_ZIGZAGOON"),
+    # chapter 10
+    "NPC_GURAADON": ("GROUDON", "SKY_LIVES_GROUDON"),
+    "NPC_YUKUSHII": ("UXIE", "SKY_LIVES_UXIE"),
+    "NPC_BARUBIITO1": ("VOLBEAT1", "SKY_LIVES_VOLBEAT1"),
+    "NPC_BARUBIITO2": ("VOLBEAT2", "SKY_LIVES_VOLBEAT2"),
+    "NPC_BARUBIITO3": ("VOLBEAT3", "SKY_LIVES_VOLBEAT3"),
+    "NPC_BARUBIITO4": ("VOLBEAT4", "SKY_LIVES_VOLBEAT4"),
+    "NPC_IRUMIIZE1": ("ILLUMISE1", "SKY_LIVES_ILLUMISE1"),
+    "NPC_IRUMIIZE2": ("ILLUMISE2", "SKY_LIVES_ILLUMISE2"),
+    "NPC_IRUMIIZE3": ("ILLUMISE3", "SKY_LIVES_ILLUMISE3"),
+    "NPC_IRUMIIZE4": ("ILLUMISE4", "SKY_LIVES_ILLUMISE4"),
 }
 
 # EoS object (SSA object name) -> object kind
@@ -159,6 +170,13 @@ OBJECTS = {
     "g01p05a1": "SKY_OBJ_EXPLORATION_KIT",
     "g01p06b1": "SKY_OBJ_DINNER",
     "d02p31a1": "SKY_OBJ_PEARL",
+    "v10p01c1": "SKY_OBJ_LAKE_LIGHT_1",
+    "v10p01c2": "SKY_OBJ_LAKE_LIGHT_2",
+    "v10p01c3": "SKY_OBJ_LAKE_LIGHT_3",
+    "v10p03c1": "SKY_OBJ_LAKE_WATER",
+    "g01p03a2": "SKY_OBJ_SKULL_GAS",
+    "d09p11a2": "SKY_OBJ_STEAM_2",
+    "d09p11a3": "SKY_OBJ_STEAM_3",
 }
 
 # script actor -> the SSA actor standing in for it (m03d0312 places NPC_TEST001 for Kecleon)
@@ -221,7 +239,8 @@ LEVELS.update({"S01P01A": "SKY_WORLD_MAP", "S02P01A": "SKY_THAT_SHAPE"})
 # chapter cards a chapter's own station plays (c00a0201's back_SetBanner2 by scenario)
 CARDS = {3: "The Scream", 4: "The Gatekeepers", 5: "The First Official Exploration", 6: "Team Skull",
          # EoS's M08 (our chapter 8) shows EoS's chapter 7 card: SKY_CHAPTER_CARD takes the card's own number
-         8: "The Guild's Big Expedition", 9: "Groudon's Heart"}
+         8: "The Guild's Big Expedition", 9: "Groudon's Heart",
+         10: "The Mystery of Fogbound Lake", 11: "Dusknoir"}
 # chapter 6 (SkyChapter6.md): its scenes are on gs185 (Red's Sinister Woods end slot),
 # the guild's maps (and chapter 1's Beach Cave pit, the sentry cross-section) under map
 # ids of their own
@@ -241,6 +260,14 @@ LEVELS_CH8 = {"G01P04A": "SKY_GUILD_B2F_CH8", "G01P06B": "SKY_GUILD_MESS_HALL_CH
 # chapter 9 (SkyChapter9.md): its scenes are on gs188 (Red's Mt. Thunder entrance slot)
 LEVELS.update({"D08P11A": "SKY_BASE_CAMP", "P03P01A": "SKY_FOGGY_FOREST_END", "P03P02A": "SKY_FOGGY_FOREST_END",
                "V09P04A": "SKY_FOGBOUND_LAKE_VIEW"})
+# chapter 10 (SkyChapter10.md): its scenes are on gs189 (Red's Mt. Thunder middle slot);
+# P03P02A (beyond Foggy Forest) and V03P09A (time's flow) under gs189 ids of their own
+LEVELS.update({"D09P11A": "SKY_STEAM_CAVE", "D10P21A": "SKY_UPPER_STEAM_CAVE", "D10P41A": "SKY_STEAM_CAVE_PEAK",
+               "P04P01C": "SKY_FOGBOUND_LAKE", "V10P01C": "SKY_FOGBOUND_LAKE_GEYSERS",
+               "V10P03C": "SKY_FOGBOUND_LAKE_TIME_GEAR"})
+LEVELS_CH10 = {"P03P02A": "SKY_FOGGY_FOREST_END_CH10", "V03P09A": "SKY_TIME_FLOW_CH10"}
+LEVELS_CHAPTER = {10: LEVELS_CH10}
+BLACK_MAPS = {10: "SKY_UPPER_STEAM_CAVE"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
 LEVELS_CH7 = {"G01P03A": "SKY_GUILD_B1F_CH7", "G01P04A": "SKY_GUILD_B2F_CH7",
               "G01P07A": "SKY_GUILD_CREW_ROOM_CH7", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH7",
               "G01P06B": "SKY_GUILD_MESS_HALL_CH7", "G01P05C": "SKY_GUILD_WIGGLYTUFF_NIGHT_CH7"}
@@ -288,7 +315,14 @@ DUNGEON_OPEN = {3: "RESCUE_DUNGEON_THUNDERWAVE_CAVE",
                 8: "RESCUE_DUNGEON_MT_THUNDER", 9: "RESCUE_DUNGEON_MT_THUNDER",
                 10: "RESCUE_DUNGEON_GREAT_CANYON", 11: "RESCUE_DUNGEON_LAPIS_CAVE",
                 # chapter 9: Foggy Forest, Forest Path (Red's Mt. Blaze, Mt. Blaze Peak)
-                12: "RESCUE_DUNGEON_MT_BLAZE", 13: "RESCUE_DUNGEON_MT_BLAZE"}
+                12: "RESCUE_DUNGEON_MT_BLAZE", 13: "RESCUE_DUNGEON_MT_BLAZE",
+                # chapter 10: Steam Cave, Upper Steam Cave (Red's Frosty Forest, Frosty Grotto),
+                # Steam Cave Peak (Red's Magma Cavern Pit)
+                14: "RESCUE_DUNGEON_FROSTY_FOREST", 15: "RESCUE_DUNGEON_FROSTY_FOREST",
+                16: "RESCUE_DUNGEON_MAGMA_CAVERN",
+                # chapter 12: Amp Plains, Far Amp Plains (Red's Mt. Freeze, Mt. Freeze Peak),
+                # Amp Clearing (Red's Sky Tower)
+                17: "RESCUE_DUNGEON_MT_FREEZE", 18: "RESCUE_DUNGEON_MT_FREEZE", 19: "RESCUE_DUNGEON_SKY_TOWER"}
 # chapter 3: the event scripts (sky_ch3_events.h) enter Mt. Bristle (Red's Mt. Steel run)
 # and its peak (SCRIPT_DUNGEON_3), SkyChapter3.md "Mt. Bristle": the scene ends there
 DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3",
@@ -300,7 +334,11 @@ DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3",
                 # Red's Mt. Thunder, Mt. Thunder Peak, Great Canyon, Lapis Cave
                 8: "MT_THUNDER", 9: "MT_THUNDER_PEAK", 10: "GREAT_CANYON", 11: "LAPIS_CAVE",
                 # chapter 9 (SkyChapter9.md): Foggy Forest, Forest Path on Red's Mt. Blaze, Mt. Blaze Peak
-                12: "MT_BLAZE", 13: "MT_BLAZE_PEAK"}
+                12: "MT_BLAZE", 13: "MT_BLAZE_PEAK",
+                # chapter 10 (SkyChapter10.md): Steam Cave, Upper Steam Cave, Steam Cave Peak
+                14: "FROSTY_FOREST", 15: "FROSTY_GROTTO", 16: "MAGMA_CAVERN_PIT",
+                # chapter 12 (SkyChapter12.md): Amp Plains, Far Amp Plains, Amp Clearing
+                17: "MT_FREEZE", 18: "MT_FREEZE_PEAK", 19: "SKY_TOWER"}
 # EoS's guild boards -> Red's job board (Pelipper's, re-skinned), each straight
 # to its own list (B closes it, as EoS's): the usual jobs on the Job Bulletin
 # Board, the outlaws on the Outlaw Notice Board (src/textbox.c, src/pelipper_board.c)
@@ -723,7 +761,7 @@ class Translator:
         self.chapter7 = self.chapter_n == 7
         self.chapter8 = self.chapter_n == 8
         self.chapter9 = self.chapter_n == 9
-        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7, 8, 9)
+        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
         self.chapter2 = self.name.startswith(("m02", "c00")) and not self.chapter3
         self.main_cg = None        # [CG, frames, rows, index]: a main-screen level shown as a CG
         self.banner = False        # back_SetBanner2's fade in / wait / fade out follow
@@ -880,6 +918,10 @@ class Translator:
         if self.chapter8 and lv in LEVELS_CH8:
             self.use("map", "MAP_" + LEVELS_CH8[lv])
             return LEVELS_CH8[lv]
+        own = LEVELS_CHAPTER.get(self.chapter_n, {})
+        if lv in own:
+            self.use("map", "MAP_" + own[lv])
+            return own[lv]
         if self.chapter3 and lv in LEVELS_CH3:
             self.use("map", "MAP_" + LEVELS_CH3[lv])
             return LEVELS_CH3[lv]
@@ -2331,6 +2373,7 @@ class Translator:
                      else "SKY_GUILD_B2F_CH7" if self.chapter7
                      else "SKY_GUILD_B2F_CH8" if self.chapter8
                      else "SKY_FOGBOUND_LAKE_VIEW" if self.chapter9
+                     else BLACK_MAPS[self.chapter_n] if self.chapter_n in BLACK_MAPS
                      else "SKY_MT_BRISTLE_PEAK" if self.chapter3
                      else "SKY_STORM_SEA")   # a map of the scene's station
             rows += [f"SELECT_MAP {black}   # EoS LEVEL_S04P01A: a black screen", "SKY_SHOW_MAP FALSE"]
@@ -3417,6 +3460,49 @@ def chapter9_station(rom, out: Path) -> int:
     return 0
 
 
+# Chapter 10 (EoS's M10: Steam Cave, Groudon, Fogbound Lake) in play order (SkyChapter10.md).
+CHAPTER10_FIRST_GROUP = 1
+CHAPTER10_STATION = [
+    # EVENT_M10_01 at (11, 0): the card, Steam Cave's way in ((11, 1))
+    ("D09P11A", "m10a0101", 0),
+    # EVENT_M10_02 / _03: the way on ((11, 1): the rest of the guild, (11, 2)); EVENT_M10_04: a faint
+    ("D09P11A", "m10a0201", 0), ("P03P02A", "m10a0301", 0), ("D09P11A", "m10a0401", 0),
+    # EVENT_M10_05: Steam Cave cleared ((11, 3)); EVENT_M10_06 / _07: the way on ((11, 4)); _08: a faint
+    ("D10P21A", "m10a0501", 0), ("D10P21A", "m10a0601", 0), ("D10P21A", "m10a0701", 0), ("D10P21A", "m10a0801", 0),
+    # EVENT_M10_09: Upper Steam Cave cleared: the peak, the guild at the lake, the base camp,
+    # Groudon ((11, 5)); EVENT_M10_10: the peak again
+    ("D10P41A", "m10a0901", 0), ("P03P02A", "m10a0902", 0), ("D10P41A", "m10a0903", 0),
+    ("D09P11A", "m10a0904", 0), ("D10P41A", "m10a0905", 0), ("D10P41A", "m10a1001", 0),
+    # EVENT_M10_11_12: Groudon beaten (the save), Fogbound Lake, Uxie, the Time Gear ((12, 0))
+    ("D10P41A", "m10a1101", 0), ("P04P01C", "m10a1201", 0), ("V10P01C", "m10a1202", 0),
+    ("P04P01C", "m10a1204", 0), ("V03P09A", "m10a1205", 0), ("P04P01C", "m10a1206", 0),
+    ("V10P01C", "m10a1207", 0), ("P04P01C", "m10a1208", 0), ("V10P03C", "m10a1209", 0),
+    ("P04P01C", "m10a1210", 0), ("V10P03C", "m10a1211", 0), ("V03P09A", "m10a1212", 0),
+    ("P04P01C", "m10a1213", 0),
+    # a flashback EoS plays in its chapter 20 (the debug menu's Scenes)
+    ("D10P41A", "m10d0952", 0),
+]
+
+
+def chapter10_station(rom, out: Path) -> int:
+    """All of chapter 10 as one draft of gs189's scene file (groups CHAPTER10_FIRST_GROUP.., in play order)."""
+    if rom is None:
+        raise SystemExit("--chapter10-station needs the EoS ROM")
+    sf = SceneFile("D06P02", rom, prefix="s_gs189_", debug_file="src/data/ground/sky/ground_data_d06p02_station.h",
+                   first_group=CHAPTER10_FIRST_GROUP, chapter=10)
+    load_items(rom, sf)
+    for level, name, sector in CHAPTER10_STATION:
+        sf.add(*rom.load(f"SCRIPT/{level}/{name}"), sector=sector)
+    out.write_text(sf.text(["Explorers of Sky chapter 10 (EoS's M10 scripts) on its station gs189 (SkyChapter10.md),",
+                            "in play order. Draft: translated by tools/event_editor/eos_import.py --chapter10-station;",
+                            "group 0 is a placeholder. Hand-tune it; `TODO eos` marks what was not translated."]))
+    st = sf.stats()
+    print(f"{out}: {len(sf.groups)} groups, {st['translated']} commands translated, {st['todo']} TODO")
+    for n in sf.notes:
+        print(f"note: {n}", file=sys.stderr)
+    return 0
+
+
 def chapter8_station(rom, out: Path) -> int:
     """All of chapter 8 as one draft of gs187's scene file (groups CHAPTER8_FIRST_GROUP.., in play order)."""
     if rom is None:
@@ -3543,6 +3629,8 @@ def main(argv=None) -> int:
                     help="all of chapter 8 in play order as one draft of gs187's scene file (CHAPTER8_STATION)")
     ap.add_argument("--chapter9-station", metavar="FILE",
                     help="all of chapter 9 in play order as one draft of gs188's scene file (CHAPTER9_STATION)")
+    ap.add_argument("--chapter10-station", metavar="FILE",
+                    help="all of chapter 10 in play order as one draft of gs189's scene file (CHAPTER10_STATION)")
     ap.add_argument("--chapter7-station", metavar="FILE",
                     help="all of chapter 7 in play order as one draft of gs186's scene file (CHAPTER7_STATION)")
     args = ap.parse_args(argv)
@@ -3559,6 +3647,8 @@ def main(argv=None) -> int:
         return chapter8_station(rom, Path(args.chapter8_station))
     if args.chapter9_station:
         return chapter9_station(rom, Path(args.chapter9_station))
+    if args.chapter10_station:
+        return chapter10_station(rom, Path(args.chapter10_station))
     if args.chapter3_station:
         return chapter3_station(rom, Path(args.chapter3_station))
     if args.chapter2:

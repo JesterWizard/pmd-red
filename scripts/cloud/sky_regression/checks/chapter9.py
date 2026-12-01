@@ -2,7 +2,7 @@
 `ch9` boots at (10, 0) (DEBUG_BOOT_EVENT=SKY_CH9_START): EVENT_M09_01 (the card,
 the base camp), the camp's free roam, Chatot, the way on into Foggy Forest;
 `ch9forest` walks Foggy Forest and plays EVENT_M09_06_07 to its save, Continue,
-m09a0701 and the demo's end at (11, 0); `ch9path` takes Forest Path from the
+m09a0701 and chapter 10's arrival at (11, 0); `ch9path` takes Forest Path from the
 camp and its first clear (m09a0301: (10, 3))."""
 
 from harness import check, expect
@@ -52,21 +52,18 @@ def ch9_forest_cleared(t):
 
 
 @check("ch9forest", "Continue from m09a0608's save plays m09a0701 (the apples' sound looping to its end), then "
-                    "(11, 0): the demo's end, saved on the forest's map")
+                    "(11, 0): chapter 10's arrival at Steam Cave, the apples stopped")
 def ch9_after_save(t):
     yield from t.wait_event("ch9_saved_continued")
     where = t.run.data.get("ch9_saved_continued")
     expect(where == "MAP_SKY_FOGGY_FOREST_END", f"Continue went to {where}")
     yield from t.wait_event("ch9_apples_last_line")
     expect(t.run.data["ch9_apples_last_line"], "Team Skull's apples (SE 576) no longer playing at m09a0701's last line")
-    yield from t.wait_event("ch9_demo_saved")
-    saved_on, apples = t.run.data["ch9_demo_saved"]
-    expect(saved_on == "MAP_SKY_FOGGY_FOREST_END", f"the demo end's save was made on {saved_on}, not the forest's map")
+    yield from t.wait_event("ch9_next_chapter")
+    sc, at, apples = t.run.data["ch9_next_chapter"]
+    expect(sc == (11, 1), f"scenario {sc}")
     expect(not apples, "the apples' sound still plays after m09a0701")
-    yield from t.wait_event("ch9_demo_end")
-    sc = t.run.data["ch9_demo_end"]
-    expect(sc == (11, 0), f"scenario {sc}")
-    return f"Continue: {where}; the apples loop to the scene's end; saved on {saved_on}; the demo ends at {sc}"
+    return f"Continue: {where}; the apples loop to the scene's end; chapter 10: {at} at {sc}"
 
 
 @check("ch9path", "The base camp at (10, 2): \"Forest Path\" (m09a0501), its floors, the first clear's "

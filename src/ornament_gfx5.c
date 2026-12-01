@@ -44,4 +44,11 @@
 #include "data/ornament/runestone.h"
 #include "data/ornament/runestonestill.h"
 #include "data/ornament/sharpedoboulder.h"
+#include "data/ornament/lakelight1.h"
+#include "data/ornament/lakelight2.h"
+#include "data/ornament/lakelight3.h"
+#include "data/ornament/lakewater.h"
+#include "data/ornament/skullgas.h"
+#include "data/ornament/steam2.h"
+#include "data/ornament/steam3.h"
 #endif

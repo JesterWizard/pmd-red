@@ -112,7 +112,7 @@ static const struct ScriptCommand s_script_SKY_FOGGY_FOREST_CLEARED[] = {
 };
 
 /* EoS EVENT_M09_06_07 after its save (Continue goes on here): m09a0701, then
- * (11, 0): EoS's chapter 10, the demo's end. */
+ * (11, 0): EoS's chapter 9, our chapter 10 (sky_ch10_events.h). */
 static const struct ScriptCommand s_script_SKY_CH9_AFTER_SAVE[] = {
     DEBUGINFO_O(9004),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH9_FLAG_SAVED, 0),
@@ -120,7 +120,7 @@ static const struct ScriptCommand s_script_SKY_CH9_AFTER_SAVE[] = {
     EXECUTE_SUBSTATION(MAP_SKY_FOGGY_FOREST_END, 15, 0),        /* m09a0701 */
     SCENARIO_CALC(SCENARIO_MAIN, 11, 0),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
-    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
+    JUMP_SCRIPT(SKY_CH10_ARRIVAL_EVENT),
 };
 
 /* EoS's two other M09 scenes are flashbacks it plays in later chapters:

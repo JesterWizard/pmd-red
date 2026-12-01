@@ -42,6 +42,8 @@
 #include "data/sky_rock_path_tileset.h"
 #include "data/sky_foggy_forest_tileset.h"
 #include "data/sky_forest_path_tileset.h"
+#include "data/sky_steam_cave_tileset.h"
+#include "data/sky_steam_cave_peak_tileset.h"
 
 static const OpenedFile sPaletteFile = { NULL, sBeachCavePalette };
 static const OpenedFile sAnimFile = { NULL, sBeachCaveAnim };
@@ -69,6 +71,10 @@ static const OpenedFile sFoggyForestPaletteFile = { NULL, sFoggyForestPalette };
 static const OpenedFile sFoggyForestAnimFile = { NULL, sFoggyForestAnim };
 static const OpenedFile sForestPathPaletteFile = { NULL, sForestPathPalette };
 static const OpenedFile sForestPathAnimFile = { NULL, sForestPathAnim };
+static const OpenedFile sSteamCavePaletteFile = { NULL, sSteamCavePalette };
+static const OpenedFile sSteamCaveAnimFile = { NULL, sSteamCaveAnim };
+static const OpenedFile sSteamCavePeakPaletteFile = { NULL, sSteamCavePeakPalette };
+static const OpenedFile sSteamCavePeakAnimFile = { NULL, sSteamCavePeakAnim };
 
 bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
 {
@@ -84,7 +90,9 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sMtHornPaletteFile || file == &sMtHornAnimFile
         || file == &sRockPathPaletteFile || file == &sRockPathAnimFile
         || file == &sFoggyForestPaletteFile || file == &sFoggyForestAnimFile
-        || file == &sForestPathPaletteFile || file == &sForestPathAnimFile;
+        || file == &sForestPathPaletteFile || file == &sForestPathAnimFile
+        || file == &sSteamCavePaletteFile || file == &sSteamCaveAnimFile
+        || file == &sSteamCavePeakPaletteFile || file == &sSteamCavePeakAnimFile;
 }
 
 static void LoadBeachCaveFloorTiles(void *tiles, void *cel, u8 *cex, OpenedFile **paletteFile, OpenedFile **animFile)
@@ -109,6 +117,18 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
             SkyStory_RelocateGridTiles(sizeof(sMtBristlePeakTiles) / 0x20);
         *paletteFile = (OpenedFile *)&sMtBristlePeakPaletteFile;
         *animFile = (OpenedFile *)&sMtBristlePeakAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_STEAM_CAVE_PEAK_TILESET) {
+        /* Steam Cave Peak: EoS fixed-floor background dungeon_bg2 (926
+         * tiles: the grid tiles move after them). */
+        CpuCopy((void *)0x06008000, sSteamCavePeakTiles, sizeof(sSteamCavePeakTiles));
+        CpuCopy(cel, sSteamCavePeakChunks, sizeof(sSteamCavePeakChunks));
+        CpuCopy(cex, sSteamCavePeakEmap, sizeof(sSteamCavePeakEmap));
+        if (sizeof(sSteamCavePeakTiles) > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sizeof(sSteamCavePeakTiles) / 0x20);
+        *paletteFile = (OpenedFile *)&sSteamCavePeakPaletteFile;
+        *animFile = (OpenedFile *)&sSteamCavePeakAnimFile;
         return;
     }
     if (gDungeon->tileset >= SKY_BEACH_CAVE_PIT_TILESET) {
@@ -214,6 +234,15 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         *animFile = (OpenedFile *)&sForestPathAnimFile;
         return;
     }
+    if (gDungeon->tileset == SKY_STEAM_CAVE_TILESET) {
+        /* Steam Cave and Upper Steam Cave: EoS dungeon.bin #12. */
+        CpuCopy((void *)0x06008000, sSteamCaveTiles, sizeof(sSteamCaveTiles));
+        CpuCopy(cel, sSteamCaveChunks, sizeof(sSteamCaveChunks));
+        CpuCopy(cex, sSteamCaveCex, sizeof(sSteamCaveCex));
+        *paletteFile = (OpenedFile *)&sSteamCavePaletteFile;
+        *animFile = (OpenedFile *)&sSteamCaveAnimFile;
+        return;
+    }
     LoadBeachCaveFloorTiles((void *)0x06008000, cel, cex, paletteFile, animFile);
 }
 
@@ -222,7 +251,7 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
  * (every 3 columns from x 17, every 2 rows): the chunk for such a tile. */
 u8 SkyStory_BackgroundChunk(const u8 *emap, s32 x, s32 y)
 {
-    if (gDungeon->tileset == SKY_MT_BRISTLE_PEAK_TILESET) {
+    if (gDungeon->tileset == SKY_MT_BRISTLE_PEAK_TILESET || gDungeon->tileset == SKY_STEAM_CAVE_PEAK_TILESET) {
         if (x > 23)
             x = 21 + (x - 21) % 3;
         if (y > 23)

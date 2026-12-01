@@ -69,15 +69,22 @@ def main():
     ap.add_argument("--after", required=True, help="the MAP_SKY_* this map follows in the enum")
     ap.add_argument("--what", required=True, help="a few words: what the map shows")
     ap.add_argument("--text", required=True, help="the place name (conversion table .text)")
-    ap.add_argument("--unk0", type=int, default=6, help="6: dual BG layers (EoS upper layer in front of sprites)")
+    ap.add_argument("--unk0", type=int, default=None,
+                    help="6: dual BG layers (EoS upper layer in front of sprites), 1: one layer "
+                         "(default: by the converted BMA's layer count)")
     a = ap.parse_args()
     name = a.map[len("MAP_"):] if a.map.startswith("MAP_") else a.map
     mp, fid, stem, lv = "MAP_" + name, "MAP_FILE_ID_" + name, a.stem, a.level.upper()
-    files = sorted(p for p in (ROOT / "data/map_bg").glob(stem + "*")
-                   if re.fullmatch(re.escape(stem) + r"(c\.bpc|m\.bma|\.bpl|\d+\.bpa)", p.name))
+    # (an animated BPA the converter kept is in data/map_bg_anim)
+    files = sorted((p for d in ("data/map_bg", "data/map_bg_anim") for p in (ROOT / d).glob(stem + "*")
+                    if re.fullmatch(re.escape(stem) + r"(c\.bpc|m\.bma|\.bpl|\d+\.bpa)", p.name)), key=lambda p: p.name)
     if not any(p.name == stem + ".bpl" for p in files):
         sys.exit(f"add_sky_ground_map.py: no data/map_bg/{stem}.bpl: run convert_eos_ground_map.py first")
     lz(files)
+    if a.unk0 is None:
+        from skytemple_files.common.types.file_types import FileType
+        bma = FileType.BMA.deserialize((ROOT / "data/map_bg" / f"{stem}m.bma").read_bytes())
+        a.unk0 = 6 if bma.number_of_layers == 2 else 1   # a one-layer map read as two draws garbage
     syms = {p.name: "gFile" + p.name.split(".")[0] for p in files}
     bpas = [syms[p.name][len("gFile"):] for p in files if p.suffix == ".bpa"]
 
@@ -87,7 +94,7 @@ def main():
         write("include/constants/ground_map.h", s)
 
     s = read("include/map_files_table.h")
-    if fid not in s:
+    if not re.search(rf"\b{fid}\b", s):   # (not a prefix of another id: ..._LAKE / ..._LAKE_VIEW)
         prev = "MAP_FILE_ID_" + a.after[len("MAP_"):]
         s = insert_after_line(s, rf"^\s+{prev},", f"    {fid},\n", "map_files_table.h")
         write("include/map_files_table.h", s)
@@ -106,7 +113,7 @@ def main():
     if syms[stem + ".bpl"] + "[]" not in s:
         rows = []
         for p in files:
-            src = f"data/map_bg_lz/{p.name}.lz" if p.suffix == ".bma" else f"data/map_bg/{p.name}"
+            src = f"data/map_bg_lz/{p.name}.lz" if p.suffix == ".bma" else f"{p.parent.relative_to(ROOT)}/{p.name}"
             rows.append(f'const u8 {syms[p.name]}[] ALIGNED(4) = INCBIN_U8("{src}");\n')
         i = s.rindex("#endif")
         s = s[:i] + "".join(rows) + s[i:]

@@ -356,6 +356,18 @@ enum GroundMapID
     MAP_SKY_BASE_CAMP,  /* EoS D08P11A: the expedition's base camp */
     MAP_SKY_FOGGY_FOREST_END,  /* EoS P03P01A: beyond Foggy Forest (P03P01A, P03P02A) */
     MAP_SKY_FOGBOUND_LAKE_VIEW,  /* EoS V09P04A: Fogbound Lake from afar */
+    MAP_SKY_STEAM_CAVE,  /* EoS D09P11A: Steam Cave, the way in */
+    MAP_SKY_UPPER_STEAM_CAVE,  /* EoS D10P21A: Upper Steam Cave, the rest stop */
+    MAP_SKY_STEAM_CAVE_PEAK,  /* EoS D10P41A: Steam Cave's peak (Groudon) */
+    MAP_SKY_FOGBOUND_LAKE,  /* EoS P04P01C: Fogbound Lake */
+    MAP_SKY_FOGBOUND_LAKE_GEYSERS,  /* EoS V10P01C: Fogbound Lake, the geysers */
+    MAP_SKY_FOGBOUND_LAKE_TIME_GEAR,  /* EoS V10P03C: Fogbound Lake, the Time Gear */
+    /* chapter 10's maps under ids of their own (gs189), and its free-roam
+     * maps (gs181) */
+    MAP_SKY_FOGGY_FOREST_END_CH10,
+    MAP_SKY_TIME_FLOW_CH10,
+    MAP_SKY_STEAM_CAVE_CH3,
+    MAP_SKY_UPPER_STEAM_CAVE_CH3,
     MAP_SKY_BASE_CAMP_CH3,
 #endif
     MAP_COUNT,
