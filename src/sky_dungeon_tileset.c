@@ -15,7 +15,8 @@
  * (SKY_MT_BRISTLE_TILESET) EoS dungeon.bin #3, and Mt. Bristle Peak
  * (SKY_MT_BRISTLE_PEAK_TILESET, a pre-drawn background id) EoS's fixed-floor
  * background dungeon_bg1. Waterfall Cave's floors (SKY_WATERFALL_CAVE_TILESET)
- * draw EoS dungeon.bin #4, Apple Woods' (SKY_APPLE_WOODS_TILESET) #5.
+ * draw EoS dungeon.bin #4, Apple Woods' (SKY_APPLE_WOODS_TILESET) #5; chapter 8's
+ * dungeons #6-#9, chapter 9's Foggy Forest and Forest Path #10 and #11.
  */
 #include "global.h"
 
@@ -39,6 +40,8 @@
 #include "data/sky_side_path_tileset.h"
 #include "data/sky_mt_horn_tileset.h"
 #include "data/sky_rock_path_tileset.h"
+#include "data/sky_foggy_forest_tileset.h"
+#include "data/sky_forest_path_tileset.h"
 
 static const OpenedFile sPaletteFile = { NULL, sBeachCavePalette };
 static const OpenedFile sAnimFile = { NULL, sBeachCaveAnim };
@@ -62,6 +65,10 @@ static const OpenedFile sMtHornPaletteFile = { NULL, sMtHornPalette };
 static const OpenedFile sMtHornAnimFile = { NULL, sMtHornAnim };
 static const OpenedFile sRockPathPaletteFile = { NULL, sRockPathPalette };
 static const OpenedFile sRockPathAnimFile = { NULL, sRockPathAnim };
+static const OpenedFile sFoggyForestPaletteFile = { NULL, sFoggyForestPalette };
+static const OpenedFile sFoggyForestAnimFile = { NULL, sFoggyForestAnim };
+static const OpenedFile sForestPathPaletteFile = { NULL, sForestPathPalette };
+static const OpenedFile sForestPathAnimFile = { NULL, sForestPathAnim };
 
 bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
 {
@@ -75,7 +82,9 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sCraggyCoastPaletteFile || file == &sCraggyCoastAnimFile
         || file == &sSidePathPaletteFile || file == &sSidePathAnimFile
         || file == &sMtHornPaletteFile || file == &sMtHornAnimFile
-        || file == &sRockPathPaletteFile || file == &sRockPathAnimFile;
+        || file == &sRockPathPaletteFile || file == &sRockPathAnimFile
+        || file == &sFoggyForestPaletteFile || file == &sFoggyForestAnimFile
+        || file == &sForestPathPaletteFile || file == &sForestPathAnimFile;
 }
 
 static void LoadBeachCaveFloorTiles(void *tiles, void *cel, u8 *cex, OpenedFile **paletteFile, OpenedFile **animFile)
@@ -185,6 +194,24 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         CpuCopy(cex, sRockPathCex, sizeof(sRockPathCex));
         *paletteFile = (OpenedFile *)&sRockPathPaletteFile;
         *animFile = (OpenedFile *)&sRockPathAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_FOGGY_FOREST_TILESET) {
+        /* Foggy Forest: EoS dungeon.bin #10. */
+        CpuCopy((void *)0x06008000, sFoggyForestTiles, sizeof(sFoggyForestTiles));
+        CpuCopy(cel, sFoggyForestChunks, sizeof(sFoggyForestChunks));
+        CpuCopy(cex, sFoggyForestCex, sizeof(sFoggyForestCex));
+        *paletteFile = (OpenedFile *)&sFoggyForestPaletteFile;
+        *animFile = (OpenedFile *)&sFoggyForestAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_FOREST_PATH_TILESET) {
+        /* Forest Path: EoS dungeon.bin #11. */
+        CpuCopy((void *)0x06008000, sForestPathTiles, sizeof(sForestPathTiles));
+        CpuCopy(cel, sForestPathChunks, sizeof(sForestPathChunks));
+        CpuCopy(cex, sForestPathCex, sizeof(sForestPathCex));
+        *paletteFile = (OpenedFile *)&sForestPathPaletteFile;
+        *animFile = (OpenedFile *)&sForestPathAnimFile;
         return;
     }
     LoadBeachCaveFloorTiles((void *)0x06008000, cel, cex, paletteFile, animFile);

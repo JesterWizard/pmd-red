@@ -54,6 +54,8 @@ const char *const gUnknown_81178F4[] = {
     "leafc",       /* 47: 0x12F */
     "geyserc",     /* 48: 0x130 */
     "appletreec",  /* 49: 0x131 */
+    "campsparklec", /* 50: 0x132 */
+    "runestonec",  /* 51: 0x133 */
 #endif
     NULL
 };
@@ -180,6 +182,12 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     /* Chapter 7 (documentation/Features/SkyChapter7.md): the Perfect Apple
      * tree's crown (GROUND/d05p31a1.wan, 224 tiles), on its own EoS palette. */
     { 14, 0x131, "appletreep" },
+    /* Chapter 9 (documentation/Features/SkyChapter9.md): the base camp's
+     * sparkle (GROUND/d08p11a1.wan) and the rune stone beyond Foggy Forest
+     * (p03p01a1.wan; p03p02a2.wan, the same stone at rest, on its palette). */
+    { 1, 0x132, "campsparklep" },
+    { 3, 0x133, "runestonep" },
+    { 1, 0x133, "runestonestillp" },
 #endif
     { -1, 0x000, NULL }
 };

@@ -37,7 +37,7 @@ CHAPTERS = [
     "The First\nOfficial\nExploration",  # EoS c00a0201 (scenario (6, 0), three lines)
     "Team Skull",  # EoS c00a0201 (scenario (7, 0))
     "The Guild's\nBig Expedition",  # EoS m08a0601 (two lines, as EoS's)
-    "The Frozen North",
+    "Groudon's\nHeart",  # EoS m09a0101 (two lines, as EoS's)
     "Heart of the Volcano",
     "Toward the Sky",
 ]
@@ -82,7 +82,8 @@ BACKGROUNDS = {1: ("v01p02a", 0.44, (120, 96)), 2: ("g01p07c", 0.44, (148, 168))
                4: ("v04p02a", 0.44, (156, 136)),  # c00a0201: back_SetBanner2(LEVEL_V04P02A, 0, 156, 136, 4)
                5: ("d04p11a", 0.44, (252, 180)),  # c00a0201: back_SetBanner2(LEVEL_D04P11A, 0, 252, 180, 5)
                6: ("d05p31a", 0.44, (276, 128)),  # c00a0201: back_SetBanner2(LEVEL_D05P31A, 0, 276, 128, 6)
-               7: ("v02p08a", 0.44, (132, 104))}  # m08a0601: back_SetBanner2(LEVEL_V02P08A, 0, 132, 104, 7)
+               7: ("v02p08a", 0.44, (132, 104)),  # m08a0601: back_SetBanner2(LEVEL_V02P08A, 0, 132, 104, 7)
+               8: ("v09p01a", 0.44, (160, 120))}  # m09a0101: back_SetBanner2(LEVEL_V09P01A, 0, 160, 120, 8)
 LINE_GAP = 22  # a two-line title's second line, under the first
 
 

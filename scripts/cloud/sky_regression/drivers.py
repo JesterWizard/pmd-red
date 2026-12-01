@@ -276,6 +276,12 @@ def bluff(run):
     floor = None
     while game.in_dungeon(d.f):
         f = d.f
+        if "nickname" in (f.text or ""):
+            # a Pokémon asked to join and the A presses took it: its name
+            # keyboard, START (to END) and A keep the name it has
+            yield from d.press("START", 4, 20)
+            yield from d.press("A", 4, 40)
+            continue
         if game.print_state(f) in PRINT_WAITING:
             yield from d.press("A", 4, 8)
             continue
@@ -287,6 +293,7 @@ def bluff(run):
             if not game.in_dungeon(d.f):
                 break
             floor, floor_start = game.dungeon_location(d.f)[1], d.n
+            d._on_stairs = 0
             d.post(f"floor_{floor}", game.dungeon_location(d.f))
             continue
         if d.n - floor_start > BLUFF_FLOOR_LIMIT:
@@ -335,6 +342,12 @@ def _walk_run(d, prefix, limit=BLUFF_FLOOR_LIMIT):
     floor_start = d.n
     while game.in_dungeon(d.f):
         f = d.f
+        if "nickname" in (f.text or ""):
+            # a Pokémon asked to join and the A presses took it: its name
+            # keyboard, START (to END) and A keep the name it has
+            yield from d.press("START", 4, 20)
+            yield from d.press("A", 4, 40)
+            continue
         if game.print_state(f) in PRINT_WAITING:
             yield from d.press("A", 4, 8)
             continue
@@ -357,8 +370,16 @@ def _walk_run(d, prefix, limit=BLUFF_FLOOR_LIMIT):
             d.post(f"{prefix}fight")
         if path is None:
             # on the stairs: A on the stairs menu's "Proceed" (a boss floor:
-            # nobody to reach, wait a turn)
-            yield from d.press("A", 4, 30)
+            # nobody to reach, wait a turn). Every third time the menu did not
+            # take it (its cursor on Info, a window over it): close what is up,
+            # back to Proceed, A
+            on_stairs = getattr(d, "_on_stairs", 0) + 1
+            d._on_stairs = on_stairs
+            if not boss and on_stairs % 3 == 0:
+                for k in ("B", "B", "A", "UP", "UP", "A"):
+                    yield from d.press(k, 4, 20)
+            else:
+                yield from d.press("A", 4, 30)
             continue
         c = path[0]
         keys = WALK[(c[0] - p[0], c[1] - p[1])]
@@ -779,10 +800,84 @@ def ch8rock(run):
     yield from d.idle(60)
 
 
+def ch9(run):
+    """Chapter 9 from its start (DEBUG_BOOT_EVENT=SKY_CH9_START, (10, 0)): EVENT_M09_01
+    (the card, the base camp: (10, 1)); the camp's free roam: Chatot (A), the
+    way on (m09a0201: "Foggy Forest") into Foggy Forest at (10, 2). Posts
+    "ch9_camp_free", "ch9_chatot", "ch9_dungeon"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_BASE_CAMP_CH3" and game.ground_free(f))
+    yield from ch3_settle(d)
+    d.post("ch9_camp_free", (game.scenario(d.f), game.map_name(d.f), game.hero_tile(d.f)))
+    # Chatot at (46, 47.5), the tent behind him: up to his row, then left into him
+    yield from ch3_goto(d, None, 47.5)
+    yield from d.hold("LEFT", 40)
+    d.post("ch9_at_chatot", (game.hero_tile(d.f), game.lives_positions(d.f)[:4]))
+    yield from d.press("LEFT+A", 4, 30)
+    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING, limit=600)
+    d.post("ch9_chatot", d.f.text)
+    # (Chatot turns between his lines: a moment of free roam that is not the end)
+    yield from ch3_story(d, lambda f: False, free_frames=150, limit=4000)
+    # around Chatot: down, across to the camp's path, then up to the way on
+    yield from ch3_goto(d, None, 51.5)
+    yield from ch3_goto(d, 38, None)
+    yield from _camp_way_on(d, 38, 37)
+    d.post("ch9_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(60)
+
+
+def ch9forest(run):
+    """Foggy Forest (DEBUG_BOOT_EVENT=SKY_FOGGY_FOREST_DEBUG_EVENT, (10, 2)): 1F-11F (as
+    `_walk_run`), EVENT_M09_06_07 to m09a0608's save; reset and Continue: m09a0701,
+    (11, 0): the demo's end. Posts "forest_left", "ch9_saved", "ch9_saved_continued",
+    "ch9_demo_end"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
+    yield from _walk_run(d, "forest_")
+    d.post("forest_left")
+    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING and "adventure has been saved" in (f.text or ""))
+    d.post("ch9_saved", game.scenario(d.f))
+    yield from d.reset_and_continue("ch9_saved_continued",
+                                    lambda f: game.map_name(f) == "MAP_SKY_FOGGY_FOREST_END")
+    yield from d.mash_until(lambda f: "demo ends here" in (f.text or ""))
+    d.post("ch9_demo_end", game.scenario(d.f))
+    yield from d.idle(60)
+
+
+def ch9path(run):
+    """The base camp at (10, 2) (DEBUG_BOOT_EVENT=SKY_BASE_CAMP_DEBUG_EVENT): the way on
+    (m09a0501), "Forest Path", 1F-5F, EVENT_M09_03 (m09a0301: (10, 3)) back to the
+    camp. Posts "path_dungeon", "path_left", "path_camp"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_BASE_CAMP_CH3" and game.ground_free(f))
+    yield from _camp_way_on(d, 38, 37, second=True)
+    d.post("path_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from _walk_run(d, "path_")
+    d.post("path_left")
+    yield from ch3_story(d, lambda f: game.map_name(f) == "MAP_SKY_BASE_CAMP_CH3" and game.ground_free(f),
+                         free_frames=None, limit=30000)
+    d.post("path_camp", (game.scenario(d.f), game.map_name(d.f)))
+    # the Kangaskhan Rock at (49, 44.5), from below: "Save" (its second line), "Save"
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, 49, None)
+    yield from ch3_goto(d, None, 46)
+    yield from d.hold("UP", 10)
+    yield from d.press("UP+A", 4, 40)
+    yield from d.press("DOWN", 4, 20)
+    yield from d.press("A", 4, 40)
+    yield from d.mash_until(lambda f: "adventure has been saved" in (f.text or "") or "could not be saved" in (f.text or ""))
+    d.post("camp_saved", d.f.text)
+    yield from d.idle(60)
+
+
 def ch8horn(run):
     """Mt. Horn's camp (DEBUG_BOOT_EVENT=SKY_HORN_CAMP_DEBUG_EVENT, (9, 4)): the way
-    on (m08b1301, "Mt. Horn"), Mt. Horn 1F-14F (as `_walk_run`), (10, 0): the
-    demo's end. Posts "horn_free", "horn_dungeon", "horn_left", "ch8_demo_end"."""
+    on (m08b1301, "Mt. Horn"), Mt. Horn 1F-14F (as `_walk_run`), (10, 0): chapter
+    9's arrival to the base camp. Posts "horn_free", "horn_dungeon", "horn_left",
+    "ch8_next_chapter"."""
     d = D(run)
     game = run.game
     yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_MT_HORN_CH3" and game.ground_free(f))
@@ -791,8 +886,8 @@ def ch8horn(run):
     d.post("horn_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from _walk_run(d, "horn_")
     d.post("horn_left")
-    yield from d.mash_until(lambda f: "demo ends here" in (f.text or ""))
-    d.post("ch8_demo_end", game.scenario(d.f))
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_BASE_CAMP_CH3" and game.ground_free(f))
+    d.post("ch8_next_chapter", game.scenario(d.f))
     yield from d.idle(60)
 
 

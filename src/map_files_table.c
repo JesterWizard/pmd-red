@@ -1899,5 +1899,26 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "ED0711Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_BASE_CAMP] = {
+        /* d08p11a: the expedition's base camp */
+        .bplFileName = "ED0811A",
+        .bpcFileName = "ED0811Ac",
+        .bmaFileName = "ED0811Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_FOGGY_FOREST_END] = {
+        /* p03p01a: beyond Foggy Forest (P03P01A, P03P02A) */
+        .bplFileName = "EP0301A",
+        .bpcFileName = "EP0301Ac",
+        .bmaFileName = "EP0301Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_FOGBOUND_LAKE_VIEW] = {
+        /* v09p04a: Fogbound Lake from afar */
+        .bplFileName = "EV0904A",
+        .bpcFileName = "EV0904Ac",
+        .bmaFileName = "EV0904Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

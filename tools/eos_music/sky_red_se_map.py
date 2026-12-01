@@ -147,6 +147,11 @@ SE_MAP = {
     571: (0x1B01, "SE_NUM_EVENT_MAIN10_GUS_L: Team Skull's noxious gas combo, looped (EoS m07a0701 se_Play(6913), se_FadeOut)"),
     # 572: chapter 8 scene SEs (documentation/Features/SkyChapter8.md), the same way.
     572: (0x1B0B, "SE_NUM_EVENT_MAIN11_GAYA_01_L: the guild's crowd murmurs, looped (EoS m08a0101 se_Play(6923), se_FadeOut)"),
+    # 573..576: chapter 9 scene SEs (documentation/Features/SkyChapter9.md), the same way.
+    573: (0x1A0F, "SE_NUM_EVENT_MAIN09_HIDERIISHI_02: the Groudon statue's stone (EoS m09a0601 se_Play(6671))"),
+    574: (0x1A10, "SE_NUM_EVENT_MAIN09_FLASH_01: the statue flashes (EoS m09a0601 se_Play(6672))"),
+    575: (0x1A11, "SE_NUM_EVENT_MAIN09_FLASH_02: the statue flashes again (EoS m09a0601 se_Play(6673))"),
+    576: (0x1A12, "SE_NUM_EVENT_MAIN09_RINGO_L: Team Skull's apples (EoS m09a0701 se_Play(6674); EoS's loop ends with the scene, here it plays once)"),
     600: (0x101C, "SE_NUM_EFF_NIGHTMARE: effect animation #1 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     601: (0x0705, "SE_NUM_EFF_DIVE: effect animation #2 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     602: (0x0704, "SE_NUM_EFF_DIG: effect animation #3 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
@@ -480,6 +485,6 @@ SE_MAP = {
 # Music player (song table player fields) for the SEs put in slots that are
 # empty in Red (empty_song, player 0 = the BGM player): SE player 5, the one
 # Red's own ground-scene sounds (464, 466, 473, 482, ...) use.
-SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 573)]}
+SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 577)]}
 # Scene SEs in those slots that loop as EoS's do (the script stops them: se_FadeOut / se_Stop)
 SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571, 572}

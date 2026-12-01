@@ -39,4 +39,8 @@
 #include "data/ornament/geyser.h"
 /* Chapter 7's (documentation/Features/SkyChapter7.md). */
 #include "data/ornament/appletree.h"
+/* Chapter 9's (documentation/Features/SkyChapter9.md). */
+#include "data/ornament/campsparkle.h"
+#include "data/ornament/runestone.h"
+#include "data/ornament/runestonestill.h"
 #endif

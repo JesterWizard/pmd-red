@@ -5,8 +5,8 @@ chapter 7, "The Guild's Big Expedition" (its card is in m08a0601). Chatot
 names the expedition's members at dinner, Grovyle reaches the second Time
 Gear, the guild gets ready for a day, and the expedition sets out: the team
 goes by Craggy Coast or Side Path to a first camp, then Mt. Horn or Rock Path
-to the next. Clearing Mt. Horn reaches EoS's chapter 9 (scenario (10, 0)),
-where the demo now ends.
+to the next. Clearing Mt. Horn reaches EoS's chapter 9 (scenario (10, 0),
+"Groudon's Heart": SkyChapter9.md).
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
 --chapter 8` (every M08 scene ported; what is left is listed under "Left
@@ -27,7 +27,7 @@ out").
 | EVENT_M08_13 | Mt. Horn's camp's way on (D07P11A um0801) | m08b1301 (Mt. Horn or Rock Path; (9, 5) on the way in) |
 | EVENT_M08_11 | Rock Path cleared the first time | m08a1101 ((9, 6)); Mt. Horn's camp |
 | EVENT_M08_12 | fainted in Mt. Horn or Rock Path | m08b1201; Mt. Horn's camp |
-| (dungeon 10's result) | Mt. Horn cleared | (10, 0), EVENT_DIVIDE: EoS's chapter 9, the demo's end |
+| (dungeon 10's result) | Mt. Horn cleared | (10, 0): EoS's chapter 9 (SkyChapter9.md) |
 
 A second clear of Side Path or Rock Path goes straight back to its camp, as
 in EoS (unionall's LABEL_D009_CLEAR_2ND / LABEL_D011_CLEAR2ND).
@@ -85,8 +85,7 @@ in EoS (unionall's LABEL_D009_CLEAR_2ND / LABEL_D011_CLEAR2ND).
   a day of jobs at (9, 0)-(9, 1) ends as chapter 7's do. EVENT_DIVIDE /
   Continue at (9, 0) plays the evening unless the morning was saved, (9, 1)
   with the departure's save goes on with the setting out, any other (9, x) is
-  the free roam (the guild, or a camp: GROUND_ENTER); (10, x) is the demo's
-  end. A save from the old demo end at (9, 0) goes on with chapter 8's
+  the free roam (the guild, or a camp: GROUND_ENTER); (10, x) is chapter 9. A save from the old demo end at (9, 0) goes on with chapter 8's
   evening.
 
 ## Free roam
@@ -129,4 +128,4 @@ and m08a0603 into Craggy Coast; `ch8coast` plays the coast camp (Bidoof, the
 rock's menu, the way on), Craggy Coast B1F-B9F, EVENT_M08_10 to Mt. Horn's
 camp and its way on into Mt. Horn at (9, 5); `ch8paths` takes Side Path and
 its first clear (9, 3) back to the camp; `ch8rock` takes Rock Path and its
-first clear (9, 6); `ch8horn` walks Mt. Horn to the demo's end at (10, 0).
+first clear (9, 6); `ch8horn` walks Mt. Horn to chapter 9's arrival at (10, 0).

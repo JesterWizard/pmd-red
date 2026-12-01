@@ -274,10 +274,10 @@ song sky_se_1a08,  5,  5    @ 569: SE_NUM_EVENT_MAIN07_SEKAIICHI_L
 song sky_se_1a09,  5,  5    @ 570: SE_NUM_EVENT_MAIN07_GOUKUU
 song sky_se_1b01,  5,  5    @ 571: SE_NUM_EVENT_MAIN10_GUS_L
 song sky_se_1b0b,  5,  5    @ 572: SE_NUM_EVENT_MAIN11_GAYA_01_L
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
+song sky_se_1a0f,  5,  5    @ 573: SE_NUM_EVENT_MAIN09_HIDERIISHI_02
+song sky_se_1a10,  5,  5    @ 574: SE_NUM_EVENT_MAIN09_FLASH_01
+song sky_se_1a11,  5,  5    @ 575: SE_NUM_EVENT_MAIN09_FLASH_02
+song sky_se_1a12,  5,  5    @ 576: SE_NUM_EVENT_MAIN09_RINGO_L
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0

@@ -112,7 +112,7 @@ static const struct ScriptCommand s_script_SKY_HORN_CHOICE[] = {
  *     m08a1002, m08a1003), then Mt. Horn's camp;
  *   Side Path cleared: the first time EVENT_M08_07 (m08a0701: (9, 3)), then
  *     the coast camp;
- *   Mt. Horn cleared: (10, 0), EoS's chapter 9: the demo's end;
+ *   Mt. Horn cleared: (10, 0), EoS's chapter 9 (sky_ch9_events.h);
  *   Rock Path cleared: the first time EVENT_M08_11 (m08a1101: (9, 6)), then
  *     Mt. Horn's camp;
  *   fainted (or left early): EVENT_M08_08 (m08a0801) at the coast,
@@ -162,7 +162,7 @@ static const struct ScriptCommand s_script_SKY_CH8_GETOUT[] = {
     SET_RESCUE_CONQUERED(RESCUE_DUNGEON_GREAT_CANYON),
     SCENARIO_CALC(SCENARIO_MAIN, 10, 0),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
-    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
+    JUMP_SCRIPT(SKY_CH9_ARRIVAL_EVENT),                         /* EoS EVENT_M09_01 (sky_ch9_events.h) */
   LABEL(4),   /* Rock Path */
     JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 15),
     JUMP_LABEL(6),

@@ -45,7 +45,10 @@ MAX_TILES = 608
 # (34 KB). documentation/Features/SkyChapter3.md, "Story CGs".
 BOARD_TILES = 480
 TILE_BUDGET = {"outlaw_board": BOARD_TILES, "outlaw_board_flipped": BOARD_TILES,
-               "drowzee_poster": BOARD_TILES}
+               "drowzee_poster": BOARD_TILES,
+               # over the streamed P03P01A (3179 tiles, more of the heap than B1F's):
+               # 240 tiles did not fit (the game stopped at the CG), 160 does with room
+               "rune_inscription": 160}
 
 # (name, EoS level, centre x, centre y in pixels) — centres follow the EoS
 # camera marks (camera2_SetPositionMark) or the picture's middle.
@@ -73,6 +76,8 @@ CUTAWAYS = [
     ("outlaw_board",  "v03p01a", 19.5 * 8, 16.5 * 8),   # m03a0102, m03a0502, m03a0506
     ("outlaw_board_flipped", "v03p02a", 19.5 * 8, 16.5 * 8),  # m03a0502, m03a0506
     ("drowzee_poster", "v03p04a", 19.5 * 8, 16.5 * 8),  # m03a0506
+    # chapter 9: the footprint runes at Foggy Forest's end (m09a0601 camera2 m14)
+    ("rune_inscription", "v09p01a", 20 * 8, 15.5 * 8),
 ] + [
     (f"sunset_sea{i}", "v26p05a", (19.5 + 39 * (i % 3)) * 8, (13.5 + 30 * (i // 3)) * 8)
     for i in range(8)

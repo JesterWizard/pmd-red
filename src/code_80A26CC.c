@@ -229,24 +229,46 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MT_BLAZE] = {
+#ifdef SKY_STORY
+        /* Foggy Forest (documentation/Features/SkyChapter9.md): the story enters
+         * it with NEXT_DUNGEON; after it SKY_CH9_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_BASE_CAMP_CH3,
+        .mapID2 = MAP_SKY_BASE_CAMP_CH3,
+        .mapID3 = MAP_SKY_BASE_CAMP_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH9_GETOUT_EVENT,
+#else
         .mapID1 = MAP_MT_BLAZE_ENTRY,
         .mapID2 = MAP_MT_BLAZE_MID,
         .mapID3 = MAP_MT_BLAZE_ENTRY,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E07B,
+#endif
         .dungeonID = DUNGEON_MT_BLAZE,
         .rescueDungeonID = RESCUE_DUNGEON_MT_BLAZE,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MT_BLAZE_PEAK] = {
+#ifdef SKY_STORY
+        /* Forest Path (documentation/Features/SkyChapter9.md): the story enters
+         * it with NEXT_DUNGEON; after it SKY_CH9_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_BASE_CAMP_CH3,
+        .mapID2 = MAP_SKY_BASE_CAMP_CH3,
+        .mapID3 = MAP_SKY_BASE_CAMP_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH9_GETOUT_EVENT,
+#else
         .mapID1 = -1,
         .mapID2 = -1,
         .mapID3 = MAP_MT_BLAZE_MID,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E07B,
+#endif
         .dungeonID = DUNGEON_MT_BLAZE_PEAK,
         .rescueDungeonID = RESCUE_DUNGEON_MT_BLAZE,
         .unk10 = 1,

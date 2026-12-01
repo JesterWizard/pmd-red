@@ -46,6 +46,11 @@
 #define SKY_OBJ_GEYSER          88 /* EoS GROUND/v05p03a1.wan: the geyser under the Hot Spring */
 /* chapter 7 (documentation/Features/SkyChapter7.md) */
 #define SKY_OBJ_APPLE_TREE      89 /* EoS GROUND/d05p31a1.wan: the Perfect Apple tree's crown */
+/* chapter 9 (documentation/Features/SkyChapter9.md). The rune stone: 0 at rest,
+ * 1 its flash (EoS 18, played once), 2 open (EoS 19). */
+#define SKY_OBJ_CAMP_SPARKLE    90 /* EoS GROUND/d08p11a1.wan: a sparkle at the base camp */
+#define SKY_OBJ_RUNE_STONE      91 /* EoS GROUND/p03p01a1.wan: the stone with the runes */
+#define SKY_OBJ_RUNE_STONE_STILL 92 /* EoS GROUND/p03p02a2.wan: the same, at rest */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -159,6 +164,8 @@ bool8 SkyStory_IsAppleWoods(u8 dungeonId);
 /* Chapter 8: Mt. Thunder plays Craggy Coast, Mt. Thunder Peak Side Path,
  * Great Canyon Mt. Horn, Lapis Cave Rock Path (EoS dungeons 8-11). */
 bool8 SkyStory_IsChapter8Dungeon(u8 dungeonId);
+/* Chapter 9's: Mt. Blaze Foggy Forest, Mt. Blaze Peak Forest Path (EoS 12, 13). */
+bool8 SkyStory_IsChapter9Dungeon(u8 dungeonId);
 bool8 SkyStory_GoesUp(u8 dungeonId);
 /* GetDungeonFloorCount for a dungeon that plays an EoS dungeon (floors + 1),
  * 0 for any other. */
@@ -200,6 +207,10 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 #define SKY_SIDE_PATH_TILESET 0x22
 #define SKY_MT_HORN_TILESET 0x26
 #define SKY_ROCK_PATH_TILESET 0x28
+/* Chapter 9's (documentation/Features/SkyChapter9.md) draw EoS tilesets 10 and
+ * 11 on Red ids with Grass camouflage: Foggy Forest 0x0A, Forest Path 0x0E. */
+#define SKY_FOGGY_FOREST_TILESET 0x0A
+#define SKY_FOREST_PATH_TILESET 0x0E
 void SkyStory_LoadDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, u16 (*cel)[9], u8 *cex);
 void SkyStory_LoadGroundDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, void *tiles, void *cel, u8 *cex);
 bool8 SkyStory_IsSkyTilesetFile(const struct OpenedFile *file);
@@ -261,6 +272,7 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_CRAGGY_COAST                961 /* EoS BGM_CRAGGY_COAST (dungeon music 6; the Sky Jukebox's) */
 #define MUS_SKY_CAVE_AND_SIDE_PATH          962 /* EoS BGM_CAVE_AND_SIDE_PATH (dungeon music 7) */
 #define MUS_SKY_MT_HORN                     963 /* EoS BGM_MT_HORN (dungeon music 8) */
+#define MUS_SKY_FOGGY_FOREST                964 /* EoS BGM_FOGGY_FOREST (dungeon music 10; the Sky Jukebox's) */
 #define MUS_SKY_SPINDAS_CAFE                958 /* EoS BGM_SPINDAS_CAFE (the Sky Jukebox's): Spinda's Café */
 /* Sky Jukebox range (src/data/sky_jukebox_data.h, SKY_JUKEBOX_FIRST_SONG):
  * chapter 2's songs play the jukebox's conversion. */
@@ -342,6 +354,11 @@ extern u8 gSkyBossExp;
 #define SE_SKY_GAS_COMBO                    571 /* SE_NUM_EVENT_MAIN10_GUS_L (0x1B01): the noxious gas combo, loops */
 /* chapter 8's scene SEs (SkyChapter8.md) */
 #define SE_SKY_CROWD_MURMUR                 572 /* SE_NUM_EVENT_MAIN11_GAYA_01_L (0x1B0B): the guild's crowd murmurs, loops */
+/* chapter 9's scene SEs (SkyChapter9.md) */
+#define SE_SKY_STATUE_STONE                 573 /* SE_NUM_EVENT_MAIN09_HIDERIISHI_02 (0x1A0F) */
+#define SE_SKY_STATUE_FLASH                 574 /* SE_NUM_EVENT_MAIN09_FLASH_01 (0x1A10) */
+#define SE_SKY_STATUE_FLASH_2               575 /* SE_NUM_EVENT_MAIN09_FLASH_02 (0x1A11) */
+#define SE_SKY_APPLES_ROLL                  576 /* SE_NUM_EVENT_MAIN09_RINGO_L (0x1A12), played once */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
@@ -719,6 +736,24 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_COAST_CAMP_DEBUG_EVENT       EVENT_M01E08A_L004
 #define SKY_HORN_CAMP_DEBUG_EVENT        EVENT_M01E08A_L005
 
+/* Chapter 9 (EoS's M09 scripts, "Groudon's Heart": documentation/Features/SkyChapter9.md)
+ * runs in Red's slots EVENT_M01E08B_*, src/data/ground/sky/sky_ch9_events.h:
+ *   SKY_CH9_ARRIVAL_EVENT: (10, 0), after Mt. Horn (EoS EVENT_M09_01);
+ *   SKY_BASE_CAMP_WAY_ON_EVENT: the base camp's way on (EVENT_M09_02 / _05);
+ *   SKY_CH9_GETOUT_EVENT: after Foggy Forest / Forest Path;
+ *   SKY_FOGGY_FOREST_CLEARED_EVENT / SKY_CH9_AFTER_SAVE_EVENT: EVENT_M09_06_07
+ *     before / after its save (Continue goes on there: SKY_CH9_FLAG_SAVED);
+ *   SKY_CH9_START / SKY_BASE_CAMP_DEBUG_EVENT / SKY_FOGGY_FOREST_DEBUG_EVENT:
+ *     make DEBUG_BOOT_EVENT=... ((10, 0) / the camp at (10, 2) / into Foggy Forest). */
+#define SKY_CH9_ARRIVAL_EVENT            EVENT_M01E08B_L001
+#define SKY_BASE_CAMP_WAY_ON_EVENT       EVENT_M01E08B_L002
+#define SKY_CH9_GETOUT_EVENT             EVENT_M01E08B_L003
+#define SKY_FOGGY_FOREST_CLEARED_EVENT   EVENT_M01E08B_L004
+#define SKY_CH9_AFTER_SAVE_EVENT         EVENT_M01E08B_L005
+#define SKY_CH9_START                    EVENT_M01E08B_L006
+#define SKY_BASE_CAMP_DEBUG_EVENT        EVENT_M01E08B_T001
+#define SKY_FOGGY_FOREST_DEBUG_EVENT     EVENT_M01E08B_T002
+
 /* src/pelipper_board.c: a day passed; the boards roll new jobs when next opened. */
 void SkyBoards_NewDay(void);
 /* What Beach Cave's and Drenched Bluff's exits run outside their own
@@ -775,6 +810,9 @@ void SkyBoards_NewDay(void);
  * "Yes" (gs187 group 6, when played as a scene). */
 #define SKY_CH8_FLAG_SET_OUT       8
 #define SKY_CH8_FLAG_DEPART        4
+/* Chapter 9: bit 8 (EoS's) at (10, x): m09a0608's compulsory save was made;
+ * Continue goes on with m09a0701 (SKY_CH9_AFTER_SAVE_EVENT). */
+#define SKY_CH9_FLAG_SAVED         8
 bool8 SkyStory_SaveGame(void);
 void SkyStory_DemoToTitle(void);
 void SkyBubbles_DrawCutaway(void);

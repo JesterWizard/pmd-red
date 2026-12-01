@@ -800,8 +800,13 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
 #else
     [DUNGEON_LAPIS_CAVE] = { _("Lapis Cave"), _("Lapis Cave")},
 #endif
+#ifdef SKY_STORY
+    [DUNGEON_MT_BLAZE] = { _("Foggy Forest"), _("Foggy Forest")},   /* chapter 9 */
+    [DUNGEON_MT_BLAZE_PEAK] = { _("Forest Path"), _("Forest Path")},
+#else
     [DUNGEON_MT_BLAZE] = { _("Mt. Blaze"), _("Mt. Blaze")},
     [DUNGEON_MT_BLAZE_PEAK] = { _("Mt. Blaze Peak"), _("Mt. Blaze Peak")},
+#endif
     [DUNGEON_FROSTY_FOREST] = { _("Frosty Forest"), _("Frosty Forest")},
     [DUNGEON_FROSTY_GROTTO] = { _("Frosty Grotto"), _("Frosty Grotto")},
     [DUNGEON_MT_FREEZE] = { _("Mt. Freeze"), _("Mt. Freeze")},

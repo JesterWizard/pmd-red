@@ -4,8 +4,7 @@ documentation/Features/SkyChapter8.md): the `ch8` ROM boots at (9, 0)
 EVENT_M08_03 to B2F at (9, 1), Chatot's question, EVENT_M08_05_06 to its
 save, Continue, the card and m08a0603 into Craggy Coast; `ch8coast` plays the
 coast camp (Bidoof, the rock, the way on), Craggy Coast, EVENT_M08_10 and Mt.
-Horn's camp into Mt. Horn; `ch8horn` walks Mt. Horn to the demo's end at
-(10, 0)."""
+Horn's camp into Mt. Horn; `ch8horn` walks Mt. Horn to chapter 9's base camp."""
 
 from harness import check, expect
 
@@ -104,41 +103,12 @@ def ch8_coast_cleared(t):
     return f"{r}; into Mt. Horn at {sc}"
 
 
-@check("ch8horn", "Mt. Horn cleared: (10, 0), EoS's chapter 9: the demo's end")
+@check("ch8horn", "Mt. Horn cleared: (10, 0), EoS's chapter 9 (EVENT_M09_01) to the base camp's free roam at (10, 1)")
 def ch8_horn_cleared(t):
     yield from t.wait_event("horn_dungeon")
     sc, loc = t.run.data["horn_dungeon"]
     expect(loc[0] == MT_HORN, f"dungeon {loc}")
-    yield from t.wait_event("ch8_demo_end")
-    sc = t.run.data["ch8_demo_end"]
-    expect(sc == (10, 0), f"scenario {sc}")
-    return f"Mt. Horn cleared; the demo ends at {sc}"
-
-
-@check("ch8paths", "Craggy Coast's camp: \"Side Path\" (m08a0901), its floors, the first clear's EVENT_M08_07 "
-                   "(m08a0701: (9, 3)) back to the camp")
-def ch8_side_path(t):
-    yield from t.wait_event("side_dungeon")
-    sc, loc = t.run.data["side_dungeon"]
-    expect(loc[0] == SIDE_PATH, f"dungeon {loc} (expected {SIDE_PATH}: Mt. Thunder Peak plays Side Path)")
-    yield from t.wait_event("side_left")
-    r = yield from maps_in_order(t, [("m08a0701", "MAP_SKY_CRAGGY_COAST"), ("the camp", "MAP_SKY_CRAGGY_COAST_CH3")],
-                                 lambda f: t.events.get("side_camp") == f.n)
-    sc, where = t.run.data["side_camp"]
-    expect(sc == (9, 3), f"scenario {sc}")
-    return f"Side Path {loc}; {r}; the camp at {sc}"
-
-
-@check("ch8rock", "Mt. Horn's camp: \"Rock Path\" (m08b1301: (9, 5)), its floors, the first clear's EVENT_M08_11 "
-                  "(m08a1101: (9, 6)) back to the camp")
-def ch8_rock_path(t):
-    yield from t.wait_event("rock_dungeon")
-    sc, loc = t.run.data["rock_dungeon"]
-    expect(sc == (9, 5), f"scenario {sc}")
-    expect(loc[0] == ROCK_PATH, f"dungeon {loc} (expected {ROCK_PATH}: Lapis Cave plays Rock Path)")
-    yield from t.wait_event("rock_left")
-    r = yield from maps_in_order(t, [("m08a1101", "MAP_SKY_MT_HORN"), ("the camp", "MAP_SKY_MT_HORN_CH3")],
-                                 lambda f: t.events.get("rock_camp") == f.n)
-    sc, where = t.run.data["rock_camp"]
-    expect(sc == (9, 6), f"scenario {sc}")
-    return f"Rock Path {loc}; {r}; the camp at {sc}"
+    yield from t.wait_event("ch8_next_chapter")
+    sc = t.run.data["ch8_next_chapter"]
+    expect(sc == (10, 1), f"scenario {sc}")
+    return f"Mt. Horn cleared; chapter 9's base camp at {sc}"

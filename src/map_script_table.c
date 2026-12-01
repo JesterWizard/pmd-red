@@ -922,6 +922,9 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     /* chapter 8: one station file, gs187 (Red's Silent Chasm end slot) */
     [MAP_SKY_CRAGGY_COAST] = &gGroundScript_gs187,
     [MAP_SKY_MT_HORN] = &gGroundScript_gs187,
+    [MAP_SKY_BASE_CAMP] = &gGroundScript_gs188,
+    [MAP_SKY_FOGGY_FOREST_END] = &gGroundScript_gs188,
+    [MAP_SKY_FOGBOUND_LAKE_VIEW] = &gGroundScript_gs188,
     [MAP_SKY_GUILD_B2F_CH8] = &gGroundScript_gs187,
     [MAP_SKY_GUILD_MESS_HALL_CH8] = &gGroundScript_gs187,
     [MAP_SKY_GUILD_CREW_ROOM_CH8] = &gGroundScript_gs187,
@@ -932,5 +935,6 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     /* the expedition's camps in the free roam (gs181) */
     [MAP_SKY_CRAGGY_COAST_CH3] = &gGroundScript_gs181,
     [MAP_SKY_MT_HORN_CH3] = &gGroundScript_gs181,
+    [MAP_SKY_BASE_CAMP_CH3] = &gGroundScript_gs181,
 #endif
 };

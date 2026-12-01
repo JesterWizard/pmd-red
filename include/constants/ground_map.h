@@ -351,6 +351,12 @@ enum GroundMapID
     /* the expedition's camps in the free roam (gs181): Craggy Coast, Mt. Horn */
     MAP_SKY_CRAGGY_COAST_CH3,
     MAP_SKY_MT_HORN_CH3,
+    /* chapter 9 (documentation/Features/SkyChapter9.md): its maps (gs188), and
+     * the base camp in the free roam (gs181) */
+    MAP_SKY_BASE_CAMP,  /* EoS D08P11A: the expedition's base camp */
+    MAP_SKY_FOGGY_FOREST_END,  /* EoS P03P01A: beyond Foggy Forest (P03P01A, P03P02A) */
+    MAP_SKY_FOGBOUND_LAKE_VIEW,  /* EoS V09P04A: Fogbound Lake from afar */
+    MAP_SKY_BASE_CAMP_CH3,
 #endif
     MAP_COUNT,
 };

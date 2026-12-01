@@ -42,6 +42,11 @@ extern const SiroArchive gAxGeyser;
 extern const RGB_Struct gGeyserPal[];
 extern const SiroArchive gAxAppletree;
 extern const RGB_Struct gAppletreePal[];
+extern const SiroArchive gAxCampsparkle;
+extern const RGB_Struct gCampsparklePal[];
+extern const SiroArchive gAxRunestone;
+extern const RGB_Struct gRunestonePal[];
+extern const SiroArchive gAxRunestonestill;
 #endif
 extern const SiroArchive gAxFlag00;
 extern const RGB_Struct gFlag01Pal[];

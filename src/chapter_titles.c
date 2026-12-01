@@ -75,7 +75,13 @@ static const ChapterTitle sChapterTitles[CHAPTER_TITLE_COUNT] = {
 #ifndef SKY_STORY
     { 11, FRIEND_AREA_SCORCHED_PLAINS,  _("Chapter 7"),  _("On the Run") },                /* Lapis Cave, Mt. Blaze */
 #endif
+#ifdef SKY_STORY
+    /* EoS m09a0101 (our chapter 9: SkyChapter9.md) shows EoS's chapter 8 card
+     * (SKY_CHAPTER_CARD 8) */
+    {  0, FRIEND_AREA_ICE_FLOE_BEACH,   _("Chapter 8"),  _("Groudon's Heart") },
+#else
     { 13, FRIEND_AREA_ICE_FLOE_BEACH,   _("Chapter 8"),  _("The Frozen North") },          /* Frosty Forest, Mt. Freeze */
+#endif
     { 15, FRIEND_AREA_CRATER,           _("Chapter 9"),  _("Heart of the Volcano") },      /* Magma Cavern */
     { 16, FRIEND_AREA_STRATOS_LOOKOUT,  _("Chapter 10"), _("Toward the Sky") },            /* Sky Tower */
 };

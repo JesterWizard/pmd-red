@@ -123,6 +123,11 @@ RENDER_SHA1 = {
     "MAP_SKY_GROVYLE_CLOSEUP_CH8": "47d2d5fd95bbe941ffbb3a22b1e26cbedee874bc",  # MAP_SKY_GROVYLE_CLOSEUP's files, gs187 script
     "MAP_SKY_CRAGGY_COAST_CH3": "c6123b94b10778a2964cf12fe5864d1ccea6d5e0",  # MAP_SKY_CRAGGY_COAST's files, gs181 script (the camp)
     "MAP_SKY_MT_HORN_CH3": "7e4d28276d509f98204c10cf630acaa2db2c8242",  # MAP_SKY_MT_HORN's files, gs181 script (the camp)
+    # chapter 9 (documentation/Features/SkyChapter9.md)
+    "MAP_SKY_BASE_CAMP": "60638c1cbd8dbbb622c9bcf756eb932bd51f4c49",  # EoS D08P11A, pixel-identical to EoS (--compare)
+    "MAP_SKY_FOGGY_FOREST_END": "8c956f7734f393a9842847e58ed24895f797c256",  # EoS P03P01A (P03P02A's too), pixel-identical to EoS (--compare)
+    "MAP_SKY_FOGBOUND_LAKE_VIEW": "32c0e7e4a0887791708bcc5cc11dc2bf4dc59f9b",  # EoS V09P04A, pixel-identical to EoS (--compare)
+    "MAP_SKY_BASE_CAMP_CH3": "60638c1cbd8dbbb622c9bcf756eb932bd51f4c49",  # MAP_SKY_BASE_CAMP's files, gs181 script (the camp)
 }
 
 STREAM_MAX_TILES = 4096  # GROUND_STREAM_MAX_SOURCE_TILES (sky build), 12-bit ids

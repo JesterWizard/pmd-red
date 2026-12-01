@@ -1855,6 +1855,30 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Mt. Horn"),
     },
+    [MAP_SKY_BASE_CAMP] = {
+        /* EoS D08P11A: the expedition's base camp; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BASE_CAMP,
+        .unk6 = -1,
+        .text = _("Base Camp"),
+    },
+    [MAP_SKY_FOGGY_FOREST_END] = {
+        /* EoS P03P01A: beyond Foggy Forest (P03P01A, P03P02A); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FOGGY_FOREST_END,
+        .unk6 = -1,
+        .text = _("Foggy Forest"),
+    },
+    [MAP_SKY_FOGBOUND_LAKE_VIEW] = {
+        /* EoS V09P04A: Fogbound Lake from afar; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FOGBOUND_LAKE_VIEW,
+        .unk6 = -1,
+        .text = _("Fogbound Lake"),
+    },
     [MAP_SKY_SPINDA_CAFE] = {
         /* EoS P01P04A: Spinda's Café; unk0 6: dual BG layers */
         .unk0 = 6,
@@ -2459,6 +2483,15 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .mapFileTableId = MAP_FILE_ID_SKY_MT_HORN,
         .unk6 = -1,
         .text = _("Mt. Horn"),
+    },
+    [MAP_SKY_BASE_CAMP_CH3] = {
+        /* MAP_SKY_BASE_CAMP's files; a map id of its own so that SELECT_MAP
+         * selects the free roam's station (gs181): the base camp */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BASE_CAMP,
+        .unk6 = -1,
+        .text = _("Base Camp"),
     },
 #endif
 };
