@@ -40,6 +40,7 @@ CHAPTERS = [
     "Groudon's\nHeart",  # EoS m09a0101 (two lines, as EoS's)
     "The Mystery of\nFogbound Lake",  # EoS m10a0101 (two lines, as EoS's)
     "Dusknoir",  # EoS m11a0101
+    "Grovyle\nthe Thief",  # EoS m13a0101 (two lines, as EoS's)
 ]
 
 
@@ -85,7 +86,8 @@ BACKGROUNDS = {1: ("v01p02a", 0.44, (120, 96)), 2: ("g01p07c", 0.44, (148, 168))
                7: ("v02p08a", 0.44, (132, 104)),  # m08a0601: back_SetBanner2(LEVEL_V02P08A, 0, 132, 104, 7)
                8: ("v09p01a", 0.44, (160, 120)),  # m09a0101: back_SetBanner2(LEVEL_V09P01A, 0, 160, 120, 8)
                9: ("v09p04a", 0.44, (156, 140)),  # m10a0101: back_SetBanner2(LEVEL_V09P04A, 0, 156, 140, 9)
-               10: ("v02p02a", 0.44, (156, 140))}  # m11a0101: back_SetBanner2(LEVEL_V02P02A, 0, 156, 140, 10)
+               10: ("v02p02a", 0.44, (156, 140)),  # m11a0101: back_SetBanner2(LEVEL_V02P02A, 0, 156, 140, 10)
+               11: ("v03p12a", 0.44, (168, 128))}  # m13a0101: back_SetBanner2(LEVEL_V03P12A, 0, 168, 128, 11)
 LINE_GAP = 22  # a two-line title's second line, under the first
 
 

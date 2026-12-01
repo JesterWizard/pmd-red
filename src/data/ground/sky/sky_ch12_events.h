@@ -35,11 +35,16 @@ static const struct ScriptCommand s_script_SKY_AMP_PLAINS_ENTER[] = {
     DEBUGINFO_O(12000),
     SET_PLACE_MODE(1),
     BGM_FADEOUT(60),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 13, 9, /* to label */ 2),
     JUMPIF_SCENE_GT(SCENARIO_MAIN, 13, 1, /* to label */ 1),
     EXECUTE_SUBSTATION(MAP_SKY_AMP_PLAINS, 3, 0),               /* m12a0201 (13, 2) */
     HALT,
   LABEL(1),
     EXECUTE_SUBSTATION(MAP_SKY_AMP_PLAINS, 6, 0),               /* m12a0401 */
+    HALT,
+  LABEL(2),   /* after chapter 12 a plain run (the crossroads' list from (14, 0)) */
+    CMD_UNK_AF(RESCUE_DUNGEON_MT_FREEZE, TRUE),
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_MT_FREEZE),
     HALT,
 };
 
@@ -122,7 +127,7 @@ static const struct ScriptCommand s_script_SKY_CH12_GETOUT[] = {
 
 /* EoS EVENT_M12_10_12 after its save (Continue goes on here): Treasure Town
  * (m12a1101), the beach (m12a1201: (14, 0), the save); then EVENT_DIVIDE:
- * EoS's chapter 11, the demo's end. */
+ * EoS's chapter 11, our chapter 13 (SKY_CH13_ARRIVAL_EVENT). */
 static const struct ScriptCommand s_script_SKY_CH12_AFTER_SAVE[] = {
     DEBUGINFO_O(12004),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH12_FLAG_SAVED, 0),
@@ -131,7 +136,7 @@ static const struct ScriptCommand s_script_SKY_CH12_AFTER_SAVE[] = {
     EXECUTE_SUBSTATION(MAP_SKY_BEACH_DAY_CH12, 15, 0),          /* m12a1201 (14, 0) */
     SCENARIO_CALC(SCENARIO_MAIN, 14, 0),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
-    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
+    JUMP_SCRIPT(SKY_CH13_ARRIVAL_EVENT),                        /* EoS EVENT_DIVIDE: EVENT_M13_01 */
 };
 
 /* m12d1112, m12d1212, m12d1214 and m12d1215 are flashbacks EoS plays in later

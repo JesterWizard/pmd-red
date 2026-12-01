@@ -41,6 +41,7 @@ CH9 = "src/data/ground/sky/sky_ch9_events.h"
 CH10 = "src/data/ground/sky/sky_ch10_events.h"
 CH11 = "src/data/ground/sky/sky_ch11_events.h"
 CH12 = "src/data/ground/sky/sky_ch12_events.h"
+CH13 = "src/data/ground/sky/sky_ch13_events.h"
 SCENES = {
     "d01p01": "events/sky/scenes/sky_d01p01_scenes.scene",   # gs178, chapter 1
     "d01p02": "events/sky/scenes/sky_d01p02_scenes.scene",   # gs179, Beach Cave's pit
@@ -52,10 +53,11 @@ SCENES = {
     "d06p02": "events/sky/scenes/sky_d06p02_scenes.scene",   # gs189, chapter 10
     "d06p03": "events/sky/scenes/sky_d06p03_scenes.scene",   # gs190, chapter 11
     "d07p01": "events/sky/scenes/sky_d07p01_scenes.scene",   # gs191, chapter 12
+    "d07p02": "events/sky/scenes/sky_d07p02_scenes.scene",   # gs192, chapter 13
 }
 STATION_FILE = {"gs178": "d01p01", "gs179": "d01p02", "gs180": "d02p01", "gs181": "d02p02",
                 "gs182": "d03p01", "gs184": "d04p01", "gs188": "d06p01", "gs189": "d06p02", "gs190": "d06p03",
-                "gs191": "d07p01"}
+                "gs191": "d07p01", "gs192": "d07p02"}
 # chapter 1's scene names (its scene file lists them in a header table)
 CH1_NAMES = {
     ("d01p01", 4): ("m01a0101", "Storm at sea"), ("d01p01", 5): ("m01a0103", "Washed ashore"),
@@ -155,6 +157,11 @@ LISTS = [
     (12, "After the dungeons", CH12, "SKY_CH12_GETOUT", (13, 3), "d07p01", False),
     (12, "The beach", CH12, "SKY_CH12_AFTER_SAVE", (13, 4), "d07p01", False),
     (12, "Flashbacks (later chapters)", CH12, "SKY_CH12_FLASHBACKS", (13, 4), "d07p01", False),
+    (13, "The news: Grovyle", CH13, "SKY_CH13_ARRIVAL", (14, 0), "d07p02", True),
+    (13, "The plan", CH13, "SKY_CH13_GUILD", (14, 1), "d07p02", False),
+    (13, "To Northern Desert", CH13, "SKY_NORTHERN_DESERT_ENTER", (14, 2), "d07p02", False),
+    (13, "After Northern Desert", CH13, "SKY_CH13_GETOUT", (14, 4), "d07p02", False),
+    (13, "The vision", CH13, "SKY_CH13_VISION", (14, 5), "d07p02", False),
 ]
 # the dungeons, by their debug events: (chapter, name, script id, before which list)
 DUNGEONS = [

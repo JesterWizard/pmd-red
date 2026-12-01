@@ -1959,6 +1959,22 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Amp Clearing"),
     },
+    [MAP_SKY_NORTHERN_DESERT] = {
+        /* EoS D13P11A: Northern Desert, the way in; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_NORTHERN_DESERT,
+        .unk6 = -1,
+        .text = _("Northern Desert"),
+    },
+    [MAP_SKY_QUICKSAND_CAVE_WAY_IN] = {
+        /* EoS D14P11A: Northern Desert's end, Quicksand Cave's way in; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_QUICKSAND_CAVE_WAY_IN,
+        .unk6 = -1,
+        .text = _("Northern Desert"),
+    },
     [MAP_SKY_SPINDA_CAFE] = {
         /* EoS P01P04A: Spinda's Café; unk0 6: dual BG layers */
         .unk0 = 6,
@@ -2743,6 +2759,51 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .mapFileTableId = MAP_FILE_ID_SKY_FAR_AMP_PLAINS,
         .unk6 = -1,
         .text = _("Far Amp Plains"),
+    },
+    [MAP_SKY_GUILD_B1F_CH13] = {
+        /* MAP_SKY_GUILD_B1F's files; a map id of its own so that SELECT_MAP
+         * selects chapter 13's station (gs192) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B1F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_TREASURE_TOWN_SQUARE_CH13] = {
+        /* MAP_SKY_TREASURE_TOWN_SQUARE's files; a map id of its own so that SELECT_MAP
+         * selects chapter 13's station (gs192) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_SQUARE,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_CROSSROADS_CH13] = {
+        /* MAP_SKY_CROSSROADS's files; a map id of its own so that SELECT_MAP
+         * selects chapter 13's station (gs192) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CROSSROADS,
+        .unk6 = -1,
+        .text = _("Crossroads"),
+    },
+    [MAP_SKY_WORLD_MAP_CH13] = {
+        /* MAP_SKY_WORLD_MAP's files; a map id of its own so that SELECT_MAP
+         * selects chapter 13's station (gs192) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WORLD_MAP,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_GUILD_B2F_CH13] = {
+        /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
+         * selects chapter 13's station (gs192) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
     },
 #endif
 };

@@ -10,7 +10,12 @@
  * loads: background art fades in, then "Chapter N" and the title.
  */
 
+#ifdef SKY_STORY
+/* EoS's chapter 11 card ("Grovyle the Thief", our chapter 13) too */
+#define CHAPTER_TITLE_COUNT 11
+#else
 #define CHAPTER_TITLE_COUNT 10
+#endif
 
 #ifdef SKY_STORY
 /* Explorers of Sky look: black card with the title in the EoS banner font

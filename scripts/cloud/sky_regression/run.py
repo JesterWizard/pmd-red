@@ -152,7 +152,17 @@ ROMS = {
                                f"DEBUG_BOOT_SEED={WATERFALL_SEED}", f"DEBUG_BOOT_LEVEL={GROUDON_LEVEL}"],
                          driver=drivers.ch12clearing, frames=70000,
                          what="Far Amp Plains cleared (13, 3): EVENT_M12_08, the Manectric fight, m12a1001's "
-                              "save, Continue: Treasure Town, the beach (14, 0), the demo's end"),
+                              "save, Continue: Treasure Town, the beach (14, 0), chapter 13's start"),
+    "ch13gate": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH13_START", "DEBUG_BOOT_SCENARIO=14,1"],
+                     driver=drivers.ch13gate, frames=30000,
+                     what="(14, 1): the gate's way into the guild plays EVENT_M13_03 (the plan) to B1F (14, 2)"),
+    "ch13desert": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH13_START", "DEBUG_BOOT_SCENARIO=14,2"],
+                       driver=drivers.ch13desert, frames=30000,
+                       what="(14, 2): the crossroads' Northern Desert: EVENT_M13_04 into the dungeon (14, 4)"),
+    "ch13end": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH13_START", "DEBUG_BOOT_SCENARIO=14,5"],
+                    driver=drivers.ch13end, frames=40000,
+                    what="Northern Desert cleared: EVENT_M13_07 to the morning (14, 5), EVENT_M13_09 to the "
+                         "demo's end (14, 6)"),
     "ch10": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH10_START"], driver=drivers.ch10, frames=30000,
                  what="chapter 10 from (11, 0): the card, Steam Cave's way in, the way on, the guild at the lake, "
                       "into Steam Cave"),

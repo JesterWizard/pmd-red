@@ -1991,5 +1991,19 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "ED1241Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_NORTHERN_DESERT] = {
+        /* d13p11a: Northern Desert, the way in */
+        .bplFileName = "ED1311A",
+        .bpcFileName = "ED1311Ac",
+        .bmaFileName = "ED1311Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_QUICKSAND_CAVE_WAY_IN] = {
+        /* d14p11a: Northern Desert's end, Quicksand Cave's way in */
+        .bplFileName = "ED1411A",
+        .bpcFileName = "ED1411Ac",
+        .bmaFileName = "ED1411Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

@@ -212,6 +212,8 @@ bool8 SkyStory_IsSteamCavePeak(u8 dungeonId);
  * Plains, Mt. Freeze Peak Far Amp Plains, Sky Tower Amp Clearing (EoS 17-19). */
 bool8 SkyStory_IsChapter12Dungeon(u8 dungeonId);
 bool8 SkyStory_IsAmpClearing(u8 dungeonId);
+/* Chapter 13's: Magma Cavern plays Northern Desert (EoS 20). */
+bool8 SkyStory_IsChapter13Dungeon(u8 dungeonId);
 bool8 SkyStory_GoesUp(u8 dungeonId);
 /* GetDungeonFloorCount for a dungeon that plays an EoS dungeon (floors + 1),
  * 0 for any other. */
@@ -270,6 +272,11 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 #define SKY_AMP_PLAINS_TILESET 0x19
 #define SKY_FAR_AMP_PLAINS_TILESET 0x1A
 #define SKY_AMP_CLEARING_TILESET 0x44
+/* Chapter 13's (documentation/Features/SkyChapter13.md): Northern Desert draws
+ * EoS tileset 17 (1F-7F) on Red id 0x0B and 18 (8F-15F) on 0x15 (Ground
+ * camouflage, no water). */
+#define SKY_NORTHERN_DESERT_TILESET 0x0B
+#define SKY_NORTHERN_DESERT_DEEP_TILESET 0x15
 void SkyStory_LoadDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, u16 (*cel)[9], u8 *cex);
 void SkyStory_LoadGroundDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, void *tiles, void *cel, u8 *cex);
 bool8 SkyStory_IsSkyTilesetFile(const struct OpenedFile *file);
@@ -333,7 +340,7 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_MT_HORN                     963 /* EoS BGM_MT_HORN (dungeon music 8) */
 #define MUS_SKY_FOGGY_FOREST                964 /* EoS BGM_FOGGY_FOREST (dungeon music 10; the Sky Jukebox's) */
 #define MUS_SKY_SPINDAS_CAFE                958 /* EoS BGM_SPINDAS_CAFE (the Sky Jukebox's): Spinda's Café */
-/* chapters 10-12 (SkyChapter10.md .. SkyChapter12.md): the Sky Jukebox's
+/* chapters 10-13 (SkyChapter10.md .. SkyChapter13.md): the Sky Jukebox's
  * conversions, and three ambience tracks of their own (story songs 84-86) */
 #define MUS_SKY_STEAM_CAVE                  965 /* EoS BGM_STEAM_CAVE */
 #define MUS_SKY_UPPER_STEAM_CAVE            966 /* EoS BGM_UPPER_STEAM_CAVE */
@@ -343,6 +350,8 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_TIME_GEAR                   992 /* EoS BGM_TIME_GEAR */
 #define MUS_SKY_TIME_RESTORED               1001 /* EoS BGM_TIME_RESTORED */
 #define MUS_SKY_MEMORIES_RETURNED           1006 /* EoS BGM_MEMORIES_RETURNED */
+#define MUS_SKY_RISING_FEAR                 970 /* EoS BGM_RISING_FEAR (chapter 13) */
+#define MUS_SKY_NORTHERN_DESERT             971 /* EoS BGM_NORTHERN_DESERT (chapter 13) */
 #define MUS_SKY_RAIN1                       84 /* EoS BGM_RAIN1 (bgm0106): the rain at the base camp (m10a0904) */
 #define MUS_SKY_OCEAN3                      85 /* EoS BGM_OCEAN3 (bgm0182): the sea at night (m12a0102) */
 #define MUS_SKY_STATIC_NOISE                86 /* EoS BGM_STATIC_NOISE (bgm0112): Amp Clearing's storm (m12a1001) */
@@ -453,6 +462,8 @@ extern u8 gSkyBossExp;
 #define SE_SKY_AMP_SHOCK                       593 /* SE_NUM_EVENT_MAIN12_DENGEKI_01 (0x1B0E) */
 #define SE_SKY_AMP_SHOCK_2                     594 /* SE_NUM_EVENT_MAIN12_DENGEKI_02 (0x1B0F) */
 #define SE_SKY_STONE_BLOCK                     595 /* SE_NUM_EVENT_MAIN15_BLOCK (0x1C0C) */
+/* chapter 13 (documentation/Features/SkyChapter13.md) */
+#define SE_SKY_GUILD_CROWD                     596 /* SE_NUM_EVENT_MAIN09_GAYA_L (0x1A0D): the guild's crowd, loops */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
@@ -919,6 +930,26 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH12_GETOUT_EVENT            EVENT_M01E10A_L006
 #define SKY_CH12_AFTER_SAVE_EVENT        EVENT_M01E10A_L007
 #define SKY_CH12_START                   EVENT_M01E10A_L008
+
+/* Chapter 13 (EoS's M13 scripts, its chapter 11, "Grovyle the Thief":
+ * documentation/Features/SkyChapter13.md) runs in Red's slots
+ * EVENT_M01E04B_L000 .. _L005 (Red's own chapter of them is never reached in
+ * the sky build), src/data/ground/sky/sky_ch13_events.h:
+ *   SKY_CH13_ARRIVAL_EVENT: (14, 0), after m12a1201 (EoS EVENT_M13_01);
+ *   SKY_CH13_GUILD_EVENT: the gate's way in at (14, 1) (EVENT_M13_03);
+ *   SKY_NORTHERN_DESERT_ENTER_EVENT: the crossroads' Northern Desert
+ *     (EVENT_M13_04 / _06);
+ *   SKY_CH13_GETOUT_EVENT: after Northern Desert (EVENT_M13_05A / _07);
+ *   SKY_CH13_VISION_EVENT: leaving the crew room at (14, 5) (EVENT_M13_09),
+ *     then the demo's end at (14, 6);
+ *   SKY_CH13_START: make DEBUG_BOOT_EVENT=... ((14, 0); DEBUG_BOOT_SCENARIO
+ *     14,1 / 14,2 / 14,5: the gate, the crossroads, the desert cleared). */
+#define SKY_CH13_ARRIVAL_EVENT           EVENT_M01E04B_L000
+#define SKY_CH13_GUILD_EVENT             EVENT_M01E04B_L001
+#define SKY_NORTHERN_DESERT_ENTER_EVENT  EVENT_M01E04B_L002
+#define SKY_CH13_GETOUT_EVENT            EVENT_M01E04B_L003
+#define SKY_CH13_VISION_EVENT            EVENT_M01E04B_L004
+#define SKY_CH13_START                   EVENT_M01E04B_L005
 
 /* src/pelipper_board.c: a day passed; the boards roll new jobs when next opened. */
 void SkyBoards_NewDay(void);

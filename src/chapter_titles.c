@@ -88,6 +88,9 @@ static const ChapterTitle sChapterTitles[CHAPTER_TITLE_COUNT] = {
      * 10); our chapter 12 goes on with EoS's chapter 10 (no card) */
     {  0, FRIEND_AREA_CRATER,           _("Chapter 9"),  _("The Mystery of Fogbound Lake") },
     {  0, FRIEND_AREA_STRATOS_LOOKOUT,  _("Chapter 10"), _("Dusknoir") },
+    /* EoS m13a0101 (our chapter 13: SkyChapter13.md) shows EoS's chapter 11
+     * card (SKY_CHAPTER_CARD 11) */
+    {  0, FRIEND_AREA_NONE,             _("Chapter 11"), _("Grovyle the Thief") },
 #else
     { 15, FRIEND_AREA_CRATER,           _("Chapter 9"),  _("Heart of the Volcano") },      /* Magma Cavern */
     { 16, FRIEND_AREA_STRATOS_LOOKOUT,  _("Chapter 10"), _("Toward the Sky") },            /* Sky Tower */

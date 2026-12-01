@@ -47,6 +47,8 @@
 #include "data/sky_amp_plains_tileset.h"
 #include "data/sky_far_amp_plains_tileset.h"
 #include "data/sky_amp_clearing_tileset.h"
+#include "data/sky_northern_desert_tileset.h"
+#include "data/sky_northern_desert_deep_tileset.h"
 
 static const OpenedFile sPaletteFile = { NULL, sBeachCavePalette };
 static const OpenedFile sAnimFile = { NULL, sBeachCaveAnim };
@@ -84,6 +86,10 @@ static const OpenedFile sFarAmpPlainsPaletteFile = { NULL, sFarAmpPlainsPalette 
 static const OpenedFile sFarAmpPlainsAnimFile = { NULL, sFarAmpPlainsAnim };
 static const OpenedFile sAmpClearingPaletteFile = { NULL, sAmpClearingPalette };
 static const OpenedFile sAmpClearingAnimFile = { NULL, sAmpClearingAnim };
+static const OpenedFile sNorthernDesertPaletteFile = { NULL, sNorthernDesertPalette };
+static const OpenedFile sNorthernDesertAnimFile = { NULL, sNorthernDesertAnim };
+static const OpenedFile sNorthernDesertDeepPaletteFile = { NULL, sNorthernDesertDeepPalette };
+static const OpenedFile sNorthernDesertDeepAnimFile = { NULL, sNorthernDesertDeepAnim };
 
 bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
 {
@@ -104,7 +110,9 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sSteamCavePeakPaletteFile || file == &sSteamCavePeakAnimFile
         || file == &sAmpPlainsPaletteFile || file == &sAmpPlainsAnimFile
         || file == &sFarAmpPlainsPaletteFile || file == &sFarAmpPlainsAnimFile
-        || file == &sAmpClearingPaletteFile || file == &sAmpClearingAnimFile;
+        || file == &sAmpClearingPaletteFile || file == &sAmpClearingAnimFile
+        || file == &sNorthernDesertPaletteFile || file == &sNorthernDesertAnimFile
+        || file == &sNorthernDesertDeepPaletteFile || file == &sNorthernDesertDeepAnimFile;
 }
 
 static void LoadBeachCaveFloorTiles(void *tiles, void *cel, u8 *cex, OpenedFile **paletteFile, OpenedFile **animFile)
@@ -283,6 +291,24 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         CpuCopy(cex, sFarAmpPlainsCex, sizeof(sFarAmpPlainsCex));
         *paletteFile = (OpenedFile *)&sFarAmpPlainsPaletteFile;
         *animFile = (OpenedFile *)&sFarAmpPlainsAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_NORTHERN_DESERT_TILESET) {
+        /* Northern Desert 1F-7F: EoS dungeon.bin #17. */
+        CpuCopy((void *)0x06008000, sNorthernDesertTiles, sizeof(sNorthernDesertTiles));
+        CpuCopy(cel, sNorthernDesertChunks, sizeof(sNorthernDesertChunks));
+        CpuCopy(cex, sNorthernDesertCex, sizeof(sNorthernDesertCex));
+        *paletteFile = (OpenedFile *)&sNorthernDesertPaletteFile;
+        *animFile = (OpenedFile *)&sNorthernDesertAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_NORTHERN_DESERT_DEEP_TILESET) {
+        /* Northern Desert 8F-15F: EoS dungeon.bin #18. */
+        CpuCopy((void *)0x06008000, sNorthernDesertDeepTiles, sizeof(sNorthernDesertDeepTiles));
+        CpuCopy(cel, sNorthernDesertDeepChunks, sizeof(sNorthernDesertDeepChunks));
+        CpuCopy(cex, sNorthernDesertDeepCex, sizeof(sNorthernDesertDeepCex));
+        *paletteFile = (OpenedFile *)&sNorthernDesertDeepPaletteFile;
+        *animFile = (OpenedFile *)&sNorthernDesertDeepAnimFile;
         return;
     }
     LoadBeachCaveFloorTiles((void *)0x06008000, cel, cex, paletteFile, animFile);

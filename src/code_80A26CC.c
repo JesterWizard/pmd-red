@@ -367,12 +367,23 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MAGMA_CAVERN] = {
+#ifdef SKY_STORY
+        /* Northern Desert (documentation/Features/SkyChapter13.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH13_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_NORTHERN_DESERT,
+        .mapID2 = MAP_SKY_NORTHERN_DESERT,
+        .mapID3 = MAP_SKY_NORTHERN_DESERT,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH13_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_MAGMA_CAVERN_MID,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = EVENT_M01E09A_L011,
         .scriptID2 = EVENT_M01E09A_L013,
         .scriptID3 = GETOUT_M01E09A,
+#endif
         .dungeonID = DUNGEON_MAGMA_CAVERN,
         .rescueDungeonID = RESCUE_DUNGEON_MAGMA_CAVERN,
         .unk10 = 1,

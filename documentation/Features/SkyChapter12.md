@@ -6,7 +6,8 @@ to Amp Plains to find out about its Time Gear; they cross Amp Plains and Far
 Amp Plains, meet Manectric and his Electrike in Amp Clearing, beat them, and
 find the Time Gear already gone. Dusknoir comes back with them through
 Treasure Town and, on the beach, explains the hero's Dimensional Scream; the
-scenario is (14, 0), where EoS's chapter 11 begins: the demo ends there.
+scenario is (14, 0), where EoS's chapter 11 begins: our chapter 13
+([SkyChapter13.md](SkyChapter13.md)).
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
 --chapter 12` (every M12 scene ported; m12d1112, m12d1212, m12d1214 and
@@ -98,7 +99,7 @@ plays them).
   m12a1001's save (`SKY_CH12_FLAG_SAVED`, EoS's bit 8) Continue plays
   `SKY_CH12_AFTER_SAVE_EVENT` (Treasure Town, the beach), any other (13, x)
   is the free roam. A save from the old demo end at (13, 0) goes on with the
-  morning. The demo now ends at (14, 0).
+  morning. After the beach chapter 13 begins (`SKY_CH13_ARRIVAL_EVENT`).
 
 ## Free roam
 
@@ -147,5 +148,5 @@ python3 tools/event_editor/ch12/camp.py EOS.nds
 the dungeon at (13, 2); `ch12rest` the rest stop, its way on and Treasure Town
 into Far Amp Plains at (13, 3); `ch12clearing` EVENT_M12_08 into Amp
 Clearing, wins the Manectric fight, saves at m12a1001, Continues through
-Treasure Town and the beach to the demo's end at (14, 0). `ch11dusk` now ends
+Treasure Town and the beach into chapter 13 (its free roam at (14, 1)). `ch11dusk` now ends
 in chapter 12's crew room.

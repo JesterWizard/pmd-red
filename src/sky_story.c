@@ -126,6 +126,7 @@ struct SkyFloor {
 #include "data/sky_amp_plains_floors.h"
 #include "data/sky_far_amp_plains_floors.h"
 #include "data/sky_amp_clearing_floors.h"
+#include "data/sky_northern_desert_floors.h"
 
 _Static_assert(sizeof(FloorProperties) == 0x1C, "FloorProperties is EoS's floor layout (0x00-0x1B)");
 
@@ -137,6 +138,8 @@ struct SkyDungeon {
     u8 fixedRoom; /* Red fixed room an EoS fixed floor replaces (FIXED_ROOM_NONE: none) */
     u8 dataFloor; /* Red floor whose data is loaded under EoS's floors (0: the same floor) */
     u16 music;
+    u8 deepTileset; /* from floor deepFrom on, this Red tileset id (0: none) */
+    u8 deepFrom;
 };
 
 static const struct SkyDungeon sDrenchedBluff = {
@@ -236,6 +239,14 @@ static const struct SkyDungeon sAmpClearing = {
     MUS_SKY_BOSS_BATTLE, /* EoS: Far Amp Plains' music stops; the cutscene's Boss Battle! */
 };
 
+/* Chapter 13 (documentation/Features/SkyChapter13.md): Northern Desert on Red's
+ * Magma Cavern, EoS tileset 17 on 1F-7F and 18 on 8F-15F. */
+static const struct SkyDungeon sNorthernDesert = {
+    sNorthernDesertFloors, sNorthernDesertFloorCount, SKY_NORTHERN_DESERT_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_NORTHERN_DESERT, /* EoS mappa music 14 on every floor */
+    SKY_NORTHERN_DESERT_DEEP_TILESET, 8,
+};
+
 bool8 SkyStory_IsBeachCave(u8 dungeonId)
 {
     return dungeonId == DUNGEON_TINY_WOODS;
@@ -296,6 +307,11 @@ bool8 SkyStory_IsAmpClearing(u8 dungeonId)
     return dungeonId == DUNGEON_SKY_TOWER;
 }
 
+bool8 SkyStory_IsChapter13Dungeon(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_MAGMA_CAVERN;
+}
+
 /* EoS's own direction (its dungeon restrictions): Drenched Bluff, Craggy
  * Coast, Side Path and Rock Path go down like Beach Cave and Waterfall Cave;
  * Mt. Bristle, Apple Woods, Mt. Horn, Foggy Forest and Forest Path go up. */
@@ -304,7 +320,7 @@ bool8 SkyStory_GoesUp(u8 dungeonId)
     return SkyStory_IsMtBristle(dungeonId) || SkyStory_IsAppleWoods(dungeonId)
         || dungeonId == DUNGEON_GREAT_CANYON || SkyStory_IsChapter9Dungeon(dungeonId)
         || SkyStory_IsChapter10Dungeon(dungeonId) || dungeonId == DUNGEON_MT_FREEZE
-        || dungeonId == DUNGEON_MT_FREEZE_PEAK;
+        || dungeonId == DUNGEON_MT_FREEZE_PEAK || SkyStory_IsChapter13Dungeon(dungeonId);
 }
 
 bool8 SkyStory_IsMtBristlePeakRun(void)
@@ -346,6 +362,8 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sFarAmpPlains;
     if (dungeonId == DUNGEON_SKY_TOWER)
         return &sAmpClearing;
+    if (dungeonId == DUNGEON_MAGMA_CAVERN)
+        return &sNorthernDesert;
     return NULL;
 }
 
@@ -421,6 +439,8 @@ static void ApplyEosFloor(const struct SkyDungeon *d, const struct SkyFloor *fl)
     for (i = 0; i < (s32)sizeof(FloorProperties); i++)
         dst[i] = fl->props[i];
     fp->tileset = d->tileset;
+    if (d->deepTileset != 0 && fl - d->floors + 1 >= d->deepFrom)
+        fp->tileset = d->deepTileset;
     fp->bgMusic = music;
     fp->fixedRoomNumber = FIXED_ROOM_NONE;
     fp->moneyUpperBound = (fl->props[0x17] * 5 + 39) / 40; /* 0x17: moneyUpperBound */

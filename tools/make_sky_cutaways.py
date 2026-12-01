@@ -50,7 +50,9 @@ TILE_BUDGET = {"outlaw_board": BOARD_TILES, "outlaw_board_flipped": BOARD_TILES,
                # 240 tiles did not fit (the game stopped at the CG), 160 does with room
                "rune_inscription": 160,
                # over the streamed beach (D01P11A, 1651 tiles)
-               "sky_flash": 240}
+               "sky_flash": 240,
+               # over the guild's B1F, as the board pictures
+               "grovyle_picture": BOARD_TILES}
 
 # (name, EoS level, centre x, centre y in pixels) — centres follow the EoS
 # camera marks (camera2_SetPositionMark) or the picture's middle.
@@ -82,6 +84,8 @@ CUTAWAYS = [
     ("rune_inscription", "v09p01a", 20 * 8, 15.5 * 8),
     # chapter 12: the sky the hero remembers on the beach (m12a1201: its first frame's middle)
     ("sky_flash", "v12p01a", 156, 120),
+    # chapter 13: Grovyle's picture at the guild's meeting (m13a0101 camera2 m16)
+    ("grovyle_picture", "v13p01a", 19.5 * 8, 17.5 * 8),
 ] + [
     (f"sunset_sea{i}", "v26p05a", (19.5 + 39 * (i % 3)) * 8, (13.5 + 30 * (i // 3)) * 8)
     for i in range(8)

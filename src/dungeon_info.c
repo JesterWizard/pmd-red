@@ -2402,10 +2402,12 @@ bool8 IsStairDirectionUp(u8 dungeon)
     /* EoS's direction for its dungeons (SkyStory_GoesUp): Beach Cave,
      * Drenched Bluff, Waterfall Cave, Craggy Coast, Side Path and Rock Path go
      * down (B1F, B2F, ...); Mt. Bristle, Apple Woods, Mt. Horn, Foggy Forest,
-     * Forest Path, chapter 10's Steam Caves and chapter 12's Amp Plains up. */
+     * Forest Path, chapter 10's Steam Caves, chapter 12's Amp Plains and chapter 13's Northern
+     * Desert up. */
     if (SkyStory_IsBeachCave(dungeon) || SkyStory_IsWaterfallCave(dungeon) || SkyStory_IsDrenchedBluff(dungeon)
         || SkyStory_IsChapter8Dungeon(dungeon) || SkyStory_IsChapter9Dungeon(dungeon)
-        || SkyStory_IsChapter10Dungeon(dungeon) || SkyStory_IsChapter12Dungeon(dungeon))
+        || SkyStory_IsChapter10Dungeon(dungeon) || SkyStory_IsChapter12Dungeon(dungeon)
+        || SkyStory_IsChapter13Dungeon(dungeon))
         return SkyStory_GoesUp(dungeon);
     if (SkyStory_IsAppleWoods(dungeon) || SkyStory_IsMtBristle(dungeon))
         return TRUE;

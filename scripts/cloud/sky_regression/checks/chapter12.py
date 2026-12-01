@@ -4,7 +4,8 @@ documentation/Features/SkyChapter12.md): `ch12` boots at (13, 0)
 crossroads' Amp Plains, EVENT_M12_02 into the dungeon; `ch12rest` Far Amp
 Plains' rest stop at (13, 2): the way on, EVENT_M12_06 (Treasure Town) into Far
 Amp Plains; `ch12clearing` Far Amp Plains cleared at (13, 3): EVENT_M12_08, the
-Manectric fight, m12a1001's save, Continue: Treasure Town, the beach, (14, 0)."""
+Manectric fight, m12a1001's save, Continue: Treasure Town, the beach, (14, 0)
+and chapter 13's start."""
 
 from harness import check, expect
 
@@ -75,12 +76,14 @@ def ch12_manectric(t):
 
 
 @check("ch12clearing", "Continue from m12a1001's save plays Treasure Town (m12a1101) and the beach (m12a1201), "
-                       "then the demo's end at (14, 0)")
+                       "then chapter 13: the card and the news (m13a0101), Treasure Town (m13a0104)")
 def ch12_after_save(t):
     yield from t.wait_event("ch12_continued")
     r = yield from maps_in_order(t, [("m12a1101", "MAP_SKY_TREASURE_TOWN_WEST_CH12"),
-                                     ("m12a1201", "MAP_SKY_BEACH_DAY_CH12")],
-                                 lambda f: t.events.get("ch12_demo_end") == f.n)
-    sc = t.run.data["ch12_demo_end"]
-    expect(sc == (14, 0), f"scenario {sc}")
-    return f"{r}; the demo's end at {sc}"
+                                     ("m12a1201", "MAP_SKY_BEACH_DAY_CH12"),
+                                     ("m13a0101", "MAP_SKY_GUILD_B1F_CH13"),
+                                     ("m13a0104", "MAP_SKY_TREASURE_TOWN_SQUARE_CH13")],
+                                 lambda f: t.events.get("ch12_next_chapter") == f.n)
+    sc, where = t.run.data["ch12_next_chapter"]
+    expect(sc == (14, 1), f"scenario {sc}")
+    return f"{r}; chapter 13's free roam on {where} at {sc}"

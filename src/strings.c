@@ -812,7 +812,7 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_FROSTY_GROTTO] = { _("Upper Steam Cave"), _("Upper Steam Cave")},
     [DUNGEON_MT_FREEZE] = { _("Amp Plains"), _("Amp Plains")},   /* chapter 12 */
     [DUNGEON_MT_FREEZE_PEAK] = { _("Far Amp Plains"), _("Far Amp Plains")},
-    [DUNGEON_MAGMA_CAVERN] = { _("Magma Cavern"), _("Magma Cavern")},
+    [DUNGEON_MAGMA_CAVERN] = { _("Northern Desert"), _("Northern Desert")},   /* chapter 13 */
     [DUNGEON_MAGMA_CAVERN_PIT] = { _("Steam Cave Peak"), _("Steam Cave Peak")},   /* chapter 10 */
     [DUNGEON_SKY_TOWER] = { _("Amp Clearing"), _("Amp Clearing")},   /* chapter 12 */
 #else

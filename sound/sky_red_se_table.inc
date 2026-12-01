@@ -297,7 +297,7 @@ song sky_se_1b0d,  5,  5    @ 592: SE_NUM_EVENT_MAIN12_EFFECT_01
 song sky_se_1b0e,  5,  5    @ 593: SE_NUM_EVENT_MAIN12_DENGEKI_01
 song sky_se_1b0f,  5,  5    @ 594: SE_NUM_EVENT_MAIN12_DENGEKI_02
 song sky_se_1c0c,  5,  5    @ 595: SE_NUM_EVENT_MAIN15_BLOCK
-song empty_song,  0,  0
+song sky_se_1a0d,  5,  5    @ 596: SE_NUM_EVENT_MAIN09_GAYA_L
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0

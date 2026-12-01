@@ -1574,6 +1574,7 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_SECOND[] = { /* 0x8123a1
     COND(JUDGE_EQ, 11, /* to label */ 0),
     COND(JUDGE_EQ, 12, /* to label */ 3),
     COND(JUDGE_EQ, 13, /* to label */ 5),
+    COND(JUDGE_EQ, 14, /* to label */ 7),
     EXECUTE_MAP_VAR(GROUND_ENTER),
   LABEL(5),
     /* chapter 12 (sky_ch12_events.h): after m12a1001's save Continue goes on
@@ -1583,6 +1584,14 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_SECOND[] = { /* 0x8123a1
     EXECUTE_MAP_VAR(GROUND_ENTER),
   LABEL(6),
     JUMP_SCRIPT(SKY_CH12_AFTER_SAVE_EVENT),
+  LABEL(7),
+    /* chapter 13 (sky_ch13_events.h): (14, 0) is EoS EVENT_M13_01 (after the
+     * beach); any other (14, x) is a map of the free roam */
+    CJUMP_SCENARIO_1(SCENARIO_MAIN),
+    COND_EQUAL(0, /* to label */ 8),
+    EXECUTE_MAP_VAR(GROUND_ENTER),
+  LABEL(8),
+    JUMP_SCRIPT(SKY_CH13_ARRIVAL_EVENT),
   LABEL(3),
     /* chapter 11 (sky_ch11_events.h): (12, 0), after m10a1213, is EoS's
      * EVENT_M11_01; any other (12, x) is a map of the free roam */
@@ -2058,6 +2067,7 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L002[] = { /* 0x8125270
 #include "sky/sky_ch10_events.h"
 #include "sky/sky_ch11_events.h"
 #include "sky/sky_ch12_events.h"
+#include "sky/sky_ch13_events.h"
 
 static const struct ScriptCommand s_script_EVENT_M01E01A_L003[] = {
     DEBUGINFO_O(1881),
@@ -5866,12 +5876,24 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E04A_L006] =           { EVENT_M01E04A_L006,           SCRIPT_TYPE_10, _("EVENT_M01E04A_L006"),           s_script_EVENT_M01E04A_L006           },
 #endif
 #line 5453
+#ifdef SKY_STORY
+    /* Explorers of Sky chapter 13 (include/sky_story.h, src/data/ground/sky/sky_ch13_events.h) */
+    [EVENT_M01E04B_L000] =           { EVENT_M01E04B_L000,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L000"),            s_script_SKY_CH13_ARRIVAL          },
+    [EVENT_M01E04B_L001] =           { EVENT_M01E04B_L001,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L001"),            s_script_SKY_CH13_GUILD            },
+    [EVENT_M01E04B_L002] =           { EVENT_M01E04B_L002,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L002"),            s_script_SKY_NORTHERN_DESERT_ENTER },
+    [EVENT_M01E04B_L003] =           { EVENT_M01E04B_L003,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L003"),            s_script_SKY_CH13_GETOUT           },
+    [EVENT_M01E04B_L004] =           { EVENT_M01E04B_L004,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L004"),            s_script_SKY_CH13_VISION           },
+    [EVENT_M01E04B_L005] =           { EVENT_M01E04B_L005,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L005"),            s_script_SKY_CH13_START            },
+#else
+#line 5453
     [EVENT_M01E04B_L000] =           { EVENT_M01E04B_L000,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L000"),           s_script_EVENT_M01E04B_L000           },
     [EVENT_M01E04B_L001] =           { EVENT_M01E04B_L001,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L001"),           s_script_EVENT_M01E04B_L001           },
     [EVENT_M01E04B_L002] =           { EVENT_M01E04B_L002,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L002"),           s_script_EVENT_M01E04B_L002           },
     [EVENT_M01E04B_L003] =           { EVENT_M01E04B_L003,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L003"),           s_script_EVENT_M01E04B_L003           },
     [EVENT_M01E04B_L004] =           { EVENT_M01E04B_L004,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L004"),           s_script_EVENT_M01E04B_L004           },
     [EVENT_M01E04B_L005] =           { EVENT_M01E04B_L005,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L005"),           s_script_EVENT_M01E04B_L005           },
+#endif
+#line 5459
     [EVENT_M01E04B_L006] =           { EVENT_M01E04B_L006,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L006"),           s_script_EVENT_M01E04B_L006           },
     [EVENT_M01E04B_L007] =           { EVENT_M01E04B_L007,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L007"),           s_script_EVENT_M01E04B_L007           },
 #ifdef SKY_STORY

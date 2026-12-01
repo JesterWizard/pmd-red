@@ -31,13 +31,15 @@ static const struct ScriptCommand s_script_SKY_CH11_ARRIVAL[] = {
     SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_CREW_ROOM_CH3, 2),
 };
 
-/* Leaving the crew room on a morning of chapters 11 and 12 (SKY_CH3_ADDRESS
- * from (12, 0); EoS G01P07A enter01's MAIN11 / MAIN12 cases): the morning
+/* Leaving the crew room on a morning of chapters 11 to 13 (SKY_CH3_ADDRESS
+ * from (12, 0); EoS G01P07A enter01's MAIN11 .. MAIN13 cases): the morning
  * address (c00a0101), then
  *   (12, 0): EoS EVENT_M11_02 (m11a0201: (12, 1)); (12, 2): EVENT_M11_04
  *   (m11a0401: (12, 3));
  *   (13, 0): EVENT_M12_01 (m12a0101: (13, 1), the gate: m12a0102);
  *   (13, 2) .. (13, 4): EVENT_M12_03B (m12a0302);
+ *   (14, 2): (14, 3); (14, 4): EVENT_M13_05B (m13a0502); (14, 5): EVENT_M13_09
+ *   (SKY_CH13_VISION_EVENT, without the address);
  * any other day the address alone (EoS EVENT_HA_CHO). Then the free roam on
  * B2F (or at the gate after m12a0102). */
 static const struct ScriptCommand s_script_SKY_CH11_ADDRESS[] = {
@@ -45,7 +47,10 @@ static const struct ScriptCommand s_script_SKY_CH11_ADDRESS[] = {
     SET_PLACE_MODE(1),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_ADDRESS, 0),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, 0),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 14, 5, /* to label */ 6),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH3, 21, 0),           /* c00a0101: the morning address (gs181) */
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 14, 2, /* to label */ 7),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 14, 4, /* to label */ 5),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 0, /* to label */ 1),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 2, /* to label */ 2),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 13, 0, /* to label */ 3),
@@ -60,6 +65,14 @@ static const struct ScriptCommand s_script_SKY_CH11_ADDRESS[] = {
     SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_ENTRANCE_DAY, 0),           /* EoS main_SetGround(LEVEL_G01P01A) */
   LABEL(4),   /* EoS EVENT_M12_03B */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH12, 5, 0),           /* m12a0302 */
+    JUMP_LABEL(9),
+  LABEL(6),   /* EoS EVENT_M13_09: no address */
+    JUMP_SCRIPT(SKY_CH13_VISION_EVENT),
+  LABEL(7),   /* EoS MAIN13_CHOUREI at (14, 2): the address alone, (14, 3) */
+    SCENARIO_CALC(SCENARIO_MAIN, 14, 3),
+    JUMP_LABEL(9),
+  LABEL(5),   /* EoS EVENT_M13_05B */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH13, 9, 0),           /* m13a0502 */
     JUMP_LABEL(9),
   LABEL(1),   /* EoS EVENT_M11_02 */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH11, 2, 0),           /* m11a0201 (12, 1) */
