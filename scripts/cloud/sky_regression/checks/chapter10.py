@@ -19,7 +19,8 @@ LAKE_MAPS = [("m10a1201", "MAP_SKY_FOGBOUND_LAKE"), ("m10a1202", "MAP_SKY_FOGBOU
              ("m10a1206", "MAP_SKY_FOGBOUND_LAKE"), ("m10a1207", "MAP_SKY_FOGBOUND_LAKE_GEYSERS"),
              ("m10a1208", "MAP_SKY_FOGBOUND_LAKE"), ("m10a1209", "MAP_SKY_FOGBOUND_LAKE_TIME_GEAR"),
              ("m10a1210", "MAP_SKY_FOGBOUND_LAKE"), ("m10a1211", "MAP_SKY_FOGBOUND_LAKE_TIME_GEAR"),
-             ("m10a1212", "MAP_SKY_TIME_FLOW_CH10"), ("m10a1213", "MAP_SKY_FOGBOUND_LAKE")]
+             ("m10a1212", "MAP_SKY_TIME_FLOW_CH10"), ("m10a1213", "MAP_SKY_FOGBOUND_LAKE"),
+             ("m10a1213's world map", "MAP_SKY_WORLD_MAP_CH10"), ("the clouds lift", "MAP_SKY_WORLD_MAP_2")]
 
 
 @check("ch10", "(11, 0) plays EVENT_M10_01 (the card, m10a0101) to the free roam at Steam Cave's way in (11, 1)")

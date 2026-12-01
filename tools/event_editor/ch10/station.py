@@ -14,6 +14,9 @@ touches below, then checks the names:
     (Igglybuff the Prodigy, LEVEL_P17P01A) have no counterpart in the demo
     (Red's bag keeps its size; there are no Special Episodes): left out, the
     save stays;
+  * m10a1213's top-screen world map ("The clouds lifted from Fogbound
+    Lake...!", EoS's level 1 to 2) and what follows it (the Federation's
+    message, the save) as group 29 on the world map (world_map_tail.py);
   * EoS's effects with no GBA counterpart (SetEffect 244 / the light that
     engulfs Uxie, back_SetEffect(7), the second screen's white) as comments.
 """
@@ -23,6 +26,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools/event_editor"))
+import world_map_tail  # noqa: E402
 OUT = ROOT / "events/sky/scenes/sky_d06p02_scenes.scene"
 
 COMMENTS = {
@@ -53,6 +58,7 @@ def main():
     b = s.index("    FADE_OUT wait=TRUE frames=30\n", s.index("SELECT_MAP SKY_P17P01A", a))
     s = (s[:a] + "    # eos: the Treasure Bag grows and the Special Episode \"Igglybuff the Prodigy\" is\n"
          "    # unlocked (LEVEL_P17P01A): neither is in the demo (Red's bag keeps its size)\n" + s[b:])
+    s = world_map_tail.split(s, group=27, new_group=29, select_map="SKY_WORLD_MAP_CH10", to_end=True)
     s = s.replace("# group 0 is a placeholder. Hand-tune it; `TODO eos` marks what was not translated.",
                   "# group 0 is a placeholder (the event scripts, src/data/ground/sky/sky_ch10_events.h, select\n"
                   "# every map). Made by tools/event_editor/ch10/station.py.")

@@ -45,7 +45,7 @@ static const struct ScriptCommand s_script_SKY_CH13_GUILD[] = {
     SET_PLACE_MODE(1),
     BGM_FADEOUT(60),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B1F_CH13, 4, 0),           /* m13a0301 (14, 2) */
-    EXECUTE_SUBSTATION(MAP_SKY_WORLD_MAP_CH13, 5, 0),           /* m13a0302: Chatot's map */
+    EXECUTE_SUBSTATION(MAP_SKY_WORLD_MAP_2, 5, 0),              /* m13a0302: Chatot's map (EoS's level 2) */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B1F_CH13, 6, 0),           /* m13a0303: the teams */
     CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
     SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B1F_CH3, 1),
@@ -98,6 +98,7 @@ static const struct ScriptCommand s_script_SKY_CH13_GETOUT[] = {
   LABEL(2),   /* EoS EVENT_M13_07 */
     SET_RESCUE_CONQUERED(RESCUE_DUNGEON_MAGMA_CAVERN),
     EXECUTE_SUBSTATION(MAP_SKY_QUICKSAND_CAVE_WAY_IN, 11, 0),   /* m13a0701 (14, 5): the desert's end */
+    EXECUTE_SUBSTATION(MAP_SKY_WORLD_MAP_2, 16, 0),             /* m13a0701: the world map (the clouds part) */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B1F_CH13, 12, 0),          /* m13a0801: the report */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F, 17, 0),               /* c00a0501 (gs180) */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_MESS_HALL, 18, 0),         /* c00a0601 (gs180) */

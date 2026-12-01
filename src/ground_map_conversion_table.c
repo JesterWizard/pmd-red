@@ -1975,6 +1975,22 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Northern Desert"),
     },
+    [MAP_SKY_WORLD_MAP_2] = {
+        /* EoS S01P01A: the world map, EoS's level 2 (Fogbound Lake's clouds gone); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WORLD_MAP_2,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_WORLD_MAP_3] = {
+        /* EoS S01P01A: the world map, EoS's level 3 (Northern Desert's clouds gone); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WORLD_MAP_3,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
     [MAP_SKY_SPINDA_CAFE] = {
         /* EoS P01P04A: Spinda's Café; unk0 6: dual BG layers */
         .unk0 = 6,
@@ -2804,6 +2820,15 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_WORLD_MAP_CH10] = {
+        /* MAP_SKY_WORLD_MAP's files; a map id of its own so that SELECT_MAP
+         * selects chapter 10's station (gs189): m10a1213's world map */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WORLD_MAP,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
     },
 #endif
 };

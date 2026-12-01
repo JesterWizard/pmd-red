@@ -368,12 +368,15 @@ enum GroundMapID
     MAP_SKY_AMP_CLEARING,  /* EoS D12P41A: Amp Clearing (Manectric) */
     MAP_SKY_NORTHERN_DESERT,  /* EoS D13P11A: Northern Desert, the way in */
     MAP_SKY_QUICKSAND_CAVE_WAY_IN,  /* EoS D14P11A: Northern Desert's end, Quicksand Cave's way in */
+    MAP_SKY_WORLD_MAP_2,  /* EoS S01P01A: the world map, EoS's level 2 (Fogbound Lake's clouds gone) */
+    MAP_SKY_WORLD_MAP_3,  /* EoS S01P01A: the world map, EoS's level 3 (Northern Desert's clouds gone) */
     /* chapter 13's maps under ids of their own (gs192) */
     MAP_SKY_GUILD_B1F_CH13,
     MAP_SKY_TREASURE_TOWN_SQUARE_CH13,
     MAP_SKY_CROSSROADS_CH13,
     MAP_SKY_WORLD_MAP_CH13,
     MAP_SKY_GUILD_B2F_CH13,
+    MAP_SKY_WORLD_MAP_CH10,
     /* chapter 12's maps under ids of their own (gs191), and its free-roam map (gs181) */
     MAP_SKY_GUILD_B2F_CH12,
     MAP_SKY_GUILD_B1F_CH12,

@@ -253,6 +253,8 @@ WORLD_MAP_MARKS = {184: (211, 179),   # Treasure Town
                    15: (411, 227),
                    # chapter 13's: Northern Desert (MAP_MARKER_PLACEMENTS 21, level 268, less 1)
                    21: (207, 107)}
+# EoS's world map levels after the first (S01P01A's panels, row by row: SkyChapter13.md)
+WORLD_MAP_LEVELS = {2: "SKY_WORLD_MAP_2", 3: "SKY_WORLD_MAP_3"}
 LEVELS.update({"S01P01A": "SKY_WORLD_MAP", "S02P01A": "SKY_THAT_SHAPE"})
 # chapter cards a chapter's own station plays (c00a0201's back_SetBanner2 by scenario)
 CARDS = {3: "The Scream", 4: "The Gatekeepers", 5: "The First Official Exploration", 6: "Team Skull",
@@ -2607,8 +2609,24 @@ class Translator:
     def c_worldmap_SetMode(self, s, a, me, rows, nxt):
         rows.append(f"# eos: {s.src} (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)")
 
-    c_worldmap_SetLevel = c_worldmap_SetMode
-    c_worldmap_ChangeLevel = c_worldmap_SetMode
+    def c_worldmap_SetLevel(self, s, a, me, rows, nxt):
+        # EoS's world map levels are S01P01A's panels (fewer clouds each):
+        # MAP_SKY_WORLD_MAP is level 1, WORLD_MAP_LEVELS the later ones
+        n = ival(a[0])
+        if n not in WORLD_MAP_LEVELS:
+            rows.append(f"# eos: {s.src} (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)")
+            return
+        rows.append(f"SKY_CHANGE_GROUND map={WORLD_MAP_LEVELS[n]}   # EoS {s.src}: S01P01A's level-{n} panel")
+
+    def c_worldmap_ChangeLevel(self, s, a, me, rows, nxt):
+        # the clouds part: a fade from the level's panel to the next one's
+        n = ival(a[0])
+        if n not in WORLD_MAP_LEVELS:
+            rows.append(f"# eos: {s.src} (no panel of the GBA's for level {n})")
+            return
+        rows += [f"FADE_OUT wait=TRUE frames=30   # EoS {s.src}: the clouds part (a fade between the panels)",
+                 f"SKY_CHANGE_GROUND map={WORLD_MAP_LEVELS[n]}   # S01P01A's level-{n} panel",
+                 "FADE_IN wait=TRUE frames=30"]
 
     def c_worldmap_SetMark(self, s, a, me, rows, nxt):
         m = WORLD_MAP_MARKS.get(ival(a[0]))

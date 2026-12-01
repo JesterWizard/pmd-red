@@ -1764,13 +1764,12 @@ script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
-    SELECT_MAP SKY_WORLD_MAP_CH13   # EoS: the scene goes on on the map as it is
+    SELECT_MAP SKY_WORLD_MAP_2   # EoS worldmap_SetLevel(2);: S01P01A's level-2 panel
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
     BGM_SWITCH SKY_WIGGLYTUFFS_GUILD_REMIX
     # eos: worldmap_SetMode(4); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
-    # eos: worldmap_SetLevel(2); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
     # eos: back2_SetMode(3); (the top screen)
     # eos: WaitSubScreen(); (the top screen)
     SKY_CAMERA_SET x=87 y=16   # EoS worldmap_SetCamera(21);
@@ -1799,7 +1798,7 @@ end
 # ------------------------------------------------------------------------
 
 script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=1802
+    DEBUGINFO line=1801
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=WIGGLYTUFF id=SKY_LIVES_WIGGLYTUFF   # the text names it
@@ -1975,7 +1974,7 @@ script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g6_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=1978
+    DEBUGINFO line=1977
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1996,7 +1995,7 @@ script g6_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g6_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=1999
+    DEBUGINFO line=1998
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2029,7 +2028,7 @@ script g6_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g6_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
-    DEBUGINFO line=2032
+    DEBUGINFO line=2031
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=WIGGLYTUFF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2054,7 +2053,7 @@ script g6_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
 end
 
 script g6_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
-    DEBUGINFO line=2057
+    DEBUGINFO line=2056
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2075,7 +2074,7 @@ script g6_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
 end
 
 script g6_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
-    DEBUGINFO line=2078
+    DEBUGINFO line=2077
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHIMECHO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2103,7 +2102,7 @@ script g6_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
 end
 
 script g6_s0_dusknoir   # EoS actor NPC_YONOWAARU, layer 0
-    DEBUGINFO line=2106
+    DEBUGINFO line=2105
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DUSKNOIR id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2122,7 +2121,7 @@ script g6_s0_dusknoir   # EoS actor NPC_YONOWAARU, layer 0
 end
 
 script g6_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
-    DEBUGINFO line=2125
+    DEBUGINFO line=2124
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 80
@@ -2141,7 +2140,7 @@ script g6_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
 end
 
 script g6_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
-    DEBUGINFO line=2144
+    DEBUGINFO line=2143
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 76
@@ -2161,7 +2160,7 @@ script g6_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
 end
 
 script g6_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
-    DEBUGINFO line=2164
+    DEBUGINFO line=2163
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DIGLETT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2183,7 +2182,7 @@ script g6_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
 end
 
 script g6_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
-    DEBUGINFO line=2186
+    DEBUGINFO line=2185
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 84
@@ -2205,7 +2204,7 @@ script g6_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
 end
 
 script g6_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
-    DEBUGINFO line=2208
+    DEBUGINFO line=2207
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 86
@@ -2225,7 +2224,7 @@ script g6_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
 end
 
 script g6_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
-    DEBUGINFO line=2228
+    DEBUGINFO line=2227
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 78
@@ -2246,7 +2245,7 @@ script g6_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
 end
 
 script g6_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
-    DEBUGINFO line=2249
+    DEBUGINFO line=2248
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 82
@@ -2288,7 +2287,7 @@ end
 # ------------------------------------------------------------------------
 
 script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2291
+    DEBUGINFO line=2290
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -2330,7 +2329,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g7_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=2333
+    DEBUGINFO line=2332
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -2347,7 +2346,7 @@ script g7_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g7_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=2350
+    DEBUGINFO line=2349
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2376,7 +2375,7 @@ end
 # ------------------------------------------------------------------------
 
 script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2379
+    DEBUGINFO line=2378
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=SUNFLORA id=SKY_LIVES_SUNFLORA   # the text names it
@@ -2448,7 +2447,7 @@ script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g8_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=2451
+    DEBUGINFO line=2450
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 76
@@ -2459,7 +2458,7 @@ script g8_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g8_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=2462
+    DEBUGINFO line=2461
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2474,7 +2473,7 @@ script g8_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g8_s0_corphish   # EoS actor NPC_HEIGANI, layer 0
-    DEBUGINFO line=2477
+    DEBUGINFO line=2476
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CORPHISH id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2488,7 +2487,7 @@ script g8_s0_corphish   # EoS actor NPC_HEIGANI, layer 0
 end
 
 script g8_s0_sunflora   # EoS actor NPC_KIMAWARI, layer 0
-    DEBUGINFO line=2491
+    DEBUGINFO line=2490
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SUNFLORA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2500,7 +2499,7 @@ script g8_s0_sunflora   # EoS actor NPC_KIMAWARI, layer 0
 end
 
 script g8_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
-    DEBUGINFO line=2503
+    DEBUGINFO line=2502
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 72
@@ -2511,7 +2510,7 @@ script g8_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
 end
 
 script g8_s0_dugtrio   # EoS actor NPC_DAGUTORIO, layer 0
-    DEBUGINFO line=2514
+    DEBUGINFO line=2513
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 70
@@ -2522,7 +2521,7 @@ script g8_s0_dugtrio   # EoS actor NPC_DAGUTORIO, layer 0
 end
 
 script g8_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
-    DEBUGINFO line=2525
+    DEBUGINFO line=2524
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2533,7 +2532,7 @@ script g8_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
 end
 
 script g8_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
-    DEBUGINFO line=2536
+    DEBUGINFO line=2535
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2563,7 +2562,7 @@ end
 # ------------------------------------------------------------------------
 
 script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2566
+    DEBUGINFO line=2565
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -2583,7 +2582,7 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g9_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=2586
+    DEBUGINFO line=2585
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -2592,7 +2591,7 @@ script g9_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g9_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=2595
+    DEBUGINFO line=2594
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2612,7 +2611,7 @@ end
 # ------------------------------------------------------------------------
 
 script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2615
+    DEBUGINFO line=2614
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -2652,7 +2651,7 @@ script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g10_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=2655
+    DEBUGINFO line=2654
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2670,7 +2669,7 @@ script g10_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g10_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=2673
+    DEBUGINFO line=2672
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2699,7 +2698,7 @@ end
 # ------------------------------------------------------------------------
 
 script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2702
+    DEBUGINFO line=2701
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -2807,24 +2806,11 @@ script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     BGM_FADEOUT 120
     FADE_OUT wait=TRUE frames=60
     WAIT 60
-    # eos: worldmap_SetMode(3); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
-    # eos: worldmap_SetLevel(2); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
-    # eos: back2_SetMode(3); (the top screen)
-    # eos: WaitSubScreen(); (the top screen)
-    # eos: worldmap_ChangeLevel(3); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
-    SKY_CAMERA_SET x=87 y=16   # EoS worldmap_SetCamera(21);
-    # eos: WaitSubScreen(); (the top screen)
-    FANFARE_PLAY 205   # EoS me_Play(6)
-    MSG_INSTANT text="{CENTER_ALIGN}The clouds parted over the Northern Desert!"   # EoS message_Mail
-    WAIT_FANFARE1 205
-    TEXTBOX_CLEAR
-    # eos: screen2_FadeOut(1, 15); (the top screen)
-    # eos: back2_SetMode(0); (the top screen)
     RET
 end
 
 script g11_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=2827
+    DEBUGINFO line=2813
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2848,7 +2834,7 @@ script g11_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g11_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=2851
+    DEBUGINFO line=2837
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2898,7 +2884,7 @@ end
 # ------------------------------------------------------------------------
 
 script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2901
+    DEBUGINFO line=2887
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=SUNFLORA id=SKY_LIVES_SUNFLORA   # the text names it
@@ -3077,7 +3063,7 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g12_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=3080
+    DEBUGINFO line=3066
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -3090,7 +3076,7 @@ script g12_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g12_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=3093
+    DEBUGINFO line=3079
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3109,7 +3095,7 @@ script g12_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g12_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
-    DEBUGINFO line=3112
+    DEBUGINFO line=3098
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 70
@@ -3124,7 +3110,7 @@ script g12_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
 end
 
 script g12_s0_corphish   # EoS actor NPC_HEIGANI, layer 0
-    DEBUGINFO line=3127
+    DEBUGINFO line=3113
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CORPHISH id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3141,7 +3127,7 @@ script g12_s0_corphish   # EoS actor NPC_HEIGANI, layer 0
 end
 
 script g12_s0_sunflora   # EoS actor NPC_KIMAWARI, layer 0
-    DEBUGINFO line=3144
+    DEBUGINFO line=3130
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SUNFLORA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3162,7 +3148,7 @@ script g12_s0_sunflora   # EoS actor NPC_KIMAWARI, layer 0
 end
 
 script g12_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
-    DEBUGINFO line=3165
+    DEBUGINFO line=3151
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3190,7 +3176,7 @@ script g12_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
 end
 
 script g12_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
-    DEBUGINFO line=3193
+    DEBUGINFO line=3179
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 80
@@ -3207,7 +3193,7 @@ script g12_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
 end
 
 script g12_s0_diglett   # EoS actor NPC_DIGUDA, layer 0
-    DEBUGINFO line=3210
+    DEBUGINFO line=3196
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 88
@@ -3222,7 +3208,7 @@ script g12_s0_diglett   # EoS actor NPC_DIGUDA, layer 0
 end
 
 script g12_s0_dugtrio   # EoS actor NPC_DAGUTORIO, layer 0
-    DEBUGINFO line=3225
+    DEBUGINFO line=3211
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DUGTRIO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3244,7 +3230,7 @@ script g12_s0_dugtrio   # EoS actor NPC_DAGUTORIO, layer 0
 end
 
 script g12_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
-    DEBUGINFO line=3247
+    DEBUGINFO line=3233
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3266,7 +3252,7 @@ script g12_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
 end
 
 script g12_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
-    DEBUGINFO line=3269
+    DEBUGINFO line=3255
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 78
@@ -3283,7 +3269,7 @@ script g12_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
 end
 
 script g12_s0_croagunk   # EoS actor NPC_GUREGGURU, layer 0
-    DEBUGINFO line=3286
+    DEBUGINFO line=3272
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 84
@@ -3296,7 +3282,7 @@ script g12_s0_croagunk   # EoS actor NPC_GUREGGURU, layer 0
 end
 
 script g12_s0_dusknoir   # EoS actor NPC_YONOWAARU, layer 0
-    DEBUGINFO line=3299
+    DEBUGINFO line=3285
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DUSKNOIR id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3333,7 +3319,7 @@ end
 # ------------------------------------------------------------------------
 
 script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3336
+    DEBUGINFO line=3322
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -3428,7 +3414,7 @@ script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g13_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=3431
+    DEBUGINFO line=3417
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3450,7 +3436,7 @@ script g13_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g13_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=3453
+    DEBUGINFO line=3439
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3469,7 +3455,7 @@ script g13_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g13_s0_dusknoir   # EoS actor NPC_YONOWAARU, layer 0
-    DEBUGINFO line=3472
+    DEBUGINFO line=3458
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 88
@@ -3481,7 +3467,7 @@ script g13_s0_dusknoir   # EoS actor NPC_YONOWAARU, layer 0
 end
 
 script g13_s1_wigglytuff   # EoS actor NPC_PUKURIN, layer 1
-    DEBUGINFO line=3484
+    DEBUGINFO line=3470
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 84
@@ -3491,7 +3477,7 @@ script g13_s1_wigglytuff   # EoS actor NPC_PUKURIN, layer 1
 end
 
 script g13_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
-    DEBUGINFO line=3494
+    DEBUGINFO line=3480
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -3507,7 +3493,7 @@ script g13_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
 end
 
 script g13_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
-    DEBUGINFO line=3510
+    DEBUGINFO line=3496
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 78
@@ -3522,7 +3508,7 @@ script g13_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
 end
 
 script g13_s1_chimecho   # EoS actor NPC_CHIRIIN, layer 1
-    DEBUGINFO line=3525
+    DEBUGINFO line=3511
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -3539,7 +3525,7 @@ script g13_s1_chimecho   # EoS actor NPC_CHIRIIN, layer 1
 end
 
 script g13_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
-    DEBUGINFO line=3542
+    DEBUGINFO line=3528
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 76
@@ -3554,7 +3540,7 @@ script g13_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
 end
 
 script g13_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
-    DEBUGINFO line=3557
+    DEBUGINFO line=3543
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 70
@@ -3571,7 +3557,7 @@ script g13_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
 end
 
 script g13_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
-    DEBUGINFO line=3574
+    DEBUGINFO line=3560
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 80
@@ -3585,7 +3571,7 @@ script g13_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
 end
 
 script g13_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
-    DEBUGINFO line=3588
+    DEBUGINFO line=3574
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -3602,7 +3588,7 @@ script g13_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
 end
 
 script g13_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
-    DEBUGINFO line=3605
+    DEBUGINFO line=3591
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 74
@@ -3616,7 +3602,7 @@ script g13_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
 end
 
 script g13_s2_chatot   # EoS actor NPC_PERAPPU, layer 2
-    DEBUGINFO line=3619
+    DEBUGINFO line=3605
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3656,7 +3642,7 @@ end
 # ------------------------------------------------------------------------
 
 script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3659
+    DEBUGINFO line=3645
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -3678,7 +3664,7 @@ script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g14_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=3681
+    DEBUGINFO line=3667
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3686,7 +3672,7 @@ script g14_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g14_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=3689
+    DEBUGINFO line=3675
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
@@ -3702,7 +3688,7 @@ end
 # ------------------------------------------------------------------------
 
 script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3705
+    DEBUGINFO line=3691
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -3776,7 +3762,7 @@ script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g15_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=3779
+    DEBUGINFO line=3765
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3807,7 +3793,7 @@ script g15_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g15_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=3810
+    DEBUGINFO line=3796
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3827,7 +3813,7 @@ script g15_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g15_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
-    DEBUGINFO line=3830
+    DEBUGINFO line=3816
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -3840,7 +3826,7 @@ script g15_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
 end
 
 script g15_s0_dusknoir   # EoS actor NPC_YONOWAARU, layer 0
-    DEBUGINFO line=3843
+    DEBUGINFO line=3829
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -3853,6 +3839,34 @@ actors g15_s0_lives
     actor kind=34 facing=NORTH x=60.5 y=34 script=g15_s0_partner   # EoS ATTENDANT1
     actor kind=SKY_LIVES_CHATOT facing=SOUTHWEST x=57 y=27.5 script=g15_s0_chatot   # EoS NPC_PERAPPU
     actor kind=SKY_LIVES_DUSKNOIR facing=NORTHEAST x=54 y=30 script=g15_s0_dusknoir   # EoS NPC_YONOWAARU
+end
+
+# ------------------------------------------------------------------------
+# group 16: the world map at group 11's end (EoS's top screen)
+# ------------------------------------------------------------------------
+
+script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   # EoS's top screen at group 11's end: the world map (tools/event_editor/world_map_tail.py)
+    DEBUGINFO line=3849
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    SELECT_MAP SKY_WORLD_MAP_2
+    SKY_CAMERA_SET x=87 y=16   # EoS worldmap_SetCamera(21);
+    SET_PLACE_MODE 4
+    FADE_IN wait=TRUE frames=30
+    WAIT 30
+    FADE_OUT wait=TRUE frames=30   # EoS worldmap_ChangeLevel(3);: the clouds part (a fade between the panels)
+    SKY_CHANGE_GROUND map=SKY_WORLD_MAP_3   # S01P01A's level-3 panel
+    SKY_CAMERA_SET x=87 y=16   # EoS worldmap_SetCamera(21);
+    FADE_IN wait=TRUE frames=30
+    # eos: WaitSubScreen(); (the top screen)
+    FANFARE_PLAY 205   # EoS me_Play(6)
+    MSG_INSTANT text="{CENTER_ALIGN}The clouds parted over the Northern Desert!"   # EoS message_Mail
+    WAIT_FANFARE1 205
+    TEXTBOX_CLEAR
+    # eos: screen2_FadeOut(1, 15); (the top screen)
+    # eos: back2_SetMode(0); (the top screen)
+    FADE_OUT wait=TRUE frames=15   # EoS screen2_FadeOut(1, 15): the world map goes
+    RET
 end
 
 stations
@@ -3872,6 +3886,7 @@ stations
     g13_s0_station
     g14_s0_station
     g15_s0_station
+    g16_s0_station
 end
 
 sectors g0
@@ -3946,6 +3961,10 @@ sectors g15
     sector actors=g15_s0_lives station=15
 end
 
+sectors g16
+    sector station=16
+end
+
 groups
     g0
     g1
@@ -3963,4 +3982,5 @@ groups
     g13
     g14
     g15
+    g16
 end

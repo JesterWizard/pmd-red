@@ -2005,5 +2005,19 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "ED1411Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_WORLD_MAP_2] = {
+        /* s01p01a: the world map, EoS's level 2 (Fogbound Lake's clouds gone) */
+        .bplFileName = "EW0002A",
+        .bpcFileName = "EW0002Ac",
+        .bmaFileName = "EW0002Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_WORLD_MAP_3] = {
+        /* s01p01a: the world map, EoS's level 3 (Northern Desert's clouds gone) */
+        .bplFileName = "EW0003A",
+        .bpcFileName = "EW0003Ac",
+        .bmaFileName = "EW0003Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

@@ -17,6 +17,11 @@ touches below, then checks the names:
   * Dusknoir's emotes without their WAIT_EFFECT (as chapter 11's);
   * an actor's WaitAnimation after an EoS animation Red has none of as a
     comment too (as chapter 12's);
+  * m13a0302 (Chatot's map, EoS's world map level 2) selects the level-2
+    panel itself rather than swapping to it after the fade-in;
+  * m13a0701's top-screen world map ("The clouds parted over the Northern
+    Desert!") as group 16 on the world map's level-2 panel
+    (world_map_tail.py);
   * EoS's calls with no GBA counterpart as comments.
 """
 import re
@@ -25,6 +30,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools/event_editor"))
+import world_map_tail  # noqa: E402
 OUT = ROOT / "events/sky/scenes/sky_d07p02_scenes.scene"
 NO_COUNTERPART = ("screen_FadeChange", "back_SetBackEffect", "back_SetWeather", "back2_SetEffect",
                   "bgm_ChangeVolume", "SetEffect<performer", "WaitEffect<performer", "MovePositionOffset<performer",
@@ -61,6 +68,9 @@ def main():
     s = s.replace("# group 0 is a placeholder. Hand-tune it; `TODO eos` marks what was not translated.",
                   "# group 0 is a placeholder (the event scripts, src/data/ground/sky/sky_ch13_events.h, select\n"
                   "# every map). Made by tools/event_editor/ch13/station.py.")
+    s = re.sub(r"    SELECT_MAP SKY_WORLD_MAP_CH13(   # [^\n]*)\n(.*?)    SKY_CHANGE_GROUND map=SKY_WORLD_MAP_2   # EoS (worldmap_SetLevel\(2\);)[^\n]*\n",
+               r"    SELECT_MAP SKY_WORLD_MAP_2   # EoS \3: S01P01A's level-2 panel\n\2", s, count=1, flags=re.S)
+    s = world_map_tail.split(s, group=11, new_group=16, select_map="SKY_WORLD_MAP_2")
     s = s.replace("    SELECT_MAP SKY_GUILD_B2F\n    JUMP_SCRIPT COMMON_ENTER", "    SELECT_MAP SKY_GUILD_B2F_CH13\n    JUMP_SCRIPT COMMON_ENTER", 1)
     lines = s.split("\n")
     for i, ln in enumerate(lines):

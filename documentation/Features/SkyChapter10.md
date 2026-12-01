@@ -114,7 +114,9 @@ python3 tools/event_editor/ch10/camps.py EOS.nds
 
 ## Differences from EoS
 
-- m10a1213's world map (the clouds lift from Fogbound Lake) is drawn on black.
+- m10a1213's world map (the clouds lift from Fogbound Lake: EoS's level 1 to
+  2, gs189 group 29, [SkyChapter13.md](SkyChapter13.md), "The world map's
+  levels") fades between the two panels where EoS's clouds dissolve.
 - The Treasure Bag reward and the Special Episode's unlock are left out.
 - Two of Steam Cave's steam objects are left out (above).
 

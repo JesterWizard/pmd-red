@@ -168,6 +168,9 @@ RENDER_SHA1 = {
     "MAP_SKY_CROSSROADS_CH13": "da304da2ab7aa2612d5dd7cbc57ab576a87dec26",  # MAP_SKY_CROSSROADS's files, gs192 script
     "MAP_SKY_WORLD_MAP_CH13": "6c4591e801207dd8aad810c6e2534d531ba78044",  # MAP_SKY_WORLD_MAP's files, gs192 script
     "MAP_SKY_GUILD_B2F_CH13": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs192 script
+    "MAP_SKY_WORLD_MAP_2": "e833440befc62b2b1a0612d53dbf134a834b7397",  # EoS S01P01A's level-2 panel (--crop-chunks 21 0 21 14)
+    "MAP_SKY_WORLD_MAP_3": "90135c39fc17aae88ea45dc4e3d4d212186ae98f",  # EoS S01P01A's level-3 panel (--crop-chunks 0 14 21 14)
+    "MAP_SKY_WORLD_MAP_CH10": "6c4591e801207dd8aad810c6e2534d531ba78044",  # MAP_SKY_WORLD_MAP's files, gs189 script
 }
 
 STREAM_MAX_TILES = 4096  # GROUND_STREAM_MAX_SOURCE_TILES (sky build), 12-bit ids

@@ -16,7 +16,7 @@ NORTHERN_DESERT = 15
 @check("ch13gate", "At (14, 1) the gate's way into the guild plays EVENT_M13_03 (the meeting m13a0301, Chatot's "
                    "map m13a0302, the teams m13a0303) to the free roam on B1F at (14, 2)")
 def ch13_guild(t):
-    r = yield from maps_in_order(t, [("m13a0301", "MAP_SKY_GUILD_B1F_CH13"), ("m13a0302", "MAP_SKY_WORLD_MAP_CH13"),
+    r = yield from maps_in_order(t, [("m13a0301", "MAP_SKY_GUILD_B1F_CH13"), ("m13a0302", "MAP_SKY_WORLD_MAP_2"),
                                      ("m13a0303", "MAP_SKY_GUILD_B1F_CH13")],
                                  lambda f: t.events.get("ch13_b1f") == f.n)
     sc, where = t.run.data["ch13_b1f"]
@@ -36,11 +36,13 @@ def ch13_desert(t):
     return f"{r}; into Northern Desert at {sc}"
 
 
-@check("ch13end", "Northern Desert cleared plays EVENT_M13_07 in EoS's order (the desert's end, the report, dinner, "
-                  "the night) to the morning at (14, 5); out of the crew room EVENT_M13_09 (the plan, the vision, "
+@check("ch13end", "Northern Desert cleared plays EVENT_M13_07 in EoS's order (the desert's end, the world map's "
+                  "clouds parting, the report, dinner, the night) to the morning at (14, 5); out of the crew room EVENT_M13_09 (the plan, the vision, "
                   "the hero's idea) to the demo's end at (14, 6)")
 def ch13_end(t):
     r = yield from maps_in_order(t, [("m13a0701", "MAP_SKY_QUICKSAND_CAVE_WAY_IN"),
+                                     ("m13a0701's world map", "MAP_SKY_WORLD_MAP_2"),
+                                     ("the clouds part", "MAP_SKY_WORLD_MAP_3"),
                                      ("m13a0801", "MAP_SKY_GUILD_B1F_CH13"),
                                      ("c00a0601", "MAP_SKY_GUILD_MESS_HALL"),
                                      ("c00a0301", "MAP_SKY_GUILD_CREW_ROOM_NIGHT"),

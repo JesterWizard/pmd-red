@@ -5870,50 +5870,11 @@ script g27_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 1
     FADE2_IN wait=TRUE frames=0   # the text layer back after the text on black
     WAIT 60
-    # eos: worldmap_SetMode(3); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
-    # eos: worldmap_SetLevel(1); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
-    # eos: back2_SetMode(3); (the top screen)
-    # eos: WaitSubScreen(); (the top screen)
-    # eos: worldmap_ChangeLevel(2); (the world map's next level: the demo has no world map screen there)
-    SKY_CAMERA_SET x=264 y=136   # EoS worldmap_SetCamera(15);
-    # eos: WaitSubScreen(); (the top screen)
-    FANFARE_PLAY 205   # EoS me_Play(6)
-    MSG_INSTANT text="{CENTER_ALIGN}The clouds lifted from Fogbound Lake\n{CENTER_ALIGN}and its surrounding areas!"   # EoS message_Mail
-    WAIT_FANFARE1 205
-    TEXTBOX_CLEAR
-    # eos: screen2_FadeOut(1, 15); (the top screen)
-    # eos: back2_SetMode(0); (the top screen)
-    # eos: switch ( message_Menu(MENU_DUNGEON_TEAM_RETURNS_FROM_MAP) ) (EoS's team set-up before a dungeon: Red's own runs)
-    # eos: $SCENARIO_BALANCE_FLAG = 3; (EoS's dungeon-balance stage: nothing on the GBA)
-    # eos: $SPECIAL_EPISODE_OPEN[1] = 1; (special episodes: nothing on the GBA)
-    SCENARIO_CALC SCENARIO_MAIN 12 0   # EoS scenario numbers
-    WAIT 60
-    FANFARE_PLAY 207   # EoS me_Play(7)
-    MSG_NPC who=-1 text="{CENTER_ALIGN}The Exploration Team Federation\n{CENTER_ALIGN}has sent a message..."   # EoS message_Explanation
-    TEXTBOX_CLEAR
-    FANFARE_PLAY 200   # EoS me_Play(1)
-    # eos: the Treasure Bag grows and the Special Episode "Igglybuff the Prodigy" is
-    # unlocked (LEVEL_P17P01A): neither is in the demo (Red's bag keeps its size)
-    FADE_OUT wait=TRUE frames=30
-    WAIT 60
-    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Would you like to save your adventure?"
-    CHOICE label=0 text="Save"
-    CHOICE label=2 text="Don't save"
-  LABEL 0
-    TEXTBOX_CLEAR
-    SKY_SAVE_GAME   # EoS CORO_HANYOU_SAVE_FUNC
-    COND_EQUAL 0 1
-    MSG_INSTANT text="{CENTER_ALIGN}Your adventure has been saved."
-    JUMP_LABEL 2
-  LABEL 1
-    MSG_INSTANT text="{CENTER_ALIGN}The data could not be saved."
-  LABEL 2
-    TEXTBOX_CLEAR
     RET
 end
 
 script g27_s0_uxie   # EoS actor NPC_YUKUSHII, layer 0
-    DEBUGINFO line=5916
+    DEBUGINFO line=5877
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=UXIE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5921,7 +5882,7 @@ script g27_s0_uxie   # EoS actor NPC_YUKUSHII, layer 0
 end
 
 script g27_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
-    DEBUGINFO line=5924
+    DEBUGINFO line=5885
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=WIGGLYTUFF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5935,7 +5896,7 @@ script g27_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
 end
 
 script g27_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=5938
+    DEBUGINFO line=5899
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5947,7 +5908,7 @@ script g27_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g27_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=5950
+    DEBUGINFO line=5911
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -5959,7 +5920,7 @@ script g27_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g27_s0_corphish   # EoS actor NPC_HEIGANI, layer 0
-    DEBUGINFO line=5962
+    DEBUGINFO line=5923
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 72
@@ -5971,7 +5932,7 @@ script g27_s0_corphish   # EoS actor NPC_HEIGANI, layer 0
 end
 
 script g27_s0_sunflora   # EoS actor NPC_KIMAWARI, layer 0
-    DEBUGINFO line=5974
+    DEBUGINFO line=5935
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 78
@@ -5985,7 +5946,7 @@ script g27_s0_sunflora   # EoS actor NPC_KIMAWARI, layer 0
 end
 
 script g27_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
-    DEBUGINFO line=5988
+    DEBUGINFO line=5949
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6005,7 +5966,7 @@ script g27_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
 end
 
 script g27_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
-    DEBUGINFO line=6008
+    DEBUGINFO line=5969
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 74
@@ -6018,7 +5979,7 @@ script g27_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
 end
 
 script g27_s0_diglett   # EoS actor NPC_DIGUDA, layer 0
-    DEBUGINFO line=6021
+    DEBUGINFO line=5982
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 76
@@ -6031,7 +5992,7 @@ script g27_s0_diglett   # EoS actor NPC_DIGUDA, layer 0
 end
 
 script g27_s0_dugtrio   # EoS actor NPC_DAGUTORIO, layer 0
-    DEBUGINFO line=6034
+    DEBUGINFO line=5995
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 82
@@ -6042,7 +6003,7 @@ script g27_s0_dugtrio   # EoS actor NPC_DAGUTORIO, layer 0
 end
 
 script g27_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
-    DEBUGINFO line=6045
+    DEBUGINFO line=6006
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 84
@@ -6053,7 +6014,7 @@ script g27_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
 end
 
 script g27_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
-    DEBUGINFO line=6056
+    DEBUGINFO line=6017
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 80
@@ -6064,7 +6025,7 @@ script g27_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
 end
 
 script g27_s0_croagunk   # EoS actor NPC_GUREGGURU, layer 0
-    DEBUGINFO line=6067
+    DEBUGINFO line=6028
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 86
@@ -6094,7 +6055,7 @@ end
 # ------------------------------------------------------------------------
 
 script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6097
+    DEBUGINFO line=6058
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -6170,7 +6131,7 @@ script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g28_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=6173
+    DEBUGINFO line=6134
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6184,7 +6145,7 @@ script g28_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g28_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=6187
+    DEBUGINFO line=6148
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6213,7 +6174,7 @@ script g28_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g28_s0_groudon   # EoS actor NPC_GURAADON, layer 0
-    DEBUGINFO line=6216
+    DEBUGINFO line=6177
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=GROUDON id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6239,6 +6200,60 @@ actors g28_s0_lives
     actor kind=0 facing=NORTH x=43 y=28.5 script=g28_s0_player   # EoS PLAYER
     actor kind=34 facing=NORTH x=38 y=28.5 script=g28_s0_partner   # EoS ATTENDANT1
     actor kind=SKY_LIVES_GROUDON facing=SOUTH x=40.5 y=20.5 script=g28_s0_groudon   # EoS NPC_GURAADON
+end
+
+# ------------------------------------------------------------------------
+# group 29: the world map at group 27's end (EoS's top screen)
+# ------------------------------------------------------------------------
+
+script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   # EoS's top screen at group 27's end: the world map (tools/event_editor/world_map_tail.py)
+    DEBUGINFO line=6210
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    SELECT_MAP SKY_WORLD_MAP_CH10
+    SKY_CAMERA_SET x=264 y=136   # EoS worldmap_SetCamera(15);
+    SET_PLACE_MODE 4
+    FADE_IN wait=TRUE frames=30
+    WAIT 30
+    FADE_OUT wait=TRUE frames=30   # EoS worldmap_ChangeLevel(2);: the clouds part (a fade between the panels)
+    SKY_CHANGE_GROUND map=SKY_WORLD_MAP_2   # S01P01A's level-2 panel
+    SKY_CAMERA_SET x=264 y=136   # EoS worldmap_SetCamera(15);
+    FADE_IN wait=TRUE frames=30
+    # eos: WaitSubScreen(); (the top screen)
+    FANFARE_PLAY 205   # EoS me_Play(6)
+    MSG_INSTANT text="{CENTER_ALIGN}The clouds lifted from Fogbound Lake\n{CENTER_ALIGN}and its surrounding areas!"   # EoS message_Mail
+    WAIT_FANFARE1 205
+    TEXTBOX_CLEAR
+    # eos: screen2_FadeOut(1, 15); (the top screen)
+    # eos: back2_SetMode(0); (the top screen)
+    FADE_OUT wait=TRUE frames=15   # EoS screen2_FadeOut(1, 15): the world map goes
+    # eos: switch ( message_Menu(MENU_DUNGEON_TEAM_RETURNS_FROM_MAP) ) (EoS's team set-up before a dungeon: Red's own runs)
+    # eos: $SCENARIO_BALANCE_FLAG = 3; (EoS's dungeon-balance stage: nothing on the GBA)
+    # eos: $SPECIAL_EPISODE_OPEN[1] = 1; (special episodes: nothing on the GBA)
+    SCENARIO_CALC SCENARIO_MAIN 12 0   # EoS scenario numbers
+    WAIT 60
+    FANFARE_PLAY 207   # EoS me_Play(7)
+    MSG_NPC who=-1 text="{CENTER_ALIGN}The Exploration Team Federation\n{CENTER_ALIGN}has sent a message..."   # EoS message_Explanation
+    TEXTBOX_CLEAR
+    FANFARE_PLAY 200   # EoS me_Play(1)
+    # eos: the Treasure Bag grows and the Special Episode "Igglybuff the Prodigy" is
+    # unlocked (LEVEL_P17P01A): neither is in the demo (Red's bag keeps its size)
+    FADE_OUT wait=TRUE frames=30
+    WAIT 60
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Would you like to save your adventure?"
+    CHOICE label=0 text="Save"
+    CHOICE label=2 text="Don't save"
+  LABEL 0
+    TEXTBOX_CLEAR
+    SKY_SAVE_GAME   # EoS CORO_HANYOU_SAVE_FUNC
+    COND_EQUAL 0 1
+    MSG_INSTANT text="{CENTER_ALIGN}Your adventure has been saved."
+    JUMP_LABEL 2
+  LABEL 1
+    MSG_INSTANT text="{CENTER_ALIGN}The data could not be saved."
+  LABEL 2
+    TEXTBOX_CLEAR
+    RET
 end
 
 stations
@@ -6271,6 +6286,7 @@ stations
     g26_s0_station
     g27_s0_station
     g28_s0_station
+    g29_s0_station
 end
 
 sectors g0
@@ -6410,6 +6426,10 @@ sectors g28
     sector actors=g28_s0_lives station=28
 end
 
+sectors g29
+    sector station=29
+end
+
 groups
     g0
     g1
@@ -6440,4 +6460,5 @@ groups
     g26
     g27
     g28
+    g29
 end

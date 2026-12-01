@@ -937,6 +937,8 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_AMP_CLEARING] = &gGroundScript_gs191,
     [MAP_SKY_NORTHERN_DESERT] = &gGroundScript_gs192,
     [MAP_SKY_QUICKSAND_CAVE_WAY_IN] = &gGroundScript_gs192,
+    [MAP_SKY_WORLD_MAP_2] = &gGroundScript_gs192,
+    [MAP_SKY_WORLD_MAP_3] = &gGroundScript_gs192,
     [MAP_SKY_GUILD_B2F_CH8] = &gGroundScript_gs187,
     [MAP_SKY_GUILD_MESS_HALL_CH8] = &gGroundScript_gs187,
     [MAP_SKY_GUILD_CREW_ROOM_CH8] = &gGroundScript_gs187,
@@ -974,5 +976,6 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_CROSSROADS_CH13] = &gGroundScript_gs192,
     [MAP_SKY_WORLD_MAP_CH13] = &gGroundScript_gs192,
     [MAP_SKY_GUILD_B2F_CH13] = &gGroundScript_gs192,
+    [MAP_SKY_WORLD_MAP_CH10] = &gGroundScript_gs189,
 #endif
 };

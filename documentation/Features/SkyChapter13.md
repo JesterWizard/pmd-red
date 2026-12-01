@@ -60,6 +60,7 @@ townsfolk's um13 talks are in the free roam).
   Dusknoir's emotes without their `WAIT_EFFECT`; EoS's calls with no GBA
   counterpart as comments. The world map's Northern Desert mark is EoS's
   MAP_MARKER_PLACEMENTS 21 (`WORLD_MAP_MARKS` in eos_import.py).
+- **World map**: levels 2 and 3 (below, "The world map's levels").
 - **Card**: `tools/make_sky_chapter_cards.py`, EoS's chapter 11 card over
   V03P12A (168, 128); `CHAPTER_TITLE_COUNT` is 11 in the sky build.
 - **Cutaway**: `GROVYLE_PICTURE` (25), Grovyle's picture at the meeting (EoS
@@ -93,13 +94,41 @@ python3 tools/event_editor/ch13/free_roam_splice.py EOS.nds
 - The gate's way into the guild (EoS G01P01A um1301) runs
   `SKY_CH13_GUILD_EVENT` at (14, 1).
 
+## The world map's levels
+
+EoS's world map has eight levels, each with fewer clouds: S01P01A's eight
+21x14-chunk panels, row by row. `MAP_SKY_WORLD_MAP` is level 1 (chapter 5);
+`MAP_SKY_WORLD_MAP_2` (`--crop-chunks 21 0 21 14`: Fogbound Lake uncovered)
+and `MAP_SKY_WORLD_MAP_3` (`--crop-chunks 0 14 21 14`: Northern Desert) are
+levels 2 and 3 (`WORLD_MAP_LEVELS` in eos_import.py: `worldmap_SetLevel`
+picks the panel, `worldmap_ChangeLevel` fades to the next one: the clouds
+part). Chatot's map at the meeting (m13a0302) is level 2, as EoS's.
+
+EoS shows a scene's top-screen world map over the scene: m13a0701's "The
+clouds parted over the Northern Desert!" (level 2 to 3) and chapter 10's
+m10a1213 "The clouds lifted from Fogbound Lake...!" (level 1 to 2) are groups
+of their own on the world map (`tools/event_editor/world_map_tail.py`: gs192
+group 16, gs189 group 29), played after the scene.
+
 ## Differences from EoS
 
-- EoS's compulsory save on the night after Northern Desert (its
-  `$COMPULSORY_SAVE_POINT` 11) is not kept: the crew room's bed saves.
-- c00a0101 at (14, 4) is the address's usual sector, not EoS's sector 2.
-- Chatot's map stays on the world map's first panel (EoS's
-  `worldmap_ChangeLevel(3)` is a comment).
+- EoS's clouds dissolve; the GBA fades between the two panels.
+
+Checked and the same as EoS (not differences): no save is forced on the
+night after Northern Desert (EVENT_M13_07's `$COMPULSORY_SAVE_POINT` 11
+branch is never reached: no EoS script sets 11); the address at (14, 4) is
+c00a0101's sector 2, whose only difference is its end (no fade, no free
+roam: m13a0502 follows), as the GBA's.
+
+## Crystal Cave and Crystal Crossing
+
+EoS's chapters 12 and 13 only mention them: at the meeting Chatot sends
+Bidoof, Dugtrio and Sunflora to Crystal Cave (m13a0301), Bidoof reports on
+it (m13a0801), and Sunflora's talk in Treasure Town and at the crossroads
+(um1301, (14, 2)-(14, 5)) says Dugtrio went off alone. Those lines are in.
+The dungeons open later (EoS EVENT_M15_10_12, `dungeon_mode(24)`,
+`dungeon_mode(25)`: EoS's chapter 13, after the demo), as do the townsfolk's
+other Crystal lines (scenarios (15, 4) on).
 
 ## Debug boots
 
