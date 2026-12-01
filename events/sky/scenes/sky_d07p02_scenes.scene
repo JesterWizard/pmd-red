@@ -6137,8 +6137,21 @@ script g33_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   # EoS's top sc
     # eos: back2_SetMode(0); (the top screen)
     FADE_OUT wait=TRUE frames=15   # EoS screen2_FadeOut(1, 15): the world map goes
     # eos: switch ( message_Menu(MENU_DUNGEON_TEAM_RETURNS_FROM_MAP) ) (EoS's team set-up before a dungeon: Red's own runs)
-    # eos: $SCENARIO_MAIN_BIT_FLAG[8] = 1; $COMPULSORY_SAVE_POINT = 12; the save
-    # (CORO_HANYOU_SAVE_FUNC): chapter 11's end, the demo's end asks to save
+    SET_ARRAYVAL SKY_SCENARIO_MAIN_BIT_FLAG 8 1   # EoS $SCENARIO_MAIN_BIT_FLAG[8] = 1;
+    # eos: $COMPULSORY_SAVE_POINT = 12; (EoS's bed save point: nothing on the GBA)
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Would you like to save your adventure?"
+    CHOICE label=0 text="Save"
+    CHOICE label=2 text="Don't save"
+  LABEL 0
+    TEXTBOX_CLEAR
+    SKY_SAVE_GAME   # EoS CORO_HANYOU_SAVE_FUNC
+    COND_EQUAL 0 1
+    MSG_INSTANT text="{CENTER_ALIGN}Your adventure has been saved."
+    JUMP_LABEL 2
+  LABEL 1
+    MSG_INSTANT text="{CENTER_ALIGN}The data could not be saved."
+  LABEL 2
+    TEXTBOX_CLEAR
     RET
 end
 

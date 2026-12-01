@@ -1108,8 +1108,9 @@ def ch11lake(run):
     """Quicksand Pit cleared at (15, 2) (DEBUG_BOOT_EVENT=SKY_CH11_START
     DEBUG_BOOT_SCENARIO=15,3): EVENT_M14_06 (m14a0601: Mesprit, (15, 3)) into
     Underground Lake; the fight (as `_walk_run`); EVENT_M14_08_09 up to its save
-    (m14a0801 .. m14a0804, the world map): the demo's end. Posts "ch11_lake",
-    "ch11_lake_left", "ch11_demo_end"."""
+    (m14a0801 .. m14a0804, the world map); reset and Continue: chapter 12's card,
+    the vision, the plan, (15, 4) to the free roam on B2F. Posts "ch11_lake",
+    "ch11_lake_left", "ch11_saved", "ch11_continued", "ch12_b2f"."""
     d = D(run)
     game = run.game
     yield from d.mash_until(lambda f: game.in_dungeon(f) and game.dungeon_location(f)[1] >= 1
@@ -1117,9 +1118,100 @@ def ch11lake(run):
     d.post("ch11_lake", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from _walk_run(d, "ch11lake_")
     d.post("ch11_lake_left")
-    yield from d.mash_until(lambda f: "demo ends here" in (f.text or ""))
-    d.post("ch11_demo_end", game.scenario(d.f))
+    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING and "adventure has been saved" in (f.text or ""))
+    d.post("ch11_saved", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(120)
+    yield from d.reset_and_continue("ch11_continued", lambda f: game.map_name(f) == "MAP_SKY_GUILD_B2F_CH12")
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_GUILD_B2F_CH3" and game.ground_free(f))
+    d.post("ch12_b2f", (game.scenario(d.f), game.map_name(d.f)))
     yield from d.idle(60)
+
+def ch12cave(run):
+    """(15, 4) at the crossroads (DEBUG_BOOT_EVENT=SKY_CH12_START
+    DEBUG_BOOT_SCENARIO=15,4): east, "Crystal Cave" (the list's first entry):
+    EVENT_M15_01 (m15a0101, (16, 1)) into Crystal Cave. Posts "ch12_cave_dungeon"."""
+    d = D(run)
+    game = run.game
+    not_free = lambda f: not game.ground_free(f)  # noqa: E731
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_walk(d, "RIGHT", 400, not_free)
+    yield from ch3_story(d, lambda f: game.in_dungeon(f), free_frames=None, limit=30000)
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
+    d.post("ch12_cave_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(120)
+
+
+# the crystal room's crystals (EoS D16P31A; gs193 group 33): where to stand below each
+CRYSTAL_SPOTS = [(28.5, 31.5), (37.5, 21.5), (46.5, 31.5)]
+
+
+def _touch_crystal(d, c):
+    """Below crystal c (0-2), facing up: A, then on until free roam again."""
+    game = d.run.game
+    x, y = CRYSTAL_SPOTS[c]
+    yield from ch3_goto(d, None, 36)
+    yield from ch3_goto(d, x, None)
+    yield from ch3_goto(d, None, y)
+    yield from d.hold("UP", 8)
+    yield from d.press("A", 4, 30)
+    yield from ch3_story(d, lambda f: game.in_dungeon(f), free_frames=45)
+
+
+def ch12crystals(run):
+    """The crystal room at (16, 2) (DEBUG_BOOT_EVENT=SKY_CH12_START
+    DEBUG_BOOT_SCENARIO=16,2: EoS's colours green, orange, red): the partner's
+    talk (m15a0501, the hint), then the crystals touched to blue (4, 2 and 5
+    touches): EVENT_M15_06 (m15a0601, m15a0602, m15b0603) into Crystal
+    Crossing. Posts "ch12_room", "ch12_hint", "ch12_touch", "ch12_crossing_dungeon"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CRYSTAL_CAVE_DEPTHS" and game.ground_free(f))
+    yield from ch3_settle(d)
+    d.post("ch12_room", (game.scenario(d.f), game.map_name(d.f), game.hero_tile(d.f),
+                         len({tuple(p) for row in d.f.fb[::8, ::8] for p in row})))
+    # the partner, behind: a few steps up (the partner follows), then face down, A
+    yield from d.hold("UP", 40)
+    yield from d.idle(30)
+    yield from d.hold("DOWN", 2)
+    yield from d.press("A", 4, 30)
+    f = yield from d.mash_until(lambda f: "three crystals" in (f.text or "") or d.n > 8000)
+    d.post("ch12_hint", f.text)
+    yield from ch3_settle(d)
+    for c, n in ((0, 4), (1, 2), (2, 5)):
+        for _ in range(n):
+            yield from _touch_crystal(d, c)
+            d.post("ch12_touch", (c, game.map_name(d.f)))
+            if game.in_dungeon(d.f):
+                break
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
+    d.post("ch12_crossing_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(120)
+
+
+def ch12lake(run):
+    """Crystal Crossing cleared (DEBUG_BOOT_EVENT=SKY_CH12_START
+    DEBUG_BOOT_SCENARIO=16,3): EVENT_M15_09 (m15b0901 .. m15b0909: to Crystal
+    Lake, Azelf, Grovyle) into Crystal Lake; the fight (as `_walk_run`); EVENT_M15_10_12
+    (m15b1001, the world map) to its save; reset and Continue: the crew room
+    (m15b1101), B2F (m15b1201: (17, 0)), the demo's end. Posts "ch12_lake",
+    "ch12_lake_left", "ch12_saved", "ch12_continued", "ch12_demo_end"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.dungeon_location(f)[1] >= 1
+                            and game.input_waits(f) > 0)
+    d.post("ch12_lake", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from _walk_run(d, "ch12lake_")
+    d.post("ch12_lake_left")
+    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING and "adventure has been saved" in (f.text or ""))
+    d.post("ch12_saved", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(120)
+    yield from d.reset_and_continue("ch12_continued", lambda f: game.map_name(f) == "MAP_SKY_GUILD_CREW_ROOM_CH12")
+    yield from d.mash_until(lambda f: "demo ends here" in (f.text or ""))
+    d.post("ch12_demo_end", game.scenario(d.f))
+    yield from d.idle(60)
+
 
 def ch9peak(run):
     """Upper Steam Cave cleared at (11, 4) (DEBUG_BOOT_EVENT=SKY_STEAM_CAVE_PEAK_DEBUG_EVENT):

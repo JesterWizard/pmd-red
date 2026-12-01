@@ -42,6 +42,7 @@ CH9 = "src/data/ground/sky/sky_ch9_events.h"
 CH10 = "src/data/ground/sky/sky_ch10_events.h"
 CH10B = "src/data/ground/sky/sky_ch10b_events.h"
 CH11 = "src/data/ground/sky/sky_ch11_events.h"
+CH12 = "src/data/ground/sky/sky_ch12_events.h"
 SCENES = {
     "d01p01": "events/sky/scenes/sky_d01p01_scenes.scene",   # gs178, chapter 1
     "d01p02": "events/sky/scenes/sky_d01p02_scenes.scene",   # gs179, Beach Cave's pit
@@ -54,10 +55,11 @@ SCENES = {
     "d06p03": "events/sky/scenes/sky_d06p03_scenes.scene",   # gs190, chapter 10
     "d07p01": "events/sky/scenes/sky_d07p01_scenes.scene",   # gs191, chapter 10b
     "d07p02": "events/sky/scenes/sky_d07p02_scenes.scene",   # gs192, chapter 11
+    "d08p01": "events/sky/scenes/sky_d08p01_scenes.scene",   # gs193, chapter 12
 }
 STATION_FILE = {"gs178": "d01p01", "gs179": "d01p02", "gs180": "d02p01", "gs181": "d02p02",
                 "gs182": "d03p01", "gs184": "d04p01", "gs188": "d06p01", "gs189": "d06p02", "gs190": "d06p03",
-                "gs191": "d07p01", "gs192": "d07p02"}
+                "gs191": "d07p01", "gs192": "d07p02", "gs193": "d08p01"}
 # chapter 1's scene names (its scene file lists them in a header table)
 CH1_NAMES = {
     ("d01p01", 4): ("m01a0101", "Storm at sea"), ("d01p01", 5): ("m01a0103", "Washed ashore"),
@@ -164,6 +166,12 @@ LISTS = [
     (11, "The vision", CH11, "SKY_CH11_VISION", (14, 5), "d07p02", False),
     (11, "To Quicksand Cave", CH11, "SKY_QUICKSAND_CAVE_ENTER", (14, 6), "d07p02", False),
     (11, "Quicksand Pit: the way on", CH11, "SKY_QUICKSAND_WAY_ON", (15, 1), "d07p02", False),
+    (12, "The card: the plan", CH12, "SKY_CH12_MORNING", (15, 3), "d08p01", True),
+    (12, "To Crystal Cave", CH12, "SKY_CRYSTAL_CAVE_ENTER", (15, 4), "d08p01", False),
+    (12, "After the dungeons", CH12, "SKY_CH12_GETOUT", (16, 1), "d08p01", False),
+    (12, "The crystals' hint", CH12, "SKY_CRYSTAL_HINT", (16, 2), "d08p01", False),
+    (12, "The crystals all blue", CH12, "SKY_CRYSTALS_SOLVED", (16, 2), "d08p01", False),
+    (12, "The guild: Grovyle won", CH12, "SKY_CH12_AFTER_SAVE", (16, 2), "d08p01", False),
 ]
 # the dungeons, by their debug events: (chapter, name, script id, before which list)
 DUNGEONS = [

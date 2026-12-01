@@ -157,6 +157,7 @@ ACTORS = {
     "NPC_RAKURAI7": ("ELECTRIKE7", "SKY_LIVES_ELECTRIKE7"),
     "NPC_RAKURAI8": ("ELECTRIKE8", "SKY_LIVES_ELECTRIKE8"),
     "NPC_EMURITTO": ("MESPRIT", "SKY_LIVES_MESPRIT"),
+    "NPC_AGUNOMU": ("AZELF", "SKY_LIVES_AZELF"),
 }
 
 # EoS object (SSA object name) -> object kind
@@ -194,6 +195,18 @@ OBJECTS = {
     "d12p41a1": "SKY_OBJ_AMP_SPARKS",
     "d12p41a2": "SKY_OBJ_AMP_TIME_GEAR",
     "g01p01a2": "SKY_OBJ_LETTER",
+    "d16p31a2": "SKY_OBJ_CRYSTAL_BLUE",
+    "d16p31a3": "SKY_OBJ_CRYSTAL_PURPLE",
+    "d16p31a4": "SKY_OBJ_CRYSTAL_RED",
+    "d16p31a5": "SKY_OBJ_CRYSTAL_ORANGE",
+    "d16p31a6": "SKY_OBJ_CRYSTAL_YELLOW",
+    "d16p31a7": "SKY_OBJ_CRYSTAL_GREEN",
+    "d16p31a8": "SKY_OBJ_CRYSTAL_GLOW",
+    "d16p31a9": "SKY_OBJ_CRYSTAL_WAY",
+    "v15p01a1": "SKY_OBJ_CRYSTAL_VIEW_1",
+    "v15p01a2": "SKY_OBJ_CRYSTAL_VIEW_2",
+    "v15p01a3": "SKY_OBJ_CRYSTAL_VIEW_3",
+    "v15p01a4": "SKY_OBJ_CRYSTAL_VIEW_4",
 }
 
 # script actor -> the SSA actor standing in for it (m03d0312 places NPC_TEST001 for Kecleon)
@@ -255,15 +268,18 @@ WORLD_MAP_MARKS = {184: (211, 179),   # Treasure Town
                    # chapter 11's: Northern Desert (MAP_MARKER_PLACEMENTS 21, level 268, less 1)
                    21: (207, 107),
                    # Quicksand Cave (MAP_MARKER_PLACEMENTS 22, level 268, less 1)
-                   22: (179, 115)}
+                   22: (179, 115),
+                   # chapter 12's: Crystal Crossing, Crystal Lake (MAP_MARKER_PLACEMENTS 25, 26)
+                   25: (307, 91), 26: (291, 67)}
 # EoS's world map levels after the first (S01P01A's panels, row by row: SkyChapter11.md)
-WORLD_MAP_LEVELS = {2: "SKY_WORLD_MAP_2", 3: "SKY_WORLD_MAP_3", 4: "SKY_WORLD_MAP_4"}
+WORLD_MAP_LEVELS = {2: "SKY_WORLD_MAP_2", 3: "SKY_WORLD_MAP_3", 4: "SKY_WORLD_MAP_4", 5: "SKY_WORLD_MAP_5"}
 LEVELS.update({"S01P01A": "SKY_WORLD_MAP", "S02P01A": "SKY_THAT_SHAPE"})
 # chapter cards a chapter's own station plays (c00a0201's back_SetBanner2 by scenario)
 CARDS = {3: "The Scream", 4: "The Gatekeepers", 5: "The First Official Exploration", 6: "Team Skull",
          # EoS's M08 (our chapter 7) shows EoS's chapter 7 card: SKY_CHAPTER_CARD takes the card's own number
          8: "The Guild's Big Expedition", 9: "Groudon's Heart",
-         10: "The Mystery of Fogbound Lake", 11: "Dusknoir", 13: "Grovyle the Thief"}
+         10: "The Mystery of Fogbound Lake", 11: "Dusknoir", 13: "Grovyle the Thief",
+         14: "The Only Option"}
 # chapter 6 (SkyChapter6.md): its scenes are on gs185 (Red's Sinister Woods end slot),
 # the guild's maps (and chapter 1's Beach Cave pit, the sentry cross-section) under map
 # ids of their own
@@ -310,9 +326,19 @@ LEVELS.update({"D13P11A": "SKY_NORTHERN_DESERT", "D14P11A": "SKY_QUICKSAND_CAVE_
 LEVELS_CH11 = {"G01P03A": "SKY_GUILD_B1F_CH11", "T01P01A": "SKY_TREASURE_TOWN_SQUARE_CH11",
                "P01P01A": "SKY_CROSSROADS_CH11", "S01P01A": "SKY_WORLD_MAP_CH11",
                "G01P04A": "SKY_GUILD_B2F_CH11", "D04P11A": "SKY_WATERFALL_CH11"}
-LEVELS_CHAPTER = {10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11}
+# chapter 12 (SkyChapter12.md: m14a0901 on and EoS's M15 scripts; internally 14): its scenes are on
+# gs193 (Red's Lapis Cave entrance slot)
+LEVELS.update({"D16P11A": "SKY_CRYSTAL_CAVE", "D16P31A": "SKY_CRYSTAL_CAVE_DEPTHS",
+               "D17P11A": "SKY_CRYSTAL_CROSSING", "D17P31A": "SKY_CRYSTAL_LAKE_PATH",
+               "D17P32A": "SKY_CRYSTAL_LAKE_PATH_2", "D17P33A": "SKY_CRYSTAL_LAKE_PATH_3",
+               "D17P34A": "SKY_CRYSTAL_LAKE_PATH_4", "D17P45A": "SKY_CRYSTAL_LAKE",
+               "V15P01A": "SKY_CRYSTAL_CAVE_VIEW", "V15P02A": "SKY_CRYSTAL_LAKE_VIEW",
+               "V15P03A": "SKY_CRYSTAL_LAKE_VIEW_2"})
+LEVELS_CH12 = {"G01P04A": "SKY_GUILD_B2F_CH12", "G01P03A": "SKY_GUILD_B1F_CH12",
+               "G01P07A": "SKY_GUILD_CREW_ROOM_CH12", "D15P41A": "SKY_UNDERGROUND_LAKE_CH12"}
+LEVELS_CHAPTER = {10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11, 14: LEVELS_CH12}
 BLACK_MAPS = {10: "SKY_UPPER_STEAM_CAVE", 11: "SKY_GUILD_B2F_CH10", 12: "SKY_FAR_AMP_PLAINS",
-              13: "SKY_QUICKSAND_CAVE_WAY_IN"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
+              13: "SKY_QUICKSAND_CAVE_WAY_IN", 14: "SKY_CRYSTAL_LAKE_PATH"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
 LEVELS_CH6B = {"G01P03A": "SKY_GUILD_B1F_CH6B", "G01P04A": "SKY_GUILD_B2F_CH6B",
               "G01P07A": "SKY_GUILD_CREW_ROOM_CH6B", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH6B",
               "G01P06B": "SKY_GUILD_MESS_HALL_CH6B", "G01P05C": "SKY_GUILD_WIGGLYTUFF_NIGHT_CH6B"}
@@ -373,7 +399,9 @@ DUNGEON_OPEN = {3: "RESCUE_DUNGEON_THUNDERWAVE_CAVE",
                 16: "RESCUE_DUNGEON_MAGMA_CAVERN",
                 # chapter 10b: Amp Plains, Far Amp Plains (Red's Mt. Freeze, Mt. Freeze Peak),
                 # Amp Clearing (Red's Sky Tower)
-                17: "RESCUE_DUNGEON_MT_FREEZE", 18: "RESCUE_DUNGEON_MT_FREEZE", 19: "RESCUE_DUNGEON_SKY_TOWER"}
+                17: "RESCUE_DUNGEON_MT_FREEZE", 18: "RESCUE_DUNGEON_MT_FREEZE", 19: "RESCUE_DUNGEON_SKY_TOWER",
+                # chapter 12: Crystal Cave, Crystal Crossing (Red's Stormy Sea, Silver Trench)
+                24: "RESCUE_DUNGEON_STORMY_SEA", 25: "RESCUE_DUNGEON_SILVER_TRENCH"}
 # chapter 3: the event scripts (sky_ch3_events.h) enter Mt. Bristle (Red's Mt. Steel run)
 # and its peak (SCRIPT_DUNGEON_3), SkyChapter3.md "Mt. Bristle": the scene ends there
 DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3",
@@ -393,7 +421,9 @@ DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3",
                 # chapter 11 (SkyChapter11.md): Northern Desert on Red's Magma Cavern
                 20: "MAGMA_CAVERN",
                 # chapter 11's M14 part: Quicksand Cave, Quicksand Pit, Underground Lake (Mesprit)
-                21: "SKY_TOWER_SUMMIT", 22: "UPROAR_FOREST", 23: "HOWLING_FOREST"}
+                21: "SKY_TOWER_SUMMIT", 22: "UPROAR_FOREST", 23: "HOWLING_FOREST",
+                # chapter 12 (SkyChapter12.md): Crystal Cave, Crystal Crossing, Crystal Lake (Grovyle)
+                24: "STORMY_SEA", 25: "SILVER_TRENCH", 26: "PITFALL_VALLEY"}
 # EoS's guild boards -> Red's job board (Pelipper's, re-skinned), each straight
 # to its own list (B closes it, as EoS's): the usual jobs on the Job Bulletin
 # Board, the outlaws on the Outlaw Notice Board (src/textbox.c, src/pelipper_board.c)
@@ -507,6 +537,17 @@ OBJECT_ANIMS_KIND = {
     "SKY_OBJ_TIME_GEAR": {}, "SKY_OBJ_TIME_GEAR_GLOW": {},
     # chapter 8's rune stone: 18 its flash, 19 open (each once, held)
     "SKY_OBJ_RUNE_STONE": {18: 4, 19: 5},
+    # chapter 12's crystals (d16p31a2 .. a7): direction 0 white to its colour, 1 back to white;
+    # 17 appears (3: 0x1000, once, held: the colour), 18 fades (4: 0x1001), 9 / 10 at rest
+    # (the colour: 3; Red's default, 0x800, would loop the appearing)
+    **{f"SKY_OBJ_CRYSTAL_{c}": {9: 3, 10: 3, 17: 3, 18: 4}
+       for c in ("BLUE", "PURPLE", "RED", "ORANGE", "YELLOW", "GREEN")},
+    # their glow (d16p31a8): 17 once; 9 (before it) the same once
+    "SKY_OBJ_CRYSTAL_GLOW": {9: 3, 17: 3},
+    # the middle crystal (d16p31a9): 17, 18 once each; 3 the last (held)
+    "SKY_OBJ_CRYSTAL_WAY": {17: 3, 18: 4, 3: 4},
+    # m15a0602's sparkles: 17 once
+    **{f"SKY_OBJ_CRYSTAL_VIEW_{n}": {17: 3} for n in (1, 2, 3, 4)},
 }
 EFFECTS_NO_PICTURE = {"TWO_ARROWS_AT_SIDE_LEFT", "TWO_ARROWS_AT_SIDE_RIGHT"}
 # EoS effects drawn from EoS's own sprites (tools/make_sky_eos_effects.py)
@@ -534,7 +575,10 @@ COROS = {
 
 # EoS script variables -> Red's (include/constants/event_flag.h) or the sky
 # build's (include/sky_story.h)
-VARS = {"CARRY_GOLD": "GOLD", "BANK_GOLD": "BANK_GOLD", "SCENARIO_MAIN_BIT_FLAG": "SKY_SCENARIO_MAIN_BIT_FLAG"}
+VARS = {"CARRY_GOLD": "GOLD", "BANK_GOLD": "BANK_GOLD", "SCENARIO_MAIN_BIT_FLAG": "SKY_SCENARIO_MAIN_BIT_FLAG",
+        # chapter 12's crystals (include/sky_story.h: Red's EVENT_ORNAMENT_01 .. 03)
+        "CRYSTAL_COLOR_01": "SKY_CRYSTAL_COLOR_1", "CRYSTAL_COLOR_02": "SKY_CRYSTAL_COLOR_2",
+        "CRYSTAL_COLOR_03": "SKY_CRYSTAL_COLOR_3"}
 # EoS variables with nothing to do on the GBA: setting them does nothing
 VARS_DROPPED = {"PERFORMANCE_PROGRESS_LIST": "unlocks EoS menus", "COMPULSORY_SAVE_POINT": "EoS's bed save point",
                 # chapter 3
@@ -816,7 +860,7 @@ class Translator:
         self.chapter6b = self.chapter_n == 7
         self.chapter7 = self.chapter_n == 8
         self.chapter8 = self.chapter_n == 9
-        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)
+        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)
         self.chapter2 = self.name.startswith(("m02", "c00")) and not self.chapter3
         self.main_cg = None        # [CG, frames, rows, index]: a main-screen level shown as a CG
         self.banner = False        # back_SetBanner2's fade in / wait / fade out follow
@@ -853,10 +897,12 @@ class Translator:
 
     def lives_kind(self, name):
         nm = re.sub(r"^ACTOR_", "", str(name))
-        if nm == "PLAYER":
+        if nm in ("PLAYER", "PLAYER_HERO"):   # EoS ACTOR_PLAYER_HERO (m14a0903): the hero
             return "LIVES_KIND_PLAYER"
         if nm == "ATTENDANT1":
             return "LIVES_KIND_PARTNER"
+        if nm.startswith("PLAYER_"):   # EoS ACTOR_PLAYER_BIPPA (m15b1101): that guild member
+            nm = "NPC_" + nm[len("PLAYER_"):]
         return ACTORS.get(nm, (None, f"SKY_LIVES_{re.sub(r'^NPC_', '', nm)}"))[1]
 
     def who(self, name):
@@ -2097,7 +2143,12 @@ class Translator:
         rows.append(f"# eos: {s.src} (the face stays at its place on the GBA)")
 
     def c_message_SetFaceOnly(self, s, a, me, rows, nxt):
-        return self.c_message_SetFace(s, a, me, rows, nxt)
+        # the face without the name (a speaker not met yet: Azelf in m15b0904): the
+        # lines that follow are who=-1, under this face
+        r = self.c_message_SetFace(s, a, me, rows, nxt)
+        if self.speaker:
+            self.speaker = f"NPC_{self.speaker}+SKY_SPEAKER_FACE_ONLY"   # (the bare name is what gets NPC_ added)
+        return r
 
     def c_message_SetFaceEmpty(self, s, a, me, rows, nxt):
         self.speaker = self.who(a[0][1])
@@ -3682,6 +3733,54 @@ CHAPTER11_STATION = [
 ]
 
 
+CHAPTER12_FIRST_GROUP = 1
+CHAPTER12_STATION = [
+    # EVENT_M14_08_09 after its save (chapter 12's card in m14a0901; c00a0701 / c00a1701 are
+    # gs181's): the vision of Crystal Lake (m15b0904's sector 1), the plan, Mesprit's
+    # flashback (m14d0812), the teams ((15, 4))
+    ("G01P04A", "m14a0901", 0), ("D17P34A", "m15b0904", 1), ("G01P04A", "m14a0903", 0),
+    ("D15P41A", "m14d0812", 0), ("G01P04A", "m14a0905", 0),
+    # EVENT_M15_01 (the crossroads at (15, 4)): Crystal Cave's way ((16, 1)); _02: a faint;
+    # _03: again
+    ("D16P11A", "m15a0101", 0), ("G01P03A", "m15a0201", 0), ("D16P11A", "m15a0301", 0),
+    # EVENT_M15_04 (Crystal Cave cleared): the crystals ((16, 2)), the rune stone's flashback
+    # (m09d0652: gs188's), m14d0122 (gs192's), the vision (c00a0701 / c00a1701: gs181's)
+    ("D16P31A", "m15a0401", 0), ("D16P31A", "m15a0403", 0),
+    ("D16P31A", "m15a0405", 0), ("D16P31A", "m15d0452", 0), ("D16P31A", "m15d0453", 0),
+    # EVENT_M15_05 (the partner's hint); _06 (the crystals right): the way on, into Crystal Crossing
+    ("D16P31A", "m15a0501", 0), ("D16P31A", "m15a0601", 0), ("V15P01A", "m15a0602", 0),
+    ("D17P11A", "m15b0603", 0),
+    # EVENT_M15_07: a faint in Crystal Crossing; _08: the crossroads at (16, 2)
+    ("G01P03A", "m15b0701", 0), ("D17P11A", "m15b0801", 0),
+    # EVENT_M15_09 (Crystal Crossing cleared): to Crystal Lake, Azelf, into it
+    ("D17P31A", "m15b0901", 0), ("V15P02A", "m15b0902", 0), ("D17P32A", "m15b0903", 0),
+    ("D17P34A", "m15b0904", 0), ("D17P32A", "m15b0905", 0), ("D17P34A", "m15b0906", 0),
+    ("D17P33A", "m15b0907", 0), ("V15P03A", "m15b0908", 0), ("D17P45A", "m15b0909", 0),
+    # EVENT_M15_10_12: Grovyle (m15b1001, its save: chapter 12's end), the guild ((17, 0))
+    ("D17P45A", "m15b1001", 0), ("G01P07A", "m15b1101", 0), ("G01P04A", "m15b1201", 0),
+]
+
+
+def chapter12_station(rom, out: Path) -> int:
+    """All of chapter 12 as one draft of gs193's scene file (groups CHAPTER12_FIRST_GROUP.., in play order)."""
+    if rom is None:
+        raise SystemExit("--chapter12-station needs the EoS ROM")
+    sf = SceneFile("D08P01", rom, prefix="s_gs193_", debug_file="src/data/ground/sky/ground_data_d08p01_station.h",
+                   first_group=CHAPTER12_FIRST_GROUP, chapter=14)
+    load_items(rom, sf)
+    for level, name, sector in CHAPTER12_STATION:
+        sf.add(*rom.load(f"SCRIPT/{level}/{name}"), sector=sector)
+    out.write_text(sf.text(["Explorers of Sky chapter 12 (m14a0901 on, EoS's M15 scripts) on its station gs193",
+                            "(SkyChapter12.md), in play order. Draft: translated by tools/event_editor/eos_import.py",
+                            "--chapter12-station; group 0 is a placeholder. Hand-tune it; `TODO eos` marks what was",
+                            "not translated."]))
+    st = sf.stats()
+    print(f"{out}: {len(sf.groups)} groups, {st['translated']} commands translated, {st['todo']} TODO")
+    for n in sf.notes:
+        print(f"note: {n}", file=sys.stderr)
+    return 0
+
+
 def chapter11_station(rom, out: Path) -> int:
     """All of chapter 11 as one draft of gs192's scene file (groups CHAPTER11_FIRST_GROUP.., in play order)."""
     if rom is None:
@@ -3831,6 +3930,8 @@ def main(argv=None) -> int:
                     help="all of chapter 9 in play order as one draft of gs189's scene file (CHAPTER9_STATION)")
     ap.add_argument("--chapter10-station", metavar="FILE",
                     help="all of chapter 10 in play order as one draft of gs190's scene file (CHAPTER10_STATION)")
+    ap.add_argument("--chapter12-station", metavar="FILE",
+                    help="all of chapter 12 in play order as one draft of gs193's scene file (CHAPTER12_STATION)")
     ap.add_argument("--chapter11-station", metavar="FILE",
                     help="all of chapter 11 in play order as one draft of gs192's scene file (CHAPTER11_STATION)")
     ap.add_argument("--chapter10b-station", metavar="FILE",
@@ -3855,6 +3956,8 @@ def main(argv=None) -> int:
         return chapter9_station(rom, Path(args.chapter9_station))
     if args.chapter10_station:
         return chapter10_station(rom, Path(args.chapter10_station))
+    if args.chapter12_station:
+        return chapter12_station(rom, Path(args.chapter12_station))
     if args.chapter11_station:
         return chapter11_station(rom, Path(args.chapter11_station))
     if args.chapter10b_station:

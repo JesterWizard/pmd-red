@@ -130,6 +130,9 @@ struct SkyFloor {
 #include "data/sky_quicksand_cave_floors.h"
 #include "data/sky_quicksand_pit_floors.h"
 #include "data/sky_underground_lake_floors.h"
+#include "data/sky_crystal_cave_floors.h"
+#include "data/sky_crystal_crossing_floors.h"
+#include "data/sky_crystal_lake_floors.h"
 
 _Static_assert(sizeof(FloorProperties) == 0x1C, "FloorProperties is EoS's floor layout (0x00-0x1B)");
 
@@ -269,6 +272,27 @@ static const struct SkyDungeon sUndergroundLake = {
     MUS_SKY_BOSS_BATTLE, /* EoS: silence, then the cutscene's Boss Battle! */
 };
 
+/* Chapter 12 (documentation/Features/SkyChapter12.md): Crystal Cave on Red's
+ * Stormy Sea (EoS tileset 22 on B1F-B5F, 23 from B6F), Crystal Crossing on
+ * Silver Trench (24), Crystal Lake on Pitfall Valley: EoS's fixed floor 6
+ * (Grovyle) in Red's Skarmory room, as Underground Lake. */
+static const struct SkyDungeon sCrystalCave = {
+    sCrystalCaveFloors, sCrystalCaveFloorCount, SKY_CRYSTAL_CAVE_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_CRYSTAL_CAVE, /* EoS mappa music 17 on every floor */
+    SKY_CRYSTAL_CAVE_DEEP_TILESET, 6,
+};
+
+static const struct SkyDungeon sCrystalCrossing = {
+    sCrystalCrossingFloors, sCrystalCrossingFloorCount, SKY_CRYSTAL_CROSSING_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_CRYSTAL_CROSSING, /* EoS mappa music 18 on every floor */
+};
+
+static const struct SkyDungeon sCrystalLake = {
+    sCrystalLakeFloors, sCrystalLakeFloorCount, SKY_CRYSTAL_LAKE_TILESET,
+    FIXED_ROOM_MT_STEEL_SKARMORY, 0,
+    MUS_SKY_BOSS_BATTLE, /* EoS: silence, then the cutscene's Boss Battle! */
+};
+
 bool8 SkyStory_IsBeachCave(u8 dungeonId)
 {
     return dungeonId == DUNGEON_TINY_WOODS;
@@ -340,6 +364,17 @@ bool8 SkyStory_IsUndergroundLake(u8 dungeonId)
     return dungeonId == DUNGEON_HOWLING_FOREST;
 }
 
+bool8 SkyStory_IsChapter12Dungeon(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_STORMY_SEA || dungeonId == DUNGEON_SILVER_TRENCH
+        || dungeonId == DUNGEON_PITFALL_VALLEY;
+}
+
+bool8 SkyStory_IsCrystalLake(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_PITFALL_VALLEY;
+}
+
 /* EoS's own direction (its dungeon restrictions): Drenched Bluff, Craggy
  * Coast, Side Path and Rock Path go down like Beach Cave and Waterfall Cave;
  * Mt. Bristle, Apple Woods, Mt. Horn, Foggy Forest and Forest Path go up. */
@@ -358,7 +393,7 @@ s32 SkyStory_SpriteUnits(s32 species, s32 bodySize)
 
     if (species == MONSTER_DUSKNOIR)
         units = 3;   /* up to 36 tiles: his tail below his body */
-    else if (species == MONSTER_MESPRIT)
+    else if (species == MONSTER_MESPRIT || species == MONSTER_AZELF)
         units = 2;   /* up to 20 tiles */
     return units > bodySize ? units : bodySize;
 }
@@ -410,6 +445,12 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sQuicksandPit;
     if (dungeonId == DUNGEON_HOWLING_FOREST)
         return &sUndergroundLake;
+    if (dungeonId == DUNGEON_STORMY_SEA)
+        return &sCrystalCave;
+    if (dungeonId == DUNGEON_SILVER_TRENCH)
+        return &sCrystalCrossing;
+    if (dungeonId == DUNGEON_PITFALL_VALLEY)
+        return &sCrystalLake;
     return NULL;
 }
 

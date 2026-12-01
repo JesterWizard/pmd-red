@@ -171,9 +171,21 @@ ROMS = {
                      what="Quicksand Pit's rest stop (15, 2): the way on (m14a0501) into Quicksand Pit"),
     "ch11lake": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_START", "DEBUG_BOOT_SCENARIO=15,3",
                            f"DEBUG_BOOT_SEED={WATERFALL_SEED}", f"DEBUG_BOOT_LEVEL={GROUDON_LEVEL}"],
-                     driver=drivers.ch11lake, frames=90000,
+                     driver=drivers.ch11lake, frames=110000,
                      what="Quicksand Pit cleared (15, 2): EVENT_M14_06, the Mesprit fight, EVENT_M14_08 to its "
-                          "save: the demo's end (15, 3)"),
+                          "save; Continue: chapter 12's card to B2F (15, 4)"),
+    "ch12cave": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH12_START", "DEBUG_BOOT_SCENARIO=15,4"],
+                     driver=drivers.ch12cave, frames=30000,
+                     what="(15, 4): the crossroads' Crystal Cave: EVENT_M15_01 into the dungeon (16, 1)"),
+    "ch12crystals": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH12_START", "DEBUG_BOOT_SCENARIO=16,2"],
+                         driver=drivers.ch12crystals, frames=40000,
+                         what="the crystal room (16, 2): the hint, the crystals to blue: EVENT_M15_06 into "
+                              "Crystal Crossing"),
+    "ch12lake": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH12_START", "DEBUG_BOOT_SCENARIO=16,3",
+                           f"DEBUG_BOOT_SEED={WATERFALL_SEED}", f"DEBUG_BOOT_LEVEL={GROUDON_LEVEL}"],
+                     driver=drivers.ch12lake, frames=110000,
+                     what="Crystal Crossing cleared: EVENT_M15_09, the Grovyle fight, EVENT_M15_10_12 to its "
+                          "save, Continue: the guild (17, 0), the demo's end"),
     "ch9": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH9_START"], driver=drivers.ch9, frames=30000,
                  what="chapter 9 from (11, 0): the card, Steam Cave's way in, the way on, the guild at the lake, "
                       "into Steam Cave"),

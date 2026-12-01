@@ -303,7 +303,7 @@ def coroutines(eos: Eos, chapter: int) -> list:
 # EoS's chapters (their cards) -> its script sets. Two chapters end in the next
 # set: 6 in m08a01xx-05xx, 11 in m14a01xx-08xx (its card 12 is in m14a0901).
 CHAPTER_SCRIPTS = {"1": [1], "2": [2], "3": [3], "4": [4], "5": [5], "6": [6], "6b": [7],
-                   "7": [8], "8": [9], "9": [10], "10": [11], "10b": [12], "11": [13, 14]}
+                   "7": [8], "8": [9], "9": [10], "10": [11], "10b": [12], "11": [13, 14], "12": [14, 15]}
 
 
 def main(argv=None) -> int:

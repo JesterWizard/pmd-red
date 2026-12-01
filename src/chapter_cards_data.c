@@ -25,6 +25,8 @@ static const u8 sCard10Gfx[] = INCBIN_U8("graphics/custom/chapter_cards/chapter1
 static const u8 sCard10Pal[] = INCBIN_U8("graphics/custom/chapter_cards/chapter10.pal");
 static const u8 sCard11Gfx[] = INCBIN_U8("graphics/custom/chapter_cards/chapter11.at4px");
 static const u8 sCard11Pal[] = INCBIN_U8("graphics/custom/chapter_cards/chapter11.pal");
+static const u8 sCard12Gfx[] = INCBIN_U8("graphics/custom/chapter_cards/chapter12.at4px");
+static const u8 sCard12Pal[] = INCBIN_U8("graphics/custom/chapter_cards/chapter12.pal");
 
 const ChapterCardAssets gChapterCards[CHAPTER_TITLE_COUNT] = {
     { sCard1Gfx, sCard1Pal },
@@ -38,5 +40,6 @@ const ChapterCardAssets gChapterCards[CHAPTER_TITLE_COUNT] = {
     { sCard9Gfx, sCard9Pal },
     { sCard10Gfx, sCard10Pal },
     { sCard11Gfx, sCard11Pal },
+    { sCard12Gfx, sCard12Pal },
 };
 #endif

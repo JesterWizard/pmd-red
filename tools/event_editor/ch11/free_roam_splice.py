@@ -31,7 +31,7 @@ import cafe_spring as C  # noqa: E402
 
 OUT = ROOT / "events/sky/scenes/sky_d02p02_scenes.scene"
 A, B, CC = [(14, 1)], [(14, 2)], [(14, n) for n in range(3, 10)]
-D = [(15, n) for n in range(1, 10)]   # its M14 part: um14 sector 2
+D = [(15, n) for n in range(1, 4)]   # its M14 part: um14 sector 2 (chapter 12's from (15, 4))
 ALL = [(14, n) for n in range(1, 10)]
 # (group, level, [(um13 sector, scenarios)])
 APART = [(17, "P01P04A", [(1, ALL)]),

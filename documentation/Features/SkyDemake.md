@@ -37,7 +37,7 @@ is never committed). The choreography and text follow the EoS scene scripts
 ![Chapter 1 in the GBA engine](images/sky_demake.png)
 
 It is the default story of the modern build on this branch (`STORY=sky`).
-The game is a demo of EoS's chapters 1 to 11. The port's chapters are
+The game is a demo of EoS's chapters 1 to 12. The port's chapters are
 numbered as EoS's own (its chapter cards); where one EoS chapter spans two of
 its script sets, the second half is "b": 6b (EoS's M07 scripts, the end of
 chapter 6) and 10b (M12, the end of chapter 10). `chapter_status.py
@@ -66,8 +66,11 @@ Time Gear: [SkyChapter9.md](SkyChapter9.md)), and chapter 10, "Dusknoir"
 (EoS's M12 scripts: Amp Plains, Manectric, the beach:
 [SkyChapter10b.md](SkyChapter10b.md)), and chapter 11, "Grovyle the Thief"
 (EoS's M13 and M14 scripts: Northern Desert, Quicksand Cave, Quicksand Pit,
-Mesprit at the Underground Lake: [SkyChapter11.md](SkyChapter11.md)). At
-scenario (15, 3), after Mesprit, where EoS's chapter 11 saves, it asks whether to save, shows "The demo
+Mesprit at the Underground Lake: [SkyChapter11.md](SkyChapter11.md)), and
+chapter 12, "The Only Option" (the rest of M14 and EoS's M15 scripts: Crystal
+Cave and its crystals, Crystal Crossing, Azelf, Grovyle at Crystal Lake:
+[SkyChapter12.md](SkyChapter12.md)). At scenario (17, 0), after the guild
+brings the team home, where EoS's chapter 13 card would show, it asks whether to save, shows "The demo
 ends here. Look forward to updates!" and returns to the title screen.
 Continuing a finished save shows the same ending again; a save made earlier
 (chapter 1's end, chapter 2's good night, the morning after fainting in

@@ -178,7 +178,24 @@ RENDER_SHA1 = {
     "MAP_SKY_QUICKSAND_REST_STOP": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # EoS D15P21A: ED1521A is ED1021A, MAP_SKY_UPPER_STEAM_CAVE's files
     "MAP_SKY_QUICKSAND_REST_STOP_CH3": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # MAP_SKY_QUICKSAND_REST_STOP's files, gs181 script (the free roam)
     "MAP_SKY_WATERFALL_CH11": "cbb02831ed7544f33a342fd03c61c3ae5dc4b5fc",  # MAP_SKY_WATERFALL's files, gs192 script
-    "MAP_SKY_WORLD_MAP_CH9":"6c4591e801207dd8aad810c6e2534d531ba78044",  # MAP_SKY_WORLD_MAP's files, gs189 script
+    # chapter 12 (documentation/Features/SkyChapter12.md)
+    "MAP_SKY_CRYSTAL_CAVE": "5e59033d8ccb69adb30d22d22505df36d9d65b25",  # EoS D16P11A (ED1611A), pixel-identical to EoS (--compare)
+    "MAP_SKY_CRYSTAL_CAVE_DEPTHS": "ad1c61ed5b94b4ed713a9805f9733f868e23dcc7",  # EoS D16P31A (ED1631A), pixel-identical to EoS (--compare)
+    "MAP_SKY_CRYSTAL_CROSSING": "c872be258377277ad3ac650989f34561f1a67aa1",  # EoS D17P11A (ED1711A), pixel-identical to EoS (--compare)
+    "MAP_SKY_CRYSTAL_LAKE_PATH": "9591b0de5331aac0e30f8fd58dab4a9ee77df810",  # EoS D17P31A (ED1731A), pixel-identical to EoS (--compare)
+    "MAP_SKY_CRYSTAL_LAKE_PATH_2": "8ebe4d0c5d193d15cc473f49f23998d63894dcaf",  # EoS D17P32A (ED1732A), pixel-identical to EoS (--compare)
+    "MAP_SKY_CRYSTAL_LAKE_PATH_3": "7df64be9883d45d1429906cccd35fe33173ca768",  # EoS D17P33A (ED1733A), pixel-identical to EoS (--compare)
+    "MAP_SKY_CRYSTAL_LAKE_PATH_4": "21289ae55da19ebf9b143bae698ea1f064e3e607",  # EoS D17P34A (ED1734A), pixel-identical to EoS (--compare)
+    "MAP_SKY_CRYSTAL_LAKE": "da5627d189a2ee91d4aa5b5e4eca9a0546e3b49b",  # EoS D17P45A (ED1745A), pixel-identical to EoS (--compare)
+    "MAP_SKY_CRYSTAL_CAVE_VIEW": "24ca44fbe0f5bff51e5228e6e70440fd3112676c",  # EoS V15P01A (EV1501A), pixel-identical to EoS (--compare)
+    "MAP_SKY_CRYSTAL_LAKE_VIEW": "a37a56a8ad9695f773b6ecbb2d8698e88283d2a6",  # EoS V15P02A (EV1502A), pixel-identical to EoS (--compare)
+    "MAP_SKY_CRYSTAL_LAKE_VIEW_2": "a37a56a8ad9695f773b6ecbb2d8698e88283d2a6",  # EoS V15P03A: EV1503A is EV1502A, MAP_SKY_CRYSTAL_LAKE_VIEW's files
+    "MAP_SKY_WORLD_MAP_5": "bd5c3c003ef3e00a2f2c9cfa1679779afff843a1",  # EoS S01P01A's level-5 panel (--crop-chunks 0 28 21 14)
+    "MAP_SKY_GUILD_B2F_CH12": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs193 script
+    "MAP_SKY_GUILD_B1F_CH12": "1ad9c2bad3bf2edd2c14d505526de3c3c05f4329",  # MAP_SKY_GUILD_B1F's files, gs193 script
+    "MAP_SKY_GUILD_CREW_ROOM_CH12": "fc916132cd6ae20d776da4882b1184c4d45155d0",  # MAP_SKY_GUILD_CREW_ROOM's files, gs193 script
+    "MAP_SKY_UNDERGROUND_LAKE_CH12": "c0582dc7c39ee59aeee3cd5b76a126f70e185c09",  # MAP_SKY_UNDERGROUND_LAKE's files, gs193 script
+    "MAP_SKY_WORLD_MAP_CH9": "6c4591e801207dd8aad810c6e2534d531ba78044",  # MAP_SKY_WORLD_MAP's files, gs189 script
 }
 
 STREAM_MAX_TILES = 4096  # GROUND_STREAM_MAX_SOURCE_TILES (sky build), 12-bit ids

@@ -829,8 +829,16 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
 #else
     [DUNGEON_SKY_TOWER_SUMMIT] = { _("Sky Tower Summit"), _("Sky Tower Summit")},
 #endif
+#ifdef SKY_STORY
+    [DUNGEON_STORMY_SEA] = { _("Crystal Cave"), _("Crystal Cave")},   /* chapter 12 */
+#else
     [DUNGEON_STORMY_SEA] = { _("Stormy Sea"), _("Stormy Sea")},
+#endif
+#ifdef SKY_STORY
+    [DUNGEON_SILVER_TRENCH] = { _("Crystal Crossing"), _("Crystal Crossing")},   /* chapter 12 */
+#else
     [DUNGEON_SILVER_TRENCH] = { _("Silver Trench"), _("Silver Trench")},
+#endif
     [DUNGEON_METEOR_CAVE] = { _("Meteor Cave"), _("Meteor Cave")},
     [DUNGEON_MT_FREEZE_PEAK_2] = { _("Mt. Freeze Peak"), _("Mt. Freeze Peak")},
     [DUNGEON_WESTERN_CAVE] = { _("Western Cave"), _("Western Cave")},
@@ -838,7 +846,11 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_BOSS_4] = { _("Boss 4"), _("Boss 4")},
     [DUNGEON_WISH_CAVE] = { _("Wish Cave"), _("Wish Cave")},
     [DUNGEON_BURIED_RELIC] = { _("Buried Relic"), _("Buried Relic")},
+#ifdef SKY_STORY
+    [DUNGEON_PITFALL_VALLEY] = { _("Crystal Lake"), _("Crystal Lake")},   /* chapter 12 */
+#else
     [DUNGEON_PITFALL_VALLEY] = { _("Pitfall Valley"), _("Pitfall Valley")},
+#endif
     [DUNGEON_NORTHERN_RANGE] = { _("Northern Range"), _("Northern Range")},
     [DUNGEON_BOSS_9] = { _("Boss 9"), _("Boss 9")},
     [DUNGEON_DESERT_REGION] = { _("Desert Region"), _("Desert Region")},

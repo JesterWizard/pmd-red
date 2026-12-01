@@ -185,6 +185,17 @@ SE_MAP = {
     316: (0x1C05, "SE_NUM_EVENT_MAIN14_DIVE: a dive into the sand (EoS m14a0801 se_Play(7173))"),
     317: (0x1C06, "SE_NUM_EVENT_MAIN14_ELECTRIC_L: time stops, crackling, looped (EoS m14a0802 se_Play(7174), se_FadeOut)"),
     318: (0x1F03, "SE_NUM_EVENT_SUB01_ANA_03: a drop into a hole (EoS m14a0103 se_Play(7939))"),
+    # 319-328 (Red's empty song slots): chapter 12 (documentation/Features/SkyChapter12.md).
+    319: (0x1418, "SE_NUM_EVENT_CRISTAL: a crystal's light (EoS m15b0907 se_Play(5144))"),
+    320: (0x1C07, "SE_NUM_EVENT_MAIN15_SUISYOU: a crystal changes colour (EoS D16P31A enter01 se_Play(7175))"),
+    321: (0x1C08, "SE_NUM_EVENT_MAIN15_HANNOU: the crystals react (EoS m15a0601 se_Play(7176))"),
+    322: (0x1C09, "SE_NUM_EVENT_MAIN15_ELECTRIC_L: the crystals crackle, looped (EoS m15a0601 se_Play(7177))"),
+    323: (0x1C0A, "SE_NUM_EVENT_MAIN15_NENRIKI: Azelf's psychic power (EoS m15b0906 se_Play(7178))"),
+    324: (0x1C0B, "SE_NUM_EVENT_MAIN15_KAMAE: a fighting stance (EoS m15b0909 se_Play(7179))"),
+    325: (0x1C0D, "SE_NUM_EVENT_MAIN15_WARP: a warp (EoS m15a0602 se_Play(7181))"),
+    326: (0x1C0E, "SE_NUM_EVENT_MAIN15_SIREN_L: the siren, looped (EoS m15b0901 se_Play(7182))"),
+    327: (0x1C1D, "SE_NUM_EVENT_MAIN15_GAKON: a clunk (EoS m15a0601 se_Play(7197))"),
+    328: (0x1E0A, "SE_NUM_EVENT_MAIN25_THUNDER_01: thunder (EoS m15b1001 se_Play(7690))"),
     600: (0x101C, "SE_NUM_EFF_NIGHTMARE: effect animation #1 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     601: (0x0705, "SE_NUM_EFF_DIVE: effect animation #2 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     602: (0x0704, "SE_NUM_EFF_DIG: effect animation #3 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
@@ -518,7 +529,7 @@ SE_MAP = {
 # Music player (song table player fields) for the SEs put in slots that are
 # empty in Red (empty_song, player 0 = the BGM player): SE player 5, the one
 # Red's own ground-scene sounds (464, 466, 473, 482, ...) use.
-SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *range(314, 319)]}
+SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *range(314, 329)]}
 # Team Skull's apples repeat under the whole of m09a0701 (SCENE_SE_REPEAT) while
 # the scene's other SEs play: on player 5 the next one (525, an actor's motion)
 # took its place (on player 4, an actor's motion sound did), so it has player 7
@@ -526,7 +537,7 @@ SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *rang
 # own. m09a0701 stops it by its id (FANFARE_STOP2).
 SCENE_SE_PLAYERS[576] = 7
 # Scene SEs in those slots that loop as EoS's do (the script stops them: se_FadeOut / se_Stop)
-SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571, 572, 579, 591}
+SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571, 572, 579, 591, 322, 326}
 # Scene SEs EoS repeats whole until the scene stops it: their sequence has no
 # loop point of its own (EoS's _L name), so it loops from its first tick.
 SCENE_SE_REPEAT = {576}

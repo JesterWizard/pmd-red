@@ -130,15 +130,14 @@ static const struct ScriptCommand s_script_SKY_CH11_GETOUT[] = {
     SET_PLACE_MODE(1),
     JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 11),
     JUMP_LABEL(8),
-  LABEL(11),  /* EoS EVENT_M14_08_09, up to its save: chapter 11's end */
+  LABEL(11),  /* EoS EVENT_M14_08_09, up to its save (chapter 11's end; sky_ch12_events.h goes on) */
     SET_RESCUE_CONQUERED(RESCUE_DUNGEON_HOWLING_FOREST),
     EXECUTE_SUBSTATION(MAP_SKY_UNDERGROUND_LAKE, 27, 0),        /* m14a0801: Mesprit beaten */
     EXECUTE_SUBSTATION(MAP_SKY_UNDERGROUND_LAKE_VIEW, 28, 0),   /* m14a0802 */
     EXECUTE_SUBSTATION(MAP_SKY_UNDERGROUND_LAKE_VIEW_2, 29, 0), /* m14a0803 */
     EXECUTE_SUBSTATION(MAP_SKY_UNDERGROUND_LAKE, 30, 0),        /* m14a0804: out of the lake */
-    EXECUTE_SUBSTATION(MAP_SKY_WORLD_MAP_3, 33, 0),             /* m14a0804: the world map (the clouds lift) */
-    UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
-    JUMP_SCRIPT(SKY_DEMO_END_EVENT),                            /* EoS's compulsory save 12; its chapter 12 */
+    EXECUTE_SUBSTATION(MAP_SKY_WORLD_MAP_3, 33, 0),             /* m14a0804: the world map (the clouds lift), the save */
+    JUMP_SCRIPT(SKY_CH12_MORNING_EVENT),                        /* after EoS's compulsory save 12: its chapter 12 */
   LABEL(1),
     SET_PLACE_MODE(1),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),

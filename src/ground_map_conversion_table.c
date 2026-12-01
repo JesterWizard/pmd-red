@@ -2033,6 +2033,94 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Underground Lake"),
     },
+    [MAP_SKY_CRYSTAL_CAVE] = {
+        /* EoS D16P11A: Crystal Cave's way in (m15a0101); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CRYSTAL_CAVE,
+        .unk6 = -1,
+        .text = _("Crystal Cave"),
+    },
+    [MAP_SKY_CRYSTAL_CAVE_DEPTHS] = {
+        /* EoS D16P31A: the crystals' room (m15a0401); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CRYSTAL_CAVE_DEPTHS,
+        .unk6 = -1,
+        .text = _("Crystal Cave"),
+    },
+    [MAP_SKY_CRYSTAL_CROSSING] = {
+        /* EoS D17P11A: Crystal Crossing's way in (m15b0603); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CRYSTAL_CROSSING,
+        .unk6 = -1,
+        .text = _("Crystal Crossing"),
+    },
+    [MAP_SKY_CRYSTAL_LAKE_PATH] = {
+        /* EoS D17P31A: the way to Crystal Lake (m15b0901); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CRYSTAL_LAKE_PATH,
+        .unk6 = -1,
+        .text = _("Crystal Lake"),
+    },
+    [MAP_SKY_CRYSTAL_LAKE_PATH_2] = {
+        /* EoS D17P32A: the way to Crystal Lake (m15b0903); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CRYSTAL_LAKE_PATH_2,
+        .unk6 = -1,
+        .text = _("Crystal Lake"),
+    },
+    [MAP_SKY_CRYSTAL_LAKE_PATH_3] = {
+        /* EoS D17P33A: the way to Crystal Lake (m15b0907); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CRYSTAL_LAKE_PATH_3,
+        .unk6 = -1,
+        .text = _("Crystal Lake"),
+    },
+    [MAP_SKY_CRYSTAL_LAKE_PATH_4] = {
+        /* EoS D17P34A: the way to Crystal Lake (m15b0904); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CRYSTAL_LAKE_PATH_4,
+        .unk6 = -1,
+        .text = _("Crystal Lake"),
+    },
+    [MAP_SKY_CRYSTAL_LAKE] = {
+        /* EoS D17P45A: Crystal Lake (m15b0909) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CRYSTAL_LAKE,
+        .unk6 = -1,
+        .text = _("Crystal Lake"),
+    },
+    [MAP_SKY_CRYSTAL_CAVE_VIEW] = {
+        /* EoS V15P01A: Crystal Cave, a view (m15a0602); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CRYSTAL_CAVE_VIEW,
+        .unk6 = -1,
+        .text = _("Crystal Cave"),
+    },
+    [MAP_SKY_CRYSTAL_LAKE_VIEW] = {
+        /* EoS V15P02A: Crystal Lake, a view (m15b0902); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CRYSTAL_LAKE_VIEW,
+        .unk6 = -1,
+        .text = _("Crystal Lake"),
+    },
+    [MAP_SKY_WORLD_MAP_5] = {
+        /* EoS S01P01A: the world map, EoS's level 5 (Crystal Crossing's clouds gone); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WORLD_MAP_5,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
     [MAP_SKY_SPINDA_CAFE] = {
         /* EoS P01P04A: Spinda's Café; unk0 6: dual BG layers */
         .unk0 = 6,
@@ -2898,6 +2986,51 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .mapFileTableId = MAP_FILE_ID_SKY_WATERFALL,
         .unk6 = -1,
         .text = _("Waterfall Cave"),
+    },
+    [MAP_SKY_GUILD_B2F_CH12] = {
+        /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
+         * selects chapter 12's station (gs193) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_B1F_CH12] = {
+        /* MAP_SKY_GUILD_B1F's files; a map id of its own so that SELECT_MAP
+         * selects chapter 12's station (gs193) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B1F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_CREW_ROOM_CH12] = {
+        /* MAP_SKY_GUILD_CREW_ROOM's files; a map id of its own so that SELECT_MAP
+         * selects chapter 12's station (gs193) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_UNDERGROUND_LAKE_CH12] = {
+        /* MAP_SKY_UNDERGROUND_LAKE's files; a map id of its own so that SELECT_MAP
+         * selects chapter 12's station (gs193) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_UNDERGROUND_LAKE,
+        .unk6 = -1,
+        .text = _("Underground Lake"),
+    },
+    [MAP_SKY_CRYSTAL_LAKE_VIEW_2] = {
+        /* MAP_SKY_CRYSTAL_LAKE_VIEW's files; a map id of its own so that SELECT_MAP
+         * selects chapter 12's station (gs193) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CRYSTAL_LAKE_VIEW,
+        .unk6 = -1,
+        .text = _("Crystal Lake"),
     },
 #endif
 };

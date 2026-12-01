@@ -67,6 +67,18 @@ extern const SiroArchive gAxAmpgear;
 extern const RGB_Struct gAmpgearPal[];
 extern const SiroArchive gAxGuildletter;
 extern const RGB_Struct gGuildletterPal[];
+extern const SiroArchive gAxCrystalblue;
+extern const SiroArchive gAxCrystalpurple;
+extern const SiroArchive gAxCrystalred;
+extern const SiroArchive gAxCrystalorange;
+extern const SiroArchive gAxCrystalyellow;
+extern const SiroArchive gAxCrystalgreen;
+extern const SiroArchive gAxCrystalglow;
+extern const SiroArchive gAxCrystalway;
+extern const SiroArchive gAxCrystalview1;
+extern const SiroArchive gAxCrystalview2;
+extern const SiroArchive gAxCrystalview3;
+extern const SiroArchive gAxCrystalview4;
 #endif
 extern const SiroArchive gAxFlag00;
 extern const RGB_Struct gFlag01Pal[];

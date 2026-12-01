@@ -23,8 +23,6 @@ touches below, then checks the names:
     Desert!") as group 32 on the world map's level-2 panel, m14a0804's ("The
     clouds lifted over Quicksand Cave...!", level 3 to 4) and its save as
     group 33 (world_map_tail.py);
-  * m14a0804's save (EoS's compulsory save 12, chapter 11's end) is left
-    out: the demo's end right after it asks to save;
   * m14a0501's "Yes" sets (15, 2) the first time (EoS's else branch);
   * m14a0103's slides into the sand (Set/ResetFunctionAttribute,
     SlideHeight), m14a0501's moves of the rest stop's team (the free
@@ -79,15 +77,6 @@ def main():
     s = re.sub(r"    SELECT_MAP SKY_WORLD_MAP_CH11(   # [^\n]*)\n(.*?)    SKY_CHANGE_GROUND map=SKY_WORLD_MAP_2   # EoS (worldmap_SetLevel\(2\);)[^\n]*\n",
                r"    SELECT_MAP SKY_WORLD_MAP_2   # EoS \3: S01P01A's level-2 panel\n\2", s, count=1, flags=re.S)
     s = world_map_tail.split(s, group=11, new_group=32, select_map="SKY_WORLD_MAP_2")
-    # m14a0804: its save is the demo's end's (chapter 11 ends here)
-    a = s.index("script g30_s0_station ")
-    b = s.index("\nend\n", a)
-    st = s[a:b]
-    i = st.index("    SET_ARRAYVAL SKY_SCENARIO_MAIN_BIT_FLAG 8 1")
-    j = st.rindex("    RET")
-    st = (st[:i] + "    # eos: $SCENARIO_MAIN_BIT_FLAG[8] = 1; $COMPULSORY_SAVE_POINT = 12; the save\n"
-          "    # (CORO_HANYOU_SAVE_FUNC): chapter 11's end, the demo's end asks to save\n" + st[j:])
-    s = s[:a] + st + s[b:]
     s = world_map_tail.split(s, group=30, new_group=33, select_map="SKY_WORLD_MAP_3", to_end=True)
     for call in ("ResetFunctionAttribute", "SetFunctionAttribute", "SlideHeight", "supervision_SpecialActing"):
         s = re.sub(rf"    # TODO eos: ({call}\([^\n]*)", r"    # eos: \1 (no GBA counterpart)", s)

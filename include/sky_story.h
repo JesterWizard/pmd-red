@@ -64,6 +64,18 @@
 #define SKY_OBJ_AMP_SPARKS       101 /* EoS GROUND/d12p41a1.wan: Amp Clearing: the sparks around the Time Gear (m12a0801) */
 #define SKY_OBJ_AMP_TIME_GEAR    102 /* EoS GROUND/d12p41a2.wan: Amp Clearing: the Time Gear (m12a0801) */
 #define SKY_OBJ_LETTER           103 /* EoS GROUND/g01p01a2.wan: the guild's gate: a letter (m12a0102) */
+#define SKY_OBJ_CRYSTAL_BLUE     104 /* EoS GROUND/d16p31a2.wan: Crystal Cave: a crystal, blue */
+#define SKY_OBJ_CRYSTAL_PURPLE   105 /* EoS GROUND/d16p31a3.wan: Crystal Cave: a crystal, purple */
+#define SKY_OBJ_CRYSTAL_RED      106 /* EoS GROUND/d16p31a4.wan: Crystal Cave: a crystal, red */
+#define SKY_OBJ_CRYSTAL_ORANGE   107 /* EoS GROUND/d16p31a5.wan: Crystal Cave: a crystal, orange */
+#define SKY_OBJ_CRYSTAL_YELLOW   108 /* EoS GROUND/d16p31a6.wan: Crystal Cave: a crystal, yellow */
+#define SKY_OBJ_CRYSTAL_GREEN    109 /* EoS GROUND/d16p31a7.wan: Crystal Cave: a crystal, green */
+#define SKY_OBJ_CRYSTAL_GLOW     110 /* EoS GROUND/d16p31a8.wan: Crystal Cave: a crystal's glow as it changes */
+#define SKY_OBJ_CRYSTAL_WAY      111 /* EoS GROUND/d16p31a9.wan: Crystal Cave: the middle crystal (m15a0601) */
+#define SKY_OBJ_CRYSTAL_VIEW_1   112 /* EoS GROUND/v15p01a1.wan: Crystal Cave, a view: m15a0602 */
+#define SKY_OBJ_CRYSTAL_VIEW_2   113 /* EoS GROUND/v15p01a2.wan: Crystal Cave, a view: m15a0602 */
+#define SKY_OBJ_CRYSTAL_VIEW_3   114 /* EoS GROUND/v15p01a3.wan: Crystal Cave, a view: m15a0602 */
+#define SKY_OBJ_CRYSTAL_VIEW_4   115 /* EoS GROUND/v15p01a4.wan: Crystal Cave, a view: m15a0602 */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -174,7 +186,9 @@
 #define SKY_LIVES_ELECTRIKE8      233 /* NPC_RAKURAI8 */
 /* Chapter 11's M14 part (documentation/Features/SkyChapter11.md): Mesprit */
 #define SKY_LIVES_MESPRIT         234 /* NPC_EMURITTO */
-#define SKY_LIVES_KIND_COUNT 88
+/* Chapter 12 (documentation/Features/SkyChapter12.md): Azelf */
+#define SKY_LIVES_AZELF           235 /* NPC_AGUNOMU */
+#define SKY_LIVES_KIND_COUNT 89
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -219,6 +233,11 @@ bool8 SkyStory_IsChapter11Dungeon(u8 dungeonId);
 /* and its M14 part's: Sky Tower Summit plays Quicksand Cave, Uproar Forest
  * Quicksand Pit, Howling Forest Underground Lake (Mesprit; EoS 21-23). */
 bool8 SkyStory_IsUndergroundLake(u8 dungeonId);
+/* Chapter 12's (documentation/Features/SkyChapter12.md): Stormy Sea plays
+ * Crystal Cave, Silver Trench Crystal Crossing, Pitfall Valley Crystal Lake
+ * (Grovyle; EoS 24-26). */
+bool8 SkyStory_IsChapter12Dungeon(u8 dungeonId);
+bool8 SkyStory_IsCrystalLake(u8 dungeonId);
 bool8 SkyStory_GoesUp(u8 dungeonId);
 /* The sprite slots (16 OBJ tiles each) a species' sprite takes: its body size,
  * or more for an EoS sprite converted uncropped whose poses outgrow it
@@ -293,6 +312,14 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 #define SKY_QUICKSAND_CAVE_TILESET 0x2C
 #define SKY_QUICKSAND_PIT_TILESET 0x34
 #define SKY_UNDERGROUND_LAKE_TILESET 0x45
+/* Chapter 12's (documentation/Features/SkyChapter12.md): Crystal Cave draws EoS
+ * tileset 22 (B1F-B5F) on Red id 0x2F and 23 (B6F-B11F) on 0x32, Crystal
+ * Crossing 24 on 0x31 (water: gDungeonWaterType's sky entry); Crystal Lake EoS's
+ * fixed-floor background 5 (tileset 175) on the pre-drawn id 0x47. */
+#define SKY_CRYSTAL_CAVE_TILESET 0x2F
+#define SKY_CRYSTAL_CAVE_DEEP_TILESET 0x32
+#define SKY_CRYSTAL_CROSSING_TILESET 0x31
+#define SKY_CRYSTAL_LAKE_TILESET 0x47
 void SkyStory_LoadDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, u16 (*cel)[9], u8 *cex);
 void SkyStory_LoadGroundDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, void *tiles, void *cel, u8 *cex);
 bool8 SkyStory_IsSkyTilesetFile(const struct OpenedFile *file);
@@ -370,6 +397,8 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_NORTHERN_DESERT             971 /* EoS BGM_NORTHERN_DESERT (chapter 11) */
 #define MUS_SKY_QUICKSAND_CAVE              972 /* EoS BGM_QUICKSAND_CAVE (chapter 11) */
 #define MUS_SKY_QUICKSAND_PIT               973 /* EoS BGM_QUICKSAND_PIT (chapter 11) */
+#define MUS_SKY_CRYSTAL_CAVE                974 /* EoS BGM_CRYSTAL_CAVE (chapter 12) */
+#define MUS_SKY_CRYSTAL_CROSSING            975 /* EoS BGM_CRYSTAL_CROSSING (chapter 12) */
 #define MUS_SKY_RAIN1                       84 /* EoS BGM_RAIN1 (bgm0106): the rain at the base camp (m10a0904) */
 #define MUS_SKY_OCEAN3                      85 /* EoS BGM_OCEAN3 (bgm0182): the sea at night (m12a0102) */
 #define MUS_SKY_STATIC_NOISE                86 /* EoS BGM_STATIC_NOISE (bgm0112): Amp Clearing's storm (m12a1001) */
@@ -491,6 +520,17 @@ extern u8 gSkyBossExp;
 #define SE_SKY_QUICKSAND_DIVE                 316 /* SE_NUM_EVENT_MAIN14_DIVE (0x1C05) */
 #define SE_SKY_TIME_CRACKLE                   317 /* SE_NUM_EVENT_MAIN14_ELECTRIC_L (0x1C06) */
 #define SE_SKY_HOLE_DROP                      318 /* SE_NUM_EVENT_SUB01_ANA_03 (0x1F03) */
+/* chapter 12 (documentation/Features/SkyChapter12.md): Red's empty slots 319-328 */
+#define SE_SKY_CRYSTAL                        319 /* SE_NUM_EVENT_CRISTAL (0x1418) */
+#define SE_SKY_CRYSTAL_CHANGE                 320 /* SE_NUM_EVENT_MAIN15_SUISYOU (0x1C07) */
+#define SE_SKY_CRYSTAL_REACT                  321 /* SE_NUM_EVENT_MAIN15_HANNOU (0x1C08) */
+#define SE_SKY_CRYSTAL_CRACKLE                322 /* SE_NUM_EVENT_MAIN15_ELECTRIC_L (0x1C09): loops */
+#define SE_SKY_PSYCHIC                        323 /* SE_NUM_EVENT_MAIN15_NENRIKI (0x1C0A) */
+#define SE_SKY_STANCE                         324 /* SE_NUM_EVENT_MAIN15_KAMAE (0x1C0B) */
+#define SE_SKY_WARP                           325 /* SE_NUM_EVENT_MAIN15_WARP (0x1C0D) */
+#define SE_SKY_SIREN                          326 /* SE_NUM_EVENT_MAIN15_SIREN_L (0x1C0E): loops */
+#define SE_SKY_CLUNK                          327 /* SE_NUM_EVENT_MAIN15_GAKON (0x1C1D) */
+#define SE_SKY_THUNDER                        328 /* SE_NUM_EVENT_MAIN25_THUNDER_01 (0x1E0A) */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
@@ -967,7 +1007,8 @@ void GroundMap_SkyBackEffect(s32 effect);
  *   SKY_NORTHERN_DESERT_ENTER_EVENT: the crossroads' Northern Desert
  *     (EVENT_M13_04 / _06);
  *   SKY_CH11_GETOUT_EVENT: after Northern Desert (EVENT_M13_05A / _07) and
- *     M14's three dungeons (EVENT_M14_02A .. _08_09: the demo's end at (15, 3));
+ *     M14's three dungeons (EVENT_M14_02A .. _08_09, up to its save at
+ *     (15, 3): SKY_CH12_MORNING_EVENT goes on);
  *   SKY_CH11_VISION_EVENT: leaving the crew room at (14, 5) (EVENT_M13_09),
  *     then B2F's free roam at (14, 6);
  *   SKY_CH11_START: make DEBUG_BOOT_EVENT=... ((14, 0); DEBUG_BOOT_SCENARIO
@@ -983,6 +1024,45 @@ void GroundMap_SkyBackEffect(s32 effect);
  * rest stop's way on (EVENT_M14_05) */
 #define SKY_QUICKSAND_CAVE_ENTER_EVENT   EVENT_M01E04B_L006
 #define SKY_QUICKSAND_WAY_ON_EVENT       EVENT_M01E04B_L007
+
+/* Chapter 12 (EoS's m14a0901 on and its M15 scripts, its chapter 12, "The Only
+ * Option": documentation/Features/SkyChapter12.md) runs in Red's post-ending
+ * slots EVENT_M02E01A_L001 .. _L003 and EVENT_M02E02A .. D_L001 (Red's
+ * scenarios (18, x) on: never reached in the sky build, whose demo ends at
+ * (17, 0)), src/data/ground/sky/sky_ch12_events.h:
+ *   SKY_CH12_MORNING_EVENT: EVENT_M14_08_09 after its save ((15, 3), bit 8):
+ *     the card, the vision of Crystal Lake, the plan, (15, 4);
+ *   SKY_CRYSTAL_CAVE_ENTER_EVENT: the crossroads' Crystal Cave (EVENT_M15_01
+ *     at (15, 4), _03 at (16, 1), _08 from (16, 2): Crystal Crossing);
+ *   SKY_CH12_GETOUT_EVENT: after Crystal Cave (EVENT_M15_02 / _04), Crystal
+ *     Crossing (_07 / _09) and Crystal Lake (_10_12, up to its save);
+ *   SKY_CRYSTALS_SOLVED_EVENT: the crystals all blue (EVENT_M15_06);
+ *   SKY_CRYSTAL_HINT_EVENT: the partner's talk in the crystal room (EVENT_M15_05);
+ *   SKY_CH12_AFTER_SAVE_EVENT: EVENT_M15_10_12 after its save: the crew room,
+ *     B2F ((17, 0)), the demo's end (EoS's chapter 13 card next);
+ *   SKY_CH12_START: make DEBUG_BOOT_EVENT=... ((15, 3) after the save). */
+#define SKY_CH12_MORNING_EVENT           EVENT_M02E01A_L001
+#define SKY_CRYSTAL_CAVE_ENTER_EVENT     EVENT_M02E01A_L002
+#define SKY_CH12_GETOUT_EVENT            EVENT_M02E01A_L003
+#define SKY_CRYSTALS_SOLVED_EVENT        EVENT_M02E02A_L001
+#define SKY_CH12_AFTER_SAVE_EVENT        EVENT_M02E02B_L001
+#define SKY_CH12_START                   EVENT_M02E02C_L001
+#define SKY_CRYSTAL_HINT_EVENT           EVENT_M02E02D_L001
+/* EoS's $CRYSTAL_COLOR_01 .. 03 (Crystal Cave's three crystals: 0 red, 1 green,
+ * 2 purple, 3 orange, 4 yellow, 5 blue): Red's EVENT_ORNAMENT_01 .. 03, which the
+ * sky build has no use for (no save-layout change). */
+#define SKY_CRYSTAL_COLOR_1              EVENT_ORNAMENT_01
+#define SKY_CRYSTAL_COLOR_2              EVENT_ORNAMENT_02
+#define SKY_CRYSTAL_COLOR_3              EVENT_ORNAMENT_03
+/* Chapter 11: bit 8 (EoS's) at (15, 3): m14a0804's compulsory save was made;
+ * Continue goes on with chapter 12's card (SKY_CH12_MORNING_EVENT). Chapter 12:
+ * bit 8 at (16, x): m15b1001's save; Continue goes on with SKY_CH12_AFTER_SAVE_EVENT. */
+#define SKY_CH11_FLAG_SAVED              8
+#define SKY_CH12_FLAG_SAVED              8
+
+/* A speaker id plus this (MSG_NPC who=X+SKY_SPEAKER_FACE_ONLY): X's face, the
+ * speech bubble for its name (EoS message_SetFaceOnly; src/textbox.c). */
+#define SKY_SPEAKER_FACE_ONLY 0x1000
 
 /* src/pelipper_board.c: a day passed; the boards roll new jobs when next opened. */
 void SkyBoards_NewDay(void);
@@ -1096,6 +1176,11 @@ bool8 SkyStory_TrySetUndergroundLakeCutscene(void);
 void SkyStory_UndergroundLakeSetup(void);
 void SkyStory_UndergroundLakePreFightDialogue(void);
 void SkyStory_HandleUndergroundLakeBossFaint(u8 monsterBehavior);
+/* Crystal Lake (src/dungeon_cutscene_crystal_lake.c): the same for Grovyle. */
+bool8 SkyStory_TrySetCrystalLakeCutscene(void);
+void SkyStory_CrystalLakeSetup(void);
+void SkyStory_CrystalLakePreFightDialogue(void);
+void SkyStory_HandleCrystalLakeBossFaint(u8 monsterBehavior);
 #endif
 
 #endif /* GUARD_SKY_STORY_H */

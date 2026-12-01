@@ -2407,7 +2407,7 @@ bool8 IsStairDirectionUp(u8 dungeon)
     if (SkyStory_IsBeachCave(dungeon) || SkyStory_IsWaterfallCave(dungeon) || SkyStory_IsDrenchedBluff(dungeon)
         || SkyStory_IsChapter7Dungeon(dungeon) || SkyStory_IsChapter8Dungeon(dungeon)
         || SkyStory_IsChapter9Dungeon(dungeon) || SkyStory_IsChapter10bDungeon(dungeon)
-        || SkyStory_IsChapter11Dungeon(dungeon))
+        || SkyStory_IsChapter11Dungeon(dungeon) || SkyStory_IsChapter12Dungeon(dungeon))
         return SkyStory_GoesUp(dungeon);
     if (SkyStory_IsAppleWoods(dungeon) || SkyStory_IsMtBristle(dungeon))
         return TRUE;

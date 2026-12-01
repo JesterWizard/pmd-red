@@ -52,6 +52,10 @@
 #include "data/sky_quicksand_cave_tileset.h"
 #include "data/sky_quicksand_pit_tileset.h"
 #include "data/sky_underground_lake_tileset.h"
+#include "data/sky_crystal_cave_tileset.h"
+#include "data/sky_crystal_cave_deep_tileset.h"
+#include "data/sky_crystal_crossing_tileset.h"
+#include "data/sky_crystal_lake_tileset.h"
 
 static const OpenedFile sPaletteFile = { NULL, sBeachCavePalette };
 static const OpenedFile sAnimFile = { NULL, sBeachCaveAnim };
@@ -99,6 +103,14 @@ static const OpenedFile sQuicksandPitPaletteFile = { NULL, sQuicksandPitPalette 
 static const OpenedFile sQuicksandPitAnimFile = { NULL, sQuicksandPitAnim };
 static const OpenedFile sUndergroundLakePaletteFile = { NULL, sUndergroundLakePalette };
 static const OpenedFile sUndergroundLakeAnimFile = { NULL, sUndergroundLakeAnim };
+static const OpenedFile sCrystalCavePaletteFile = { NULL, sCrystalCavePalette };
+static const OpenedFile sCrystalCaveAnimFile = { NULL, sCrystalCaveAnim };
+static const OpenedFile sCrystalCaveDeepPaletteFile = { NULL, sCrystalCaveDeepPalette };
+static const OpenedFile sCrystalCaveDeepAnimFile = { NULL, sCrystalCaveDeepAnim };
+static const OpenedFile sCrystalCrossingPaletteFile = { NULL, sCrystalCrossingPalette };
+static const OpenedFile sCrystalCrossingAnimFile = { NULL, sCrystalCrossingAnim };
+static const OpenedFile sCrystalLakePaletteFile = { NULL, sCrystalLakePalette };
+static const OpenedFile sCrystalLakeAnimFile = { NULL, sCrystalLakeAnim };
 
 bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
 {
@@ -124,7 +136,11 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sNorthernDesertDeepPaletteFile || file == &sNorthernDesertDeepAnimFile
         || file == &sQuicksandCavePaletteFile || file == &sQuicksandCaveAnimFile
         || file == &sQuicksandPitPaletteFile || file == &sQuicksandPitAnimFile
-        || file == &sUndergroundLakePaletteFile || file == &sUndergroundLakeAnimFile;
+        || file == &sUndergroundLakePaletteFile || file == &sUndergroundLakeAnimFile
+        || file == &sCrystalCavePaletteFile || file == &sCrystalCaveAnimFile
+        || file == &sCrystalCaveDeepPaletteFile || file == &sCrystalCaveDeepAnimFile
+        || file == &sCrystalCrossingPaletteFile || file == &sCrystalCrossingAnimFile
+        || file == &sCrystalLakePaletteFile || file == &sCrystalLakeAnimFile;
 }
 
 static void LoadBeachCaveFloorTiles(void *tiles, void *cel, u8 *cex, OpenedFile **paletteFile, OpenedFile **animFile)
@@ -173,6 +189,18 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
             SkyStory_RelocateGridTiles(sizeof(sUndergroundLakeTiles) / 0x20);
         *paletteFile = (OpenedFile *)&sUndergroundLakePaletteFile;
         *animFile = (OpenedFile *)&sUndergroundLakeAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_CRYSTAL_LAKE_TILESET) {
+        /* Crystal Lake: EoS fixed-floor background dungeon_bg5 (the grid
+         * tiles move after its tiles when they pass 512). */
+        CpuCopy((void *)0x06008000, sCrystalLakeTiles, sizeof(sCrystalLakeTiles));
+        CpuCopy(cel, sCrystalLakeChunks, sizeof(sCrystalLakeChunks));
+        CpuCopy(cex, sCrystalLakeEmap, sizeof(sCrystalLakeEmap));
+        if (sizeof(sCrystalLakeTiles) > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sizeof(sCrystalLakeTiles) / 0x20);
+        *paletteFile = (OpenedFile *)&sCrystalLakePaletteFile;
+        *animFile = (OpenedFile *)&sCrystalLakeAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_AMP_CLEARING_TILESET) {
@@ -335,6 +363,33 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         *animFile = (OpenedFile *)&sQuicksandPitAnimFile;
         return;
     }
+    if (gDungeon->tileset == SKY_CRYSTAL_CAVE_TILESET) {
+        /* Crystal Cave B1F-B5F: EoS dungeon.bin #22. */
+        CpuCopy((void *)0x06008000, sCrystalCaveTiles, sizeof(sCrystalCaveTiles));
+        CpuCopy(cel, sCrystalCaveChunks, sizeof(sCrystalCaveChunks));
+        CpuCopy(cex, sCrystalCaveCex, sizeof(sCrystalCaveCex));
+        *paletteFile = (OpenedFile *)&sCrystalCavePaletteFile;
+        *animFile = (OpenedFile *)&sCrystalCaveAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_CRYSTAL_CAVE_DEEP_TILESET) {
+        /* Crystal Cave B6F-B11F: EoS dungeon.bin #23. */
+        CpuCopy((void *)0x06008000, sCrystalCaveDeepTiles, sizeof(sCrystalCaveDeepTiles));
+        CpuCopy(cel, sCrystalCaveDeepChunks, sizeof(sCrystalCaveDeepChunks));
+        CpuCopy(cex, sCrystalCaveDeepCex, sizeof(sCrystalCaveDeepCex));
+        *paletteFile = (OpenedFile *)&sCrystalCaveDeepPaletteFile;
+        *animFile = (OpenedFile *)&sCrystalCaveDeepAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_CRYSTAL_CROSSING_TILESET) {
+        /* Crystal Crossing: EoS dungeon.bin #24. */
+        CpuCopy((void *)0x06008000, sCrystalCrossingTiles, sizeof(sCrystalCrossingTiles));
+        CpuCopy(cel, sCrystalCrossingChunks, sizeof(sCrystalCrossingChunks));
+        CpuCopy(cex, sCrystalCrossingCex, sizeof(sCrystalCrossingCex));
+        *paletteFile = (OpenedFile *)&sCrystalCrossingPaletteFile;
+        *animFile = (OpenedFile *)&sCrystalCrossingAnimFile;
+        return;
+    }
     if (gDungeon->tileset == SKY_NORTHERN_DESERT_TILESET) {
         /* Northern Desert 1F-7F: EoS dungeon.bin #17. */
         CpuCopy((void *)0x06008000, sNorthernDesertTiles, sizeof(sNorthernDesertTiles));
@@ -362,7 +417,7 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
 u8 SkyStory_BackgroundChunk(const u8 *emap, s32 x, s32 y)
 {
     if (gDungeon->tileset == SKY_MT_BRISTLE_PEAK_TILESET || gDungeon->tileset == SKY_STEAM_CAVE_PEAK_TILESET
-        || gDungeon->tileset == SKY_UNDERGROUND_LAKE_TILESET) {
+        || gDungeon->tileset == SKY_UNDERGROUND_LAKE_TILESET || gDungeon->tileset == SKY_CRYSTAL_LAKE_TILESET) {
         if (x > 23)
             x = 21 + (x - 21) % 3;
         if (y > 23)

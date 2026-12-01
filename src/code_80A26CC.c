@@ -517,24 +517,46 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_STORMY_SEA] = {
+#ifdef SKY_STORY
+        /* Crystal Cave (documentation/Features/SkyChapter12.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH12_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_CRYSTAL_CAVE,
+        .mapID2 = MAP_SKY_CRYSTAL_CAVE,
+        .mapID3 = MAP_SKY_CRYSTAL_CAVE,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH12_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S02E01A,
+#endif
         .dungeonID = DUNGEON_STORMY_SEA,
         .rescueDungeonID = RESCUE_DUNGEON_STORMY_SEA,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_SILVER_TRENCH] = {
+#ifdef SKY_STORY
+        /* Crystal Crossing (documentation/Features/SkyChapter12.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH12_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_CRYSTAL_CROSSING,
+        .mapID2 = MAP_SKY_CRYSTAL_CROSSING,
+        .mapID3 = MAP_SKY_CRYSTAL_CROSSING,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH12_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S02E02A,
+#endif
         .dungeonID = DUNGEON_SILVER_TRENCH,
         .rescueDungeonID = RESCUE_DUNGEON_SILVER_TRENCH,
         .unk10 = 1,
@@ -637,12 +659,23 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_PITFALL_VALLEY] = {
+#ifdef SKY_STORY
+        /* Crystal Lake (the Grovyle fight) (documentation/Features/SkyChapter12.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH12_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_CRYSTAL_LAKE,
+        .mapID2 = MAP_SKY_CRYSTAL_LAKE,
+        .mapID3 = MAP_SKY_CRYSTAL_LAKE,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH12_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S06E01B,
+#endif
         .dungeonID = DUNGEON_PITFALL_VALLEY,
         .rescueDungeonID = RESCUE_DUNGEON_PITFALL_VALLEY,
         .unk10 = 1,

@@ -375,6 +375,22 @@ enum GroundMapID
     MAP_SKY_UNDERGROUND_LAKE,  /* EoS D15P41A: Underground Lake (Mesprit) */
     MAP_SKY_UNDERGROUND_LAKE_VIEW,  /* EoS V14P03A: Underground Lake, a view (m14a0802) */
     MAP_SKY_UNDERGROUND_LAKE_VIEW_2,  /* EoS V14P04A: Underground Lake, a view (m14a0803) */
+    MAP_SKY_CRYSTAL_CAVE,  /* EoS D16P11A: Crystal Cave's way in (m15a0101) */
+    MAP_SKY_CRYSTAL_CAVE_DEPTHS,  /* EoS D16P31A: the crystals' room (m15a0401) */
+    MAP_SKY_CRYSTAL_CROSSING,  /* EoS D17P11A: Crystal Crossing's way in (m15b0603) */
+    MAP_SKY_CRYSTAL_LAKE_PATH,  /* EoS D17P31A: the way to Crystal Lake (m15b0901) */
+    MAP_SKY_CRYSTAL_LAKE_PATH_2,  /* EoS D17P32A: the way to Crystal Lake (m15b0903) */
+    MAP_SKY_CRYSTAL_LAKE_PATH_3,  /* EoS D17P33A: the way to Crystal Lake (m15b0907) */
+    MAP_SKY_CRYSTAL_LAKE_PATH_4,  /* EoS D17P34A: the way to Crystal Lake (m15b0904) */
+    MAP_SKY_CRYSTAL_LAKE,  /* EoS D17P45A: Crystal Lake (m15b0909) */
+    MAP_SKY_CRYSTAL_CAVE_VIEW,  /* EoS V15P01A: Crystal Cave, a view (m15a0602) */
+    MAP_SKY_CRYSTAL_LAKE_VIEW,  /* EoS V15P02A: Crystal Lake, a view (m15b0902) */
+    MAP_SKY_WORLD_MAP_5,  /* EoS S01P01A: the world map, EoS's level 5 (Crystal Crossing's clouds gone) */
+    MAP_SKY_CRYSTAL_LAKE_VIEW_2,
+    MAP_SKY_UNDERGROUND_LAKE_CH12,
+    MAP_SKY_GUILD_CREW_ROOM_CH12,
+    MAP_SKY_GUILD_B1F_CH12,
+    MAP_SKY_GUILD_B2F_CH12,
     MAP_SKY_QUICKSAND_REST_STOP,
     MAP_SKY_QUICKSAND_REST_STOP_CH3,
     MAP_SKY_WATERFALL_CH11,

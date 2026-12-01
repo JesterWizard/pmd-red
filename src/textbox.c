@@ -943,6 +943,19 @@ static bool8 ScriptPrintTextInternal(TextboxText *textboxText, u32 flags_, s32 s
 {
     u16 flags = (u16) flags_;
     s32 speakerId = (s16) speakerId_;
+#ifdef SKY_STORY
+    /* EoS message_SetFaceOnly: the speaker's face, the speech bubble for a name
+     * (a speaker not met yet) */
+    s32 portraitId = speakerId;
+
+    if (speakerId >= SKY_SPEAKER_FACE_ONLY) {
+        portraitId = speakerId - SKY_SPEAKER_FACE_ONLY;
+        speakerId = -1;
+    }
+#define SKY_PORTRAIT_ID portraitId
+#else
+#define SKY_PORTRAIT_ID speakerId
+#endif
 
     textboxText->flags = flags;
     if (text == NULL) {
@@ -973,7 +986,7 @@ static bool8 ScriptPrintTextInternal(TextboxText *textboxText, u32 flags_, s32 s
         text = textboxText->buffer;
     }
 
-    CreateMenuDialogueBoxAndPortrait(text, sub_809B428, -1, NULL, 0, 3, 0, GetSpeakerPortrait(speakerId),
+    CreateMenuDialogueBoxAndPortrait(text, sub_809B428, -1, NULL, 0, 3, 0, GetSpeakerPortrait(SKY_PORTRAIT_ID),
          ((flags & TEXTBOX_FLAG_SPEAKER) ? STR_FORMAT_FLAG_SPEAKER_NAME | STR_FORMAT_FLAG_DIALOGUE_SOUND : 0)
          | ((flags & TEXTBOX_FLAG_DIALOGUE_SOUND) ? STR_FORMAT_FLAG_DIALOGUE_SOUND : 0)
          | ((sTextbox->type == TEXTBOX_TYPE_ON_BG_AUTO) ? STR_FORMAT_FLAG_ONLY_TEXT : 0)
@@ -987,6 +1000,7 @@ static bool8 ScriptPrintTextInternal(TextboxText *textboxText, u32 flags_, s32 s
 
     return TRUE;
 }
+#undef SKY_PORTRAIT_ID
 
 static bool8 IsTextboxOpen_809B40C(TextboxText *a0)
 {

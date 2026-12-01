@@ -20,16 +20,16 @@ song sky_se_1c04,  5,  5    @ 315: SE_NUM_EVENT_MAIN14_ATTACK
 song sky_se_1c05,  5,  5    @ 316: SE_NUM_EVENT_MAIN14_DIVE
 song sky_se_1c06,  5,  5    @ 317: SE_NUM_EVENT_MAIN14_ELECTRIC_L
 song sky_se_1f03,  5,  5    @ 318: SE_NUM_EVENT_SUB01_ANA_03
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
+song sky_se_1418,  5,  5    @ 319: SE_NUM_EVENT_CRISTAL
+song sky_se_1c07,  5,  5    @ 320: SE_NUM_EVENT_MAIN15_SUISYOU
+song sky_se_1c08,  5,  5    @ 321: SE_NUM_EVENT_MAIN15_HANNOU
+song sky_se_1c09,  5,  5    @ 322: SE_NUM_EVENT_MAIN15_ELECTRIC_L
+song sky_se_1c0a,  5,  5    @ 323: SE_NUM_EVENT_MAIN15_NENRIKI
+song sky_se_1c0b,  5,  5    @ 324: SE_NUM_EVENT_MAIN15_KAMAE
+song sky_se_1c0d,  5,  5    @ 325: SE_NUM_EVENT_MAIN15_WARP
+song sky_se_1c0e,  5,  5    @ 326: SE_NUM_EVENT_MAIN15_SIREN_L
+song sky_se_1c1d,  5,  5    @ 327: SE_NUM_EVENT_MAIN15_GAKON
+song sky_se_1e0a,  5,  5    @ 328: SE_NUM_EVENT_MAIN25_THUNDER_01
 song empty_song,  0,  0
 song sky_se_1304,  2,  2    @ 330: SE_NUM_MOTION_ITEM
 song seq_331,  2,  2

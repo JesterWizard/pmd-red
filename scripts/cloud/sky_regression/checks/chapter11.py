@@ -2,7 +2,9 @@
 documentation/Features/SkyChapter11.md): `ch11gate` at (14, 1) walks into the
 guild (EVENT_M13_03); `ch11desert` at (14, 2) takes the crossroads' Northern
 Desert (EVENT_M13_04); `ch11end` plays Northern Desert's clearing
-(EVENT_M13_07) and the next morning's EVENT_M13_09 to the demo's end.
+(EVENT_M13_07) and the next morning's EVENT_M13_09 to B2F at (14, 6). The M14
+part: `ch11quick`, `ch11rest`, `ch11lake` (to chapter 11's save; Continue goes on
+with chapter 12: checks/chapter12.py).
 `ch10b_clearing` plays EVENT_M13_01 (the card, the news)."""
 
 from harness import check, expect
@@ -99,8 +101,8 @@ def ch11_lake(t):
 
 
 @check("ch11lake", "The Mesprit fight is won; EVENT_M14_08_09 in EoS's order (m14a0801, m14a0802, m14a0803, "
-                   "m14a0804, the world map's clouds lifting over Quicksand Cave) to its save: chapter 11's "
-                   "end, the demo's end at (15, 3)")
+                   "m14a0804, the world map's clouds lifting over Quicksand Cave) to its save at (15, 3): chapter "
+                   "11's end; Continue goes on with chapter 12's card")
 def ch11_mesprit(t):
     yield from t.wait_event("ch11_lake_left")
     expect("ch11lake_fight" in t.events, "no fight on the lake's floor")
@@ -110,7 +112,8 @@ def ch11_mesprit(t):
                                      ("m14a0804", "MAP_SKY_UNDERGROUND_LAKE"),
                                      ("the world map", "MAP_SKY_WORLD_MAP_3"),
                                      ("the clouds lift", "MAP_SKY_WORLD_MAP_4")],
-                                 lambda f: t.events.get("ch11_demo_end") == f.n)
-    sc = t.run.data["ch11_demo_end"]
-    expect(sc == (15, 3), f"scenario {sc}")
-    return f"{r}; the demo's end at {sc}"
+                                 lambda f: t.events.get("ch11_saved") == f.n)
+    sc, _ = t.run.data["ch11_saved"]
+    expect(sc == (15, 3), f"saved at {sc}")
+    yield from t.wait_event("ch11_continued")
+    return f"{r}; saved at {sc}; Continue: {t.run.data['ch11_continued']}"

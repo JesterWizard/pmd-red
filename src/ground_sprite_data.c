@@ -220,6 +220,30 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 1, 0x13B, "ampgearp" },
     /* the guild's gate: a letter (m12a0102) (EoS GROUND/g01p01a2.wan) */
     { 1, 0x13C, "guildletterp" },
+    /* Crystal Cave: a crystal, blue (EoS GROUND/d16p31a2.wan) */
+    { 2, 0x003, "crystalbluep" },
+    /* Crystal Cave: a crystal, purple (EoS GROUND/d16p31a3.wan) */
+    { 2, 0x007, "crystalpurplep" },
+    /* Crystal Cave: a crystal, red (EoS GROUND/d16p31a4.wan) */
+    { 2, 0x001, "crystalredp" },
+    /* Crystal Cave: a crystal, orange (EoS GROUND/d16p31a5.wan) */
+    { 2, 0x006, "crystalorangep" },
+    /* Crystal Cave: a crystal, yellow (EoS GROUND/d16p31a6.wan) */
+    { 2, 0x004, "crystalyellowp" },
+    /* Crystal Cave: a crystal, green (EoS GROUND/d16p31a7.wan) */
+    { 2, 0x008, "crystalgreenp" },
+    /* Crystal Cave: a crystal's glow as it changes (EoS GROUND/d16p31a8.wan) */
+    { 1, 0x001, "crystalglowp" },
+    /* Crystal Cave: the middle crystal (m15a0601) (EoS GROUND/d16p31a9.wan) */
+    { 10, 0x000, "crystalwayp" },
+    /* Crystal Cave, a view: m15a0602 (EoS GROUND/v15p01a1.wan) */
+    { 2, 0x005, "crystalview1p" },
+    /* Crystal Cave, a view: m15a0602 (EoS GROUND/v15p01a2.wan) */
+    { 4, 0x005, "crystalview2p" },
+    /* Crystal Cave, a view: m15a0602 (EoS GROUND/v15p01a3.wan) */
+    { 3, 0x002, "crystalview3p" },
+    /* Crystal Cave, a view: m15a0602 (EoS GROUND/v15p01a4.wan) */
+    { 18, 0x00A, "crystalview4p" },
 #endif
     { -1, 0x000, NULL }
 };

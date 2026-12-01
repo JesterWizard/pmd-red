@@ -70,6 +70,7 @@ ITEM_EOS_TO_RED = {
     "Foe-Seal Orb": None,
     "Foe-Fear Orb": None,
     "Pure Seed": None,     # EoS: to the stairs; Red has none
+    "Violent Seed": None,  # EoS: Attack and Sp. Atk up for the floor; Red has none
     "All-Mach Orb": None,
     "Foe-Hold Orb": "ITEM_PETRIFY_ORB",   # EoS renamed Red's Petrify Orb
     "Poké": "ITEM_POKE",

@@ -10,8 +10,8 @@ night's report and the next morning's plan end in the hero's vision of the
 place (14, 6). The team falls through the quicksand into Quicksand Cave,
 crosses Quicksand Pit from its rest stop, and at the Underground Lake beats
 Mesprit, who guards the Time Gear; the clouds lift over Quicksand Cave on the
-world map. The demo ends there, at (15, 3), where EoS's compulsory save 12
-closes the chapter (chapter 12 starts in m14a0901).
+world map. EoS's compulsory save 12 closes the chapter at (15, 3); chapter
+12 (SkyChapter12.md) starts in m14a0901.
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
 --chapter 11` (every M13 and M14 scene up to m14a0804 ported; m13a0201 is
@@ -37,7 +37,7 @@ empty in EoS; the townsfolk's um13 / um14 talks are in the free roam).
 | EVENT_M14_05 | the rest stop's way on | m14a0501 ("Yes": (15, 2) the first time; into Quicksand Pit) |
 | EVENT_M14_04 | fainted in Quicksand Pit or at the lake | m14a0401; the rest stop |
 | EVENT_M14_06 / _07 | Quicksand Pit cleared at (15, 2) / later | m14a0601 (D15P41A: Mesprit, (15, 3)) / m14a0701; into Underground Lake |
-| EVENT_M14_08_09 | Mesprit beaten | m14a0801, m14a0802 / m14a0803 (V14P03A / V14P04A: time stops), m14a0804, the world map (level 3 to 4); the demo's end (EoS's save 12) |
+| EVENT_M14_08_09 | Mesprit beaten | m14a0801, m14a0802 / m14a0803 (V14P03A / V14P04A: time stops), m14a0804, the world map (level 3 to 4), EoS's save 12; chapter 12 |
 | (the address) | leaving the crew room at (15, x) | m14a0202 |
 
 ## How it is built
@@ -95,7 +95,7 @@ empty in EoS; the townsfolk's um13 / um14 talks are in the free roam).
   Dusknoir's emotes without their `WAIT_EFFECT`; m14a0103's drops land
   straight below and its getting up (a looping pose) is a `WAIT`; m14a0501's
   "Yes" sets (15, 2) the first time (EoS's else branch); m14a0804's save left
-  out (the demo's end asks); EoS's calls with no GBA counterpart as comments. The world map's Northern Desert mark is EoS's
+  kept (EoS's save 12, with the world map as group 33); EoS's calls with no GBA counterpart as comments. The world map's Northern Desert mark is EoS's
   MAP_MARKER_PLACEMENTS 21 (`WORLD_MAP_MARKS` in eos_import.py).
 - **World map**: levels 2, 3 and 4 (below, "The world map's levels").
 - **Card**: `tools/make_sky_chapter_cards.py`, EoS's chapter 11 card over
@@ -125,8 +125,8 @@ empty in EoS; the townsfolk's um13 / um14 talks are in the free roam).
   crossroads' list has Quicksand Cave first from (14, 6)),
   `SKY_QUICKSAND_WAY_ON_EVENT` (`_L007`, the rest stop's way on), and
   `SKY_CH11_GETOUT_EVENT` after each of the three dungeons (table above).
-  The address at (15, x) is m14a0202 (no c00a0101). The demo ends at (15, 3)
-  after Mesprit (`SKY_DEMO_END_EVENT`).
+  The address at (15, 0)-(15, 3) is m14a0202 (no c00a0101). After Mesprit,
+  EoS's save 12 at (15, 3), then chapter 12 (`SKY_CH12_MORNING_EVENT`).
 
 ## Free roam
 
@@ -206,6 +206,6 @@ and EVENT_M13_09 to B2F's free roam at (14, 6); `ch11quick` takes the
 crossroads' Quicksand Cave (EVENT_M14_01's four scenes into the dungeon at
 (15, 1)); `ch11rest` takes the rest stop's way on (m14a0501 to Quicksand Pit
 at (15, 2)); `ch11lake` plays EVENT_M14_06 into Underground Lake, beats
-Mesprit (`ch11_mesprit`) and plays EVENT_M14_08_09 to the demo's end at
-(15, 3). `ch10b_clearing` now goes on through EVENT_M13_01 to the square's
+Mesprit (`ch11_mesprit`) and plays EVENT_M14_08_09 to its save at (15, 3);
+Continued, chapter 12 (`ch12_morning`). `ch10b_clearing` now goes on through EVENT_M13_01 to the square's
 free roam at (14, 1).

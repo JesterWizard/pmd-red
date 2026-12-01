@@ -2054,5 +2054,82 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EW0004Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_CRYSTAL_CAVE] = {
+        /* d16p11a: Crystal Cave's way in (m15a0101) */
+        .bplFileName = "ED1611A",
+        .bpcFileName = "ED1611Ac",
+        .bmaFileName = "ED1611Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_CRYSTAL_CAVE_DEPTHS] = {
+        /* d16p31a: the crystals' room (m15a0401) */
+        .bplFileName = "ED1631A",
+        .bpcFileName = "ED1631Ac",
+        .bmaFileName = "ED1631Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_CRYSTAL_CROSSING] = {
+        /* d17p11a: Crystal Crossing's way in (m15b0603) */
+        .bplFileName = "ED1711A",
+        .bpcFileName = "ED1711Ac",
+        .bmaFileName = "ED1711Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_CRYSTAL_LAKE_PATH] = {
+        /* d17p31a: the way to Crystal Lake (m15b0901) */
+        .bplFileName = "ED1731A",
+        .bpcFileName = "ED1731Ac",
+        .bmaFileName = "ED1731Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_CRYSTAL_LAKE_PATH_2] = {
+        /* d17p32a: the way to Crystal Lake (m15b0903) */
+        .bplFileName = "ED1732A",
+        .bpcFileName = "ED1732Ac",
+        .bmaFileName = "ED1732Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_CRYSTAL_LAKE_PATH_3] = {
+        /* d17p33a: the way to Crystal Lake (m15b0907) */
+        .bplFileName = "ED1733A",
+        .bpcFileName = "ED1733Ac",
+        .bmaFileName = "ED1733Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_CRYSTAL_LAKE_PATH_4] = {
+        /* d17p34a: the way to Crystal Lake (m15b0904) */
+        .bplFileName = "ED1734A",
+        .bpcFileName = "ED1734Ac",
+        .bmaFileName = "ED1734Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_CRYSTAL_LAKE] = {
+        /* d17p45a: Crystal Lake (m15b0909) */
+        .bplFileName = "ED1745A",
+        .bpcFileName = "ED1745Ac",
+        .bmaFileName = "ED1745Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_CRYSTAL_CAVE_VIEW] = {
+        /* v15p01a: Crystal Cave, a view (m15a0602) */
+        .bplFileName = "EV1501A",
+        .bpcFileName = "EV1501Ac",
+        .bmaFileName = "EV1501Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_CRYSTAL_LAKE_VIEW] = {
+        /* v15p02a: Crystal Lake, a view (m15b0902) */
+        .bplFileName = "EV1502A",
+        .bpcFileName = "EV1502Ac",
+        .bmaFileName = "EV1502Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_WORLD_MAP_5] = {
+        /* s01p01a: the world map, EoS's level 5 (Crystal Crossing's clouds gone) */
+        .bplFileName = "EW0005A",
+        .bpcFileName = "EW0005Ac",
+        .bmaFileName = "EW0005Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

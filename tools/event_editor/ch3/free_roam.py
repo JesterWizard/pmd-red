@@ -62,7 +62,10 @@ SCN = [(4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6),
        # ((14, 2)) and 4 ((14, 3) on)
        (14, 0), (14, 1), (14, 2), (14, 3), (14, 4), (14, 5), (14, 6), (14, 7), (14, 8), (14, 9),
        # and its M14 part: EoS's um14 sector 2 ((15, 1)-(15, 3))
-       (15, 0), (15, 1), (15, 2), (15, 3), (15, 4), (15, 5), (15, 6), (15, 7), (15, 8), (15, 9)]
+       (15, 0), (15, 1), (15, 2), (15, 3), (15, 4), (15, 5), (15, 6), (15, 7), (15, 8), (15, 9),
+       # chapter 12 (SkyChapter12.md, "Free roam"): um14 sector 5 ((15, 4) on), um15's sectors
+       # 1 / 2 (the guild) and 5 (Treasure Town, the Hot Spring) at (16, 0)-(16, 1) / from (16, 2)
+       (16, 0), (16, 1), (16, 2), (16, 3), (16, 4), (16, 5), (16, 6), (16, 7), (16, 8), (16, 9)]
 
 # ---------------------------------------------------------------- the maps
 # links: entry number -> (hero x, y, facing), (partner x, y). Link 0 is where the
@@ -80,6 +83,7 @@ CH7 = "ch7"
 CH10A, CH10B, CH10C = "ch10a", "ch10b", "ch10c"
 CH10B_A, CH10B_B = "ch10b_a", "ch10b_b"
 CH11A, CH11B, CH11C, CH11D = "ch11a", "ch11b", "ch11c", "ch11d"
+CH12A, CH12B, CH12C = "ch12a", "ch12b", "ch12c"
 SET_OF = {(4, 0): MORNING, (4, 1): TOWN1, (4, 2): TOWN2, (4, 3): OPEN, (4, 4): OPEN, (4, 5): FAIL, (4, 6): FAIL,
           (4, 7): AFTER, (5, 0): None, (5, 5): CH4, (5, 6): CH4, (5, 7): CH4, (5, 8): CH4,
           (6, 0): CH5, (6, 1): CH5, (6, 2): CH5, (6, 3): CH5, (6, 4): CH5, (6, 5): CH5, (6, 6): CH5,
@@ -90,7 +94,8 @@ SET_OF = {(4, 0): MORNING, (4, 1): TOWN1, (4, 2): TOWN2, (4, 3): OPEN, (4, 4): O
           **{(12, n): CH10C for n in range(4, 10)},
           (13, 0): None, (13, 1): CH10B_A, **{(13, n): CH10B_B for n in range(2, 10)},
           (14, 0): None, (14, 1): CH11A, (14, 2): CH11B, **{(14, n): CH11C for n in range(3, 10)},
-          (15, 0): None, **{(15, n): CH11D for n in range(1, 10)}}
+          (15, 0): None, **{(15, n): CH11D for n in range(1, 4)}, **{(15, n): CH12A for n in range(4, 10)},
+          (16, 0): CH12B, (16, 1): CH12B, **{(16, n): CH12C for n in range(2, 10)}}
 # the station layer EoS shows in each of these sets: (station file, layer): um03's sector 8
 # from (4, 7), um04's sector 3 from (5, 5) (their um0300 / um0400)
 STATION_SETS = {AFTER: ("um03", 8), CH4: ("um04", 3), CH5: ("um05", 7),
@@ -98,7 +103,11 @@ STATION_SETS = {AFTER: ("um03", 8), CH4: ("um04", 3), CH5: ("um05", 7),
                 CH7: ("um08", 2), CH10A: ("um11", 2), CH10B: ("um11", 4), CH10C: ("um11", 5),
                 CH10B_A: ("um12", 2), CH10B_B: ("um12", 4),
                 CH11A: ("um13", 1), CH11B: ("um13", 2), CH11C: ("um13", 4),
-                CH11D: ("um14", 2)}
+                CH11D: ("um14", 2),
+                # chapter 12: EoS's um1500 picks the sector by the map (None: the map shows no one)
+                CH12A: ("um14", 5),
+                CH12B: ("um15", {"G01P03A": 1, "G01P04A": 1, "G01P05A": 1, "P01P04A": 1, None: 5}),
+                CH12C: ("um15", {"G01P03A": 2, "G01P04A": 2, "G01P05A": 2, "P01P04A": 1, None: 5})}
 
 MAPS = [
     dict(group=1, name="b2f", map="SKY_GUILD_B2F_CH3", level="G01P04A", bgm="SKY_WIGGLYTUFFS_GUILD",
@@ -682,6 +691,8 @@ def add_station_sets(rom, m):
     for setname, (sfile, layer) in STATION_SETS.items():
         if setname in sets:
             continue
+        if isinstance(layer, dict):   # a sector of its own on some maps
+            layer = layer.get(m["level"], layer.get(None))
         try:
             raw = rom.rom.getFileByName(f"SCRIPT/{m['level']}/{sfile}.sss")
         except Exception:
