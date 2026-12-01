@@ -567,8 +567,10 @@ animated maps below). The regression check `sky_map_files` covers them.
   (`T01P01A/enter03`), so t01p03a / t01p04a (the Dojo inside, separate
   levels) are not converted; the shops have no inside levels (their keepers
   stand at the counters on the town map). t01p02a's west exit ("← Sharpedo
-  Bluff") goes to `LEVEL_H01P99A`; no chapter-3 script plays at Sharpedo
-  Bluff, so it is not converted. g01p01a2 (g01p01a's second BMA) is not
+  Bluff") goes to `LEVEL_H01P99A` (`MAP_SKY_SHARPEDO_BLUFF`, gs181 group 13;
+  the greenery covers its cave's mouth, table below). An object's
+  position in EoS's enter.sse is its hitbox's top-left corner, the sky
+  scene's its centre (the watering hole: (37, 15) 3x3 is x=38.5 y=17). g01p01a2 (g01p01a's second BMA) is not
   used by chapter 3.
 - **s04p01a is not a map.** It is EoS's black level (26-byte BPC, three
   tiles) for voices in the dark (c00a0701, c00a1701, m03d0313, m03a0701);
@@ -638,6 +640,8 @@ layers 1-5 are the player's entry points, 21+ and 41+ the special episodes'
 | t01p02a | NPC | `NPC_KAKUREON1`, `NPC_KAKUREON2` (the Kecleon brothers) | (41, 21), (44, 21) | down, scripts 12, 11 | Kecleon Market |
 | t01p02a | NPC | `NPC_GARUURA` (Kangaskhan) | (23, 21) | down, script 10 | Kangaskhan Storage |
 | t01p02a | NPC | `NPC_NEITYIO` (Xatu) | (30, 44) | down, script 9 | Xatu's building |
+| p01p01a | save | `NULL_6` | (37, 15) | 3x3 | the watering hole across from Spinda's Café: "Would you like to save your adventure?" (enter42, layer 11, always on); Continue comes back beside it (layer 25, `GROUND_ENTER_LINK` 6) |
+| h01p99a | object | `h01p99d1_111` | (35, 19) | 2x1 | greenery over the cave's mouth (layer 10), with two blocking boxes beside it; there until the team moves in, in EoS's chapter 21: `SKY_OBJ_SHARPEDO_BOULDER` (93, own palette 0x134) |
 | p01p01a | sign | `NULL_6` | (18, 19) | 5x1 | "↑ Wigglytuff's Guild, ← Treasure Town, Exploration →, ↓ Beach" (enter24) |
 | p01p01a | object | `p01p01a1_122` | (39, 20) | 2x1 | Chimecho's Assembly sign (layers 7, 8, 13: later chapters); a `NULL_6` there runs enter27, "Assembly Post, ring bell" |
 | p01p01a | sign | `NULL_6` | (22, 29) | 3x1 | Spinda's Café "Opening Soon!" (layer 10, enter41) |

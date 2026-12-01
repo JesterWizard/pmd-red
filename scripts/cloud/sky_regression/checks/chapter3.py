@@ -120,7 +120,11 @@ def ch3_npc_idle(t):
     return f"{idle} townsfolk in their idle loop"
 
 
-@check("ch3", "Sharpedo Bluff (EoS H01P99A): town west's left exit leads there, and its right exit back")
+SHARPEDO_BOULDER = 93   # SKY_OBJ_SHARPEDO_BOULDER (include/sky_story.h)
+
+
+@check("ch3", "Sharpedo Bluff (EoS H01P99A): town west's left exit leads there (the greenery covers the cave's "
+              "mouth, as EoS's until its chapter 21), and its right exit back")
 def ch3_sharpedo(t):
     f = yield from t.wait_event("sharpedo")
     where = t.run.data.get("sharpedo")
@@ -128,6 +132,8 @@ def ch3_sharpedo(t):
     for _ in range(20):
         f = yield from t.next("Sharpedo Bluff")
     t.snap(f, "bluff")
+    kinds = t.game.ground_object_kinds(f)
+    expect(SHARPEDO_BOULDER in kinds, f"no greenery over the cave's mouth (object kind {SHARPEDO_BOULDER}) among {kinds}")
     cx, cy = t.game.camera_view(f)
     team = [(k, x * 8 - cx, y * 8 - cy) for k, _, (x, y) in t.game.lives_positions(f) if k in (1, 7)]
     expect(len(team) == 2 and all(0 <= x < 240 and 0 <= y < 160 for _, x, y in team),

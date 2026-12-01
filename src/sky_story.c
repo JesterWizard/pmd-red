@@ -26,6 +26,7 @@
 #ifdef SKY_STORY
 
 #include "globaldata.h"
+#include "ground_main.h"
 #include "sky_story.h"
 #include "dungeon_util.h"
 #include "constants/dungeon.h"
@@ -639,9 +640,15 @@ bool8 SkyStory_SaveGame(void)
      * 4 seconds. Stopping the effects first turns the PSG channels off. */
     StopSound(STOP_SOUND_EFFECT);
     sub_80140DC();
+    /* As Red's save (PrepareSavePakWrite / FinishWriteSavePak): the map's
+     * collision buffer is let go for the write and rebuilt after it. The save's
+     * image takes 24 KB of the heap; on a big map (Foggy Forest's end, the
+     * demo's end) only 16 KB were free while the collision held 35 KB. */
+    sub_80993D8();
     status = WriteSavetoPak(&unused, 1);
     if (status == SAVE_COMPLETED)
         status = sub_80121E0(0xF1206);
+    sub_80993E4();
     sub_8014114();
     return status == SAVE_COMPLETED;
 }

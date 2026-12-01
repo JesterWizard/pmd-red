@@ -841,9 +841,41 @@ def ch9forest(run):
     d.post("ch9_saved", game.scenario(d.f))
     yield from d.reset_and_continue("ch9_saved_continued",
                                     lambda f: game.map_name(f) == "MAP_SKY_FOGGY_FOREST_END")
+    yield from d.mash_until(lambda f: "Is finished!" in (f.text or ""))
+    d.post("ch9_apples_last_line", game.any_se_playing(d.f, 576))
+    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING and "adventure has been saved" in (f.text or ""))
+    d.post("ch9_demo_saved", (game.map_name(d.f), game.any_se_playing(d.f, 576)))
     yield from d.mash_until(lambda f: "demo ends here" in (f.text or ""))
     d.post("ch9_demo_end", game.scenario(d.f))
     yield from d.idle(60)
+
+
+def crossave(run):
+    """The crossroads' watering hole (EoS P01P01A enter42, across from Spinda's
+    Café) saves: from the free roam (DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT)
+    below it, A facing up, "Save"; reset and Continue: back by the watering hole.
+    Posts "cross_free", "cross_asked", "cross_saved", "cross_continued" (the
+    map) and "cross_continued_at" (the hero's tile)."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from ch3_settle(d)
+    d.post("cross_free", game.hero_tile(d.f))
+    yield from ch3_goto(d, None, 24.5)                   # down the road, past the signpost (as `cafe`)
+    yield from ch3_goto(d, 37.5, None)
+    yield from ch3_goto(d, None, 19.5)                   # up to the watering hole's edge
+    yield from d.hold("UP", 30)                          # (the water stops the team)
+    yield from d.press("A", 4, 60)
+    f = yield from d.mash_until(lambda f: "save your adventure" in (f.text or "") or d.n > 20000)
+    d.post("cross_asked", f.text)
+    yield from d.mash_until(lambda f: "adventure has been saved" in (f.text or "") or d.n > 20000)
+    d.post("cross_saved", game.map_name(d.f))
+    yield from d.idle(60)
+    yield from d.reset_and_continue("cross_continued",
+                                    lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from ch3_settle(d)
+    d.post("cross_continued_at", game.hero_tile(d.f))
+    yield from d.idle(30)
 
 
 def ch9path(run):

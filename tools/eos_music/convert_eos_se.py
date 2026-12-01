@@ -64,7 +64,7 @@ import m4a_render  # noqa: E402
 import sedl  # noqa: E402
 import sky_soundfont  # noqa: E402
 import swdl  # noqa: E402
-from sky_red_se_map import SCENE_SE_LOOPS, SCENE_SE_PLAYERS, SE_MAP  # noqa: E402
+from sky_red_se_map import SCENE_SE_LOOPS, SCENE_SE_PLAYERS, SCENE_SE_REPEAT, SE_MAP  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SONG_DIR = ROOT / "sound" / "songs"
@@ -317,7 +317,7 @@ def audible_vols(notes, ctrl) -> list[float]:
     return out
 
 
-def convert_se(rom, banks: Banks, seqs, sid: int, priority: int, allow_loop: bool):
+def convert_se(rom, banks: Banks, seqs, sid: int, priority: int, allow_loop: bool, repeat: bool = False):
     seq = seqs[sid]
     data = rom.getFileByName(seq.path)
     bodies = sedl.track_bodies(data)[sid & 0xFF]
@@ -330,6 +330,8 @@ def convert_se(rom, banks: Banks, seqs, sid: int, priority: int, allow_loop: boo
                 tempo = e.a
                 break
         notes, ctrl, loop_tick, end = track_timeline(evs)
+        if repeat and loop_tick is None:
+            loop_tick = 0           # EoS repeats it whole (SCENE_SE_REPEAT)
         if not allow_loop:
             loop_tick = None        # Red's SE for this id ends by itself: so does this one
         if notes:
@@ -539,16 +541,17 @@ def main() -> int:
     red = red_table()
     prio: dict[int, int] = {}
     loops: dict[int, bool] = {}
+    repeats = {SE_MAP[rid][0] for rid in SCENE_SE_REPEAT}
     for rid, (eid, _why) in SE_MAP.items():
         prio[eid] = max(prio.get(eid, 0), red_priority(red[rid][0]))
         red_src = SONG_DIR / f"{red[rid][0]}.s"
         loops[eid] = (loops.get(eid, False) or (red_src.exists() and "GOTO" in red_src.read_text())
-                     or rid in SCENE_SE_LOOPS)
+                     or rid in SCENE_SE_LOOPS or rid in SCENE_SE_REPEAT)
     for old in SONG_DIR.glob("sky_se_*.s"):
         old.unlink()
     labels = {}
     for eid in sorted(prio):
-        label, ntr, mvl, level = convert_se(rom, banks, seqs, eid, prio[eid], loops[eid])
+        label, ntr, mvl, level = convert_se(rom, banks, seqs, eid, prio[eid], loops[eid], eid in repeats)
         labels[eid] = label
         print(f"{label}: {seqs[eid].name} tracks {ntr} mvl {mvl} (level at mvl 127: {level:.0f})")
     # samples

@@ -153,7 +153,7 @@ OBJECTS = {
     "d04p11a1": "SKY_OBJ_SPLASH", "v05p02a1": "SKY_OBJ_LEAF", "v05p03a1": "SKY_OBJ_GEYSER",
     "d05p31a1": "SKY_OBJ_APPLE_TREE",
     # chapter 9 (SkyChapter9.md)
-    "d08p11a1": "SKY_OBJ_CAMP_SPARKLE", "p03p01a1": "SKY_OBJ_RUNE_STONE", "p03p02a2": "SKY_OBJ_RUNE_STONE_STILL",
+    "d08p11a1": "SKY_OBJ_CAMP_SPARKLE", "p03p01a1": "SKY_OBJ_RUNE_STONE", "p03p02a2": "SKY_OBJ_RUNE_STONE_STILL", "h01p99d1": "SKY_OBJ_SHARPEDO_BOULDER",
     # chapter 2 (SkyChapter2.md, Sprites: Objects)
     "g01p01a3": "SKY_OBJ_GUILD_GATE",
     "g01p05a1": "SKY_OBJ_EXPLORATION_KIT",

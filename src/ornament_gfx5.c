@@ -43,4 +43,5 @@
 #include "data/ornament/campsparkle.h"
 #include "data/ornament/runestone.h"
 #include "data/ornament/runestonestill.h"
+#include "data/ornament/sharpedoboulder.h"
 #endif

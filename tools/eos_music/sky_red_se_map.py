@@ -151,7 +151,7 @@ SE_MAP = {
     573: (0x1A0F, "SE_NUM_EVENT_MAIN09_HIDERIISHI_02: the Groudon statue's stone (EoS m09a0601 se_Play(6671))"),
     574: (0x1A10, "SE_NUM_EVENT_MAIN09_FLASH_01: the statue flashes (EoS m09a0601 se_Play(6672))"),
     575: (0x1A11, "SE_NUM_EVENT_MAIN09_FLASH_02: the statue flashes again (EoS m09a0601 se_Play(6673))"),
-    576: (0x1A12, "SE_NUM_EVENT_MAIN09_RINGO_L: Team Skull's apples (EoS m09a0701 se_Play(6674); EoS's loop ends with the scene, here it plays once)"),
+    576: (0x1A12, "SE_NUM_EVENT_MAIN09_RINGO_L: Team Skull's apples, repeated until the scene ends (EoS m09a0701 se_Play(6674); the scene stops it)"),
     600: (0x101C, "SE_NUM_EFF_NIGHTMARE: effect animation #1 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     601: (0x0705, "SE_NUM_EFF_DIVE: effect animation #2 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     602: (0x0704, "SE_NUM_EFF_DIG: effect animation #3 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
@@ -486,5 +486,14 @@ SE_MAP = {
 # empty in Red (empty_song, player 0 = the BGM player): SE player 5, the one
 # Red's own ground-scene sounds (464, 466, 473, 482, ...) use.
 SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 577)]}
+# Team Skull's apples repeat under the whole of m09a0701 (SCENE_SE_REPEAT) while
+# the scene's other SEs play: on player 5 the next one (525, an actor's motion)
+# took its place (on player 4, an actor's motion sound did), so it has player 7
+# (SE6), which no other song uses, as EoS plays its SEs on channels of their
+# own. m09a0701 stops it by its id (FANFARE_STOP2).
+SCENE_SE_PLAYERS[576] = 7
 # Scene SEs in those slots that loop as EoS's do (the script stops them: se_FadeOut / se_Stop)
 SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571, 572}
+# Scene SEs EoS repeats whole until the scene stops it: their sequence has no
+# loop point of its own (EoS's _L name), so it loops from its first tick.
+SCENE_SE_REPEAT = {576}

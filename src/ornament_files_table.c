@@ -119,6 +119,8 @@ const File gOrnamentFiles[ORNAMENT_FILES_COUNT] = {
     { "runestonec", &gRunestonePal, },
     { "runestonep", &gAxRunestone, },
     { "runestonestillp", &gAxRunestonestill, },
+    { "sharpedoboulderc", &gSharpedoboulderPal, },
+    { "sharpedoboulderp", &gAxSharpedoboulder, },
     { "sign01c", &gSign01Pal, },
     { "sign01p", &gAxSign01, },
     { "splashc", &gSplashPal, },

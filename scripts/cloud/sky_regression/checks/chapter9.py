@@ -51,15 +51,22 @@ def ch9_forest_cleared(t):
     return r
 
 
-@check("ch9forest", "Continue from m09a0608's save plays m09a0701, then (11, 0): the demo's end")
+@check("ch9forest", "Continue from m09a0608's save plays m09a0701 (the apples' sound looping to its end), then "
+                    "(11, 0): the demo's end, saved on the forest's map")
 def ch9_after_save(t):
     yield from t.wait_event("ch9_saved_continued")
     where = t.run.data.get("ch9_saved_continued")
     expect(where == "MAP_SKY_FOGGY_FOREST_END", f"Continue went to {where}")
+    yield from t.wait_event("ch9_apples_last_line")
+    expect(t.run.data["ch9_apples_last_line"], "Team Skull's apples (SE 576) no longer playing at m09a0701's last line")
+    yield from t.wait_event("ch9_demo_saved")
+    saved_on, apples = t.run.data["ch9_demo_saved"]
+    expect(saved_on == "MAP_SKY_FOGGY_FOREST_END", f"the demo end's save was made on {saved_on}, not the forest's map")
+    expect(not apples, "the apples' sound still plays after m09a0701")
     yield from t.wait_event("ch9_demo_end")
     sc = t.run.data["ch9_demo_end"]
     expect(sc == (11, 0), f"scenario {sc}")
-    return f"Continue: {where}; the demo ends at {sc}"
+    return f"Continue: {where}; the apples loop to the scene's end; saved on {saved_on}; the demo ends at {sc}"
 
 
 @check("ch9path", "The base camp at (10, 2): \"Forest Path\" (m09a0501), its floors, the first clear's "

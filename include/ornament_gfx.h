@@ -47,6 +47,8 @@ extern const RGB_Struct gCampsparklePal[];
 extern const SiroArchive gAxRunestone;
 extern const RGB_Struct gRunestonePal[];
 extern const SiroArchive gAxRunestonestill;
+extern const SiroArchive gAxSharpedoboulder;
+extern const RGB_Struct gSharpedoboulderPal[];
 #endif
 extern const SiroArchive gAxFlag00;
 extern const RGB_Struct gFlag01Pal[];

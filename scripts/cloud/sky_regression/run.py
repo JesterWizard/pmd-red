@@ -134,6 +134,8 @@ ROMS = {
                     what="Mt. Horn's camp at (9, 4): the way on, Mt. Horn 1F-14F, (10, 0): chapter 9's base camp"),
     "cafe": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT"], driver=drivers.cafe, frames=12000,
                  what="the crossroads at (8, 4): down to Spinda's Café, Spinda, back up; the list's Hot Spring"),
+    "crossave": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT"], driver=drivers.crossave, frames=9000,
+                     what="the crossroads at (8, 4): the watering hole's save, reset, Continue back by it"),
     "ch2": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH2_START", f"DEBUG_BOOT_SEED={CH2_SEED}"], driver=drivers.ch2,
                 frames=66000, what="chapter 2 from its card to Drenched Bluff, fainting, the faint path back; Continue from both saves"),
     "ch3": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.ch3, frames=48000,

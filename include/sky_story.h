@@ -51,6 +51,9 @@
 #define SKY_OBJ_CAMP_SPARKLE    90 /* EoS GROUND/d08p11a1.wan: a sparkle at the base camp */
 #define SKY_OBJ_RUNE_STONE      91 /* EoS GROUND/p03p01a1.wan: the stone with the runes */
 #define SKY_OBJ_RUNE_STONE_STILL 92 /* EoS GROUND/p03p02a2.wan: the same, at rest */
+/* Sharpedo Bluff (EoS H01P99A): the greenery over the cave's mouth (enter.sse
+ * layer 10), there until the team moves in (EoS's chapter 21, after the demo). */
+#define SKY_OBJ_SHARPEDO_BOULDER 93 /* EoS GROUND/h01p99d1.wan */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148

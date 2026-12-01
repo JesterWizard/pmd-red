@@ -9,8 +9,9 @@ Team Skull comes along. After m09a0701 EoS's chapter 10 begins (scenario
 (11, 0)), where the demo now ends.
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
---chapter 9` (every M09 scene ported; m09d0112 and m09d0652 are flashbacks
-EoS plays in its chapters 15 and 19).
+--chapter 9` (every M09 scene ported, the flashbacks m09d0112 and m09d0652
+too: EoS plays them in its chapters 15 and 19, after the demo's end; the debug
+menu's Scenes plays them).
 
 ## What plays (EoS)
 
@@ -55,8 +56,11 @@ A second clear of Forest Path goes back to the camp, as EoS.
   one cue behind the station); the rune stone's own coroutine only holds, so
   it waits for the station's SetAnimation calls; a WaitAnimation after an
   animation the GBA has no counterpart for (the partner's 73, the apple's 17)
-  is left out (it would wait on the idle loop for ever); group 16, a small map
-  hidden under the demo's end (below).
+  is left out (it would wait on the idle loop for ever); m09a0701's actors and
+  objects leave when it ends (CANCEL_ENTITIES), as EoS's acting does; groups
+  16 and 17 are the flashbacks m09d0112 (the base camp: "I know this place!")
+  and m09d0652 (the rune stone opens), EoS's flashback tint as
+  `SKY_VISION_TINT`.
 - **Objects**: `SKY_OBJ_CAMP_SPARKLE` (90, d08p11a1), `SKY_OBJ_RUNE_STONE`
   (91, p03p01a1: 0 at rest, EoS 18 its flash, 19 open) and
   `SKY_OBJ_RUNE_STONE_STILL` (92, p03p02a2, on the stone's palette): ornaments
@@ -67,7 +71,12 @@ A second clear of Forest Path goes back to the camp, as EoS.
 - **Card**: `tools/make_sky_chapter_cards.py`, EoS's chapter 8 card over
   V09P01A (160, 120).
 - **Sound**: EoS se 0x1A0F-0x1A12 (the statue's stone, its two flashes, Team
-  Skull's apples) as slots 573-576; the apples' loop plays once.
+  Skull's apples) as slots 573-576. The apples' sound repeats until the scene
+  ends, as EoS's (`SCENE_SE_REPEAT` in `tools/eos_music/sky_red_se_map.py`: its
+  sequence has no loop point, so it loops whole; m09a0701 stops it with
+  `FANFARE_STOP2` at its end). It plays on SE player 7, which no other sound
+  uses: on player 5 the scene's next SE took its place (EoS gives each SE a
+  channel of its own).
 - **Flow**: [`src/data/ground/sky/sky_ch9_events.h`](../../src/data/ground/sky/sky_ch9_events.h)
   in Red's `EVENT_M01E08B_*` slots: `SKY_CH9_ARRIVAL_EVENT`,
   `SKY_BASE_CAMP_WAY_ON_EVENT`, `SKY_CH9_GETOUT_EVENT`,
@@ -75,9 +84,14 @@ A second clear of Forest Path goes back to the camp, as EoS.
   on there: `SKY_CH9_FLAG_SAVED`, EoS's bit 8 at (10, x)). Mt. Horn cleared
   now leads to (10, 0); EVENT_DIVIDE / Continue at (10, 0) plays the arrival,
   any other (10, x) is the camp's free roam; (11, x) is the demo's end. A save
-  from the old demo end at (10, 0) goes on with the arrival. Before the demo's
-  end the forest's map is swapped for a small one (gs188 group 16): the
-  save asks for heap that map holds.
+  from the old demo end at (10, 0) goes on with the arrival. The demo end's
+  save is made on the forest's map, as EoS's: the scripted save
+  (`SkyStory_SaveGame`, `src/sky_story.c`) lets the map's collision buffer go
+  for the write and rebuilds it after, as Red's save menu does (the save's
+  24 KB did not fit beside the forest's 35 KB of collision).
+- **Debug menu**: Scenes lists chapter 9 (the arrival, Foggy Forest, its
+  clear, after the save) and the flashbacks (`s_script_SKY_CH9_FLASHBACKS`,
+  `tools/make_sky_debug_scenes.py`).
 
 ## Free roam
 

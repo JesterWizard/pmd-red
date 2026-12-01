@@ -14,7 +14,8 @@
  * cleared: (10, 3)), 5 m09a0401 (a faint), 6 m09a0601 (beyond Foggy Forest),
  * 7-10 m09d0612-m09d0615 (the dizzy spells), 11 m09d0212, 12 m09a0605 (the
  * rune stone), 13 m09a0606, 14 m09a0608 (Fogbound Lake, the save), 15 m09a0701,
- * 16 the demo end's stage (a small map, hidden: the save needs the heap).
+ * 16 m09d0112 and 17 m09d0652 (flashbacks EoS plays in its chapters 15 and 19:
+ * s_script_SKY_CH9_FLASHBACKS, the debug menu's Scenes).
  *
  * Foggy Forest is Red's Mt. Blaze (SCRIPT_DUNGEON_MT_BLAZE, DUNGEON_ENTER 11),
  * Forest Path Mt. Blaze Peak (12); after either SKY_CH9_GETOUT_EVENT runs
@@ -117,11 +118,23 @@ static const struct ScriptCommand s_script_SKY_CH9_AFTER_SAVE[] = {
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH9_FLAG_SAVED, 0),
     SET_PLACE_MODE(1),
     EXECUTE_SUBSTATION(MAP_SKY_FOGGY_FOREST_END, 15, 0),        /* m09a0701 */
-    /* off the forest's streamed map (3179 tiles): the demo end's save needs the heap */
-    EXECUTE_SUBSTATION(MAP_SKY_FOGBOUND_LAKE_VIEW, 16, 0),
     SCENARIO_CALC(SCENARIO_MAIN, 11, 0),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
     JUMP_SCRIPT(SKY_DEMO_END_EVENT),
+};
+
+/* EoS's two other M09 scenes are flashbacks it plays in later chapters:
+ * m09d0112 (its chapter 15: at the base camp the hero knows the place) and
+ * m09d0652 (its chapter 19: the rune stone opens). The demo's story ends
+ * before them; this list is for the debug menu's Scenes
+ * (tools/make_sky_debug_scenes.py), which plays them and then the camp's free
+ * roam. */
+UNUSED static const struct ScriptCommand s_script_SKY_CH9_FLASHBACKS[] = {
+    DEBUGINFO_O(9010),
+    SET_PLACE_MODE(1),
+    EXECUTE_SUBSTATION(MAP_SKY_BASE_CAMP, 16, 0),               /* m09d0112: I know this place (EoS chapter 15) */
+    EXECUTE_SUBSTATION(MAP_SKY_FOGGY_FOREST_END, 17, 0),        /* m09d0652: the rune stone opens (EoS chapter 19) */
+    SKY_CH9_BASE_CAMP,
 };
 
 /* make DEBUG_BOOT_EVENT=SKY_CH9_START: chapter 9 from its start ((10, 0), as

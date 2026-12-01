@@ -20,6 +20,8 @@ debug_file src/data/ground/sky/ground_data_d06p01_station.h
 #   group 13  m09a0606  (EoS SCRIPT/P03P02A/m09a0606.ssb)
 #   group 14  m09a0608  (EoS SCRIPT/V09P04A/m09a0608.ssb)
 #   group 15  m09a0701  (EoS SCRIPT/P03P02A/m09a0701.ssb)
+#   group 16  m09d0112  (EoS SCRIPT/D08P11A/m09d0112.ssb: a chapter-15 flashback)
+#   group 17  m09d0652  (EoS SCRIPT/P03P01A/m09d0652.ssb: a chapter-19 flashback)
 
 ```c
 #include "sky_story.h"
@@ -3785,6 +3787,13 @@ script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_NPC who=SKUNTANK text=" Is finished! Chaw-haw!"
     TEXTBOX_CLEAR
     WAIT 90
+    FANFARE_STOP2 SE_SKY_APPLES_ROLL   # EoS: the apples' loop (se_Play(6674)) ends with the scene
+    # EoS: the acting ends, its actors and objects go (their memory: the demo
+    # end's save needs the heap, on this map as in EoS)
+    CANCEL_ENTITIES -1 0
+    CANCEL_ENTITIES -1 1
+    CANCEL_ENTITIES -1 2
+    CANCEL_ENTITIES -1 3
     RET
 end
 
@@ -4150,13 +4159,203 @@ end
 # group 16: the demo's end's stage (not EoS's)
 # ------------------------------------------------------------------------
 
+# ------------------------------------------------------------------------
+# group 16: EoS m09d0112 (D08P11A), a flashback EoS plays in its chapter 15:
+# the hero at the base camp knows the place. Not reached in the demo (the
+# debug menu's Scenes list plays it).
+# ------------------------------------------------------------------------
+
 script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=4154
+    DEBUGINFO line=4169
     SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
+    SELECT_MAP SKY_BASE_CAMP
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=180 y=440   # EoS camera_SetMyself<performer 0>
+    SKY_VISION_TINT on=TRUE   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback)
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    FADE2_IN wait=TRUE frames=0
+    WAIT 30
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 65   # <- PARTNER done
+    PORTRAIT place=MIDLEFT_TOP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Hm? What's wrong,\n{NAME_0}?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=PLAYER emotion=NORMAL
+    MSG_QUIET who=PLAYER text="(...)"
+    MSG_QUIET who=PLAYER text="(What's this weird sensation?)"
+    MSG_QUIET who=PLAYER text="(I don't know why I'm feeling this way...)"
+    MSG_QUIET who=PLAYER text="(I...)"
+    MSG_QUIET who=PLAYER text="(Wait a second! I know this place!)"
+    TEXTBOX_CLEAR
     FADE_OUT wait=TRUE frames=30
-    SELECT_MAP SKY_FOGBOUND_LAKE_VIEW   # a small map (the save needs the heap)
-    SKY_SHOW_MAP FALSE
+    FADE2_OUT wait=TRUE frames=0
+    # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
+    FADE2_IN wait=TRUE frames=0   # the text layer back for the next scene
     RET
+end
+
+script g16_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=4204
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g16_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=4212
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    CALL_SCRIPT QUESTION_FUNC
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    HALT
+end
+
+script g16_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
+    DEBUGINFO line=4223
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g16_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
+    DEBUGINFO line=4230
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+actors g16_s0_lives
+    actor kind=0 facing=NORTH x=39 y=66.5 script=g16_s0_player   # EoS PLAYER
+    actor kind=34 facing=SOUTHEAST x=35 y=62.5 script=g16_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_BIDOOF facing=SOUTH x=37 y=55.5 script=g16_s0_bidoof   # EoS NPC_BIPPA
+    actor kind=SKY_LIVES_CHATOT facing=NORTH x=37 y=49.5 script=g16_s0_chatot   # EoS NPC_PERAPPU
+end
+
+# ------------------------------------------------------------------------
+# group 17: EoS m09d0652 (P03P01A), a flashback EoS plays in its chapter 19:
+# the rune stone opens. Not reached in the demo (the debug menu's Scenes list
+# plays it).
+# ------------------------------------------------------------------------
+
+script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=4250
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
+    SELECT_MAP SKY_FOGGY_FOREST_END
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=260 y=380   # EoS camera_SetMyself<performer 0>
+    SKY_VISION_TINT on=TRUE   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback)
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    FADE2_IN wait=TRUE frames=0
+    WAIT 30
+    ALERT_CUE 64   # -> P03P01A1_127
+    # eos: WaitExecuteLives(P03P01A1_127): it runs its own coroutine, not waited for
+    CAMERA_SHAKE mode=CUSTOM amp=1 period=1   # EoS camera_SetEffect(2, 1, 1.0);
+    WAIT 15
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> CORPHISH (waits until it is ready)
+    AWAIT_CUE_COND 70 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 71   # <- PARTNER done
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    WAIT 5
+    AWAIT_CUE_COND 68 0   # -> CORPHISH (waits until it is ready)
+    WAIT 5
+    ALERT_CUE 70   # -> PARTNER
+    PORTRAIT place=MIDRIGHT_BOTTOM_FLIP who=PARTNER emotion=SUPRISED
+    # eos: message_FacePositionOffset(-4, -2); (the face stays at its place on the GBA)
+    MSG_NPC who=PARTNER text=" Wa-waah! Watch out! Everyone,\nwe have to get back!"
+    TEXTBOX_CLEAR
+    SKY_CAMERA_MOVE dy=200 speed=256   # EoS MovePositionOffset<performer 0>(1, 0, 200);
+    AWAIT_CUE_COND 70 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> CORPHISH (waits until it is ready)
+    ALERT_CUE 64   # -> P03P01A1_127
+    # eos: WaitExecuteLives(P03P01A1_127): it runs its own coroutine, not waited for
+    WAIT 80
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    FADE2_IN wait=TRUE frames=0
+    RET
+end
+
+script g17_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=4296
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 66
+    EMOTION_EFFECT SWEAT
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=0 dy=200
+    HALT
+end
+
+script g17_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=4309
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 70
+    CALL_SCRIPT JUMP_SURPRISE_FUNC   # EoS CORO_JUMP_SURPRISE_FUNC_SERIES
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    EMOTION_EFFECT SWEAT
+    AWAIT_CUE 70
+    WALK_RELATIVE speed=256 dx=0 dy=200
+    HALT
+end
+
+script g17_s0_corphish   # EoS actor NPC_HEIGANI, layer 0
+    DEBUGINFO line=4324
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 68
+    EMOTION_EFFECT SWEAT
+    AWAIT_CUE 68
+    WALK_RELATIVE speed=256 dx=0 dy=200
+    HALT
+end
+
+script g17_s0_obj0_p03p01a1   # EoS object P03P01A1_127, layer 0
+    DEBUGINFO line=4337
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    # EoS: its own coroutine (def ... for object P03P01A1_127)
+    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(1024): drawn over the map's front layer
+    # (EoS: its coroutine holds; the station's calls below drive it)
+    AWAIT_CUE 64
+    SELECT_ANIMATION 4   # EoS SetAnimation(18)
+    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
+    AWAIT_CUE 64
+    SELECT_ANIMATION 5   # EoS SetAnimation(19)
+    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
+    HALT
+end
+
+actors g17_s0_lives
+    actor kind=0 facing=NORTHEAST x=42 y=58.5 script=g17_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=45 y=58.5 script=g17_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_CORPHISH facing=WEST x=52.5 y=58.5 script=g17_s0_corphish   # EoS NPC_HEIGANI
+end
+
+objects g17_s0_objs
+    object kind=SKY_OBJ_RUNE_STONE w=2 h=1 x=46 y=52.5 script=g17_s0_obj0_p03p01a1   # EoS P03P01A1_127
 end
 
 stations
@@ -4177,6 +4376,7 @@ stations
     g14_s0_station
     g15_s0_station
     g16_s0_station
+    g17_s0_station
 end
 
 sectors g0
@@ -4249,7 +4449,11 @@ sectors g15
 end
 
 sectors g16
-    sector station=16
+    sector actors=g16_s0_lives station=16
+end
+
+sectors g17
+    sector actors=g17_s0_lives objects=g17_s0_objs station=17
 end
 
 groups
@@ -4270,4 +4474,5 @@ groups
     g14
     g15
     g16
+    g17
 end

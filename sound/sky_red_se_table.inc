@@ -277,7 +277,7 @@ song sky_se_1b0b,  5,  5    @ 572: SE_NUM_EVENT_MAIN11_GAYA_01_L
 song sky_se_1a0f,  5,  5    @ 573: SE_NUM_EVENT_MAIN09_HIDERIISHI_02
 song sky_se_1a10,  5,  5    @ 574: SE_NUM_EVENT_MAIN09_FLASH_01
 song sky_se_1a11,  5,  5    @ 575: SE_NUM_EVENT_MAIN09_FLASH_02
-song sky_se_1a12,  5,  5    @ 576: SE_NUM_EVENT_MAIN09_RINGO_L
+song sky_se_1a12,  7,  7    @ 576: SE_NUM_EVENT_MAIN09_RINGO_L
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0

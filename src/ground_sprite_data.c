@@ -56,6 +56,7 @@ const char *const gUnknown_81178F4[] = {
     "appletreec",  /* 49: 0x131 */
     "campsparklec", /* 50: 0x132 */
     "runestonec",  /* 51: 0x133 */
+    "sharpedoboulderc", /* 52: 0x134 */
 #endif
     NULL
 };
@@ -188,6 +189,9 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 1, 0x132, "campsparklep" },
     { 3, 0x133, "runestonep" },
     { 1, 0x133, "runestonestillp" },
+    /* Sharpedo Bluff's greenery over the cave (GROUND/h01p99d1.wan), on its own
+     * EoS palette (Red's shared ones turn its leaves orange). */
+    { 3, 0x134, "sharpedoboulderp" },
 #endif
     { -1, 0x000, NULL }
 };

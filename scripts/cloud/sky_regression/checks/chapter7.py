@@ -100,3 +100,16 @@ def cafe_spring(t):
     expect(got["cafe_back"] == "MAP_SKY_CROSSROADS", f"the café's way out went to {got['cafe_back']}")
     expect(got["spring_free"] == "MAP_SKY_HOT_SPRING_CH3", f"the list went to {got['spring_free']}")
     return ", ".join(f"{k}: {v}" for k, v in got.items())
+
+
+@check("crossave", "The crossroads' watering hole across from Spinda's Café (EoS P01P01A enter42) saves; "
+                   "Continue comes back to the crossroads by it (EoS layer 25)")
+def crossroads_save(t):
+    yield from t.wait_event("cross_continued_at")
+    asked, saved = t.run.data.get("cross_asked"), t.run.data.get("cross_saved")
+    expect("save your adventure" in (asked or ""), f"A at the watering hole showed {asked!r}")
+    expect(saved == "MAP_SKY_CROSSROADS", f"saved on {saved}")
+    where, at = t.run.data.get("cross_continued"), t.run.data.get("cross_continued_at")
+    expect(where == "MAP_SKY_CROSSROADS", f"Continue went to {where}")
+    expect(at == (36.0, 21.5), f"Continue put the hero at {at}, not by the watering hole (36, 21.5)")
+    return f"saved; Continue: {where} at {at}"

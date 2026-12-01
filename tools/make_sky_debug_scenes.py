@@ -37,6 +37,7 @@ CH2 = "src/data/ground/sky/sky_ch2_events.h"
 CH3 = "src/data/ground/sky/sky_ch3_events.h"
 CH4 = "src/data/ground/sky/sky_ch4_events.h"
 CH5 = "src/data/ground/sky/sky_ch5_events.h"
+CH9 = "src/data/ground/sky/sky_ch9_events.h"
 SCENES = {
     "d01p01": "events/sky/scenes/sky_d01p01_scenes.scene",   # gs178, chapter 1
     "d01p02": "events/sky/scenes/sky_d01p02_scenes.scene",   # gs179, Beach Cave's pit
@@ -44,9 +45,10 @@ SCENES = {
     "d02p02": "events/sky/scenes/sky_d02p02_scenes.scene",   # gs181, chapter 3
     "d03p01": "events/sky/scenes/sky_d03p01_scenes.scene",   # gs182, chapter 4
     "d04p01": "events/sky/scenes/sky_d04p01_scenes.scene",   # gs184, chapter 5
+    "d06p01": "events/sky/scenes/sky_d06p01_scenes.scene",   # gs188, chapter 9
 }
 STATION_FILE = {"gs178": "d01p01", "gs179": "d01p02", "gs180": "d02p01", "gs181": "d02p02",
-                "gs182": "d03p01", "gs184": "d04p01"}
+                "gs182": "d03p01", "gs184": "d04p01", "gs188": "d06p01"}
 # chapter 1's scene names (its scene file lists them in a header table)
 CH1_NAMES = {
     ("d01p01", 4): ("m01a0101", "Storm at sea"), ("d01p01", 5): ("m01a0103", "Washed ashore"),
@@ -76,6 +78,9 @@ NAMES = {
     "m05d0335": "the night: the falls", "m05a0804": "the night", "m05a0806": "the night",
     "m03d0412": "the night: the square", "m05a0808": "the night", "m05d0312": "the night: the falls",
     "m05d0612": "the night: the depths", "m05a0811": "the night", "m05a0401": "That didn't end well...",
+    "m09d0612": "the voices: That's it!", "m09d0613": "Whose voice was that?",
+    "m09d0614": "the voices: the Drought Stone", "m09d0615": "only a voice",
+    "m09d0212": "the camp: the red stone", "m09a0606": "Fogbound Lake", "m09a0701": "Team Skull's apples",
 }
 # scenes that start at another scenario than the one carried to them
 # ((list, group): scenario): the faint path's first night back (m02a0601-0603)
@@ -109,6 +114,11 @@ LISTS = [
     (5, "Waterfall Cave cleared", CH5, "SKY_WATERFALL_CAVE_CLEARED", (6, 5), "d04p01", False),
     (5, "The night", CH5, "SKY_CH5_NIGHT", (6, 6), "d04p01", False),
     (5, "Fainted in Waterfall Cave", CH5, "SKY_WATERFALL_CAVE_FAINTED", (6, 5), "d04p01", False),
+    (9, "The base camp", CH9, "SKY_CH9_ARRIVAL", (10, 0), "d06p01", True),
+    (9, "Foggy Forest cleared", CH9, "SKY_FOGGY_FOREST_CLEARED", (10, 2), "d06p01", False),
+    (9, "After the save", CH9, "SKY_CH9_AFTER_SAVE", (10, 2), "d06p01", False),
+    # EoS plays these two in its chapters 15 and 19 (not in the demo's story)
+    (9, "Flashbacks (EoS chapters 15, 19)", CH9, "SKY_CH9_FLASHBACKS", (10, 2), "d06p01", False),
 ]
 # the dungeons, by their debug events: (chapter, name, script id, before which list)
 DUNGEONS = [
@@ -116,6 +126,7 @@ DUNGEONS = [
     (3, "Mt. Bristle (dungeon)", "SKY_MT_BRISTLE_DEBUG_EVENT", "SKY_MT_BRISTLE_CLEARED"),
     (3, "Mt. Bristle's peak: Drowzee", "SKY_MT_BRISTLE_PEAK_DEBUG_EVENT", "SKY_MT_BRISTLE_PEAK_CLEARED"),
     (5, "Waterfall Cave (dungeon)", "SKY_WATERFALL_CAVE_DEBUG_EVENT", "SKY_WATERFALL_CAVE_CLEARED"),
+    (9, "Foggy Forest (dungeon)", "SKY_FOGGY_FOREST_DEBUG_EVENT", "SKY_FOGGY_FOREST_CLEARED"),
 ]
 LABEL_MAX = 30   # what fits the list window after the chapter (src/custom_debug_menu.c)
 MAP_SCENE_FILE = {"MAP_TINY_WOODS_END": "d01p02", "MAP_TINY_WOODS_ENTRY": "d01p01"}
@@ -137,7 +148,7 @@ def script_body(path: str, name: str) -> list[str]:
     """the lines of `s_script_<name>[]` (its first definition: the sky one)"""
     text = (ROOT / path).read_text(encoding="utf-8").split("\n")
     start = next(i for i, l in enumerate(text)
-                 if re.match(rf"static const struct ScriptCommand s_script_{name}\[\] = \{{", l))
+                 if re.match(rf"(?:UNUSED )?static const struct ScriptCommand s_script_{name}\[\] = \{{", l))
     body = []
     for l in text[start + 1:]:
         if l.startswith("};"):
@@ -223,7 +234,7 @@ def main() -> int:
                 if re.match(r"[cm]\d\d[ad]\d{4}", cm.group(1)):
                     eos = eos or cm.group(1)
                 desc = cm.group(2)
-            desc = re.sub(r"\s*\(gs180\)", "", desc).strip(' :"')
+            desc = re.sub(r"\s*\(gs18[01]\)", "", desc).strip(' :"')
             if eos in NAMES and (not desc or desc == title):
                 desc = NAMES[eos]
             desc = desc or title
