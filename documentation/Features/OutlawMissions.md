@@ -33,7 +33,7 @@ Toggle: `gRuntimeConfig.outlaw_missions` in [`configs/runtime.c`](../../configs/
 5. `SpawnWildMonsOnFloor` spawns that species as `BEHAVIOR_OUTLAW` at a level from `sOutlawLevelTable[GetDungeonLocMissionDifficulty]` (EoS `OUTLAW_LEVEL_TABLE` values). Spawn priority: tile adjacent to the leader, else adjacent to the partner, else the leader's room, else any monster spawn tile.
 6. After the destination-floor banner, the outlaw speaks **one of five** random taunt lines (with portrait).
 7. Defeating the outlaw (not recruitable) marks the job complete. EXP gain is shown first, then the defeated dialogue, then the offer to leave the dungeon.
-8. On successful exit, `MAIL_TYPE_UNK8` → `UNK9`. At Pelipper Post, `sub_8096AF8` / `TYM_Create` run the thank-you scene, then `MR_Create` pays the usual mission reward.
+8. On successful exit, `MAIL_TYPE_UNK8` → `UNK9`. At Pelipper Post, `sub_8096AF8` / `TYM_Create` run the thank-you scene, then `MR_Create` pays the usual mission reward. In the sky build (Explorers of Sky demake) the reward is paid at the guild's B1F by Officer Magnezone, as in EoS: [SkyDemake.md, "Job rewards"](SkyDemake.md#job-rewards).
 
 Difficulty uses the same +2 bump as escort missions for board/rewards (`sub_803C1B4`). Combat level uses base difficulty only.
 

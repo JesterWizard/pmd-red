@@ -48,9 +48,26 @@ static const struct ScriptCommand s_script_SKY_NEXT_MORNING[] = {
  * (`case >= 0`): the same day ends at (6, 0). A save at (5, 6)-(5, 8) from an
  * earlier build gets there at its next day's end.) Then dinner (chapter 2's c00a0501, c00a0601), the
  * good night (c00a0301) and the morning: chapter 4's card at (5, 0), or the
- * morning of any day. Before (4, 7) a dungeon's exit goes to EVENT_DIVIDE. */
+ * morning of any day. Before (4, 7) a dungeon's exit goes to EVENT_DIVIDE.
+ * The job rewards come first, as in EoS. */
+/* EoS's job rewards (SCRIPT/G01P03A/request.ssb): back from a dungeon with
+ * jobs done, each one's client thanks the team at the guild's B1F and pays the
+ * reward (Officer Magnezone an outlaw's bounty) before the day goes on. gs181's
+ * group SKY_JOB_REWARD_GROUP (events/sky/scenes/sky_d02p02_scenes.scene) plays
+ * one job a run, as Red's Pelipper Post Office loop did: SCENARIO_SELECT is
+ * (56, slot) until SPECIAL_TEXT_UNK_22 (src/textbox.c) finds none left and sets
+ * it to (0, 0). A day ended any other way (the sentry duty) has no job done:
+ * the group returns at once, nothing is shown. */
+#define SKY_JOB_REWARD_ROWS(label)                                                    \
+    SCENARIO_CALC(SCENARIO_SELECT, 56, 0),                                            \
+  LABEL(label),                                                                       \
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B1F_CH3, SKY_JOB_REWARD_GROUP, 0),               \
+    CJUMP_SCENARIO_0(SCENARIO_SELECT),                                                \
+    COND(JUDGE_EQ, 56, label)
+
 static const struct ScriptCommand s_script_SKY_DAY_END[] = {
     DEBUGINFO_O(4061),
+    SKY_JOB_REWARD_ROWS(40),
     JUMPIF_SCENE_LT(SCENARIO_MAIN, 4, 7, /* to label */ 0),
     SET_PLACE_MODE(1),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 4, 7, /* to label */ 1),

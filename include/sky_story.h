@@ -630,6 +630,8 @@ void GroundMap_SkyBackEffect(s32 effect);
  *     (5, 0) / (4, 7)). */
 #define SKY_NEXT_MORNING_EVENT     EVENT_M01E04A_L000
 #define SKY_DAY_END_EVENT          EVENT_M01E04A_L001
+/* gs181's group with EoS's job rewards (request.ssb), run by SKY_DAY_END_EVENT */
+#define SKY_JOB_REWARD_GROUP       70
 #define SKY_CH4_MORNING_EVENT      EVENT_M01E04A_L002
 #define SKY_CH4_SENTRY_EVENT       EVENT_M01E04A_L003
 #define SKY_SENTRY_DUTY_EVENT      EVENT_M01E04A_L004
@@ -666,6 +668,12 @@ void GroundMap_SkyBackEffect(s32 effect);
 /* make DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT: Marowak Dojo's first visit at (6, 2)
  * (m00p0501, then the hall: events/sky/scenes/sky_t01p05_scenes.scene). */
 #define SKY_DOJO_DEBUG_EVENT             EVENT_M01E05B_L002
+
+/* make DEBUG_BOOT_EVENT=SKY_JOB_REWARD_DEBUG_EVENT: back from a job run in
+ * Drenched Bluff with two jobs done (SKY_DEBUG_JOBS_DONE: an outlaw, a rescue)
+ * at (4, 7): the job rewards (gs181 group SKY_JOB_REWARD_GROUP), then the day's
+ * end (SKY_DAY_END_EVENT). */
+#define SKY_JOB_REWARD_DEBUG_EVENT       EVENT_M01E05B_L003
 
 /* Chapter 6 (documentation/Features/SkyChapter6.md) runs in Red's slots
  * EVENT_M01E05B_L004, _L005 and EVENT_M01E06A_* (not reached in the sky

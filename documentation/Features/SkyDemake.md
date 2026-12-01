@@ -9,6 +9,7 @@ under `events/sky/`, with a local editor: see [EventEditor.md](../EventEditor.md
 
 - [Introduction](#introduction)
 - [What plays](#what-plays)
+- [Job rewards](#job-rewards)
 - [Building](#building)
 - [EoS maps](#eos-maps)
 - [Beach Cave and the boss](#beach-cave-and-the-boss)
@@ -471,6 +472,49 @@ and `src/data/sky_storm_cliff.h` from the ROM and from `bolt_1..4.png`, the
 bolt's four frames as captured (DS screen coordinates).
 
 ---
+
+## Job rewards
+
+Back from a dungeon with jobs done, EoS plays `SCRIPT/G01P03A/request.ssb` at
+the guild's B1F before the day goes on: each client thanks the team and pays
+the reward (`message_Menu(MENU_JOB_REWARD_TEXT)`, with the job-clear music),
+and Officer Magnezone, flanked by two Magnemite with the outlaw behind him,
+pays an outlaw's bounty at the Outlaw Notice Board.
+
+- **Where it runs**: `SKY_DAY_END_EVENT` starts with `SKY_JOB_REWARD_ROWS`
+  (`src/data/ground/sky/sky_ch4_events.h`): SCENARIO_SELECT (56, 0), then gs181's
+  group `SKY_JOB_REWARD_GROUP` (70, `events/sky/scenes/sky_d02p02_scenes.scene`)
+  once per job until `SPECIAL_TEXT_UNK_22` finds none (Red's Pelipper Post
+  Office loop, EVENT_R00E01A_L001). Every job dungeon's exit (Beach Cave,
+  Drenched Bluff, Mt. Bristle, Waterfall Cave, Apple Woods) ends in
+  `SKY_DAY_END_EVENT`; a day ended by the sentry duty has no job done and
+  shows nothing.
+- **The scene** (EoS's SSA layers): sector 1 the client (lives kind 30) at the
+  Job Bulletin Board, sector 3 the client and the target (kind 31), sector 4
+  Magnezone, the Magnemite and the outlaw (kind 31); the team in front. Kinds
+  30 / 31 read the job's species from SCENARIO_SELECT's slot
+  (`src/ground_lives.c`).
+- **The text** (`src/textbox.c` sky `SPECIAL_TEXT_UNK_22` / `_23`,
+  `src/thank_you_messages.c`, `src/mission_reward.c`): Red's thank-you and
+  reward screens with EoS's lines (`MESSAGE/text_e.str` 609-619, 622, 647,
+  649, 660, 662, 672, 673). An outlaw's reward comes from Magnezone (his name and
+  face). EoS's jobs pay ten times Red's Poké (`sub_803C21C`, so the boards show
+  the same amount); the guild keeps nine tenths until the team graduates, so
+  the team gets "the team's share" (`SKY_TEAM_SHARE`), Red's amount. No Friend Area rewards.
+  The job was counted (`CLEAR_COUNT`) when it was done in the dungeon, so the
+  reward does not count it again. The jobs leave the Job List afterwards.
+- **Who can be a client, a target or an outlaw**: only species whose sprite
+  the sky build links (`SkyJobSpeciesHasSprite`, `src/code_80958E8.c`), so no
+  job shows the Decoy doll in the dungeon or at the rewards.
+- **Job runs' exits**: from the crossroads, once a dungeon is open and the
+  story is past (3, 3), a run is a job run (`DUNGEON_ENTER` 81,
+  `sub_80A2750`). Beach Cave's and Drenched Bluff's exits
+  (`GETOUT_M01E01A` / `02A`) take `GETOUT_JOB_RUN_LABEL`, the sky path, instead
+  of Red's `GETOUT_R00E01A`, whose Pelipper Post Office scene the sky build
+  does not have (the screen stayed black).
+- **Test**: `make DEBUG_BOOT_EVENT=SKY_JOB_REWARD_DEBUG_EVENT` (two jobs done in
+  Drenched Bluff by `SKY_DEBUG_JOBS_DONE`, special process 0x85); the
+  `jobreward` ROM's `job_rewards` check.
 
 ## Building
 
@@ -2028,6 +2072,7 @@ path is printed. The script exits 1 when a check fails. It builds the tools
 | `after` | `DEBUG_BOOT_EVENT=EVENT_M01E01A_L003` | the story presses through m01a0701 and m01a0702; A at the save prompt (Save); reset, Continue; the story presses into chapter 2 | 15000 |
 | `perf` | `DEBUG_BOOT_EVENT=EVENT_DIVIDE DEBUG_BOOT_SEED=7` | the story to Beach Cave B1F (always the same floor); stand 120 frames, walk 60 tiles towards the farthest tile, dash 60 tiles (B held), with CPU load measured | ~22500 |
 | `bluff` | `DEBUG_BOOT_EVENT=SKY_DRENCHED_BLUFF_DEBUG_EVENT DEBUG_BOOT_SEED=7 DEBUG_BOOT_LEVEL=8` | boot into Drenched Bluff B1F; on each floor walk to the stairs (a Pokémon in the way is attacked, a hint box gets A) and take them; after B6F the story presses through chapter 2's end into chapter 3's card and morning (Save) to free roam in the crew room; reset, Continue | ~26700 |
+| `jobreward` | `DEBUG_BOOT_EVENT=SKY_JOB_REWARD_DEBUG_EVENT` | the story presses (A every 60 frames): as if back from a job run in Drenched Bluff with two jobs done (an outlaw, a rescue), the rewards at the guild's B1F, then the day's end to dinner | ~3300 |
 | `bristle` | `DEBUG_BOOT_EVENT=SKY_MT_BRISTLE_DEBUG_EVENT DEBUG_BOOT_SEED=7 DEBUG_BOOT_LEVEL=15` | as `bluff` through Mt. Bristle 1F-9F; the cleared placeholder enters the peak: the story presses through the cutscene, then walk to Drowzee and attack (a floor without stairs: the nearest wild Pokémon) until the dungeon ends; then chapter 3's story presses (`ch3_story`) through EVENT_M03_10_13 to the demo end (Save); reset, Continue | ~46200 |
 | `peak` | `DEBUG_BOOT_EVENT=SKY_MT_BRISTLE_PEAK_DEBUG_EVENT DEBUG_BOOT_SEED=7` | the peak fight from its debug boot with a level-1 team, as `bristle`'s peak (the team faints); `ch3_story` through the faint path to free roam (the morning's save), reset, Continue, out of the crew room: the address and m03a0702 to free roam on B2F | ~8100 |
 | `ch3` | `DEBUG_BOOT_EVENT=SKY_CH3_START` | chapter 3 from its card (`ch3_story`: A 20 frames into each box and menu, the save prompts: Save; A every 60 frames out of free roam; free roam = no map script, no box, the hero's flags 0x1D); after the morning's save reset, Continue; walks by the hero's tile (`gGroundLives`): out of the crew room, up off B2F's address spot, the square's east edge, west to the Kecleon brothers (A, then B out of the shop), back into the square, the crossroads, the guild's entrance, 1F, B1F; A on Bidoof (Yes) into Mt. Bristle | ~39200 |
@@ -2105,6 +2150,7 @@ spots or colour counts in a region. No check compares whole-screen hashes.
 | `bluff_tileset` | bluff | on B1F-B6F the BG tiles at VRAM 0x06008000 are `sDrenchedBluffTiles`, and gDungeon holds EoS's floor properties (from `sky_drenched_bluff_floors.h`, tileset 0x2A, money cap rescaled) |
 | `bluff_enemies` | bluff | on every floor each wild Pokémon is one of EoS's species for that floor, at EoS's level, knowing only moves of its EoS learnset up to that level, with PP |
 | `bluff_music` | bluff | `MUS_SKY_DRENCHED_BLUFF` (944) on the BGM player on every floor |
+| `job_rewards` | jobreward | the job rewards ([Job rewards](#job-rewards)): Magnezone's arrest and bounty lines, Bidoof's thanks and reward, the team's share (200 and 100 Poké: a tenth of 2,000 and 1,000), the Oran Berry, the team's money +300, both job slots empty after, then the mess hall |
 | `bluff_guaranteed_items` | bluff | EoS's guaranteed items lie on their floor: a Big Apple on B3F, a Max Elixir on B4F |
 | `bluff_end` | bluff | B6F's stairs end the dungeon (no B7F): `START_MODE` is `STARTMODE_DUNGEON_WON`, `DUNGEON_ENTER` 1, `SCENARIO_MAIN` 3, then the cleared event shows a message on the ground |
 | `bristle_boots` | bristle | the debug boot reaches Mt. Bristle (dungeon 2, `DUNGEON_ENTER` 2) 1F with the team under control |

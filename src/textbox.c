@@ -1255,7 +1255,6 @@ static const unkStruct_3001B64_unk418 gUnknown_8116278 =
     .unkC = sub_802DFD8,
 };
 
-#ifndef SKY_STORY
 static const unkStruct_3001B64_unk418 gUnknown_8116288 =
 {
     .unk0 = 1,
@@ -1263,7 +1262,6 @@ static const unkStruct_3001B64_unk418 gUnknown_8116288 =
     .unk8 = TYM_Destroy,
     .unkC = TYM_Update,
 };
-#endif
 
 // These 3 are identical
 static const unkStruct_3001B64_unk418 gUnknown_8116298 =
@@ -1834,6 +1832,56 @@ static bool8 sub_809B648(void)
                 sTextbox->unk418 = &gUnknown_8116288;
                 return 1;
             }
+          }
+#else
+          /* EoS's job rewards (SCRIPT/G01P03A/request.ssb, the guild's B1F):
+           * SkyJobRewards in src/data/ground/sky/sky_ch4_events.h runs gs181's
+           * group SKY_JOB_REWARD_GROUP once for each job done in the dungeon
+           * just left while SCENARIO_SELECT is (56, slot). UNK_22 finds the next
+           * one (from the slot on): 1 the client alone, 3 the client and the
+           * target, 4 an outlaw (Officer Magnezone's arrest); 0 none left: the
+           * done jobs leave the Job List and SCENARIO_SELECT goes back to (0, 0).
+           * UNK_23 plays the thank-you and the reward (src/thank_you_messages.c,
+           * src/mission_reward.c). The job was counted (CLEAR_COUNT) when it was
+           * done in the dungeon (src/dungeon_jobs.c), so not here. */
+          case SPECIAL_TEXT_UNK_22: {
+            u8 dungeon;
+            u32 main, slot;
+            struct unkStruct_8096AF8 job;
+
+            if (sub_8099328(&dungeon)) {
+                GetScriptVarScenario(SCENARIO_SELECT, &main, &slot);
+                for (; slot < MAX_ACCEPTED_JOBS; slot++) {
+                    sub_8096AF8(&job, slot, dungeon);
+                    if (job.unk0) {
+                        ScenarioCalc(SCENARIO_SELECT, main, slot);
+                        if (GetJobSlotInfo(slot)->missionType == WONDER_MAIL_MISSION_TYPE_OUTLAW_HUNT)
+                            sTextbox->unk430 = 4;
+                        else if (job.targetSpecies != MONSTER_NONE)
+                            sTextbox->unk430 = 3;
+                        else
+                            sTextbox->unk430 = 1;
+                        return 0;
+                    }
+                }
+            }
+            sTextbox->unk430 = 0;
+            sub_8096BD0();
+            ScenarioCalc(SCENARIO_SELECT, 0, 0);
+            return 0;
+          }
+          case SPECIAL_TEXT_UNK_23: {
+            u8 dungeon;
+            u32 main, slot;
+
+            if (!sub_8099328(&dungeon))
+                return 0;
+            GetScriptVarScenario(SCENARIO_SELECT, &main, &slot);
+            if (!TYM_Create(slot, dungeon))
+                return 0;
+            ScenarioCalc(SCENARIO_SELECT, main, slot + 1);
+            sTextbox->unk418 = &gUnknown_8116288;
+            return 1;
           }
 #endif
           case SPECIAL_TEXT_DOJO_ENTER:

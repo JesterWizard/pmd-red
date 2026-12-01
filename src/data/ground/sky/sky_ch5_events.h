@@ -199,6 +199,18 @@ static const struct ScriptCommand s_script_SKY_BOARDS_DEBUG[] = {
     JUMP_LABEL(0),
 };
 
+/* make DEBUG_BOOT_EVENT=SKY_JOB_REWARD_DEBUG_EVENT: as if back from a job run in
+ * Drenched Bluff (DUNGEON_ENTER 81, its index) with two jobs done, at (4, 7):
+ * the job rewards, then the day's end. */
+static const struct ScriptCommand s_script_SKY_JOB_REWARD_DEBUG[] = {
+    DEBUGINFO_O(5009),
+    SCENARIO_CALC(SCENARIO_MAIN,  4,  7),
+    UPDATE_VARINT(CALC_SET, DUNGEON_ENTER, 81),
+    UPDATE_VARINT(CALC_SET, DUNGEON_ENTER_INDEX, SCRIPT_DUNGEON_THUNDERWAVE_CAVE),
+    SKY_DEBUG_JOBS_DONE(),
+    JUMP_SCRIPT(SKY_DAY_END_EVENT),
+};
+
 /* make DEBUG_BOOT_EVENT=SKY_CH5_START: chapter 5 from its start (scenario
  * (6, 0), as after chapter 4's last day): the morning (the card). */
 static const struct ScriptCommand s_script_SKY_CH5_START[] = {

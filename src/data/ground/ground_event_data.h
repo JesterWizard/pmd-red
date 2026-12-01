@@ -5846,7 +5846,7 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E05B_L000] =           { EVENT_M01E05B_L000,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L000"),           s_script_SKY_CH5_NIGHT                },
     [EVENT_M01E05B_L001] =           { EVENT_M01E05B_L001,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L001"),           s_script_SKY_BOARDS_DEBUG             },
     [EVENT_M01E05B_L002] =           { EVENT_M01E05B_L002,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L002"),           s_script_SKY_DOJO_DEBUG               },
-    [EVENT_M01E05B_L003] =           { EVENT_M01E05B_L003,           SCRIPT_TYPE_12, _("EVENT_M01E05B_L003"),           s_script_EVENT_M01E05B_L003           },
+    [EVENT_M01E05B_L003] =           { EVENT_M01E05B_L003,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L003"),           s_script_SKY_JOB_REWARD_DEBUG         },
     /* Explorers of Sky chapter 6 (include/sky_story.h, src/data/ground/sky/sky_ch6_events.h) */
     [EVENT_M01E05B_L004] =           { EVENT_M01E05B_L004,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L004"),           s_script_SKY_CH6_MORNING              },
     [EVENT_M01E05B_L005] =           { EVENT_M01E05B_L005,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L005"),           s_script_SKY_CH6_ADDRESS              },

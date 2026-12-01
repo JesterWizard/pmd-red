@@ -3,6 +3,10 @@
 #include "code_803C1B4.h"
 #include "code_803C1D0.h"
 #include "code_80958E8.h"
+#ifdef SKY_STORY
+#include "monster_files_table.h"
+#include "monster_gfx.h"
+#endif
 #include "code_80A26CC.h"
 #include "rescue_scenario.h"
 #include "constants/dungeon.h"
@@ -233,8 +237,14 @@ static bool8 GenerateMailJobInfo(WonderMail *mail)
         mail->targetSpecies = sMailJobSpecies[RandInt(sMailJobSpeciesCount)];
     }
     else {
+#ifdef SKY_STORY
+        /* species the sky build links (SkyJobSpeciesHasSprite) */
+        mail->clientSpecies = MONSTER_STARLY;
+        mail->targetSpecies = MONSTER_SHELLOS;
+#else
         mail->clientSpecies = 0x10;
         mail->targetSpecies = 0x122;
+#endif
     }
 
     if (mail->missionType != WONDER_MAIL_MISSION_TYPE_RESCUE_TARGET
@@ -482,6 +492,48 @@ static u8 sub_8095F28(u8 param_1)
   }
 }
 
+#ifdef SKY_STORY
+/* TRUE when the species' sprite is linked in the sky build: a sprite left out
+ * by tools/sky_sprite_keep.py opens the Decoy doll (src/monster_files_table.c,
+ * whose ax entries are by species: "ax%03d", species - 1). */
+static bool8 SkyJobSpeciesHasSprite(s32 species)
+{
+  if (species <= MONSTER_NONE || species > MONSTER_MAX - 1 || species == MONSTER_DECOY)
+    return FALSE;
+  return gMonsterFiles[species - 1].data != (const void *)&gAxDecoy;
+}
+
+#endif
+#ifdef SKY_STORY
+/* Test hook (SKY_DEBUG_JOBS_DONE, SKY_JOB_REWARD_DEBUG_EVENT): two jobs done
+ * in Drenched Bluff (Red's Thunderwave Cave) as a job run leaves them: an
+ * outlaw (Starly's request: Shellos, Poké) and a rescue (Bidoof's request for
+ * Chingling, Poké and an Oran Berry). */
+void SkyJobs_DebugDone(void)
+{
+  static const struct { u8 missionType, rewardType, item; s16 client, target; } jobs[] = {
+    { WONDER_MAIL_MISSION_TYPE_OUTLAW_HUNT, MONEY, ITEM_NOTHING, MONSTER_STARLY, MONSTER_SHELLOS },
+    { WONDER_MAIL_MISSION_TYPE_RESCUE_TARGET, MONEY_EXTRA, ITEM_ORAN_BERRY, MONSTER_BIDOOF, MONSTER_CHINGLING },
+  };
+  s32 i;
+
+  for (i = 0; i < (s32)ARRAY_COUNT(jobs); i++) {
+    WonderMail *mail = &gUnknown_203B490->jobSlots[i];
+
+    memset(mail, 0, sizeof(*mail));
+    mail->mailType = MAIL_TYPE_UNK9;
+    mail->missionType = jobs[i].missionType;
+    mail->dungeonSeed.location.id = DUNGEON_THUNDERWAVE_CAVE;
+    mail->dungeonSeed.location.floor = 3 + i;
+    mail->dungeonSeed.seed = 7;
+    mail->clientSpecies = jobs[i].client;
+    mail->targetSpecies = jobs[i].target;
+    mail->rewardType = jobs[i].rewardType;
+    mail->itemReward = jobs[i].item;
+  }
+}
+#endif
+
 static void BeginMailJobGeneration(void)
 {
   s32 i;
@@ -495,6 +547,13 @@ static void BeginMailJobGeneration(void)
     /* Wonder Mail stores species in 9 bits (shared with rescue passwords). */
     if (i >= (1 << 9))
       break;
+#endif
+#ifdef SKY_STORY
+    /* a client, target or outlaw is drawn in the dungeon and at the guild's
+     * job rewards: only species whose sprite the sky build links
+     * (tools/sky_sprite_keep.py), not the Decoy doll the others open */
+    if (!SkyJobSpeciesHasSprite(i))
+      continue;
 #endif
     if (sub_803C110(i) != 0) {
       sMailJobSpecies[sMailJobSpeciesCount] = i;

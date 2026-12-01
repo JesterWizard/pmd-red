@@ -44,6 +44,9 @@ s32 CountJobsinDungeon(u8 dungeon);
 void GeneratePelipperJobs(void);
 s32 CountFilledPelipperBoardSlots(void);
 WonderMail *GetJobSlotInfo(u8 index);
+#ifdef SKY_STORY
+void SkyJobs_DebugDone(void);
+#endif
 WonderMail *GetMailboxSlotInfo(u8 index);
 unkStruct_203B490 *GetMailInfo(void);
 s32 GetMaxAcceptedJobs(void);

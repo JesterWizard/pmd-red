@@ -68,8 +68,20 @@ bool8 TYM_Create(u8 jobSlotIndex, u8 dungeon)
     sTYMWork->jobInfo = GetJobSlotInfo(jobSlotIndex);
     sub_8096EEC(sTYMWork->jobInfo);
     sub_803C21C(sTYMWork->jobInfo, &sTYMWork->rewards);
+#ifdef SKY_STORY
+    /* EoS: Officer Magnezone hands over an outlaw's bounty (request.ssb,
+     * case 10), so he speaks and the reward screen shows him. */
+    if (sTYMWork->jobInfo->missionType == WONDER_MAIL_MISSION_TYPE_OUTLAW_HUNT) {
+        sTYMWork->rewards.clientSpecies = MONSTER_MAGNEZONE;
+        CopyYellowMonsterNametoBuffer(sTYMWork->rewards.clientName, MONSTER_MAGNEZONE);
+    }
+#endif
 
+#ifdef SKY_STORY
+    sTYMWork->monPortrait.faceFile = GetDialogueSpriteDataPtrForEmotion(sTYMWork->rewards.clientSpecies, 0);
+#else
     sTYMWork->monPortrait.faceFile = GetDialogueSpriteDataPtrForEmotion(sTYMWork->jobInfo->clientSpecies, 0);
+#endif
     sTYMWork->monPortrait.faceData = NULL;
     sTYMWork->monPortrait.spriteId = 0;
     sTYMWork->monPortrait.flip = FALSE;
@@ -142,7 +154,11 @@ static void TYM_InitStateDialogue(void)
         case TYM_STATE_0: {
             u8 *speciesText;
 
+#ifdef SKY_STORY
+            CopyYellowMonsterNametoBuffer(gSpeakerNameBuffer, sTYMWork->rewards.clientSpecies);
+#else
             CopyYellowMonsterNametoBuffer(gSpeakerNameBuffer, sTYMWork->jobInfo->clientSpecies);
+#endif
             CopyYellowMonsterNametoBuffer(gFormatBuffer_Monsters[7], sTYMWork->jobInfo->clientSpecies);
 
             speciesText = GetMonSpecies(sTYMWork->jobInfo->clientSpecies);

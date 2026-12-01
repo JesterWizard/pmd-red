@@ -26312,6 +26312,104 @@ script g69_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the base cam
     RET
 end
 
+# ------------------------------------------------------------------------
+# group 70: the job rewards (EoS SCRIPT/G01P03A/request.ssb, the guild's B1F):
+# one run for each job done in the dungeon just left, from SkyJobRewards
+# (src/data/ground/sky/sky_ch4_events.h) at the start of a day's end. The
+# client (lives kind 30) and the target (31) stand at the Job Bulletin Board;
+# an outlaw (31) is arrested by Officer Magnezone at the Outlaw Notice Board.
+# SPECIAL_TEXT_UNK_22 / _23: src/textbox.c (the sky build's).
+# ------------------------------------------------------------------------
+
+script g70_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   # EoS request (acting_REQUEST)
+    DEBUGINFO line=26325
+    SPECIAL_TEXT SPECIAL_TEXT_UNK_22 0 0   # the next job done: 1 the client, 3 the client and the target, 4 an outlaw; 0 none left
+    COND_EQUAL 1 1
+    COND_EQUAL 3 3
+    COND_EQUAL 4 4
+    RET
+  LABEL 1   # EoS supervision_Acting(1)
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    SELECT_MAP SKY_GUILD_B1F_CH3
+    SELECT_LIVES group=-1 sector=1
+    SKY_CAMERA_SET x=136 y=164   # EoS camera_SetPositionMark(Position<'m0', 31.5, 30>)
+    JUMP_LABEL 5
+  LABEL 3   # EoS supervision_Acting(3)
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    SELECT_MAP SKY_GUILD_B1F_CH3
+    SELECT_LIVES group=-1 sector=3
+    SKY_CAMERA_SET x=136 y=164   # EoS camera_SetPositionMark(Position<'m0', 31.5, 30>)
+  LABEL 5
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    BGM_SWITCH SKY_JOB_CLEAR   # EoS bgm_PlayFadeIn(BGM_JOB_CLEAR, 0, 256)
+    SPECIAL_TEXT SPECIAL_TEXT_UNK_23 0 0   # EoS message_Menu(MENU_JOB_REWARD_TEXT): the thanks, the reward
+    TEXTBOX_CLEAR
+    JUMP_LABEL 6
+  LABEL 4   # EoS case 10: supervision_Acting(5), the outlaw arrested
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=MAGNEZONE id=SKY_LIVES_MAGNEZONE   # the text names it
+    SELECT_MAP SKY_GUILD_B1F_CH3
+    SELECT_LIVES group=-1 sector=4
+    SKY_CAMERA_SET x=328 y=172   # EoS camera_SetPositionMark(Position<'m2', 55.5, 31>)
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    BGM_SWITCH SKY_JOB_CLEAR   # EoS bgm_PlayFadeIn(BGM_JOB_CLEAR, 0, 256)
+    SPECIAL_TEXT SPECIAL_TEXT_UNK_23 0 0   # EoS message_Menu(MENU_JOB_REWARD_TEXT): Magnezone, the bounty
+    PORTRAIT place=LEFT_BOTTOM_2 who=MAGNEZONE emotion=NORMAL
+    MSG_NPC who=MAGNEZONE text=" ZZZT! Thank you for your\ncooperation! ZZZT!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_MAGNEZONE   # EoS se_Play(6418)
+    ALERT_CUE 90   # -> Magnezone and the Magnemite: EoS SetEffect(EFFECT_LAUGHING)
+    WAIT 60
+    WAIT 20
+  LABEL 6
+    BGM_FADEOUT 30
+    FADE_OUT wait=TRUE frames=30
+    RET
+end
+
+script g70_stand   # the team, the client, the target: EoS SetAnimation(2)
+    DEBUGINFO line=26376
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g70_laugh   # Officer Magnezone and the Magnemite: EoS SetEffect(EFFECT_LAUGHING, 3)
+    DEBUGINFO line=26383
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 90
+    EMOTION_EFFECT SMILE
+    HALT
+end
+
+actors g70_s1_lives   # EoS layer 1: the client
+    actor kind=0 facing=NORTH x=33 y=31.5 script=g70_stand   # EoS PLAYER
+    actor kind=34 facing=NORTH x=30 y=31.5 script=g70_stand   # EoS ATTENDANT1
+    actor kind=30 facing=SOUTH x=31.5 y=27.5 script=g70_stand   # EoS RANDOM_REQUEST_NPC01: the client
+end
+
+actors g70_s3_lives   # EoS layer 3: the client and the target
+    actor kind=0 facing=NORTH x=33 y=31.5 script=g70_stand   # EoS PLAYER
+    actor kind=34 facing=NORTH x=30 y=31.5 script=g70_stand   # EoS ATTENDANT1
+    actor kind=30 facing=SOUTH x=30 y=27.5 script=g70_stand   # EoS RANDOM_REQUEST_NPC01: the client
+    actor kind=31 facing=SOUTH x=33 y=27.5 script=g70_stand   # EoS RANDOM_REQUEST_NPC02: the target
+end
+
+actors g70_s4_lives   # EoS layer 5: Officer Magnezone and the outlaw
+    actor kind=0 facing=NORTH x=57 y=32.5 script=g70_stand   # EoS PLAYER
+    actor kind=34 facing=NORTH x=54 y=32.5 script=g70_stand   # EoS ATTENDANT1
+    actor kind=31 facing=SOUTH x=55.5 y=26.5 script=g70_stand   # EoS RANDOM_REQUEST_NPC02: the outlaw
+    actor kind=SKY_LIVES_MAGNEMITE facing=SOUTH x=58.5 y=27 script=g70_laugh   # EoS NPC_KOIRU
+    actor kind=SKY_LIVES_MAGNEMITE2 facing=SOUTH x=52.5 y=27 script=g70_laugh   # EoS NPC_KOIRU2
+    actor kind=SKY_LIVES_MAGNEZONE facing=SOUTH x=55.5 y=29.5 script=g70_laugh   # EoS NPC_JIBAKOIRU
+end
+
 stations
     g0_s0_station
     g1_s0_station
@@ -26383,6 +26481,7 @@ stations
     g67_s0_station
     g68_s0_station
     g69_s0_station
+    g70_s0_station
 end
 
 
@@ -26998,6 +27097,14 @@ sectors g69
     sector actors=g69_s11_lives
 end
 
+sectors g70
+    sector station=70
+    sector actors=g70_s1_lives
+    sector
+    sector actors=g70_s3_lives
+    sector actors=g70_s4_lives
+end
+
 groups
     g0
     g1
@@ -27069,4 +27176,5 @@ groups
     g67
     g68
     g69
+    g70
 end

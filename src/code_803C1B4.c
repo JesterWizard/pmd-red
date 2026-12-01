@@ -126,6 +126,12 @@ void sub_803C21C(WonderMail *param_1, MissionRewards *rewards)
             rewards->rewardType = 5;
             break;
     }
+#ifdef SKY_STORY
+    /* EoS's jobs pay ten times Red's Poké (the boards and the reward show the
+     * whole amount); the guild keeps nine tenths, so the team's share is Red's
+     * amount (src/mission_reward.c, SKY_TEAM_SHARE). */
+    rewards->moneyReward *= 10;
+#endif
     CopyYellowMonsterNametoBuffer(rewards->clientName, param_1->clientSpecies);
     rewards->clientSpecies = param_1->clientSpecies;
     rewards->teamRankPtsReward = GetDungeonTeamRankPts(&param_1->dungeonSeed.location,param_1->missionType);
