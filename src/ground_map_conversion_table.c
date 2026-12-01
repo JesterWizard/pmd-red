@@ -2016,16 +2016,18 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .text = _("Underground Lake"),
     },
     [MAP_SKY_UNDERGROUND_LAKE_VIEW] = {
-        /* EoS V14P03A: Underground Lake, a view (m14a0802); unk0 6: dual BG layers */
-        .unk0 = 6,
+        /* EoS V14P03A: Underground Lake, a view (m14a0802); its upper layer only
+         * (opaque everywhere: --upper-only), one BG layer */
+        .unk0 = 1,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_UNDERGROUND_LAKE_VIEW,
         .unk6 = -1,
         .text = _("Underground Lake"),
     },
     [MAP_SKY_UNDERGROUND_LAKE_VIEW_2] = {
-        /* EoS V14P04A: Underground Lake, a view (m14a0803); unk0 6: dual BG layers */
-        .unk0 = 6,
+        /* EoS V14P04A: Underground Lake, a view (m14a0803); its upper layer only
+         * (opaque everywhere: --upper-only), one BG layer */
+        .unk0 = 1,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_UNDERGROUND_LAKE_VIEW_2,
         .unk6 = -1,

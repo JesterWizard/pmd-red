@@ -25,6 +25,10 @@ rather than re-quantized.
   * --crop-chunks X Y W H keeps only that rectangle of the EoS map (and only
     the tiles its chunks use): for a level larger than what its scripts show
     (p15p01a) or one whose every screen needs too many tiles (v03p09a).
+  * --upper-only keeps only EoS's upper layer, as a one-layer map: for a
+    picture whose upper layer is opaque everywhere (the lower one never
+    shows) and whose two layers do not fit one view's VRAM (v14p03a); it
+    refuses a map whose upper layer has a transparent pixel.
 
 The EoS ROM is never copied into the repository; only the converted map files
 are written. Usage:
@@ -125,7 +129,8 @@ def crop_bma(bma, crop: tuple[int, int, int, int] | None) -> None:
 
 
 def convert(rom_path: Path, name: str, stem: str, render: Path | None,
-            palette_animation: bool = True, crop: tuple[int, int, int, int] | None = None) -> None:
+            palette_animation: bool = True, crop: tuple[int, int, int, int] | None = None,
+            upper_only: bool = False) -> None:
     rom = ndspy.rom.NintendoDSRom.fromFile(str(rom_path))
     bpc, bma, bpl, bpas = load_eos(rom, name)
     crop_bma(bma, crop)
@@ -134,6 +139,14 @@ def convert(rom_path: Path, name: str, stem: str, render: Path | None,
     # is BPC layer 1 when there are two BPC layers).
     if bpc.number_of_layers == 1:
         sources = [("lower", 0, bma.layer0)]
+    elif upper_only:
+        tiles, tilemap = layer_tiles(bpc, 0, bpas), bpc.layers[0].tilemap
+        for c in set(bma.layer1):
+            for e in tilemap[c * 9:(c + 1) * 9]:
+                t = bytes(tiles[e.idx]) if e.idx < len(tiles) else bytes(32)
+                if any((b & 15) == 0 or (b >> 4) == 0 for b in t):
+                    raise SystemExit(f"{name}: --upper-only, but its upper layer has transparent pixels")
+        sources = [("lower", 0, bma.layer1)]
     else:
         sources = [("upper", 0, bma.layer1), ("lower", 1, bma.layer0)]
 
@@ -442,6 +455,8 @@ def main() -> int:
     ap.add_argument("--crop-chunks", type=int, nargs=4, metavar=("X", "Y", "W", "H"),
                     help="keep only the W x H chunks from chunk (X, Y) of the EoS map and the "
                          "tiles they use (also with --compare)")
+    ap.add_argument("--upper-only", action="store_true",
+                    help="keep only EoS's upper layer (opaque everywhere), as a one-layer map")
     ap.add_argument("--compare", action="store_true",
                     help="only compare the files already written for STEM (--bpl/--bpc/--bma for "
                          "files shared with another map) with skytemple's render of NAME")
@@ -463,7 +478,7 @@ def main() -> int:
             ours.save(args.render)
         return 1 if diff else 0
     convert(args.rom, args.name, args.stem, args.render, not args.no_palette_animation,
-            tuple(args.crop_chunks) if args.crop_chunks else None)
+            tuple(args.crop_chunks) if args.crop_chunks else None, args.upper_only)
     return 0
 
 

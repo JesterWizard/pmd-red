@@ -74,7 +74,8 @@ empty in EoS; the townsfolk's um13 / um14 talks are in the free roam).
 - **Maps**: `MAP_SKY_NORTHERN_DESERT` (D13P11A), `MAP_SKY_QUICKSAND_CAVE_WAY_IN`
   (D14P11A, its palette animation kept), `MAP_SKY_QUICKSAND_CAVE` (D14P12A),
   `MAP_SKY_UNDERGROUND_LAKE` (D15P41A), `MAP_SKY_UNDERGROUND_LAKE_VIEW` /
-  `_VIEW_2` (V14P03A / V14P04A), `MAP_SKY_WORLD_MAP_4`;
+  `_VIEW_2` (V14P03A / V14P04A: their upper layers alone, `--upper-only`:
+  opaque everywhere, and both layers do not fit one view), `MAP_SKY_WORLD_MAP_4`;
   `MAP_SKY_QUICKSAND_REST_STOP` (D15P21A, whose files are D10P21A's: Upper
   Steam Cave's, "Quicksand Pit"; `_CH3` for its free roam on gs181); the
   guild's B1F and B2F, Treasure Town's square, the crossroads, the waterfall
