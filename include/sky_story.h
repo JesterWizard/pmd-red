@@ -764,6 +764,18 @@ void SkyBoards_NewDay(void);
 #else
 #define GETOUT_DUNGEON_NEXT        EVENT_DIVIDE
 #endif
+/* Where Beach Cave's and Drenched Bluff's exits (GETOUT_M01E01A / 02A) send a
+ * job run (DUNGEON_ENTER 81: from the crossroads once the dungeon is open and
+ * the story is past (3, 3), sub_80A2750). Red's label 1 is GETOUT_R00E01A,
+ * Red's Pelipper Post return, whose scene is not in the sky build: the screen
+ * stayed black after the dungeon. The sky build takes label 2,
+ * GETOUT_DUNGEON_NEXT, as Mt. Bristle's, Waterfall Cave's and Apple Woods'
+ * exits do. */
+#ifdef SKY_STORY
+#define GETOUT_JOB_RUN_LABEL       2
+#else
+#define GETOUT_JOB_RUN_LABEL       1
+#endif
 /* EoS's $SCENARIO_MAIN_BIT_FLAG (story flags kept in the save): Red's
  * EVENT_T01P01, Pokémon Square's flags, which the sky build has no use for
  * (no save-layout change). Bit 8 (EoS's): the good night of chapter 2 was

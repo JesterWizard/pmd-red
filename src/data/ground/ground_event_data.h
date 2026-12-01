@@ -4130,7 +4130,7 @@ static const struct ScriptCommand s_script_GETOUT_M01E01A[] = { /* 0x812a8d4 */
     DEBUGINFO_O(3968),
     CJUMP_VAR(DUNGEON_ENTER),
     COND_EQUAL(0, /* to label */ 0),
-    COND_EQUAL(81, /* to label */ 1),
+    COND_EQUAL(81, /* to label */ GETOUT_JOB_RUN_LABEL),
     JUMP_LABEL(2),
   LABEL(0), /* = 0x00 */
     JUMPIF_EQUAL(SCENARIO_MAIN, 2, /* to label */ 3),
@@ -4153,7 +4153,7 @@ static const struct ScriptCommand s_script_GETOUT_M01E02A[] = { /* 0x812aa14 */
     DEBUGINFO_O(3991),
     CJUMP_VAR(DUNGEON_ENTER),
     COND_EQUAL(1, /* to label */ 0),
-    COND_EQUAL(81, /* to label */ 1),
+    COND_EQUAL(81, /* to label */ GETOUT_JOB_RUN_LABEL),
     JUMP_LABEL(2),
   LABEL(0), /* = 0x00 */
     JUMPIF_EQUAL(SCENARIO_MAIN, 3, /* to label */ 3),
