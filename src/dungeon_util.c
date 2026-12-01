@@ -28,6 +28,9 @@
 #include "trap.h"
 #include "dungeon_data.h"
 #include "dungeon_strings.h"
+#ifdef SKY_STORY
+#include "sky_story.h"
+#endif
 
 EWRAM_DATA u8 gUnknown_202EE70[MAX_TEAM_BODY_SIZE] = {0};
 EWRAM_DATA u8 gUnknown_202EE76[DUNGEON_MAX_WILD_POKEMON_BODY_SIZE] = {0};
@@ -213,7 +216,11 @@ Entity *sub_80453AC(s32 _species)
     s32 i;
     s32 species = (s16) _species;
     s32 validId = -1;
+#ifdef SKY_STORY
+    s32 bodySize = SkyStory_SpriteUnits(species, GetBodySize(species));
+#else
     s32 bodySize = GetBodySize(species);
+#endif
 
     for (i = 0; i <= MAX_TEAM_BODY_SIZE - bodySize; i++) {
         s32 j;
@@ -275,7 +282,11 @@ Entity *sub_804550C(s32 _species)
     s32 i;
     s32 species = (s16) _species;
     s32 validId = -1;
+#ifdef SKY_STORY
+    s32 bodySize = SkyStory_SpriteUnits(species, GetBodySize(species));
+#else
     s32 bodySize = GetBodySize(species);
+#endif
 
     for (i = 0; i <= DUNGEON_MAX_WILD_POKEMON_BODY_SIZE - bodySize; i++) {
         s32 j;

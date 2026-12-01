@@ -1058,13 +1058,65 @@ def ch11end(run):
     """Northern Desert cleared at (14, 4) (DEBUG_BOOT_EVENT=SKY_CH11_START
     DEBUG_BOOT_SCENARIO=14,5): EVENT_M13_07 (the desert's end, (14, 5); the
     report, dinner, the night) to the morning; out of the crew room:
-    EVENT_M13_09 (the plan, the vision, (14, 6)) to the demo's end. Posts
-    "ch11_morning", "ch11_demo_end"."""
+    EVENT_M13_09 (the plan, the vision, (14, 6)) to the free roam on B2F. Posts
+    "ch11_morning", "ch11_b2f"."""
     d = D(run)
     game = run.game
     yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_GUILD_CREW_ROOM_CH3" and game.ground_free(f))
     d.post("ch11_morning", (game.scenario(d.f), game.map_name(d.f)))
     yield from _leave_crew_room(d)
+    yield from _story_to(d, "MAP_SKY_GUILD_B2F_CH3")
+    d.post("ch11_b2f", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
+def ch11quick(run):
+    """(14, 6) at the crossroads (DEBUG_BOOT_EVENT=SKY_CH11_START
+    DEBUG_BOOT_SCENARIO=14,6): east, "Quicksand Cave" (the list's first entry):
+    EVENT_M14_01 (m14a0101, (15, 1); m05d0334; m14a0112; m14a0103) into Quicksand
+    Cave. Posts "ch11_quick_cross", "ch11_quick_dungeon"."""
+    d = D(run)
+    game = run.game
+    not_free = lambda f: not game.ground_free(f)  # noqa: E731
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from ch3_settle(d)
+    d.post("ch11_quick_cross", (game.scenario(d.f), game.map_name(d.f)))
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_walk(d, "RIGHT", 400, not_free)
+    yield from ch3_story(d, lambda f: game.in_dungeon(f), free_frames=None, limit=30000)
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
+    d.post("ch11_quick_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(120)
+
+
+def ch11rest(run):
+    """Quicksand Pit's rest stop at (15, 2) (DEBUG_BOOT_EVENT=SKY_CH11_START
+    DEBUG_BOOT_SCENARIO=15,2): the free roam (the screen's colours), the way on
+    (m14a0501: "Yes") into Quicksand Pit. Posts "ch11_rest_free", "ch11_rest_dungeon"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_QUICKSAND_REST_STOP_CH3" and game.ground_free(f))
+    yield from ch3_settle(d)
+    d.post("ch11_rest_free", (game.scenario(d.f), game.map_name(d.f),
+                              len({tuple(p) for row in d.f.fb[::8, ::8] for p in row})))
+    yield from _camp_way_on(d, 26, 13)   # left of the rock (29.5, 29), then up
+    d.post("ch11_rest_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(60)
+
+
+def ch11lake(run):
+    """Quicksand Pit cleared at (15, 2) (DEBUG_BOOT_EVENT=SKY_CH11_START
+    DEBUG_BOOT_SCENARIO=15,3): EVENT_M14_06 (m14a0601: Mesprit, (15, 3)) into
+    Underground Lake; the fight (as `_walk_run`); EVENT_M14_08_09 up to its save
+    (m14a0801 .. m14a0804, the world map): the demo's end. Posts "ch11_lake",
+    "ch11_lake_left", "ch11_demo_end"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.dungeon_location(f)[1] >= 1
+                            and game.input_waits(f) > 0)
+    d.post("ch11_lake", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from _walk_run(d, "ch11lake_")
+    d.post("ch11_lake_left")
     yield from d.mash_until(lambda f: "demo ends here" in (f.text or ""))
     d.post("ch11_demo_end", game.scenario(d.f))
     yield from d.idle(60)

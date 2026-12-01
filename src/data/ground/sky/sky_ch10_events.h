@@ -39,7 +39,8 @@ static const struct ScriptCommand s_script_SKY_CH10_ARRIVAL[] = {
  *   (13, 0): EVENT_M12_01 (m12a0101: (13, 1), the gate: m12a0102);
  *   (13, 2) .. (13, 4): EVENT_M12_03B (m12a0302);
  *   (14, 2): (14, 3); (14, 4): EVENT_M13_05B (m13a0502); (14, 5): EVENT_M13_09
- *   (SKY_CH11_VISION_EVENT, without the address);
+ *   (SKY_CH11_VISION_EVENT, without the address); (14, 6) and (15, x):
+ *   EVENT_M14_02B (m14a0202, without the address);
  * any other day the address alone (EoS EVENT_HA_CHO). Then the free roam on
  * B2F (or at the gate after m12a0102). */
 static const struct ScriptCommand s_script_SKY_CH10_ADDRESS[] = {
@@ -48,6 +49,7 @@ static const struct ScriptCommand s_script_SKY_CH10_ADDRESS[] = {
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_ADDRESS, 0),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, 0),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 14, 5, /* to label */ 6),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 14, 5, /* to label */ 8),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH3, 21, 0),           /* c00a0101: the morning address (gs181) */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 14, 2, /* to label */ 7),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 14, 4, /* to label */ 5),
@@ -68,6 +70,9 @@ static const struct ScriptCommand s_script_SKY_CH10_ADDRESS[] = {
     JUMP_LABEL(9),
   LABEL(6),   /* EoS EVENT_M13_09: no address */
     JUMP_SCRIPT(SKY_CH11_VISION_EVENT),
+  LABEL(8),   /* EoS EVENT_M14_02B at (14, 6) and (15, x): m14a0202, no address */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH11, 21, 0),          /* m14a0202 */
+    JUMP_LABEL(9),
   LABEL(7),   /* EoS MAIN13_CHOUREI at (14, 2): the address alone, (14, 3) */
     SCENARIO_CALC(SCENARIO_MAIN, 14, 3),
     JUMP_LABEL(9),

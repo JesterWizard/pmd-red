@@ -65,9 +65,9 @@ Time Gear: [SkyChapter9.md](SkyChapter9.md)), and chapter 10, "Dusknoir"
 (EoS's M11 scripts: [SkyChapter10.md](SkyChapter10.md)) and its second half
 (EoS's M12 scripts: Amp Plains, Manectric, the beach:
 [SkyChapter10b.md](SkyChapter10b.md)), and chapter 11, "Grovyle the Thief"
-(EoS's M13 scripts: Northern Desert: [SkyChapter11.md](SkyChapter11.md)). At
-scenario (14, 6)
-it asks whether to save, shows "The demo
+(EoS's M13 and M14 scripts: Northern Desert, Quicksand Cave, Quicksand Pit,
+Mesprit at the Underground Lake: [SkyChapter11.md](SkyChapter11.md)). At
+scenario (15, 3), after Mesprit, where EoS's chapter 11 saves, it asks whether to save, shows "The demo
 ends here. Look forward to updates!" and returns to the title screen.
 Continuing a finished save shows the same ending again; a save made earlier
 (chapter 1's end, chapter 2's good night, the morning after fainting in

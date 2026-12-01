@@ -68,6 +68,7 @@ enum CutsceneKind
     CUTSCENE_MT_BRISTLE_PEAK, /* Explorers of Sky demake: Drowzee */
     CUTSCENE_STEAM_CAVE_PEAK, /* Explorers of Sky demake: Groudon (chapter 9) */
     CUTSCENE_AMP_CLEARING, /* Explorers of Sky demake: Manectric (chapter 10b) */
+    CUTSCENE_UNDERGROUND_LAKE, /* Explorers of Sky demake: Mesprit (chapter 11) */
 #endif
 
     NUM_CUTSCENES

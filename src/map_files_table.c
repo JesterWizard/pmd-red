@@ -2019,5 +2019,40 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EW0003Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_QUICKSAND_CAVE] = {
+        /* d14p12a: Quicksand Cave, the way in */
+        .bplFileName = "ED1412A",
+        .bpcFileName = "ED1412Ac",
+        .bmaFileName = "ED1412Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_UNDERGROUND_LAKE] = {
+        /* d15p41a: Underground Lake (Mesprit) */
+        .bplFileName = "ED1541A",
+        .bpcFileName = "ED1541Ac",
+        .bmaFileName = "ED1541Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_UNDERGROUND_LAKE_VIEW] = {
+        /* v14p03a: Underground Lake, a view (m14a0802) */
+        .bplFileName = "EV1403A",
+        .bpcFileName = "EV1403Ac",
+        .bmaFileName = "EV1403Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_UNDERGROUND_LAKE_VIEW_2] = {
+        /* v14p04a: Underground Lake, a view (m14a0803) */
+        .bplFileName = "EV1404A",
+        .bpcFileName = "EV1404Ac",
+        .bmaFileName = "EV1404Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_WORLD_MAP_4] = {
+        /* s01p01a: the world map, EoS's level 4 (Quicksand Cave's clouds gone) */
+        .bplFileName = "EW0004A",
+        .bpcFileName = "EW0004Ac",
+        .bmaFileName = "EW0004Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

@@ -156,6 +156,7 @@ ACTORS = {
     "NPC_RAKURAI6": ("ELECTRIKE6", "SKY_LIVES_ELECTRIKE6"),
     "NPC_RAKURAI7": ("ELECTRIKE7", "SKY_LIVES_ELECTRIKE7"),
     "NPC_RAKURAI8": ("ELECTRIKE8", "SKY_LIVES_ELECTRIKE8"),
+    "NPC_EMURITTO": ("MESPRIT", "SKY_LIVES_MESPRIT"),
 }
 
 # EoS object (SSA object name) -> object kind
@@ -252,9 +253,11 @@ WORLD_MAP_MARKS = {184: (211, 179),   # Treasure Town
                    13: (387, 203),    # 13 and 15: the way on past Mt. Horn
                    15: (411, 227),
                    # chapter 11's: Northern Desert (MAP_MARKER_PLACEMENTS 21, level 268, less 1)
-                   21: (207, 107)}
+                   21: (207, 107),
+                   # Quicksand Cave (MAP_MARKER_PLACEMENTS 22, level 268, less 1)
+                   22: (179, 115)}
 # EoS's world map levels after the first (S01P01A's panels, row by row: SkyChapter11.md)
-WORLD_MAP_LEVELS = {2: "SKY_WORLD_MAP_2", 3: "SKY_WORLD_MAP_3"}
+WORLD_MAP_LEVELS = {2: "SKY_WORLD_MAP_2", 3: "SKY_WORLD_MAP_3", 4: "SKY_WORLD_MAP_4"}
 LEVELS.update({"S01P01A": "SKY_WORLD_MAP", "S02P01A": "SKY_THAT_SHAPE"})
 # chapter cards a chapter's own station plays (c00a0201's back_SetBanner2 by scenario)
 CARDS = {3: "The Scream", 4: "The Gatekeepers", 5: "The First Official Exploration", 6: "Team Skull",
@@ -299,10 +302,14 @@ LEVELS_CH10B = {"G01P04A": "SKY_GUILD_B2F_CH10B", "G01P03A": "SKY_GUILD_B1F_CH10
                "G01P01A": "SKY_GUILD_ENTRANCE_DAY_CH10B", "T01P02A": "SKY_TREASURE_TOWN_WEST_CH10B",
                "D01P11A": "SKY_BEACH_DAY_CH10B"}
 # chapter 11 (SkyChapter11.md): its scenes are on gs192 (Red's Hill of the Ancients slot)
-LEVELS.update({"D13P11A": "SKY_NORTHERN_DESERT", "D14P11A": "SKY_QUICKSAND_CAVE_WAY_IN"})
+LEVELS.update({"D13P11A": "SKY_NORTHERN_DESERT", "D14P11A": "SKY_QUICKSAND_CAVE_WAY_IN",
+               # its M14 part: Quicksand Cave, Quicksand Pit (D15P21A: D10P21A's files)
+               "D14P12A": "SKY_QUICKSAND_CAVE", "D15P21A": "SKY_QUICKSAND_REST_STOP",
+               "D15P41A": "SKY_UNDERGROUND_LAKE", "V14P03A": "SKY_UNDERGROUND_LAKE_VIEW",
+               "V14P04A": "SKY_UNDERGROUND_LAKE_VIEW_2"})
 LEVELS_CH11 = {"G01P03A": "SKY_GUILD_B1F_CH11", "T01P01A": "SKY_TREASURE_TOWN_SQUARE_CH11",
                "P01P01A": "SKY_CROSSROADS_CH11", "S01P01A": "SKY_WORLD_MAP_CH11",
-               "G01P04A": "SKY_GUILD_B2F_CH11"}
+               "G01P04A": "SKY_GUILD_B2F_CH11", "D04P11A": "SKY_WATERFALL_CH11"}
 LEVELS_CHAPTER = {10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11}
 BLACK_MAPS = {10: "SKY_UPPER_STEAM_CAVE", 11: "SKY_GUILD_B2F_CH10", 12: "SKY_FAR_AMP_PLAINS",
               13: "SKY_QUICKSAND_CAVE_WAY_IN"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
@@ -333,6 +340,8 @@ CGS.update({"V09P01A": ("RUNE_INSCRIPTION", None)})
 CGS.update({"V12P01A": ("SKY_FLASH", None)})
 # chapter 11's (SkyChapter11.md): Grovyle's picture at the guild's meeting (m13a0101)
 CGS.update({"V13P01A": ("GROVYLE_PICTURE", None)})
+# and its M14 part's: the underground lake (m14a0601)
+CGS.update({"V14P01A": ("UNDERGROUND_LAKE", None)})
 # main-screen levels with no actor and no text over them, shown as a CG
 # (back_SetGround ... screen_FadeOut: the waits in between are its frames)
 MAIN_CGS = {"V01P08B": "GUILD_GATE"}
@@ -382,7 +391,9 @@ DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3",
                 # chapter 10b (SkyChapter10b.md): Amp Plains, Far Amp Plains, Amp Clearing
                 17: "MT_FREEZE", 18: "MT_FREEZE_PEAK", 19: "SKY_TOWER",
                 # chapter 11 (SkyChapter11.md): Northern Desert on Red's Magma Cavern
-                20: "MAGMA_CAVERN"}
+                20: "MAGMA_CAVERN",
+                # chapter 11's M14 part: Quicksand Cave, Quicksand Pit, Underground Lake (Mesprit)
+                21: "SKY_TOWER_SUMMIT", 22: "UPROAR_FOREST", 23: "HOWLING_FOREST"}
 # EoS's guild boards -> Red's job board (Pelipper's, re-skinned), each straight
 # to its own list (B closes it, as EoS's): the usual jobs on the Job Bulletin
 # Board, the outlaws on the Outlaw Notice Board (src/textbox.c, src/pelipper_board.c)
@@ -3654,6 +3665,20 @@ CHAPTER11_STATION = [
     # EVENT_M13_07: the desert's end ((14, 5)), the report; EVENT_M13_09: the plan, the vision ((14, 6))
     ("D14P11A", "m13a0701", 0), ("G01P03A", "m13a0801", 0), ("G01P04A", "m13a0901", 0),
     ("D14P11A", "m13d0712", 0), ("G01P04A", "m13a0903", 0),
+    # its M14 part. EVENT_M14_01 (the crossroads at (14, 6)): Quicksand Cave's way
+    # ((15, 1); m05d0334 is chapter 5's), into Quicksand Cave; _02A / _02B: a faint, the next
+    # address; _03: again
+    ("D14P11A", "m14a0101", 0), ("D04P11A", "m05d0334", 0), ("D14P11A", "m14a0112", 0), ("D14P12A", "m14a0103", 0),
+    ("G01P03A", "m14a0201", 0), ("G01P04A", "m14a0202", 0), ("D14P11A", "m14a0301", 0),
+    # EVENT_M14_04 (a faint further on) / _05: the rest stop, its way on ((15, 2)) into Quicksand Pit;
+    # _06 / _07: Mesprit ((15, 3)), into the depths
+    ("D15P21A", "m14a0401", 0), ("D15P21A", "m14a0501", 0), ("D15P41A", "m14a0601", 0),
+    ("D15P41A", "m14a0701", 0),
+    # EVENT_M14_08_09, up to its save (chapter 11's end; m14a0901 shows chapter 12's card)
+    ("D15P41A", "m14a0801", 0), ("V14P03A", "m14a0802", 0), ("V14P04A", "m14a0803", 0),
+    ("D15P41A", "m14a0804", 0),
+    # a flashback EoS plays later (the debug menu's Scenes)
+    ("D14P11A", "m14d0122", 0),
 ]
 
 

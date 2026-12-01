@@ -370,6 +370,14 @@ enum GroundMapID
     MAP_SKY_QUICKSAND_CAVE_WAY_IN,  /* EoS D14P11A: Northern Desert's end, Quicksand Cave's way in */
     MAP_SKY_WORLD_MAP_2,  /* EoS S01P01A: the world map, EoS's level 2 (Fogbound Lake's clouds gone) */
     MAP_SKY_WORLD_MAP_3,  /* EoS S01P01A: the world map, EoS's level 3 (Northern Desert's clouds gone) */
+    MAP_SKY_WORLD_MAP_4,  /* EoS S01P01A: the world map, EoS's level 4 (Quicksand Cave's clouds gone) */
+    MAP_SKY_QUICKSAND_CAVE,  /* EoS D14P12A: Quicksand Cave, the way in */
+    MAP_SKY_UNDERGROUND_LAKE,  /* EoS D15P41A: Underground Lake (Mesprit) */
+    MAP_SKY_UNDERGROUND_LAKE_VIEW,  /* EoS V14P03A: Underground Lake, a view (m14a0802) */
+    MAP_SKY_UNDERGROUND_LAKE_VIEW_2,  /* EoS V14P04A: Underground Lake, a view (m14a0803) */
+    MAP_SKY_QUICKSAND_REST_STOP,
+    MAP_SKY_QUICKSAND_REST_STOP_CH3,
+    MAP_SKY_WATERFALL_CH11,
     /* chapter 11's maps under ids of their own (gs192) */
     MAP_SKY_GUILD_B1F_CH11,
     MAP_SKY_TREASURE_TOWN_SQUARE_CH11,

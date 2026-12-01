@@ -436,12 +436,23 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_SKY_TOWER_SUMMIT] = {
+#ifdef SKY_STORY
+        /* Quicksand Cave (documentation/Features/SkyChapter11.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH11_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_QUICKSAND_CAVE_WAY_IN,
+        .mapID2 = MAP_SKY_QUICKSAND_CAVE_WAY_IN,
+        .mapID3 = MAP_SKY_QUICKSAND_CAVE_WAY_IN,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH11_GETOUT_EVENT,
+#else
         .mapID1 = -1,
         .mapID2 = -1,
         .mapID3 = MAP_SKY_TOWER_MID,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E10A,
+#endif
         .dungeonID = DUNGEON_SKY_TOWER_SUMMIT,
         .rescueDungeonID = RESCUE_DUNGEON_SKY_TOWER,
         .unk10 = 1,
@@ -460,24 +471,46 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = FALSE,
     },
     [SCRIPT_DUNGEON_UPROAR_FOREST] = {
+#ifdef SKY_STORY
+        /* Quicksand Pit (documentation/Features/SkyChapter11.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH11_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_QUICKSAND_REST_STOP_CH3,
+        .mapID2 = MAP_SKY_QUICKSAND_REST_STOP_CH3,
+        .mapID3 = MAP_SKY_QUICKSAND_REST_STOP_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH11_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S01E01A,
+#endif
         .dungeonID = DUNGEON_UPROAR_FOREST,
         .rescueDungeonID = RESCUE_DUNGEON_UPROAR_FOREST,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_HOWLING_FOREST] = {
+#ifdef SKY_STORY
+        /* Underground Lake (the Mesprit fight) (documentation/Features/SkyChapter11.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH11_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_QUICKSAND_REST_STOP_CH3,
+        .mapID2 = MAP_SKY_QUICKSAND_REST_STOP_CH3,
+        .mapID3 = MAP_SKY_QUICKSAND_REST_STOP_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH11_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S01E02A,
+#endif
         .dungeonID = DUNGEON_HOWLING_FOREST,
         .rescueDungeonID = RESCUE_DUNGEON_HOWLING_FOREST,
         .unk10 = 1,

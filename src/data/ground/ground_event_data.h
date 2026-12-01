@@ -1575,6 +1575,8 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_SECOND[] = { /* 0x8123a1
     COND(JUDGE_EQ, 12, /* to label */ 3),
     COND(JUDGE_EQ, 13, /* to label */ 5),
     COND(JUDGE_EQ, 14, /* to label */ 7),
+    /* (15, x): chapter 11's M14 part, a map of the free roam (a faint is
+     * played by SKY_CH11_GETOUT_EVENT, not by EoS's MAIN14 retry flag) */
     EXECUTE_MAP_VAR(GROUND_ENTER),
   LABEL(5),
     /* chapter 10b (sky_ch10b_events.h): after m12a1001's save Continue goes on
@@ -5884,6 +5886,8 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E04B_L003] =           { EVENT_M01E04B_L003,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L003"),            s_script_SKY_CH11_GETOUT           },
     [EVENT_M01E04B_L004] =           { EVENT_M01E04B_L004,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L004"),            s_script_SKY_CH11_VISION           },
     [EVENT_M01E04B_L005] =           { EVENT_M01E04B_L005,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L005"),            s_script_SKY_CH11_START            },
+    [EVENT_M01E04B_L006] =           { EVENT_M01E04B_L006,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L006"),            s_script_SKY_QUICKSAND_CAVE_ENTER  },
+    [EVENT_M01E04B_L007] =           { EVENT_M01E04B_L007,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L007"),            s_script_SKY_QUICKSAND_WAY_ON      },
 #else
 #line 5453
     [EVENT_M01E04B_L000] =           { EVENT_M01E04B_L000,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L000"),           s_script_EVENT_M01E04B_L000           },
@@ -5892,10 +5896,10 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E04B_L003] =           { EVENT_M01E04B_L003,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L003"),           s_script_EVENT_M01E04B_L003           },
     [EVENT_M01E04B_L004] =           { EVENT_M01E04B_L004,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L004"),           s_script_EVENT_M01E04B_L004           },
     [EVENT_M01E04B_L005] =           { EVENT_M01E04B_L005,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L005"),           s_script_EVENT_M01E04B_L005           },
-#endif
-#line 5459
     [EVENT_M01E04B_L006] =           { EVENT_M01E04B_L006,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L006"),           s_script_EVENT_M01E04B_L006           },
     [EVENT_M01E04B_L007] =           { EVENT_M01E04B_L007,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L007"),           s_script_EVENT_M01E04B_L007           },
+#endif
+#line 5461
 #ifdef SKY_STORY
     /* Explorers of Sky chapter 5 (include/sky_story.h, src/data/ground/sky/sky_ch5_events.h) */
     [EVENT_M01E05A_L000] =           { EVENT_M01E05A_L000,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L000"),           s_script_SKY_WATERFALL_CAVE_DEBUG     },

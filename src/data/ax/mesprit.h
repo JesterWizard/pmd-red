@@ -141,6 +141,7 @@ static const ax_pose sMespritPose32[] = {
 };
 static const ax_pose sMespritPose33[] = {
 	AX_POSE(26, OAM1(225, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(27, OAM1(1, ST_OAM_H_RECTANGLE, 2), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 0)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sMespritPose34[] = {
@@ -171,14 +172,17 @@ static const ax_pose sMespritPose39[] = {
 };
 static const ax_pose sMespritPose40[] = {
 	AX_POSE(28, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(29, OAM1(254, ST_OAM_H_RECTANGLE, 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 0)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sMespritPose41[] = {
 	AX_POSE(30, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(31, OAM1(254, ST_OAM_H_RECTANGLE, 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 0)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sMespritPose42[] = {
 	AX_POSE(32, OAM1(222, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(33, OAM1(254, ST_OAM_H_RECTANGLE, 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 0)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sMespritPose43[] = {
@@ -187,6 +191,7 @@ static const ax_pose sMespritPose43[] = {
 };
 static const ax_pose sMespritPose44[] = {
 	AX_POSE(35, OAM1(227, ST_OAM_SQUARE     , 1), OAM2(239, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(36, OAM1(3, ST_OAM_H_RECTANGLE, 2), OAM2(239, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 0)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sMespritPose45[] = {
@@ -199,6 +204,7 @@ static const ax_pose sMespritPose46[] = {
 };
 static const ax_pose sMespritPose47[] = {
 	AX_POSE(39, OAM1(227, ST_OAM_SQUARE     , 1), OAM2(239, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(40, OAM1(3, ST_OAM_H_RECTANGLE, 2), OAM2(239, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 0)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sMespritPose48[] = {
@@ -211,6 +217,7 @@ static const ax_pose sMespritPose49[] = {
 };
 static const ax_pose sMespritPose50[] = {
 	AX_POSE(43, OAM1(226, ST_OAM_SQUARE     , 1), OAM2(239, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(44, OAM1(2, ST_OAM_H_RECTANGLE, 2), OAM2(239, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(16, 3, 0)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sMespritPose51[] = {
@@ -219,14 +226,17 @@ static const ax_pose sMespritPose51[] = {
 };
 static const ax_pose sMespritPose52[] = {
 	AX_POSE(46, OAM1(226, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(47, OAM1(2, ST_OAM_H_RECTANGLE, 2), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 0)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sMespritPose53[] = {
 	AX_POSE(48, OAM1(226, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(49, OAM1(2, ST_OAM_H_RECTANGLE, 2), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 0)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sMespritPose54[] = {
 	AX_POSE(50, OAM1(226, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(51, OAM1(2, ST_OAM_H_RECTANGLE, 2), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 0)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sMespritPose55[] = {
@@ -235,6 +245,7 @@ static const ax_pose sMespritPose55[] = {
 };
 static const ax_pose sMespritPose56[] = {
 	AX_POSE(43, OAM1(226, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(44, OAM1(2, ST_OAM_H_RECTANGLE, 2), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 0)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sMespritPose57[] = {
@@ -247,6 +258,7 @@ static const ax_pose sMespritPose58[] = {
 };
 static const ax_pose sMespritPose59[] = {
 	AX_POSE(39, OAM1(227, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(40, OAM1(3, ST_OAM_H_RECTANGLE, 2), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 0)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sMespritPose60[] = {
@@ -259,6 +271,7 @@ static const ax_pose sMespritPose61[] = {
 };
 static const ax_pose sMespritPose62[] = {
 	AX_POSE(35, OAM1(227, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(36, OAM1(3, ST_OAM_H_RECTANGLE, 2), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 0)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sMespritPose63[] = {
@@ -291,6 +304,7 @@ static const ax_pose sMespritPose69[] = {
 };
 static const ax_pose sMespritPose70[] = {
 	AX_POSE(58, OAM1(220, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(59, OAM1(252, ST_OAM_H_RECTANGLE, 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(16, 3, 0)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sMespritPose71[] = {

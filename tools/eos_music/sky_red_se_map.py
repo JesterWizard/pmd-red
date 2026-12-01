@@ -176,6 +176,15 @@ SE_MAP = {
     595: (0x1C0C, "SE_NUM_EVENT_MAIN15_BLOCK: a stone block (EoS m12d1215) se_Play(7180)"),
     # 596: chapter 11 scene SEs (documentation/Features/SkyChapter11.md), the same way.
     596: (0x1A0D, "SE_NUM_EVENT_MAIN09_GAYA_L: the guild's crowd, looped (EoS m13a0101 se_Play(6669), se_FadeOut)"),
+    # 597-599, 314-318 (Red's empty song slots): chapter 11's M14 part (documentation/Features/SkyChapter11.md).
+    597: (0x1405, "SE_NUM_EVENT_EFF_WHITEOUT_01: the screen whites out (EoS m14a0801 se_Play(5125))"),
+    598: (0x1C01, "SE_NUM_EVENT_MAIN14_RYUUSA_L: the quicksand flows, looped (EoS m14a0103 se_Play(7169), se_FadeOut)"),
+    599: (0x1C02, "SE_NUM_EVENT_MAIN14_FALL: a fall into the sand (EoS m14a0103 se_Play(7170))"),
+    314: (0x1C03, "SE_NUM_EVENT_MAIN14_APPEAR: Mesprit appears (EoS m14a0601 se_Play(7171))"),
+    315: (0x1C04, "SE_NUM_EVENT_MAIN14_ATTACK: Mesprit attacks (EoS m14a0601 se_Play(7172))"),
+    316: (0x1C05, "SE_NUM_EVENT_MAIN14_DIVE: a dive into the sand (EoS m14a0801 se_Play(7173))"),
+    317: (0x1C06, "SE_NUM_EVENT_MAIN14_ELECTRIC_L: time stops, crackling, looped (EoS m14a0802 se_Play(7174), se_FadeOut)"),
+    318: (0x1F03, "SE_NUM_EVENT_SUB01_ANA_03: a drop into a hole (EoS m14a0103 se_Play(7939))"),
     600: (0x101C, "SE_NUM_EFF_NIGHTMARE: effect animation #1 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     601: (0x0705, "SE_NUM_EFF_DIVE: effect animation #2 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     602: (0x0704, "SE_NUM_EFF_DIG: effect animation #3 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
@@ -509,7 +518,7 @@ SE_MAP = {
 # Music player (song table player fields) for the SEs put in slots that are
 # empty in Red (empty_song, player 0 = the BGM player): SE player 5, the one
 # Red's own ground-scene sounds (464, 466, 473, 482, ...) use.
-SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 597)]}
+SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *range(314, 319)]}
 # Team Skull's apples repeat under the whole of m09a0701 (SCENE_SE_REPEAT) while
 # the scene's other SEs play: on player 5 the next one (525, an actor's motion)
 # took its place (on player 4, an actor's motion sound did), so it has player 7

@@ -38,7 +38,7 @@ def ch11_desert(t):
 
 @check("ch11end", "Northern Desert cleared plays EVENT_M13_07 in EoS's order (the desert's end, the world map's "
                   "clouds parting, the report, dinner, the night) to the morning at (14, 5); out of the crew room EVENT_M13_09 (the plan, the vision, "
-                  "the hero's idea) to the demo's end at (14, 6)")
+                  "the hero's idea) to the free roam on B2F at (14, 6)")
 def ch11_end(t):
     r = yield from maps_in_order(t, [("m13a0701", "MAP_SKY_QUICKSAND_CAVE_WAY_IN"),
                                      ("m13a0701's world map", "MAP_SKY_WORLD_MAP_2"),
@@ -50,8 +50,67 @@ def ch11_end(t):
                                      ("m13a0901", "MAP_SKY_GUILD_B2F_CH11"),
                                      ("m13d0712", "MAP_SKY_QUICKSAND_CAVE_WAY_IN"),
                                      ("m13a0903", "MAP_SKY_GUILD_B2F_CH11")],
-                                 lambda f: t.events.get("ch11_demo_end") == f.n)
+                                 lambda f: t.events.get("ch11_b2f") == f.n)
     expect(t.run.data["ch11_morning"][0] == (14, 5), f"the morning at {t.run.data['ch11_morning'][0]}")
-    sc = t.run.data["ch11_demo_end"]
+    sc, where = t.run.data["ch11_b2f"]
     expect(sc == (14, 6), f"scenario {sc}")
+    return f"{r}; the free roam on {where} at {sc}"
+
+
+# Red's dungeon ids the Quicksand dungeons are on (src/sky_story.c)
+QUICKSAND_CAVE, QUICKSAND_PIT, UNDERGROUND_LAKE = 18, 42, 53
+
+
+@check("ch11quick", "The crossroads' \"Quicksand Cave\" at (14, 6) plays EVENT_M14_01 in EoS's order (m14a0101, "
+                    "the waterfall's vision m05d0334, m14a0112, m14a0103) into Quicksand Cave at (15, 1)")
+def ch11_quicksand(t):
+    r = yield from maps_in_order(t, [("m14a0101", "MAP_SKY_QUICKSAND_CAVE_WAY_IN"), ("m05d0334", "MAP_SKY_WATERFALL_CH11"),
+                                     ("m14a0112", "MAP_SKY_QUICKSAND_CAVE_WAY_IN"), ("m14a0103", "MAP_SKY_QUICKSAND_CAVE")],
+                                 lambda f: t.events.get("ch11_quick_dungeon") == f.n)
+    sc, loc = t.run.data["ch11_quick_dungeon"]
+    expect(sc == (15, 1), f"scenario {sc}")
+    expect(loc[0] == QUICKSAND_CAVE, f"dungeon {loc} (expected {QUICKSAND_CAVE}: Sky Tower Summit plays Quicksand Cave)")
+    return f"{r}; into Quicksand Cave at {sc}"
+
+
+@check("ch11rest", "Quicksand Pit's rest stop (D10P21A's files) draws; its way on (m14a0501, \"Yes\") enters "
+                   "Quicksand Pit at (15, 2)")
+def ch11_rest_stop(t):
+    yield from t.wait_event("ch11_rest_free")
+    sc, where, colours = t.run.data["ch11_rest_free"]
+    expect(where == "MAP_SKY_QUICKSAND_REST_STOP_CH3", f"free roam on {where}")
+    expect(colours >= 8, f"the map drew {colours} colours (a broken map draws a few)")
+    yield from t.wait_event("ch11_rest_dungeon")
+    sc2, loc = t.run.data["ch11_rest_dungeon"]
+    expect(sc2 == (15, 2), f"scenario {sc2}")
+    expect(loc[0] == QUICKSAND_PIT, f"dungeon {loc} (expected {QUICKSAND_PIT}: Uproar Forest plays Quicksand Pit)")
+    return f"{where} at {sc} ({colours} colours); into Quicksand Pit at {sc2}"
+
+
+@check("ch11lake", "Quicksand Pit cleared at (15, 2) plays EVENT_M14_06 (m14a0601: Mesprit, (15, 3)) into "
+                   "Underground Lake")
+def ch11_lake(t):
+    r = yield from maps_in_order(t, [("m14a0601", "MAP_SKY_UNDERGROUND_LAKE")],
+                                 lambda f: t.events.get("ch11_lake") == f.n)
+    sc, loc = t.run.data["ch11_lake"]
+    expect(sc == (15, 3), f"scenario {sc}")
+    expect(loc[0] == UNDERGROUND_LAKE, f"dungeon {loc} (expected {UNDERGROUND_LAKE}: Howling Forest plays Underground Lake)")
+    return f"{r}; Underground Lake {loc} at {sc}"
+
+
+@check("ch11lake", "The Mesprit fight is won; EVENT_M14_08_09 in EoS's order (m14a0801, m14a0802, m14a0803, "
+                   "m14a0804, the world map's clouds lifting over Quicksand Cave) to its save: chapter 11's "
+                   "end, the demo's end at (15, 3)")
+def ch11_mesprit(t):
+    yield from t.wait_event("ch11_lake_left")
+    expect("ch11lake_fight" in t.events, "no fight on the lake's floor")
+    r = yield from maps_in_order(t, [("m14a0801", "MAP_SKY_UNDERGROUND_LAKE"),
+                                     ("m14a0802", "MAP_SKY_UNDERGROUND_LAKE_VIEW"),
+                                     ("m14a0803", "MAP_SKY_UNDERGROUND_LAKE_VIEW_2"),
+                                     ("m14a0804", "MAP_SKY_UNDERGROUND_LAKE"),
+                                     ("the world map", "MAP_SKY_WORLD_MAP_3"),
+                                     ("the clouds lift", "MAP_SKY_WORLD_MAP_4")],
+                                 lambda f: t.events.get("ch11_demo_end") == f.n)
+    sc = t.run.data["ch11_demo_end"]
+    expect(sc == (15, 3), f"scenario {sc}")
     return f"{r}; the demo's end at {sc}"

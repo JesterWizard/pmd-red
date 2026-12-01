@@ -1991,6 +1991,46 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Treasure Town"),
     },
+    [MAP_SKY_WORLD_MAP_4] = {
+        /* EoS S01P01A: the world map, EoS's level 4 (Quicksand Cave's clouds gone); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WORLD_MAP_4,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_QUICKSAND_CAVE] = {
+        /* EoS D14P12A: Quicksand Cave, the way in; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_QUICKSAND_CAVE,
+        .unk6 = -1,
+        .text = _("Quicksand Cave"),
+    },
+    [MAP_SKY_UNDERGROUND_LAKE] = {
+        /* EoS D15P41A: Underground Lake (Mesprit) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_UNDERGROUND_LAKE,
+        .unk6 = -1,
+        .text = _("Underground Lake"),
+    },
+    [MAP_SKY_UNDERGROUND_LAKE_VIEW] = {
+        /* EoS V14P03A: Underground Lake, a view (m14a0802); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_UNDERGROUND_LAKE_VIEW,
+        .unk6 = -1,
+        .text = _("Underground Lake"),
+    },
+    [MAP_SKY_UNDERGROUND_LAKE_VIEW_2] = {
+        /* EoS V14P04A: Underground Lake, a view (m14a0803); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_UNDERGROUND_LAKE_VIEW_2,
+        .unk6 = -1,
+        .text = _("Underground Lake"),
+    },
     [MAP_SKY_SPINDA_CAFE] = {
         /* EoS P01P04A: Spinda's Café; unk0 6: dual BG layers */
         .unk0 = 6,
@@ -2829,6 +2869,33 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .mapFileTableId = MAP_FILE_ID_SKY_WORLD_MAP,
         .unk6 = -1,
         .text = _("Treasure Town"),
+    },
+    [MAP_SKY_QUICKSAND_REST_STOP] = {
+        /* MAP_SKY_UPPER_STEAM_CAVE's files; a map id of its own so that SELECT_MAP
+         * selects chapter 11's station (gs192): EoS D15P21A, Quicksand Pit's rest stop (EoS's files are D10P21A's) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_UPPER_STEAM_CAVE,
+        .unk6 = -1,
+        .text = _("Quicksand Pit"),
+    },
+    [MAP_SKY_QUICKSAND_REST_STOP_CH3] = {
+        /* MAP_SKY_UPPER_STEAM_CAVE's files; a map id of its own so that SELECT_MAP
+         * selects the free roam's station (gs181): Quicksand Pit's rest stop */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_UPPER_STEAM_CAVE,
+        .unk6 = -1,
+        .text = _("Quicksand Pit"),
+    },
+    [MAP_SKY_WATERFALL_CH11] = {
+        /* MAP_SKY_WATERFALL's files; a map id of its own so that SELECT_MAP
+         * selects chapter 11's station (gs192): m05d0334 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WATERFALL,
+        .unk6 = -1,
+        .text = _("Waterfall Cave"),
     },
 #endif
 };

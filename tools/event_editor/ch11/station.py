@@ -20,8 +20,16 @@ touches below, then checks the names:
   * m13a0302 (Chatot's map, EoS's world map level 2) selects the level-2
     panel itself rather than swapping to it after the fade-in;
   * m13a0701's top-screen world map ("The clouds parted over the Northern
-    Desert!") as group 16 on the world map's level-2 panel
-    (world_map_tail.py);
+    Desert!") as group 32 on the world map's level-2 panel, m14a0804's ("The
+    clouds lifted over Quicksand Cave...!", level 3 to 4) and its save as
+    group 33 (world_map_tail.py);
+  * m14a0804's save (EoS's compulsory save 12, chapter 11's end) is left
+    out: the demo's end right after it asks to save;
+  * m14a0501's "Yes" sets (15, 2) the first time (EoS's else branch);
+  * m14a0103's slides into the sand (Set/ResetFunctionAttribute,
+    SlideHeight), m14a0501's moves of the rest stop's team (the free
+    roam's), m14a0802 / m14a0803's supervision_SpecialActing (EoS's
+    screen effects as time stops) as comments;
   * EoS's calls with no GBA counterpart as comments.
 """
 import re
@@ -70,8 +78,42 @@ def main():
                   "# every map). Made by tools/event_editor/ch11/station.py.")
     s = re.sub(r"    SELECT_MAP SKY_WORLD_MAP_CH11(   # [^\n]*)\n(.*?)    SKY_CHANGE_GROUND map=SKY_WORLD_MAP_2   # EoS (worldmap_SetLevel\(2\);)[^\n]*\n",
                r"    SELECT_MAP SKY_WORLD_MAP_2   # EoS \3: S01P01A's level-2 panel\n\2", s, count=1, flags=re.S)
-    s = world_map_tail.split(s, group=11, new_group=16, select_map="SKY_WORLD_MAP_2")
+    s = world_map_tail.split(s, group=11, new_group=32, select_map="SKY_WORLD_MAP_2")
+    # m14a0804: its save is the demo's end's (chapter 11 ends here)
+    a = s.index("script g30_s0_station ")
+    b = s.index("\nend\n", a)
+    st = s[a:b]
+    i = st.index("    SET_ARRAYVAL SKY_SCENARIO_MAIN_BIT_FLAG 8 1")
+    j = st.rindex("    RET")
+    st = (st[:i] + "    # eos: $SCENARIO_MAIN_BIT_FLAG[8] = 1; $COMPULSORY_SAVE_POINT = 12; the save\n"
+          "    # (CORO_HANYOU_SAVE_FUNC): chapter 11's end, the demo's end asks to save\n" + st[j:])
+    s = s[:a] + st + s[b:]
+    s = world_map_tail.split(s, group=30, new_group=33, select_map="SKY_WORLD_MAP_3", to_end=True)
+    for call in ("ResetFunctionAttribute", "SetFunctionAttribute", "SlideHeight", "supervision_SpecialActing"):
+        s = re.sub(rf"    # TODO eos: ({call}\([^\n]*)", r"    # eos: \1 (no GBA counterpart)", s)
+    a = s.index("script g24_s0_station ")
+    b = s.index("\nend\n", a)
+    t = re.sub(r"    # TODO eos: ((?:MovePositionMark|WaitExecuteLives|SetAnimation)[^\n]*)",
+               r"    # eos: \1 (the rest stop's team is not in this scene)", s[a:b])
+    s = s[:a] + t + s[b:]
+    # m14a0501: "Yes" sets (15, 2) the first time (EoS's else branch)
+    s = s.replace("    # TODO eos: if ( scn($SCENARIO_MAIN) >= [15, 2] ): taken as true\n    JUMP_LABEL 2\n",
+                  "    JUMPIF_SCENE_GT SCENARIO_MAIN 15 1 2   # EoS if ( scn($SCENARIO_MAIN) >= [15, 2] )\n"
+                  "    SCENARIO_CALC SCENARIO_MAIN 15 2   # its else: $SCENARIO_MAIN = scn[15, 2]\n"
+                  "    JUMP_LABEL 2\n", 1)
+    # m14a0202 (the address at (15, x)) only plays from (15, 1)
+    s = s.replace("    # TODO eos: if ( scn($SCENARIO_MAIN) >= [15, 1] ): taken as true\n",
+                  "    # eos: if ( scn($SCENARIO_MAIN) >= [15, 1] ): always, where it plays\n", 1)
     s = s.replace("    SELECT_MAP SKY_GUILD_B2F\n    JUMP_SCRIPT COMMON_ENTER", "    SELECT_MAP SKY_GUILD_B2F_CH11\n    JUMP_SCRIPT COMMON_ENTER", 1)
+    # m14a0103: the drops land straight below (the importer had already moved
+    # the actors by the station's closing walk when it read their own
+    # coroutines), and getting up (EoS 63, Red's 23 here) loops: a WAIT
+    a = s.index("script g19_s0_player")
+    b = s.index("\nactors g19_s0_lives", a)
+    t = s[a:b].replace("MOVE_RELATIVE speed=1536 dx=180 dy=188", "MOVE_RELATIVE speed=1536 dx=4 dy=188")
+    t = t.replace("    SELECT_ANIMATION 23   # EoS SetAnimation(63)\n    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation\n",
+                  "    SELECT_ANIMATION 23   # EoS SetAnimation(63)\n    WAIT 30   # EoS WaitAnimation (the pose loops)\n")
+    s = s[:a] + t + s[b:]
     lines = s.split("\n")
     for i, ln in enumerate(lines):
         m = re.fullmatch(r"    DEBUGINFO(?: line=\d+)?(\s*#.*)?", ln)

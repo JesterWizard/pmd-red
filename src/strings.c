@@ -824,7 +824,11 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_MAGMA_CAVERN_PIT] = { _("Magma Cavern Pit"), _("Magma Cavern Pit")},
     [DUNGEON_SKY_TOWER] = { _("Sky Tower"), _("Sky Tower")},
 #endif
+#ifdef SKY_STORY
+    [DUNGEON_SKY_TOWER_SUMMIT] = { _("Quicksand Cave"), _("Quicksand Cave")},   /* chapter 11 */
+#else
     [DUNGEON_SKY_TOWER_SUMMIT] = { _("Sky Tower Summit"), _("Sky Tower Summit")},
+#endif
     [DUNGEON_STORMY_SEA] = { _("Stormy Sea"), _("Stormy Sea")},
     [DUNGEON_SILVER_TRENCH] = { _("Silver Trench"), _("Silver Trench")},
     [DUNGEON_METEOR_CAVE] = { _("Meteor Cave"), _("Meteor Cave")},
@@ -848,7 +852,11 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_WONDROUS_SEA] = { _("Wondrous Sea"), _("Wondrous Sea")},
     [DUNGEON_MURKY_CAVE] = { _("Murky Cave"), _("Murky Cave")},
     [DUNGEON_GRAND_SEA] = { _("Grand Sea"), _("Grand Sea")},
+#ifdef SKY_STORY
+    [DUNGEON_UPROAR_FOREST] = { _("Quicksand Pit"), _("Quicksand Pit")},   /* chapter 11 */
+#else
     [DUNGEON_UPROAR_FOREST] = { _("Uproar Forest"), _("Uproar Forest")},
+#endif
     [DUNGEON_ODDITY_CAVE] = { _("Oddity Cave"), _("Oddity Cave")},
     [DUNGEON_REMAINS_ISLAND] = { _("Remains Island"), _("Remains Island")},
     [DUNGEON_MARVELOUS_SEA] = { _("Marvelous Sea"), _("Marvelous Sea")},
@@ -859,7 +867,11 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_D50] = { _("D50"), _("D50")},
     [DUNGEON_D51] = { _("D51"), _("D51")},
     [DUNGEON_NORMAL_MAZE] = { _("Dojo Registration"), _("For the Dojo")},
+#ifdef SKY_STORY
+    [DUNGEON_HOWLING_FOREST] = { _("Underground Lake"), _("Underground Lake")},   /* chapter 11 */
+#else
     [DUNGEON_HOWLING_FOREST] = { _("Howling Forest"), _("Howling Forest")},
+#endif
     [DUNGEON_D54] = { _("D54"), _("D54")},
     [DUNGEON_POISON_MAZE] = { _("Fantasy Strait"), _("Fantasy Strait")},
     [DUNGEON_WATERFALL_POND] = { _("Waterfall Pond"), _("Waterfall Pond")},

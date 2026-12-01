@@ -15,11 +15,11 @@ song seq_310,  2,  2
 song seq_311,  2,  2
 song sky_se_131b,  6,  6    @ 312: SE_NUM_SYS_WAZA
 song seq_313,  6,  6
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
+song sky_se_1c03,  5,  5    @ 314: SE_NUM_EVENT_MAIN14_APPEAR
+song sky_se_1c04,  5,  5    @ 315: SE_NUM_EVENT_MAIN14_ATTACK
+song sky_se_1c05,  5,  5    @ 316: SE_NUM_EVENT_MAIN14_DIVE
+song sky_se_1c06,  5,  5    @ 317: SE_NUM_EVENT_MAIN14_ELECTRIC_L
+song sky_se_1f03,  5,  5    @ 318: SE_NUM_EVENT_SUB01_ANA_03
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0
@@ -298,9 +298,9 @@ song sky_se_1b0e,  5,  5    @ 593: SE_NUM_EVENT_MAIN12_DENGEKI_01
 song sky_se_1b0f,  5,  5    @ 594: SE_NUM_EVENT_MAIN12_DENGEKI_02
 song sky_se_1c0c,  5,  5    @ 595: SE_NUM_EVENT_MAIN15_BLOCK
 song sky_se_1a0d,  5,  5    @ 596: SE_NUM_EVENT_MAIN09_GAYA_L
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
+song sky_se_1405,  5,  5    @ 597: SE_NUM_EVENT_EFF_WHITEOUT_01
+song sky_se_1c01,  5,  5    @ 598: SE_NUM_EVENT_MAIN14_RYUUSA_L
+song sky_se_1c02,  5,  5    @ 599: SE_NUM_EVENT_MAIN14_FALL
 song sky_se_101c,  5,  5    @ 600: SE_NUM_EFF_NIGHTMARE
 song sky_se_0705,  5,  5    @ 601: SE_NUM_EFF_DIVE
 song sky_se_0704,  5,  5    @ 602: SE_NUM_EFF_DIG

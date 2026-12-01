@@ -162,6 +162,8 @@ LISTS = [
     (11, "To Northern Desert", CH11, "SKY_NORTHERN_DESERT_ENTER", (14, 2), "d07p02", False),
     (11, "After Northern Desert", CH11, "SKY_CH11_GETOUT", (14, 4), "d07p02", False),
     (11, "The vision", CH11, "SKY_CH11_VISION", (14, 5), "d07p02", False),
+    (11, "To Quicksand Cave", CH11, "SKY_QUICKSAND_CAVE_ENTER", (14, 6), "d07p02", False),
+    (11, "Quicksand Pit: the way on", CH11, "SKY_QUICKSAND_WAY_ON", (15, 1), "d07p02", False),
 ]
 # the dungeons, by their debug events: (chapter, name, script id, before which list)
 DUNGEONS = [

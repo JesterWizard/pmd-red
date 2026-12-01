@@ -49,6 +49,9 @@
 #include "data/sky_amp_clearing_tileset.h"
 #include "data/sky_northern_desert_tileset.h"
 #include "data/sky_northern_desert_deep_tileset.h"
+#include "data/sky_quicksand_cave_tileset.h"
+#include "data/sky_quicksand_pit_tileset.h"
+#include "data/sky_underground_lake_tileset.h"
 
 static const OpenedFile sPaletteFile = { NULL, sBeachCavePalette };
 static const OpenedFile sAnimFile = { NULL, sBeachCaveAnim };
@@ -90,6 +93,12 @@ static const OpenedFile sNorthernDesertPaletteFile = { NULL, sNorthernDesertPale
 static const OpenedFile sNorthernDesertAnimFile = { NULL, sNorthernDesertAnim };
 static const OpenedFile sNorthernDesertDeepPaletteFile = { NULL, sNorthernDesertDeepPalette };
 static const OpenedFile sNorthernDesertDeepAnimFile = { NULL, sNorthernDesertDeepAnim };
+static const OpenedFile sQuicksandCavePaletteFile = { NULL, sQuicksandCavePalette };
+static const OpenedFile sQuicksandCaveAnimFile = { NULL, sQuicksandCaveAnim };
+static const OpenedFile sQuicksandPitPaletteFile = { NULL, sQuicksandPitPalette };
+static const OpenedFile sQuicksandPitAnimFile = { NULL, sQuicksandPitAnim };
+static const OpenedFile sUndergroundLakePaletteFile = { NULL, sUndergroundLakePalette };
+static const OpenedFile sUndergroundLakeAnimFile = { NULL, sUndergroundLakeAnim };
 
 bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
 {
@@ -112,7 +121,10 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sFarAmpPlainsPaletteFile || file == &sFarAmpPlainsAnimFile
         || file == &sAmpClearingPaletteFile || file == &sAmpClearingAnimFile
         || file == &sNorthernDesertPaletteFile || file == &sNorthernDesertAnimFile
-        || file == &sNorthernDesertDeepPaletteFile || file == &sNorthernDesertDeepAnimFile;
+        || file == &sNorthernDesertDeepPaletteFile || file == &sNorthernDesertDeepAnimFile
+        || file == &sQuicksandCavePaletteFile || file == &sQuicksandCaveAnimFile
+        || file == &sQuicksandPitPaletteFile || file == &sQuicksandPitAnimFile
+        || file == &sUndergroundLakePaletteFile || file == &sUndergroundLakeAnimFile;
 }
 
 static void LoadBeachCaveFloorTiles(void *tiles, void *cel, u8 *cex, OpenedFile **paletteFile, OpenedFile **animFile)
@@ -149,6 +161,18 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
             SkyStory_RelocateGridTiles(sizeof(sSteamCavePeakTiles) / 0x20);
         *paletteFile = (OpenedFile *)&sSteamCavePeakPaletteFile;
         *animFile = (OpenedFile *)&sSteamCavePeakAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_UNDERGROUND_LAKE_TILESET) {
+        /* Underground Lake: EoS fixed-floor background dungeon_bg4 (the grid
+         * tiles move after its tiles when they pass 512). */
+        CpuCopy((void *)0x06008000, sUndergroundLakeTiles, sizeof(sUndergroundLakeTiles));
+        CpuCopy(cel, sUndergroundLakeChunks, sizeof(sUndergroundLakeChunks));
+        CpuCopy(cex, sUndergroundLakeEmap, sizeof(sUndergroundLakeEmap));
+        if (sizeof(sUndergroundLakeTiles) > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sizeof(sUndergroundLakeTiles) / 0x20);
+        *paletteFile = (OpenedFile *)&sUndergroundLakePaletteFile;
+        *animFile = (OpenedFile *)&sUndergroundLakeAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_AMP_CLEARING_TILESET) {
@@ -293,6 +317,24 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         *animFile = (OpenedFile *)&sFarAmpPlainsAnimFile;
         return;
     }
+    if (gDungeon->tileset == SKY_QUICKSAND_CAVE_TILESET) {
+        /* Quicksand Cave: EoS dungeon.bin #19. */
+        CpuCopy((void *)0x06008000, sQuicksandCaveTiles, sizeof(sQuicksandCaveTiles));
+        CpuCopy(cel, sQuicksandCaveChunks, sizeof(sQuicksandCaveChunks));
+        CpuCopy(cex, sQuicksandCaveCex, sizeof(sQuicksandCaveCex));
+        *paletteFile = (OpenedFile *)&sQuicksandCavePaletteFile;
+        *animFile = (OpenedFile *)&sQuicksandCaveAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_QUICKSAND_PIT_TILESET) {
+        /* Quicksand Pit: EoS dungeon.bin #20. */
+        CpuCopy((void *)0x06008000, sQuicksandPitTiles, sizeof(sQuicksandPitTiles));
+        CpuCopy(cel, sQuicksandPitChunks, sizeof(sQuicksandPitChunks));
+        CpuCopy(cex, sQuicksandPitCex, sizeof(sQuicksandPitCex));
+        *paletteFile = (OpenedFile *)&sQuicksandPitPaletteFile;
+        *animFile = (OpenedFile *)&sQuicksandPitAnimFile;
+        return;
+    }
     if (gDungeon->tileset == SKY_NORTHERN_DESERT_TILESET) {
         /* Northern Desert 1F-7F: EoS dungeon.bin #17. */
         CpuCopy((void *)0x06008000, sNorthernDesertTiles, sizeof(sNorthernDesertTiles));
@@ -319,7 +361,8 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
  * (every 3 columns from x 17, every 2 rows): the chunk for such a tile. */
 u8 SkyStory_BackgroundChunk(const u8 *emap, s32 x, s32 y)
 {
-    if (gDungeon->tileset == SKY_MT_BRISTLE_PEAK_TILESET || gDungeon->tileset == SKY_STEAM_CAVE_PEAK_TILESET) {
+    if (gDungeon->tileset == SKY_MT_BRISTLE_PEAK_TILESET || gDungeon->tileset == SKY_STEAM_CAVE_PEAK_TILESET
+        || gDungeon->tileset == SKY_UNDERGROUND_LAKE_TILESET) {
         if (x > 23)
             x = 21 + (x - 21) % 3;
         if (y > 23)

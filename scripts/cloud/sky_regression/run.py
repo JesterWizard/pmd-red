@@ -161,8 +161,19 @@ ROMS = {
                        what="(14, 2): the crossroads' Northern Desert: EVENT_M13_04 into the dungeon (14, 4)"),
     "ch11end": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_START", "DEBUG_BOOT_SCENARIO=14,5"],
                     driver=drivers.ch11end, frames=40000,
-                    what="Northern Desert cleared: EVENT_M13_07 to the morning (14, 5), EVENT_M13_09 to the "
-                         "demo's end (14, 6)"),
+                    what="Northern Desert cleared: EVENT_M13_07 to the morning (14, 5), EVENT_M13_09 to B2F "
+                         "(14, 6)"),
+    "ch11quick": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_START", "DEBUG_BOOT_SCENARIO=14,6"],
+                      driver=drivers.ch11quick, frames=40000,
+                      what="(14, 6): the crossroads' Quicksand Cave: EVENT_M14_01 into the dungeon (15, 1)"),
+    "ch11rest": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_START", "DEBUG_BOOT_SCENARIO=15,2"],
+                     driver=drivers.ch11rest, frames=30000,
+                     what="Quicksand Pit's rest stop (15, 2): the way on (m14a0501) into Quicksand Pit"),
+    "ch11lake": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_START", "DEBUG_BOOT_SCENARIO=15,3",
+                           f"DEBUG_BOOT_SEED={WATERFALL_SEED}", f"DEBUG_BOOT_LEVEL={GROUDON_LEVEL}"],
+                     driver=drivers.ch11lake, frames=90000,
+                     what="Quicksand Pit cleared (15, 2): EVENT_M14_06, the Mesprit fight, EVENT_M14_08 to its "
+                          "save: the demo's end (15, 3)"),
     "ch9": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH9_START"], driver=drivers.ch9, frames=30000,
                  what="chapter 9 from (11, 0): the card, Steam Cave's way in, the way on, the guild at the lake, "
                       "into Steam Cave"),

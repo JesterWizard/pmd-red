@@ -84,7 +84,10 @@ EOS_TILE_TO_RED = {0x00: RED_FLOOR, 0x02: RED_WALL, 0x04: RED_TEAM[0], 0x60: RED
                    0x61: RED_TEAM[2], 0x62: RED_TEAM[3],
                    # Amp Clearing's room (fixed floor 4): EoS's hallway walls and floor
                    0x01: RED_WALL, 0x03: RED_WALL, 0x0E: RED_WALL, 0x0F: RED_WALL, 0x09: RED_FLOOR,
-                   0x63: RED_FLOOR}
+                   0x63: RED_FLOOR,
+                   # Quicksand Pit's depths (fixed floor 5): the quicksand around Mesprit's
+                   # arena ("Chasm, Hallway; Impassable"); the background draws it
+                   0x0A: RED_WALL}
 
 
 def constants(path, prefix):

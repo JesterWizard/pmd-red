@@ -172,7 +172,9 @@
 #define SKY_LIVES_ELECTRIKE6      231 /* NPC_RAKURAI6 */
 #define SKY_LIVES_ELECTRIKE7      232 /* NPC_RAKURAI7 */
 #define SKY_LIVES_ELECTRIKE8      233 /* NPC_RAKURAI8 */
-#define SKY_LIVES_KIND_COUNT 87
+/* Chapter 11's M14 part (documentation/Features/SkyChapter11.md): Mesprit */
+#define SKY_LIVES_MESPRIT         234 /* NPC_EMURITTO */
+#define SKY_LIVES_KIND_COUNT 88
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -214,7 +216,15 @@ bool8 SkyStory_IsChapter10bDungeon(u8 dungeonId);
 bool8 SkyStory_IsAmpClearing(u8 dungeonId);
 /* Chapter 11's: Magma Cavern plays Northern Desert (EoS 20). */
 bool8 SkyStory_IsChapter11Dungeon(u8 dungeonId);
+/* and its M14 part's: Sky Tower Summit plays Quicksand Cave, Uproar Forest
+ * Quicksand Pit, Howling Forest Underground Lake (Mesprit; EoS 21-23). */
+bool8 SkyStory_IsUndergroundLake(u8 dungeonId);
 bool8 SkyStory_GoesUp(u8 dungeonId);
+/* The sprite slots (16 OBJ tiles each) a species' sprite takes: its body size,
+ * or more for an EoS sprite converted uncropped whose poses outgrow it
+ * (Dusknoir 3, Mesprit 2). Used where the ground and the dungeon reserve
+ * sprite VRAM; the species' body size (team room) stays EoS's. */
+s32 SkyStory_SpriteUnits(s32 species, s32 bodySize);
 /* GetDungeonFloorCount for a dungeon that plays an EoS dungeon (floors + 1),
  * 0 for any other. */
 s32 SkyStory_GetEosFloorCount(u8 dungeonId);
@@ -277,6 +287,12 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
  * camouflage, no water). */
 #define SKY_NORTHERN_DESERT_TILESET 0x0B
 #define SKY_NORTHERN_DESERT_DEEP_TILESET 0x15
+/* and its M14 part's: Quicksand Cave draws EoS tileset 19 on Red id 0x2C,
+ * Quicksand Pit 20 on 0x34 (Ground camouflage, no water); Underground Lake EoS's
+ * fixed-floor background 4 (tileset 174) on the pre-drawn id 0x45. */
+#define SKY_QUICKSAND_CAVE_TILESET 0x2C
+#define SKY_QUICKSAND_PIT_TILESET 0x34
+#define SKY_UNDERGROUND_LAKE_TILESET 0x45
 void SkyStory_LoadDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, u16 (*cel)[9], u8 *cex);
 void SkyStory_LoadGroundDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, void *tiles, void *cel, u8 *cex);
 bool8 SkyStory_IsSkyTilesetFile(const struct OpenedFile *file);
@@ -352,6 +368,8 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_MEMORIES_RETURNED           1006 /* EoS BGM_MEMORIES_RETURNED */
 #define MUS_SKY_RISING_FEAR                 970 /* EoS BGM_RISING_FEAR (chapter 11) */
 #define MUS_SKY_NORTHERN_DESERT             971 /* EoS BGM_NORTHERN_DESERT (chapter 11) */
+#define MUS_SKY_QUICKSAND_CAVE              972 /* EoS BGM_QUICKSAND_CAVE (chapter 11) */
+#define MUS_SKY_QUICKSAND_PIT               973 /* EoS BGM_QUICKSAND_PIT (chapter 11) */
 #define MUS_SKY_RAIN1                       84 /* EoS BGM_RAIN1 (bgm0106): the rain at the base camp (m10a0904) */
 #define MUS_SKY_OCEAN3                      85 /* EoS BGM_OCEAN3 (bgm0182): the sea at night (m12a0102) */
 #define MUS_SKY_STATIC_NOISE                86 /* EoS BGM_STATIC_NOISE (bgm0112): Amp Clearing's storm (m12a1001) */
@@ -464,6 +482,15 @@ extern u8 gSkyBossExp;
 #define SE_SKY_STONE_BLOCK                     595 /* SE_NUM_EVENT_MAIN15_BLOCK (0x1C0C) */
 /* chapter 11 (documentation/Features/SkyChapter11.md) */
 #define SE_SKY_GUILD_CROWD                     596 /* SE_NUM_EVENT_MAIN09_GAYA_L (0x1A0D): the guild's crowd, loops */
+/* chapter 11's M14 part (documentation/Features/SkyChapter11.md): Red's empty slots 597-599, 314-318 */
+#define SE_SKY_WHITEOUT                       597 /* SE_NUM_EVENT_EFF_WHITEOUT_01 (0x1405) */
+#define SE_SKY_QUICKSAND                      598 /* SE_NUM_EVENT_MAIN14_RYUUSA_L (0x1C01) */
+#define SE_SKY_QUICKSAND_FALL                 599 /* SE_NUM_EVENT_MAIN14_FALL (0x1C02) */
+#define SE_SKY_MESPRIT_APPEAR                 314 /* SE_NUM_EVENT_MAIN14_APPEAR (0x1C03) */
+#define SE_SKY_MESPRIT_ATTACK                 315 /* SE_NUM_EVENT_MAIN14_ATTACK (0x1C04) */
+#define SE_SKY_QUICKSAND_DIVE                 316 /* SE_NUM_EVENT_MAIN14_DIVE (0x1C05) */
+#define SE_SKY_TIME_CRACKLE                   317 /* SE_NUM_EVENT_MAIN14_ELECTRIC_L (0x1C06) */
+#define SE_SKY_HOLE_DROP                      318 /* SE_NUM_EVENT_SUB01_ANA_03 (0x1F03) */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
@@ -931,7 +958,7 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH10B_AFTER_SAVE_EVENT        EVENT_M01E10A_L007
 #define SKY_CH10B_START                   EVENT_M01E10A_L008
 
-/* Chapter 11 (EoS's M13 scripts, its chapter 11, "Grovyle the Thief":
+/* Chapter 11 (EoS's M13 and M14 scripts, its chapter 11, "Grovyle the Thief":
  * documentation/Features/SkyChapter11.md) runs in Red's slots
  * EVENT_M01E04B_L000 .. _L005 (Red's own chapter of them is never reached in
  * the sky build), src/data/ground/sky/sky_ch11_events.h:
@@ -939,17 +966,23 @@ void GroundMap_SkyBackEffect(s32 effect);
  *   SKY_CH11_GUILD_EVENT: the gate's way in at (14, 1) (EVENT_M13_03);
  *   SKY_NORTHERN_DESERT_ENTER_EVENT: the crossroads' Northern Desert
  *     (EVENT_M13_04 / _06);
- *   SKY_CH11_GETOUT_EVENT: after Northern Desert (EVENT_M13_05A / _07);
+ *   SKY_CH11_GETOUT_EVENT: after Northern Desert (EVENT_M13_05A / _07) and
+ *     M14's three dungeons (EVENT_M14_02A .. _08_09: the demo's end at (15, 3));
  *   SKY_CH11_VISION_EVENT: leaving the crew room at (14, 5) (EVENT_M13_09),
- *     then the demo's end at (14, 6);
+ *     then B2F's free roam at (14, 6);
  *   SKY_CH11_START: make DEBUG_BOOT_EVENT=... ((14, 0); DEBUG_BOOT_SCENARIO
- *     14,1 / 14,2 / 14,5: the gate, the crossroads, the desert cleared). */
+ *     14,1 / 14,2 / 14,5 / 15,2 / 15,3: the gate, the crossroads, the desert
+ *     cleared, the rest stop, Quicksand Pit cleared). */
 #define SKY_CH11_ARRIVAL_EVENT           EVENT_M01E04B_L000
 #define SKY_CH11_GUILD_EVENT             EVENT_M01E04B_L001
 #define SKY_NORTHERN_DESERT_ENTER_EVENT  EVENT_M01E04B_L002
 #define SKY_CH11_GETOUT_EVENT            EVENT_M01E04B_L003
 #define SKY_CH11_VISION_EVENT            EVENT_M01E04B_L004
 #define SKY_CH11_START                   EVENT_M01E04B_L005
+/* and its M14 part: the crossroads' Quicksand Cave (EVENT_M14_01 / _03), the
+ * rest stop's way on (EVENT_M14_05) */
+#define SKY_QUICKSAND_CAVE_ENTER_EVENT   EVENT_M01E04B_L006
+#define SKY_QUICKSAND_WAY_ON_EVENT       EVENT_M01E04B_L007
 
 /* src/pelipper_board.c: a day passed; the boards roll new jobs when next opened. */
 void SkyBoards_NewDay(void);
@@ -1057,6 +1090,12 @@ bool8 SkyStory_TrySetAmpClearingCutscene(void);
 void SkyStory_AmpClearingSetup(void);
 void SkyStory_AmpClearingPreFightDialogue(void);
 void SkyStory_HandleAmpClearingBossFaint(struct Entity *fainted);
+/* Underground Lake (src/dungeon_cutscene_underground_lake.c): the boss
+ * battle transition, Boss Battle!; the dungeon is won once Mesprit is down. */
+bool8 SkyStory_TrySetUndergroundLakeCutscene(void);
+void SkyStory_UndergroundLakeSetup(void);
+void SkyStory_UndergroundLakePreFightDialogue(void);
+void SkyStory_HandleUndergroundLakeBossFaint(u8 monsterBehavior);
 #endif
 
 #endif /* GUARD_SKY_STORY_H */

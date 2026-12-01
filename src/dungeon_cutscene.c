@@ -122,7 +122,8 @@ void sub_80847D4(void)
 
 #ifdef SKY_STORY
     if (SkyStory_TrySetBeachCavePitCutscene() || SkyStory_TrySetMtBristlePeakCutscene()
-        || SkyStory_TrySetSteamCavePeakCutscene() || SkyStory_TrySetAmpClearingCutscene()) {
+        || SkyStory_TrySetSteamCavePeakCutscene() || SkyStory_TrySetAmpClearingCutscene()
+        || SkyStory_TrySetUndergroundLakeCutscene()) {
         FlushTempCutsceneFlags();
         return;
     }
@@ -212,6 +213,9 @@ void sub_80848F0(void)
             break;
         case CUTSCENE_AMP_CLEARING:
             SkyStory_AmpClearingSetup();
+            break;
+        case CUTSCENE_UNDERGROUND_LAKE:
+            SkyStory_UndergroundLakeSetup();
             break;
 #endif
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT1:
@@ -400,6 +404,9 @@ void DisplayPreFightDialogue(void)
             break;
         case CUTSCENE_AMP_CLEARING:
             SkyStory_AmpClearingPreFightDialogue();
+            break;
+        case CUTSCENE_UNDERGROUND_LAKE:
+            SkyStory_UndergroundLakePreFightDialogue();
             break;
 #endif
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT1:
@@ -602,6 +609,9 @@ void HandleBossFaint_Async(Entity *entity, u8 monsterBehavior, bool8 transformed
             break;
         case CUTSCENE_AMP_CLEARING:
             SkyStory_HandleAmpClearingBossFaint(entity);
+            break;
+        case CUTSCENE_UNDERGROUND_LAKE:
+            SkyStory_HandleUndergroundLakeBossFaint(monsterBehavior);
             break;
 #endif
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT1:

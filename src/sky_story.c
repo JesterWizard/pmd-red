@@ -127,6 +127,9 @@ struct SkyFloor {
 #include "data/sky_far_amp_plains_floors.h"
 #include "data/sky_amp_clearing_floors.h"
 #include "data/sky_northern_desert_floors.h"
+#include "data/sky_quicksand_cave_floors.h"
+#include "data/sky_quicksand_pit_floors.h"
+#include "data/sky_underground_lake_floors.h"
 
 _Static_assert(sizeof(FloorProperties) == 0x1C, "FloorProperties is EoS's floor layout (0x00-0x1B)");
 
@@ -247,6 +250,25 @@ static const struct SkyDungeon sNorthernDesert = {
     SKY_NORTHERN_DESERT_DEEP_TILESET, 8,
 };
 
+/* and its M14 part: Quicksand Cave on Red's Sky Tower Summit (EoS tileset 19),
+ * Quicksand Pit on Uproar Forest (20), its depths on Howling Forest: EoS's
+ * fixed floor 5 (Mesprit) in Red's Skarmory room, as Steam Cave Peak. */
+static const struct SkyDungeon sQuicksandCave = {
+    sQuicksandCaveFloors, sQuicksandCaveFloorCount, SKY_QUICKSAND_CAVE_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_QUICKSAND_CAVE, /* EoS mappa music 15 on every floor */
+};
+
+static const struct SkyDungeon sQuicksandPit = {
+    sQuicksandPitFloors, sQuicksandPitFloorCount, SKY_QUICKSAND_PIT_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_QUICKSAND_PIT, /* EoS mappa music 16 on every floor */
+};
+
+static const struct SkyDungeon sUndergroundLake = {
+    sUndergroundLakeFloors, sUndergroundLakeFloorCount, SKY_UNDERGROUND_LAKE_TILESET,
+    FIXED_ROOM_MT_STEEL_SKARMORY, 0,
+    MUS_SKY_BOSS_BATTLE, /* EoS: silence, then the cutscene's Boss Battle! */
+};
+
 bool8 SkyStory_IsBeachCave(u8 dungeonId)
 {
     return dungeonId == DUNGEON_TINY_WOODS;
@@ -309,7 +331,13 @@ bool8 SkyStory_IsAmpClearing(u8 dungeonId)
 
 bool8 SkyStory_IsChapter11Dungeon(u8 dungeonId)
 {
-    return dungeonId == DUNGEON_MAGMA_CAVERN;
+    return dungeonId == DUNGEON_MAGMA_CAVERN || dungeonId == DUNGEON_SKY_TOWER_SUMMIT
+        || dungeonId == DUNGEON_UPROAR_FOREST || dungeonId == DUNGEON_HOWLING_FOREST;
+}
+
+bool8 SkyStory_IsUndergroundLake(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_HOWLING_FOREST;
 }
 
 /* EoS's own direction (its dungeon restrictions): Drenched Bluff, Craggy
@@ -320,7 +348,19 @@ bool8 SkyStory_GoesUp(u8 dungeonId)
     return SkyStory_IsMtBristle(dungeonId) || SkyStory_IsAppleWoods(dungeonId)
         || dungeonId == DUNGEON_GREAT_CANYON || SkyStory_IsChapter8Dungeon(dungeonId)
         || SkyStory_IsChapter9Dungeon(dungeonId) || dungeonId == DUNGEON_MT_FREEZE
-        || dungeonId == DUNGEON_MT_FREEZE_PEAK || SkyStory_IsChapter11Dungeon(dungeonId);
+        || dungeonId == DUNGEON_MT_FREEZE_PEAK
+        || dungeonId == DUNGEON_MAGMA_CAVERN;   /* Northern Desert; the Quicksand dungeons go down */
+}
+
+s32 SkyStory_SpriteUnits(s32 species, s32 bodySize)
+{
+    s32 units = bodySize;
+
+    if (species == MONSTER_DUSKNOIR)
+        units = 3;   /* up to 36 tiles: his tail below his body */
+    else if (species == MONSTER_MESPRIT)
+        units = 2;   /* up to 20 tiles */
+    return units > bodySize ? units : bodySize;
 }
 
 bool8 SkyStory_IsMtBristlePeakRun(void)
@@ -364,6 +404,12 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sAmpClearing;
     if (dungeonId == DUNGEON_MAGMA_CAVERN)
         return &sNorthernDesert;
+    if (dungeonId == DUNGEON_SKY_TOWER_SUMMIT)
+        return &sQuicksandCave;
+    if (dungeonId == DUNGEON_UPROAR_FOREST)
+        return &sQuicksandPit;
+    if (dungeonId == DUNGEON_HOWLING_FOREST)
+        return &sUndergroundLake;
     return NULL;
 }
 

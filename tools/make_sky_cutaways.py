@@ -86,6 +86,8 @@ CUTAWAYS = [
     ("sky_flash", "v12p01a", 156, 120),
     # chapter 11: Grovyle's picture at the guild's meeting (m13a0101 camera2 m16)
     ("grovyle_picture", "v13p01a", 19.5 * 8, 17.5 * 8),
+    # chapter 11's M14 part: the underground lake at Quicksand Pit's depths (m14a0601 camera2 m4)
+    ("underground_lake", "v14p01a", 34.5 * 8, 17.5 * 8),
 ] + [
     (f"sunset_sea{i}", "v26p05a", (19.5 + 39 * (i % 3)) * 8, (13.5 + 30 * (i // 3)) * 8)
     for i in range(8)
