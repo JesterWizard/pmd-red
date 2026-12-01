@@ -127,7 +127,7 @@ def encode_fixedmap(w, h, codes):
     return out
 
 
-def fixed_floor(rom, cfg, fid, boss_codes, species, note):
+def fixed_floor(rom, cfg, fid, boss_codes, species, note, rows_kept=0):
     """EoS fixed floor `fid` -> (Red fixedmap bytes, [(species, EoS entity,
     Red code, spawn stats)], the room as text rows)."""
     from skytemple_files.dungeon_data.fixed_bin.model import EntityRule, TileRule
@@ -153,6 +153,13 @@ def fixed_floor(rom, cfg, fid, boss_codes, species, note):
         else:
             raise SystemExit(f"fixed floor {fid}: no Red code for {a}")
     width, height = ff.width, ff.height
+    if rows_kept and rows_kept < height:
+        # Red places a fixed room at (5, 5) in its 32-row map: a tall EoS
+        # floor keeps its top rows (Amp Clearing: the clearing, not the path
+        # below it, which is walls in Red's encoding)
+        note(f"fixed floor {fid}: rows {rows_kept}-{height - 1} left out (Red's map is 32 rows)")
+        grid = grid[:rows_kept * width]
+        height = rows_kept
 
     def at(x, y):
         return grid[y * width + x]
@@ -195,6 +202,8 @@ def main() -> int:
     ap.add_argument("name", help="C name prefix, e.g. sMtBristle")
     ap.add_argument("--boss-codes", default="",
                     help="for a fixed floor: the Red room code of each EoS entity, e.g. 16 or 18,19")
+    ap.add_argument("--room-rows", type=int, default=0,
+                    help="for a fixed floor: keep only its first N rows (Red's map: room at y 5, 32 rows)")
     args = ap.parse_args()
     dungeon, name = args.dungeon, args.name
     boss_codes = [int(c) for c in args.boss_codes.split(",") if c]
@@ -374,7 +383,7 @@ def main() -> int:
 
         # a fixed floor: the room, its bosses, a spawn list at their levels
         if lay.fixed_floor_id:
-            room, bosses, rows = fixed_floor(rom, cfg, lay.fixed_floor_id, boss_codes, species, note)
+            room, bosses, rows = fixed_floor(rom, cfg, lay.fixed_floor_id, boss_codes, species, note, args.room_rows)
             w(f"/* {label(n)}: EoS fixed floor {lay.fixed_floor_id} ({len(rows[0])}x{len(rows)}) in Red's fixedmap "
               f"encoding: # wall, . floor, B boss,")
             w(" * L leader, P partner, 3-6 the other team slots, S the player spawn.")

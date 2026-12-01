@@ -61,6 +61,9 @@
 #define SKY_OBJ_SKULL_GAS        98 /* EoS GROUND/g01p03a2.wan: Team Skull's gas (m10a0301) */
 #define SKY_OBJ_STEAM_2          99 /* EoS GROUND/d09p11a2.wan: Steam Cave: a steam vent */
 #define SKY_OBJ_STEAM_3          100 /* EoS GROUND/d09p11a3.wan: Steam Cave: a steam vent */
+#define SKY_OBJ_AMP_SPARKS       101 /* EoS GROUND/d12p41a1.wan: Amp Clearing: the sparks around the Time Gear (m12a0801) */
+#define SKY_OBJ_AMP_TIME_GEAR    102 /* EoS GROUND/d12p41a2.wan: Amp Clearing: the Time Gear (m12a0801) */
+#define SKY_OBJ_LETTER           103 /* EoS GROUND/g01p01a2.wan: the guild's gate: a letter (m12a0102) */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -158,7 +161,18 @@
 /* Chapter 11 (documentation/Features/SkyChapter11.md) */
 #define SKY_LIVES_DUSKNOIR        223 /* NPC_YONOWAARU */
 #define SKY_LIVES_SNEASEL         224 /* NPC_NYUURA (the Hot Spring, chapter 11) */
-#define SKY_LIVES_KIND_COUNT 78
+/* Chapter 12 (documentation/Features/SkyChapter12.md): Manectric and its eight
+ * Electrike (a kind each, as SKY_LIVES_MAGNEMITE2) */
+#define SKY_LIVES_MANECTRIC       225 /* NPC_RAIBORUTO */
+#define SKY_LIVES_ELECTRIKE1      226 /* NPC_RAKURAI */
+#define SKY_LIVES_ELECTRIKE2      227 /* NPC_RAKURAI2 */
+#define SKY_LIVES_ELECTRIKE3      228 /* NPC_RAKURAI3 */
+#define SKY_LIVES_ELECTRIKE4      229 /* NPC_RAKURAI4 */
+#define SKY_LIVES_ELECTRIKE5      230 /* NPC_RAKURAI5 */
+#define SKY_LIVES_ELECTRIKE6      231 /* NPC_RAKURAI6 */
+#define SKY_LIVES_ELECTRIKE7      232 /* NPC_RAKURAI7 */
+#define SKY_LIVES_ELECTRIKE8      233 /* NPC_RAKURAI8 */
+#define SKY_LIVES_KIND_COUNT 87
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -194,6 +208,10 @@ bool8 SkyStory_IsChapter8Dungeon(u8 dungeonId);
 bool8 SkyStory_IsChapter9Dungeon(u8 dungeonId);
 bool8 SkyStory_IsChapter10Dungeon(u8 dungeonId);
 bool8 SkyStory_IsSteamCavePeak(u8 dungeonId);
+/* Chapter 12's (documentation/Features/SkyChapter12.md): Mt. Freeze Amp
+ * Plains, Mt. Freeze Peak Far Amp Plains, Sky Tower Amp Clearing (EoS 17-19). */
+bool8 SkyStory_IsChapter12Dungeon(u8 dungeonId);
+bool8 SkyStory_IsAmpClearing(u8 dungeonId);
 bool8 SkyStory_GoesUp(u8 dungeonId);
 /* GetDungeonFloorCount for a dungeon that plays an EoS dungeon (floors + 1),
  * 0 for any other. */
@@ -245,6 +263,13 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
  * pre-drawn background id 0x43. */
 #define SKY_STEAM_CAVE_TILESET 0x2E
 #define SKY_STEAM_CAVE_PEAK_TILESET 0x43
+/* Chapter 12's (documentation/Features/SkyChapter12.md): Amp Plains draws EoS
+ * tileset 14 on Red id 0x19, Far Amp Plains EoS tileset 15 on 0x1A (Grass
+ * camouflage, no water); Amp Clearing EoS's fixed-floor background 3
+ * (tileset 173) on the pre-drawn background id 0x44. */
+#define SKY_AMP_PLAINS_TILESET 0x19
+#define SKY_FAR_AMP_PLAINS_TILESET 0x1A
+#define SKY_AMP_CLEARING_TILESET 0x44
 void SkyStory_LoadDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, u16 (*cel)[9], u8 *cex);
 void SkyStory_LoadGroundDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, void *tiles, void *cel, u8 *cex);
 bool8 SkyStory_IsSkyTilesetFile(const struct OpenedFile *file);
@@ -423,6 +448,11 @@ extern u8 gSkyBossExp;
 #define SE_SKY_GROUDON_STEP_3                  590 /* SE_NUM_EVENT_MAIN10_ASHIOTO_03 (0x1B17) */
 /* chapter 11 (documentation/Features/SkyChapter11.md) */
 #define SE_SKY_GUILD_CLAP                   591 /* SE_NUM_EVENT_MOTION_CLAP_01_L (0x1411): the guild applauds, loops */
+/* chapter 12 (documentation/Features/SkyChapter12.md) */
+#define SE_SKY_AMP_FLASH                       592 /* SE_NUM_EVENT_MAIN12_EFFECT_01 (0x1B0D) */
+#define SE_SKY_AMP_SHOCK                       593 /* SE_NUM_EVENT_MAIN12_DENGEKI_01 (0x1B0E) */
+#define SE_SKY_AMP_SHOCK_2                     594 /* SE_NUM_EVENT_MAIN12_DENGEKI_02 (0x1B0F) */
+#define SE_SKY_STONE_BLOCK                     595 /* SE_NUM_EVENT_MAIN15_BLOCK (0x1C0C) */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
@@ -864,13 +894,31 @@ void GroundMap_SkyBackEffect(s32 effect);
  *   SKY_CH11_TOWN_EVENT: on the way to the west side at (12, 3) (EVENT_M11_05);
  *   SKY_CH11_DAY_END_EVENT: (12, 1)'s and (12, 4)'s ends (EVENT_M11_03, _06_07);
  *   SKY_CH11_START: make DEBUG_BOOT_EVENT=... ((12, 0)).
- * SKY_CH11_NEXT_EVENT: what (13, 0) goes on with. */
+ * (13, 0)'s morning: chapter 11's day end goes on with c00a0201 (gs181). */
 #define SKY_CH11_ARRIVAL_EVENT           EVENT_M01E09A_L013
 #define SKY_CH11_ADDRESS_EVENT           EVENT_M01E09A_L014
 #define SKY_CH11_TOWN_EVENT              EVENT_M01E09A_L015
 #define SKY_CH11_DAY_END_EVENT           EVENT_M01E10A_L001
 #define SKY_CH11_START                   EVENT_M01E10A_L002
-#define SKY_CH11_NEXT_EVENT              SKY_DEMO_END_EVENT
+
+/* Chapter 12 (EoS's M12 scripts, the second half of its chapter 10:
+ * documentation/Features/SkyChapter12.md) runs in Red's slots
+ * EVENT_M01E10A_L003 .. _L008, src/data/ground/sky/sky_ch12_events.h:
+ *   SKY_AMP_PLAINS_ENTER_EVENT: the crossroads' Amp Plains (EVENT_M12_02 / _04);
+ *   SKY_FAR_AMP_WAY_ON_EVENT / SKY_CH12_TOWN_EVENT: the rest stop's way on
+ *     (EVENT_M12_05 / _06);
+ *   SKY_CH12_GETOUT_EVENT: after Amp Plains / Far Amp Plains / Amp Clearing;
+ *   SKY_CH12_AFTER_SAVE_EVENT: EVENT_M12_10_12 after its save (Continue goes
+ *     on there: SKY_CH12_FLAG_SAVED);
+ *   SKY_CH12_START: make DEBUG_BOOT_EVENT=... ((13, 0); with DEBUG_BOOT_SCENARIO
+ *     the rest stop).
+ * (13, 0)'s morning is chapter 11's day end's (SKY_CH11_DAY_END_EVENT). */
+#define SKY_AMP_PLAINS_ENTER_EVENT       EVENT_M01E10A_L003
+#define SKY_FAR_AMP_WAY_ON_EVENT         EVENT_M01E10A_L004
+#define SKY_CH12_TOWN_EVENT              EVENT_M01E10A_L005
+#define SKY_CH12_GETOUT_EVENT            EVENT_M01E10A_L006
+#define SKY_CH12_AFTER_SAVE_EVENT        EVENT_M01E10A_L007
+#define SKY_CH12_START                   EVENT_M01E10A_L008
 
 /* src/pelipper_board.c: a day passed; the boards roll new jobs when next opened. */
 void SkyBoards_NewDay(void);
@@ -946,6 +994,9 @@ void SkyBoards_NewDay(void);
 /* Chapter 10: bit 8 (EoS's) at (11, 5): m10a1101's compulsory save was made;
  * Continue goes on with Fogbound Lake (SKY_CH10_AFTER_SAVE_EVENT). */
 #define SKY_CH10_FLAG_SAVED        8
+/* Chapter 12: bit 8 (EoS's) at (13, 4): m12a1001's compulsory save was made;
+ * Continue goes on with Treasure Town and the beach (SKY_CH12_AFTER_SAVE_EVENT). */
+#define SKY_CH12_FLAG_SAVED        8
 bool8 SkyStory_SaveGame(void);
 void SkyStory_DemoToTitle(void);
 void SkyBubbles_DrawCutaway(void);
@@ -968,6 +1019,13 @@ bool8 SkyStory_TrySetSteamCavePeakCutscene(void);
 void SkyStory_SteamCavePeakSetup(void);
 void SkyStory_SteamCavePeakPreFightDialogue(void);
 void SkyStory_HandleSteamCavePeakBossFaint(u8 monsterBehavior);
+/* Amp Clearing (src/dungeon_cutscene_amp_clearing.c): the boss battle
+ * transition, Boss Battle!; the dungeon is won once Manectric and the eight
+ * Electrike are down. */
+bool8 SkyStory_TrySetAmpClearingCutscene(void);
+void SkyStory_AmpClearingSetup(void);
+void SkyStory_AmpClearingPreFightDialogue(void);
+void SkyStory_HandleAmpClearingBossFaint(struct Entity *fainted);
 #endif
 
 #endif /* GUARD_SKY_STORY_H */

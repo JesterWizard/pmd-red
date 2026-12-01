@@ -62,6 +62,9 @@ const char *const gUnknown_81178F4[] = {
     "skullgasc", /* 55: 0x137 */
     "steam2c", /* 56: 0x138 */
     "steam3c", /* 57: 0x139 */
+    "ampsparksc", /* 58: 0x13A */
+    "ampgearc", /* 59: 0x13B */
+    "guildletterc", /* 60: 0x13C */
 #endif
     NULL
 };
@@ -211,6 +214,12 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 1, 0x138, "steam2p" },
     /* Steam Cave: a steam vent (EoS GROUND/d09p11a3.wan) */
     { 1, 0x139, "steam3p" },
+    /* Amp Clearing: the sparks around the Time Gear (m12a0801) (EoS GROUND/d12p41a1.wan) */
+    { 7, 0x13A, "ampsparksp" },
+    /* Amp Clearing: the Time Gear (m12a0801) (EoS GROUND/d12p41a2.wan) */
+    { 1, 0x13B, "ampgearp" },
+    /* the guild's gate: a letter (m12a0102) (EoS GROUND/g01p01a2.wan) */
+    { 1, 0x13C, "guildletterp" },
 #endif
     { -1, 0x000, NULL }
 };

@@ -146,6 +146,16 @@ ACTORS = {
     # chapter 11
     "NPC_YONOWAARU": ("DUSKNOIR", "SKY_LIVES_DUSKNOIR"),
     "NPC_NYUURA": ("SNEASEL", "SKY_LIVES_SNEASEL"),
+    # chapter 12
+    "NPC_RAIBORUTO": ("MANECTRIC", "SKY_LIVES_MANECTRIC"),
+    "NPC_RAKURAI": ("ELECTRIKE1", "SKY_LIVES_ELECTRIKE1"),
+    "NPC_RAKURAI2": ("ELECTRIKE2", "SKY_LIVES_ELECTRIKE2"),
+    "NPC_RAKURAI3": ("ELECTRIKE3", "SKY_LIVES_ELECTRIKE3"),
+    "NPC_RAKURAI4": ("ELECTRIKE4", "SKY_LIVES_ELECTRIKE4"),
+    "NPC_RAKURAI5": ("ELECTRIKE5", "SKY_LIVES_ELECTRIKE5"),
+    "NPC_RAKURAI6": ("ELECTRIKE6", "SKY_LIVES_ELECTRIKE6"),
+    "NPC_RAKURAI7": ("ELECTRIKE7", "SKY_LIVES_ELECTRIKE7"),
+    "NPC_RAKURAI8": ("ELECTRIKE8", "SKY_LIVES_ELECTRIKE8"),
 }
 
 # EoS object (SSA object name) -> object kind
@@ -180,6 +190,9 @@ OBJECTS = {
     "g01p03a2": "SKY_OBJ_SKULL_GAS",
     "d09p11a2": "SKY_OBJ_STEAM_2",
     "d09p11a3": "SKY_OBJ_STEAM_3",
+    "d12p41a1": "SKY_OBJ_AMP_SPARKS",
+    "d12p41a2": "SKY_OBJ_AMP_TIME_GEAR",
+    "g01p01a2": "SKY_OBJ_LETTER",
 }
 
 # script actor -> the SSA actor standing in for it (m03d0312 places NPC_TEST001 for Kecleon)
@@ -276,8 +289,13 @@ LEVELS_CH11 = {"G01P07A": "SKY_GUILD_CREW_ROOM_CH11", "G01P04A": "SKY_GUILD_B2F_
                "G01P06B": "SKY_GUILD_MESS_HALL_CH11", "V03P09A": "SKY_TIME_FLOW_CH11",
                "D10P41A": "SKY_STEAM_CAVE_PEAK_CH11", "P04P01C": "SKY_FOGBOUND_LAKE_CH11",
                "V03P12A": "SKY_GROVYLE_CLOSEUP_CH11"}
-LEVELS_CHAPTER = {10: LEVELS_CH10, 11: LEVELS_CH11}
-BLACK_MAPS = {10: "SKY_UPPER_STEAM_CAVE", 11: "SKY_GUILD_B2F_CH11"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
+# chapter 12 (SkyChapter12.md): its scenes are on gs191 (Red's Great Canyon entrance slot)
+LEVELS.update({"D11P11A": "SKY_AMP_PLAINS", "D12P21A": "SKY_FAR_AMP_PLAINS", "D12P41A": "SKY_AMP_CLEARING"})
+LEVELS_CH12 = {"G01P04A": "SKY_GUILD_B2F_CH12", "G01P03A": "SKY_GUILD_B1F_CH12",
+               "G01P01A": "SKY_GUILD_ENTRANCE_DAY_CH12", "T01P02A": "SKY_TREASURE_TOWN_WEST_CH12",
+               "D01P11A": "SKY_BEACH_DAY_CH12"}
+LEVELS_CHAPTER = {10: LEVELS_CH10, 11: LEVELS_CH11, 12: LEVELS_CH12}
+BLACK_MAPS = {10: "SKY_UPPER_STEAM_CAVE", 11: "SKY_GUILD_B2F_CH11", 12: "SKY_FAR_AMP_PLAINS"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
 LEVELS_CH7 = {"G01P03A": "SKY_GUILD_B1F_CH7", "G01P04A": "SKY_GUILD_B2F_CH7",
               "G01P07A": "SKY_GUILD_CREW_ROOM_CH7", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH7",
               "G01P06B": "SKY_GUILD_MESS_HALL_CH7", "G01P05C": "SKY_GUILD_WIGGLYTUFF_NIGHT_CH7"}
@@ -301,6 +319,8 @@ CGS.update({"V03P01A": ("OUTLAW_BOARD", None), "V03P02A": ("OUTLAW_BOARD_FLIPPED
             "V03P04A": ("DROWZEE_POSTER", None)})
 # chapter 9's (SkyChapter9.md): the footprint runes (m09a0601), also the card's picture
 CGS.update({"V09P01A": ("RUNE_INSCRIPTION", None)})
+# chapter 12's (SkyChapter12.md): the sky the hero remembers on the beach (m12a1201)
+CGS.update({"V12P01A": ("SKY_FLASH", None)})
 # main-screen levels with no actor and no text over them, shown as a CG
 # (back_SetGround ... screen_FadeOut: the waits in between are its frames)
 MAIN_CGS = {"V01P08B": "GUILD_GATE"}
@@ -3552,6 +3572,44 @@ def chapter11_station(rom, out: Path) -> int:
     return 0
 
 
+# Chapter 12 (EoS's M12: Amp Plains, Manectric, the beach) in play order (SkyChapter12.md).
+CHAPTER12_FIRST_GROUP = 1
+CHAPTER12_STATION = [
+    # EVENT_M12_01: the address ((13, 1)), the gate
+    ("G01P04A", "m12a0101", 0), ("G01P01A", "m12a0102", 0),
+    # EVENT_M12_02: Amp Plains' way in ((13, 2)); EVENT_M12_03A / _03B: a faint, the next address
+    ("D11P11A", "m12a0201", 0), ("G01P03A", "m12a0301", 0), ("G01P04A", "m12a0302", 0),
+    # EVENT_M12_04: the way in again; EVENT_M12_05 / _06: the rest stop's way on ((13, 3)); _07: a faint
+    ("D11P11A", "m12a0401", 0), ("D12P21A", "m12a0501", 0), ("D12P21A", "m12a0601", 0),
+    ("T01P02A", "m12a0601", 0), ("D12P21A", "m12a0701", 0),
+    # EVENT_M12_08 / _09: Manectric ((13, 4)); EVENT_M12_10_12: beaten (the save), town, the beach ((14, 0))
+    ("D12P41A", "m12a0801", 0), ("D12P41A", "m12a0901", 0), ("D12P41A", "m12a1001", 0),
+    ("T01P02A", "m12a1101", 0), ("D01P11A", "m12a1201", 0),
+    # flashbacks EoS plays in later chapters (the debug menu's Scenes)
+    ("T01P02A", "m12d1112", 0), ("D01P11A", "m12d1212", 0), ("D01P11A", "m12d1214", 0),
+    ("D01P11A", "m12d1215", 0),
+]
+
+
+def chapter12_station(rom, out: Path) -> int:
+    """All of chapter 12 as one draft of gs191's scene file (groups CHAPTER12_FIRST_GROUP.., in play order)."""
+    if rom is None:
+        raise SystemExit("--chapter12-station needs the EoS ROM")
+    sf = SceneFile("D07P01", rom, prefix="s_gs191_", debug_file="src/data/ground/sky/ground_data_d07p01_station.h",
+                   first_group=CHAPTER12_FIRST_GROUP, chapter=12)
+    load_items(rom, sf)
+    for level, name, sector in CHAPTER12_STATION:
+        sf.add(*rom.load(f"SCRIPT/{level}/{name}"), sector=sector)
+    out.write_text(sf.text(["Explorers of Sky chapter 12 (EoS's M12 scripts) on its station gs191 (SkyChapter12.md),",
+                            "in play order. Draft: translated by tools/event_editor/eos_import.py --chapter12-station;",
+                            "group 0 is a placeholder. Hand-tune it; `TODO eos` marks what was not translated."]))
+    st = sf.stats()
+    print(f"{out}: {len(sf.groups)} groups, {st['translated']} commands translated, {st['todo']} TODO")
+    for n in sf.notes:
+        print(f"note: {n}", file=sys.stderr)
+    return 0
+
+
 def chapter8_station(rom, out: Path) -> int:
     """All of chapter 8 as one draft of gs187's scene file (groups CHAPTER8_FIRST_GROUP.., in play order)."""
     if rom is None:
@@ -3682,6 +3740,8 @@ def main(argv=None) -> int:
                     help="all of chapter 10 in play order as one draft of gs189's scene file (CHAPTER10_STATION)")
     ap.add_argument("--chapter11-station", metavar="FILE",
                     help="all of chapter 11 in play order as one draft of gs190's scene file (CHAPTER11_STATION)")
+    ap.add_argument("--chapter12-station", metavar="FILE",
+                    help="all of chapter 12 in play order as one draft of gs191's scene file (CHAPTER12_STATION)")
     ap.add_argument("--chapter7-station", metavar="FILE",
                     help="all of chapter 7 in play order as one draft of gs186's scene file (CHAPTER7_STATION)")
     args = ap.parse_args(argv)
@@ -3702,6 +3762,8 @@ def main(argv=None) -> int:
         return chapter10_station(rom, Path(args.chapter10_station))
     if args.chapter11_station:
         return chapter11_station(rom, Path(args.chapter11_station))
+    if args.chapter12_station:
+        return chapter12_station(rom, Path(args.chapter12_station))
     if args.chapter3_station:
         return chapter3_station(rom, Path(args.chapter3_station))
     if args.chapter2:

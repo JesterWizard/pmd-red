@@ -321,24 +321,46 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MT_FREEZE] = {
+#ifdef SKY_STORY
+        /* Amp Plains (documentation/Features/SkyChapter12.md): the story enters
+         * it with NEXT_DUNGEON; after it SKY_CH12_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .mapID2 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .mapID3 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH12_GETOUT_EVENT,
+#else
         .mapID1 = MAP_MT_FREEZE_ENTRY,
         .mapID2 = MAP_MT_FREEZE_MID,
         .mapID3 = MAP_MT_FREEZE_ENTRY,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E08B,
+#endif
         .dungeonID = DUNGEON_MT_FREEZE,
         .rescueDungeonID = RESCUE_DUNGEON_MT_FREEZE,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MT_FREEZE_PEAK] = {
+#ifdef SKY_STORY
+        /* Far Amp Plains (documentation/Features/SkyChapter12.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH12_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .mapID2 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .mapID3 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH12_GETOUT_EVENT,
+#else
         .mapID1 = -1,
         .mapID2 = -1,
         .mapID3 = MAP_MT_FREEZE_MID,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E08B,
+#endif
         .dungeonID = DUNGEON_MT_FREEZE_PEAK,
         .rescueDungeonID = RESCUE_DUNGEON_MT_FREEZE,
         .unk10 = 1,
@@ -380,12 +402,23 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_SKY_TOWER] = {
+#ifdef SKY_STORY
+        /* Amp Clearing (documentation/Features/SkyChapter12.md): the Manectric
+         * fight, entered with NEXT_DUNGEON; after it SKY_CH12_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .mapID2 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .mapID3 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH12_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_SKY_TOWER_MID,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = EVENT_M01E10A_L004,
         .scriptID2 = EVENT_M01E10A_L006,
         .scriptID3 = GETOUT_M01E10A,
+#endif
         .dungeonID = DUNGEON_SKY_TOWER,
         .rescueDungeonID = RESCUE_DUNGEON_SKY_TOWER,
         .unk10 = 1,

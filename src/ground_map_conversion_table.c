@@ -1935,6 +1935,30 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
+    [MAP_SKY_AMP_PLAINS] = {
+        /* EoS D11P11A: Amp Plains, the way in; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_AMP_PLAINS,
+        .unk6 = -1,
+        .text = _("Amp Plains"),
+    },
+    [MAP_SKY_FAR_AMP_PLAINS] = {
+        /* EoS D12P21A: Far Amp Plains, the rest stop */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FAR_AMP_PLAINS,
+        .unk6 = -1,
+        .text = _("Far Amp Plains"),
+    },
+    [MAP_SKY_AMP_CLEARING] = {
+        /* EoS D12P41A: Amp Clearing (Manectric) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_AMP_CLEARING,
+        .unk6 = -1,
+        .text = _("Amp Clearing"),
+    },
     [MAP_SKY_SPINDA_CAFE] = {
         /* EoS P01P04A: Spinda's Café; unk0 6: dual BG layers */
         .unk0 = 6,
@@ -2665,6 +2689,60 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .mapFileTableId = MAP_FILE_ID_SKY_GROVYLE_CLOSEUP,
         .unk6 = -1,
         .text = _("Time Gear"),
+    },
+    [MAP_SKY_GUILD_B2F_CH12] = {
+        /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
+         * selects chapter 12's station (gs191) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_B1F_CH12] = {
+        /* MAP_SKY_GUILD_B1F's files; a map id of its own so that SELECT_MAP
+         * selects chapter 12's station (gs191) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B1F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_ENTRANCE_DAY_CH12] = {
+        /* MAP_SKY_GUILD_ENTRANCE_DAY's files; a map id of its own so that SELECT_MAP
+         * selects chapter 12's station (gs191) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_ENTRANCE_DAY,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_TREASURE_TOWN_WEST_CH12] = {
+        /* MAP_SKY_TREASURE_TOWN_WEST's files; a map id of its own so that SELECT_MAP
+         * selects chapter 12's station (gs191) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_WEST,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_BEACH_DAY_CH12] = {
+        /* MAP_SKY_BEACH_DAY's files; a map id of its own so that SELECT_MAP
+         * selects chapter 12's station (gs191) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BEACH_DAY,
+        .unk6 = -1,
+        .text = _("Beach"),
+    },
+    [MAP_SKY_FAR_AMP_PLAINS_CH3] = {
+        /* MAP_SKY_FAR_AMP_PLAINS's files; a map id of its own so that SELECT_MAP
+         * selects the free roam's station (gs181): the rest stop */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FAR_AMP_PLAINS,
+        .unk6 = -1,
+        .text = _("Far Amp Plains"),
     },
 #endif
 };

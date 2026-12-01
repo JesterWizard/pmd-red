@@ -122,7 +122,7 @@ void sub_80847D4(void)
 
 #ifdef SKY_STORY
     if (SkyStory_TrySetBeachCavePitCutscene() || SkyStory_TrySetMtBristlePeakCutscene()
-        || SkyStory_TrySetSteamCavePeakCutscene()) {
+        || SkyStory_TrySetSteamCavePeakCutscene() || SkyStory_TrySetAmpClearingCutscene()) {
         FlushTempCutsceneFlags();
         return;
     }
@@ -209,6 +209,9 @@ void sub_80848F0(void)
             break;
         case CUTSCENE_STEAM_CAVE_PEAK:
             SkyStory_SteamCavePeakSetup();
+            break;
+        case CUTSCENE_AMP_CLEARING:
+            SkyStory_AmpClearingSetup();
             break;
 #endif
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT1:
@@ -394,6 +397,9 @@ void DisplayPreFightDialogue(void)
             break;
         case CUTSCENE_STEAM_CAVE_PEAK:
             SkyStory_SteamCavePeakPreFightDialogue();
+            break;
+        case CUTSCENE_AMP_CLEARING:
+            SkyStory_AmpClearingPreFightDialogue();
             break;
 #endif
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT1:
@@ -593,6 +599,9 @@ void HandleBossFaint_Async(Entity *entity, u8 monsterBehavior, bool8 transformed
             break;
         case CUTSCENE_STEAM_CAVE_PEAK:
             SkyStory_HandleSteamCavePeakBossFaint(monsterBehavior);
+            break;
+        case CUTSCENE_AMP_CLEARING:
+            SkyStory_HandleAmpClearingBossFaint(entity);
             break;
 #endif
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT1:

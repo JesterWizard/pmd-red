@@ -44,6 +44,9 @@
 #include "data/sky_forest_path_tileset.h"
 #include "data/sky_steam_cave_tileset.h"
 #include "data/sky_steam_cave_peak_tileset.h"
+#include "data/sky_amp_plains_tileset.h"
+#include "data/sky_far_amp_plains_tileset.h"
+#include "data/sky_amp_clearing_tileset.h"
 
 static const OpenedFile sPaletteFile = { NULL, sBeachCavePalette };
 static const OpenedFile sAnimFile = { NULL, sBeachCaveAnim };
@@ -75,6 +78,12 @@ static const OpenedFile sSteamCavePaletteFile = { NULL, sSteamCavePalette };
 static const OpenedFile sSteamCaveAnimFile = { NULL, sSteamCaveAnim };
 static const OpenedFile sSteamCavePeakPaletteFile = { NULL, sSteamCavePeakPalette };
 static const OpenedFile sSteamCavePeakAnimFile = { NULL, sSteamCavePeakAnim };
+static const OpenedFile sAmpPlainsPaletteFile = { NULL, sAmpPlainsPalette };
+static const OpenedFile sAmpPlainsAnimFile = { NULL, sAmpPlainsAnim };
+static const OpenedFile sFarAmpPlainsPaletteFile = { NULL, sFarAmpPlainsPalette };
+static const OpenedFile sFarAmpPlainsAnimFile = { NULL, sFarAmpPlainsAnim };
+static const OpenedFile sAmpClearingPaletteFile = { NULL, sAmpClearingPalette };
+static const OpenedFile sAmpClearingAnimFile = { NULL, sAmpClearingAnim };
 
 bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
 {
@@ -92,7 +101,10 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sFoggyForestPaletteFile || file == &sFoggyForestAnimFile
         || file == &sForestPathPaletteFile || file == &sForestPathAnimFile
         || file == &sSteamCavePaletteFile || file == &sSteamCaveAnimFile
-        || file == &sSteamCavePeakPaletteFile || file == &sSteamCavePeakAnimFile;
+        || file == &sSteamCavePeakPaletteFile || file == &sSteamCavePeakAnimFile
+        || file == &sAmpPlainsPaletteFile || file == &sAmpPlainsAnimFile
+        || file == &sFarAmpPlainsPaletteFile || file == &sFarAmpPlainsAnimFile
+        || file == &sAmpClearingPaletteFile || file == &sAmpClearingAnimFile;
 }
 
 static void LoadBeachCaveFloorTiles(void *tiles, void *cel, u8 *cex, OpenedFile **paletteFile, OpenedFile **animFile)
@@ -129,6 +141,18 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
             SkyStory_RelocateGridTiles(sizeof(sSteamCavePeakTiles) / 0x20);
         *paletteFile = (OpenedFile *)&sSteamCavePeakPaletteFile;
         *animFile = (OpenedFile *)&sSteamCavePeakAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_AMP_CLEARING_TILESET) {
+        /* Amp Clearing: EoS fixed-floor background dungeon_bg3 (its top-left
+         * 24x24 chunks; the grid tiles move after them). */
+        CpuCopy((void *)0x06008000, sAmpClearingTiles, sizeof(sAmpClearingTiles));
+        CpuCopy(cel, sAmpClearingChunks, sizeof(sAmpClearingChunks));
+        CpuCopy(cex, sAmpClearingEmap, sizeof(sAmpClearingEmap));
+        if (sizeof(sAmpClearingTiles) > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sizeof(sAmpClearingTiles) / 0x20);
+        *paletteFile = (OpenedFile *)&sAmpClearingPaletteFile;
+        *animFile = (OpenedFile *)&sAmpClearingAnimFile;
         return;
     }
     if (gDungeon->tileset >= SKY_BEACH_CAVE_PIT_TILESET) {
@@ -241,6 +265,24 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         CpuCopy(cex, sSteamCaveCex, sizeof(sSteamCaveCex));
         *paletteFile = (OpenedFile *)&sSteamCavePaletteFile;
         *animFile = (OpenedFile *)&sSteamCaveAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_AMP_PLAINS_TILESET) {
+        /* Amp Plains: EoS dungeon.bin #14. */
+        CpuCopy((void *)0x06008000, sAmpPlainsTiles, sizeof(sAmpPlainsTiles));
+        CpuCopy(cel, sAmpPlainsChunks, sizeof(sAmpPlainsChunks));
+        CpuCopy(cex, sAmpPlainsCex, sizeof(sAmpPlainsCex));
+        *paletteFile = (OpenedFile *)&sAmpPlainsPaletteFile;
+        *animFile = (OpenedFile *)&sAmpPlainsAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_FAR_AMP_PLAINS_TILESET) {
+        /* Far Amp Plains: EoS dungeon.bin #15. */
+        CpuCopy((void *)0x06008000, sFarAmpPlainsTiles, sizeof(sFarAmpPlainsTiles));
+        CpuCopy(cel, sFarAmpPlainsChunks, sizeof(sFarAmpPlainsChunks));
+        CpuCopy(cex, sFarAmpPlainsCex, sizeof(sFarAmpPlainsCex));
+        *paletteFile = (OpenedFile *)&sFarAmpPlainsPaletteFile;
+        *animFile = (OpenedFile *)&sFarAmpPlainsAnimFile;
         return;
     }
     LoadBeachCaveFloorTiles((void *)0x06008000, cel, cex, paletteFile, animFile);

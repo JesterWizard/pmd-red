@@ -2,7 +2,7 @@
 `ch11` boots at (12, 0): EVENT_M11_01 (the card), the address and m11a0201;
 `ch11night` (12, 1)'s end: EVENT_M11_03 to the morning and EVENT_M11_04;
 `ch11town` the square's west exit at (12, 3): EVENT_M11_05 (Dusknoir in town);
-`ch11dusk` (12, 4)'s end: EVENT_M11_06_07 to (13, 0)."""
+`ch11dusk` (12, 4)'s end: EVENT_M11_06_07 to (13, 0), chapter 12's morning."""
 
 from harness import check, expect
 
@@ -46,7 +46,7 @@ def ch11_town(t):
 
 
 @check("ch11dusk", "(12, 4)'s end plays EVENT_M11_06_07 in EoS's order (dinner with Dusknoir, the night, the "
-                   "dream) to (13, 0)")
+                   "dream) to (13, 0): chapter 12's morning in the crew room")
 def ch11_dusk(t):
     r = yield from maps_in_order(t, [("m11a0601", "MAP_SKY_GUILD_MESS_HALL_CH11"),
                                      ("m11a0702", "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH11"),
@@ -55,7 +55,7 @@ def ch11_dusk(t):
                                      ("m11a0705", "MAP_SKY_STEAM_CAVE_PEAK_CH11"),
                                      ("m11a0706", "MAP_SKY_FOGBOUND_LAKE_CH11"),
                                      ("m11a0707", "MAP_SKY_GROVYLE_CLOSEUP_CH11")],
-                                 lambda f: t.events.get("ch11_demo_end") == f.n)
-    sc = t.run.data["ch11_demo_end"]
+                                 lambda f: t.events.get("ch11_next_morning") == f.n)
+    sc, where = t.run.data["ch11_next_morning"]
     expect(sc == (13, 0), f"scenario {sc}")
-    return f"{r}; (13, 0)"
+    return f"{r}; {where} at (13, 0)"

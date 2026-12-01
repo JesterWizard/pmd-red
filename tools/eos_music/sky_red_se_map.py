@@ -169,6 +169,11 @@ SE_MAP = {
     590: (0x1B17, "SE_NUM_EVENT_MAIN10_ASHIOTO_03: Groudon's footstep (EoS m10a1001) se_Play(6935)"),
     # 591: chapter 11 scene SEs (documentation/Features/SkyChapter11.md), the same way.
     591: (0x1411, "SE_NUM_EVENT_MOTION_CLAP_01_L: the guild applauds, looped (EoS m11a0201 se_Play(5137), se_FadeOut)"),
+    # 592..595: chapter 12 scene SEs (documentation/Features/SkyChapter12.md), the same way.
+    592: (0x1B0D, "SE_NUM_EVENT_MAIN12_EFFECT_01: the Time Gear flashes (EoS m12a0801) se_Play(6925)"),
+    593: (0x1B0E, "SE_NUM_EVENT_MAIN12_DENGEKI_01: an electric shock (EoS m12a1001) se_Play(6926)"),
+    594: (0x1B0F, "SE_NUM_EVENT_MAIN12_DENGEKI_02: an electric shock (EoS m12a1001) se_Play(6927)"),
+    595: (0x1C0C, "SE_NUM_EVENT_MAIN15_BLOCK: a stone block (EoS m12d1215) se_Play(7180)"),
     600: (0x101C, "SE_NUM_EFF_NIGHTMARE: effect animation #1 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     601: (0x0705, "SE_NUM_EFF_DIVE: effect animation #2 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     602: (0x0704, "SE_NUM_EFF_DIG: effect animation #3 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
@@ -502,7 +507,7 @@ SE_MAP = {
 # Music player (song table player fields) for the SEs put in slots that are
 # empty in Red (empty_song, player 0 = the BGM player): SE player 5, the one
 # Red's own ground-scene sounds (464, 466, 473, 482, ...) use.
-SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 592)]}
+SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 596)]}
 # Team Skull's apples repeat under the whole of m09a0701 (SCENE_SE_REPEAT) while
 # the scene's other SEs play: on player 5 the next one (525, an actor's motion)
 # took its place (on player 4, an actor's motion sound did), so it has player 7

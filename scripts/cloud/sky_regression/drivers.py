@@ -943,12 +943,79 @@ def ch11town(run):
 
 def ch11dusk(run):
     """(12, 4)'s end (DEBUG_BOOT_EVENT=SKY_CH11_DAY_END_EVENT DEBUG_BOOT_SCENARIO=12,4):
-    EVENT_M11_06_07 (dinner with Dusknoir, the night, the dream: (13, 0)), then the
-    demo's end. Posts "ch11_demo_end"."""
+    EVENT_M11_06_07 (dinner with Dusknoir, the night, the dream: (13, 0)), then
+    chapter 12's morning in the crew room. Posts "ch11_next_morning"."""
     d = D(run)
     game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_GUILD_CREW_ROOM_CH3" and game.ground_free(f))
+    d.post("ch11_next_morning", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
+def ch12(run):
+    """Chapter 12 from its morning (DEBUG_BOOT_EVENT=SKY_CH12_START, (13, 0)): out of
+    the crew room: EVENT_M12_01 (the address, m12a0101; the gate, m12a0102: (13, 1)) to
+    the gate's free roam; down to the crossroads and east: "Amp Plains" (the list's
+    first entry), EVENT_M12_02 (m12a0201) into Amp Plains at (13, 2). Posts
+    "ch12_crew", "ch12_gate", "ch12_cross", "ch12_dungeon"."""
+    d = D(run)
+    game = run.game
+    not_free = lambda f: not game.ground_free(f)  # noqa: E731
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_GUILD_CREW_ROOM_CH3" and game.ground_free(f))
+    d.post("ch12_crew", (game.scenario(d.f), game.map_name(d.f)))
+    yield from _leave_crew_room(d)
+    yield from ch3_story(d, lambda f: game.scenario(f) == (13, 1) and game.ground_free(f),
+                         free_frames=None, limit=20000)
+    d.post("ch12_gate", (game.scenario(d.f), game.map_name(d.f)))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, 30, None)
+    yield from ch3_through(d, None, 52)
+    d.post("ch12_cross", game.map_name(d.f))
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_walk(d, "RIGHT", 400, not_free)
+    yield from ch3_story(d, lambda f: game.in_dungeon(f), free_frames=None, limit=20000)
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
+    d.post("ch12_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(120)
+
+
+def ch12rest(run):
+    """Far Amp Plains' rest stop at (13, 2) (DEBUG_BOOT_EVENT=SKY_CH12_START
+    DEBUG_BOOT_SCENARIO=13,2): the free roam; the way on (m12a0501: "Yes"):
+    EVENT_M12_06 (m12a0601 at the rest stop and in Treasure Town: (13, 3)) into Far
+    Amp Plains. Posts "ch12_rest_free" (scenario, map, the screen's colours),
+    "ch12_rest_dungeon"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_FAR_AMP_PLAINS_CH3" and game.ground_free(f))
+    yield from ch3_settle(d)
+    d.post("ch12_rest_free", (game.scenario(d.f), game.map_name(d.f),
+                              len({tuple(p) for row in d.f.fb[::8, ::8] for p in row})))
+    yield from _camp_way_on(d, 26, 13)   # left of the rock (29.5, 29), then up
+    d.post("ch12_rest_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(60)
+
+
+def ch12clearing(run):
+    """Far Amp Plains cleared at (13, 3) (DEBUG_BOOT_EVENT=SKY_CH12_START
+    DEBUG_BOOT_SCENARIO=13,3): EVENT_M12_08 (m12a0801: Manectric, (13, 4)) into Amp
+    Clearing; the fight (as `_walk_run`); EVENT_M12_10_12: m12a1001 to its save;
+    reset and Continue: Treasure Town (m12a1101), the beach (m12a1201: (14, 0)),
+    the demo's end. Posts "ch12_clearing", "ch12_clearing_left", "ch12_saved",
+    "ch12_continued", "ch12_demo_end"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.dungeon_location(f)[1] >= 1
+                            and game.input_waits(f) > 0)
+    d.post("ch12_clearing", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from _walk_run(d, "ch12clearing_")
+    d.post("ch12_clearing_left")
+    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING and "adventure has been saved" in (f.text or ""))
+    d.post("ch12_saved", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(120)
+    yield from d.reset_and_continue("ch12_continued", lambda f: game.map_name(f) == "MAP_SKY_TREASURE_TOWN_WEST_CH12")
     yield from d.mash_until(lambda f: "demo ends here" in (f.text or ""))
-    d.post("ch11_demo_end", game.scenario(d.f))
+    d.post("ch12_demo_end", game.scenario(d.f))
     yield from d.idle(60)
 
 def ch10peak(run):

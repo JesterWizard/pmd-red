@@ -57,7 +57,9 @@ chapter 8, "Groudon's Heart" (EoS's M09 scripts: the base camp, Foggy Forest,
 Fogbound Lake: [SkyChapter9.md](SkyChapter9.md)), and chapter 9, "The
 Mystery of Fogbound Lake" (EoS's M10 scripts: Steam Cave, Groudon, Uxie, the
 Time Gear: [SkyChapter10.md](SkyChapter10.md)), and chapter 10, "Dusknoir"
-(EoS's M11 scripts: [SkyChapter11.md](SkyChapter11.md)). At scenario (13, 0)
+(EoS's M11 scripts: [SkyChapter11.md](SkyChapter11.md)) and its second half
+(EoS's M12 scripts: Amp Plains, Manectric, the beach:
+[SkyChapter12.md](SkyChapter12.md)). At scenario (14, 0)
 it asks whether to save, shows "The demo
 ends here. Look forward to updates!" and returns to the title screen.
 Continuing a finished save shows the same ending again; a save made earlier

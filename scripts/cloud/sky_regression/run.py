@@ -140,7 +140,19 @@ ROMS = {
                      what="(12, 3): the square's west exit plays EVENT_M11_05 (Dusknoir in town) to B2F (12, 4)"),
     "ch11dusk": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_DAY_END_EVENT", "DEBUG_BOOT_SCENARIO=12,4"],
                      driver=drivers.ch11dusk, frames=30000,
-                     what="(12, 4)'s end: EVENT_M11_06_07 (dinner with Dusknoir, the dream) to (13, 0)"),
+                     what="(12, 4)'s end: EVENT_M11_06_07 (dinner with Dusknoir, the dream) to (13, 0)'s morning"),
+    "ch12": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH12_START"], driver=drivers.ch12, frames=40000,
+                 what="chapter 12 from (13, 0): the address, the gate (13, 1), the crossroads' Amp Plains: "
+                      "EVENT_M12_02 into the dungeon (13, 2)"),
+    "ch12rest": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH12_START", "DEBUG_BOOT_SCENARIO=13,2"],
+                     driver=drivers.ch12rest, frames=30000,
+                     what="Far Amp Plains' rest stop at (13, 2): the way on, EVENT_M12_06 (Treasure Town) into "
+                          "Far Amp Plains (13, 3)"),
+    "ch12clearing": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH12_START", "DEBUG_BOOT_SCENARIO=13,3",
+                               f"DEBUG_BOOT_SEED={WATERFALL_SEED}", f"DEBUG_BOOT_LEVEL={GROUDON_LEVEL}"],
+                         driver=drivers.ch12clearing, frames=70000,
+                         what="Far Amp Plains cleared (13, 3): EVENT_M12_08, the Manectric fight, m12a1001's "
+                              "save, Continue: Treasure Town, the beach (14, 0), the demo's end"),
     "ch10": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH10_START"], driver=drivers.ch10, frames=30000,
                  what="chapter 10 from (11, 0): the card, Steam Cave's way in, the way on, the guild at the lake, "
                       "into Steam Cave"),

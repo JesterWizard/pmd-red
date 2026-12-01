@@ -1969,5 +1969,27 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EG0101Cm",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_AMP_PLAINS] = {
+        /* d11p11a: Amp Plains, the way in */
+        .bplFileName = "ED1111A",
+        .bpcFileName = "ED1111Ac",
+        .bmaFileName = "ED1111Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_FAR_AMP_PLAINS] = {
+        /* d12p21a: Far Amp Plains, the rest stop (EoS's ED1221A is ED1021A
+         * byte for byte: Upper Steam Cave's rest stop's files) */
+        .bplFileName = "ED1021A",
+        .bpcFileName = "ED1021Ac",
+        .bmaFileName = "ED1021Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_AMP_CLEARING] = {
+        /* d12p41a: Amp Clearing (Manectric) */
+        .bplFileName = "ED1241A",
+        .bpcFileName = "ED1241Ac",
+        .bmaFileName = "ED1241Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

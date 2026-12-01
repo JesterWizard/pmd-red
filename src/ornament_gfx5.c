@@ -51,4 +51,7 @@
 #include "data/ornament/skullgas.h"
 #include "data/ornament/steam2.h"
 #include "data/ornament/steam3.h"
+#include "data/ornament/ampsparks.h"
+#include "data/ornament/ampgear.h"
+#include "data/ornament/guildletter.h"
 #endif

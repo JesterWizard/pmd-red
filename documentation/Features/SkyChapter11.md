@@ -21,7 +21,7 @@ are in the free roam).
 | EVENT_M11_03 | the day's end at (12, 1) | c00a0501, c00a0601 (dinner), m11a0301 ((12, 2)), m11a0303 (G01P01C: the gate at night), c00a0201 (the morning) |
 | EVENT_M11_04 | leaving the crew room at (12, 2) | c00a0101, m11a0401 ((12, 3)); B2F |
 | EVENT_M11_05 | on the way to the west side at (12, 3) (T01P01A enter02, H01P99A enter01) | m11a0501 (T01P02A: Dusknoir, (12, 4)), m11a0502 (B2F) |
-| EVENT_M11_06_07 | the day's end at (12, 4) | m11a0601 (dinner with Dusknoir), m11a0702 .. m11a0707 (the night, the dream: (13, 0)); EVENT_DIVIDE |
+| EVENT_M11_06_07 | the day's end at (12, 4) | m11a0601 (dinner with Dusknoir), m11a0702 .. m11a0707 (the night, the dream: (13, 0)); c00a0201 (the morning: chapter 12) |
 
 A day ends as EoS's do: after a dungeon (`SKY_DAY_END`, which goes on with
 `SKY_CH11_DAY_END_EVENT` at (12, 1) and (12, 4)).
@@ -82,5 +82,6 @@ python3 tools/event_editor/ch11/free_roam_splice.py EOS.nds
 `scripts/cloud/sky_regression.sh --rom ch11 --rom ch11night --rom ch11town --rom ch11dusk`
 ([`checks/chapter11.py`](../../scripts/cloud/sky_regression/checks/chapter11.py)):
 the card and EVENT_M11_02; (12, 1)'s end to the morning and EVENT_M11_04; the
-square's west exit at (12, 3) (EVENT_M11_05); (12, 4)'s end to (13, 0).
+square's west exit at (12, 3) (EVENT_M11_05); (12, 4)'s end to (13, 0) and
+chapter 12's crew room.
 `ch10peak` now ends at chapter 11's crew room.

@@ -48,6 +48,18 @@ static const struct ScriptCommand s_script_SKY_CH11_ADDRESS[] = {
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH3, 21, 0),           /* c00a0101: the morning address (gs181) */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 0, /* to label */ 1),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 2, /* to label */ 2),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 13, 0, /* to label */ 3),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 13, 2, /* to label */ 4),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 13, 3, /* to label */ 4),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 13, 4, /* to label */ 4),
+    JUMP_LABEL(9),
+  LABEL(3),   /* EoS EVENT_M12_01 */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH12, 1, 0),           /* m12a0101 (13, 1): Amp Plains */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_ENTRANCE_DAY_CH12, 2, 0),  /* m12a0102: the gate */
+    CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
+    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_ENTRANCE_DAY, 0),           /* EoS main_SetGround(LEVEL_G01P01A) */
+  LABEL(4),   /* EoS EVENT_M12_03B */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH12, 5, 0),           /* m12a0302 */
     JUMP_LABEL(9),
   LABEL(1),   /* EoS EVENT_M11_02 */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH11, 2, 0),           /* m11a0201 (12, 1) */
@@ -77,7 +89,7 @@ static const struct ScriptCommand s_script_SKY_CH11_TOWN[] = {
  *     (m11a0301: (12, 2)), the gate at night (m11a0303), the morning (c00a0201);
  *   (12, 4): EoS EVENT_M11_06_07: dinner with Dusknoir (m11a0601), the night
  *     and the dream (m11a0702 .. m11a0707: (13, 0)); then EVENT_DIVIDE: our
- *     chapter 12 (SKY_CH11_NEXT_EVENT). */
+ *     chapter 12's first morning (EoS EVENT_HA_KI: c00a0201). */
 static const struct ScriptCommand s_script_SKY_CH11_DAY_END[] = {
     DEBUGINFO_O(11004),
     SET_PLACE_MODE(1),
@@ -99,7 +111,7 @@ static const struct ScriptCommand s_script_SKY_CH11_DAY_END[] = {
     EXECUTE_SUBSTATION(MAP_SKY_GROVYLE_CLOSEUP_CH11, 14, 0),    /* m11a0707: the dream (13, 0) */
     SCENARIO_CALC(SCENARIO_MAIN, 13, 0),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
-    JUMP_SCRIPT(SKY_CH11_NEXT_EVENT),
+    SKY_CH4_MORNING_ROWS,                                       /* EoS EVENT_HA_KI at (13, 0): the morning (gs181) */
 };
 
 /* m11d0512 is a flashback EoS plays in a later chapter, after the demo's

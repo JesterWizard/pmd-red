@@ -123,6 +123,9 @@ struct SkyFloor {
 #include "data/sky_steam_cave_floors.h"
 #include "data/sky_upper_steam_cave_floors.h"
 #include "data/sky_steam_cave_peak_floors.h"
+#include "data/sky_amp_plains_floors.h"
+#include "data/sky_far_amp_plains_floors.h"
+#include "data/sky_amp_clearing_floors.h"
 
 _Static_assert(sizeof(FloorProperties) == 0x1C, "FloorProperties is EoS's floor layout (0x00-0x1B)");
 
@@ -213,6 +216,26 @@ static const struct SkyDungeon sSteamCavePeak = {
     MUS_SKY_BOSS_BATTLE, /* EoS: silence, then the cutscene's Boss Battle! */
 };
 
+/* Chapter 12 (documentation/Features/SkyChapter12.md): Amp Plains on Red's Mt.
+ * Freeze (EoS tileset 14), Far Amp Plains on Mt. Freeze Peak (15), Amp
+ * Clearing on Sky Tower: EoS's fixed floor 4 (Manectric, eight Electrike) in
+ * Red's Skarmory room, as Steam Cave Peak. */
+static const struct SkyDungeon sAmpPlains = {
+    sAmpPlainsFloors, sAmpPlainsFloorCount, SKY_AMP_PLAINS_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_AMP_PLAINS, /* EoS mappa music 12 on every floor */
+};
+
+static const struct SkyDungeon sFarAmpPlains = {
+    sFarAmpPlainsFloors, sFarAmpPlainsFloorCount, SKY_FAR_AMP_PLAINS_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_FAR_AMP_PLAINS, /* EoS mappa music 13 on every floor */
+};
+
+static const struct SkyDungeon sAmpClearing = {
+    sAmpClearingFloors, sAmpClearingFloorCount, SKY_AMP_CLEARING_TILESET,
+    FIXED_ROOM_MT_STEEL_SKARMORY, 0,
+    MUS_SKY_BOSS_BATTLE, /* EoS: Far Amp Plains' music stops; the cutscene's Boss Battle! */
+};
+
 bool8 SkyStory_IsBeachCave(u8 dungeonId)
 {
     return dungeonId == DUNGEON_TINY_WOODS;
@@ -262,6 +285,17 @@ bool8 SkyStory_IsSteamCavePeak(u8 dungeonId)
     return dungeonId == DUNGEON_MAGMA_CAVERN_PIT;
 }
 
+bool8 SkyStory_IsChapter12Dungeon(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_MT_FREEZE || dungeonId == DUNGEON_MT_FREEZE_PEAK
+        || dungeonId == DUNGEON_SKY_TOWER;
+}
+
+bool8 SkyStory_IsAmpClearing(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_SKY_TOWER;
+}
+
 /* EoS's own direction (its dungeon restrictions): Drenched Bluff, Craggy
  * Coast, Side Path and Rock Path go down like Beach Cave and Waterfall Cave;
  * Mt. Bristle, Apple Woods, Mt. Horn, Foggy Forest and Forest Path go up. */
@@ -269,7 +303,8 @@ bool8 SkyStory_GoesUp(u8 dungeonId)
 {
     return SkyStory_IsMtBristle(dungeonId) || SkyStory_IsAppleWoods(dungeonId)
         || dungeonId == DUNGEON_GREAT_CANYON || SkyStory_IsChapter9Dungeon(dungeonId)
-        || SkyStory_IsChapter10Dungeon(dungeonId);
+        || SkyStory_IsChapter10Dungeon(dungeonId) || dungeonId == DUNGEON_MT_FREEZE
+        || dungeonId == DUNGEON_MT_FREEZE_PEAK;
 }
 
 bool8 SkyStory_IsMtBristlePeakRun(void)
@@ -305,6 +340,12 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sUpperSteamCave;
     if (dungeonId == DUNGEON_MAGMA_CAVERN_PIT)
         return &sSteamCavePeak;
+    if (dungeonId == DUNGEON_MT_FREEZE)
+        return &sAmpPlains;
+    if (dungeonId == DUNGEON_MT_FREEZE_PEAK)
+        return &sFarAmpPlains;
+    if (dungeonId == DUNGEON_SKY_TOWER)
+        return &sAmpClearing;
     return NULL;
 }
 

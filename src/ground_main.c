@@ -217,7 +217,7 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                 break;
 #if defined(SKY_STORY) && !defined(DEBUG_BOOT_MAP)
             case STARTMODE_CONTINUE_GAME:
-                /* The demo ends where our chapter 12 starts ((13, 0)): a finished save
+                /* The demo ends where EoS's chapter 11 starts ((14, 0)): a finished save
                  * (SKY_DEMO_FLAG_DONE) goes back to the demo-end message. A
                  * save made at chapter 3's old demo end ($SCENARIO_MAIN_BIT_FLAG[10]
                  * at (4, 7)) goes on with the next morning. Other saves go on
@@ -227,9 +227,9 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                  * src/data/ground/sky/sky_ch3_events.h, sky_ch4_events.h). */
                 if (!ScriptVarScenarioBefore(SCENARIO_MAIN, 4, 0)) {
                     if (GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE)) {
-                        /* An older demo ended at (6, 0) .. (12, 0): its save goes on with
-                         * chapter 5's or 6's morning, chapter 7's or 8's evening or
-                         * chapter 9's, 10's or 11's arrival now. */
+                        /* An older demo ended at (6, 0) .. (13, 0): its save goes on with
+                         * chapter 5's or 6's morning, chapter 7's or 8's evening,
+                         * chapter 9's, 10's or 11's arrival or chapter 12's morning now. */
                         if (ScriptVarScenarioBefore(SCENARIO_MAIN, 7, 0)) {
                             SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
                             scriptID = SKY_CH5_MORNING_EVENT;
@@ -262,6 +262,11 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                             /* ... or (12, 0): chapter 11's morning */
                             SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
                             scriptID = SKY_CH11_ARRIVAL_EVENT;
+                        }
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 14, 0)) {
+                            /* ... or (13, 0): chapter 12's first morning */
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_CH12_START;
                         }
                         else
                             scriptID = SKY_DEMO_END_EVENT;

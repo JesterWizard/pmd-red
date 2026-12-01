@@ -61,6 +61,12 @@ extern const SiroArchive gAxSteam2;
 extern const RGB_Struct gSteam2Pal[];
 extern const SiroArchive gAxSteam3;
 extern const RGB_Struct gSteam3Pal[];
+extern const SiroArchive gAxAmpsparks;
+extern const RGB_Struct gAmpsparksPal[];
+extern const SiroArchive gAxAmpgear;
+extern const RGB_Struct gAmpgearPal[];
+extern const SiroArchive gAxGuildletter;
+extern const RGB_Struct gGuildletterPal[];
 #endif
 extern const SiroArchive gAxFlag00;
 extern const RGB_Struct gFlag01Pal[];

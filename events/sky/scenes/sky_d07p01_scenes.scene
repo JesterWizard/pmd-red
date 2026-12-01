@@ -1,0 +1,4229 @@
+prefix s_gs191_
+debug_file src/data/ground/sky/ground_data_d07p01_station.h
+
+# Explorers of Sky chapter 12 (EoS's M12 scripts) on its station gs191 (SkyChapter12.md),
+# in play order. Draft: translated by tools/event_editor/eos_import.py --chapter12-station;
+# group 0 is a placeholder (the event scripts, src/data/ground/sky/sky_ch12_events.h, select
+# every map). Made by tools/event_editor/ch12/station.py.
+#
+#   group 1  m12a0101  (EoS SCRIPT/G01P04A/m12a0101.ssb)
+#   group 2  m12a0102  (EoS SCRIPT/G01P01A/m12a0102.ssb)
+#   group 3  m12a0201  (EoS SCRIPT/D11P11A/m12a0201.ssb)
+#   group 4  m12a0301  (EoS SCRIPT/G01P03A/m12a0301.ssb)
+#   group 5  m12a0302  (EoS SCRIPT/G01P04A/m12a0302.ssb)
+#   group 6  m12a0401  (EoS SCRIPT/D11P11A/m12a0401.ssb)
+#   group 7  m12a0501  (EoS SCRIPT/D12P21A/m12a0501.ssb)
+#   group 8  m12a0601  (EoS SCRIPT/D12P21A/m12a0601.ssb)
+#   group 9  m12a0601  (EoS SCRIPT/T01P02A/m12a0601.ssb)
+#   group 10  m12a0701  (EoS SCRIPT/D12P21A/m12a0701.ssb)
+#   group 11  m12a0801  (EoS SCRIPT/D12P41A/m12a0801.ssb)
+#   group 12  m12a0901  (EoS SCRIPT/D12P41A/m12a0901.ssb)
+#   group 13  m12a1001  (EoS SCRIPT/D12P41A/m12a1001.ssb)
+#   group 14  m12a1101  (EoS SCRIPT/T01P02A/m12a1101.ssb)
+#   group 15  m12a1201  (EoS SCRIPT/D01P11A/m12a1201.ssb)
+#   group 16  m12d1112  (EoS SCRIPT/T01P02A/m12d1112.ssb)
+#   group 17  m12d1212  (EoS SCRIPT/D01P11A/m12d1212.ssb)
+#   group 18  m12d1214  (EoS SCRIPT/D01P11A/m12d1214.ssb)
+#   group 19  m12d1215  (EoS SCRIPT/D01P11A/m12d1215.ssb)
+
+```c
+#include "sky_story.h"
+```
+
+```c
+#define NPC_PLAYER 0
+#define NPC_PARTNER 1
+#define NPC_CHATOT 2
+#define NPC_CROAGUNK 2
+#define NPC_DUSKNOIR 2
+#define NPC_ELECTRIKE1 2
+#define NPC_ELECTRIKE2 2
+#define NPC_ELECTRIKE3 2
+#define NPC_ELECTRIKE4 2
+#define NPC_ELECTRIKE5 2
+#define NPC_ELECTRIKE6 2
+#define NPC_ELECTRIKE7 2
+#define NPC_ELECTRIKE8 2
+#define NPC_KECLEON_PURPLE 2
+#define NPC_LOUDRED 2
+#define NPC_AZURILL 3
+#define NPC_BIDOOF 3
+#define NPC_MANECTRIC 3
+#define NPC_KOFFING 4
+#define NPC_MARILL 4
+#define NPC_KECLEON 5
+#define NPC_SKUNTANK 5
+#define NPC_ZUBAT 6
+```
+
+# ROTATE_TO_LIVES takes a lives kind, not an NPC slot.
+```c
+#define LIVES_KIND_PLAYER 0
+#define LIVES_KIND_PARTNER 34
+```
+
+script g0_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # placeholder (made by hand)
+    DEBUGINFO line=66
+    SELECT_MAP SKY_GUILD_B2F_CH12
+    JUMP_SCRIPT COMMON_ENTER
+end
+
+# ------------------------------------------------------------------------
+# group 1: EoS m12a0101 (G01P04A)
+# ------------------------------------------------------------------------
+
+script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=76
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    UPDATE_NAME kind=ACTOR_TYPE who=LOUDRED id=SKY_LIVES_LOUDRED   # the text names it
+    SELECT_MAP SKY_GUILD_B2F_CH12   # EoS: the scene goes on on the map as it is
+    BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
+    SCENARIO_CALC SCENARIO_MAIN 13 1   # EoS scenario numbers
+    # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
+    # eos: supervision_StationCommon(99); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    FADE_IN wait=TRUE frames=0   # (the map as it was)
+    SET_PLACE_MODE 4
+    AWAIT_CUE_COND 64 0   # -> CHATOT (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> LOUDRED (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> CROAGUNK (waits until it is ready)
+    AWAIT_CUE 69   # <- CROAGUNK done
+    # eos: SetPositionMark<performer 0>(Position<'m0', 60.5, 31.5>); (a performer the camera does not follow)
+    SKY_CAMERA_SET x=372 y=180   # EoS camera_SetMyself<performer 0>
+    AWAIT_CUE_COND 70 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 71   # <- PARTNER done
+    AWAIT_CUE_COND 72 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 64 0   # -> CHATOT (waits until it is ready)
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Let's do our best, {NAME_0}!\nJust like we always do!"
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 10
+    # eos: message_SetActor(ACTOR_NPC_DOGOOMU);
+    PORTRAIT place=KEEP who=LOUDRED emotion=-2   # EoS message_SetActor: no face
+    MSG_NPC who=LOUDRED text=" WHAT? What's going on?!"
+    FANFARE_PLAY2 SE_SKY_NOTICE_5   # EoS se_Play(8978)
+    AWAIT_CUE_COND 72 0   # -> PLAYER (waits until it is ready)
+    ALERT_CUE 70   # -> PARTNER
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> CHATOT (waits until it is ready)
+    WAIT 5
+    AWAIT_CUE_COND 70 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 71   # <- PARTNER done
+    MSG_NPC who=LOUDRED text=" ...OK. Got it!{WAIT_PRESS} Hold on!"
+    MSG_NPC who=LOUDRED text=" You two! Team {TEAM_NAME}!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    ALERT_CUE 70   # -> PARTNER
+    AWAIT_CUE 71   # <- PARTNER done
+    PORTRAIT place=LEFT_BOTTOM_FLIP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Huh? Pardon me?"
+    TEXTBOX_CLEAR
+    SKY_CAMERA_MOVE_X dx=-268 speed=384   # EoS MovePositionMark<performer 0>(1.5, Position<'m1', 27, 31.5>);
+    ALERT_CUE 70   # -> PARTNER
+    WAIT 15
+    AWAIT_CUE_COND 72 0   # -> PLAYER (waits until it is ready)
+    SKY_CAMERA_MOVE dy=40 speed=384   # EoS MovePositionMark<performer 0>(1.5, Position<'m4', 27, 36.5>);
+    AWAIT_CUE_COND 70 0   # -> PARTNER (waits until it is ready)
+    WAIT 27   # EoS WaitExecutePerformer(0): the rest of the camera's move
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" What's up?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=LEFT_BOTTOM_2 who=LOUDRED emotion=NORMAL
+    MSG_NPC who=LOUDRED text=" You've got yourselves some\nvisitors."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    AWAIT_CUE_COND 70 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 71   # <- PARTNER done
+    MSG_NPC who=PARTNER text=" Visitors?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=LOUDRED text=" They're waiting at the guild\nentrance.{WAIT_PRESS} Go see them.\n"
+    TEXTBOX_CLEAR
+    ALERT_CUE 70   # -> PARTNER
+    AWAIT_CUE 71   # <- PARTNER done
+    AWAIT_CUE_COND 72 0   # -> PLAYER (waits until it is ready)
+    PORTRAIT place=KEEP who=PARTNER emotion=WORRIED
+    MSG_NPC who=PARTNER text=" I wonder who it is..."
+    TEXTBOX_CLEAR
+    FADE_OUT wait=TRUE frames=60
+    RET
+end
+
+script g1_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=155
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 72
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE 72
+    EMOTION_EFFECT NOTICE
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    AWAIT_CUE 72
+    WALK_RELATIVE speed=307 dx=-232 dy=4   # EoS MovePositionMark to Position<'m3', 31, 31.5>
+    WALK_RELATIVE speed=307 dx=-24 dy=24   # EoS MovePositionMark to Position<'m6', 28, 34.5>
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHWEST
+    AWAIT_CUE 72
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    HALT
+end
+
+script g1_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=174
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 70
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    EMOTION_EFFECT NOTICE
+    AWAIT_CUE 70
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    CALL_SCRIPT QUESTION_FUNC
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    WALK_RELATIVE speed=307 dx=-208 dy=0   # EoS MovePositionMark to Position<'m2', 34, 34>
+    AWAIT_CUE 70
+    WALK_RELATIVE speed=307 dx=-24 dy=20   # EoS MovePositionMark to Position<'m5', 31, 36.5>
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    AWAIT_CUE 70
+    CALL_SCRIPT QUESTION_FUNC
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    HALT
+end
+
+script g1_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
+    DEBUGINFO line=204
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    SELECT_ANIMATION 2
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHWEST
+    HALT
+end
+
+script g1_s0_croagunk   # EoS actor NPC_GUREGGURU, layer 0
+    DEBUGINFO line=217
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    SELECT_ANIMATION 2
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    HALT
+end
+
+script g1_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
+    DEBUGINFO line=227
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    SELECT_ANIMATION 2
+    HALT
+end
+
+actors g1_s0_lives
+    actor kind=0 facing=NORTHWEST x=60.5 y=31.5 script=g1_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTHWEST x=60.5 y=34 script=g1_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_CHATOT facing=SOUTH x=57 y=27.5 script=g1_s0_chatot   # EoS NPC_PERAPPU
+    actor kind=SKY_LIVES_CROAGUNK facing=SOUTH x=28.5 y=27.5 script=g1_s0_croagunk   # EoS NPC_GUREGGURU
+    actor kind=SKY_LIVES_LOUDRED facing=EAST x=24 y=36.5 script=g1_s0_loudred   # EoS NPC_DOGOOMU
+end
+
+# ------------------------------------------------------------------------
+# group 2: EoS m12a0102 (G01P01A)
+# ------------------------------------------------------------------------
+
+script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=249
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    UPDATE_NAME kind=ACTOR_TYPE who=MARILL id=SKY_LIVES_MARILL   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=AZURILL id=SKY_LIVES_AZURILL   # the text names it
+    BGM_STOP
+    SELECT_MAP SKY_GUILD_ENTRANCE_DAY_CH12
+    # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
+    # eos: supervision_LoadStation(LEVEL_G01P01A, 'UM12'): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
+    # eos: supervision_Station(2); (the map's own NPCs: none in a scene)
+    SELECT_LIVES group=-1 sector=2   # EoS supervision_Acting(2)
+    # eos: SetPositionInitial<actor ACTOR_NPC_RURIRI>(); (already there)
+    # eos: SetPositionInitial<actor ACTOR_NPC_MARIRU>(); (already there)
+    AWAIT_CUE_COND 64 0   # -> AZURILL (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> MARILL (waits until it is ready)
+    SKY_CAMERA_SET x=124 y=112   # EoS camera_SetMyself<performer 0>
+    SKY_AMBIENCE song=SKY_OCEAN3 frames=60
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    WAIT 30
+    FANFARE_PLAY2 SE_SKY_NOTICE_5   # EoS se_Play(8978)
+    AWAIT_CUE_COND 64 0   # -> AZURILL (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> MARILL (waits until it is ready)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    WAIT 5
+    AWAIT_CUE_COND 68 0   # -> PLAYER (waits until it is ready)
+    SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
+    WAIT 1
+    AWAIT_CUE_COND 70 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 71   # <- PARTNER done
+    PORTRAIT place=LEFT_BOTTOM_2 who=AZURILL emotion=NORMAL
+    MSG_NPC who=AZURILL text=" {NAME_1} and {NAME_0}!\nHi there!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=MIDLEFT_TOP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Hey! It's you little guys..."
+    MSG_NPC who=PARTNER text=" We heard we have visitors. Are\nyou maybe those visitors?"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 66 0   # -> MARILL (waits until it is ready)
+    AWAIT_CUE 67   # <- MARILL done
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=MARILL emotion=NORMAL
+    MSG_NPC who=MARILL text=" Yep!{WAIT_PRESS} We wanted to ask\nTeam {TEAM_NAME} for help."
+    TEXTBOX_CLEAR
+    ALERT_CUE 70   # -> PARTNER
+    AWAIT_CUE 71   # <- PARTNER done
+    MSG_NPC who=PARTNER text=" Help?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=MARILL text=" Yep!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> AZURILL (waits until it is ready)
+    AWAIT_CUE 65   # <- AZURILL done
+    MSG_NPC who=AZURILL text=" We need your help finding a\nWater Float."
+    TEXTBOX_CLEAR
+    ALERT_CUE 70   # -> PARTNER
+    AWAIT_CUE 71   # <- PARTNER done
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    ALERT_CUE 70   # -> PARTNER
+    AWAIT_CUE 71   # <- PARTNER done
+    MSG_NPC who=PARTNER text=" A Water Float?"
+    MSG_NPC who=PARTNER text=" Isn't that what you were looking\nfor earlier?{WAIT_PRESS} A Water Float?"
+    TEXTBOX_CLEAR
+    ALERT_CUE 70   # -> PARTNER
+    PORTRAIT place=KEEP who=MARILL emotion=SIGH
+    MSG_NPC who=MARILL text=" Yep! Someone said one was lying\non the beach. We went there looking for it!"
+    MSG_NPC who=MARILL text=" We didn't find it. Instead, this is\nwhat we found."
+    TEXTBOX_CLEAR
+    ALERT_CUE 66   # -> MARILL
+    AWAIT_CUE_COND 68 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 67   # <- MARILL done
+    WAIT 15
+    FANFARE_PLAY2 SE_SKY_TAIL_FEATHERS   # EoS se_Play(5124)
+    SELECT_OBJECTS group=-1 sector=3   # EoS supervision_Acting(3)
+    WAIT 15
+    ALERT_CUE 66   # -> MARILL
+    AWAIT_CUE 67   # <- MARILL done
+    ALERT_CUE 66   # -> MARILL
+    WAIT 15
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    AWAIT_CUE_COND 70 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 71   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=WORRIED
+    MSG_NPC who=PARTNER text=" This scrap of paper?"
+    MSG_NPC who=PARTNER text=" There's writing on it."
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 72 0   # -> G01P01A2_94 (waits until it is ready)
+    ALERT_CUE 70   # -> PARTNER
+    AWAIT_CUE 71   # <- PARTNER done
+    WAIT 15
+    FANFARE_PLAY2 SE_SKY_TAIL_FEATHERS   # EoS se_Play(5124)
+    AWAIT_CUE_COND 72 0   # -> G01P01A2_94 (waits until it is ready)
+    # eos: supervision_RemoveActing(3);
+    WAIT 15
+    ALERT_CUE 70   # -> PARTNER
+    AWAIT_CUE 71   # <- PARTNER done
+    ALERT_CUE 70   # -> PARTNER
+    WAIT 30
+    SKY_AMBIENCE_FADEOUT 60
+    AWAIT_CUE_COND 68 0   # -> PLAYER (waits until it is ready)
+    MSG_INSTANT text="{CENTER_ALIGN}{NAME_1} read the message\n{CENTER_ALIGN}on the scrap of paper."   # EoS message_Mail
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Let's see. What does it say?{WAIT_PRESS}\n\"The Water Float from the beach...\""
+    MSG_NPC who=PARTNER text=" \"...is now in our possession.\""
+    # eos: message_KeyWait(); (the line above waits for a button)
+    BGM_SWITCH SKY_GROWING_ANXIETY
+    MSG_NPC who=PARTNER text=" \"Just try to take it from us!\nWe'll wait in the deepest part of Amp Plains.\""
+    MSG_NPC who=PARTNER text=" \"But knowing how weak and puny\nyou are...\""
+    MSG_NPC who=PARTNER text=" \"...I bet you can't even reach us!\nChaw-haw-haw!\""
+    MSG_NPC who=PARTNER text=" \"Can't handle it? Go cry to your\nbig-shot friends! Chaw-haw-haw!\"{WAIT_PRESS}\nHey! This note! It's a..."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    AWAIT_CUE_COND 70 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 71   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" It's a ransom note! Isn't it?!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 68 0   # -> PLAYER (waits until it is ready)
+    ALERT_CUE 70   # -> PARTNER
+    AWAIT_CUE 71   # <- PARTNER done
+    MSG_NPC who=PARTNER text=" You little guys! Please don't even\nthink about going."
+    MSG_NPC who=PARTNER text=" It's probably a trap!"
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 120
+    MSG_NPC who=MARILL text=" But the Water Float is very\nimportant to us."
+    MSG_NPC who=MARILL text=" We really want to get it back."
+    MSG_NPC who=MARILL text=" But I can't take Azurill to a\ndangerous place."
+    TEXTBOX_CLEAR
+    SKY_AMBIENCE song=SKY_OCEAN3 frames=90
+    ALERT_CUE 64   # -> AZURILL
+    AWAIT_CUE 65   # <- AZURILL done
+    MSG_NPC who=AZURILL text=" I said I would go too!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 66 0   # -> MARILL (waits until it is ready)
+    ALERT_CUE 64   # -> AZURILL
+    MSG_NPC who=MARILL text=" It's too much for you. I don't\nwant you getting into any scary scrapes."
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 66 0   # -> MARILL (waits until it is ready)
+    AWAIT_CUE 67   # <- MARILL done
+    AWAIT_CUE_COND 64 0   # -> AZURILL (waits until it is ready)
+    MSG_NPC who=MARILL text=" I went to Amp Plains by myself."
+    MSG_NPC who=MARILL text=" But many Electric-type Pokémon\nlive there!"
+    MSG_NPC who=MARILL text=" I'm no match for them."
+    PORTRAIT place=KEEP who=MARILL emotion=TEARY_EYE
+    MSG_NPC who=MARILL text=" I tried going many times. But I\nget knocked out right away..."
+    MSG_NPC who=MARILL text=" I just c-c-can't stand how weak\nI am..."
+    FANFARE_PLAY2 470   # EoS se_Play(8972)
+    ALERT_CUE 66   # -> MARILL
+    AWAIT_CUE 67   # <- MARILL done
+    TEXTBOX_CLEAR
+    SKY_AMBIENCE_FADEOUT 60
+    ALERT_CUE 70   # -> PARTNER
+    AWAIT_CUE 71   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" No problem! I know what to do!"
+    # eos: message_KeyWait(); (the line above waits for a button)
+    WAIT_BGM MUS_SKY_GROWING_ANXIETY
+    BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
+    MSG_NPC who=PARTNER text=" We'll go get the Water Float\nback for you."
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> AZURILL (waits until it is ready)
+    AWAIT_CUE 65   # <- AZURILL done
+    MSG_NPC who=AZURILL text=" Really?!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 66   # -> MARILL
+    AWAIT_CUE 67   # <- MARILL done
+    PORTRAIT place=KEEP who=MARILL emotion=NORMAL
+    MSG_NPC who=MARILL text=" You will?!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=PARTNER text=" Yep!{WAIT_PRESS} So no more tears!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 66   # -> MARILL
+    AWAIT_CUE 67   # <- MARILL done
+    MSG_NPC who=MARILL text=" OK!{WAIT_PRESS} W-we're sorry to bother\nyou about this. Thank you!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 70   # -> PARTNER
+    PORTRAIT place=KEEP who=PARTNER emotion=HAPPY
+    MSG_NPC who=PARTNER text=" You should see your faces!\nAll that crying and laughing... C'mon!"
+    # eos: message_KeyWait(); (the line above waits for a button)
+    AWAIT_CUE_COND 70 0   # -> PARTNER (waits until it is ready)
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Don't worry, though.{WAIT_PRESS} We'll get it\nback for you. We promise!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 70 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 71   # <- PARTNER done
+    AWAIT_CUE_COND 68 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 69   # <- PLAYER done
+    MSG_NPC who=PARTNER text=" Let's go, {NAME_0}! Let's get\nto Amp Plains!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 68   # -> PLAYER
+    AWAIT_CUE 69   # <- PLAYER done
+    ALERT_CUE 68   # -> PLAYER
+    WAIT 15
+    ALERT_CUE 66   # -> MARILL
+    ALERT_CUE 64   # -> AZURILL
+    WAIT 15
+    CMD_UNK_AF RESCUE_DUNGEON_MT_FREEZE TRUE   # EoS dungeon_mode(17) = DMODE_OPEN;
+    RET
+end
+
+script g2_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=451
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    WALK_RELATIVE speed=256 dx=0 dy=12
+    WALK_RELATIVE speed=256 dx=16 dy=20   # EoS Move2PositionMark to Position<'m0', 32, 22>
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHWEST
+    AWAIT_CUE 68
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE 68
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_MARILL
+    AWAIT_CUE 68
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    SELECT_ANIMATION 47   # EoS SetAnimation(71)
+    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    SELECT_ANIMATION 2
+    HALT
+end
+
+script g2_s1_partner   # EoS actor ATTENDANT1, layer 1
+    DEBUGINFO line=479
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 70
+    WALK_RELATIVE speed=256 dx=0 dy=12
+    WALK_RELATIVE speed=256 dx=-16 dy=20   # EoS Move2PositionMark to Position<'m1', 28, 22>
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_MARILL
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_AZURILL
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    CALL_SCRIPT QUESTION_FUNC
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_MARILL
+    AWAIT_CUE 70
+    CALL_SCRIPT QUESTION_FUNC
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    WALK_RELATIVE speed=128 dx=8 dy=8
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=128 dx=-8 dy=-8
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    SELECT_ANIMATION 2
+    AWAIT_CUE 70
+    CALL_SCRIPT SHOCK_FUNC
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    CALL_SCRIPT JUMP_ANGRY_FUNC   # EoS CORO_JUMP_ANGRY_FUNC_SERIES
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    EMOTION_EFFECT SMILE
+    AWAIT_CUE 70
+    EMOTION_EFFECT NONE
+    AWAIT_CUE 70
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    HALT
+end
+
+script g2_s2_marill   # EoS actor NPC_MARIRU, layer 2
+    DEBUGINFO line=531
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=MARILL id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    SELECT_ANIMATION 2
+    AWAIT_CUE 66
+    EMOTION_EFFECT NOTICE
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=128 dx=-8 dy=-8
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=128 dx=8 dy=8
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    SELECT_ANIMATION 2
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_AZURILL
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT SWEAT_FUNC
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT JUMP_ANGRY_FUNC   # EoS CORO_JUMP_ANGRY_FUNC_SERIES
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    HALT
+end
+
+script g2_s2_azurill   # EoS actor NPC_RURIRI, layer 2
+    DEBUGINFO line=571
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=AZURILL id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    SELECT_ANIMATION 2
+    AWAIT_CUE 64
+    EMOTION_EFFECT NOTICE
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_MARILL
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=32 dy=24   # EoS MovePositionMark to Position<'m2', 32, 28>
+    ROTATE_TO speed=4 turn=SPINLEFT1 direction=WEST
+    HALT
+end
+
+script g2_s3_obj0_g01p01a2   # EoS object G01P01A2_94, layer 3
+    DEBUGINFO line=599
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 72
+    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2): drawn over the map's front layer
+    AWAIT_CUE 72
+    END_DELETE   # EoS supervision_RemoveActing(3)
+end
+
+actors g2_s0_lives
+    actor kind=0 facing=SOUTH x=30 y=18.5 script=g2_s0_player   # EoS PLAYER
+end
+
+actors g2_s1_lives
+    actor kind=34 facing=SOUTH x=30 y=18.5 script=g2_s1_partner   # EoS ATTENDANT1
+end
+
+actors g2_s2_lives
+    actor kind=SKY_LIVES_MARILL facing=NORTH x=32 y=25.5 script=g2_s2_marill   # EoS NPC_MARIRU
+    actor kind=SKY_LIVES_AZURILL facing=NORTH x=28 y=25.5 script=g2_s2_azurill   # EoS NPC_RURIRI
+end
+
+objects g2_s3_objs
+    object kind=SKY_OBJ_LETTER w=2 h=1 x=30 y=23 script=g2_s3_obj0_g01p01a2   # EoS G01P01A2_94
+end
+
+# ------------------------------------------------------------------------
+# group 3: EoS m12a0201 (D11P11A)
+# ------------------------------------------------------------------------
+
+script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=629
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    BGM_STOP
+    SCENARIO_CALC SCENARIO_MAIN 13 2   # EoS scenario numbers
+    SELECT_MAP SKY_AMP_PLAINS
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=112 y=120   # EoS camera_SetMyself<performer 0>
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    BGM_SWITCH SKY_AMP_PLAINS
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 67   # <- PLAYER done
+    AWAIT_CUE 65   # <- PARTNER done
+    ALERT_CUE 64   # -> PARTNER
+    WAIT 10
+    ALERT_CUE 66   # -> PLAYER
+    AWAIT_CUE 67   # <- PLAYER done
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" This must be the entrance to\nAmp Plains."
+    MSG_NPC who=PARTNER text=" I can't imagine what sort of\ncreeps would do something like this..."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 457   # EoS se_Play(8971)
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 65   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=ANGRY
+    MSG_NPC who=PARTNER text=" I mean, threatening little kids\nlike those brothers really stinks."
+    MSG_NPC who=PARTNER text=" Let's make sure we get their\nWater Float back, {NAME_0}!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> PARTNER
+    WAIT 10
+    ALERT_CUE 66   # -> PLAYER
+    WAIT 20
+    NEXT_DUNGEON frames=30 dungeon=MT_FREEZE   # EoS main_EnterDungeon(17)
+    # eos: switch ( message_Menu(MENU_DUNGEON_INITIALIZE_TEAM) ) (EoS's team set-up before a dungeon: Red's own runs)
+    # eos: main_EnterDungeon(-1, 30); (the dungeon entered above)
+    HALT
+    RET
+end
+
+script g3_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=673
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=4 dy=-124   # EoS Move2PositionMark to Position<'m1', 30.5, 24.5>
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=0 dy=-64   # EoS Move2PositionMark to Position<'m3', 30.5, 16.5>
+    HALT
+end
+
+script g3_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=689
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=4 dy=-108   # EoS Move2PositionMark to Position<'m0', 26.5, 24.5>
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_ANGRY_FUNC   # EoS CORO_JUMP_ANGRY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=0 dy=-64   # EoS Move2PositionMark to Position<'m2', 26.5, 16.5>
+    HALT
+end
+
+actors g3_s0_lives
+    actor kind=0 facing=SOUTH x=30.5 y=40.5 script=g3_s0_player   # EoS PLAYER
+    actor kind=34 facing=SOUTH x=26.5 y=38.5 script=g3_s0_partner   # EoS ATTENDANT1
+end
+
+# ------------------------------------------------------------------------
+# group 4: EoS m12a0301 (G01P03A)
+# ------------------------------------------------------------------------
+
+script g4_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=716
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    BGM_STOP
+    SELECT_MAP SKY_FAR_AMP_PLAINS   # EoS LEVEL_S04P01A: a black screen
+    SKY_SHOW_MAP FALSE
+    FADE_IN wait=TRUE frames=0
+    SET_PLACE_MODE 4
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=PAINED
+    MSG_NPC who=PARTNER text=" Ugh! That wasn't so good..."
+    MSG_NPC who=PARTNER text=" Hmm... This won't be easy...{WAIT_PRESS}\nLet's call it a day."
+    # eos: message_KeyWait(); (the line above waits for a button)
+    FADE_OUT wait=TRUE frames=60
+    FADE2_OUT wait=TRUE frames=0
+    TEXTBOX_CLEAR
+    WAIT 60
+    # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
+    FADE2_IN wait=TRUE frames=0   # the text layer back for the next scene
+    RET
+end
+
+script g4_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=739
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g4_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=746
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+actors g4_s0_lives
+    actor kind=0 facing=SOUTH x=40 y=32.5 script=g4_s0_player   # EoS PLAYER
+    actor kind=34 facing=SOUTH x=40 y=30.5 script=g4_s0_partner   # EoS ATTENDANT1
+end
+
+# ------------------------------------------------------------------------
+# group 5: EoS m12a0302 (G01P04A)
+# ------------------------------------------------------------------------
+
+script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=763
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    SELECT_MAP SKY_GUILD_B2F_CH12   # EoS: the scene goes on on the map as it is
+    SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
+    FADE_IN wait=TRUE frames=0
+    SET_PLACE_MODE 4
+    BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 65   # <- PARTNER done
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" We have to get the Water\nFloat back this time!"
+    MSG_NPC who=PARTNER text=" Let's head back to Amp Plains!"
+    TEXTBOX_CLEAR
+    RET
+end
+
+script g5_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=783
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    HALT
+end
+
+script g5_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=792
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    HALT
+end
+
+actors g5_s0_lives
+    actor kind=0 facing=WEST x=60.5 y=31.5 script=g5_s0_player   # EoS PLAYER
+    actor kind=34 facing=WEST x=60.5 y=34 script=g5_s0_partner   # EoS ATTENDANT1
+end
+
+# ------------------------------------------------------------------------
+# group 6: EoS m12a0401 (D11P11A)
+# ------------------------------------------------------------------------
+
+script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=812
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    BGM_STOP
+    SELECT_MAP SKY_AMP_PLAINS
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=112 y=120   # EoS camera_SetMyself<performer 0>
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    BGM_SWITCH SKY_AMP_PLAINS
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 67   # <- PLAYER done
+    AWAIT_CUE 65   # <- PARTNER done
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Let's make it through this time!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> PARTNER
+    WAIT 10
+    ALERT_CUE 66   # -> PLAYER
+    AWAIT_CUE 67   # <- PLAYER done
+    MSG_NPC who=PARTNER text=" {NAME_0}, let's try our best!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    WAIT 10
+    ALERT_CUE 66   # -> PLAYER
+    WAIT 20
+    NEXT_DUNGEON frames=30 dungeon=MT_FREEZE   # EoS main_EnterDungeon(17)
+    # eos: switch ( message_Menu(MENU_DUNGEON_INITIALIZE_TEAM) ) (EoS's team set-up before a dungeon: Red's own runs)
+    # eos: main_EnterDungeon(-1, 30); (the dungeon entered above)
+    HALT
+    RET
+end
+
+script g6_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=849
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=4 dy=-124   # EoS Move2PositionMark to Position<'m1', 30.5, 24.5>
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=0 dy=-64   # EoS Move2PositionMark to Position<'m3', 30.5, 16.5>
+    HALT
+end
+
+script g6_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=865
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=4 dy=-108   # EoS Move2PositionMark to Position<'m0', 26.5, 24.5>
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=0 dy=-64   # EoS Move2PositionMark to Position<'m2', 26.5, 16.5>
+    HALT
+end
+
+actors g6_s0_lives
+    actor kind=0 facing=SOUTH x=30.5 y=40.5 script=g6_s0_player   # EoS PLAYER
+    actor kind=34 facing=SOUTH x=26.5 y=38.5 script=g6_s0_partner   # EoS ATTENDANT1
+end
+
+# ------------------------------------------------------------------------
+# group 7: EoS m12a0501 (D12P21A)
+# ------------------------------------------------------------------------
+
+script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=889
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    SELECT_MAP SKY_FAR_AMP_PLAINS   # EoS: the scene goes on on the map as it is
+    SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
+    FADE_IN wait=TRUE frames=0
+    SET_PLACE_MODE 4
+    BGM_SWITCH SKY_FAR_AMP_PLAINS
+    # eos: SetAnimation<actor ACTOR_PLAYER>(2); (the rest stop's team is not in this scene)
+    # eos: SetAnimation<actor ACTOR_ATTENDANT1>(2); (the rest stop's team is not in this scene)
+    # eos: WaitExecuteLives(ACTOR_ATTENDANT1); (the rest stop's team is not in this scene)
+    # eos: message_ResetActor(); (no speaker)
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Would you like to go on?"
+    CHOICE label=0 text="Yes"
+    CHOICE label=4 text="No"
+    JUMP_LABEL 0   # (B / no choice)
+  LABEL 0
+    TEXTBOX_CLEAR
+  LABEL 1
+    TEXTBOX_CLEAR
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 2 2   # EoS scenario numbers
+    # eos: MovePositionMark<actor ACTOR_PLAYER>(1, Position<'m0', 28.5, 4.5>); (the rest stop's team is not in this scene)
+    WAIT 15
+    # eos: MovePositionMark<actor ACTOR_ATTENDANT1>(1, Position<'m1', 28.5, 4.5>); (the rest stop's team is not in this scene)
+    WAIT 20
+    NEXT_DUNGEON frames=30 dungeon=MT_FREEZE_PEAK   # EoS main_EnterDungeon(18)
+    # eos: main_EnterDungeon(-1, 30); (the dungeon entered above)
+    HALT
+    JUMP_LABEL 3
+  LABEL 2
+    EXECUTE_FUNCTION SKY_CH12_TOWN_EVENT   # EoS supervision_ExecuteCommon(CORO_EVENT_M12_06)
+    HALT
+    JUMP_LABEL 3
+  LABEL 3
+    JUMP_LABEL 6
+  LABEL 4
+    TEXTBOX_CLEAR
+    TEXTBOX_CLEAR
+  LABEL 5
+    RET
+  LABEL 6
+    RET
+end
+
+# ------------------------------------------------------------------------
+# group 8: EoS m12a0601 (D12P21A)
+# ------------------------------------------------------------------------
+
+script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=938
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    SELECT_MAP SKY_FAR_AMP_PLAINS   # EoS: the scene goes on on the map as it is
+    SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
+    FADE_IN wait=TRUE frames=0
+    SET_PLACE_MODE 4
+    BGM_SWITCH SKY_FAR_AMP_PLAINS
+    SCENARIO_CALC SCENARIO_MAIN 13 3   # EoS scenario numbers
+    # eos: Turn2DirectionLives<actor ACTOR_ATTENDANT1>(4, 10, ACTOR_PLAYER); (the rest stop's team is not in this scene)
+    # eos: WaitExecuteLives(ACTOR_ATTENDANT1); (the rest stop's team is not in this scene)
+    # eos: Turn2DirectionLives<actor ACTOR_PLAYER>(4, 10, ACTOR_ATTENDANT1); (the rest stop's team is not in this scene)
+    # eos: WaitExecuteLives(ACTOR_PLAYER); (the rest stop's team is not in this scene)
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" We must be getting closer to the\ndeepest part, {NAME_0}."
+    MSG_NPC who=PARTNER text=" I don't know what to expect, so\nwe'd better go really carefully."
+    TEXTBOX_CLEAR
+    # eos: MovePositionMark<actor ACTOR_PLAYER>(1, Position<'m0', 28.5, 3.5>); (the rest stop's team is not in this scene)
+    WAIT 15
+    # eos: MovePositionMark<actor ACTOR_ATTENDANT1>(1, Position<'m1', 28.5, 3.5>); (the rest stop's team is not in this scene)
+    WAIT 20
+    BGM_FADEOUT 180
+    FADE_OUT wait=TRUE frames=60
+    RET
+end
+
+# ------------------------------------------------------------------------
+# group 9: EoS m12a0601 (T01P02A)
+# ------------------------------------------------------------------------
+
+script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=971
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=MARILL id=SKY_LIVES_MARILL   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=KECLEON id=SKY_LIVES_KECLEON   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=DUSKNOIR id=SKY_LIVES_DUSKNOIR   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=AZURILL id=SKY_LIVES_AZURILL   # the text names it
+    SELECT_MAP SKY_TREASURE_TOWN_WEST_CH12
+    # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
+    SKY_CAMERA_SET x=220 y=120   # EoS camera_SetMyself<performer 0>
+    FADE2_OUT wait=TRUE frames=0   # the text on black (message_Narration)
+    MSG_ON_BG_AUTO frames=30 text="{CENTER_ALIGN}Meanwhile, back at Treasure Town..."
+    TEXTBOX_CLEAR
+    WAIT 1
+    FADE2_IN wait=TRUE frames=0   # the text layer back after the text on black
+    WAIT_BGM MUS_SKY_FAR_AMP_PLAINS
+    # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
+    BGM_SWITCH SKY_TREASURE_TOWN
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    FADE2_IN wait=TRUE frames=0
+    WAIT 30
+    PORTRAIT place=MIDLEFT_TOP who=KECLEON emotion=NORMAL
+    MSG_NPC who=KECLEON text=" Ah, I see! That's what happened\nto your Water Float!"
+    MSG_NPC who=KECLEON text=" What a mean thing to do!"
+    MSG_NPC who=KECLEON text=" So, {NAME_0}'s team is on\nthe way there right now, yes?"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> AZURILL (waits until it is ready)
+    AWAIT_CUE 65   # <- AZURILL done
+    PORTRAIT place=LEFT_BOTTOM_2 who=AZURILL emotion=NORMAL
+    MSG_NPC who=AZURILL text=" Yep!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=MARILL emotion=NORMAL
+    MSG_NPC who=MARILL text=" They said they would go get it\nfor us!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=KECLEON text=" Good for you! You can rest easy\nknowing Team {TEAM_NAME} is on the case!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=MARILL text=" Yes. That's true!"
+    MSG_NPC who=MARILL text=" They once saved Azurill too.\nWe're so grateful for their help!"
+    TEXTBOX_CLEAR
+    WAIT 1
+    # eos: message_SetActor(ACTOR_NPC_YONOWAARU);
+    PORTRAIT place=KEEP who=DUSKNOIR emotion=-2   # EoS message_SetActor: no face
+    MSG_NPC who=DUSKNOIR text=" Good day to you all. Is something\nthe matter?"
+    AWAIT_CUE_COND 66 0   # -> DUSKNOIR (waits until it is ready)
+    FANFARE_PLAY2 465   # EoS se_Play(8964)
+    ALERT_CUE 64   # -> AZURILL
+    WAIT 5
+    AWAIT_CUE_COND 68 0   # -> MARILL (waits until it is ready)
+    AWAIT_CUE_COND 70 0   # -> KECLEON (waits until it is ready)
+    WAIT 5
+    AWAIT_CUE_COND 72 0   # -> KECLEON_PURPLE (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> MARILL (waits until it is ready)
+    AWAIT_CUE_COND 70 0   # -> KECLEON (waits until it is ready)
+    AWAIT_CUE 67   # <- DUSKNOIR done
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_NOTICE_5   # EoS se_Play(8978)
+    AWAIT_CUE_COND 70 0   # -> KECLEON (waits until it is ready)
+    AWAIT_CUE 71   # <- KECLEON done
+    MSG_NPC who=KECLEON text=" Hello, Dusknoir, sir! We're\ntalking about Marill's lost item."
+    MSG_NPC who=KECLEON text=" Do you remember? We discussed\nthat very same thing here not long ago."
+    TEXTBOX_CLEAR
+    ALERT_CUE 66   # -> DUSKNOIR
+    AWAIT_CUE 67   # <- DUSKNOIR done
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=DUSKNOIR emotion=NORMAL
+    MSG_NPC who=DUSKNOIR text=" Of course.{WAIT_PRESS} I believe you're\nreferring to the Water Float?"
+    MSG_NPC who=DUSKNOIR text=" I seem to recall you'd heard that\nit was on the beach."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=KECLEON text=" Exactly! Exactly!{WAIT_PRESS} But now there\nis more to the story..."
+    TEXTBOX_CLEAR
+    ALERT_CUE 70   # -> KECLEON
+    AWAIT_CUE 71   # <- KECLEON done
+    MSG_INSTANT text="{CENTER_ALIGN}Kecleon explained to Dusknoir\n{CENTER_ALIGN}what had taken place."   # EoS message_Mail
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=DUSKNOIR text=" I see. That is terrible indeed."
+    MSG_NPC who=DUSKNOIR text=" It's hard to imagine why anyone\nwould do something so wretched."
+    MSG_NPC who=DUSKNOIR text=" It must take some pathetic thugs\nto stoop so low."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 471   # EoS se_Play(8970)
+    ALERT_CUE 70   # -> KECLEON
+    AWAIT_CUE 71   # <- KECLEON done
+    PORTRAIT place=KEEP who=KECLEON emotion=ANGRY
+    MSG_NPC who=KECLEON text=" I just couldn't agree more!{WAIT_PRESS}\nTo be so mean spirited to children! And to\nchildren so young as these brothers!"
+    MSG_NPC who=KECLEON text=" It's utterly unforgivable!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=DUSKNOIR text=" One more thing...{WAIT_PRESS} Where has\nTeam {TEAM_NAME} gone?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=LEFT_BOTTOM_2 who=MARILL emotion=NORMAL
+    MSG_NPC who=MARILL text=" They went to Amp Plains."
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 10
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    ALERT_CUE 66   # -> DUSKNOIR
+    AWAIT_CUE 67   # <- DUSKNOIR done
+    MSG_NPC who=DUSKNOIR text=" Pardon?{WAIT_PRESS} Did you say Amp\nPlains?"
+    TEXTBOX_CLEAR
+    ALERT_CUE 66   # -> DUSKNOIR
+    AWAIT_CUE 67   # <- DUSKNOIR done
+    MSG_NPC who=DUSKNOIR text=" But in Amp Plains, at this time\nof year...{WAIT_PRESS} It's the season for..."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 466   # EoS se_Play(8967)
+    ALERT_CUE 66   # -> DUSKNOIR
+    AWAIT_CUE 67   # <- DUSKNOIR done
+    MSG_NPC who=DUSKNOIR text=" No! This is ruinous!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 66   # -> DUSKNOIR
+    AWAIT_CUE 67   # <- DUSKNOIR done
+    MSG_NPC who=DUSKNOIR text=" Team {TEAM_NAME} is in grave\ndanger!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 455   # EoS se_Play(8974)
+    AWAIT_CUE_COND 72 0   # -> KECLEON_PURPLE (waits until it is ready)
+    ALERT_CUE 70   # -> KECLEON
+    AWAIT_CUE_COND 64 0   # -> AZURILL (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> MARILL (waits until it is ready)
+    PORTRAIT place=KEEP who=KECLEON emotion=NORMAL
+    MSG_NPC who=KECLEON text=" What?!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=DUSKNOIR text=" I must leave for Amp Plains\nimmediately!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 66   # -> DUSKNOIR
+    WAIT 30
+    FANFARE_PLAY2 470   # EoS se_Play(8972)
+    AWAIT_CUE_COND 70 0   # -> KECLEON (waits until it is ready)
+    AWAIT_CUE 71   # <- KECLEON done
+    MSG_NPC who=KECLEON text=" What?! Wait!"
+    TEXTBOX_CLEAR
+    FADE_OUT wait=TRUE frames=60
+    FADE2_OUT wait=TRUE frames=0
+    # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
+    NEXT_DUNGEON frames=30 dungeon=MT_FREEZE_PEAK   # EoS main_EnterDungeon(18)
+    # eos: main_EnterDungeon(-1, 0); (the dungeon entered above)
+    HALT
+    FADE2_IN wait=TRUE frames=0   # the text layer back for the next scene
+    RET
+end
+
+script g9_s0_kecleon   # EoS actor NPC_KAKUREON1, layer 0
+    DEBUGINFO line=1112
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=KECLEON id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 70
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE 70
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHEAST
+    AWAIT_CUE 70
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    SELECT_ANIMATION 5
+    WAIT 45
+    SELECT_ANIMATION 2
+    WAIT 30
+    # (EoS CORO_EXPLANATION_FUNC_SERIES)
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    CALL_SCRIPT JUMP_ANGRY_FUNC   # EoS CORO_JUMP_ANGRY_FUNC_SERIES
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    CALL_SCRIPT JUMP_SURPRISE_FUNC   # EoS CORO_JUMP_SURPRISE_FUNC_SERIES
+    AWAIT_CUE 70
+    CALL_SCRIPT SWEAT_FUNC
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    HALT
+end
+
+script g9_s0_kecleon_purple   # EoS actor NPC_KAKUREON2, layer 0
+    DEBUGINFO line=1142
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 72
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHEAST
+    AWAIT_CUE 72
+    EMOTION_EFFECT SHOCK
+    HALT
+end
+
+script g9_s0_marill   # EoS actor NPC_MARIRU, layer 0
+    DEBUGINFO line=1154
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=MARILL id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE 68
+    WALK_RELATIVE speed=256 dx=-32 dy=20   # EoS MovePositionMark to Position<'m2', 40, 26.5>
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE 68
+    EMOTION_EFFECT SHOCK
+    HALT
+end
+
+script g9_s0_azurill   # EoS actor NPC_RURIRI, layer 0
+    DEBUGINFO line=1169
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=AZURILL id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE 64
+    EMOTION_EFFECT NOTICE
+    HALT
+end
+
+script g9_s1_dusknoir   # EoS actor NPC_YONOWAARU, layer 1
+    DEBUGINFO line=1184
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=DUSKNOIR id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=-88 dy=0   # EoS MovePositionMark to Position<'m0', 51, 26>
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=-40 dy=0   # EoS MovePositionMark to Position<'m1', 46, 26>
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_KECLEON
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    EMOTION_EFFECT SHOCK   # (SHOCK_FUNC without its WAIT_EFFECT: Dusknoir's sprite never ends it)
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHWEST
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    EMOTION_EFFECT SHOCK   # (SHOCK_FUNC without its WAIT_EFFECT: Dusknoir's sprite never ends it)
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=1 turn=DIR_TRANS_11 kind=SKY_LIVES_KECLEON
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=384 dx=160 dy=0
+    HALT
+end
+
+actors g9_s0_lives
+    actor kind=SKY_LIVES_KECLEON facing=SOUTH x=40.5 y=20.5 script=g9_s0_kecleon   # EoS NPC_KAKUREON1
+    actor kind=SKY_LIVES_KECLEON_PURPLE facing=SOUTH x=43.5 y=20.5 script=g9_s0_kecleon_purple   # EoS NPC_KAKUREON2
+    actor kind=SKY_LIVES_MARILL facing=NORTH x=44 y=24.5 script=g9_s0_marill   # EoS NPC_MARIRU
+    actor kind=SKY_LIVES_AZURILL facing=NORTH x=40 y=24.5 script=g9_s0_azurill   # EoS NPC_RURIRI
+end
+
+actors g9_s1_lives
+    actor kind=SKY_LIVES_DUSKNOIR facing=WEST x=62 y=26 script=g9_s1_dusknoir   # EoS NPC_YONOWAARU
+end
+
+# ------------------------------------------------------------------------
+# group 10: EoS m12a0701 (D12P21A)
+# ------------------------------------------------------------------------
+
+script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=1230
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    BGM_STOP
+    SELECT_MAP SKY_FAR_AMP_PLAINS   # EoS LEVEL_S04P01A: a black screen
+    SKY_SHOW_MAP FALSE
+    FADE_IN wait=TRUE frames=0
+    SET_PLACE_MODE 4
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=PAINED
+    MSG_NPC who=PARTNER text=" Ugh, that wasn't so good..."
+    # eos: message_KeyWait(); (the line above waits for a button)
+    FADE_OUT wait=TRUE frames=60
+    FADE2_OUT wait=TRUE frames=0
+    TEXTBOX_CLEAR
+    # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
+    SKY_SHOW_MAP TRUE
+    SELECT_MAP SKY_FAR_AMP_PLAINS
+    # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
+    # eos: supervision_StationCommon(8); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=112 y=208   # EoS camera_SetMyself<performer 0>
+    # eos: SetAnimation<actor ACTOR_UNIT_NPC1>(2); (the team's other members: not on the GBA)
+    # eos: SetAnimation<actor ACTOR_UNIT_NPC2>(2); (the team's other members: not on the GBA)
+    FADE_IN wait=TRUE frames=30
+    FADE2_IN wait=TRUE frames=0   # the text layer (screen_FadeOutAll faded it)
+    BGM_SWITCH SKY_FAR_AMP_PLAINS
+    # eos: WaitLockLives(5, ACTOR_PLAYER); (Unlock below waits for it)
+    AWAIT_CUE_COND 5 0   # EoS Unlock(5): once it is waiting
+    WAIT 15
+    AWAIT_CUE_COND 7 0   # EoS Unlock(7): once it is waiting
+    AWAIT_CUE 3   # EoS Lock(3)
+    WAIT 15
+    ALERT_CUE 64   # -> PLAYER
+    ALERT_CUE 66   # -> PARTNER
+    WAIT 15
+    ALERT_CUE 66   # -> PARTNER
+    MSG_NPC who=PARTNER text=" This won't be easy..."
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" But we're almost there.\nLet's keep at it!"
+    TEXTBOX_CLEAR
+    RET
+end
+
+script g10_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=1275
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    # EoS: its own coroutine (def ... for actor PLAYER)
+    SET_DIR_WAIT DIRECTION_EAST 0
+    SELECT_ANIMATION 52   # EoS SetAnimation(76)
+    AWAIT_CUE 5   # EoS Lock(5)
+    CALL_SCRIPT WAKEUP_FUNC   # EoS CORO_WAKEUP_FUNC
+    CALL_SCRIPT LOOK_AROUND_DOWN_FUNC   # EoS CORO_LOOK_AROUND_DOWN_FUNC
+    AWAIT_CUE_COND 6 0   # EoS Lock(6); hold: the station takes over
+    # eos: hold (handed over to the station: its commands follow)
+    # (then the station's commands, below)
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    HALT
+end
+
+script g10_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=1293
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    # EoS: its own coroutine (def ... for actor ATTENDANT1)
+    SET_DIR_WAIT DIRECTION_WEST 0
+    SELECT_ANIMATION 52   # EoS SetAnimation(76)
+    AWAIT_CUE 7   # EoS Lock(7)
+    CALL_SCRIPT WAKEUP_FUNC   # EoS CORO_WAKEUP_FUNC
+    CALL_SCRIPT LOOK_AROUND_FUNC   # EoS CORO_LOOK_AROUND_FUNC
+    ALERT_CUE 3   # EoS Unlock(3)
+    AWAIT_CUE_COND 8 0   # EoS Lock(8); hold: the station takes over
+    # eos: hold (handed over to the station: its commands follow)
+    # (then the station's commands, below)
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE 66
+    CALL_SCRIPT SWEAT_FUNC
+    HALT
+end
+
+actors g10_s0_lives
+    actor kind=0 facing=SOUTH x=30.5 y=35.5 script=g10_s0_player   # EoS PLAYER
+    actor kind=34 facing=SOUTH x=26.5 y=35.5 script=g10_s0_partner   # EoS ATTENDANT1
+end
+
+# ------------------------------------------------------------------------
+# group 11: EoS m12a0801 (D12P41A)
+# ------------------------------------------------------------------------
+
+script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=1324
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    UPDATE_NAME kind=ACTOR_TYPE who=MANECTRIC id=SKY_LIVES_MANECTRIC   # the text names it
+    BGM_STOP
+    # eos: back_SetDungeonBanner(19, 0): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
+    FADE_IN wait=TRUE frames=16
+    SET_PLACE_MODE 4
+    WAIT 60
+    FADE_OUT wait=TRUE frames=16
+    WAIT 15
+    SCENARIO_CALC SCENARIO_MAIN 13 4   # EoS scenario numbers
+    SELECT_MAP SKY_AMP_CLEARING
+    # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=160 y=184   # EoS camera_SetMyself<performer 0>
+    FADE_IN wait=TRUE frames=30
+    WAIT 30
+    FANFARE_PLAY2 461   # EoS se_Play(6401)
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=3 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 3
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=3 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 90
+    FANFARE_PLAY2 SE_SKY_THUNDER   # EoS se_Play(6424)
+    WAIT 60
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    WAIT 20
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    # eos: MovePositionMark<actor ACTOR_UNIT_NPC1>(1, Position<'m2', 34.5, 37.5>); (the team's other members: not on the GBA)
+    # eos: MovePositionMark<actor ACTOR_UNIT_NPC2>(1, Position<'m3', 38.5, 37.5>); (the team's other members: not on the GBA)
+    AWAIT_CUE 67   # <- PLAYER done
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    WAIT 12
+    ALERT_CUE 66   # -> PLAYER
+    AWAIT_CUE 67   # <- PLAYER done
+    WAIT 10
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 65   # <- PARTNER done
+    ALERT_CUE 66   # -> PLAYER
+    FANFARE_PLAY2 470   # EoS se_Play(8972)
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=SAD
+    MSG_NPC who=PARTNER text=" Urk! What an intimidating place!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 461   # EoS se_Play(6401)
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=3 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 2
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=3 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    # eos: SetEffect<actor ACTOR_UNIT_NPC1>(EFFECT_SHOCKED, 3); (the team's other members: not on the GBA)
+    # eos: SetEffect<actor ACTOR_UNIT_NPC2>(EFFECT_SHOCKED, 3); (the team's other members: not on the GBA)
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" Waah!"
+    WAIT 60
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_THUNDER   # EoS se_Play(6424)
+    WAIT 60
+    PORTRAIT place=KEEP who=PARTNER emotion=PAINED
+    MSG_NPC who=PARTNER text=" How frightening! It seems like\nlightning can strike here anytime!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    MSG_NPC who=PARTNER text=" We should get away from a\nplace this scary as fast as...{WAIT_PRESS} Huh?"
+    FANFARE_PLAY2 465   # EoS se_Play(8964)
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 67   # <- PLAYER done
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" Over there!"
+    TEXTBOX_CLEAR
+    SKY_CAMERA_MOVE dy=-80 speed=256   # EoS MovePositionOffset<performer 0>(1, 0, -80);
+    WAIT 80   # EoS WaitExecutePerformer(0): the rest of the camera's move
+    WAIT 60
+    SKY_CAMERA_MOVE dy=80 speed=256   # EoS MovePositionOffset<performer 0>(1, 0, 80);
+    WAIT 80   # EoS WaitExecutePerformer(0): the rest of the camera's move
+    WAIT 10
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    ALERT_CUE 66   # -> PLAYER
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Could that be the Water Float,\n{NAME_0}?"
+    MSG_NPC who=PARTNER text=" Let's get a closer look."
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    WAIT 2
+    # eos: MovePositionOffset<actor ACTOR_UNIT_NPC1>(1, 0, -16); (the team's other members: not on the GBA)
+    WAIT 3
+    # eos: MovePositionOffset<actor ACTOR_UNIT_NPC2>(1, 0, -16); (the team's other members: not on the GBA)
+    AWAIT_CUE 67   # <- PLAYER done
+    FANFARE_PLAY2 SE_SKY_AMP_FLASH   # EoS se_Play(6925)
+    # eos: screen_FadeChange(1, 5, 256, 128); (no GBA counterpart)
+    ALERT_CUE 66   # -> PLAYER
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    # eos: SetEffect<actor ACTOR_UNIT_NPC1>(EFFECT_SHOCKED, 3); (the team's other members: not on the GBA)
+    # eos: SetEffect<actor ACTOR_UNIT_NPC2>(EFFECT_SHOCKED, 3); (the team's other members: not on the GBA)
+    SKY_CAMERA_MOVE dy=16 speed=640   # EoS MovePositionOffset<performer 0>(2.5, 0, 16);
+    WAIT 3
+    # eos: SetAnimation<actor ACTOR_UNIT_NPC1>(5); (the team's other members: not on the GBA)
+    # eos: SlidePositionOffset<actor ACTOR_UNIT_NPC1>(2.5, 0, 28); (the team's other members: not on the GBA)
+    WAIT 2
+    # eos: SetAnimation<actor ACTOR_UNIT_NPC2>(5); (the team's other members: not on the GBA)
+    # eos: SlidePositionOffset<actor ACTOR_UNIT_NPC2>(2.5, 0, 28); (the team's other members: not on the GBA)
+    AWAIT_CUE 65   # <- PARTNER done
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    ALERT_CUE 64   # -> PARTNER
+    # eos: WaitExecuteLives(ACTOR_UNIT_NPC1); (the team's other members: not on the GBA)
+    # eos: SetAnimation<actor ACTOR_UNIT_NPC1>(2); (the team's other members: not on the GBA)
+    # eos: SetAnimation<actor ACTOR_UNIT_NPC2>(2); (the team's other members: not on the GBA)
+    PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" Wa-waah!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    # eos: message_ResetActor(); (no speaker)
+    MSG_NPC who=-1 text=" Why did you come here?!"
+    MSG_NPC who=-1 text=" This is our territory!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 67   # <- PLAYER done
+    MSG_NPC who=PARTNER text=" There's someone here!{WAIT_PRESS}\nLet's hide, {NAME_0}!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 66   # -> PLAYER
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    WAIT 3
+    # eos: MovePositionMark<actor ACTOR_UNIT_NPC1>(1.5, Position<'m6', 39.5, 36.5>); (the team's other members: not on the GBA)
+    WAIT 2
+    # eos: MovePositionMark<actor ACTOR_UNIT_NPC2>(1.5, Position<'m7', 42.5, 36.5>); (the team's other members: not on the GBA)
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    # eos: Turn2Direction<actor ACTOR_UNIT_NPC1>(4, 10, DIR_UP); (the team's other members: not on the GBA)
+    # eos: Turn2Direction<actor ACTOR_UNIT_NPC2>(4, 10, DIR_UP); (the team's other members: not on the GBA)
+    AWAIT_CUE 65   # <- PARTNER done
+    FANFARE_PLAY2 SE_SKY_FLASH_HEAVY   # EoS se_Play(5143)
+    # eos: screen_FadeChange(1, 5, 128, 256); (no GBA counterpart)
+    WAIT 2
+    # eos: screen_FadeChange(1, 5, 256, 128); (no GBA counterpart)
+    WAIT 5
+    FANFARE_PLAY2 SE_SKY_FLASH_HEAVY   # EoS se_Play(5143)
+    # eos: screen_FadeChange(1, 5, 128, 256); (no GBA counterpart)
+    WAIT 2
+    # eos: screen_FadeChange(1, 5, 256, 128); (no GBA counterpart)
+    WAIT_FANFARE2 SE_SKY_FLASH_HEAVY
+    # eos: message_ResetActor(); (no speaker)
+    MSG_NPC who=-1 text=" Hee hee hee. So you're going to hide\nlike that?{WAIT_PRESS} That's kind of cute..."
+    MSG_NPC who=-1 text=" All right. {WAIT_PRESS}We'd actually be grateful\nif you kept doing that."
+    MSG_NPC who=-1 text=" We'll sneak quietly to get as close\nas we can..."
+    MSG_NPC who=-1 text=" All right... {WAIT_PRESS}Let's take them out!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_FLASH_HEAVY   # EoS se_Play(5143)
+    # eos: screen_FadeChange(1, 5, 128, 256); (no GBA counterpart)
+    WAIT 2
+    # eos: screen_FadeChange(1, 5, 256, 128); (no GBA counterpart)
+    WAIT 5
+    FANFARE_PLAY2 SE_SKY_FLASH_HEAVY   # EoS se_Play(5143)
+    # eos: screen_FadeChange(1, 5, 128, 256); (no GBA counterpart)
+    WAIT 2
+    # eos: screen_FadeChange(1, 5, 256, 128); (no GBA counterpart)
+    WAIT_FANFARE2 SE_SKY_FLASH_HEAVY
+    FANFARE_PLAY2 470   # EoS se_Play(8972)
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=PAINED
+    MSG_NPC who=PARTNER text=" Oh...{WAIT_PRESS}this is not good!{WAIT_PRESS}\nWe'll surely be defeated if we stay here!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    WAIT 3
+    # eos: MovePositionMark<actor ACTOR_UNIT_NPC1>(1.5, Position<'m10', 34.5, 36.5>); (the team's other members: not on the GBA)
+    WAIT 2
+    # eos: MovePositionMark<actor ACTOR_UNIT_NPC2>(1.5, Position<'m11', 38.5, 36.5>); (the team's other members: not on the GBA)
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    # eos: Turn2Direction<actor ACTOR_UNIT_NPC1>(4, 10, DIR_UP); (the team's other members: not on the GBA)
+    # eos: Turn2Direction<actor ACTOR_UNIT_NPC2>(4, 10, DIR_UP); (the team's other members: not on the GBA)
+    AWAIT_CUE 65   # <- PARTNER done
+    FANFARE_PLAY2 457   # EoS se_Play(8971)
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=DETERMINED
+    MSG_NPC who=PARTNER text=" Who are you?!{WAIT_PRESS} Show yourself!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    # eos: message_ResetActor(); (no speaker)
+    MSG_NPC who=-1 text=" Ha ha ha!"
+    MSG_NPC who=-1 text=" My name is Manectric!"
+    # eos: message_SetActor(ACTOR_NPC_RAIBORUTO);
+    PORTRAIT place=KEEP who=MANECTRIC emotion=-2   # EoS message_SetActor: no face
+    MSG_NPC who=MANECTRIC text=" I am...{WAIT_PRESS}\nI am the leader of these Electrike!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 461   # EoS se_Play(6401)
+    # eos: screen_FadeChange(1, 0, 128, 256); (no GBA counterpart)
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=3 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 2
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=3 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    # eos: screen_FadeChange(1, 5, 128, 0); (no GBA counterpart)
+    SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
+    WAIT 10
+    # eos: screen_FadeChange(1, 5, 128, 256); (no GBA counterpart)
+    WAIT 30
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    # eos: SetEffect<actor ACTOR_UNIT_NPC1>(EFFECT_SHOCKED, 3); (the team's other members: not on the GBA)
+    # eos: SetEffect<actor ACTOR_UNIT_NPC2>(EFFECT_SHOCKED, 3); (the team's other members: not on the GBA)
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" Waaaah!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=MIDRIGHT_TOP_FLIP who=MANECTRIC emotion=NORMAL
+    MSG_NPC who=MANECTRIC text=" Now, prepare to fight!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_FLASH_HEAVY   # EoS se_Play(5143)
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 2
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 10
+    FANFARE_PLAY2 SE_SKY_FLASH_HEAVY   # EoS se_Play(5143)
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 2
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT_FANFARE2 SE_SKY_FLASH_HEAVY
+    # eos: CallCommon(CORO_BOSS_WIPE_FUNC) (the peak's cutscene plays the boss transition: src/sky_boss_wipe.c)
+    NEXT_DUNGEON frames=30 dungeon=SKY_TOWER   # EoS main_EnterDungeon(19)
+    # eos: main_EnterDungeon(-1, 30); (the dungeon entered above)
+    HALT
+    RET
+end
+
+script g11_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=1561
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=4 dy=-124   # EoS MovePositionMark to Position<'m1', 36.5, 33.5>
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT LOOK_AROUND_RIGHT_FUNC   # EoS CORO_LOOK_AROUND_RIGHT_FUNC_SERIES
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=SPINLEFT1 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE 66
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=0 dy=-16
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    EMOTION_EFFECT SHOCK
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=640 dx=0 dy=28
+    AWAIT_CUE 66
+    SELECT_ANIMATION 2
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=1 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=384 dx=32 dy=-12   # EoS MovePositionMark to Position<'m4', 40.5, 33.5>
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=384 dx=-32 dy=0   # EoS MovePositionMark to Position<'m9', 36.5, 33.5>
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE 66
+    EMOTION_EFFECT SHOCK
+    HALT
+end
+
+script g11_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=1606
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=4 dy=-124   # EoS MovePositionMark to Position<'m0', 32.5, 33.5>
+    AWAIT_CUE 64
+    CALL_SCRIPT LOOK_AROUND_FUNC   # EoS CORO_LOOK_AROUND_FUNC_SERIES
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT SWEAT_FUNC
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_SURPRISE_FUNC   # EoS CORO_JUMP_SURPRISE_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=0 dy=-16
+    AWAIT_CUE 64
+    EMOTION_EFFECT SHOCK
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=640 dx=0 dy=28
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    SELECT_ANIMATION 2
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=1 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=384 dx=44 dy=-12   # EoS MovePositionMark to Position<'m5', 38, 33.5>
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT SWEAT_FUNC
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=384 dx=-44 dy=0   # EoS MovePositionMark to Position<'m8', 32.5, 33.5>
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_ANGRY_FUNC   # EoS CORO_JUMP_ANGRY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_SURPRISE_FUNC   # EoS CORO_JUMP_SURPRISE_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    HALT
+end
+
+script g11_s0_obj0_d12p41a2   # EoS object D12P41A2_33, layer 0
+    DEBUGINFO line=1669
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g11_s1_manectric   # EoS actor NPC_RAIBORUTO, layer 1
+    DEBUGINFO line=1675
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=MANECTRIC id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g11_s1_electrike1   # EoS actor NPC_RAKURAI, layer 1
+    DEBUGINFO line=1683
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g11_s1_electrike2   # EoS actor NPC_RAKURAI2, layer 1
+    DEBUGINFO line=1690
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g11_s1_electrike3   # EoS actor NPC_RAKURAI3, layer 1
+    DEBUGINFO line=1697
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g11_s1_electrike4   # EoS actor NPC_RAKURAI4, layer 1
+    DEBUGINFO line=1704
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g11_s1_electrike5   # EoS actor NPC_RAKURAI5, layer 1
+    DEBUGINFO line=1711
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g11_s1_electrike6   # EoS actor NPC_RAKURAI6, layer 1
+    DEBUGINFO line=1718
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g11_s1_electrike7   # EoS actor NPC_RAKURAI7, layer 1
+    DEBUGINFO line=1725
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g11_s1_electrike8   # EoS actor NPC_RAKURAI8, layer 1
+    DEBUGINFO line=1732
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+actors g11_s0_lives
+    actor kind=0 facing=NORTH x=36.5 y=49.5 script=g11_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=32.5 y=49.5 script=g11_s0_partner   # EoS ATTENDANT1
+end
+
+objects g11_s0_objs
+    object kind=SKY_OBJ_AMP_TIME_GEAR w=2 h=1 x=34.5 y=14.5 script=g11_s0_obj0_d12p41a2   # EoS D12P41A2_33
+end
+
+actors g11_s1_lives
+    actor kind=SKY_LIVES_MANECTRIC facing=SOUTH x=34.5 y=27.5 script=g11_s1_manectric   # EoS NPC_RAIBORUTO
+    actor kind=SKY_LIVES_ELECTRIKE1 facing=SOUTHEAST x=29.5 y=26.5 script=g11_s1_electrike1   # EoS NPC_RAKURAI
+    actor kind=SKY_LIVES_ELECTRIKE2 facing=SOUTHWEST x=39.5 y=26.5 script=g11_s1_electrike2   # EoS NPC_RAKURAI2
+    actor kind=SKY_LIVES_ELECTRIKE3 facing=EAST x=24.5 y=31.5 script=g11_s1_electrike3   # EoS NPC_RAKURAI3
+    actor kind=SKY_LIVES_ELECTRIKE4 facing=WEST x=44.5 y=31.5 script=g11_s1_electrike4   # EoS NPC_RAKURAI4
+    actor kind=SKY_LIVES_ELECTRIKE5 facing=NORTHEAST x=26.5 y=38.5 script=g11_s1_electrike5   # EoS NPC_RAKURAI5
+    actor kind=SKY_LIVES_ELECTRIKE6 facing=NORTHWEST x=42.5 y=38.5 script=g11_s1_electrike6   # EoS NPC_RAKURAI6
+    actor kind=SKY_LIVES_ELECTRIKE7 facing=NORTH x=32.5 y=41 script=g11_s1_electrike7   # EoS NPC_RAKURAI7
+    actor kind=SKY_LIVES_ELECTRIKE8 facing=NORTH x=36.5 y=41 script=g11_s1_electrike8   # EoS NPC_RAKURAI8
+end
+
+# ------------------------------------------------------------------------
+# group 12: EoS m12a0901 (D12P41A)
+# ------------------------------------------------------------------------
+
+script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=1764
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    UPDATE_NAME kind=ACTOR_TYPE who=MANECTRIC id=SKY_LIVES_MANECTRIC   # the text names it
+    BGM_STOP
+    # eos: back_SetDungeonBanner(19, 0): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
+    FADE_IN wait=TRUE frames=16
+    SET_PLACE_MODE 4
+    WAIT 60
+    FADE_OUT wait=TRUE frames=16
+    WAIT 15
+    SELECT_MAP SKY_AMP_CLEARING
+    # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=160 y=200   # EoS camera_SetMyself<performer 0>
+    FADE_IN wait=TRUE frames=30
+    WAIT 30
+    FANFARE_PLAY2 461   # EoS se_Play(6401)
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=3 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 3
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=3 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 30
+    PORTRAIT place=MIDRIGHT_TOP_FLIP who=MANECTRIC emotion=NORMAL
+    MSG_NPC who=MANECTRIC text=" You trespass again?!"
+    MSG_NPC who=MANECTRIC text=" To claim our territory?!"
+    TEXTBOX_CLEAR
+    WAIT_FANFARE2 461
+    FANFARE_PLAY2 470   # EoS se_Play(8972)
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 65   # <- PARTNER done
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=SAD
+    MSG_NPC who=PARTNER text=" Please, no! You're wrong!\nWe came only to..."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=MANECTRIC text=" Save your lies!"
+    MSG_NPC who=MANECTRIC text=" Prepare to fight!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_FLASH_HEAVY   # EoS se_Play(5143)
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 2
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 10
+    FANFARE_PLAY2 SE_SKY_FLASH_HEAVY   # EoS se_Play(5143)
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 2
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT_FANFARE2 SE_SKY_FLASH_HEAVY
+    # eos: CallCommon(CORO_BOSS_WIPE_FUNC) (the peak's cutscene plays the boss transition: src/sky_boss_wipe.c)
+    NEXT_DUNGEON frames=30 dungeon=SKY_TOWER   # EoS main_EnterDungeon(19)
+    # eos: main_EnterDungeon(-1, 30); (the dungeon entered above)
+    HALT
+    RET
+end
+
+script g12_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=1819
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g12_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=1826
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    CALL_SCRIPT SWEAT_FUNC
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    HALT
+end
+
+script g12_s0_manectric   # EoS actor NPC_RAIBORUTO, layer 0
+    DEBUGINFO line=1837
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=MANECTRIC id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g12_s0_electrike1   # EoS actor NPC_RAKURAI, layer 0
+    DEBUGINFO line=1845
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g12_s0_electrike2   # EoS actor NPC_RAKURAI2, layer 0
+    DEBUGINFO line=1852
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g12_s0_electrike3   # EoS actor NPC_RAKURAI3, layer 0
+    DEBUGINFO line=1859
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g12_s0_electrike4   # EoS actor NPC_RAKURAI4, layer 0
+    DEBUGINFO line=1866
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g12_s0_electrike5   # EoS actor NPC_RAKURAI5, layer 0
+    DEBUGINFO line=1873
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g12_s0_electrike6   # EoS actor NPC_RAKURAI6, layer 0
+    DEBUGINFO line=1880
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g12_s0_electrike7   # EoS actor NPC_RAKURAI7, layer 0
+    DEBUGINFO line=1887
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g12_s0_electrike8   # EoS actor NPC_RAKURAI8, layer 0
+    DEBUGINFO line=1894
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+actors g12_s0_lives
+    actor kind=0 facing=NORTH x=36.5 y=33.5 script=g12_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=32.5 y=33.5 script=g12_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_MANECTRIC facing=SOUTH x=34.5 y=27.5 script=g12_s0_manectric   # EoS NPC_RAIBORUTO
+    actor kind=SKY_LIVES_ELECTRIKE1 facing=SOUTHEAST x=29.5 y=26.5 script=g12_s0_electrike1   # EoS NPC_RAKURAI
+    actor kind=SKY_LIVES_ELECTRIKE2 facing=SOUTHWEST x=39.5 y=26.5 script=g12_s0_electrike2   # EoS NPC_RAKURAI2
+    actor kind=SKY_LIVES_ELECTRIKE3 facing=EAST x=24.5 y=31.5 script=g12_s0_electrike3   # EoS NPC_RAKURAI3
+    actor kind=SKY_LIVES_ELECTRIKE4 facing=WEST x=44.5 y=31.5 script=g12_s0_electrike4   # EoS NPC_RAKURAI4
+    actor kind=SKY_LIVES_ELECTRIKE5 facing=NORTHEAST x=26.5 y=38.5 script=g12_s0_electrike5   # EoS NPC_RAKURAI5
+    actor kind=SKY_LIVES_ELECTRIKE6 facing=NORTHWEST x=42.5 y=38.5 script=g12_s0_electrike6   # EoS NPC_RAKURAI6
+    actor kind=SKY_LIVES_ELECTRIKE7 facing=NORTH x=32.5 y=41 script=g12_s0_electrike7   # EoS NPC_RAKURAI7
+    actor kind=SKY_LIVES_ELECTRIKE8 facing=NORTH x=36.5 y=41 script=g12_s0_electrike8   # EoS NPC_RAKURAI8
+end
+
+# ------------------------------------------------------------------------
+# group 13: EoS m12a1001 (D12P41A)
+# ------------------------------------------------------------------------
+
+script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=1919
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=ZUBAT id=SKY_LIVES_ZUBAT   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SKUNTANK id=SKY_LIVES_SKUNTANK   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    UPDATE_NAME kind=ACTOR_TYPE who=MANECTRIC id=SKY_LIVES_MANECTRIC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=KOFFING id=SKY_LIVES_KOFFING   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=DUSKNOIR id=SKY_LIVES_DUSKNOIR   # the text names it
+    BGM_STOP
+    SELECT_MAP SKY_AMP_CLEARING
+    # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
+    SELECT_OBJECTS group=-1 sector=3   # EoS supervision_Acting(3)
+    SELECT_OBJECTS group=-1 sector=4   # EoS supervision_Acting(4)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=160 y=168   # EoS camera_SetMyself<performer 0>
+    AWAIT_CUE_COND 64 0   # -> D12P41A1_32 (waits until it is ready)
+    BGM_SWITCH SKY_STATIC_NOISE
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    PORTRAIT place=MIDRIGHT_TOP_FLIP who=MANECTRIC emotion=NORMAL
+    MSG_NPC who=MANECTRIC text=" Rrroooaarrr!"
+    MSG_NPC who=MANECTRIC text=" You...you dare?!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 67   # <- PARTNER done
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=PAINED
+    MSG_NPC who=PARTNER text=" W-w-wait just a second!"
+    MSG_NPC who=PARTNER text=" We honestly didn't come here to\nmake claims on your territory!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 68 0   # -> MANECTRIC (waits until it is ready)
+    MSG_NPC who=MANECTRIC text=" Enough! Take this!"
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 10
+    FANFARE_PLAY2 SE_SKY_AMP_SHOCK   # EoS se_Play(6926)
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE_COND 64 0   # -> D12P41A1_32 (waits until it is ready)
+    # eos: SetEffect<performer 3>(EFFECT_LIGHT_EXPLOSION, 3); (no GBA counterpart)
+    WAIT 10
+    PORTRAIT place=KEEP who=PARTNER emotion=SHOUTING
+    MSG_NPC who=PARTNER text=" Waaah!"
+    # eos: WaitEffect<performer 3>(); (no GBA counterpart)
+    # eos: WaitExecutePerformer(3); (the camera has arrived)
+    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    AWAIT_CUE_COND 68 0   # -> MANECTRIC (waits until it is ready)
+    WAIT 10
+    # eos: SetEffect<performer 3>(EFFECT_LIGHT_EXPLOSION_LIGHTNING, 3); (no GBA counterpart)
+    # eos: MovePositionOffset<performer 3>(2, 0, 64); (no GBA counterpart)
+    WAIT 10
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_AMP_SHOCK_2   # EoS se_Play(6927)
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=5 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    AWAIT_CUE_COND 68 0   # -> MANECTRIC (waits until it is ready)
+    WAIT 45
+    FANFARE_PLAY2 SE_SKY_STONE_BLOCK   # EoS se_Play(7180)
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
+    # eos: message_ResetActor(); (no speaker)
+    MSG_NPC who=-1 text=" Stop!"
+    WAIT_FANFARE2 SE_SKY_STONE_BLOCK
+    TEXTBOX_CLEAR
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=15 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 30
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    AWAIT_CUE_COND 68 0   # -> MANECTRIC (waits until it is ready)
+    AWAIT_CUE_COND 72 0   # -> ELECTRIKE1 (waits until it is ready)
+    AWAIT_CUE_COND 74 0   # -> ELECTRIKE2 (waits until it is ready)
+    AWAIT_CUE_COND 76 0   # -> ELECTRIKE3 (waits until it is ready)
+    AWAIT_CUE_COND 78 0   # -> ELECTRIKE4 (waits until it is ready)
+    AWAIT_CUE_COND 80 0   # -> ELECTRIKE6 (waits until it is ready)
+    AWAIT_CUE 81   # <- ELECTRIKE6 done
+    PORTRAIT place=MIDLEFT_BOTTOM who=DUSKNOIR emotion=NORMAL
+    MSG_NPC who=DUSKNOIR text=" Stop this instant!{WAIT_PRESS} Their words\nare sincere!"
+    MSG_NPC who=DUSKNOIR text=" They trespass, but they don't\nintend to make claims on your territory!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 466   # EoS se_Play(8967)
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    # eos: SetEffect<actor ACTOR_UNIT_NPC1>(EFFECT_EXCLAMATION_MARK, 3); (the team's other members: not on the GBA)
+    # eos: SetEffect<actor ACTOR_UNIT_NPC2>(EFFECT_EXCLAMATION_MARK, 3); (the team's other members: not on the GBA)
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 67   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" Dus...{WAIT_PRESS} Dusknoir!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 68 0   # -> MANECTRIC (waits until it is ready)
+    WAIT 2
+    AWAIT_CUE_COND 72 0   # -> ELECTRIKE1 (waits until it is ready)
+    AWAIT_CUE_COND 74 0   # -> ELECTRIKE2 (waits until it is ready)
+    AWAIT_CUE_COND 76 0   # -> ELECTRIKE3 (waits until it is ready)
+    WAIT 2
+    AWAIT_CUE_COND 78 0   # -> ELECTRIKE4 (waits until it is ready)
+    AWAIT_CUE_COND 82 0   # -> ELECTRIKE5 (waits until it is ready)
+    ALERT_CUE 80   # -> ELECTRIKE6
+    WAIT 2
+    AWAIT_CUE_COND 84 0   # -> ELECTRIKE7 (waits until it is ready)
+    AWAIT_CUE_COND 86 0   # -> ELECTRIKE8 (waits until it is ready)
+    AWAIT_CUE 87   # <- ELECTRIKE8 done
+    AWAIT_CUE_COND 68 0   # -> MANECTRIC (waits until it is ready)
+    AWAIT_CUE_COND 72 0   # -> ELECTRIKE1 (waits until it is ready)
+    AWAIT_CUE_COND 74 0   # -> ELECTRIKE2 (waits until it is ready)
+    AWAIT_CUE_COND 76 0   # -> ELECTRIKE3 (waits until it is ready)
+    AWAIT_CUE_COND 78 0   # -> ELECTRIKE4 (waits until it is ready)
+    AWAIT_CUE_COND 82 0   # -> ELECTRIKE5 (waits until it is ready)
+    AWAIT_CUE_COND 80 0   # -> ELECTRIKE6 (waits until it is ready)
+    AWAIT_CUE_COND 84 0   # -> ELECTRIKE7 (waits until it is ready)
+    ALERT_CUE 86   # -> ELECTRIKE8
+    MSG_NPC who=MANECTRIC text=" You!{WAIT_PRESS} Who are you?!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=DUSKNOIR text=" I am the explorer Dusknoir!"
+    MSG_NPC who=DUSKNOIR text=" Manectric!{WAIT_PRESS}\nYou have every right to be angry!"
+    MSG_NPC who=DUSKNOIR text=" Especially in light of what your\ntribe has suffered on these grounds..."
+    MSG_NPC who=DUSKNOIR text=" Your hostility toward any that\ntrespass here is natural!"
+    MSG_NPC who=DUSKNOIR text=" This place is your haven! A place\nwhere you find solace!"
+    MSG_NPC who=DUSKNOIR text=" I understand that completely!"
+    MSG_NPC who=DUSKNOIR text=" On behalf of these unwitting\ntrespassers, I offer the sincerest apology!"
+    MSG_NPC who=DUSKNOIR text=" They entered here unbidden, but\ndid so without malice! They mean no harm!"
+    MSG_NPC who=DUSKNOIR text=" We will leave you in peace as\nsoon as our errand is complete!"
+    MSG_NPC who=DUSKNOIR text=" Please, believe me!{WAIT_PRESS} Manectric!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=MANECTRIC text=" Hmm...{WAIT_PRESS} You seem to know much\nabout us, Dusknoir."
+    MSG_NPC who=MANECTRIC text=" You make the claim...{WAIT_PRESS}that they\nmean no harm..."
+    TEXTBOX_CLEAR
+    WAIT 60
+    MSG_NPC who=MANECTRIC text=" So be it! I choose to believe\nyour words, Dusknoir."
+    MSG_NPC who=MANECTRIC text=" I will allow you some time.{WAIT_PRESS}\nI expect you to be gone by our return."
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 68 0   # -> MANECTRIC (waits until it is ready)
+    AWAIT_CUE 69   # <- MANECTRIC done
+    AWAIT_CUE_COND 72 0   # -> ELECTRIKE1 (waits until it is ready)
+    AWAIT_CUE_COND 74 0   # -> ELECTRIKE2 (waits until it is ready)
+    AWAIT_CUE_COND 76 0   # -> ELECTRIKE3 (waits until it is ready)
+    AWAIT_CUE_COND 78 0   # -> ELECTRIKE4 (waits until it is ready)
+    AWAIT_CUE_COND 82 0   # -> ELECTRIKE5 (waits until it is ready)
+    AWAIT_CUE_COND 80 0   # -> ELECTRIKE6 (waits until it is ready)
+    AWAIT_CUE_COND 84 0   # -> ELECTRIKE7 (waits until it is ready)
+    AWAIT_CUE_COND 86 0   # -> ELECTRIKE8 (waits until it is ready)
+    AWAIT_CUE 87   # <- ELECTRIKE8 done
+    WAIT 30
+    ALERT_CUE 68   # -> MANECTRIC
+    WAIT 45
+    AWAIT_CUE_COND 68 0   # -> MANECTRIC (waits until it is ready)
+    WAIT 45
+    AWAIT_CUE_COND 68 0   # -> MANECTRIC (waits until it is ready)
+    AWAIT_CUE 69   # <- MANECTRIC done
+    WAIT 45
+    MSG_NPC who=MANECTRIC text=" Come."
+    TEXTBOX_CLEAR
+    ALERT_CUE 68   # -> MANECTRIC
+    AWAIT_CUE_COND 72 0   # -> ELECTRIKE1 (waits until it is ready)
+    AWAIT_CUE_COND 74 0   # -> ELECTRIKE2 (waits until it is ready)
+    WAIT 10
+    AWAIT_CUE_COND 76 0   # -> ELECTRIKE3 (waits until it is ready)
+    AWAIT_CUE_COND 78 0   # -> ELECTRIKE4 (waits until it is ready)
+    WAIT 5
+    AWAIT_CUE_COND 82 0   # -> ELECTRIKE5 (waits until it is ready)
+    AWAIT_CUE_COND 80 0   # -> ELECTRIKE6 (waits until it is ready)
+    AWAIT_CUE_COND 84 0   # -> ELECTRIKE7 (waits until it is ready)
+    ALERT_CUE 86   # -> ELECTRIKE8
+    WAIT 30
+    AWAIT_CUE_COND 84 0   # -> ELECTRIKE7 (waits until it is ready)
+    AWAIT_CUE_COND 80 0   # -> ELECTRIKE6 (waits until it is ready)
+    AWAIT_CUE_COND 82 0   # -> ELECTRIKE5 (waits until it is ready)
+    AWAIT_CUE_COND 86 0   # -> ELECTRIKE8 (waits until it is ready)
+    WAIT 15
+    AWAIT_CUE_COND 76 0   # -> ELECTRIKE3 (waits until it is ready)
+    AWAIT_CUE_COND 78 0   # -> ELECTRIKE4 (waits until it is ready)
+    WAIT 10
+    AWAIT_CUE_COND 72 0   # -> ELECTRIKE1 (waits until it is ready)
+    AWAIT_CUE_COND 74 0   # -> ELECTRIKE2 (waits until it is ready)
+    AWAIT_CUE 75   # <- ELECTRIKE2 done
+    WAIT 30
+    FANFARE_PLAY2 SE_SKY_SWEAT_DROP   # EoS se_Play(8961)
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE 67   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=SIGH
+    MSG_NPC who=PARTNER text=" Whew!"
+    TEXTBOX_CLEAR
+    BGM_SWITCH SKY_IN_THE_DEPTHS_OF_THE_PIT
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE 67   # <- PARTNER done
+    AWAIT_CUE_COND 88 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE 89   # <- DUSKNOIR done
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Thank you, Dusknoir, sir!"
+    MSG_NPC who=PARTNER text=" You saved us!"
+    PORTRAIT place=KEEP who=PARTNER emotion=WORRIED
+    MSG_NPC who=PARTNER text=" But..."
+    MSG_NPC who=PARTNER text=" Who were they?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=CENTERRIGHT_TOP_FLIP who=DUSKNOIR emotion=NORMAL
+    MSG_NPC who=DUSKNOIR text=" A group of Manectric and\nElectrike."
+    MSG_NPC who=DUSKNOIR text=" They are a nomadic tribe that\nalways stays on the move."
+    MSG_NPC who=DUSKNOIR text=" They roam in constant search of\nplaces that are hospitable to them."
+    MSG_NPC who=DUSKNOIR text=" And Amp Plains is often lashed\nby thunderstorms this time of year."
+    MSG_NPC who=DUSKNOIR text=" They find it to their liking, so\nthey dwell in Amp Plains this time of year."
+    MSG_NPC who=DUSKNOIR text=" But, tragically, they were once\nattacked by enemies here without warning..."
+    MSG_NPC who=DUSKNOIR text=" And I understand that they\nsuffered terrible injuries."
+    MSG_NPC who=DUSKNOIR text=" Ever since, Manectric's group\nhas been very sensitive about\ntrespassers here."
+    MSG_NPC who=DUSKNOIR text=" So if anyone trespassed upon\nthese grounds, well...{WAIT_PRESS}they would strike first,\nfor fear of being stricken!"
+    MSG_NPC who=DUSKNOIR text=" Somehow, at some point...{WAIT_PRESS}\nThat became a law among Manectric's group."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Oh, I get it now. That's why they\nwanted to fight us."
+    MSG_NPC who=PARTNER text=" No wonder they refused to hear\nour arguments."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 465   # EoS se_Play(8964)
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE 67   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" Oh! I forgot something!"
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" I thought I saw the Water Float\nover there..."
+    TEXTBOX_CLEAR
+    SKY_CAMERA_MOVE dy=-100 speed=256   # EoS MovePositionMark<performer 0>(1, Position<'m0', 34.5, 17.5>);
+    SKY_CAMERA_MOVE_X dx=4 speed=256
+    ALERT_CUE 66   # -> PARTNER
+    ALERT_CUE 88   # -> DUSKNOIR
+    WAIT 10
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    # eos: MovePositionMark<actor ACTOR_UNIT_NPC1>(1, Position<'m2', 28.5, 21.5>); (the team's other members: not on the GBA)
+    # eos: MovePositionMark<actor ACTOR_UNIT_NPC2>(1, Position<'m3', 25.5, 19.5>); (the team's other members: not on the GBA)
+    WAIT 30
+    AWAIT_CUE_COND 88 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    # eos: Turn2Direction<actor ACTOR_UNIT_NPC1>(4, 10, DIR_UPRIGHT); (the team's other members: not on the GBA)
+    # eos: Turn2Direction<actor ACTOR_UNIT_NPC2>(4, 10, DIR_UPRIGHT); (the team's other members: not on the GBA)
+    AWAIT_CUE 89   # <- DUSKNOIR done
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 67   # <- PARTNER done
+    PORTRAIT place=MIDLEFT_TOP who=PARTNER emotion=NORMAL
+    # eos: message_FacePositionOffset(0, 1); (the face stays at its place on the GBA)
+    MSG_NPC who=PARTNER text=" It's here! This is it!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE 67   # <- PARTNER done
+    MSG_NPC who=PARTNER text=" Dusknoir, sir, is this...?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=LEFT_BOTTOM_2 who=DUSKNOIR emotion=NORMAL
+    MSG_NPC who=DUSKNOIR text=" There's no mistaking it. Without\na doubt, this is a Water Float."
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE 67   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=INSPIRED
+    # eos: message_FacePositionOffset(0, 1); (the face stays at its place on the GBA)
+    MSG_NPC who=PARTNER text=" Really?!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE 67   # <- PARTNER done
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    MSG_NPC who=PARTNER text=" We did it! Let's return the item\nto Marill and his little brother right away!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE 67   # <- PARTNER done
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE 67   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=WORRIED
+    # eos: message_FacePositionOffset(0, 1); (the face stays at its place on the GBA)
+    MSG_NPC who=PARTNER text=" I don't get it, though...{WAIT_PRESS} How did\nthis Water Float end up here?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=DUSKNOIR text=" I would imagine that it was\nput there deliberately."
+    MSG_NPC who=DUSKNOIR text=" Whoever did this knew that you\nwould eventually get to this spot."
+    MSG_NPC who=DUSKNOIR text=" The fact that Manectric protects\nits territory is well known..."
+    MSG_NPC who=DUSKNOIR text=" Someone expected a\nconfrontation between you and Manectric...{WAIT_PRESS}\nYou were set up."
+    TEXTBOX_CLEAR
+    ALERT_CUE 88   # -> DUSKNOIR
+    AWAIT_CUE 89   # <- DUSKNOIR done
+    BGM_FADEOUT 60
+    MSG_NPC who=DUSKNOIR text=" Wasn't that your intention...{WAIT_PRESS}\nyou sneaking scoundrels?!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    # eos: Turn2Direction<actor ACTOR_UNIT_NPC1>(4, 10, DIR_DOWNRIGHT); (the team's other members: not on the GBA)
+    # eos: Turn2Direction<actor ACTOR_UNIT_NPC2>(4, 10, DIR_DOWNRIGHT); (the team's other members: not on the GBA)
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE 67   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    # eos: message_FacePositionOffset(0, 1); (the face stays at its place on the GBA)
+    MSG_NPC who=PARTNER text=" Pardon?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=DUSKNOIR text=" It's about time that you came out\nof hiding and showed yourselves!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    # eos: message_ResetActor(); (no speaker)
+    MSG_NPC who=-1 text=" ........................"
+    MSG_NPC who=-1 text=" Chaw-haw-haw! So you knew all along!{WAIT_PRESS}\nNo point in hiding, then!"
+    TEXTBOX_CLEAR
+    SELECT_LIVES group=-1 sector=2   # EoS supervision_Acting(2)
+    WAIT 1
+    SKY_CAMERA_MOVE dy=56 speed=256   # EoS MovePositionMark<performer 0>(1, Position<'m6', 34.5, 24.5>);
+    AWAIT_CUE_COND 90 0   # -> SKUNTANK (waits until it is ready)
+    WAIT 15
+    AWAIT_CUE_COND 92 0   # -> ZUBAT (waits until it is ready)
+    WAIT 10
+    AWAIT_CUE_COND 94 0   # -> KOFFING (waits until it is ready)
+    AWAIT_CUE_COND 90 0   # -> SKUNTANK (waits until it is ready)
+    AWAIT_CUE_COND 92 0   # -> ZUBAT (waits until it is ready)
+    AWAIT_CUE 95   # <- KOFFING done
+    # eos: WaitExecutePerformer(0); (the camera has arrived)
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    # eos: SetEffect<actor ACTOR_UNIT_NPC1>(EFFECT_SHOCKED_MIRRORED, 3); (the team's other members: not on the GBA)
+    # eos: SetEffect<actor ACTOR_UNIT_NPC2>(EFFECT_SHOCKED_MIRRORED, 3); (the team's other members: not on the GBA)
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE 67   # <- PARTNER done
+    WAIT_FANFARE2 463
+    PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
+    # eos: message_FacePositionOffset(-3, 0); (the face stays at its place on the GBA)
+    MSG_NPC who=PARTNER text=" Hey! It's you thugs!?"
+    TEXTBOX_CLEAR
+    BGM_SWITCH SKY_TEAM_SKULL
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=KOFFING emotion=NORMAL
+    MSG_NPC who=KOFFING text=" Whoa-ho-ho!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=LEFT_BOTTOM_2 who=ZUBAT emotion=NORMAL
+    MSG_NPC who=ZUBAT text=" Heh-heh-heh!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=MIDLEFT_BOTTOM who=SKUNTANK emotion=NORMAL
+    MSG_NPC who=SKUNTANK text=" Chaw-haw-haw!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 457   # EoS se_Play(8971)
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE 67   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=ANGRY
+    # eos: message_FacePositionOffset(-3, 0); (the face stays at its place on the GBA)
+    MSG_NPC who=PARTNER text=" So you guys did it! But why?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=KOFFING text=" Whoa-ho-ho!{WAIT_PRESS} We were going to\nwait for you to get stomped by Manectric..."
+    MSG_NPC who=KOFFING text=" Then we were going to step in\nand mop up afterward!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=ZUBAT text=" Heh-heh! But we didn't count on\nthis guy meddling!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 88   # -> DUSKNOIR
+    AWAIT_CUE 89   # <- DUSKNOIR done
+    PORTRAIT place=MIDRIGHT_TOP_FLIP who=DUSKNOIR emotion=NORMAL
+    MSG_NPC who=DUSKNOIR text=" Shall we settle this?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=SKUNTANK text=" Chaw-haw! Sure, if it was just\nTeam {TEAM_NAME}. You can bet that we'd\nrough 'em up good!"
+    MSG_NPC who=SKUNTANK text=" But against the world-famous\nDusknoir...?"
+    MSG_NPC who=SKUNTANK text=" That's a different story!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 88   # -> DUSKNOIR
+    AWAIT_CUE 89   # <- DUSKNOIR done
+    BGM_FADEOUT 10
+    MSG_NPC who=SKUNTANK text=" Let's skedaddle, boys!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    # eos: message_EmptyActor(); (no speaker)
+    MSG_NPC who=-1 text="Koffing & Zubat: Yeah!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_FLEE   # EoS se_Play(7430)
+    AWAIT_CUE_COND 90 0   # -> SKUNTANK (waits until it is ready)
+    AWAIT_CUE_COND 92 0   # -> ZUBAT (waits until it is ready)
+    ALERT_CUE 94   # -> KOFFING
+    WAIT 10
+    AWAIT_CUE_COND 92 0   # -> ZUBAT (waits until it is ready)
+    WAIT 5
+    AWAIT_CUE_COND 94 0   # -> KOFFING (waits until it is ready)
+    WAIT 10
+    ALERT_CUE 66   # -> PARTNER
+    WAIT 10
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 71   # <- PLAYER done
+    AWAIT_CUE 95   # <- KOFFING done
+    WAIT 30
+    FANFARE_PLAY2 457   # EoS se_Play(8971)
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 67   # <- PARTNER done
+    # eos: message_FacePositionOffset(-3, 0); (the face stays at its place on the GBA)
+    MSG_NPC who=PARTNER text=" What stinkers!"
+    MSG_NPC who=PARTNER text=" I'm never forgiving those guys!"
+    TEXTBOX_CLEAR
+    # eos: message_FacePositionOffset(1, 0); (the face stays at its place on the GBA)
+    MSG_NPC who=DUSKNOIR text=" They certainly are quick when\nit comes to...skedaddling."
+    MSG_NPC who=DUSKNOIR text=" I'm afraid our effort would be\nwasted if we were to give chase now."
+    TEXTBOX_CLEAR
+    ALERT_CUE 88   # -> DUSKNOIR
+    AWAIT_CUE 89   # <- DUSKNOIR done
+    ALERT_CUE 66   # -> PARTNER
+    # eos: Turn2Direction<actor ACTOR_UNIT_NPC1>(4, 2, DIR_UPRIGHT); (the team's other members: not on the GBA)
+    # eos: Turn2Direction<actor ACTOR_UNIT_NPC2>(4, 2, DIR_UPRIGHT); (the team's other members: not on the GBA)
+    ALERT_CUE 70   # -> PLAYER
+    AWAIT_CUE 71   # <- PLAYER done
+    MSG_NPC who=DUSKNOIR text=" I think we should deliver the\nWater Float to the young brothers."
+    TEXTBOX_CLEAR
+    FADE_OUT wait=TRUE frames=90
+    WAIT 30
+    # eos: switch ( message_Menu(MENU_DUNGEON_TEAM_RETURNS_FROM_MAP) ) (EoS's team set-up before a dungeon: Red's own runs)
+    SET_ARRAYVAL SKY_SCENARIO_MAIN_BIT_FLAG 8 1   # EoS $SCENARIO_MAIN_BIT_FLAG[8] = 1;
+    # eos: $COMPULSORY_SAVE_POINT = 10; (EoS's bed save point: nothing on the GBA)
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Would you like to save your adventure?"
+    CHOICE label=0 text="Save"
+    CHOICE label=2 text="Don't save"
+  LABEL 0
+    TEXTBOX_CLEAR
+    SKY_SAVE_GAME   # EoS CORO_HANYOU_SAVE_FUNC
+    COND_EQUAL 0 1
+    MSG_INSTANT text="{CENTER_ALIGN}Your adventure has been saved."
+    JUMP_LABEL 2
+  LABEL 1
+    MSG_INSTANT text="{CENTER_ALIGN}The data could not be saved."
+  LABEL 2
+    TEXTBOX_CLEAR
+    RET
+end
+
+script g13_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=2330
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 70
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 70
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=640 dx=0 dy=8
+    AWAIT_CUE 70
+    SELECT_ANIMATION 2
+    AWAIT_CUE 70
+    EMOTION_EFFECT NOTICE
+    AWAIT_CUE 70
+    WALK_RELATIVE speed=256 dx=0 dy=-40
+    AWAIT_CUE 70
+    WALK_RELATIVE speed=256 dx=12 dy=-84   # EoS MovePositionMark to Position<'m5', 37.5, 16.5>
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHWEST
+    AWAIT_CUE 70
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_DUSKNOIR
+    AWAIT_CUE 70
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE 70
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE 70
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 70
+    WALK_RELATIVE speed=256 dx=0 dy=24
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHWEST
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    HALT
+end
+
+script g13_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=2365
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    CALL_SCRIPT JUMP_SURPRISE_FUNC   # EoS CORO_JUMP_SURPRISE_FUNC_SERIES
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 66
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=640 dx=0 dy=8
+    AWAIT_CUE 66
+    SELECT_ANIMATION 2
+    AWAIT_CUE 66
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT SWEAT_FUNC
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=-4 dy=-124   # EoS MovePositionMark to Position<'m1', 31.5, 16.5>
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHEAST
+    AWAIT_CUE 66
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_DUSKNOIR
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHEAST
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT QUESTION_FUNC
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT JUMP_SURPRISE_FUNC   # EoS CORO_JUMP_SURPRISE_FUNC_SERIES
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT JUMP_ANGRY_FUNC   # EoS CORO_JUMP_ANGRY_FUNC_SERIES
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=0 dy=24
+    AWAIT_CUE 66
+    CALL_SCRIPT JUMP_ANGRY_FUNC   # EoS CORO_JUMP_ANGRY_FUNC_SERIES
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=SPINLEFT1 direction=NORTHEAST
+    HALT
+end
+
+script g13_s0_manectric   # EoS actor NPC_RAIBORUTO, layer 0
+    DEBUGINFO line=2433
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=MANECTRIC id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 68
+    SELECT_ANIMATION 18
+    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
+    AWAIT_CUE 68
+    SELECT_ANIMATION 2
+    AWAIT_CUE 68
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 68
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    AWAIT_CUE 68
+    SELECT_ANIMATION 2
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHWEST
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHEAST
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    WALK_RELATIVE speed=384 dx=0 dy=-180
+    HALT
+end
+
+script g13_s0_electrike1   # EoS actor NPC_RAKURAI, layer 0
+    DEBUGINFO line=2467
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 72
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 72
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    AWAIT_CUE 72
+    SELECT_ANIMATION 2
+    AWAIT_CUE 72
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_MANECTRIC
+    AWAIT_CUE 72
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHEAST
+    AWAIT_CUE 72
+    WALK_RELATIVE speed=384 dx=0 dy=-180
+    HALT
+end
+
+script g13_s0_electrike2   # EoS actor NPC_RAKURAI2, layer 0
+    DEBUGINFO line=2487
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 74
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 74
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    AWAIT_CUE 74
+    SELECT_ANIMATION 2
+    AWAIT_CUE 74
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_MANECTRIC
+    AWAIT_CUE 74
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHWEST
+    AWAIT_CUE 74
+    WALK_RELATIVE speed=384 dx=0 dy=-180
+    AWAIT_CUE_COND 75 0   # done: the station waits for this
+    HALT
+end
+
+script g13_s0_electrike3   # EoS actor NPC_RAKURAI3, layer 0
+    DEBUGINFO line=2508
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 76
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 76
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    AWAIT_CUE 76
+    SELECT_ANIMATION 2
+    AWAIT_CUE 76
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_MANECTRIC
+    AWAIT_CUE 76
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHEAST
+    AWAIT_CUE 76
+    WALK_RELATIVE speed=384 dx=0 dy=-180
+    HALT
+end
+
+script g13_s0_electrike4   # EoS actor NPC_RAKURAI4, layer 0
+    DEBUGINFO line=2528
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 78
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 78
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    AWAIT_CUE 78
+    SELECT_ANIMATION 2
+    AWAIT_CUE 78
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_MANECTRIC
+    AWAIT_CUE 78
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHWEST
+    AWAIT_CUE 78
+    WALK_RELATIVE speed=384 dx=0 dy=-180
+    HALT
+end
+
+script g13_s0_electrike5   # EoS actor NPC_RAKURAI5, layer 0
+    DEBUGINFO line=2548
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 82
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    AWAIT_CUE 82
+    SELECT_ANIMATION 2
+    AWAIT_CUE 82
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_MANECTRIC
+    AWAIT_CUE 82
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHEAST
+    AWAIT_CUE 82
+    WALK_RELATIVE speed=384 dx=0 dy=-180
+    HALT
+end
+
+script g13_s0_electrike6   # EoS actor NPC_RAKURAI6, layer 0
+    DEBUGINFO line=2566
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 80
+    CALL_SCRIPT SHOCK_FUNC
+    AWAIT_CUE_COND 81 0   # done: the station waits for this
+    AWAIT_CUE 80
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    AWAIT_CUE 80
+    SELECT_ANIMATION 2
+    AWAIT_CUE 80
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_MANECTRIC
+    AWAIT_CUE 80
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE 80
+    WALK_RELATIVE speed=384 dx=0 dy=-180
+    HALT
+end
+
+script g13_s0_electrike7   # EoS actor NPC_RAKURAI7, layer 0
+    DEBUGINFO line=2587
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 84
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    AWAIT_CUE 84
+    SELECT_ANIMATION 2
+    AWAIT_CUE 84
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_MANECTRIC
+    AWAIT_CUE 84
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE 84
+    WALK_RELATIVE speed=384 dx=0 dy=-180
+    HALT
+end
+
+script g13_s0_electrike8   # EoS actor NPC_RAKURAI8, layer 0
+    DEBUGINFO line=2605
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 86
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    AWAIT_CUE_COND 87 0   # done: the station waits for this
+    AWAIT_CUE 86
+    SELECT_ANIMATION 2
+    AWAIT_CUE 86
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_MANECTRIC
+    AWAIT_CUE_COND 87 0   # done: the station waits for this
+    AWAIT_CUE 86
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHWEST
+    AWAIT_CUE 86
+    WALK_RELATIVE speed=384 dx=0 dy=-180
+    HALT
+end
+
+script g13_s1_dusknoir   # EoS actor NPC_YONOWAARU, layer 1
+    DEBUGINFO line=2625
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=DUSKNOIR id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 88
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE_COND 89 0   # done: the station waits for this
+    AWAIT_CUE 88
+    ROTATE_TO speed=8 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE 88
+    WALK_RELATIVE speed=256 dx=4 dy=-76   # EoS MovePositionMark to Position<'m4', 34.5, 19.5>
+    AWAIT_CUE_COND 89 0   # done: the station waits for this
+    AWAIT_CUE 88
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE_COND 89 0   # done: the station waits for this
+    AWAIT_CUE 88
+    WALK_RELATIVE speed=128 dx=0 dy=8
+    AWAIT_CUE_COND 89 0   # done: the station waits for this
+    AWAIT_CUE 88
+    WALK_RELATIVE speed=128 dx=0 dy=8
+    AWAIT_CUE_COND 89 0   # done: the station waits for this
+    AWAIT_CUE 88
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 89 0   # done: the station waits for this
+    HALT
+end
+
+script g13_s2_skuntank   # EoS actor NPC_SUKATANKU, layer 2
+    DEBUGINFO line=2653
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=SKUNTANK id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 90
+    WALK_RELATIVE speed=307 dx=-36 dy=-28   # EoS Move2PositionMark to Position<'m7', 34.5, 29.5>
+    AWAIT_CUE 90
+    WALK_RELATIVE speed=307 dx=0 dy=-36   # EoS Move2PositionMark to Position<'m10', 34.5, 25>
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE 90
+    WALK_RELATIVE speed=640 dx=0 dy=180
+    HALT
+end
+
+script g13_s2_zubat   # EoS actor NPC_ZUBATTO, layer 2
+    DEBUGINFO line=2668
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=ZUBAT id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 92
+    WALK_RELATIVE speed=307 dx=-36 dy=-44   # EoS Move2PositionMark to Position<'m8', 34.5, 29.5>
+    AWAIT_CUE 92
+    WALK_RELATIVE speed=307 dx=-24 dy=-20   # EoS Move2PositionMark to Position<'m11', 31.5, 27>
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE 92
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE 92
+    WALK_RELATIVE speed=640 dx=0 dy=180
+    HALT
+end
+
+script g13_s2_koffing   # EoS actor NPC_DOGAASU, layer 2
+    DEBUGINFO line=2685
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=KOFFING id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 94
+    WALK_RELATIVE speed=307 dx=-52 dy=-44   # EoS Move2PositionMark to Position<'m9', 34.5, 29.5>
+    WALK_RELATIVE speed=307 dx=24 dy=-20   # EoS Move2PositionMark to Position<'m12', 37.5, 27>
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 95 0   # done: the station waits for this
+    AWAIT_CUE 94
+    ROTATE_TO speed=4 turn=SPINLEFT1 direction=SOUTH
+    AWAIT_CUE 94
+    WALK_RELATIVE speed=640 dx=-16 dy=180
+    AWAIT_CUE_COND 95 0   # done: the station waits for this
+    HALT
+end
+
+script g13_s3_obj0_d12p41a2   # EoS object D12P41A2_33, layer 3
+    DEBUGINFO line=2703
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g13_s4_obj0_d12p41a1   # EoS object D12P41A1_32, layer 4
+    DEBUGINFO line=2709
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    SELECT_ANIMATION 1
+    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(4): drawn over the map's front layer
+    AWAIT_CUE 64
+    END_DELETE
+end
+
+actors g13_s0_lives
+    actor kind=0 facing=NORTH x=36.5 y=31.5 script=g13_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=32.5 y=31.5 script=g13_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_MANECTRIC facing=SOUTH x=34.5 y=24.5 script=g13_s0_manectric   # EoS NPC_RAIBORUTO
+    actor kind=SKY_LIVES_ELECTRIKE1 facing=SOUTHEAST x=25.5 y=26.5 script=g13_s0_electrike1   # EoS NPC_RAKURAI
+    actor kind=SKY_LIVES_ELECTRIKE2 facing=SOUTHWEST x=43.5 y=26.5 script=g13_s0_electrike2   # EoS NPC_RAKURAI2
+    actor kind=SKY_LIVES_ELECTRIKE3 facing=SOUTHEAST x=28.5 y=22.5 script=g13_s0_electrike3   # EoS NPC_RAKURAI3
+    actor kind=SKY_LIVES_ELECTRIKE4 facing=SOUTHWEST x=40.5 y=22.5 script=g13_s0_electrike4   # EoS NPC_RAKURAI4
+    actor kind=SKY_LIVES_ELECTRIKE5 facing=SOUTH x=31.5 y=20.5 script=g13_s0_electrike5   # EoS NPC_RAKURAI5
+    actor kind=SKY_LIVES_ELECTRIKE6 facing=SOUTH x=37.5 y=20.5 script=g13_s0_electrike6   # EoS NPC_RAKURAI6
+    actor kind=SKY_LIVES_ELECTRIKE7 facing=SOUTHEAST x=25.5 y=20.5 script=g13_s0_electrike7   # EoS NPC_RAKURAI7
+    actor kind=SKY_LIVES_ELECTRIKE8 facing=SOUTHWEST x=43.5 y=21 script=g13_s0_electrike8   # EoS NPC_RAKURAI8
+end
+
+actors g13_s1_lives
+    actor kind=SKY_LIVES_DUSKNOIR facing=NORTH x=34.5 y=29.5 script=g13_s1_dusknoir   # EoS NPC_YONOWAARU
+end
+
+actors g13_s2_lives
+    actor kind=SKY_LIVES_SKUNTANK facing=NORTH x=39.5 y=33.5 script=g13_s2_skuntank   # EoS NPC_SUKATANKU
+    actor kind=SKY_LIVES_ZUBAT facing=NORTH x=39.5 y=35.5 script=g13_s2_zubat   # EoS NPC_ZUBATTO
+    actor kind=SKY_LIVES_KOFFING facing=NORTH x=41.5 y=35.5 script=g13_s2_koffing   # EoS NPC_DOGAASU
+end
+
+objects g13_s3_objs
+    object kind=SKY_OBJ_AMP_TIME_GEAR w=2 h=1 x=34.5 y=14.5 script=g13_s3_obj0_d12p41a2   # EoS D12P41A2_33
+end
+
+objects g13_s4_objs
+    object kind=SKY_OBJ_AMP_SPARKS w=2 h=1 x=34.5 y=24.5 script=g13_s4_obj0_d12p41a1   # EoS D12P41A1_32
+end
+
+# ------------------------------------------------------------------------
+# group 14: EoS m12a1101 (T01P02A)
+# ------------------------------------------------------------------------
+
+script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=2755
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    UPDATE_NAME kind=ACTOR_TYPE who=MARILL id=SKY_LIVES_MARILL   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=KECLEON id=SKY_LIVES_KECLEON   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=DUSKNOIR id=SKY_LIVES_DUSKNOIR   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=AZURILL id=SKY_LIVES_AZURILL   # the text names it
+    BGM_STOP
+    SELECT_MAP SKY_TREASURE_TOWN_WEST_CH12
+    # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=216 y=144   # EoS camera_SetMyself<performer 0>
+    # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
+    BGM_SWITCH SKY_HEARTWARMING
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    FADE2_IN wait=TRUE frames=0
+    WAIT 30
+    AWAIT_CUE_COND 64 0   # -> AZURILL (waits until it is ready)
+    AWAIT_CUE 65   # <- AZURILL done
+    PORTRAIT place=RIGHT_MIDTOP_FLIP who=AZURILL emotion=NORMAL
+    MSG_NPC who=AZURILL text=" Oh, wow! We got our Water\nFloat back!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> AZURILL
+    # eos: WaitExecuteLives(NPC_MARIRU): nothing to wait for
+    AWAIT_CUE_COND 66 0   # -> MARILL (waits until it is ready)
+    AWAIT_CUE_COND 64 0   # -> AZURILL (waits until it is ready)
+    MSG_NPC who=AZURILL text=" Yay! Thank you! Really!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> AZURILL (waits until it is ready)
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=MARILL emotion=TEARY_EYE
+    MSG_NPC who=MARILL text=" You saved Azurill way back\nwhen, and now this!"
+    MSG_NPC who=MARILL text=" I don't know how we could ever\nthank you!"
+    MSG_NPC who=MARILL text=" But, really...{WAIT_PRESS}thank you!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=LEFT_MIDTOP who=PARTNER emotion=HAPPY
+    MSG_NPC who=PARTNER text=" Oh, please! It's OK."
+    MSG_NPC who=PARTNER text=" If you want to thank anyone,\nthank the great Dusknoir!"
+    MSG_NPC who=PARTNER text=" If Dusknoir hadn't been there,\nwe wouldn't be here now!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 68 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> MARILL (waits until it is ready)
+    WAIT 10
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 64 0   # -> AZURILL (waits until it is ready)
+    AWAIT_CUE_COND 72 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> MARILL (waits until it is ready)
+    AWAIT_CUE 65   # <- AZURILL done
+    PORTRAIT place=KEEP who=MARILL emotion=NORMAL
+    MSG_NPC who=MARILL text=" Thank you very much!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> AZURILL
+    AWAIT_CUE 65   # <- AZURILL done
+    MSG_NPC who=AZURILL text=" Thank you, Dusknoir, sir!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=LEFT_BOTTOM_2 who=DUSKNOIR emotion=NORMAL
+    MSG_NPC who=DUSKNOIR text=" No trouble at all. I'm very happy\nfor you."
+    MSG_NPC who=DUSKNOIR text=" It's wonderful that your\nWater Float has come back to you."
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 74 0   # -> KECLEON (waits until it is ready)
+    PORTRAIT place=MIDLEFT_TOP who=KECLEON emotion=NORMAL
+    MSG_NPC who=KECLEON text=" I must say! It is so like the\ngreat Dusknoir to be so modest!"
+    MSG_NPC who=KECLEON text=" And I must say that Team\n{TEAM_NAME} has also been superb!"
+    MSG_NPC who=KECLEON text=" After all, the team has again\ncompleted a difficult job!"
+    MSG_NPC who=KECLEON text=" When rescuing Azurill, you were\nso fast at pinpointing the child's whereabouts!"
+    MSG_NPC who=KECLEON text=" And so fast at reaching our\nyoung friend too!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 74 0   # -> KECLEON (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    ALERT_CUE 64   # -> AZURILL
+    AWAIT_CUE_COND 66 0   # -> MARILL (waits until it is ready)
+    AWAIT_CUE_COND 72 0   # -> DUSKNOIR (waits until it is ready)
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Oh...about the Azurill rescue, we\nhave to admit something..."
+    MSG_NPC who=PARTNER text=" It would be great...if it truly\nhappened the way Kecleon said..."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 470   # EoS se_Play(8972)
+    AWAIT_CUE_COND 68 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 69   # <- PARTNER done
+    MSG_NPC who=PARTNER text=" But that's not exactly the truth."
+    MSG_NPC who=PARTNER text=" We didn't pin down Azurill's\nlocation before we rescued him."
+    MSG_NPC who=PARTNER text=" My partner here just happened\nto see it in a dream."
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 60
+    FANFARE_PLAY2 SE_SKY_NOTICE_5   # EoS se_Play(8978)
+    AWAIT_CUE_COND 72 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE 73   # <- DUSKNOIR done
+    MSG_NPC who=DUSKNOIR text=" Excuse me?{WAIT_PRESS} A dream, you say?"
+    MSG_NPC who=DUSKNOIR text=" By dream, what do you mean?"
+    TEXTBOX_CLEAR
+    ALERT_CUE 68   # -> PARTNER
+    WAIT 5
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 64 0   # -> AZURILL (waits until it is ready)
+    WAIT 5
+    AWAIT_CUE_COND 66 0   # -> MARILL (waits until it is ready)
+    WAIT 15
+    FANFARE_PLAY2 465   # EoS se_Play(8964)
+    AWAIT_CUE_COND 68 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 69   # <- PARTNER done
+    MSG_NPC who=PARTNER text=" Oh! That's right!"
+    MSG_NPC who=PARTNER text=" Maybe the great Dusknoir will\nknow what it all means!"
+    MSG_NPC who=PARTNER text=" You see, my partner occasionally\ngets weird dizzy spells when touching\nsomething or someone."
+    MSG_NPC who=PARTNER text=" And then my partner sees or\nhears events that happened in the past! Or just\nabout to happen in the future!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 473   # EoS se_Play(8973)
+    ALERT_CUE 72   # -> DUSKNOIR
+    AWAIT_CUE 73   # <- DUSKNOIR done
+    MSG_NPC who=DUSKNOIR text=" What?!{WAIT_PRESS} Well, that's...{WAIT_PRESS}that's..."
+    MSG_NPC who=DUSKNOIR text=" The Dimensional Scream!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 466   # EoS se_Play(8967)
+    ALERT_CUE 68   # -> PARTNER
+    WAIT 5
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 69   # <- PARTNER done
+    ALERT_CUE 68   # -> PARTNER
+    AWAIT_CUE 69   # <- PARTNER done
+    PORTRAIT place=CENTERRIGHT_CENTER_FLIP who=PARTNER emotion=SUPRISED
+    # eos: message_FacePositionOffset(1, -1); (the face stays at its place on the GBA)
+    MSG_NPC who=PARTNER text=" What?!"
+    MSG_NPC who=PARTNER text=" Dusknoir, sir, you really know\nsomething about this?!"
+    MSG_NPC who=PARTNER text=" In that case..."
+    TEXTBOX_CLEAR
+    ALERT_CUE 68   # -> PARTNER
+    AWAIT_CUE 69   # <- PARTNER done
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 71   # <- PLAYER done
+    # eos: message_FacePositionOffset(1, -1); (the face stays at its place on the GBA)
+    MSG_NPC who=PARTNER text=" Should we ask if Dusknoir\nknows even more?!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=LEFT_BOTTOM_2 who=PLAYER emotion=NORMAL
+    MSG_QUIET who=PLAYER text="(Ask about what...?)"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_NOTICE_5   # EoS se_Play(8978)
+    ALERT_CUE 70   # -> PLAYER
+    AWAIT_CUE 71   # <- PLAYER done
+    PORTRAIT place=KEEP who=PLAYER emotion=SUPRISED
+    MSG_QUIET who=PLAYER text="(Oh!{WAIT_PRESS} Right!)"
+    MSG_QUIET who=PLAYER text="(About my own forgotten past!)"
+    TEXTBOX_CLEAR
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    # eos: message_FacePositionOffset(1, -1); (the face stays at its place on the GBA)
+    MSG_NPC who=PARTNER text=" It's OK to ask, right,\n{NAME_0}?"
+    TEXTBOX_CLEAR
+    ALERT_CUE 70   # -> PLAYER
+    AWAIT_CUE 71   # <- PLAYER done
+    ALERT_CUE 70   # -> PLAYER
+    WAIT 30
+    ALERT_CUE 68   # -> PARTNER
+    AWAIT_CUE 69   # <- PARTNER done
+    AWAIT_CUE_COND 70 0   # -> PLAYER (waits until it is ready)
+    # eos: message_FacePositionOffset(1, -1); (the face stays at its place on the GBA)
+    MSG_NPC who=PARTNER text=" Dusknoir, sir, we were\nwondering if we could get your advice about\nsomething."
+    TEXTBOX_CLEAR
+    FADE_OUT wait=TRUE frames=60
+    FADE2_OUT wait=TRUE frames=0
+    # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
+    WAIT 30
+    FADE2_IN wait=TRUE frames=0   # the text layer back for the next scene
+    RET
+end
+
+script g14_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=2923
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 70
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHEAST
+    AWAIT_CUE 70
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_KECLEON
+    AWAIT_CUE 70
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_DUSKNOIR
+    AWAIT_CUE 70
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 70
+    ROTATE_TO_LIVES speed=1 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    SELECT_ANIMATION 47   # EoS SetAnimation(71)
+    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    SELECT_ANIMATION 2
+    AWAIT_CUE 70
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    HALT
+end
+
+script g14_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=2953
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHEAST
+    AWAIT_CUE 68
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_KECLEON
+    AWAIT_CUE 68
+    CALL_SCRIPT SWEAT_FUNC
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_DUSKNOIR
+    AWAIT_CUE 68
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 68
+    WAIT_EFFECT
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    WALK_RELATIVE speed=384 dx=36 dy=24   # EoS Move2PositionMark to Position<'m2', 42.5, 27>
+    ROTATE_TO speed=1.5 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    ROTATE_TO_LIVES speed=1 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    HALT
+end
+
+script g14_s0_kecleon   # EoS actor NPC_KAKUREON1, layer 0
+    DEBUGINFO line=2988
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=KECLEON id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 74
+    EMOTION_EFFECT SMILE
+    AWAIT_CUE 74
+    EMOTION_EFFECT NONE
+    HALT
+end
+
+script g14_s0_kecleon_purple   # EoS actor NPC_KAKUREON2, layer 0
+    DEBUGINFO line=3000
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g14_s0_marill   # EoS actor NPC_MARIRU, layer 0
+    DEBUGINFO line=3007
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=MARILL id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=4 dy=24   # EoS MovePositionMark to Position<'m0', 45.5, 30>
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_KECLEON
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_DUSKNOIR
+    HALT
+end
+
+script g14_s0_azurill   # EoS actor NPC_RURIRI, layer 0
+    DEBUGINFO line=3025
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=AZURILL id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE 64
+    EMOTION_EFFECT SMILE
+    AWAIT_CUE 64
+    EMOTION_EFFECT NONE
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=4 dy=28   # EoS MovePositionMark to Position<'m1', 45.5, 27.5>
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHWEST
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_KECLEON
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_DUSKNOIR
+    HALT
+end
+
+script g14_s0_dusknoir   # EoS actor NPC_YONOWAARU, layer 0
+    DEBUGINFO line=3053
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=DUSKNOIR id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 72
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE 72
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_KECLEON
+    AWAIT_CUE 72
+    EMOTION_EFFECT NOTICE   # (NOTICE_FUNC without its WAIT_EFFECT: Dusknoir's sprite never ends it)
+    AWAIT_CUE_COND 73 0   # done: the station waits for this
+    AWAIT_CUE 72
+    EMOTION_EFFECT SHOCK   # (SHOCK_FUNC without its WAIT_EFFECT: Dusknoir's sprite never ends it)
+    AWAIT_CUE_COND 73 0   # done: the station waits for this
+    HALT
+end
+
+actors g14_s0_lives
+    actor kind=0 facing=EAST x=38.5 y=27 script=g14_s0_player   # EoS PLAYER
+    actor kind=34 facing=EAST x=38.5 y=24.5 script=g14_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_KECLEON facing=SOUTH x=40.5 y=20.5 script=g14_s0_kecleon   # EoS NPC_KAKUREON1
+    actor kind=SKY_LIVES_KECLEON_PURPLE facing=SOUTH x=43.5 y=20.5 script=g14_s0_kecleon_purple   # EoS NPC_KAKUREON2
+    actor kind=SKY_LIVES_MARILL facing=NORTH x=45.5 y=27 script=g14_s0_marill   # EoS NPC_MARIRU
+    actor kind=SKY_LIVES_AZURILL facing=SOUTH x=45.5 y=24.5 script=g14_s0_azurill   # EoS NPC_RURIRI
+    actor kind=SKY_LIVES_DUSKNOIR facing=NORTHEAST x=40.5 y=31 script=g14_s0_dusknoir   # EoS NPC_YONOWAARU
+end
+
+# ------------------------------------------------------------------------
+# group 15: EoS m12a1201 (D01P11A)
+# ------------------------------------------------------------------------
+
+script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=3085
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    UPDATE_NAME kind=ACTOR_TYPE who=DUSKNOIR id=SKY_LIVES_DUSKNOIR   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=BIDOOF id=SKY_LIVES_BIDOOF   # the text names it
+    BGM_STOP
+    SELECT_MAP SKY_BEACH_DAY_CH12
+    # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=252 y=112   # EoS camera_SetMyself<performer 0>
+    BGM_FADEIN frames=90 song=SKY_OCEAN
+    FADE_IN wait=TRUE frames=60
+    SET_PLACE_MODE 4
+    WAIT 60
+    PORTRAIT place=MIDLEFT_TOP_FLIP who=DUSKNOIR emotion=NORMAL
+    MSG_NPC who=DUSKNOIR text=" I see...{WAIT_PRESS}so you found our friend\nunconscious right here."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=MIDRIGHT_TOP_FLIP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Yes, this is the exact spot."
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE 65   # <- DUSKNOIR done
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    PORTRAIT place=MIDLEFT_TOP who=DUSKNOIR emotion=NORMAL
+    MSG_NPC who=DUSKNOIR text=" Then you regained consciousness."
+    MSG_NPC who=DUSKNOIR text=" Though you'd lost your memory."
+    TEXTBOX_CLEAR
+    # eos: bgm_ChangeVolume(60, 0); (no GBA counterpart)
+    SKY_AMBIENCE song=SKY_TIME_GEAR_REMIX frames=0
+    MSG_NPC who=PARTNER text=" Yes. With a memory of a name..."
+    ALERT_CUE 64   # -> DUSKNOIR
+    MSG_NPC who=PARTNER text=" ...and the memory of being a\nhuman before this!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    AWAIT_CUE_COND 64 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE 65   # <- DUSKNOIR done
+    MSG_NPC who=DUSKNOIR text=" I beg your pardon?!{WAIT_PRESS} H-human?!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> DUSKNOIR
+    AWAIT_CUE 65   # <- DUSKNOIR done
+    WAIT 60
+    ALERT_CUE 64   # -> DUSKNOIR
+    AWAIT_CUE 65   # <- DUSKNOIR done
+    FANFARE_PLAY2 470   # EoS se_Play(8972)
+    ALERT_CUE 64   # -> DUSKNOIR
+    AWAIT_CUE 65   # <- DUSKNOIR done
+    MSG_NPC who=DUSKNOIR text=" But our friend here seems to be\na Pokémon in every obvious way!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 470   # EoS se_Play(8972)
+    AWAIT_CUE_COND 68 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 69   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=WORRIED
+    MSG_NPC who=PARTNER text=" That's true..."
+    MSG_NPC who=PARTNER text=" I guess this is even beyond the\ngreat Dusknoir's understanding."
+    MSG_NPC who=PARTNER text=" But we're sure that something\ncaused my partner's memory loss..."
+    MSG_NPC who=PARTNER text=" ...and caused the transformation\nfrom human to Pokémon!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=DUSKNOIR text=" A human...{WAIT_PRESS}with the Dimensional\nScream ability..."
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> DUSKNOIR
+    AWAIT_CUE 65   # <- DUSKNOIR done
+    MSG_NPC who=DUSKNOIR text=" You...are...?"
+    MSG_NPC who=DUSKNOIR text=" You said you know your name,\nat least?"
+    MSG_NPC who=DUSKNOIR text=" And...{WAIT_PRESS}that name would be...?"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 67   # <- PLAYER done
+    MSG_INSTANT text="{CENTER_ALIGN}{NAME_0} told the\n{CENTER_ALIGN}name to Dusknoir."   # EoS message_Mail
+    TEXTBOX_CLEAR
+    SKY_AMBIENCE_FADEOUT 180
+    FANFARE_PLAY2 466   # EoS se_Play(8967)
+    ALERT_CUE 64   # -> DUSKNOIR
+    AWAIT_CUE 65   # <- DUSKNOIR done
+    MSG_NPC who=DUSKNOIR text=" Ah! I see..."
+    MSG_NPC who=DUSKNOIR text=" You're...{WAIT_PRESS}{NAME_0}..."
+    TEXTBOX_CLEAR
+    # eos: WaitBgm2(BGM_TIME_GEAR_REMIX); (no GBA counterpart)
+    # eos: bgm_ChangeVolume(90, 256); (no GBA counterpart)
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    ALERT_CUE 68   # -> PARTNER
+    AWAIT_CUE 69   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Does that name ring a bell?"
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> DUSKNOIR
+    AWAIT_CUE 65   # <- DUSKNOIR done
+    WAIT 30
+    PORTRAIT place=KEEP who=DUSKNOIR emotion=SIGH
+    MSG_NPC who=DUSKNOIR text=" ...{WAIT_PRESS}No."
+    PORTRAIT place=KEEP who=DUSKNOIR emotion=STUNNED   # TODO emotion: no FACE_STUNNED picture exported yet (Normal shows)
+    MSG_NPC who=DUSKNOIR text=" It means nothing to me,\nunfortunately."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 465   # EoS se_Play(8964)
+    ALERT_CUE 66   # -> PLAYER
+    AWAIT_CUE 67   # <- PLAYER done
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=PLAYER emotion=NORMAL
+    MSG_QUIET who=PLAYER text="(Uh, what?!)"
+    MSG_QUIET who=PLAYER text="(Did I just see...{WAIT_PRESS}the faintest...)"
+    MSG_QUIET who=PLAYER text="(Did Dusknoir just hide the faintest of\nsmiles?)"
+    MSG_QUIET who=PLAYER text="(Or did I imagine that...?)"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=KEEP who=DUSKNOIR emotion=NORMAL
+    MSG_NPC who=DUSKNOIR text=" I'm sincerely sorry I couldn't\nhelp you with that..."
+    MSG_NPC who=DUSKNOIR text=" However..."
+    MSG_NPC who=DUSKNOIR text=" I do know about the ability that\n{NAME_0} possesses."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    ALERT_CUE 68   # -> PARTNER
+    ALERT_CUE 66   # -> PLAYER
+    PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" Oh, really?! What is it?!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=DUSKNOIR text=" The ability to see the future or\nthe past by touching something..."
+    MSG_NPC who=DUSKNOIR text=" That ability is known as the\nDimensional Scream."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=KEEP who=PARTNER emotion=WORRIED
+    MSG_NPC who=PARTNER text=" Dimensional...{WAIT_PRESS}Scream?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=DUSKNOIR text=" Indeed."
+    MSG_NPC who=DUSKNOIR text=" How such an ability is learned,\nthat is unknown."
+    MSG_NPC who=DUSKNOIR text=" But sounds and images slice\nacross the boundaries of time, breaching\nobjects and reaching into Pokémon..."
+    MSG_NPC who=DUSKNOIR text=" To manifest as visions..."
+    MSG_NPC who=DUSKNOIR text=" And that is all that I know about\nthe extraordinary ability."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" So {NAME_0} has an ability\nas special as the Dimensional Scream..."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_QUIET who=PLAYER text="(..................)"
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> DUSKNOIR
+    AWAIT_CUE 65   # <- DUSKNOIR done
+    ALERT_CUE 64   # -> DUSKNOIR
+    MSG_NPC who=DUSKNOIR text=" Well, perhaps this is why we\nbecame friends."
+    MSG_NPC who=DUSKNOIR text=" To help unravel the secret of\n{NAME_0}'s transformation into a Pokémon!"
+    MSG_NPC who=DUSKNOIR text=" I offer you my full cooperation!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 68 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 69   # <- PARTNER done
+    MSG_NPC who=PARTNER text=" Oh! You will?!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=DUSKNOIR text=" Yes. To be perfectly candid..."
+    MSG_NPC who=DUSKNOIR text=" I can't stand knowing that\nthere's something I don't know!"
+    MSG_NPC who=DUSKNOIR text=" Quite honestly, that is the full\ntruth of it!"
+    # eos: message_KeyWait(); (the line above waits for a button)
+    AWAIT_CUE_COND 64 0   # -> DUSKNOIR (waits until it is ready)
+    MSG_NPC who=DUSKNOIR text=" Ha-ha-ha! Hoo-hoo-ha!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> DUSKNOIR (waits until it is ready)
+    ALERT_CUE 68   # -> PARTNER
+    AWAIT_CUE 69   # <- PARTNER done
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    WAIT 15
+    ALERT_CUE 68   # -> PARTNER
+    AWAIT_CUE 69   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=HAPPY
+    MSG_NPC who=PARTNER text=" It's reassuring to know that we\nhave your help, Dusknoir, sir!"
+    MSG_NPC who=PARTNER text=" Isn't this great, {NAME_0}?"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_TREE_SHAKE   # EoS se_Play(6662)
+    # eos: SetEffect<performer 3>(EFFECT_LAPRAS_WATER_SHADOW, 3); (no GBA counterpart)
+    # eos: MovePositionOffset<performer 3>(6, -400, 0); (no GBA counterpart)
+    WAIT 30
+    FANFARE_PLAY2 SE_SKY_TREE_SHAKE   # EoS se_Play(6662)
+    # eos: SetEffect<performer 4>(EFFECT_LAPRAS_WATER_SHADOW, 3); (no GBA counterpart)
+    # eos: MovePositionOffset<performer 4>(6, -400, 0); (no GBA counterpart)
+    WAIT 30
+    FANFARE_PLAY2 SE_SKY_NOTICE_5   # EoS se_Play(8978)
+    ALERT_CUE 68   # -> PARTNER
+    WAIT 5
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 64 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 69   # <- PARTNER done
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 64 0   # -> DUSKNOIR (waits until it is ready)
+    ALERT_CUE 68   # -> PARTNER
+    AWAIT_CUE 69   # <- PARTNER done
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    ALERT_CUE 68   # -> PARTNER
+    AWAIT_CUE_COND 64 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE 69   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Hey! Look at all the Pelipper!"
+    TEXTBOX_CLEAR
+    # eos: screen2_FadeOut(1, 30); (the top screen)
+    # eos: back2_SetMode(4); (the top screen)
+    FADE_OUT wait=TRUE frames=20   # fade the scene out and back in around the CG
+    SKY_CUTAWAY cg=SKY_FLASH frames=189   # EoS: the top screen's picture
+    FADE_IN wait=TRUE frames=20
+    # eos: back2_SetEffect(7, 0); (no GBA counterpart)
+    # eos: camera2_SetPositionMark(Position<'m0', 19.5, 16>); (the top screen's view)
+    SELECT_OBJECTS group=-1 sector=1   # EoS supervision_Acting(1)
+    # eos: screen2_FadeIn(1, 30); (the top screen)
+    # eos: Wait(3); (the CG is up)
+    # eos: camera2_SetPositionMark(Position<'m1', 58.5, 16>); (the top screen's view)
+    # eos: Wait(3); (the CG is up)
+    # eos: camera2_SetPositionMark(Position<'m2', 97.5, 16>); (the top screen's view)
+    # eos: Wait(3); (the CG is up)
+    # eos: camera2_SetPositionMark(Position<'m3', 136.5, 16>); (the top screen's view)
+    # eos: Wait(120); (the CG is up)
+    # eos: screen2_FadeOut(1, 30); (the top screen)
+    # eos: supervision_RemoveActing(1);
+    FADE_OUT wait=TRUE frames=20   # fade the scene out and back in around the CG
+    SKY_CUTAWAY cg=SKY_DAY frames=120   # EoS: the top screen's picture
+    FADE_IN wait=TRUE frames=20
+    # eos: camera2_SetPositionMark(Position<'m4', 33, 9.5>); (the top screen's view)
+    # eos: Wait(30); (the CG is up)
+    # eos: screen2_FadeIn(1, 30); (the top screen)
+    # eos: Wait(30); (the CG is up)
+    MSG_NPC who=PARTNER text=" .................."
+    MSG_NPC who=PARTNER text=" There seems to be a lot more\nflying than usual..."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=DUSKNOIR text=" Could something be the matter?"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    WAIT 5
+    ALERT_CUE 68   # -> PARTNER
+    WAIT 2
+    AWAIT_CUE_COND 64 0   # -> DUSKNOIR (waits until it is ready)
+    WAIT 30
+    # eos: message_SetActor(ACTOR_NPC_BIPPA);
+    PORTRAIT place=KEEP who=BIDOOF emotion=-2   # EoS message_SetActor: no face
+    MSG_NPC who=BIDOOF text=" Hey!"
+    FANFARE_PLAY2 SE_SKY_NOTICE_5   # EoS se_Play(8978)
+    AWAIT_CUE_COND 68 0   # -> PARTNER (waits until it is ready)
+    WAIT 5
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 64 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 69   # <- PARTNER done
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    WAIT 5
+    ALERT_CUE 68   # -> PARTNER
+    WAIT 5
+    AWAIT_CUE_COND 64 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE 69   # <- PARTNER done
+    WAIT 30
+    SKY_CAMERA_MOVE dy=4 speed=204   # EoS MovePositionMark<performer 0>(0.7969, Position<'m5', 50, 23.5>);
+    SKY_CAMERA_MOVE_X dx=36 speed=204
+    AWAIT_CUE_COND 86 0   # -> BIDOOF (waits until it is ready)
+    AWAIT_CUE 87   # <- BIDOOF done
+    FANFARE_PLAY2 465   # EoS se_Play(8964)
+    ALERT_CUE 68   # -> PARTNER
+    AWAIT_CUE 69   # <- PARTNER done
+    PORTRAIT place=CENTERLEFT_TOP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Oh, hello, Bidoof!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 470   # EoS se_Play(8972)
+    ALERT_CUE 86   # -> BIDOOF
+    AWAIT_CUE 87   # <- BIDOOF done
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=BIDOOF emotion=SAD
+    MSG_NPC who=BIDOOF text=" I f-finally...f-found you all..."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    ALERT_CUE 68   # -> PARTNER
+    AWAIT_CUE 69   # <- PARTNER done
+    MSG_NPC who=PARTNER text=" What's the hurry? You're all\nout of breath!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 86   # -> BIDOOF
+    AWAIT_CUE 87   # <- BIDOOF done
+    PORTRAIT place=KEEP who=BIDOOF emotion=NORMAL
+    MSG_NPC who=BIDOOF text=" The call has been put out!"
+    MSG_NPC who=BIDOOF text=" All the apprentices are to report\nto the guild immediately!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 68   # -> PARTNER
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 64 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE 65   # <- DUSKNOIR done
+    WAIT 15
+    PORTRAIT place=CENTERRIGHT_TOP_FLIP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" Uh-oh. Something is up!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=LEFT_MIDTOP who=DUSKNOIR emotion=NORMAL
+    MSG_NPC who=DUSKNOIR text=" I will go with you!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 86   # -> BIDOOF
+    AWAIT_CUE 87   # <- BIDOOF done
+    MSG_NPC who=BIDOOF text=" Hurry, everyone!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 86   # -> BIDOOF
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    WAIT 5
+    AWAIT_CUE_COND 68 0   # -> PARTNER (waits until it is ready)
+    ALERT_CUE 64   # -> DUSKNOIR
+    WAIT 30
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 64 0   # -> DUSKNOIR (waits until it is ready)
+    WAIT 45
+    BGM_FADEOUT 120
+    # eos: screen2_FadeOut(0, 60); (the top screen)
+    FADE_OUT wait=TRUE frames=60
+    # eos: back2_SetMode(0); (the top screen)
+    WAIT_BGM MUS_SKY_OCEAN
+    WAIT 30
+    SCENARIO_CALC SCENARIO_MAIN 14 0   # EoS scenario numbers
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Would you like to save your adventure?"
+    CHOICE label=0 text="Save"
+    CHOICE label=2 text="Don't save"
+  LABEL 0
+    TEXTBOX_CLEAR
+    SKY_SAVE_GAME   # EoS CORO_HANYOU_SAVE_FUNC
+    COND_EQUAL 0 1
+    MSG_INSTANT text="{CENTER_ALIGN}Your adventure has been saved."
+    JUMP_LABEL 2
+  LABEL 1
+    MSG_INSTANT text="{CENTER_ALIGN}The data could not be saved."
+  LABEL 2
+    TEXTBOX_CLEAR
+    RET
+end
+
+script g15_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=3401
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHWEST
+    AWAIT_CUE 66
+    SELECT_ANIMATION 5
+    WAIT 45
+    SELECT_ANIMATION 2
+    WAIT 30
+    # (EoS CORO_EXPLANATION_FUNC_SERIES)
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE 66
+    EMOTION_EFFECT NOTICE
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE 66
+    # eos: SetAnimation<actor ACTOR_PLAYER>(73); (no such Red animation id) (no GBA counterpart)
+    AWAIT_CUE 66
+    SELECT_ANIMATION 2
+    AWAIT_CUE 66
+    EMOTION_EFFECT NOTICE
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE 66
+    ROTATE_TO speed=1 turn=DIR_TRANS_10 direction=NORTHWEST
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=384 dx=200 dy=0
+    HALT
+end
+
+script g15_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=3443
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    CALL_SCRIPT SWEAT_FUNC
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    CALL_SCRIPT QUESTION_FUNC
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    CALL_SCRIPT JUMP_SURPRISE_FUNC   # EoS CORO_JUMP_SURPRISE_FUNC_SERIES
+    AWAIT_CUE 68
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    CALL_SCRIPT JUMP_ANGRY_FUNC   # EoS CORO_JUMP_ANGRY_FUNC_SERIES
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    EMOTION_EFFECT NOTICE
+    AWAIT_CUE 68
+    WAIT_EFFECT
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    # eos: SetAnimation<actor ACTOR_ATTENDANT1>(73); (no such Red animation id) (no GBA counterpart)
+    # eos: WaitAnimation (the animation above is not on the GBA)
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    SELECT_ANIMATION 2
+    AWAIT_CUE 68
+    EMOTION_EFFECT NOTICE
+    AWAIT_CUE 68
+    WAIT_EFFECT
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    CALL_SCRIPT QUESTION_FUNC
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    ROTATE_TO speed=1 turn=DIR_TRANS_10 direction=WEST
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE 68
+    WALK_RELATIVE speed=384 dx=200 dy=0
+    HALT
+end
+
+script g15_s0_dusknoir   # EoS actor NPC_YONOWAARU, layer 0
+    DEBUGINFO line=3502
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=DUSKNOIR id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHEAST
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE 64
+    EMOTION_EFFECT SHOCK   # (SHOCK_FUNC without its WAIT_EFFECT: Dusknoir's sprite never ends it)
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHEAST
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    EMOTION_EFFECT SWEAT   # (SWEAT_FUNC without its WAIT_EFFECT: Dusknoir's sprite never ends it)
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHEAST
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    EMOTION_EFFECT NOTICE   # (NOTICE_FUNC without its WAIT_EFFECT: Dusknoir's sprite never ends it)
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    SELECT_ANIMATION TWITCH
+    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    SELECT_ANIMATION 2
+    AWAIT_CUE 64
+    EMOTION_EFFECT SMILE
+    AWAIT_CUE 64
+    EMOTION_EFFECT NONE
+    AWAIT_CUE 64
+    EMOTION_EFFECT NOTICE
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE 64
+    SELECT_ANIMATION 23
+    AWAIT_CUE 64
+    SELECT_ANIMATION 2
+    AWAIT_CUE 64
+    EMOTION_EFFECT NOTICE
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=384 dx=200 dy=0
+    HALT
+end
+
+script g15_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
+    DEBUGINFO line=3565
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 86
+    WALK_RELATIVE speed=384 dx=-104 dy=4   # EoS MovePositionMark to Position<'m6', 54, 23.5>
+    AWAIT_CUE_COND 87 0   # done: the station waits for this
+    AWAIT_CUE 86
+    CALL_SCRIPT SWEAT_FUNC
+    AWAIT_CUE_COND 87 0   # done: the station waits for this
+    AWAIT_CUE 86
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 87 0   # done: the station waits for this
+    AWAIT_CUE 86
+    CALL_SCRIPT JUMP_ANGRY_FUNC   # EoS CORO_JUMP_ANGRY_FUNC_SERIES
+    AWAIT_CUE_COND 87 0   # done: the station waits for this
+    AWAIT_CUE 86
+    WALK_RELATIVE speed=384 dx=200 dy=0
+    HALT
+end
+
+
+
+
+
+
+
+
+
+actors g15_s0_lives
+    actor kind=0 facing=WEST x=49 y=25 script=g15_s0_player   # EoS PLAYER
+    actor kind=34 facing=WEST x=49 y=21.5 script=g15_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_DUSKNOIR facing=WEST x=43 y=22 script=g15_s0_dusknoir   # EoS NPC_YONOWAARU
+    actor kind=SKY_LIVES_BIDOOF facing=WEST x=67 y=23.5 script=g15_s0_bidoof   # EoS NPC_BIPPA
+end
+
+objects g15_s1_objs
+end
+
+# ------------------------------------------------------------------------
+# group 16: EoS m12d1112 (T01P02A)
+# ------------------------------------------------------------------------
+
+script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=3609
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    UPDATE_NAME kind=ACTOR_TYPE who=DUSKNOIR id=SKY_LIVES_DUSKNOIR   # the text names it
+    BGM_SWITCH SKY_HIDDEN_HIGHLAND
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 1
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    SET_PLACE_MODE 4
+    SELECT_MAP SKY_TREASURE_TOWN_WEST_CH12
+    # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=216 y=144   # EoS camera_SetMyself<performer 0>
+    # eos: back_SetWeather(9); (no GBA counterpart)
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    FADE_IN wait=TRUE frames=30
+    FADE2_IN wait=TRUE frames=0
+    WAIT 30
+    PORTRAIT place=LEFT_MIDTOP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" My partner here just happened\nto see it in a dream."
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE 65   # <- DUSKNOIR done
+    PORTRAIT place=LEFT_BOTTOM_2 who=DUSKNOIR emotion=NORMAL
+    MSG_NPC who=DUSKNOIR text=" Excuse me?{WAIT_PRESS} A dream, you say?"
+    MSG_NPC who=DUSKNOIR text=" By dream, what do you mean?"
+    TEXTBOX_CLEAR
+    # eos: back_SetBackEffect(4); (no GBA counterpart)
+    WAIT 30
+    # eos: message_EmptyActor(); (no speaker)
+    MSG_NPC who=-1 text="{CENTER_ALIGN}When they mentioned the Dimensional\n{CENTER_ALIGN}Scream, I was skeptical at first..."
+    MSG_NPC who=-1 text="{CENTER_ALIGN}But then an idea began to\n{CENTER_ALIGN}take shape in my mind..."
+    MSG_NPC who=-1 text="{CENTER_ALIGN}And..."
+    TEXTBOX_CLEAR
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    FADE2_IN wait=TRUE frames=0
+    RET
+end
+
+script g16_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=3653
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g16_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=3660
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g16_s0_kecleon   # EoS actor NPC_KAKUREON1, layer 0
+    DEBUGINFO line=3668
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g16_s0_kecleon_purple   # EoS actor NPC_KAKUREON2, layer 0
+    DEBUGINFO line=3675
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g16_s0_dusknoir   # EoS actor NPC_YONOWAARU, layer 0
+    DEBUGINFO line=3682
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=DUSKNOIR id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    EMOTION_EFFECT NOTICE   # (NOTICE_FUNC without its WAIT_EFFECT: Dusknoir's sprite never ends it)
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    HALT
+end
+
+script g16_s0_marill   # EoS actor NPC_MARIRU, layer 0
+    DEBUGINFO line=3693
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g16_s0_azurill   # EoS actor NPC_RURIRI, layer 0
+    DEBUGINFO line=3700
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+actors g16_s0_lives
+    actor kind=0 facing=NORTH x=38.5 y=27 script=g16_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=38.5 y=24.5 script=g16_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_KECLEON facing=SOUTH x=40.5 y=20.5 script=g16_s0_kecleon   # EoS NPC_KAKUREON1
+    actor kind=SKY_LIVES_KECLEON_PURPLE facing=SOUTH x=43.5 y=20.5 script=g16_s0_kecleon_purple   # EoS NPC_KAKUREON2
+    actor kind=SKY_LIVES_DUSKNOIR facing=NORTH x=40.5 y=31 script=g16_s0_dusknoir   # EoS NPC_YONOWAARU
+    actor kind=SKY_LIVES_MARILL facing=NORTH x=45.5 y=30 script=g16_s0_marill   # EoS NPC_MARIRU
+    actor kind=SKY_LIVES_AZURILL facing=NORTHWEST x=45.5 y=27.5 script=g16_s0_azurill   # EoS NPC_RURIRI
+end
+
+# ------------------------------------------------------------------------
+# group 17: EoS m12d1212 (D01P11A)
+# ------------------------------------------------------------------------
+
+script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=3721
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    UPDATE_NAME kind=ACTOR_TYPE who=DUSKNOIR id=SKY_LIVES_DUSKNOIR   # the text names it
+    BGM_SWITCH SKY_HIDDEN_HIGHLAND
+    SELECT_MAP SKY_BEACH_DAY_CH12
+    # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=252 y=112   # EoS camera_SetMyself<performer 0>
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    WAIT 30
+    PORTRAIT place=MIDRIGHT_TOP_FLIP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Yes. With the memory\nof a name..."
+    AWAIT_CUE_COND 64 0   # -> DUSKNOIR (waits until it is ready)
+    MSG_NPC who=PARTNER text=" ...and the memory of being a\nhuman before that!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE 65   # <- DUSKNOIR done
+    PORTRAIT place=MIDLEFT_TOP who=DUSKNOIR emotion=NORMAL
+    MSG_NPC who=DUSKNOIR text=" I beg your pardon?!{WAIT_PRESS} H-human?!"
+    TEXTBOX_CLEAR
+    # eos: back_SetBackEffect(4); (no GBA counterpart)
+    WAIT 30
+    # eos: message_EmptyActor(); (no speaker)
+    MSG_NPC who=-1 text="{CENTER_ALIGN}So, a former human...{WAIT_PRESS}\n{CENTER_ALIGN}With no memories..."
+    MSG_NPC who=-1 text="{CENTER_ALIGN}A human that possessed\n{CENTER_ALIGN}the Dimensional Scream..."
+    MSG_NPC who=-1 text="{CENTER_ALIGN}I became convinced then!"
+    TEXTBOX_CLEAR
+    # eos: back_SetBackEffect(5); (no GBA counterpart)
+    WAIT 15
+    ALERT_CUE 64   # -> DUSKNOIR
+    AWAIT_CUE 65   # <- DUSKNOIR done
+    MSG_NPC who=DUSKNOIR text=" You...are...?"
+    MSG_NPC who=DUSKNOIR text=" You said you know your name,\nat least?"
+    MSG_NPC who=DUSKNOIR text=" And...{WAIT_PRESS}that name would be...?"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 67   # <- PLAYER done
+    MSG_INSTANT text="{CENTER_ALIGN}{NAME_0} told the\n{CENTER_ALIGN}name to Dusknoir."   # EoS message_Mail
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> DUSKNOIR
+    AWAIT_CUE 65   # <- DUSKNOIR done
+    MSG_NPC who=DUSKNOIR text=" Ah! I see..."
+    MSG_NPC who=DUSKNOIR text=" {NAME_0}..."
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 68 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 69   # <- PARTNER done
+    MSG_NPC who=PARTNER text=" Does that name ring a bell?"
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> DUSKNOIR
+    AWAIT_CUE 65   # <- DUSKNOIR done
+    WAIT 30
+    PORTRAIT place=KEEP who=DUSKNOIR emotion=SIGH
+    MSG_NPC who=DUSKNOIR text=" ...{WAIT_PRESS}No."
+    PORTRAIT place=KEEP who=DUSKNOIR emotion=STUNNED   # TODO emotion: no FACE_STUNNED picture exported yet (Normal shows)
+    MSG_NPC who=DUSKNOIR text=" It means nothing to me,\nunfortunately."
+    TEXTBOX_CLEAR
+    ALERT_CUE 66   # -> PLAYER
+    AWAIT_CUE 67   # <- PLAYER done
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=PLAYER emotion=NORMAL
+    MSG_QUIET who=PLAYER text="(Uh, what?!)"
+    MSG_QUIET who=PLAYER text="(Did I just see...{WAIT_PRESS}the faintest...)"
+    MSG_QUIET who=PLAYER text="(Did Dusknoir just hide the faintest of\nsmiles?)"
+    MSG_QUIET who=PLAYER text="(Or did I imagine that...?)"
+    TEXTBOX_CLEAR
+    # eos: back_SetBackEffect(4); (no GBA counterpart)
+    WAIT 30
+    # eos: message_EmptyActor(); (no speaker)
+    MSG_NPC who=-1 text="{CENTER_ALIGN}There was no doubt!"
+    MSG_NPC who=-1 text="{CENTER_ALIGN}This {NAME_0} was the very\n{CENTER_ALIGN}one that I had been seeking!"
+    TEXTBOX_CLEAR
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    RET
+end
+
+script g17_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=3802
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    SELECT_ANIMATION 5
+    WAIT 45
+    SELECT_ANIMATION 2
+    WAIT 30
+    # (EoS CORO_EXPLANATION_FUNC_SERIES)
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    HALT
+end
+
+script g17_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=3820
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    CALL_SCRIPT QUESTION_FUNC
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    HALT
+end
+
+script g17_s0_dusknoir   # EoS actor NPC_YONOWAARU, layer 0
+    DEBUGINFO line=3831
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=DUSKNOIR id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE 64
+    EMOTION_EFFECT SHOCK   # (SHOCK_FUNC without its WAIT_EFFECT: Dusknoir's sprite never ends it)
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHEAST
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    EMOTION_EFFECT NOTICE   # (NOTICE_FUNC without its WAIT_EFFECT: Dusknoir's sprite never ends it)
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    HALT
+end
+
+actors g17_s0_lives
+    actor kind=0 facing=NORTHWEST x=49 y=25 script=g17_s0_player   # EoS PLAYER
+    actor kind=34 facing=WEST x=49 y=21.5 script=g17_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_DUSKNOIR facing=SOUTHEAST x=43 y=22 script=g17_s0_dusknoir   # EoS NPC_YONOWAARU
+end
+
+# ------------------------------------------------------------------------
+# group 18: EoS m12d1214 (D01P11A)
+# ------------------------------------------------------------------------
+
+script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=3863
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    SELECT_MAP SKY_BEACH_DAY_CH12   # EoS: the scene goes on on the map as it is
+    SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
+    FADE_IN wait=TRUE frames=0
+    SET_PLACE_MODE 4
+    RET
+end
+
+script g18_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=3874
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g18_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=3881
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+actors g18_s0_lives
+    actor kind=0 facing=SOUTH x=46 y=27.5 script=g18_s0_player   # EoS PLAYER
+    actor kind=34 facing=SOUTH x=46 y=23.5 script=g18_s0_partner   # EoS ATTENDANT1
+end
+
+# ------------------------------------------------------------------------
+# group 19: EoS m12d1215 (D01P11A)
+# ------------------------------------------------------------------------
+
+script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=3897
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    UPDATE_NAME kind=ACTOR_TYPE who=DUSKNOIR id=SKY_LIVES_DUSKNOIR   # the text names it
+    SELECT_MAP SKY_BEACH_DAY_CH12
+    # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=252 y=112   # EoS camera_SetMyself<performer 0>
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    WAIT 30
+    PORTRAIT place=MIDLEFT_TOP who=DUSKNOIR emotion=NORMAL
+    MSG_NPC who=DUSKNOIR text=" I'm sincerely sorry I couldn't\nhelp you with that..."
+    MSG_NPC who=DUSKNOIR text=" However..."
+    MSG_NPC who=DUSKNOIR text=" I do know about the ability that\n{NAME_0} possesses."
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    PORTRAIT place=MIDRIGHT_TOP_FLIP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" Oh, really?! What is it?!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=DUSKNOIR text=" The ability to see the future or\nthe past by touching something..."
+    MSG_NPC who=DUSKNOIR text=" That ability is known as the\nDimensional Scream."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=KEEP who=PARTNER emotion=WORRIED
+    MSG_NPC who=PARTNER text=" Dimensional...{WAIT_PRESS} Scream?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=DUSKNOIR text=" Indeed."
+    MSG_NPC who=DUSKNOIR text=" How such an ability is learned,\nthat is unknown."
+    MSG_NPC who=DUSKNOIR text=" But sounds and images slice\nacross the boundaries of time, breaching\nobjects and reaching into Pokémon..."
+    MSG_NPC who=DUSKNOIR text=" To manifest as visions..."
+    MSG_NPC who=DUSKNOIR text=" And that is all I know about the\nextraordinary ability."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" So {NAME_0} has an ability\nas special as the Dimensional Scream..."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=PLAYER emotion=NORMAL
+    MSG_QUIET who=PLAYER text="(..................)"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 68 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE 69   # <- DUSKNOIR done
+    ALERT_CUE 68   # -> DUSKNOIR
+    MSG_NPC who=DUSKNOIR text=" Well, perhaps this is why we\nbecame friends."
+    MSG_NPC who=DUSKNOIR text=" To help unravel the secret of\n{NAME_0}'s transformation into a Pokémon!"
+    MSG_NPC who=DUSKNOIR text=" I offer you my full cooperation!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 65   # <- PARTNER done
+    MSG_NPC who=PARTNER text=" Oh! You will?!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=DUSKNOIR text=" Yes. To be perfectly candid..."
+    MSG_NPC who=DUSKNOIR text=" I can't stand knowing that\nthere's something I don't know!"
+    MSG_NPC who=DUSKNOIR text=" Quite honestly, that is the full\ntruth of it!"
+    # eos: message_KeyWait(); (the line above waits for a button)
+    AWAIT_CUE_COND 68 0   # -> DUSKNOIR (waits until it is ready)
+    MSG_NPC who=DUSKNOIR text=" Ha-ha-ha! Hoo-hoo-ha!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 68 0   # -> DUSKNOIR (waits until it is ready)
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    WAIT 15
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=HAPPY
+    MSG_NPC who=PARTNER text=" It's reassuring to know that we\nhave your help, Dusknoir, sir!"
+    MSG_NPC who=PARTNER text=" Isn't this great, {NAME_0}?"
+    TEXTBOX_CLEAR
+    # eos: SetEffect<performer 3>(EFFECT_LAPRAS_WATER_SHADOW, 3); (no GBA counterpart)
+    # eos: MovePositionOffset<performer 3>(6, -400, 0); (no GBA counterpart)
+    WAIT 30
+    # eos: SetEffect<performer 4>(EFFECT_LAPRAS_WATER_SHADOW, 3); (no GBA counterpart)
+    # eos: MovePositionOffset<performer 4>(6, -400, 0); (no GBA counterpart)
+    WAIT 30
+    ALERT_CUE 64   # -> PARTNER
+    WAIT 5
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 65   # <- PARTNER done
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> DUSKNOIR (waits until it is ready)
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE_COND 68 0   # -> DUSKNOIR (waits until it is ready)
+    AWAIT_CUE 65   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Hey! Look at all the Pelipper!"
+    TEXTBOX_CLEAR
+    FADE_OUT wait=TRUE frames=30
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    RET
+end
+
+script g19_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=3997
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE 66
+    EMOTION_EFFECT NOTICE
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE 66
+    # eos: SetAnimation<actor ACTOR_PLAYER>(73); (no such Red animation id) (no GBA counterpart)
+    HALT
+end
+
+script g19_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=4015
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_SURPRISE_FUNC   # EoS CORO_JUMP_SURPRISE_FUNC_SERIES
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_ANGRY_FUNC   # EoS CORO_JUMP_ANGRY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    EMOTION_EFFECT NOTICE
+    AWAIT_CUE 64
+    WAIT_EFFECT
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    # eos: SetAnimation<actor ACTOR_ATTENDANT1>(73); (no such Red animation id) (no GBA counterpart)
+    # eos: WaitAnimation (the animation above is not on the GBA)
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    HALT
+end
+
+script g19_s0_dusknoir   # EoS actor NPC_YONOWAARU, layer 0
+    DEBUGINFO line=4046
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=DUSKNOIR id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    SELECT_ANIMATION TWITCH
+    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    SELECT_ANIMATION 2
+    AWAIT_CUE 68
+    EMOTION_EFFECT SMILE
+    AWAIT_CUE 68
+    EMOTION_EFFECT NONE
+    AWAIT_CUE 68
+    EMOTION_EFFECT NOTICE
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE 68
+    SELECT_ANIMATION 23
+    HALT
+end
+
+script g19_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
+    DEBUGINFO line=4070
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+
+
+
+
+
+
+
+
+actors g19_s0_lives
+    actor kind=0 facing=NORTHWEST x=49 y=25 script=g19_s0_player   # EoS PLAYER
+    actor kind=34 facing=WEST x=49 y=21.5 script=g19_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_DUSKNOIR facing=EAST x=43 y=22 script=g19_s0_dusknoir   # EoS NPC_YONOWAARU
+    actor kind=SKY_LIVES_BIDOOF facing=WEST x=67 y=23.5 script=g19_s0_bidoof   # EoS NPC_BIPPA
+end
+
+objects g19_s1_objs
+end
+
+stations
+    g0_s0_station
+    g1_s0_station
+    g2_s0_station
+    g3_s0_station
+    g4_s0_station
+    g5_s0_station
+    g6_s0_station
+    g7_s0_station
+    g8_s0_station
+    g9_s0_station
+    g10_s0_station
+    g11_s0_station
+    g12_s0_station
+    g13_s0_station
+    g14_s0_station
+    g15_s0_station
+    g16_s0_station
+    g17_s0_station
+    g18_s0_station
+    g19_s0_station
+end
+
+sectors g0
+    sector station=0
+end
+
+sectors g1
+    sector actors=g1_s0_lives station=1
+end
+
+sectors g2
+    sector actors=g2_s0_lives station=2
+    sector actors=g2_s1_lives
+    sector actors=g2_s2_lives
+    sector objects=g2_s3_objs
+end
+
+sectors g3
+    sector actors=g3_s0_lives station=3
+end
+
+sectors g4
+    sector actors=g4_s0_lives station=4
+end
+
+sectors g5
+    sector actors=g5_s0_lives station=5
+end
+
+sectors g6
+    sector actors=g6_s0_lives station=6
+end
+
+sectors g7
+    sector station=7
+end
+
+sectors g8
+    sector station=8
+end
+
+sectors g9
+    sector actors=g9_s0_lives station=9
+    sector actors=g9_s1_lives
+end
+
+sectors g10
+    sector actors=g10_s0_lives station=10
+end
+
+sectors g11
+    sector actors=g11_s0_lives objects=g11_s0_objs station=11
+    sector actors=g11_s1_lives
+end
+
+sectors g12
+    sector actors=g12_s0_lives station=12
+end
+
+sectors g13
+    sector actors=g13_s0_lives station=13
+    sector actors=g13_s1_lives
+    sector actors=g13_s2_lives
+    sector objects=g13_s3_objs
+    sector objects=g13_s4_objs
+end
+
+sectors g14
+    sector actors=g14_s0_lives station=14
+end
+
+sectors g15
+    sector actors=g15_s0_lives station=15
+    sector objects=g15_s1_objs
+end
+
+sectors g16
+    sector actors=g16_s0_lives station=16
+end
+
+sectors g17
+    sector actors=g17_s0_lives station=17
+end
+
+sectors g18
+    sector actors=g18_s0_lives station=18
+end
+
+sectors g19
+    sector actors=g19_s0_lives station=19
+    sector objects=g19_s1_objs
+end
+
+groups
+    g0
+    g1
+    g2
+    g3
+    g4
+    g5
+    g6
+    g7
+    g8
+    g9
+    g10
+    g11
+    g12
+    g13
+    g14
+    g15
+    g16
+    g17
+    g18
+    g19
+end

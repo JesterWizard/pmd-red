@@ -1573,7 +1573,16 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_SECOND[] = { /* 0x8123a1
     CJUMP_SCENARIO_0(SCENARIO_MAIN),
     COND(JUDGE_EQ, 11, /* to label */ 0),
     COND(JUDGE_EQ, 12, /* to label */ 3),
+    COND(JUDGE_EQ, 13, /* to label */ 5),
     EXECUTE_MAP_VAR(GROUND_ENTER),
+  LABEL(5),
+    /* chapter 12 (sky_ch12_events.h): after m12a1001's save Continue goes on
+     * with Treasure Town and the beach; any other (13, x) is a map of the free
+     * roam ((13, 0)'s morning is set before: chapter 11's day end) */
+    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH12_FLAG_SAVED, /* to label */ 6),
+    EXECUTE_MAP_VAR(GROUND_ENTER),
+  LABEL(6),
+    JUMP_SCRIPT(SKY_CH12_AFTER_SAVE_EVENT),
   LABEL(3),
     /* chapter 11 (sky_ch11_events.h): (12, 0), after m10a1213, is EoS's
      * EVENT_M11_01; any other (12, x) is a map of the free roam */
@@ -2048,6 +2057,7 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L002[] = { /* 0x8125270
 #include "sky/sky_ch9_events.h"
 #include "sky/sky_ch10_events.h"
 #include "sky/sky_ch11_events.h"
+#include "sky/sky_ch12_events.h"
 
 static const struct ScriptCommand s_script_EVENT_M01E01A_L003[] = {
     DEBUGINFO_O(1881),
@@ -6037,12 +6047,24 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E10A_L002] =           { EVENT_M01E10A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E10A_L002"),           s_script_EVENT_M01E10A_L002           },
 #endif
 #line 5523
+#ifdef SKY_STORY
+    /* Explorers of Sky chapter 12 (include/sky_story.h, src/data/ground/sky/sky_ch12_events.h) */
+    [EVENT_M01E10A_L003] =           { EVENT_M01E10A_L003,          SCRIPT_TYPE_10, _("EVENT_M01E10A_L003"),            s_script_SKY_AMP_PLAINS_ENTER      },
+    [EVENT_M01E10A_L004] =           { EVENT_M01E10A_L004,          SCRIPT_TYPE_10, _("EVENT_M01E10A_L004"),            s_script_SKY_FAR_AMP_WAY_ON        },
+    [EVENT_M01E10A_L005] =           { EVENT_M01E10A_L005,          SCRIPT_TYPE_10, _("EVENT_M01E10A_L005"),            s_script_SKY_CH12_TOWN             },
+    [EVENT_M01E10A_L006] =           { EVENT_M01E10A_L006,          SCRIPT_TYPE_10, _("EVENT_M01E10A_L006"),            s_script_SKY_CH12_GETOUT           },
+    [EVENT_M01E10A_L007] =           { EVENT_M01E10A_L007,          SCRIPT_TYPE_10, _("EVENT_M01E10A_L007"),            s_script_SKY_CH12_AFTER_SAVE       },
+    [EVENT_M01E10A_L008] =           { EVENT_M01E10A_L008,          SCRIPT_TYPE_10, _("EVENT_M01E10A_L008"),            s_script_SKY_CH12_START            },
+#else
+#line 5523
     [EVENT_M01E10A_L003] =           { EVENT_M01E10A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E10A_L003"),           s_script_EVENT_M01E10A_L003           },
     [EVENT_M01E10A_L004] =           { EVENT_M01E10A_L004,           SCRIPT_TYPE_10, _("EVENT_M01E10A_L004"),           s_script_EVENT_M01E10A_L004           },
     [EVENT_M01E10A_L005] =           { EVENT_M01E10A_L005,           SCRIPT_TYPE_10, _("EVENT_M01E10A_L005"),           s_script_EVENT_M01E10A_L005           },
     [EVENT_M01E10A_L006] =           { EVENT_M01E10A_L006,           SCRIPT_TYPE_10, _("EVENT_M01E10A_L006"),           s_script_EVENT_M01E10A_L006           },
     [EVENT_M01E10A_L007] =           { EVENT_M01E10A_L007,           SCRIPT_TYPE_10, _("EVENT_M01E10A_L007"),           s_script_EVENT_M01E10A_L007           },
     [EVENT_M01E10A_L008] =           { EVENT_M01E10A_L008,           SCRIPT_TYPE_10, _("EVENT_M01E10A_L008"),           s_script_EVENT_M01E10A_L008           },
+#endif
+#line 5529
     [EVENT_M01END_L001] =            { EVENT_M01END_L001,            SCRIPT_TYPE_10, _("EVENT_M01END_L001"),            s_script_EVENT_M01END_L001            },
     [EVENT_M01END_L002] =            { EVENT_M01END_L002,            SCRIPT_TYPE_10, _("EVENT_M01END_L002"),            s_script_EVENT_M01END_L002            },
     [EVENT_M02E01A_L001] =           { EVENT_M02E01A_L001,           SCRIPT_TYPE_10, _("EVENT_M02E01A_L001"),           s_script_EVENT_M02E01A_L001           },

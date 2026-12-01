@@ -932,6 +932,9 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_FOGBOUND_LAKE_GEYSERS] = &gGroundScript_gs189,
     [MAP_SKY_FOGBOUND_LAKE_TIME_GEAR] = &gGroundScript_gs189,
     [MAP_SKY_GUILD_ENTRANCE_NIGHT] = &gGroundScript_gs190,
+    [MAP_SKY_AMP_PLAINS] = &gGroundScript_gs191,
+    [MAP_SKY_FAR_AMP_PLAINS] = &gGroundScript_gs191,
+    [MAP_SKY_AMP_CLEARING] = &gGroundScript_gs191,
     [MAP_SKY_GUILD_B2F_CH8] = &gGroundScript_gs187,
     [MAP_SKY_GUILD_MESS_HALL_CH8] = &gGroundScript_gs187,
     [MAP_SKY_GUILD_CREW_ROOM_CH8] = &gGroundScript_gs187,
@@ -957,5 +960,12 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_STEAM_CAVE_PEAK_CH11] = &gGroundScript_gs190,
     [MAP_SKY_FOGBOUND_LAKE_CH11] = &gGroundScript_gs190,
     [MAP_SKY_GROVYLE_CLOSEUP_CH11] = &gGroundScript_gs190,
+    /* chapter 12: one station file, gs191 (Red's Great Canyon entrance slot), and the rest stop's free roam (gs181) */
+    [MAP_SKY_GUILD_B2F_CH12] = &gGroundScript_gs191,
+    [MAP_SKY_GUILD_B1F_CH12] = &gGroundScript_gs191,
+    [MAP_SKY_GUILD_ENTRANCE_DAY_CH12] = &gGroundScript_gs191,
+    [MAP_SKY_TREASURE_TOWN_WEST_CH12] = &gGroundScript_gs191,
+    [MAP_SKY_BEACH_DAY_CH12] = &gGroundScript_gs191,
+    [MAP_SKY_FAR_AMP_PLAINS_CH3] = &gGroundScript_gs181,
 #endif
 };

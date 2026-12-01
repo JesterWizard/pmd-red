@@ -293,10 +293,10 @@ song sky_se_1b15,  5,  5    @ 588: SE_NUM_EVENT_MAIN10_HOUKOU_02
 song sky_se_1b16,  5,  5    @ 589: SE_NUM_EVENT_MAIN10_HOUKOU_03
 song sky_se_1b17,  5,  5    @ 590: SE_NUM_EVENT_MAIN10_ASHIOTO_03
 song sky_se_1411,  5,  5    @ 591: SE_NUM_EVENT_MOTION_CLAP_01_L
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
+song sky_se_1b0d,  5,  5    @ 592: SE_NUM_EVENT_MAIN12_EFFECT_01
+song sky_se_1b0e,  5,  5    @ 593: SE_NUM_EVENT_MAIN12_DENGEKI_01
+song sky_se_1b0f,  5,  5    @ 594: SE_NUM_EVENT_MAIN12_DENGEKI_02
+song sky_se_1c0c,  5,  5    @ 595: SE_NUM_EVENT_MAIN15_BLOCK
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0
