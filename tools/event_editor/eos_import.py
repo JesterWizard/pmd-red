@@ -127,6 +127,11 @@ ACTORS = {
     "NPC_ERUREIDO": ("GALLADE", "SKY_LIVES_GALLADE"),
     "NPC_DARK_PUKURIN": ("WIGGLYTUFF", "SKY_LIVES_WIGGLYTUFF_ANGRY"),
     "NPC_SUKATANKU": ("SKUNTANK", "SKY_LIVES_SKUNTANK"),
+    "NPC_BARIYAADO": ("MR_MIME", "SKY_LIVES_MR_MIME"),
+    "NPC_OKUTAN": ("OCTILLERY", "SKY_LIVES_OCTILLERY"),
+    "NPC_PACHIRISU": ("PACHIRISU", "SKY_LIVES_PACHIRISU"),
+    "NPC_HERAKUROSU": ("HERACROSS", "SKY_LIVES_HERACROSS"),
+    "NPC_JIGUZAGUMA": ("ZIGZAGOON", "SKY_LIVES_ZIGZAGOON"),
 }
 
 # EoS object (SSA object name) -> object kind
@@ -203,10 +208,18 @@ LEVELS_CH5 = {"G01P04A": "SKY_GUILD_B2F_CH5", "G01P07A": "SKY_GUILD_CREW_ROOM_CH
 # (m05a0202: the mark's centre, the dot; m05a0604 for the Hot Spring)
 WORLD_MAP_MARKS = {184: (211, 179),   # Treasure Town
                    7: (251, 155),     # the waterfall (Waterfall Cave)
-                   192: (291, 179)}   # the Hot Spring
+                   192: (291, 179),   # the Hot Spring
+                   # chapter 8's (EoS arm9 MAP_MARKER_PLACEMENTS, level 268, less 1 as mark 7's
+                   # (252, 156) measured (251, 155)): the expedition's way
+                   9: (291, 203),     # Craggy Coast
+                   11: (347, 187),    # Mt. Horn
+                   13: (387, 203),    # 13 and 15: the way on past Mt. Horn
+                   15: (411, 227)}
 LEVELS.update({"S01P01A": "SKY_WORLD_MAP", "S02P01A": "SKY_THAT_SHAPE"})
 # chapter cards a chapter's own station plays (c00a0201's back_SetBanner2 by scenario)
-CARDS = {3: "The Scream", 4: "The Gatekeepers", 5: "The First Official Exploration", 6: "Team Skull"}
+CARDS = {3: "The Scream", 4: "The Gatekeepers", 5: "The First Official Exploration", 6: "Team Skull",
+         # EoS's M08 (our chapter 8) shows EoS's chapter 7 card: SKY_CHAPTER_CARD takes the card's own number
+         8: "The Guild's Big Expedition"}
 # chapter 6 (SkyChapter6.md): its scenes are on gs185 (Red's Sinister Woods end slot),
 # the guild's maps (and chapter 1's Beach Cave pit, the sentry cross-section) under map
 # ids of their own
@@ -216,6 +229,13 @@ LEVELS_CH6 = {"G01P03A": "SKY_GUILD_B1F_CH6", "G01P04A": "SKY_GUILD_B2F_CH6",
 # chapter 7 (SkyChapter7.md): its scenes are on gs186 (Red's Silent Chasm entrance slot),
 # Apple Woods' maps and the guild's under map ids of their own
 LEVELS.update({"D05P11A": "SKY_APPLE_WOODS", "D05P31A": "SKY_APPLE_WOODS_DEPTHS"})
+# chapter 8 (SkyChapter8.md): its scenes are on gs187 (Red's Silent Chasm end slot), the
+# expedition's ways in and earlier maps under map ids of their own
+LEVELS.update({"D06P11A": "SKY_CRAGGY_COAST", "D07P11A": "SKY_MT_HORN"})
+LEVELS_CH8 = {"G01P04A": "SKY_GUILD_B2F_CH8", "G01P06B": "SKY_GUILD_MESS_HALL_CH8",
+              "G01P07A": "SKY_GUILD_CREW_ROOM_CH8", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH8",
+              "S01P01A": "SKY_WORLD_MAP_CH8", "V03P07A": "SKY_TIME_GEAR_LAKE_CH8",
+              "V03P12A": "SKY_GROVYLE_CLOSEUP_CH8"}
 LEVELS_CH7 = {"G01P03A": "SKY_GUILD_B1F_CH7", "G01P04A": "SKY_GUILD_B2F_CH7",
               "G01P07A": "SKY_GUILD_CREW_ROOM_CH7", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH7",
               "G01P06B": "SKY_GUILD_MESS_HALL_CH7", "G01P05C": "SKY_GUILD_WIGGLYTUFF_NIGHT_CH7"}
@@ -256,14 +276,20 @@ MUSIC_SUBST = {}
 DUNGEONS = {1: "TINY_WOODS", 3: "THUNDERWAVE_CAVE", -1: "THUNDERWAVE_CAVE"}
 DUNGEON_OPEN = {3: "RESCUE_DUNGEON_THUNDERWAVE_CAVE",
                 6: "RESCUE_DUNGEON_SINISTER_WOODS",   # chapter 5: Waterfall Cave (Red's Sinister Woods)
-                7: "RESCUE_DUNGEON_SILENT_CHASM"}     # chapter 7: Apple Woods (Red's Silent Chasm)
+                7: "RESCUE_DUNGEON_SILENT_CHASM",     # chapter 7: Apple Woods (Red's Silent Chasm)
+                # chapter 8: Craggy Coast, Side Path, Mt. Horn, Rock Path
+                8: "RESCUE_DUNGEON_MT_THUNDER", 9: "RESCUE_DUNGEON_MT_THUNDER",
+                10: "RESCUE_DUNGEON_GREAT_CANYON", 11: "RESCUE_DUNGEON_LAPIS_CAVE"}
 # chapter 3: the event scripts (sky_ch3_events.h) enter Mt. Bristle (Red's Mt. Steel run)
 # and its peak (SCRIPT_DUNGEON_3), SkyChapter3.md "Mt. Bristle": the scene ends there
 DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3",
                 # chapter 5: Waterfall Cave (Red's Sinister Woods slot), SkyChapter5.md
                 6: "SINISTER_WOODS",
                 # chapter 7: Apple Woods (Red's Silent Chasm slot), SkyChapter7.md
-                7: "SILENT_CHASM"}
+                7: "SILENT_CHASM",
+                # chapter 8 (SkyChapter8.md): Craggy Coast, Side Path, Mt. Horn, Rock Path on
+                # Red's Mt. Thunder, Mt. Thunder Peak, Great Canyon, Lapis Cave
+                8: "MT_THUNDER", 9: "MT_THUNDER_PEAK", 10: "GREAT_CANYON", 11: "LAPIS_CAVE"}
 # EoS's guild boards -> Red's job board (Pelipper's, re-skinned), each straight
 # to its own list (B closes it, as EoS's): the usual jobs on the Job Bulletin
 # Board, the outlaws on the Outlaw Notice Board (src/textbox.c, src/pelipper_board.c)
@@ -273,7 +299,9 @@ BOARD_MENUS = {"MENU_JOB_BOARD": "SPECIAL_TEXT_JOB_BOARD",
 SHOP_MENUS = {"MENU_KECLEON_SHOP": "SPECIAL_TEXT_GREEN_KECLEON_SHOP",
               "MENU_KECLEON_WARES": "SPECIAL_TEXT_PURPLE_KECLEON_SHOP",
               "MENU_DUSKULL_BANK": "SPECIAL_TEXT_BANK",
-              "MENU_KANGASKHAN_STORAGE": "SPECIAL_TEXT_STORAGE_WITH_DIALOG"}
+              "MENU_KANGASKHAN_STORAGE": "SPECIAL_TEXT_STORAGE_WITH_DIALOG",
+              # chapter 8's camps (D06P11A / D07P11A enter05: "Check Storage"): Red's storage list
+              "MENU_STORAGE": "SPECIAL_TEXT_STORAGE"}
 # EoS's story coroutines a free-roam script starts -> the event scripts that play them
 # (src/data/ground/sky/sky_ch3_events.h, names in include/sky_story.h)
 CH3_EVENTS = {"CORO_EVENT_M03_01B": "SKY_CH3_TOWN_EVENT", "CORO_EVENT_M03_02": "SKY_CH3_DETOUR_EVENT",
@@ -680,7 +708,8 @@ class Translator:
         self.chapter5 = self.chapter_n == 5
         self.chapter6 = self.chapter_n == 6
         self.chapter7 = self.chapter_n == 7
-        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7)
+        self.chapter8 = self.chapter_n == 8
+        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7, 8)
         self.chapter2 = self.name.startswith(("m02", "c00")) and not self.chapter3
         self.main_cg = None        # [CG, frames, rows, index]: a main-screen level shown as a CG
         self.banner = False        # back_SetBanner2's fade in / wait / fade out follow
@@ -834,6 +863,9 @@ class Translator:
         if self.chapter7 and lv in LEVELS_CH7:
             self.use("map", "MAP_" + LEVELS_CH7[lv])
             return LEVELS_CH7[lv]
+        if self.chapter8 and lv in LEVELS_CH8:
+            self.use("map", "MAP_" + LEVELS_CH8[lv])
+            return LEVELS_CH8[lv]
         if self.chapter3 and lv in LEVELS_CH3:
             self.use("map", "MAP_" + LEVELS_CH3[lv])
             return LEVELS_CH3[lv]
@@ -1234,7 +1266,7 @@ class Translator:
         q = None
         for j in range(len(rows) - 1, -1, -1):
             r = rows[j]
-            if isinstance(r, str) and r.startswith(("MSG_NPC ", "MSG_QUIET ")):
+            if isinstance(r, str) and r.startswith(("MSG_NPC ", "MSG_QUIET ", "MSG_INSTANT ")):
                 q = j
                 break
             if isinstance(r, str) and (r.startswith("#") or r.startswith("PORTRAIT")):
@@ -1246,7 +1278,10 @@ class Translator:
             who, text = "-1", ""
         else:
             m = re.match(r'MSG_\w+ who=(\S+) text="(.*)"', rows[q])
-            who, text = m.group(1), m.group(2)
+            if m:
+                who, text = m.group(1), m.group(2)
+            else:   # a narrated question (message_Mail: MSG_INSTANT), no speaker
+                who, text = "-1", re.match(r'MSG_INSTANT text="(.*?)"(\s*#.*)?$', rows[q]).group(1)
             del rows[q]
         if me is None:
             self.freeze()
@@ -2280,6 +2315,7 @@ class Translator:
                      else "SKY_WATERFALL" if self.chapter5
                      else "SKY_GUILD_B2F_CH6" if self.chapter6
                      else "SKY_GUILD_B2F_CH7" if self.chapter7
+                     else "SKY_GUILD_B2F_CH8" if self.chapter8
                      else "SKY_MT_BRISTLE_PEAK" if self.chapter3
                      else "SKY_STORM_SEA")   # a map of the scene's station
             rows += [f"SELECT_MAP {black}   # EoS LEVEL_S04P01A: a black screen", "SKY_SHOW_MAP FALSE"]
@@ -2333,9 +2369,11 @@ class Translator:
             rows.append(f"SELECT_MAP {self.map_of(self.level)}   # the chapter card, before the scene's pictures")
             self.banner = True
             return
-        if self.chapter3 and title == CARDS.get(self.chapter_n):
-            # chapter 3's / 4's card (src/chapter_titles.c): SKY_CHAPTER_CARD queues it, the next map load shows it
-            rows.append(f"SKY_CHAPTER_CARD {self.chapter_n}   # EoS chapter card \"{title}\" ({s.src.split('{')[0].strip()})")
+        if self.chapter3 and " ".join(title.split()) == CARDS.get(self.chapter_n):
+            # chapter 3's / 4's card (src/chapter_titles.c): SKY_CHAPTER_CARD queues it, the next map load shows it;
+            # the card's number is EoS's own (back_SetBanner2's fifth argument)
+            num = ival(a[4]) if len(a) > 5 and ival(a[4]) else self.chapter_n
+            rows.append(f"SKY_CHAPTER_CARD {num}   # EoS chapter card \"{title}\" ({s.src.split('{')[0].strip()})")
             rows.append(f"SELECT_MAP {self.map_of(self.level)}   # the chapter card shows at this map load")
             self.banner = True
             return
@@ -2832,6 +2870,7 @@ class SceneFile:
         # name slots: the hero 0, the partner 1, the others 2..9 so that no two names one
         # group uses share a slot (the GBA has 10: gFormatBuffer_Names, MAX_TEXTBOX_PORTRAITS)
         slot = {"PLAYER": 0, "PARTNER": 1}
+        rebind = set()
         names = sorted({n for u in refs for n in u} | set(self.slots), key=lambda n: (
             -sum(n in u for u in refs), n))
         for n in names:
@@ -2840,8 +2879,26 @@ class SceneFile:
             taken = {slot[m] for u in refs if n in u for m in u if m in slot}
             free = [k for k in range(2, 10) if k not in taken]
             if not free:
-                raise SystemExit(f"{n}: no name slot left (a group names more than 10 actors)")
+                # more than 10 names in one scene (chapter 8's whole guild): the extra names
+                # share slot 9 with its holder, each bound again right before it is used
+                holder = next((m for m in slot if slot[m] == 9 and any(n in u and m in u for u in refs)), None)
+                rebind.add(n)
+                if holder:
+                    rebind.add(holder)
+                slot[n] = 9
+                continue
             slot[n] = free[0]
+        if rebind:
+            fixed = []
+            for ln in out:
+                hit = [m for m in rebind if re.search(rf"\bwho={m}\b|@{m}@", ln)
+                       and re.match(r"\s*(PORTRAIT|MSG_|ASK)", ln.lstrip() and ln)]
+                for m in hit:
+                    kind = next((k for _, (npc, k) in ACTORS.items() if npc == m), f"SKY_LIVES_{m}")
+                    ind = re.match(r"\s*", ln).group(0)
+                    fixed.append(f"{ind}UPDATE_NAME kind=ACTOR_TYPE who={m} id={kind}   # slot 9 is shared (more than 10 names)")
+                fixed.append(ln)
+            out = fixed
         out[defines_at:defines_at] = ["```c"] + [f"#define NPC_{n} {k}" for n, k in sorted(
             slot.items(), key=lambda x: (x[1], x[0]))] + ["```"]
         out = [re.sub(r"@([A-Z]\w*)@", lambda m: str(slot.get(m.group(1), 0)), ln) for ln in out]
@@ -3291,6 +3348,43 @@ def chapter7_station(rom, out: Path) -> int:
     return 0
 
 
+# Chapter 8 (EoS's M08: the expedition sets out) in play order (SkyChapter8.md).
+CHAPTER8_FIRST_GROUP = 1
+CHAPTER8_STATION = [
+    # EVENT_M08_01_02 at (9, 0): dinner, the night, Grovyle and the second Time Gear
+    ("G01P06B", "m08a0101", 0), ("G01P07C", "m08a0102", 0), ("V03P07A", "m08a0202", 0), ("V03P12A", "m08a0203", 0),
+    # EVENT_M08_03: the members announced ((9, 1)); EVENT_M08_04: Chatot, "ready?"
+    ("G01P04A", "m08a0301", 0), ("G01P04A", "m08a0401", 0),
+    # EVENT_M08_05_06: the departure, the world map, the save; Craggy Coast (the card), the way in
+    ("G01P04A", "m08a0501", 0), ("S01P01A", "m08a0502", 0), ("G01P04A", "m08a0503", 0),
+    ("D06P11A", "m08a0601", 0), ("S01P01A", "m08a0602", 0), ("D06P11A", "m08a0603", 0),
+    # EVENT_M08_07 / _08 / _09: Side Path the first time, a faint, the way in again
+    ("D06P11A", "m08a0701", 0), ("D06P11A", "m08a0801", 0), ("D06P11A", "m08a0901", 0),
+    # EVENT_M08_10 / _11 / _12 / _13: Mt. Horn's way in, Rock Path the first time, a faint, again
+    ("D07P11A", "m08a1001", 0), ("S01P01A", "m08a1002", 0), ("D07P11A", "m08a1003", 0),
+    ("D07P11A", "m08a1101", 0), ("D07P11A", "m08b1201", 0), ("D07P11A", "m08b1301", 0),
+]
+
+
+def chapter8_station(rom, out: Path) -> int:
+    """All of chapter 8 as one draft of gs187's scene file (groups CHAPTER8_FIRST_GROUP.., in play order)."""
+    if rom is None:
+        raise SystemExit("--chapter8-station needs the EoS ROM")
+    sf = SceneFile("D05P02", rom, prefix="s_gs187_", debug_file="src/data/ground/sky/ground_data_d05p02_station.h",
+                   first_group=CHAPTER8_FIRST_GROUP, chapter=8)
+    load_items(rom, sf)
+    for level, name, sector in CHAPTER8_STATION:
+        sf.add(*rom.load(f"SCRIPT/{level}/{name}"), sector=sector)
+    out.write_text(sf.text(["Explorers of Sky chapter 8 (EoS's M08 scripts) on its station gs187 (SkyChapter8.md),",
+                            "in play order. Draft: translated by tools/event_editor/eos_import.py --chapter8-station;",
+                            "group 0 is a placeholder. Hand-tune it; `TODO eos` marks what was not translated."]))
+    st = sf.stats()
+    print(f"{out}: {len(sf.groups)} groups, {st['translated']} commands translated, {st['todo']} TODO")
+    for n in sf.notes:
+        print(f"note: {n}", file=sys.stderr)
+    return 0
+
+
 def chapter6_station(rom, out: Path) -> int:
     """All of chapter 6 as one draft of gs185's scene file (groups CHAPTER6_FIRST_GROUP.., in play order)."""
     if rom is None:
@@ -3394,6 +3488,8 @@ def main(argv=None) -> int:
                     help="all of chapter 5 in play order as one draft of gs184's scene file (CHAPTER5_STATION)")
     ap.add_argument("--chapter6-station", metavar="FILE",
                     help="all of chapter 6 in play order as one draft of gs185's scene file (CHAPTER6_STATION)")
+    ap.add_argument("--chapter8-station", metavar="FILE",
+                    help="all of chapter 8 in play order as one draft of gs187's scene file (CHAPTER8_STATION)")
     ap.add_argument("--chapter7-station", metavar="FILE",
                     help="all of chapter 7 in play order as one draft of gs186's scene file (CHAPTER7_STATION)")
     args = ap.parse_args(argv)
@@ -3406,6 +3502,8 @@ def main(argv=None) -> int:
         return chapter6_station(rom, Path(args.chapter6_station))
     if args.chapter7_station:
         return chapter7_station(rom, Path(args.chapter7_station))
+    if args.chapter8_station:
+        return chapter8_station(rom, Path(args.chapter8_station))
     if args.chapter3_station:
         return chapter3_station(rom, Path(args.chapter3_station))
     if args.chapter2:

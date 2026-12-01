@@ -49,6 +49,7 @@ WATERFALL_LEVEL = 15
 APPLE_WOODS_LEVEL = 18   # EoS's Apple Woods is harder than Waterfall Cave (12 floors)
 # Chapter 2's run: the level-1 debug team faints in Drenched Bluff on this seed's floor.
 CH2_SEED = 7
+ROCK_PATH_SEED = 11   # seed 7's Rock Path B5F stops the stairs walker
 
 # Test ROMs: make variables, the input driver and how many frames to play.
 # "sky" (the plain build) is built last so pmd_red.gba is the normal ROM again.
@@ -103,6 +104,25 @@ ROMS = {
                              f"DEBUG_BOOT_LEVEL={APPLE_WOODS_LEVEL}"], driver=drivers.ch7cleared, frames=90000,
                        what="Apple Woods cleared: EVENT_M07_07_12 (the Perfect Apples, Wigglytuff) to (8, 3)'s "
                             "morning, EVENT_M07_13 to free roam at (8, 4)"),
+    "ch8": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH8_START"], driver=drivers.ch8, frames=60000,
+                what="chapter 8 from its evening (9, 0): the announcement, Grovyle, the morning, Continue, "
+                     "EVENT_M08_03 to B2F (9, 1), Chatot's question, EVENT_M08_05_06 to its save, Continue: "
+                     "the card, Craggy Coast"),
+    "ch8coast": dict(vars=["DEBUG_BOOT_EVENT=SKY_COAST_CAMP_DEBUG_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
+                           f"DEBUG_BOOT_LEVEL={APPLE_WOODS_LEVEL}"], driver=drivers.ch8coast, frames=90000,
+                     what="Craggy Coast's camp at (9, 2): Bidoof, the rock, the way on, Craggy Coast 1F-9F, "
+                          "EVENT_M08_10 to Mt. Horn's camp, its way on into Mt. Horn"),
+    "ch8paths": dict(vars=["DEBUG_BOOT_EVENT=SKY_COAST_CAMP_DEBUG_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
+                           f"DEBUG_BOOT_LEVEL={APPLE_WOODS_LEVEL}"], driver=drivers.ch8paths, frames=40000,
+                     what="Craggy Coast's camp at (9, 2): Side Path 1F-5F, EVENT_M08_07 back to the camp (9, 3)"),
+    "ch8rock": dict(vars=["DEBUG_BOOT_EVENT=SKY_HORN_CAMP_DEBUG_EVENT", f"DEBUG_BOOT_SEED={ROCK_PATH_SEED}",
+                          f"DEBUG_BOOT_LEVEL={APPLE_WOODS_LEVEL}"], driver=drivers.ch8rock, frames=70000,
+                    what="Mt. Horn's camp at (9, 4): Rock Path 1F-5F, EVENT_M08_11 back to the camp (9, 6)"),
+    "ch8horn": dict(vars=["DEBUG_BOOT_EVENT=SKY_HORN_CAMP_DEBUG_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
+                          f"DEBUG_BOOT_LEVEL={APPLE_WOODS_LEVEL}"], driver=drivers.ch8horn, frames=90000,
+                    what="Mt. Horn's camp at (9, 4): the way on, Mt. Horn 1F-14F, (10, 0): the demo's end"),
+    "cafe": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT"], driver=drivers.cafe, frames=12000,
+                 what="the crossroads at (8, 4): down to Spinda's Café, Spinda, back up; the list's Hot Spring"),
     "ch2": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH2_START", f"DEBUG_BOOT_SEED={CH2_SEED}"], driver=drivers.ch2,
                 frames=66000, what="chapter 2 from its card to Drenched Bluff, fainting, the faint path back; Continue from both saves"),
     "ch3": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.ch3, frames=48000,

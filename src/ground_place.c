@@ -42,11 +42,23 @@ static const u8 *const sGroundPlaceNames[] = {
 #else
     [GROUND_PLACE_SILENT_CHASM] =               _("Silent Chasm"),
 #endif
+#ifdef SKY_STORY
+    [GROUND_PLACE_MT_THUNDER] = _("Craggy Coast"),
+#else
     [GROUND_PLACE_MT_THUNDER] =                 _("Mt. Thunder"),
+#endif
     [GROUND_PLACE_MT_THUNDER_MID] =             _("Mt. Thunder Mid"),
+#ifdef SKY_STORY
+    [GROUND_PLACE_GREAT_CANYON] = _("Mt. Horn"),
+#else
     [GROUND_PLACE_GREAT_CANYON] =               _("Great Canyon"),
+#endif
     [GROUND_PLACE_HILL_OF_THE_ANCIENTS] =       _("Hill of the Ancients"),
+#ifdef SKY_STORY
+    [GROUND_PLACE_LAPIS_CAVE] = _("Rock Path"),
+#else
     [GROUND_PLACE_LAPIS_CAVE] =                 _("Lapis Cave"),
+#endif
     [GROUND_PLACE_LAPIS_CAVE_EXIT] =            _("Lapis Cave Exit"),
     [GROUND_PLACE_MT_BLAZE] =                   _("Mt. Blaze"),
     [GROUND_PLACE_MT_BLAZE_MID] =               _("Mt. Blaze Mid"),

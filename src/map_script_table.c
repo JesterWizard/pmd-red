@@ -916,5 +916,21 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH7] = &gGroundScript_gs186,
     [MAP_SKY_GUILD_MESS_HALL_CH7] = &gGroundScript_gs186,
     [MAP_SKY_GUILD_WIGGLYTUFF_NIGHT_CH7] = &gGroundScript_gs186,
+    /* the free roam's café and Hot Spring (gs181) */
+    [MAP_SKY_SPINDA_CAFE] = &gGroundScript_gs181,
+    [MAP_SKY_HOT_SPRING_CH3] = &gGroundScript_gs181,
+    /* chapter 8: one station file, gs187 (Red's Silent Chasm end slot) */
+    [MAP_SKY_CRAGGY_COAST] = &gGroundScript_gs187,
+    [MAP_SKY_MT_HORN] = &gGroundScript_gs187,
+    [MAP_SKY_GUILD_B2F_CH8] = &gGroundScript_gs187,
+    [MAP_SKY_GUILD_MESS_HALL_CH8] = &gGroundScript_gs187,
+    [MAP_SKY_GUILD_CREW_ROOM_CH8] = &gGroundScript_gs187,
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH8] = &gGroundScript_gs187,
+    [MAP_SKY_WORLD_MAP_CH8] = &gGroundScript_gs187,
+    [MAP_SKY_TIME_GEAR_LAKE_CH8] = &gGroundScript_gs187,
+    [MAP_SKY_GROVYLE_CLOSEUP_CH8] = &gGroundScript_gs187,
+    /* the expedition's camps in the free roam (gs181) */
+    [MAP_SKY_CRAGGY_COAST_CH3] = &gGroundScript_gs181,
+    [MAP_SKY_MT_HORN_CH3] = &gGroundScript_gs181,
 #endif
 };

@@ -122,7 +122,12 @@
 #define SKY_LIVES_GALLADE          205 /* NPC_ERUREIDO */
 #define SKY_LIVES_WIGGLYTUFF_ANGRY 206 /* NPC_DARK_PUKURIN */
 #define SKY_LIVES_SKUNTANK         207 /* NPC_SUKATANKU (chapter 6) */
-#define SKY_LIVES_KIND_COUNT 61
+#define SKY_LIVES_MR_MIME         208 /* NPC_BARIYAADO (Spinda's Café) */
+#define SKY_LIVES_OCTILLERY       209 /* NPC_OKUTAN (Spinda's Café) */
+#define SKY_LIVES_PACHIRISU       210 /* NPC_PACHIRISU (Spinda's Café) */
+#define SKY_LIVES_HERACROSS       211 /* NPC_HERAKUROSU (Spinda's Café) */
+#define SKY_LIVES_ZIGZAGOON       212 /* NPC_JIGUZAGUMA (Spinda's Café) */
+#define SKY_LIVES_KIND_COUNT 66
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -151,6 +156,10 @@ bool8 SkyStory_IsWaterfallCave(u8 dungeonId);
 /* Chapter 7: Silent Chasm plays Apple Woods (EoS dungeon 7, twelve floors;
  * documentation/Features/SkyChapter7.md, "The dungeon"). */
 bool8 SkyStory_IsAppleWoods(u8 dungeonId);
+/* Chapter 8: Mt. Thunder plays Craggy Coast, Mt. Thunder Peak Side Path,
+ * Great Canyon Mt. Horn, Lapis Cave Rock Path (EoS dungeons 8-11). */
+bool8 SkyStory_IsChapter8Dungeon(u8 dungeonId);
+bool8 SkyStory_GoesUp(u8 dungeonId);
 /* GetDungeonFloorCount for a dungeon that plays an EoS dungeon (floors + 1),
  * 0 for any other. */
 s32 SkyStory_GetEosFloorCount(u8 dungeonId);
@@ -183,6 +192,14 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 /* Apple Woods draws EoS tileset 5 on Red's tileset id 0x1D (Grass
  * camouflage, Nature Power: Razor Leaf, no water). */
 #define SKY_APPLE_WOODS_TILESET 0x1D
+/* Chapter 8's dungeons (documentation/Features/SkyChapter8.md) draw EoS
+ * tilesets 6-9 on Red ids picked for their game logic: Craggy Coast 0x23
+ * (water terrain), Side Path 0x22, Mt. Horn 0x26, Rock Path 0x28 (Rock
+ * camouflage, Nature Power: Rock Slide, no water). */
+#define SKY_CRAGGY_COAST_TILESET 0x23
+#define SKY_SIDE_PATH_TILESET 0x22
+#define SKY_MT_HORN_TILESET 0x26
+#define SKY_ROCK_PATH_TILESET 0x28
 void SkyStory_LoadDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, u16 (*cel)[9], u8 *cex);
 void SkyStory_LoadGroundDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, void *tiles, void *cel, u8 *cex);
 bool8 SkyStory_IsSkyTilesetFile(const struct OpenedFile *file);
@@ -241,6 +258,10 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_I_SAW_SOMETHING_AGAIN       954 /* EoS BGM_I_SAW_SOMETHING_AGAIN (the Sky Jukebox's) */
 #define MUS_SKY_WATERFALL_CAVE              955 /* EoS BGM_WATERFALL_CAVE (bgm 24; the Sky Jukebox's) */
 #define MUS_SKY_APPLE_WOODS                 960 /* EoS BGM_APPLE_WOODS (dungeon music 5; the Sky Jukebox's) */
+#define MUS_SKY_CRAGGY_COAST                961 /* EoS BGM_CRAGGY_COAST (dungeon music 6; the Sky Jukebox's) */
+#define MUS_SKY_CAVE_AND_SIDE_PATH          962 /* EoS BGM_CAVE_AND_SIDE_PATH (dungeon music 7) */
+#define MUS_SKY_MT_HORN                     963 /* EoS BGM_MT_HORN (dungeon music 8) */
+#define MUS_SKY_SPINDAS_CAFE                958 /* EoS BGM_SPINDAS_CAFE (the Sky Jukebox's): Spinda's Café */
 /* Sky Jukebox range (src/data/sky_jukebox_data.h, SKY_JUKEBOX_FIRST_SONG):
  * chapter 2's songs play the jukebox's conversion. */
 #define MUS_SKY_WIGGLYTUFFS_GUILD           940 /* EoS BGM_WIGGLYTUFFS_GUILD (bgm 7) */
@@ -319,6 +340,8 @@ extern u8 gSkyBossExp;
 #define SE_SKY_APPLES_TUMBLE                569 /* SE_NUM_EVENT_MAIN07_SEKAIICHI_L (0x1A08): the Perfect Apples tumble, loops */
 #define SE_SKY_WIGGLYTUFF_WAIL              570 /* SE_NUM_EVENT_MAIN07_GOUKUU (0x1A09) */
 #define SE_SKY_GAS_COMBO                    571 /* SE_NUM_EVENT_MAIN10_GUS_L (0x1B01): the noxious gas combo, loops */
+/* chapter 8's scene SEs (SkyChapter8.md) */
+#define SE_SKY_CROWD_MURMUR                 572 /* SE_NUM_EVENT_MAIN11_GAYA_01_L (0x1B0B): the guild's crowd murmurs, loops */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
@@ -666,6 +689,35 @@ void GroundMap_SkyBackEffect(s32 effect);
 /* SKY_CH7_RETURN_EVENT: EVENT_M07_07_12 after m07a0701's save (Continue goes
  * on there: SKY_CH7_FLAG_RETURN). */
 #define SKY_CH7_RETURN_EVENT             EVENT_M01E07B_L001
+/* make DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT: the crossroads at (8, 4). */
+#define SKY_FREE_ROAM_DEBUG_EVENT        EVENT_M01E07B_L002
+
+/* Chapter 8 (EoS's M08 scripts, "The Guild's Big Expedition":
+ * documentation/Features/SkyChapter8.md) runs in Red's slots EVENT_M01E07B_L003
+ * and on (not reached in the sky build), src/data/ground/sky/sky_ch8_events.h:
+ *   SKY_CH8_EVENING_EVENT: (9, 0), after chapter 7's last day (EoS
+ *     EVENT_M08_01_02: the announcement at dinner, Grovyle, the morning);
+ *   SKY_CH8_ADDRESS_EVENT: leaving the crew room on a (9, x) morning (EoS
+ *     EVENT_M08_03 at (9, 0));
+ *   SKY_CH8_DEPART_EVENT: Chatot's "Yes" on B2F at (9, 1) (EoS EVENT_M08_05_06
+ *     up to its save), SKY_CH8_SET_OUT_EVENT after the save (Continue goes on
+ *     there: SKY_CH8_FLAG_SET_OUT);
+ *   SKY_COAST_CHOICE_EVENT / SKY_HORN_CHOICE_EVENT: the camps' way on (EoS
+ *     EVENT_M08_09 / EVENT_M08_13);
+ *   SKY_CH8_GETOUT_EVENT: after Craggy Coast, Side Path, Mt. Horn, Rock Path
+ *     (src/code_80A26CC.c: their scriptID3);
+ *   SKY_CH8_START / SKY_COAST_CAMP_DEBUG_EVENT / SKY_HORN_CAMP_DEBUG_EVENT:
+ *     make DEBUG_BOOT_EVENT=... ((9, 0) / the camps at (9, 2) and (9, 4)). */
+#define SKY_CH8_EVENING_EVENT            EVENT_M01E07B_L003
+#define SKY_CH8_ADDRESS_EVENT            EVENT_M01E07B_L004
+#define SKY_CH8_DEPART_EVENT             EVENT_M01E07B_L005
+#define SKY_CH8_SET_OUT_EVENT            EVENT_M01E07B_T001
+#define SKY_COAST_CHOICE_EVENT           EVENT_M01E07B_T002
+#define SKY_HORN_CHOICE_EVENT            EVENT_M01E08A_L001
+#define SKY_CH8_GETOUT_EVENT             EVENT_M01E08A_L002
+#define SKY_CH8_START                    EVENT_M01E08A_L003
+#define SKY_COAST_CAMP_DEBUG_EVENT       EVENT_M01E08A_L004
+#define SKY_HORN_CAMP_DEBUG_EVENT        EVENT_M01E08A_L005
 
 /* src/pelipper_board.c: a day passed; the boards roll new jobs when next opened. */
 void SkyBoards_NewDay(void);
@@ -717,6 +769,12 @@ void SkyBoards_NewDay(void);
  * on with the return to the guild (SKY_CH7_RETURN_EVENT). Chapter 5 uses the
  * same bit at (6, 6) (SKY_CH5_FLAG_NIGHT). */
 #define SKY_CH7_FLAG_RETURN        8
+/* Chapter 8: bit 8 (EoS's) at (9, 1): m08a0503's compulsory save was made;
+ * Continue goes on with the setting out (SKY_CH8_SET_OUT_EVENT). Bit 5 (EoS's):
+ * the team chose Side Path at m08a0603 (read by the scene). Bit 4: Chatot's
+ * "Yes" (gs187 group 6, when played as a scene). */
+#define SKY_CH8_FLAG_SET_OUT       8
+#define SKY_CH8_FLAG_DEPART        4
 bool8 SkyStory_SaveGame(void);
 void SkyStory_DemoToTitle(void);
 void SkyBubbles_DrawCutaway(void);

@@ -7,7 +7,7 @@ sneaks into the storeroom at night, and the Perfect Apples are gone; the team
 is sent to Apple Woods, finds the Perfect Apple tree, and Team Skull takes the
 apples with its noxious gas combo. Wigglytuff's outburst, the crew's kindness
 with their own apples, then days of jobs until EoS's chapter 8 (scenario
-(9, 0)), where the demo now ends.
+(9, 0), "The Guild's Big Expedition": SkyChapter8.md).
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
 --chapter 7` (every M07 scene ported; what is left is listed under "Left
@@ -48,7 +48,8 @@ takes them to (8, 6).
   ones Red has no TM of, and Gen 4 orbs (Foe-Fear). After the run
   GETOUT_M01E04A (the sky version) runs at (8, 1)-(8, 2): cleared ->
   `SKY_APPLE_WOODS_CLEARED_EVENT`, otherwise `SKY_APPLE_WOODS_FAINTED_EVENT`;
-  any other time the day ends.
+  any other time the day ends. Drenched Bluff now goes down (B1F-B6F) as in
+  EoS (its dungeon restrictions: `SkyStory_GoesUp`, src/dungeon_info.c).
 - **Maps**: `MAP_SKY_APPLE_WOODS` (D05P11A) and `MAP_SKY_APPLE_WOODS_DEPTHS`
   (D05P31A), pixel-identical to EoS (`convert_eos_ground_map.py --compare`),
   and the guild's maps under gs186 ids (`MAP_SKY_*_CH7`). Station: gs186
@@ -75,7 +76,7 @@ takes them to (8, 6).
   checked by scenario so chapter 5's night does not take it),
   `SKY_APPLE_WOODS_FAINTED_EVENT`. Chapter 6's (7, 6) day's end now goes to
   (8, 0); EVENT_DIVIDE / Continue at (8, 0) plays the evening unless the
-  morning was saved; (9, x) is the demo's end.
+  morning was saved; (8, 9)'s day's end leads to (9, 0) and chapter 8.
 - **The crossroads**: from (8, 1) Apple Woods heads the list ("!" while it is
   the story's); Waterfall Cave after chapter 5 is a plain run. The list now
   starts these events with EXECUTE_FUNCTION (as the story's triggers): a
@@ -84,19 +85,36 @@ takes them to (8, 6).
 
 ## Free roam
 
-From (8, 0) EoS's um07 sector 6 (`free_roam.py`'s CH7; Team Skull in the mess
-hall by day), spliced into chapter 3's station file:
+EoS's um07 sets by each map's own um0700 (`free_roam.py`'s CH7 and CH7A),
+spliced into chapter 3's station file:
 
 ```bash
 python3 tools/event_editor/ch3/free_roam.py EOS.nds
 python3 tools/event_editor/ch7/free_roam_splice.py
+python3 tools/event_editor/ch7/bluff_talk.py EOS.nds
+python3 tools/event_editor/ch7/cafe_spring.py EOS.nds
+python3 tools/event_editor/ch7/later_days.py EOS.nds
 ```
 
-Dugtrio stands silent at Sharpedo Bluff, as in chapters 5 and 6.
+- (8, 1)-(8, 3), the Perfect Apples missing: um07 sector 10 (the crew and the
+  townsfolk on the apples); (8, 4) on: sector 6 (Team Skull in the mess hall
+  by day); nobody at (8, 0) (the crew room only); Treasure Town's west side
+  has nobody from (8, 4).
+- Sharpedo Bluff (`ch7/bluff_talk.py`): Dugtrio with EoS's own lines from
+  chapter 5 on (um0501, um0601, um0602; um0702 and Diglett, whose father
+  calls him out to the sea, at (8, 1)-(8, 3); um0703 from (8, 4)).
+- Spinda's Café (EoS P01P04A, `MAP_SKY_SPINDA_CAFE`): down the crossroads'
+  stairs from (7, 3) ("The door is still closed" before); Spinda, Wynaut and
+  Wobbuffet, the townsfolk of um06 sectors 35 + 36 / 5, um07 sectors 2, 65,
+  8 by the day, um08 sector 2 at (9, 0)-(9, 1). The Juice Bar and Recycle
+  Shop say they are not in the demo. New actors for it: Mr. Mime, Octillery,
+  Pachirisu, Heracross, Zigzagoon (`SKY_LIVES` 208-212, EoS's sprites and
+  faces).
+- The Hot Spring (EoS P02P01A, `MAP_SKY_HOT_SPRING_CH3`): the crossroads'
+  list from (7, 0); its bathers half under water (chapter 5's
+  `SKY_ACTOR_EFFECT`), um06 sectors 3 / 5, um07 10 / 6 / 8 by the day.
 
-Left out: um07's sector 10 (later days' lines), the Hot Spring's (P02P01A)
-and P01P04A's sets (not in the demo's free roam), Dugtrio's side story.
-
+Left out: EoS's empty um0700 stubs.
 ## Debug boots
 
 - `make DEBUG_BOOT_EVENT=SKY_CH7_START`: (8, 0), dinner with Team Skull.
@@ -111,4 +129,8 @@ and P01P04A's sets (not in the demo's free roam), Dugtrio's side story.
 cleared result); `ch7` plays the evening, the morning and Continue,
 EVENT_M07_03 to the gate, the walk to the crossroads and its list into the
 dungeon; `ch7cleared` walks the dungeon, plays EVENT_M07_07_12 with Continue
-from m07a0701's save, and EVENT_M07_13 to (8, 4).
+from m07a0701's save, and EVENT_M07_13 to (8, 4). `cafe`
+([`checks/chapter7.py`](../../scripts/cloud/sky_regression/checks/chapter7.py),
+`make DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT`: the crossroads at (8, 4))
+goes down to Spinda's Café, talks to Spinda, comes back up and takes the
+list's Hot Spring.

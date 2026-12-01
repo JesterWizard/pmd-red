@@ -2399,11 +2399,13 @@ const u8 *GetDungeonName2(u8 dungeon)
 bool8 IsStairDirectionUp(u8 dungeon)
 {
 #ifdef SKY_STORY
-    /* Beach Cave and Waterfall Cave go down (B1F, B2F, ...). */
-    if (SkyStory_IsBeachCave(dungeon) || SkyStory_IsWaterfallCave(dungeon))
-        return FALSE;
-    /* Apple Woods (Red's Silent Chasm, which goes down) goes up (1F, 2F, ...). */
-    if (SkyStory_IsAppleWoods(dungeon))
+    /* EoS's direction for its dungeons (SkyStory_GoesUp): Beach Cave,
+     * Drenched Bluff, Waterfall Cave, Craggy Coast, Side Path and Rock Path go
+     * down (B1F, B2F, ...); Mt. Bristle, Apple Woods and Mt. Horn up. */
+    if (SkyStory_IsBeachCave(dungeon) || SkyStory_IsWaterfallCave(dungeon) || SkyStory_IsDrenchedBluff(dungeon)
+        || SkyStory_IsChapter8Dungeon(dungeon))
+        return SkyStory_GoesUp(dungeon);
+    if (SkyStory_IsAppleWoods(dungeon) || SkyStory_IsMtBristle(dungeon))
         return TRUE;
 #endif
     return gDungeons[dungeon].stairDirectionUp;

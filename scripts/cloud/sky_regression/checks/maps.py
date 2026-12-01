@@ -98,6 +98,8 @@ RENDER_SHA1 = {
     "MAP_SKY_GUILD_CROSS_SECTION_CH6": "fa12ed679284c94a30b12881be0c13df1ec88cb1",  # MAP_SKY_GUILD_CROSS_SECTION's files, gs185 script
     "MAP_SKY_APPLE_WOODS": "21dfb8aa8dc85c253f4cdd78493cc545bd3ddf9e",  # EoS D05P11A, pixel-identical to EoS (--compare)
     "MAP_SKY_APPLE_WOODS_DEPTHS": "470efc27ec74a48830351dffb21d77f2e89fca02",  # EoS D05P31A, pixel-identical to EoS (--compare)
+    "MAP_SKY_SPINDA_CAFE": "71513e7a87d49938f2621eb2f19148fb9f54696f",  # EoS P01P04A, pixel-identical to EoS (--compare)
+    "MAP_SKY_HOT_SPRING_CH3": "89b4fb58e0b0b148e4407a99c4bafc93aaf3556b",  # MAP_SKY_HOT_SPRING's files, gs181 script
     "MAP_SKY_GUILD_B1F_CH7": "1ad9c2bad3bf2edd2c14d505526de3c3c05f4329",  # MAP_SKY_GUILD_B1F's files, gs186 script
     "MAP_SKY_GUILD_B2F_CH7": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs186 script
     "MAP_SKY_GUILD_CREW_ROOM_CH7": "fc916132cd6ae20d776da4882b1184c4d45155d0",  # MAP_SKY_GUILD_CREW_ROOM's files, gs186 script
@@ -109,6 +111,18 @@ RENDER_SHA1 = {
     "MAP_SKY_GUILD_CREW_ROOM_CH3": "fc916132cd6ae20d776da4882b1184c4d45155d0",  # MAP_SKY_GUILD_CREW_ROOM's files, gs181 script
     "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH3": "76e98d5357a793f5c84c9cc145c16c5ed71f6d12",  # MAP_SKY_GUILD_CREW_ROOM_NIGHT's files, gs181 script
     "MAP_SKY_BEACH_DAY_CH3": "53315bf6d8248b1c1a8f9c384056ce18cc620e84",  # MAP_SKY_BEACH_DAY's files, gs181 script
+    # chapter 8 (documentation/Features/SkyChapter8.md)
+    "MAP_SKY_CRAGGY_COAST": "c6123b94b10778a2964cf12fe5864d1ccea6d5e0",  # EoS D06P11A, pixel-identical to EoS (--compare)
+    "MAP_SKY_MT_HORN": "7e4d28276d509f98204c10cf630acaa2db2c8242",  # EoS D07P11A, pixel-identical to EoS (--compare)
+    "MAP_SKY_GUILD_B2F_CH8": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs187 script
+    "MAP_SKY_GUILD_MESS_HALL_CH8": "bd7711459e728d24f57c4c8f52a7b2d0bba46733",  # MAP_SKY_GUILD_MESS_HALL's files, gs187 script
+    "MAP_SKY_GUILD_CREW_ROOM_CH8": "fc916132cd6ae20d776da4882b1184c4d45155d0",  # MAP_SKY_GUILD_CREW_ROOM's files, gs187 script
+    "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH8": "76e98d5357a793f5c84c9cc145c16c5ed71f6d12",  # MAP_SKY_GUILD_CREW_ROOM_NIGHT's files, gs187 script
+    "MAP_SKY_WORLD_MAP_CH8": "6c4591e801207dd8aad810c6e2534d531ba78044",  # MAP_SKY_WORLD_MAP's files, gs187 script
+    "MAP_SKY_TIME_GEAR_LAKE_CH8": "6bf2f338c22708e2ff1c9ab0d599e98167ceee7c",  # MAP_SKY_TIME_GEAR_LAKE's files, gs187 script
+    "MAP_SKY_GROVYLE_CLOSEUP_CH8": "47d2d5fd95bbe941ffbb3a22b1e26cbedee874bc",  # MAP_SKY_GROVYLE_CLOSEUP's files, gs187 script
+    "MAP_SKY_CRAGGY_COAST_CH3": "c6123b94b10778a2964cf12fe5864d1ccea6d5e0",  # MAP_SKY_CRAGGY_COAST's files, gs181 script (the camp)
+    "MAP_SKY_MT_HORN_CH3": "7e4d28276d509f98204c10cf630acaa2db2c8242",  # MAP_SKY_MT_HORN's files, gs181 script (the camp)
 }
 
 STREAM_MAX_TILES = 4096  # GROUND_STREAM_MAX_SOURCE_TILES (sky build), 12-bit ids

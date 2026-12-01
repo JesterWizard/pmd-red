@@ -188,8 +188,8 @@ and _06_09.
 5. **Free roam** (done): from (6, 0) every map shows EoS's um05 sector 7
    (`free_roam.py`'s CH5 set): Chatot and Loudred on B2F, the B1F crowd,
    Treasure Town's townsfolk, Wigglytuff, each with their um05 lines; Dugtrio
-   stands at Sharpedo Bluff, silent (um0501 speaks only in a later side
-   story). The chapter 3 station file has work the generator no longer makes,
+   at Sharpedo Bluff with his um0501 lines (`tools/event_editor/ch7/bluff_talk.py`).
+   The chapter 3 station file has work the generator no longer makes,
    so the set is spliced in:
 
    ```bash

@@ -1839,6 +1839,30 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Apple Woods"),
     },
+    [MAP_SKY_CRAGGY_COAST] = {
+        /* EoS D06P11A: Craggy Coast, the expedition's way in; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CRAGGY_COAST,
+        .unk6 = -1,
+        .text = _("Craggy Coast"),
+    },
+    [MAP_SKY_MT_HORN] = {
+        /* EoS D07P11A: Mt. Horn, the expedition's way in; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_MT_HORN,
+        .unk6 = -1,
+        .text = _("Mt. Horn"),
+    },
+    [MAP_SKY_SPINDA_CAFE] = {
+        /* EoS P01P04A: Spinda's Café; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SPINDA_CAFE,
+        .unk6 = -1,
+        .text = _("Spinda's Café"),
+    },
     [MAP_SKY_WORLD_MAP] = {
         /* EoS S01P01A: the world map (Chatot's map); unk0 6: dual BG layers */
         .unk0 = 6,
@@ -2345,6 +2369,96 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_WIGGLYTUFF_NIGHT,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_HOT_SPRING_CH3] = {
+        /* MAP_SKY_HOT_SPRING's files; a map id of its own so that SELECT_MAP
+         * selects the free roam's station (gs181) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_HOT_SPRING,
+        .unk6 = -1,
+        .text = _("Hot Spring"),
+    },
+    [MAP_SKY_GUILD_B2F_CH8] = {
+        /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
+         * selects chapter 8's station (gs187) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_MESS_HALL_CH8] = {
+        /* MAP_SKY_GUILD_MESS_HALL's files; a map id of its own so that SELECT_MAP
+         * selects chapter 8's station (gs187) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_MESS_HALL,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_CREW_ROOM_CH8] = {
+        /* MAP_SKY_GUILD_CREW_ROOM's files; a map id of its own so that SELECT_MAP
+         * selects chapter 8's station (gs187) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH8] = {
+        /* MAP_SKY_GUILD_CREW_ROOM_NIGHT's files; a map id of its own so that SELECT_MAP
+         * selects chapter 8's station (gs187) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_NIGHT,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_WORLD_MAP_CH8] = {
+        /* MAP_SKY_WORLD_MAP's files; a map id of its own so that SELECT_MAP
+         * selects chapter 8's station (gs187) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WORLD_MAP,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_TIME_GEAR_LAKE_CH8] = {
+        /* MAP_SKY_TIME_GEAR_LAKE's files; a map id of its own so that SELECT_MAP
+         * selects chapter 8's station (gs187) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TIME_GEAR_LAKE,
+        .unk6 = -1,
+        .text = _("Time Gear"),
+    },
+    [MAP_SKY_GROVYLE_CLOSEUP_CH8] = {
+        /* MAP_SKY_GROVYLE_CLOSEUP's files; a map id of its own so that SELECT_MAP
+         * selects chapter 8's station (gs187) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GROVYLE_CLOSEUP,
+        .unk6 = -1,
+        .text = _("Time Gear"),
+    },
+    [MAP_SKY_CRAGGY_COAST_CH3] = {
+        /* MAP_SKY_CRAGGY_COAST's files; a map id of its own so that SELECT_MAP
+         * selects the free roam's station (gs181): the expedition's camp */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CRAGGY_COAST,
+        .unk6 = -1,
+        .text = _("Craggy Coast"),
+    },
+    [MAP_SKY_MT_HORN_CH3] = {
+        /* MAP_SKY_MT_HORN's files; a map id of its own so that SELECT_MAP
+         * selects the free roam's station (gs181): the expedition's camp */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_MT_HORN,
+        .unk6 = -1,
+        .text = _("Mt. Horn"),
     },
 #endif
 };

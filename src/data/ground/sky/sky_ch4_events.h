@@ -100,15 +100,15 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
   LABEL(15),
     /* EoS's scenario-8 cases: (8, 6) with a cleared job -> (8, 7); (8, 7) two
      * days -> (8, 8) ($SCENARIO_MAIN_BIT_FLAG[11]); (8, 8) with a cleared job
-     * -> (8, 9); (8, 9) -> (9, 0) and EVENT_DIVIDE: EoS's chapter 8, the
-     * demo's end. (8, 4) and (8, 5), which EoS steps elsewhere, go on to (8, 6). */
+     * -> (8, 9); (8, 9) -> (9, 0) and EVENT_DIVIDE: EoS's chapter 8
+     * (sky_ch8_events.h). (8, 4) and (8, 5), which EoS steps elsewhere, go on to (8, 6). */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 4, /* to label */ 16),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 5, /* to label */ 16),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 6, /* to label */ 17),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 7, /* to label */ 18),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 8, /* to label */ 19),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 9, /* to label */ 20),
-    JUMPIF_SCENE_GT(SCENARIO_MAIN, 8, 9, /* to label */ 20),
+    /* (9, 0)-(9, 1): a day of jobs before the expedition leaves */
     JUMP_LABEL(21),
   LABEL(16),
     SCENARIO_CALC(SCENARIO_MAIN, 8, 6),
@@ -132,7 +132,7 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
   LABEL(20),   /* M06_START (EoS's name): (9, 0) */
     SCENARIO_CALC(SCENARIO_MAIN, 9, 0),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
-    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
+    JUMP_SCRIPT(SKY_CH8_EVENING_EVENT),                         /* EoS EVENT_M08_01_02 (sky_ch8_events.h) */
   LABEL(21),
     /* EoS EVENT_HA_YU_KI_DO: dinner with Team Skull (c00a0901 sector 0),
      * none while the Perfect Apples are missing ((8, 1)-(8, 2): sector 1) */

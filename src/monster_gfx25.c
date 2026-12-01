@@ -33,8 +33,10 @@
 #ifndef SKY_DROP_ax_remoraid
 #include "data/ax/remoraid.h"
 #endif
+#ifndef SKY_STORY /* the sky build uses gAxOctillerysky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_octillery
 #include "data/ax/octillery.h"
+#endif
 #endif
 #ifndef SKY_DROP_ax_delibird
 #include "data/ax/delibird.h"

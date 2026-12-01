@@ -93,12 +93,13 @@ python3 tools/event_editor/ch6/free_roam_splice.py
 - ch6b, um06 sector 3, (7, 2)-(7, 5): the B1F crowd, Treasure Town's
   townsfolk, Wigglytuff, Chatot and Loudred.
 - ch6c, um06 sector 5, (7, 6): Team Skull on B1F with the crew.
-- Sharpedo Bluff: Dugtrio stands there silent from (7, 2), as in chapter 5
-  (um0601 / um0602 speak only in a later side story).
+- Sharpedo Bluff: Dugtrio with EoS's own lines (um0601 from (7, 2), um0602
+  at (7, 6): `tools/event_editor/ch7/bluff_talk.py`).
+- Spinda's Café (um06 sectors 35 + 36 from (7, 3), 5 at (7, 6)) and the Hot
+  Spring (um06 sector 3, 5 at (7, 6)): SkyChapter7.md, "Free roam"
+  (`tools/event_editor/ch7/cafe_spring.py`).
 
-Left out: the Hot Spring's (P02P01A) and P01P04A's um06 sets (neither map is
-in the demo's free roam), EoS's empty um0600 stubs, Dugtrio's side-story
-lines.
+Left out: EoS's empty um0600 stubs.
 
 ## Debug boots
 

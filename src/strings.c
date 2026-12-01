@@ -780,10 +780,26 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
 #else
     [DUNGEON_SILENT_CHASM] = { _("Silent Chasm"), _("Silent Chasm")},
 #endif
+#ifdef SKY_STORY
+    [DUNGEON_MT_THUNDER] = { _("Craggy Coast"), _("Craggy Coast")},   /* chapter 8 */
+#else
     [DUNGEON_MT_THUNDER] = { _("Mt. Thunder"), _("Mt. Thunder")},
+#endif
+#ifdef SKY_STORY
+    [DUNGEON_MT_THUNDER_PEAK] = { _("Side Path"), _("Side Path")},   /* chapter 8 */
+#else
     [DUNGEON_MT_THUNDER_PEAK] = { _("Mt. Thunder Peak"), _("Mt. Thunder Peak")},
+#endif
+#ifdef SKY_STORY
+    [DUNGEON_GREAT_CANYON] = { _("Mt. Horn"), _("Mt. Horn")},   /* chapter 8 */
+#else
     [DUNGEON_GREAT_CANYON] = { _("Great Canyon"), _("Great Canyon")},
+#endif
+#ifdef SKY_STORY
+    [DUNGEON_LAPIS_CAVE] = { _("Rock Path"), _("Rock Path")},   /* chapter 8 */
+#else
     [DUNGEON_LAPIS_CAVE] = { _("Lapis Cave"), _("Lapis Cave")},
+#endif
     [DUNGEON_MT_BLAZE] = { _("Mt. Blaze"), _("Mt. Blaze")},
     [DUNGEON_MT_BLAZE_PEAK] = { _("Mt. Blaze Peak"), _("Mt. Blaze Peak")},
     [DUNGEON_FROSTY_FOREST] = { _("Frosty Forest"), _("Frosty Forest")},

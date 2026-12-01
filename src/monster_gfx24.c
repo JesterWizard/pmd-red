@@ -29,8 +29,10 @@
 #ifndef SKY_DROP_ax_shuckle
 #include "data/ax/shuckle.h"
 #endif
+#ifndef SKY_STORY /* the sky build uses gAxHeracrosssky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_heracross
 #include "data/ax/heracross.h"
+#endif
 #endif
 #ifndef SKY_DROP_ax_sneasel
 #include "data/ax/sneasel.h"

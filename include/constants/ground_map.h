@@ -333,6 +333,24 @@ enum GroundMapID
     MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH7,
     MAP_SKY_GUILD_MESS_HALL_CH7,
     MAP_SKY_GUILD_WIGGLYTUFF_NIGHT_CH7,
+    /* the free roam's Spinda's Café (from (7, 3)) and the Hot Spring (from
+     * (7, 0)) on gs181 (documentation/Features/SkyChapter7.md, "Free roam") */
+    MAP_SKY_SPINDA_CAFE,  /* EoS P01P04A: Spinda's Café */
+    MAP_SKY_HOT_SPRING_CH3,
+    /* chapter 8 (documentation/Features/SkyChapter8.md): the expedition's
+     * ways in, and earlier maps under map ids of their own that run gs187 */
+    MAP_SKY_CRAGGY_COAST,  /* EoS D06P11A: Craggy Coast, the expedition's way in */
+    MAP_SKY_MT_HORN,  /* EoS D07P11A: Mt. Horn, the expedition's way in */
+    MAP_SKY_GUILD_B2F_CH8,
+    MAP_SKY_GUILD_MESS_HALL_CH8,
+    MAP_SKY_GUILD_CREW_ROOM_CH8,
+    MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH8,
+    MAP_SKY_WORLD_MAP_CH8,
+    MAP_SKY_TIME_GEAR_LAKE_CH8,
+    MAP_SKY_GROVYLE_CLOSEUP_CH8,
+    /* the expedition's camps in the free roam (gs181): Craggy Coast, Mt. Horn */
+    MAP_SKY_CRAGGY_COAST_CH3,
+    MAP_SKY_MT_HORN_CH3,
 #endif
     MAP_COUNT,
 };

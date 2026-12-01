@@ -1452,9 +1452,22 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_FIRST[] = { /* 0x8122eb8
   LABEL(35),
     EXECUTE_MAP_VAR(GROUND_ENTER),
   LABEL(7), /* = 0x07 */
+    /* Explorers of Sky chapter 8 (src/data/ground/sky/sky_ch8_events.h): (9, 0),
+     * chapter 7's last day, is EoS's EVENT_M08_01_02 unless its morning was
+     * saved; (9, 1) after m08a0503's save goes on with the setting out; any
+     * other (9, x) is a map of the free roam (the guild, the camps). */
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 9, 0, /* to label */ 36),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 9, 1, /* to label */ 37),
+    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH8_FLAG_SET_OUT, /* to label */ 38),
+  LABEL(37),
+    EXECUTE_MAP_VAR(GROUND_ENTER),
+  LABEL(38),
+    JUMP_SCRIPT(SKY_CH8_SET_OUT_EVENT),
+  LABEL(36),
+    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, /* to label */ 37),
+    JUMP_SCRIPT(SKY_CH8_EVENING_EVENT),
   LABEL(8), /* = 0x08 */
-    /* (9, 0) and on: EoS's chapter 8 (its card: "The Guild's Big
-     * Expedition"), the demo's end */
+    /* (10, 0) and on: EoS's chapter 9, the demo's end */
     JUMP_SCRIPT(SKY_DEMO_END_EVENT),
 #else
 #line 1384
@@ -1994,6 +2007,7 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L002[] = { /* 0x8125270
 #include "sky/sky_ch5_events.h"
 #include "sky/sky_ch6_events.h"
 #include "sky/sky_ch7_events.h"
+#include "sky/sky_ch8_events.h"
 
 static const struct ScriptCommand s_script_EVENT_M01E01A_L003[] = {
     DEBUGINFO_O(1881),
@@ -5878,7 +5892,29 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E07B_L001] =           { EVENT_M01E07B_L001,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L001"),           s_script_EVENT_M01E07B_L001           },
 #endif
 #line 5485
+#ifdef SKY_STORY
+    [EVENT_M01E07B_L002] =           { EVENT_M01E07B_L002,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L002"),           s_script_SKY_FREE_ROAM_DEBUG          },
+#else
+#line 5485
     [EVENT_M01E07B_L002] =           { EVENT_M01E07B_L002,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L002"),           s_script_EVENT_M01E07B_L002           },
+#endif
+#line 5486
+#ifdef SKY_STORY
+    /* Explorers of Sky chapter 8 (include/sky_story.h, src/data/ground/sky/sky_ch8_events.h) */
+    [EVENT_M01E07B_L003] =           { EVENT_M01E07B_L003,          SCRIPT_TYPE_10, _("EVENT_M01E07B_L003"),            s_script_SKY_CH8_EVENING              },
+    [EVENT_M01E07B_L004] =           { EVENT_M01E07B_L004,          SCRIPT_TYPE_10, _("EVENT_M01E07B_L004"),            s_script_SKY_CH8_ADDRESS              },
+    [EVENT_M01E07B_L005] =           { EVENT_M01E07B_L005,          SCRIPT_TYPE_10, _("EVENT_M01E07B_L005"),            s_script_SKY_CH8_DEPART               },
+    [EVENT_M01E07B_T001] =           { EVENT_M01E07B_T001,          SCRIPT_TYPE_10, _("EVENT_M01E07B_T001"),            s_script_SKY_CH8_SET_OUT              },
+    [EVENT_M01E07B_T002] =           { EVENT_M01E07B_T002,          SCRIPT_TYPE_10, _("EVENT_M01E07B_T002"),            s_script_SKY_COAST_CHOICE             },
+    [EVENT_M01E08A_L001] =           { EVENT_M01E08A_L001,          SCRIPT_TYPE_10, _("EVENT_M01E08A_L001"),            s_script_SKY_HORN_CHOICE              },
+    [EVENT_M01E08A_L002] =           { EVENT_M01E08A_L002,          SCRIPT_TYPE_10, _("EVENT_M01E08A_L002"),            s_script_SKY_CH8_GETOUT               },
+    [EVENT_M01E08A_L003] =           { EVENT_M01E08A_L003,          SCRIPT_TYPE_10, _("EVENT_M01E08A_L003"),            s_script_SKY_CH8_START                },
+    [EVENT_M01E08A_L004] =           { EVENT_M01E08A_L004,          SCRIPT_TYPE_10, _("EVENT_M01E08A_L004"),            s_script_SKY_COAST_CAMP_DEBUG         },
+    [EVENT_M01E08A_L005] =           { EVENT_M01E08A_L005,          SCRIPT_TYPE_10, _("EVENT_M01E08A_L005"),            s_script_SKY_HORN_CAMP_DEBUG          },
+    [EVENT_M01E08A_T001] =           { EVENT_M01E08A_T001,           SCRIPT_TYPE_10, _("EVENT_M01E08A_T001"),           s_script_EVENT_M01E08A_T001           },
+    [EVENT_M01E08A_T002] =           { EVENT_M01E08A_T002,           SCRIPT_TYPE_10, _("EVENT_M01E08A_T002"),           s_script_EVENT_M01E08A_T002           },
+#else
+#line 5486
     [EVENT_M01E07B_L003] =           { EVENT_M01E07B_L003,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L003"),           s_script_EVENT_M01E07B_L003           },
     [EVENT_M01E07B_L004] =           { EVENT_M01E07B_L004,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L004"),           s_script_EVENT_M01E07B_L004           },
     [EVENT_M01E07B_L005] =           { EVENT_M01E07B_L005,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L005"),           s_script_EVENT_M01E07B_L005           },
@@ -5891,6 +5927,8 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E08A_L005] =           { EVENT_M01E08A_L005,           SCRIPT_TYPE_10, _("EVENT_M01E08A_L005"),           s_script_EVENT_M01E08A_L005           },
     [EVENT_M01E08A_T001] =           { EVENT_M01E08A_T001,           SCRIPT_TYPE_10, _("EVENT_M01E08A_T001"),           s_script_EVENT_M01E08A_T001           },
     [EVENT_M01E08A_T002] =           { EVENT_M01E08A_T002,           SCRIPT_TYPE_10, _("EVENT_M01E08A_T002"),           s_script_EVENT_M01E08A_T002           },
+#endif
+#line 5498
     [EVENT_M01E08B_L001] =           { EVENT_M01E08B_L001,           SCRIPT_TYPE_10, _("EVENT_M01E08B_L001"),           s_script_EVENT_M01E08B_L001           },
     [EVENT_M01E08B_L002] =           { EVENT_M01E08B_L002,           SCRIPT_TYPE_10, _("EVENT_M01E08B_L002"),           s_script_EVENT_M01E08B_L002           },
     [EVENT_M01E08B_L003] =           { EVENT_M01E08B_L003,           SCRIPT_TYPE_10, _("EVENT_M01E08B_L003"),           s_script_EVENT_M01E08B_L003           },

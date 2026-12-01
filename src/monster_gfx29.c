@@ -30,8 +30,10 @@
 #ifndef SKY_DROP_ax_mightyena
 #include "data/ax/mightyena.h"
 #endif
+#ifndef SKY_STORY /* the sky build uses gAxZigzagoonsky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_zigzagoon
 #include "data/ax/zigzagoon.h"
+#endif
 #endif
 #ifndef SKY_DROP_ax_linoone
 #include "data/ax/linoone.h"

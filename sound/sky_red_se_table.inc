@@ -273,7 +273,7 @@ song sky_se_1a07,  5,  5    @ 568: SE_NUM_EVENT_MAIN07_TREE_02
 song sky_se_1a08,  5,  5    @ 569: SE_NUM_EVENT_MAIN07_SEKAIICHI_L
 song sky_se_1a09,  5,  5    @ 570: SE_NUM_EVENT_MAIN07_GOUKUU
 song sky_se_1b01,  5,  5    @ 571: SE_NUM_EVENT_MAIN10_GUS_L
-song empty_song,  0,  0
+song sky_se_1b0b,  5,  5    @ 572: SE_NUM_EVENT_MAIN11_GAYA_01_L
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0

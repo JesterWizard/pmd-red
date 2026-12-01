@@ -145,6 +145,8 @@ SE_MAP = {
     569: (0x1A08, "SE_NUM_EVENT_MAIN07_SEKAIICHI_L: the Perfect Apples tumble down, looped (EoS m07a0701 se_Play(6664))"),
     570: (0x1A09, "SE_NUM_EVENT_MAIN07_GOUKUU: Wigglytuff's wail (EoS m07a1001 se_Play(6665))"),
     571: (0x1B01, "SE_NUM_EVENT_MAIN10_GUS_L: Team Skull's noxious gas combo, looped (EoS m07a0701 se_Play(6913), se_FadeOut)"),
+    # 572: chapter 8 scene SEs (documentation/Features/SkyChapter8.md), the same way.
+    572: (0x1B0B, "SE_NUM_EVENT_MAIN11_GAYA_01_L: the guild's crowd murmurs, looped (EoS m08a0101 se_Play(6923), se_FadeOut)"),
     600: (0x101C, "SE_NUM_EFF_NIGHTMARE: effect animation #1 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     601: (0x0705, "SE_NUM_EFF_DIVE: effect animation #2 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     602: (0x0704, "SE_NUM_EFF_DIG: effect animation #3 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
@@ -478,6 +480,6 @@ SE_MAP = {
 # Music player (song table player fields) for the SEs put in slots that are
 # empty in Red (empty_song, player 0 = the BGM player): SE player 5, the one
 # Red's own ground-scene sounds (464, 466, 473, 482, ...) use.
-SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 572)]}
+SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 573)]}
 # Scene SEs in those slots that loop as EoS's do (the script stops them: se_FadeOut / se_Stop)
-SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571}
+SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571, 572}

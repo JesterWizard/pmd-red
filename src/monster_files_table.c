@@ -224,7 +224,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_SEAKING - 1] = { "ax119", &gAxSeaking,},
     [MONSTER_STARYU - 1] = { "ax120", &gAxStaryu,},
     [MONSTER_STARMIE - 1] = { "ax121", &gAxStarmie,},
+#ifdef SKY_STORY
+    [MONSTER_MR_MIME - 1] = { "ax122", &gAxMrmimesky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_MR_MIME - 1] = { "ax122", &gAxMrMime,},
+#endif
 #ifdef SKY_STORY
     [MONSTER_SCYTHER - 1] = { "ax123", &gAxScythersky,}, /* EoS sprite + ground groups */
 #else
@@ -389,7 +393,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_QWILFISH - 1] = { "ax236", &gAxQwilfish,},
     [MONSTER_SCIZOR - 1] = { "ax237", &gAxScizor,},
     [MONSTER_SHUCKLE - 1] = { "ax238", &gAxShuckle,},
+#ifdef SKY_STORY
+    [MONSTER_HERACROSS - 1] = { "ax239", &gAxHeracrosssky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_HERACROSS - 1] = { "ax239", &gAxHeracross,},
+#endif
     [MONSTER_SNEASEL - 1] = { "ax240", &gAxSneasel,},
 #ifdef SKY_STORY
     [MONSTER_TEDDIURSA - 1] = { "ax241", &gAxTeddiursasky,}, /* EoS sprite + ground groups */
@@ -407,7 +415,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_PILOSWINE - 1] = { "ax246", &gAxPiloswine,},
     [MONSTER_CORSOLA - 1] = { "ax247", &gAxCorsola,},
     [MONSTER_REMORAID - 1] = { "ax248", &gAxRemoraid,},
+#ifdef SKY_STORY
+    [MONSTER_OCTILLERY - 1] = { "ax249", &gAxOctillerysky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_OCTILLERY - 1] = { "ax249", &gAxOctillery,},
+#endif
     [MONSTER_DELIBIRD - 1] = { "ax250", &gAxDelibird,},
     [MONSTER_MANTINE - 1] = { "ax251", &gAxMantine,},
     [MONSTER_SKARMORY - 1] = { "ax252", &gAxSkarmory,},
@@ -470,7 +482,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_POOCHYENA - 1] = { "ax286", &gAxPoochyena,},
 #endif
     [MONSTER_MIGHTYENA - 1] = { "ax287", &gAxMightyena,},
+#ifdef SKY_STORY
+    [MONSTER_ZIGZAGOON - 1] = { "ax288", &gAxZigzagoonsky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_ZIGZAGOON - 1] = { "ax288", &gAxZigzagoon,},
+#endif
     [MONSTER_LINOONE - 1] = { "ax289", &gAxLinoone,},
 #ifdef SKY_STORY
     [MONSTER_WURMPLE - 1] = { "ax290", &gAxWurmplesky,}, /* EoS sprite + ground groups */

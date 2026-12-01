@@ -5,6 +5,9 @@
 #include "event_flag.h"
 #include "constants/dungeon.h"
 #include "constants/rescue_dungeon_id.h"
+#ifdef SKY_STORY
+#include "sky_story.h"
+#endif
 
 static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
     [SCRIPT_DUNGEON_TINY_WOODS] = {
@@ -134,48 +137,92 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MT_THUNDER] = {
+#ifdef SKY_STORY
+        /* Craggy Coast (documentation/Features/SkyChapter8.md): the story enters
+         * it with NEXT_DUNGEON; after it SKY_CH8_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_CRAGGY_COAST_CH3,
+        .mapID2 = MAP_SKY_MT_HORN_CH3,
+        .mapID3 = MAP_SKY_CRAGGY_COAST_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH8_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_MT_THUNDER_MID,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = EVENT_M01E04B_L003,
         .scriptID2 = EVENT_M01E04B_L005,
         .scriptID3 = GETOUT_M01E04B,
+#endif
         .dungeonID = DUNGEON_MT_THUNDER,
         .rescueDungeonID = RESCUE_DUNGEON_MT_THUNDER,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MT_THUNDER_PEAK] = {
+#ifdef SKY_STORY
+        /* Side Path (documentation/Features/SkyChapter8.md): the story enters
+         * it with NEXT_DUNGEON; after it SKY_CH8_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_CRAGGY_COAST_CH3,
+        .mapID2 = MAP_SKY_CRAGGY_COAST_CH3,
+        .mapID3 = MAP_SKY_CRAGGY_COAST_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH8_GETOUT_EVENT,
+#else
         .mapID1 = -1,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_MT_THUNDER_MID,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E04B,
+#endif
         .dungeonID = DUNGEON_MT_THUNDER_PEAK,
         .rescueDungeonID = RESCUE_DUNGEON_MT_THUNDER,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_GREAT_CANYON] = {
+#ifdef SKY_STORY
+        /* Mt. Horn (documentation/Features/SkyChapter8.md): the story enters
+         * it with NEXT_DUNGEON; after it SKY_CH8_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_MT_HORN_CH3,
+        .mapID2 = MAP_SKY_MT_HORN_CH3,
+        .mapID3 = MAP_SKY_MT_HORN_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH8_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = EVENT_M01E05A_L003,
         .scriptID2 = EVENT_M01E05A_L005,
         .scriptID3 = GETOUT_M01E05A,
+#endif
         .dungeonID = DUNGEON_GREAT_CANYON,
         .rescueDungeonID = RESCUE_DUNGEON_GREAT_CANYON,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_LAPIS_CAVE] = {
+#ifdef SKY_STORY
+        /* Rock Path (documentation/Features/SkyChapter8.md): the story enters
+         * it with NEXT_DUNGEON; after it SKY_CH8_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_MT_HORN_CH3,
+        .mapID2 = MAP_SKY_MT_HORN_CH3,
+        .mapID3 = MAP_SKY_MT_HORN_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH8_GETOUT_EVENT,
+#else
         .mapID1 = MAP_LAPIS_CAVE_ENTRY,
         .mapID2 = MAP_LAPIS_CAVE_END,
         .mapID3 = MAP_LAPIS_CAVE_ENTRY,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E07A,
+#endif
         .dungeonID = DUNGEON_LAPIS_CAVE,
         .rescueDungeonID = RESCUE_DUNGEON_LAPIS_CAVE,
         .unk10 = 1,

@@ -190,6 +190,13 @@
 #include "data/ax/primeapesky.h"
 #include "data/ax/ponytasky.h"
 #include "data/ax/sandslashsky.h"
+/* Spinda's Café's patrons (documentation/Features/SkyChapter7.md, "Free
+ * roam"): Red species on EoS sprites with every ground group; Pachirisu
+ * (Gen 4) is regenerated in place. */
+#include "data/ax/mrmimesky.h"
+#include "data/ax/heracrosssky.h"
+#include "data/ax/octillerysky.h"
+#include "data/ax/zigzagoonsky.h"
 #include "data/ax/scythersky.h"
 #include "data/ax/slowpokesky.h"
 #include "data/ax/slakothsky.h"

@@ -113,6 +113,10 @@ struct SkyFloor {
 #include "data/sky_mt_bristle_peak_floors.h"
 #include "data/sky_waterfall_cave_floors.h"
 #include "data/sky_apple_woods_floors.h"
+#include "data/sky_craggy_coast_floors.h"
+#include "data/sky_side_path_floors.h"
+#include "data/sky_mt_horn_floors.h"
+#include "data/sky_rock_path_floors.h"
 
 _Static_assert(sizeof(FloorProperties) == 0x1C, "FloorProperties is EoS's floor layout (0x00-0x1B)");
 
@@ -151,6 +155,26 @@ static const struct SkyDungeon sAppleWoods = {
     MUS_SKY_APPLE_WOODS, /* EoS mappa music 5 on every floor */
 };
 
+static const struct SkyDungeon sCraggyCoast = {
+    sCraggyCoastFloors, sCraggyCoastFloorCount, SKY_CRAGGY_COAST_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_CRAGGY_COAST, /* EoS mappa music 6 on every floor */
+};
+
+static const struct SkyDungeon sSidePath = {
+    sSidePathFloors, sSidePathFloorCount, SKY_SIDE_PATH_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_CAVE_AND_SIDE_PATH, /* EoS mappa music 7 on every floor */
+};
+
+static const struct SkyDungeon sMtHorn = {
+    sMtHornFloors, sMtHornFloorCount, SKY_MT_HORN_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_MT_HORN, /* EoS mappa music 8 on every floor */
+};
+
+static const struct SkyDungeon sRockPath = {
+    sRockPathFloors, sRockPathFloorCount, SKY_ROCK_PATH_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_CAVE_AND_SIDE_PATH, /* EoS mappa music 9 on every floor */
+};
+
 bool8 SkyStory_IsBeachCave(u8 dungeonId)
 {
     return dungeonId == DUNGEON_TINY_WOODS;
@@ -178,6 +202,21 @@ bool8 SkyStory_IsAppleWoods(u8 dungeonId)
     return dungeonId == DUNGEON_SILENT_CHASM;
 }
 
+bool8 SkyStory_IsChapter8Dungeon(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_MT_THUNDER || dungeonId == DUNGEON_MT_THUNDER_PEAK
+        || dungeonId == DUNGEON_GREAT_CANYON || dungeonId == DUNGEON_LAPIS_CAVE;
+}
+
+/* EoS's own direction (its dungeon restrictions): Drenched Bluff, Craggy
+ * Coast, Side Path and Rock Path go down like Beach Cave and Waterfall Cave;
+ * Mt. Bristle, Apple Woods and Mt. Horn go up. */
+bool8 SkyStory_GoesUp(u8 dungeonId)
+{
+    return SkyStory_IsMtBristle(dungeonId) || SkyStory_IsAppleWoods(dungeonId)
+        || dungeonId == DUNGEON_GREAT_CANYON;
+}
+
 bool8 SkyStory_IsMtBristlePeakRun(void)
 {
     return (s16)GetScriptVarValue(NULL, DUNGEON_ENTER) == SCRIPT_DUNGEON_3;
@@ -193,6 +232,14 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sWaterfallCave;
     if (SkyStory_IsAppleWoods(dungeonId))
         return &sAppleWoods;
+    if (dungeonId == DUNGEON_MT_THUNDER)
+        return &sCraggyCoast;
+    if (dungeonId == DUNGEON_MT_THUNDER_PEAK)
+        return &sSidePath;
+    if (dungeonId == DUNGEON_GREAT_CANYON)
+        return &sMtHorn;
+    if (dungeonId == DUNGEON_LAPIS_CAVE)
+        return &sRockPath;
     return NULL;
 }
 

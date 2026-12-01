@@ -48,7 +48,10 @@ SCN = [(4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6),
        (7, 0), (7, 1), (7, 2), (7, 3), (7, 4), (7, 5), (7, 6),
        # chapter 7 (SkyChapter7.md, "Free roam"): EoS's um07 sector 6 (Team Skull in the
        # mess hall by day)
-       (8, 0), (8, 1), (8, 2), (8, 3), (8, 4), (8, 5), (8, 6), (8, 7), (8, 8), (8, 9)]
+       (8, 0), (8, 1), (8, 2), (8, 3), (8, 4), (8, 5), (8, 6), (8, 7), (8, 8), (8, 9),
+       # chapter 8 (SkyChapter8.md, "Free roam"): EoS's um08 sector 2 (the day before the
+       # expedition leaves; (9, 2) on is at the camps)
+       (9, 0), (9, 1)]
 
 # ---------------------------------------------------------------- the maps
 # links: entry number -> (hero x, y, facing), (partner x, y). Link 0 is where the
@@ -61,16 +64,19 @@ SCN = [(4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6),
 TOWN1, TOWN2, OPEN, FAIL, MORNING = "town1", "town2", "open", "fail", "morning"
 AFTER, CH4, CH5 = "after", "ch4", "ch5"
 CH6A, CH6B, CH6C = "ch6a", "ch6b", "ch6c"
-CH7 = "ch7"
+CH7, CH7A = "ch7", "ch7a"
+CH8 = "ch8"
 SET_OF = {(4, 0): MORNING, (4, 1): TOWN1, (4, 2): TOWN2, (4, 3): OPEN, (4, 4): OPEN, (4, 5): FAIL, (4, 6): FAIL,
           (4, 7): AFTER, (5, 0): None, (5, 5): CH4, (5, 6): CH4, (5, 7): CH4, (5, 8): CH4,
           (6, 0): CH5, (6, 1): CH5, (6, 2): CH5, (6, 3): CH5, (6, 4): CH5, (6, 5): CH5, (6, 6): CH5,
           (7, 0): CH6A, (7, 1): CH6A, (7, 2): CH6B, (7, 3): CH6B, (7, 4): CH6B, (7, 5): CH6B, (7, 6): CH6C,
-          **{(8, n): CH7 for n in range(10)}}
+          (8, 0): CH7, **{(8, n): CH7A for n in (1, 2, 3)}, **{(8, n): CH7 for n in range(4, 10)},
+          (9, 0): CH8, (9, 1): CH8}
 # the station layer EoS shows in each of these sets: (station file, layer): um03's sector 8
 # from (4, 7), um04's sector 3 from (5, 5) (their um0300 / um0400)
 STATION_SETS = {AFTER: ("um03", 8), CH4: ("um04", 3), CH5: ("um05", 7),
-                CH6A: ("um06", 2), CH6B: ("um06", 3), CH6C: ("um06", 5), CH7: ("um07", 6)}
+                CH6A: ("um06", 2), CH6B: ("um06", 3), CH6C: ("um06", 5), CH7: ("um07", 6), CH7A: ("um07", 10),
+                CH8: ("um08", 2)}
 
 MAPS = [
     dict(group=1, name="b2f", map="SKY_GUILD_B2F_CH3", level="G01P04A", bgm="SKY_WIGGLYTUFFS_GUILD",

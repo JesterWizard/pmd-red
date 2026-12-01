@@ -49,8 +49,11 @@ footprint mini-game: [SkyChapter4.md](SkyChapter4.md#what-plays)), and chapter
 night: [SkyChapter5.md](SkyChapter5.md)), and chapter 6, "Team Skull" (the
 expedition announced, Team Skull, sentry duty again:
 [SkyChapter6.md](SkyChapter6.md)), and its second half (EoS's M07 scripts:
-the Perfect Apples, Apple Woods: [SkyChapter7.md](SkyChapter7.md)). Where
-EoS's chapter 8 begins (scenario (9, 0)) it asks whether to save, shows "The demo
+the Perfect Apples, Apple Woods: [SkyChapter7.md](SkyChapter7.md)), and
+chapter 7, "The Guild's Big Expedition" (EoS's M08 scripts: Craggy Coast or
+Side Path, Mt. Horn or Rock Path: [SkyChapter8.md](SkyChapter8.md)). Where
+EoS's chapter 9 begins (scenario (10, 0), Mt. Horn cleared) it asks whether
+to save, shows "The demo
 ends here. Look forward to updates!" and returns to the title screen.
 Continuing a finished save shows the same ending again; a save made earlier
 (chapter 1's end, chapter 2's good night, the morning after fainting in

@@ -1878,5 +1878,26 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "ED0531Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_SPINDA_CAFE] = {
+        /* p01p04a: Spinda's Café */
+        .bplFileName = "EP0104A",
+        .bpcFileName = "EP0104Ac",
+        .bmaFileName = "EP0104Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_CRAGGY_COAST] = {
+        /* d06p11a: Craggy Coast, the expedition's way in */
+        .bplFileName = "ED0611A",
+        .bpcFileName = "ED0611Ac",
+        .bmaFileName = "ED0611Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_MT_HORN] = {
+        /* d07p11a: Mt. Horn, the expedition's way in */
+        .bplFileName = "ED0711A",
+        .bpcFileName = "ED0711Ac",
+        .bmaFileName = "ED0711Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

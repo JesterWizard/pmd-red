@@ -592,6 +592,210 @@ def ch7cleared(run):
     yield from d.idle(60)
 
 
+def cafe(run):
+    """The free roam's new places (DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT, the
+    crossroads at (8, 4)): down the stairs at (16, 28) into Spinda's Café, talk
+    to Spinda (A facing up at the counter), back up; then the crossroads' list
+    (east exit): the Hot Spring. Posts "cross_free", "cafe_free", "cafe_talk",
+    "cafe_back", "spring_free" (each with the map)."""
+    d = D(run)
+    game = run.game
+    not_free = lambda f: not game.ground_free(f)  # noqa: E731
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from ch3_settle(d)
+    d.post("cross_free", game.map_name(d.f))
+    yield from ch3_goto(d, None, 24.5)                   # down the road, past the signpost
+    yield from ch3_goto(d, 12.5, None)
+    yield from ch3_goto(d, None, 28.5)
+    yield from ch3_through(d, 18, None)                  # east to the boulder's door (16, 28)
+    yield from ch3_settle(d)
+    d.post("cafe_free", (game.map_name(d.f), game.hero_tile(d.f)))
+    yield from ch3_goto(d, None, 20)
+    yield from ch3_goto(d, 31, None)
+    yield from d.hold("UP", 30)
+    yield from d.press("UP+A", 4, 60)
+    yield from ch3_story(d, lambda f: game.ground_free(f), free_frames=30, limit=3000)
+    d.post("cafe_talk", game.map_name(d.f))
+    yield from ch3_goto(d, 43, None)
+    yield from ch3_through(d, None, 46)
+    yield from ch3_settle(d)
+    d.post("cafe_back", game.map_name(d.f))
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_walk(d, "RIGHT", 400, not_free)
+    # the list: Apple Woods, Waterfall Cave, Hot Spring, ...
+    yield from d.idle(30)
+    for k in ("DOWN", "DOWN", "A"):
+        yield from d.press(k, 4, 30)
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_HOT_SPRING_CH3" and game.ground_free(f))
+    yield from ch3_settle(d)
+    d.post("spring_free", game.map_name(d.f))
+    yield from d.idle(60)
+
+
+def ch8(run):
+    """Chapter 8 from its start (DEBUG_BOOT_EVENT=SKY_CH8_START, scenario (9, 0)):
+    EVENT_M08_01_02 (the announcement, the night, Grovyle, the morning and its
+    save); reset and Continue (the crew room); out of the crew room:
+    EVENT_M08_03 to B2F at (9, 1); Chatot (A from below him): "Yes", "I know!":
+    EVENT_M08_05_06 to m08a0503's save; reset and Continue: the card, the way
+    to Craggy Coast, m08a0603's "Craggy Coast" into the dungeon at (9, 2).
+    Posts "ch8_first_map", "ch8_morning_free", "ch8_morning_continued",
+    "ch8_address_start", "ch8_b2f_free", "ch8_chatot", "ch8_saved",
+    "ch8_saved_continued", "ch8_dungeon"."""
+    d = D(run)
+    game = run.game
+    not_free = lambda f: not game.ground_free(f)  # noqa: E731
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    d.post("ch8_first_map")
+    yield from ch3_story(d, lambda f: False, free_frames=30, limit=30000)
+    d.post("ch8_morning_free", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(30)
+    yield from d.reset_and_continue("ch8_morning_continued", lambda f: game.ground_free(f))
+    yield from d.idle(20)
+    yield from ch3_walk(d, "LEFT", 400, not_free)
+    d.post("ch8_address_start")
+    yield from ch3_story(d, lambda f: game.scenario(f) == (9, 1) and game.ground_free(f),
+                         free_frames=None, limit=30000)
+    yield from ch3_settle(d)
+    d.post("ch8_b2f_free", (game.scenario(d.f), game.map_name(d.f), game.hero_tile(d.f)))
+    # Chatot stands at (57, 27.5): up to him from below
+    yield from ch3_goto(d, 57, None)
+    yield from ch3_goto(d, None, 29)
+    yield from d.hold("UP", 20)
+    yield from d.press("UP+A", 4, 30)
+    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING)
+    d.post("ch8_chatot", f.text if (f := d.f) else "")
+    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING and "adventure has been saved" in f.text)
+    d.post("ch8_saved", game.scenario(d.f))
+    yield from d.reset_and_continue("ch8_saved_continued",
+                                    lambda f: (game.map_name(f) or "") in ("MAP_SKY_CRAGGY_COAST", "MAP_SKY_WORLD_MAP_CH8"))
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
+    d.post("ch8_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(120)
+
+
+def _camp_way_on(d, x, y, second=False):
+    """In a camp's free roam: walk to (x, y) (the way on's trigger) and take the
+    partner's first answers (A) until the dungeon; second: "Which way should we
+    go?" takes the second way (Side Path, Rock Path)."""
+    game = d.run.game
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, x, None, stop=lambda f: not game.ground_free(f))
+    yield from ch3_goto(d, None, y, stop=lambda f: not game.ground_free(f))
+    if second:
+        # A on each box and the first question ("Are you ready?": "All set!"), not on this one
+        for _ in range(3000):
+            f = yield from d.step(0)
+            if "Which way" in (f.text or ""):
+                break
+            if game.print_state(f) in PRINT_WAITING or game.print_state(f) == 4:
+                yield from d.idle(20)
+                if "Which way" not in (d.f.text or ""):
+                    yield from d.press("A", 4, 4)
+        yield from d.idle(20)
+        for k in ("DOWN", "A"):
+            yield from d.press(k, 4, 20)
+    # (sArrowsFrames keeps the last dungeon's count until the new floor starts)
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.dungeon_location(f)[1] >= 1
+                            and game.input_waits(f) > 0)
+
+
+def ch8coast(run):
+    """Craggy Coast's camp (DEBUG_BOOT_EVENT=SKY_COAST_CAMP_DEBUG_EVENT, (9, 2)):
+    Bidoof (A facing him), the rock (A: its menu, Cancel), the way on (EoS
+    um0801: m08a0901, "Craggy Coast"), Craggy Coast 1F-9F (as `_walk_run`),
+    EVENT_M08_10 to Mt. Horn's camp at (9, 4); its way on: m08b1301, "Mt.
+    Horn" into the dungeon at (9, 5). Posts "coast_free", "coast_bidoof",
+    "coast_rock", "coast_dungeon", "coast_left", "horn_free", "horn_dungeon"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CRAGGY_COAST_CH3" and game.ground_free(f))
+    yield from ch3_settle(d)
+    d.post("coast_free", (game.scenario(d.f), game.map_name(d.f), game.hero_tile(d.f)))
+    # Bidoof at (49, 30.5), the cliff on his right: from above him (the partner
+    # trails behind, to the left)
+    yield from ch3_goto(d, None, 28)
+    yield from ch3_goto(d, 49, None)
+    yield from d.hold("DOWN", 10)
+    yield from d.press("DOWN+A", 4, 30)
+    d.post("coast_at_bidoof", game.hero_tile(d.f))
+    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING)
+    d.post("coast_bidoof", d.f.text)
+    yield from ch3_story(d, lambda f: False, free_frames=30, limit=3000)
+    # the rock at (39-40, 27): from below
+    yield from ch3_goto(d, 40, None)
+    yield from ch3_goto(d, None, 29)
+    yield from d.hold("UP", 10)
+    yield from d.press("UP+A", 4, 30)
+    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING or game.print_state(f) == 4, limit=300)
+    d.post("coast_rock", d.f.text)
+    for k in ("DOWN", "DOWN", "A"):
+        yield from d.press(k, 4, 20)
+    yield from ch3_story(d, lambda f: False, free_frames=30, limit=3000)
+    yield from _camp_way_on(d, 45, 24)
+    d.post("coast_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from _walk_run(d, "coast_")
+    d.post("coast_left")
+    yield from ch3_story(d, lambda f: game.map_name(f) == "MAP_SKY_MT_HORN_CH3" and game.ground_free(f),
+                         free_frames=None, limit=40000)
+    d.post("horn_free", (game.scenario(d.f), game.map_name(d.f)))
+    yield from _camp_way_on(d, 44, 16)
+    d.post("horn_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(60)
+
+
+def ch8paths(run):
+    """The expedition's second ways: Craggy Coast's camp at (9, 2)
+    (DEBUG_BOOT_EVENT=SKY_COAST_CAMP_DEBUG_EVENT): "Side Path", its 5 floors,
+    EVENT_M08_07 (m08a0701: (9, 3)) back to the camp. Posts "side_dungeon",
+    "side_left", "side_camp"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CRAGGY_COAST_CH3" and game.ground_free(f))
+    yield from _camp_way_on(d, 45, 24, second=True)
+    d.post("side_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from _walk_run(d, "side_")
+    d.post("side_left")
+    yield from ch3_story(d, lambda f: game.map_name(f) == "MAP_SKY_CRAGGY_COAST_CH3" and game.ground_free(f),
+                         free_frames=None, limit=30000)
+    d.post("side_camp", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
+def ch8rock(run):
+    """Mt. Horn's camp at (9, 4) (DEBUG_BOOT_EVENT=SKY_HORN_CAMP_DEBUG_EVENT): "Rock
+    Path", its 5 floors, EVENT_M08_11 (m08a1101: (9, 6)) back to the camp.
+    Posts "rock_dungeon", "rock_left", "rock_camp"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_MT_HORN_CH3" and game.ground_free(f))
+    yield from _camp_way_on(d, 44, 16, second=True)
+    d.post("rock_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from _walk_run(d, "rock_")
+    d.post("rock_left")
+    yield from ch3_story(d, lambda f: game.map_name(f) == "MAP_SKY_MT_HORN_CH3" and game.ground_free(f),
+                         free_frames=None, limit=30000)
+    d.post("rock_camp", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
+def ch8horn(run):
+    """Mt. Horn's camp (DEBUG_BOOT_EVENT=SKY_HORN_CAMP_DEBUG_EVENT, (9, 4)): the way
+    on (m08b1301, "Mt. Horn"), Mt. Horn 1F-14F (as `_walk_run`), (10, 0): the
+    demo's end. Posts "horn_free", "horn_dungeon", "horn_left", "ch8_demo_end"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_MT_HORN_CH3" and game.ground_free(f))
+    d.post("horn_free", (game.scenario(d.f), game.map_name(d.f)))
+    yield from _camp_way_on(d, 44, 16)
+    d.post("horn_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from _walk_run(d, "horn_")
+    d.post("horn_left")
+    yield from d.mash_until(lambda f: "demo ends here" in (f.text or ""))
+    d.post("ch8_demo_end", game.scenario(d.f))
+    yield from d.idle(60)
+
+
 def ch5cave(run):
     """Chapter 5's expedition (DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_ENTER_EVENT,
     the crossroads' "Waterfall Cave"): EVENT_M05_03's scenes into the dungeon,

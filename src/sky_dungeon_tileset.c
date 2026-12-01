@@ -35,6 +35,10 @@
 #include "data/sky_mt_bristle_peak_tileset.h"
 #include "data/sky_waterfall_cave_tileset.h"
 #include "data/sky_apple_woods_tileset.h"
+#include "data/sky_craggy_coast_tileset.h"
+#include "data/sky_side_path_tileset.h"
+#include "data/sky_mt_horn_tileset.h"
+#include "data/sky_rock_path_tileset.h"
 
 static const OpenedFile sPaletteFile = { NULL, sBeachCavePalette };
 static const OpenedFile sAnimFile = { NULL, sBeachCaveAnim };
@@ -50,6 +54,14 @@ static const OpenedFile sWaterfallCavePaletteFile = { NULL, sWaterfallCavePalett
 static const OpenedFile sWaterfallCaveAnimFile = { NULL, sWaterfallCaveAnim };
 static const OpenedFile sAppleWoodsPaletteFile = { NULL, sAppleWoodsPalette };
 static const OpenedFile sAppleWoodsAnimFile = { NULL, sAppleWoodsAnim };
+static const OpenedFile sCraggyCoastPaletteFile = { NULL, sCraggyCoastPalette };
+static const OpenedFile sCraggyCoastAnimFile = { NULL, sCraggyCoastAnim };
+static const OpenedFile sSidePathPaletteFile = { NULL, sSidePathPalette };
+static const OpenedFile sSidePathAnimFile = { NULL, sSidePathAnim };
+static const OpenedFile sMtHornPaletteFile = { NULL, sMtHornPalette };
+static const OpenedFile sMtHornAnimFile = { NULL, sMtHornAnim };
+static const OpenedFile sRockPathPaletteFile = { NULL, sRockPathPalette };
+static const OpenedFile sRockPathAnimFile = { NULL, sRockPathAnim };
 
 bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
 {
@@ -59,7 +71,11 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sMtBristlePaletteFile || file == &sMtBristleAnimFile
         || file == &sMtBristlePeakPaletteFile || file == &sMtBristlePeakAnimFile
         || file == &sWaterfallCavePaletteFile || file == &sWaterfallCaveAnimFile
-        || file == &sAppleWoodsPaletteFile || file == &sAppleWoodsAnimFile;
+        || file == &sAppleWoodsPaletteFile || file == &sAppleWoodsAnimFile
+        || file == &sCraggyCoastPaletteFile || file == &sCraggyCoastAnimFile
+        || file == &sSidePathPaletteFile || file == &sSidePathAnimFile
+        || file == &sMtHornPaletteFile || file == &sMtHornAnimFile
+        || file == &sRockPathPaletteFile || file == &sRockPathAnimFile;
 }
 
 static void LoadBeachCaveFloorTiles(void *tiles, void *cel, u8 *cex, OpenedFile **paletteFile, OpenedFile **animFile)
@@ -133,6 +149,42 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         CpuCopy(cex, sAppleWoodsCex, sizeof(sAppleWoodsCex));
         *paletteFile = (OpenedFile *)&sAppleWoodsPaletteFile;
         *animFile = (OpenedFile *)&sAppleWoodsAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_CRAGGY_COAST_TILESET) {
+        /* Craggy Coast: EoS dungeon.bin #6. */
+        CpuCopy((void *)0x06008000, sCraggyCoastTiles, sizeof(sCraggyCoastTiles));
+        CpuCopy(cel, sCraggyCoastChunks, sizeof(sCraggyCoastChunks));
+        CpuCopy(cex, sCraggyCoastCex, sizeof(sCraggyCoastCex));
+        *paletteFile = (OpenedFile *)&sCraggyCoastPaletteFile;
+        *animFile = (OpenedFile *)&sCraggyCoastAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_SIDE_PATH_TILESET) {
+        /* Side Path: EoS dungeon.bin #7. */
+        CpuCopy((void *)0x06008000, sSidePathTiles, sizeof(sSidePathTiles));
+        CpuCopy(cel, sSidePathChunks, sizeof(sSidePathChunks));
+        CpuCopy(cex, sSidePathCex, sizeof(sSidePathCex));
+        *paletteFile = (OpenedFile *)&sSidePathPaletteFile;
+        *animFile = (OpenedFile *)&sSidePathAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_MT_HORN_TILESET) {
+        /* Mt. Horn: EoS dungeon.bin #8. */
+        CpuCopy((void *)0x06008000, sMtHornTiles, sizeof(sMtHornTiles));
+        CpuCopy(cel, sMtHornChunks, sizeof(sMtHornChunks));
+        CpuCopy(cex, sMtHornCex, sizeof(sMtHornCex));
+        *paletteFile = (OpenedFile *)&sMtHornPaletteFile;
+        *animFile = (OpenedFile *)&sMtHornAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_ROCK_PATH_TILESET) {
+        /* Rock Path: EoS dungeon.bin #9. */
+        CpuCopy((void *)0x06008000, sRockPathTiles, sizeof(sRockPathTiles));
+        CpuCopy(cel, sRockPathChunks, sizeof(sRockPathChunks));
+        CpuCopy(cex, sRockPathCex, sizeof(sRockPathCex));
+        *paletteFile = (OpenedFile *)&sRockPathPaletteFile;
+        *animFile = (OpenedFile *)&sRockPathAnimFile;
         return;
     }
     LoadBeachCaveFloorTiles((void *)0x06008000, cel, cex, paletteFile, animFile);

@@ -139,6 +139,14 @@ static const struct ScriptCommand s_script_SKY_CH7_START[] = {
     JUMP_SCRIPT(SKY_CH7_EVENING_EVENT),
 };
 
+/* make DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT: the crossroads' free roam at
+ * (8, 4) (Spinda's Café's stairs, the list's Hot Spring). */
+static const struct ScriptCommand s_script_SKY_FREE_ROAM_DEBUG[] = {
+    DEBUGINFO_O(7008),
+    SCENARIO_CALC(SCENARIO_MAIN,  8,  4),
+    SKY_CH3_FREE_ROAM(MAP_SKY_CROSSROADS, 1),
+};
+
 /* make DEBUG_BOOT_EVENT=SKY_APPLE_WOODS_DEBUG_EVENT: into Apple Woods at
  * (8, 2), as after m07a0401. */
 static const struct ScriptCommand s_script_SKY_APPLE_WOODS_DEBUG[] = {

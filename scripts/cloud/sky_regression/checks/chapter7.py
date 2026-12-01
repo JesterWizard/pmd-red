@@ -88,3 +88,15 @@ def ch7_save_continue(t):
     where = t.run.data.get("ch7_saved_continued")
     expect(where == "MAP_SKY_GUILD_B1F_CH7", f"Continue went to {where}")
     return f"Continue: {where}"
+
+
+@check("cafe", "The crossroads' stairs at (8, 4) go down to Spinda's Café (EoS P01P04A) and back up; the "
+               "crossroads' list takes the team to the Hot Spring")
+def cafe_spring(t):
+    yield from t.wait_event("spring_free")
+    got = {k: t.run.data.get(k) for k in ("cafe_free", "cafe_talk", "cafe_back", "spring_free")}
+    got["cafe_free"] = got["cafe_free"][0]
+    expect(got["cafe_free"] == "MAP_SKY_SPINDA_CAFE", f"the stairs went to {got['cafe_free']}")
+    expect(got["cafe_back"] == "MAP_SKY_CROSSROADS", f"the café's way out went to {got['cafe_back']}")
+    expect(got["spring_free"] == "MAP_SKY_HOT_SPRING_CH3", f"the list went to {got['spring_free']}")
+    return ", ".join(f"{k}: {v}" for k, v in got.items())

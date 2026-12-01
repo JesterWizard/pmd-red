@@ -8,8 +8,10 @@
 #ifndef SKY_DROP_ax_starmie
 #include "data/ax/starmie.h"
 #endif
+#ifndef SKY_STORY /* the sky build uses gAxMrmimesky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_mrmime
 #include "data/ax/mrmime.h"
+#endif
 #endif
 #ifndef SKY_STORY /* the sky build uses gAxScythersky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_scyther
