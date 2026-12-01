@@ -1,137 +1,91 @@
-# Sky demake: chapter 10, "The Mystery of Fogbound Lake"
+# Sky demake: chapter 10, "Dusknoir"
 
-`chapter_status.py --chapter 10` means EoS's M10 scripts: EoS's in-game
-chapter 9, "The Mystery of Fogbound Lake" (its card is in m10a0101). The
-expedition climbs Steam Cave and Upper Steam Cave, fights Groudon at the peak,
-meets Uxie, sees Fogbound Lake and its Time Gear, and goes home. After
-m10a1213 EoS's chapter 10 begins (scenario (12, 0)): our chapter 11
-([SkyChapter11.md](SkyChapter11.md)).
+`chapter_status.py --chapter 10` means EoS's M11 scripts: the first half of
+EoS's in-game chapter 10, "Dusknoir" (its card is in m11a0101). Back at the
+guild after the expedition, the crew hears that the famous explorer Dusknoir
+is coming, meets him in Treasure Town, and has dinner with him; that night the
+hero dreams of Grovyle. After m11a0707 the scenario is (13, 0): our chapter 10b
+([SkyChapter10b.md](SkyChapter10b.md)).
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
---chapter 10` (every M10 scene ported; m10d0952 is a flashback EoS plays in
-its chapter 20, after the demo's end: the debug menu's Scenes plays it).
+--chapter 10` (every M11 scene ported; m11d0512 is a flashback EoS plays in a
+later chapter: the debug menu's Scenes plays it; the townsfolk's um11 talks
+are in the free roam).
 
 ## What plays (EoS)
 
 | Coroutine | When (EoS) | Scripts |
 |---|---|---|
-| EVENT_M10_01 | (11, 0): after m09a0701 | m10a0101 (D09P11A: the card, Steam Cave's way in, (11, 1)); the free roam |
-| EVENT_M10_02 / _03 | the way on (enter01) | m10a0201 ("Are you ready?"); at (11, 1) m10a0301 (P03P02A: the guild at the lake, Team Skull's gas, (11, 2)); into Steam Cave |
-| EVENT_M10_04 | fainted in Steam Cave | m10a0401; the way in |
-| EVENT_M10_05 | Steam Cave cleared the first time | m10a0501 (D10P21A: the rest stop, (11, 3)); the free roam |
-| EVENT_M10_06 / _07 | the rest stop's way on | m10a0601; at (11, 3) m10a0701 (the hero's vision, (11, 4)); into Upper Steam Cave |
-| EVENT_M10_08 | fainted in Upper Steam Cave or at the peak | m10a0801; the rest stop |
-| EVENT_M10_09 | Upper Steam Cave cleared at (11, 4) | m10a0901 (D10P41A: the peak), m10a0902 (the guild at the lake), m10a0903, m10a0904 (D09P11A, the rain), m10a0905 (Groudon, (11, 5)); into Steam Cave Peak |
-| EVENT_M10_10 | Upper Steam Cave cleared at (11, 5) | m10a1001; into Steam Cave Peak |
-| EVENT_M10_11_12 | Groudon beaten | m10a1101 (Uxie; EoS's compulsory save); m10a1201 .. m10a1213 (P04P01C / V10P01C / V10P03C / V03P09A: Fogbound Lake, the Volbeat and Illumise, the Time Gear, the way home; (12, 0) and the save) |
+| EVENT_M11_01 | (12, 0): after m10a1213 | m11a0101 (G01P07A: the card); the crew room |
+| EVENT_M11_02 | leaving the crew room at (12, 0) | c00a0101 (the address), m11a0201 (Dusknoir is coming: (12, 1)); B2F |
+| EVENT_M11_03 | the day's end at (12, 1) | c00a0501, c00a0601 (dinner), m11a0301 ((12, 2)), m11a0303 (G01P01C: the gate at night), c00a0201 (the morning) |
+| EVENT_M11_04 | leaving the crew room at (12, 2) | c00a0101, m11a0401 ((12, 3)); B2F |
+| EVENT_M11_05 | on the way to the west side at (12, 3) (T01P01A enter02, H01P99A enter01) | m11a0501 (T01P02A: Dusknoir, (12, 4)), m11a0502 (B2F) |
+| EVENT_M11_06_07 | the day's end at (12, 4) | m11a0601 (dinner with Dusknoir), m11a0702 .. m11a0707 (the night, the dream: (13, 0)); c00a0201 (the morning: chapter 10b) |
+
+A day ends as EoS's do: after a dungeon (`SKY_DAY_END`, which goes on with
+`SKY_CH10_DAY_END_EVENT` at (12, 1) and (12, 4)).
 
 ## How it is built
 
-- **Dungeons**: EoS's Steam Cave (14) on Red's Frosty Forest (`DUNGEON_ENTER`
-  13), Upper Steam Cave (15) on Frosty Grotto (14), Steam Cave Peak (16) on
-  Magma Cavern Pit (18): EoS floors (1F-8F, 1F-7F, both going up), spawns,
-  items, floor properties, EoS tileset 12 on Red id 0x2E (Magma Cavern's: lava,
-  Rock camouflage) and music ("Steam Cave" 965, "Upper Steam Cave" 966).
-
-  ```bash
-  tools/make_sky_dungeon_floors.py EOS.nds 14 sSteamCave > src/data/sky_steam_cave_floors.h
-  tools/make_sky_dungeon_floors.py EOS.nds 15 sUpperSteamCave > src/data/sky_upper_steam_cave_floors.h
-  tools/make_sky_dungeon_floors.py EOS.nds 16 sSteamCavePeak --boss-codes 16 > src/data/sky_steam_cave_peak_floors.h
-  tools/convert_eos_dungeon_tileset.py EOS.nds 12 sSteamCave > src/data/sky_steam_cave_tileset.h
-  tools/convert_eos_dungeon_tileset.py EOS.nds bg2 sSteamCavePeak > src/data/sky_steam_cave_peak_tileset.h
-  ```
-
-  (`make_sky_dungeon_floors.py` now names Farfetch'd, and leaves out the Pure
-  Seed and the All-Mach Orb; EoS's Foe-Hold Orb is Red's Petrify Orb.) After
-  any of them `SKY_CH10_GETOUT_EVENT` runs (their scriptID3 in
-  src/code_80A26CC.c).
-- **The Groudon fight**: the peak is EoS's fixed floor 3 in Red's Skarmory room
-  (`FIXED_ROOM_MT_STEEL_SKARMORY`, Groudon in its slot, EoS's boss stats) on
-  EoS's fixed-floor background 2 (Red pre-drawn id 0x43, 926 tiles: the grid
-  tiles move after them), as Mt. Bristle Peak's Drowzee:
-  [`src/dungeon_cutscene_steam_cave.c`](../../src/dungeon_cutscene_steam_cave.c)
-  (`CUTSCENE_STEAM_CAVE_PEAK`) sets the team and Groudon up, plays the boss
-  transition and Boss Battle!, and wins the dungeon once Groudon is down. The
-  scene on the ground (m10a0905 / m10a1001) keeps EoS's white flashes.
-- **Maps**: `MAP_SKY_STEAM_CAVE` (D09P11A), `MAP_SKY_UPPER_STEAM_CAVE`
-  (D10P21A), `MAP_SKY_STEAM_CAVE_PEAK` (D10P41A), `MAP_SKY_FOGBOUND_LAKE`
-  (P04P01C), `MAP_SKY_FOGBOUND_LAKE_GEYSERS` (V10P01C, its tile animation
-  kept), `MAP_SKY_FOGBOUND_LAKE_TIME_GEAR` (V10P03C); chapter 9's P03P02A and
-  chapter 3's V03P09A as `MAP_SKY_FOGGY_FOREST_END_CH10` / `MAP_SKY_TIME_FLOW_CH10`
-  (gs189); the free roam's `MAP_SKY_STEAM_CAVE_CH3`, `MAP_SKY_UPPER_STEAM_CAVE_CH3`
-  (gs181). `tools/add_sky_ground_map.py` now registers a map whose id is a
-  prefix of another's (`..._LAKE` / `..._LAKE_VIEW`) and a converted BPA.
-  Station: gs189 (Red's Mt. Thunder middle slot),
-  [`events/sky/scenes/sky_d06p02_scenes.scene`](../../events/sky/scenes/sky_d06p02_scenes.scene):
+- **Maps**: `MAP_SKY_GUILD_ENTRANCE_NIGHT` (G01P01C, pixel-identical); the
+  guild's maps, Treasure Town's west side, the time flow, Steam Cave's peak,
+  Fogbound Lake and Grovyle's close-up under gs190 ids (`MAP_SKY_*_CH11`).
+  Station: gs190 (Red's Mt. Thunder end slot),
+  [`events/sky/scenes/sky_d06p03_scenes.scene`](../../events/sky/scenes/sky_d06p03_scenes.scene):
 
   ```bash
   python3 tools/event_editor/ch10/station.py EOS.nds   # eos_import.py --chapter10-station + its touches
   ```
 
-  Its touches: m10a0201 / m10a0601 hand over to the event scripts
-  (`SKY_CH10_LAKESHORE_EVENT`, `SKY_CH10_VISION_EVENT`) where EoS calls
-  EVENT_M10_03 / _07; m10a1213's Treasure Bag reward and the Special
-  Episode's unlock (Igglybuff the Prodigy) are left out (Red's bag keeps its
-  size; the demo has no Special Episodes); EoS's effects with no GBA
-  counterpart are comments.
-- **Actors**: Groudon, Uxie, and Fogbound Lake's four Volbeat and four
-  Illumise (a kind each, as `SKY_LIVES_MAGNEMITE2`: Red keeps one ground actor
-  a kind): `SKY_LIVES_GROUDON` .. `SKY_LIVES_ILLUMISE4` (213-222).
-- **Objects**: `tools/add_sky_ornament.py` (new: every table an EoS object
-  needs, in one step): the lake's lights (v10p01c1-3, one palette: Red has two
-  extra object palettes on screen, and three made the geysers' scene stop on a
-  fatal error), the water over the Time Gear (v10p03c1), Team Skull's gas
-  (g01p03a2) and Steam Cave's small steam vents (d09p11a2, d09p11a3). EoS's
-  big vent and steam burst (d09p11a1, d57p41a1) are left out: beside the way
-  in's 2700 streamed tiles either one broke the free roam's map.
-- **Card**: `tools/make_sky_chapter_cards.py`, EoS's chapter 9 card over
-  V09P04A (156, 140).
-- **Sound**: EoS se 0x1B02-0x1B17 (Groudon's steps and roars, the explosion,
-  Uxie, the lake's light, the guild charging in) as slots 577-590 (the charge
-  loops); music: the Sky Jukebox's "Steam Cave", "Upper Steam Cave", "Time
-  Gear", "Time Restored", "Memories Returned", and EoS bgm0106 "Rain1" as
-  story song 84 (with chapter 12's "Ocean3" and "Static Noise", 85 and 86).
+  Its touches: EoS's calls with no GBA counterpart (the camera's default, the
+  music's volume, background effects and weather) as comments; Dusknoir's
+  emotes play without their `WAIT_EFFECT` (his sprite never ends one: the
+  scene stalled at his first "!").
+- **Actors**: Dusknoir (`SKY_LIVES_DUSKNOIR`, 223) and Spinda's Café's
+  Sneasel (`SKY_LIVES_SNEASEL`, 224).
+  Dusknoir's sprite is uncropped (`convert ... 519 dusknoir --max-tiles 0`:
+  his poses take up to 36 tiles, his tail below his body; at EoS's body size
+  1, 16 tiles, the tail was cut off), and a ground actor of his takes three
+  VRAM units (src/ground_sprite_monster.c, as Arbok's and Drapion's two).
+- **Card**: `tools/make_sky_chapter_cards.py`, EoS's chapter 10 card over
+  V02P02A (156, 140).
+- **Sound**: EoS se 0x1411 (the guild's applause, loops) as slot 591.
 - **Flow**: [`src/data/ground/sky/sky_ch10_events.h`](../../src/data/ground/sky/sky_ch10_events.h)
-  in Red's `EVENT_M01E09A_*` slots. m09a0701 now goes on with
-  `SKY_CH10_ARRIVAL_EVENT`; EVENT_DIVIDE / Continue at (11, 0) plays the
-  arrival, after m10a1101's save (`SKY_CH10_FLAG_SAVED`, EoS's bit 8)
-  `SKY_CH10_AFTER_SAVE_EVENT`, any other (11, x) is the free roam. A save from
-  the old demo end at (11, 0) goes on with the arrival.
+  in Red's `EVENT_M01E09A_L013` .. `EVENT_M01E10A_L002`. m10a1213 goes on
+  with `SKY_CH10_ARRIVAL_EVENT`; EVENT_DIVIDE_SECOND at (12, 0) plays it, any
+  other (12, x) is the free roam; leaving the crew room from (12, 0) runs
+  `SKY_CH10_ADDRESS_EVENT` (`SKY_CH3_ADDRESS`; also chapter 10b's mornings).
+  A save from the old demo end at (12, 0) goes on with chapter 10.
 
 ## Free roam
 
-Steam Cave's way in (gs181 group 71) and the rest stop in Upper Steam Cave
-(group 72), `tools/event_editor/ch10/camps.py`:
+`tools/event_editor/ch10/free_roam_splice.py` (after `ch3/free_roam.py`, which
+now has chapter 10's sets):
 
 ```bash
-python3 tools/event_editor/ch10/camps.py EOS.nds
+python3 tools/event_editor/ch3/free_roam.py EOS.nds
+python3 tools/event_editor/ch10/free_roam_splice.py EOS.nds
 ```
 
-- Nobody else is there (EoS's um1000 shows no one at (11, x)).
-- The way on (EoS enter01): `SKY_STEAM_CAVE_WAY_ON_EVENT` / `SKY_REST_STOP_WAY_ON_EVENT`.
-- The Kangaskhan Rock (D09P11A enter06: "Check Storage" / "Save") and the
-  rest stop's (D10P21A enter02: "Save"); Continue comes back beside it.
-
-## Differences from EoS
-
-- m10a1213's world map (the clouds lift from Fogbound Lake: EoS's level 1 to
-  2, gs189 group 29, [SkyChapter13.md](SkyChapter13.md), "The world map's
-  levels") fades between the two panels where EoS's clouds dissolve.
-- The Treasure Bag reward and the Special Episode's unlock are left out.
-- Two of Steam Cave's steam objects are left out (above).
+- EoS's um11 sectors 2 ((12, 1)-(12, 2)), 4 ((12, 3)) and 5 (from (12, 4))
+  in the guild and Treasure Town; Spinda's Café (sector 2), the Hot Spring
+  (2 / 4 / 5) and Sharpedo Bluff (2 / 5) as sectors of their own.
+- The square's west exit and Sharpedo Bluff's way back run
+  `SKY_CH10_TOWN_EVENT` at (12, 3) (EoS T01P01A enter02, H01P99A enter01).
 
 ## Debug boots
 
-- `make DEBUG_BOOT_EVENT=SKY_CH10_START`: (11, 0), the arrival at Steam Cave.
-- `make DEBUG_BOOT_EVENT=SKY_REST_STOP_DEBUG_EVENT`: the rest stop at (11, 4).
-- `make DEBUG_BOOT_EVENT=SKY_STEAM_CAVE_PEAK_DEBUG_EVENT`: EVENT_M10_09 and the Groudon fight.
+- `make DEBUG_BOOT_EVENT=SKY_CH10_START`: (12, 0).
+- New: `make DEBUG_BOOT_EVENT=... DEBUG_BOOT_SCENARIO=M,S` sets SCENARIO_MAIN
+  before the event (`SKY_FREE_ROAM_DEBUG_EVENT` then keeps it): e.g.
+  `DEBUG_BOOT_EVENT=SKY_CH10_DAY_END_EVENT DEBUG_BOOT_SCENARIO=12,4`.
 
 ## Tests
 
-`scripts/cloud/sky_regression.sh --rom ch10 --rom ch10peak`
+`scripts/cloud/sky_regression.sh --rom ch10 --rom ch10night --rom ch10town --rom ch10dusk`
 ([`checks/chapter10.py`](../../scripts/cloud/sky_regression/checks/chapter10.py)):
-`ch10` plays the arrival, the free roam and the way on (m10a0301) into Steam
-Cave; `ch10peak` plays EVENT_M10_09 in EoS's order, wins the Groudon fight,
-saves at m10a1101, Continues through Fogbound Lake to (12, 0) and chapter
-11's crew room. `ch9forest` now
-ends with chapter 10's arrival.
+the card and EVENT_M11_02; (12, 1)'s end to the morning and EVENT_M11_04; the
+square's west exit at (12, 3) (EVENT_M11_05); (12, 4)'s end to (13, 0) and
+chapter 10b's crew room.
+`ch9peak` now ends at chapter 10's crew room.

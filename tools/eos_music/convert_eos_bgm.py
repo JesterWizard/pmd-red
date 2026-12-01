@@ -103,7 +103,7 @@ SONGS = [
     # (Wigglytuff's YOOM, m06a0501). Team Skull (bgm0134) is the Sky Jukebox's.
     (82, 104, "sky_earthquake2"),
     (83, 105, "sky_earthquake3"),
-    # chapters 10 and 12 (SkyChapter10.md, SkyChapter12.md): EoS bgm0106 "Rain1"
+    # chapters 9 and 10b (SkyChapter9.md, SkyChapter10b.md): EoS bgm0106 "Rain1"
     # (the base camp in the rain, m10a0904), bgm0182 "Ocean3" (the guild's
     # gate at night, m12a0102, on the second BGM player) and bgm0112 "Static
     # Noise" (Amp Clearing's storm, m12a1001).

@@ -37,7 +37,12 @@ is never committed). The choreography and text follow the EoS scene scripts
 ![Chapter 1 in the GBA engine](images/sky_demake.png)
 
 It is the default story of the modern build on this branch (`STORY=sky`).
-The game is a demo of chapters 1 to 4: after chapter 1's beach epilogue
+The game is a demo of EoS's chapters 1 to 11. The port's chapters are
+numbered as EoS's own (its chapter cards); where one EoS chapter spans two of
+its script sets, the second half is "b": 6b (EoS's M07 scripts, the end of
+chapter 6) and 10b (M12, the end of chapter 10). `chapter_status.py
+--chapter N` takes EoS's chapter, `--scripts NN` its script set. After
+chapter 1's beach epilogue
 ("And so...") it asks whether to save and goes on with chapter 2, "The New
 Guild Recruits" (Wigglytuff's Guild, the team's name, Drenched Bluff:
 [SkyChapter2.md](SkyChapter2.md#what-plays)); after chapter 2's good night
@@ -50,17 +55,17 @@ footprint mini-game: [SkyChapter4.md](SkyChapter4.md#what-plays)), and chapter
 night: [SkyChapter5.md](SkyChapter5.md)), and chapter 6, "Team Skull" (the
 expedition announced, Team Skull, sentry duty again:
 [SkyChapter6.md](SkyChapter6.md)), and its second half (EoS's M07 scripts:
-the Perfect Apples, Apple Woods: [SkyChapter7.md](SkyChapter7.md)), and
+the Perfect Apples, Apple Woods: [SkyChapter6b.md](SkyChapter6b.md)), and
 chapter 7, "The Guild's Big Expedition" (EoS's M08 scripts: Craggy Coast or
-Side Path, Mt. Horn or Rock Path: [SkyChapter8.md](SkyChapter8.md)), and
+Side Path, Mt. Horn or Rock Path: [SkyChapter7.md](SkyChapter7.md)), and
 chapter 8, "Groudon's Heart" (EoS's M09 scripts: the base camp, Foggy Forest,
-Fogbound Lake: [SkyChapter9.md](SkyChapter9.md)), and chapter 9, "The
+Fogbound Lake: [SkyChapter8.md](SkyChapter8.md)), and chapter 9, "The
 Mystery of Fogbound Lake" (EoS's M10 scripts: Steam Cave, Groudon, Uxie, the
-Time Gear: [SkyChapter10.md](SkyChapter10.md)), and chapter 10, "Dusknoir"
-(EoS's M11 scripts: [SkyChapter11.md](SkyChapter11.md)) and its second half
+Time Gear: [SkyChapter9.md](SkyChapter9.md)), and chapter 10, "Dusknoir"
+(EoS's M11 scripts: [SkyChapter10.md](SkyChapter10.md)) and its second half
 (EoS's M12 scripts: Amp Plains, Manectric, the beach:
-[SkyChapter12.md](SkyChapter12.md)), and chapter 11, "Grovyle the Thief"
-(EoS's M13 scripts: Northern Desert: [SkyChapter13.md](SkyChapter13.md)). At
+[SkyChapter10b.md](SkyChapter10b.md)), and chapter 11, "Grovyle the Thief"
+(EoS's M13 scripts: Northern Desert: [SkyChapter11.md](SkyChapter11.md)). At
 scenario (14, 6)
 it asks whether to save, shows "The demo
 ends here. Look forward to updates!" and returns to the title screen.

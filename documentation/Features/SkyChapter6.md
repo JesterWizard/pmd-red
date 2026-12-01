@@ -3,8 +3,8 @@
 EoS's chapter 6 on the GBA: the guild plans an expedition, Team Skull turns up
 at the boards (Koffing and Zubat, the pair from the Beach Cave pit, and their
 chief Skuntank), a day of jobs, sentry duty again, and Team Skull joining the
-guild "as allies" until Wigglytuff's YOOM settles the matter. Chapter 7
-(EoS's M07 scripts, the Perfect Apples: SkyChapter7.md) follows at (8, 0).
+guild "as allies" until Wigglytuff's YOOM settles the matter. Chapter 6b
+(EoS's M07 scripts, the Perfect Apples: SkyChapter6b.md) follows at (8, 0).
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
 --chapter 6` (44 of 72 scripts ported; what is left is listed under "Left
@@ -20,7 +20,7 @@ out").
 | EVENT_M06_03 | the next morning, leaving the crew room | c00a0101 (sector 2), m06a0301 ("Today again...") |
 | EVENT_M06_04 | the morning after | c00a0101 (sector 2), m06a0401 (Loudred: sentry duty, (7, 4); (7, 5) when the team says it knows the job), m06a0402 (V04P01A) / m06a0403 until (7, 5), then HA_MIHARIBAN (the mini-game, c00a1701) |
 | EVENT_M06_05 | the next morning, at (7, 5) | m06a0501 (G01P04A: Team Skull introduced as the expedition's allies, Wigglytuff's YOOM, (7, 6)) |
-| EVENT_HA_YU_KI | the day's end at (7, 6) | (8, 0) and EVENT_DIVIDE before dinner: EoS's M07 (SkyChapter7.md) |
+| EVENT_HA_YU_KI | the day's end at (7, 6) | (8, 0) and EVENT_DIVIDE before dinner: EoS's M07 (SkyChapter6b.md) |
 
 EoS's own triggers for EVENT_M06_02-05 are in arm9's tables, not in
 unionall.ssb; the demake keys them as above: the first (7, 2) morning plays
@@ -48,7 +48,7 @@ the next (7, 2) morning plays EVENT_M06_04.
   (the crew room's exit on a (7, x) morning: `SKY_CH3_ADDRESS` jumps there
   from (7, 0)), `SKY_CH6_B1F_EVENT` (gs181's trigger in front of B2F's ladder
   at (7, 1)). `SKY_DAY_END` (sky_ch4_events.h) takes (7, 6) to (8, 0) and
-  chapter 7's evening (SkyChapter7.md); EVENT_DIVIDE / Continue at (7, 0) plays the card's morning
+  chapter 6b's evening (SkyChapter6b.md); EVENT_DIVIDE / Continue at (7, 0) plays the card's morning
   unless it was saved, any other (7, x) is the free roam. A save from the old
   demo end at (7, 0) goes on with chapter 6's morning.
 - **Actors**: `SKY_LIVES_SKUNTANK` (207, EoS NPC_SUKATANKU), its sprite
@@ -94,10 +94,10 @@ python3 tools/event_editor/ch6/free_roam_splice.py
   townsfolk, Wigglytuff, Chatot and Loudred.
 - ch6c, um06 sector 5, (7, 6): Team Skull on B1F with the crew.
 - Sharpedo Bluff: Dugtrio with EoS's own lines (um0601 from (7, 2), um0602
-  at (7, 6): `tools/event_editor/ch7/bluff_talk.py`).
+  at (7, 6): `tools/event_editor/ch6b/bluff_talk.py`).
 - Spinda's Café (um06 sectors 35 + 36 from (7, 3), 5 at (7, 6)) and the Hot
-  Spring (um06 sector 3, 5 at (7, 6)): SkyChapter7.md, "Free roam"
-  (`tools/event_editor/ch7/cafe_spring.py`).
+  Spring (um06 sector 3, 5 at (7, 6)): SkyChapter6b.md, "Free roam"
+  (`tools/event_editor/ch6b/cafe_spring.py`).
 
 Left out: EoS's empty um0600 stubs.
 

@@ -61,7 +61,7 @@ static const u8 *const sGroundPlaceNames[] = {
 #endif
     [GROUND_PLACE_LAPIS_CAVE_EXIT] =            _("Lapis Cave Exit"),
 #ifdef SKY_STORY
-    [GROUND_PLACE_MT_BLAZE] = _("Foggy Forest"),   /* chapter 9 */
+    [GROUND_PLACE_MT_BLAZE] = _("Foggy Forest"),   /* chapter 8 */
 #else
     [GROUND_PLACE_MT_BLAZE] =                   _("Mt. Blaze"),
 #endif

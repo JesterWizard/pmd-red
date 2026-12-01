@@ -1,87 +1,61 @@
-"""Chapter 10 (EoS's M10 scripts, "The Mystery of Fogbound Lake":
-documentation/Features/SkyChapter10.md): `ch10` boots at (11, 0)
-(DEBUG_BOOT_EVENT=SKY_CH10_START): EVENT_M10_01 (the card, Steam Cave's way in),
-the free roam, the way on, EVENT_M10_03 (the guild at the lake) into Steam Cave;
-`ch10peak` plays EVENT_M10_09 into Steam Cave Peak, the Groudon fight,
-m10a1101's save, Continue, Fogbound Lake and chapter 11's start at (12, 0)."""
+"""Chapter 10 (EoS's M11 scripts, "Dusknoir": documentation/Features/SkyChapter10.md):
+`ch10` boots at (12, 0): EVENT_M11_01 (the card), the address and m11a0201;
+`ch10night` (12, 1)'s end: EVENT_M11_03 to the morning and EVENT_M11_04;
+`ch10town` the square's west exit at (12, 3): EVENT_M11_05 (Dusknoir in town);
+`ch10dusk` (12, 4)'s end: EVENT_M11_06_07 to (13, 0), chapter 10b's morning."""
 
 from harness import check, expect
 
 from .chapter2 import maps_in_order
 
-# Red's dungeon ids the EoS dungeons are on (src/sky_story.c)
-STEAM_CAVE, UPPER_STEAM_CAVE, STEAM_CAVE_PEAK = 11, 12, 16
-PEAK_MAPS = [("m10a0901", "MAP_SKY_STEAM_CAVE_PEAK"), ("m10a0902", "MAP_SKY_FOGGY_FOREST_END_CH10"),
-             ("m10a0903", "MAP_SKY_STEAM_CAVE_PEAK"), ("m10a0904", "MAP_SKY_STEAM_CAVE"),
-             ("m10a0905", "MAP_SKY_STEAM_CAVE_PEAK")]
-LAKE_MAPS = [("m10a1201", "MAP_SKY_FOGBOUND_LAKE"), ("m10a1202", "MAP_SKY_FOGBOUND_LAKE_GEYSERS"),
-             ("m10a1204", "MAP_SKY_FOGBOUND_LAKE"), ("m10a1205", "MAP_SKY_TIME_FLOW_CH10"),
-             ("m10a1206", "MAP_SKY_FOGBOUND_LAKE"), ("m10a1207", "MAP_SKY_FOGBOUND_LAKE_GEYSERS"),
-             ("m10a1208", "MAP_SKY_FOGBOUND_LAKE"), ("m10a1209", "MAP_SKY_FOGBOUND_LAKE_TIME_GEAR"),
-             ("m10a1210", "MAP_SKY_FOGBOUND_LAKE"), ("m10a1211", "MAP_SKY_FOGBOUND_LAKE_TIME_GEAR"),
-             ("m10a1212", "MAP_SKY_TIME_FLOW_CH10"), ("m10a1213", "MAP_SKY_FOGBOUND_LAKE"),
-             ("m10a1213's world map", "MAP_SKY_WORLD_MAP_CH10"), ("the clouds lift", "MAP_SKY_WORLD_MAP_2")]
+
+@check("ch10", "(12, 0) plays EVENT_M11_01 (the card, m11a0101) to the crew room; leaving it, the address "
+               "and m11a0201 (EVENT_M11_02) to B2F at (12, 1)")
+def ch10_start(t):
+    r = yield from maps_in_order(t, [("m11a0101", "MAP_SKY_GUILD_CREW_ROOM_CH10"), ("the crew room", "MAP_SKY_GUILD_CREW_ROOM_CH3"),
+                                     ("c00a0101", "MAP_SKY_GUILD_B2F_CH3"), ("m11a0201", "MAP_SKY_GUILD_B2F_CH10")],
+                                 lambda f: t.events.get("ch10_b2f") == f.n)
+    sc, where = t.run.data["ch10_b2f"]
+    expect(sc == (12, 1), f"scenario {sc}")
+    return f"{r}; B2F at {sc}"
 
 
-@check("ch10", "(11, 0) plays EVENT_M10_01 (the card, m10a0101) to the free roam at Steam Cave's way in (11, 1)")
-def ch10_arrival(t):
-    r = yield from maps_in_order(t, [("m10a0101", "MAP_SKY_STEAM_CAVE"), ("the way in", "MAP_SKY_STEAM_CAVE_CH3")],
-                                 lambda f: t.events.get("ch10_free") == f.n)
-    sc, where, _ = t.run.data["ch10_free"]
-    expect(sc == (11, 1), f"scenario {sc}")
-    return f"{r}; the free roam at {sc}"
+@check("ch10night", "(12, 1)'s end plays EVENT_M11_03 (dinner, m11a0301, the gate at night m11a0303, the "
+                    "morning) to (12, 2); leaving the crew room, EVENT_M11_04 (m11a0401) to B2F at (12, 3)")
+def ch10_night(t):
+    r = yield from maps_in_order(t, [("c00a0601", "MAP_SKY_GUILD_MESS_HALL"),
+                                     ("m11a0301", "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH10"),
+                                     ("m11a0303", "MAP_SKY_GUILD_ENTRANCE_NIGHT"),
+                                     ("the morning", "MAP_SKY_GUILD_CREW_ROOM_CH3"), ("m11a0401", "MAP_SKY_GUILD_B2F_CH10")],
+                                 lambda f: t.events.get("ch10_b2f3") == f.n)
+    sc, _ = t.run.data["ch10_morning"]
+    expect(sc == (12, 2), f"the morning at {sc}")
+    sc, _ = t.run.data["ch10_b2f3"]
+    expect(sc == (12, 3), f"B2F at {sc}")
+    return f"{r}; B2F at {sc}"
 
 
-@check("ch10", "The way on (m10a0201, \"Yes\") plays EVENT_M10_03 (m10a0301: the guild at the lake, Team Skull's "
-               "gas) and enters Steam Cave at (11, 2)")
-def ch10_way_on(t):
-    r = yield from maps_in_order(t, [("m10a0201", "MAP_SKY_STEAM_CAVE"), ("m10a0301", "MAP_SKY_FOGGY_FOREST_END_CH10")],
-                                 lambda f: t.events.get("ch10_dungeon") == f.n)
-    sc, loc = t.run.data["ch10_dungeon"]
-    expect(sc == (11, 2), f"scenario {sc}")
-    expect(loc[0] == STEAM_CAVE, f"dungeon {loc} (expected {STEAM_CAVE}: Frosty Forest plays Steam Cave)")
-    return f"{r}; into Steam Cave at {sc}"
+@check("ch10town", "At (12, 3) the square's west exit plays EVENT_M11_05 (m11a0501: Dusknoir in Treasure Town, "
+                   "m11a0502) to B2F at (12, 4)")
+def ch10_town(t):
+    r = yield from maps_in_order(t, [("m11a0501", "MAP_SKY_TREASURE_TOWN_WEST_CH10"), ("m11a0502", "MAP_SKY_GUILD_B2F_CH10")],
+                                 lambda f: t.events.get("ch10_town") == f.n)
+    sc, _ = t.run.data["ch10_town"]
+    expect(sc == (12, 4), f"scenario {sc}")
+    return f"{r}; B2F at {sc}"
 
 
-@check("ch10peak", "Upper Steam Cave cleared at (11, 4) plays EVENT_M10_09 in EoS's order (the peak, the guild at "
-                   "the lake, the base camp, Groudon) into Steam Cave Peak at (11, 5)")
-def ch10_peak(t):
-    r = yield from maps_in_order(t, PEAK_MAPS, lambda f: t.events.get("ch10_peak") == f.n)
-    sc, loc = t.run.data["ch10_peak"]
-    expect(sc == (11, 5), f"scenario {sc}")
-    expect(loc[0] == STEAM_CAVE_PEAK, f"dungeon {loc} (expected {STEAM_CAVE_PEAK}: Magma Cavern Pit plays the peak)")
-    return f"{r}; the peak {loc} at {sc}"
-
-
-@check("ch10peak", "The Groudon fight is won; EVENT_M10_11_12: m10a1101 (Uxie) to its save")
-def ch10_groudon(t):
-    yield from t.wait_event("ch10_peak_left")
-    expect("ch10peak_fight" in t.events, "no fight on the peak's floor")
-    yield from t.wait_event("ch10_saved")
-    sc, where = t.run.data["ch10_saved"]
-    expect(where == "MAP_SKY_STEAM_CAVE_PEAK", f"saved on {where}")
-    return f"saved on {where} at {sc}"
-
-
-@check("ch10peak", "Continue from m10a1101's save plays Fogbound Lake's scenes in EoS's order (m10a1201 .. "
-                   "m10a1213), then (12, 0): chapter 11's card and crew room")
-def ch10_lake(t):
-    yield from t.wait_event("ch10_continued")
-    r = yield from maps_in_order(t, LAKE_MAPS + [("m11a0101", "MAP_SKY_GUILD_CREW_ROOM_CH11")],
-                                 lambda f: t.events.get("ch10_next_chapter") == f.n)
-    sc, where = t.run.data["ch10_next_chapter"]
-    expect(sc == (12, 0), f"scenario {sc}")
-    return f"{r}; chapter 11: {where} at {sc}"
-
-
-@check("ch10rest", "Upper Steam Cave's rest stop (a one-layer EoS map) draws, and its way on (m10a0601) enters "
-                   "Upper Steam Cave at (11, 4)")
-def ch10_rest_stop(t):
-    yield from t.wait_event("rest_free")
-    sc, where, colours = t.run.data["rest_free"]
-    expect(where == "MAP_SKY_UPPER_STEAM_CAVE_CH3", f"free roam on {where}")
-    expect(colours >= 8, f"the map drew {colours} colours (a broken map draws a few)")
-    yield from t.wait_event("rest_dungeon")
-    sc2, loc = t.run.data["rest_dungeon"]
-    expect(loc[0] == UPPER_STEAM_CAVE, f"dungeon {loc} (expected {UPPER_STEAM_CAVE}: Frosty Grotto plays Upper Steam Cave)")
-    return f"{where} at {sc} ({colours} colours); into Upper Steam Cave at {sc2}"
+@check("ch10dusk", "(12, 4)'s end plays EVENT_M11_06_07 in EoS's order (dinner with Dusknoir, the night, the "
+                   "dream) to (13, 0): chapter 10b's morning in the crew room")
+def ch10_dusk(t):
+    r = yield from maps_in_order(t, [("m11a0601", "MAP_SKY_GUILD_MESS_HALL_CH10"),
+                                     ("m11a0702", "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH10"),
+                                     ("m11a0703", "MAP_SKY_TIME_FLOW_CH10"),
+                                     ("m11a0704", "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH10"),
+                                     ("m11a0705", "MAP_SKY_STEAM_CAVE_PEAK_CH10"),
+                                     ("m11a0706", "MAP_SKY_FOGBOUND_LAKE_CH10"),
+                                     ("m11a0707", "MAP_SKY_GROVYLE_CLOSEUP_CH10")],
+                                 lambda f: t.events.get("ch10_next_morning") == f.n)
+    sc, where = t.run.data["ch10_next_morning"]
+    expect(sc == (13, 0), f"scenario {sc}")
+    return f"{r}; {where} at (13, 0)"

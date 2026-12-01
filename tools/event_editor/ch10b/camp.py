@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Chapter 12's free roam (gs181): Far Amp Plains' rest stop (EoS D12P21A).
+"""Chapter 10b's free roam (gs181): Far Amp Plains' rest stop (EoS D12P21A).
 
-    python3 tools/event_editor/ch12/camp.py EOS.nds
+    python3 tools/event_editor/ch10b/camp.py EOS.nds
 
 Adds group 73 (MAP_SKY_FAR_AMP_PLAINS_CH3) to
 events/sky/scenes/sky_d02p02_scenes.scene and the hub's dispatch to it, as
-chapter 10's rest stop (ch10/camps.py; EoS's D12P21A enter.sse is D10P21A's
+chapter 9's rest stop (ch9/camps.py; EoS's D12P21A enter.sse is D10P21A's
 layer for layer). Nobody else is there in EoS:
 
   * the way on (enter01 -> EVENT_M12_05): SKY_FAR_AMP_WAY_ON_EVENT;
   * the rest stop's rock (OBJECT002, enter02: "Save");
   * entries 1 (after a scene) and 2 (Continue, by the rock).
 
-Running it again makes the group again. Run after ch10/camps.py.
+Running it again makes the group again. Run after ch9/camps.py.
 """
 import subprocess
 import sys
@@ -20,11 +20,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path[:0] = [str(HERE.parent / "ch10")]
-import camps as C  # noqa: E402  (ch10's: imports eos_import, ch3's free_roam, ch5's splice)
+sys.path[:0] = [str(HERE.parent / "ch9")]
+import camps as C  # noqa: E402  (ch9's: imports eos_import, ch3's free_roam, ch5's splice)
 
 E, F = C.E, C.F
-# the talk scripts specialise EoS's branches for chapter 12's scenario
+# the talk scripts specialise EoS's branches for chapter 10b's scenario
 F.SCN[:] = [sc for sc in F.SCN if sc[0] < 11] + [(13, n) for n in range(10)]
 CAMP = dict(group=73, name="far amp rest stop", map="SKY_FAR_AMP_PLAINS_CH3", level="D12P21A",
             bgm="SKY_FAR_AMP_PLAINS", event="SKY_FAR_AMP_WAY_ON_EVENT", trigger=(24, 11, 9, 4),
@@ -32,7 +32,7 @@ CAMP = dict(group=73, name="far amp rest stop", map="SKY_FAR_AMP_PLAINS_CH3", le
             links={1: ((30.5, 33.5, "SOUTH"), (26.5, 33.5, "SOUTH")),
                    2: ((30.5, 35.5, "SOUTH"), (26.5, 35.5, "SOUTH"))},
             objects=[])
-LABEL = 23   # the hub's dispatch label (ch10's are 21, 22)
+LABEL = 23   # the hub's dispatch label (ch9's are 21, 22)
 
 
 def main():
@@ -57,7 +57,7 @@ def main():
     b = s.index("\nend", a + 1)
     s = s[:b] + f"\n    g{c['group']}" + s[b:]
     anchor = "    COND_EQUAL MAP_SKY_UPPER_STEAM_CAVE_CH3 22\n"
-    assert anchor in s, "run ch10/camps.py first"
+    assert anchor in s, "run ch9/camps.py first"
     s = s.replace(anchor, anchor + f"    COND_EQUAL MAP_{c['map']} {LABEL}\n", 1)
     anchor = "  LABEL 22\n    JUMP_STATION 72 0   # rest stop\n"
     s = s.replace(anchor, anchor + f"  LABEL {LABEL}\n    JUMP_STATION {c['group']} 0   # {c['name']}\n", 1)
@@ -67,7 +67,7 @@ def main():
         if m:
             lines[k] = f"    DEBUGINFO line={k + 1}" + (m.group(1) or "")
     out.write_text("\n".join(lines))
-    print(f"{out}: chapter 12's rest stop (g{c['group']})")
+    print(f"{out}: chapter 10b's rest stop (g{c['group']})")
     subprocess.run([sys.executable, str(ROOT / "tools/event_editor/scenes.py"), "check", "--names", str(out)], check=True)
 
 

@@ -2,7 +2,7 @@
 """Dugtrio at Sharpedo Bluff in chapters 5-7 (and Diglett beside him at (8, 1)
 and (8, 2)), with EoS's own lines.
 
-    python3 tools/event_editor/ch7/bluff_talk.py EOS.nds
+    python3 tools/event_editor/ch6b/bluff_talk.py EOS.nds
 
 gs181's Sharpedo Bluff group (g13 in events/sky/scenes/sky_d02p02_scenes.scene)
 is made by hand; this adds sectors 14-18 and their talk scripts (EoS H01P99A

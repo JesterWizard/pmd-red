@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """What of an Explorers of Sky chapter the GBA port has, as a short checklist.
 
-    tools/event_editor/chapter_status.py EOS.nds --chapter 4            # the checklist
+    tools/event_editor/chapter_status.py EOS.nds --chapter 4            # the checklist (EoS's chapter 4)
+    tools/event_editor/chapter_status.py EOS.nds --scripts 12           # EoS's M12 scripts (its chapter 10's second half)
     tools/event_editor/chapter_status.py EOS.nds --chapter 4 --missing m04a0105   # its lines not on the GBA
     tools/event_editor/chapter_status.py EOS.nds --chapter 4 --dump DIR # every script as .exps, to grep
     tools/event_editor/chapter_status.py EOS.nds --script m04a0105 --script c00a0501 ...
+
+--chapter is EoS's in-game chapter (its card), as the port's chapters are
+numbered (6b and 10b: the second halves of chapters 6 and 10, CHAPTER_SCRIPTS);
+--scripts is EoS's script set (the NN of mNNa*, EVENT_MNN_*), which a chapter
+spans one or two of.
 
 Static: reads the ROM and the repository, runs no emulator. For each EoS
 acting script of the chapter (SCRIPT/*/mNNx*.ssb and the umNN* station talk, plus the chapter's station
@@ -294,11 +300,18 @@ def coroutines(eos: Eos, chapter: int) -> list:
 
 # ---------------------------------------------------------------- report
 
+# EoS's chapters (their cards) -> its script sets. Two chapters end in the next
+# set: 6 in m08a01xx-05xx, 11 in m14a01xx-08xx (its card 12 is in m14a0901).
+CHAPTER_SCRIPTS = {"1": [1], "2": [2], "3": [3], "4": [4], "5": [5], "6": [6], "6b": [7],
+                   "7": [8], "8": [9], "9": [10], "10": [11], "10b": [12], "11": [13, 14]}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     ap.add_argument("rom", type=Path, help="Explorers of Sky (US) .nds")
-    ap.add_argument("--chapter", type=int)
+    ap.add_argument("--chapter", help="EoS's chapter (its card), e.g. 9, 10 or 10b (CHAPTER_SCRIPTS)")
+    ap.add_argument("--scripts", type=int, help="EoS's script set NN (mNNa*, EVENT_MNN_*)")
     ap.add_argument("--script", action="append", default=[], help="also this script (name or SCRIPT/LVL/name)")
     ap.add_argument("--missing", action="append", default=[], metavar="NAME",
                     help="list this script's messages that are not on the GBA")
@@ -308,8 +321,22 @@ def main(argv=None) -> int:
     ap.add_argument("--dump", type=Path, metavar="DIR", help="write each script's .exps under DIR")
     ap.add_argument("--cache", type=Path, default=ROOT / "build" / "eos_cache")
     a = ap.parse_args(argv)
+    if a.chapter is not None:
+        if a.chapter not in CHAPTER_SCRIPTS:
+            ap.error(f"--chapter: one of {', '.join(CHAPTER_SCRIPTS)}")
+        sets = CHAPTER_SCRIPTS[a.chapter]
+        rest = list(argv if argv is not None else sys.argv[1:])
+        i = rest.index("--chapter")
+        del rest[i:i + 2]
+        if len(sets) > 1:
+            for m in sets:
+                print(f"=== chapter {a.chapter}: EoS's M{m:02d} scripts")
+                main(rest + ["--scripts", str(m)])
+            return 0
+        a.scripts = sets[0]
+    a.chapter = a.scripts
     if a.chapter is None and not a.script and not a.missing:
-        ap.error("give --chapter N, --script NAME or --missing NAME")
+        ap.error("give --chapter N, --scripts NN, --script NAME or --missing NAME")
 
     eos = Eos(a.rom, a.cache)
     port = Port()
@@ -365,7 +392,7 @@ def main(argv=None) -> int:
                 mark = {"exact": "  ok ", "close": "  ~  ", None: "  -- "}[h]
                 print(f"{mark}l{line:<5} {' '.join(vs[-1].split())[:150]}")
 
-    title = f"chapter {a.chapter}" if a.chapter is not None else "scripts"
+    title = f"EoS's M{a.chapter:02d} scripts" if a.chapter is not None else "scripts"
     n_port = sum(1 for r in rows if r[0] == "ported")
     print(f"{title}: {len(rows)} EoS scripts: {n_port} ported, "
           f"{sum(1 for r in rows if r[0] == 'mention')} only mentioned, "

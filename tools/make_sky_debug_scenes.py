@@ -37,11 +37,11 @@ CH2 = "src/data/ground/sky/sky_ch2_events.h"
 CH3 = "src/data/ground/sky/sky_ch3_events.h"
 CH4 = "src/data/ground/sky/sky_ch4_events.h"
 CH5 = "src/data/ground/sky/sky_ch5_events.h"
+CH8 = "src/data/ground/sky/sky_ch8_events.h"
 CH9 = "src/data/ground/sky/sky_ch9_events.h"
 CH10 = "src/data/ground/sky/sky_ch10_events.h"
+CH10B = "src/data/ground/sky/sky_ch10b_events.h"
 CH11 = "src/data/ground/sky/sky_ch11_events.h"
-CH12 = "src/data/ground/sky/sky_ch12_events.h"
-CH13 = "src/data/ground/sky/sky_ch13_events.h"
 SCENES = {
     "d01p01": "events/sky/scenes/sky_d01p01_scenes.scene",   # gs178, chapter 1
     "d01p02": "events/sky/scenes/sky_d01p02_scenes.scene",   # gs179, Beach Cave's pit
@@ -49,11 +49,11 @@ SCENES = {
     "d02p02": "events/sky/scenes/sky_d02p02_scenes.scene",   # gs181, chapter 3
     "d03p01": "events/sky/scenes/sky_d03p01_scenes.scene",   # gs182, chapter 4
     "d04p01": "events/sky/scenes/sky_d04p01_scenes.scene",   # gs184, chapter 5
-    "d06p01": "events/sky/scenes/sky_d06p01_scenes.scene",   # gs188, chapter 9
-    "d06p02": "events/sky/scenes/sky_d06p02_scenes.scene",   # gs189, chapter 10
-    "d06p03": "events/sky/scenes/sky_d06p03_scenes.scene",   # gs190, chapter 11
-    "d07p01": "events/sky/scenes/sky_d07p01_scenes.scene",   # gs191, chapter 12
-    "d07p02": "events/sky/scenes/sky_d07p02_scenes.scene",   # gs192, chapter 13
+    "d06p01": "events/sky/scenes/sky_d06p01_scenes.scene",   # gs188, chapter 8
+    "d06p02": "events/sky/scenes/sky_d06p02_scenes.scene",   # gs189, chapter 9
+    "d06p03": "events/sky/scenes/sky_d06p03_scenes.scene",   # gs190, chapter 10
+    "d07p01": "events/sky/scenes/sky_d07p01_scenes.scene",   # gs191, chapter 10b
+    "d07p02": "events/sky/scenes/sky_d07p02_scenes.scene",   # gs192, chapter 11
 }
 STATION_FILE = {"gs178": "d01p01", "gs179": "d01p02", "gs180": "d02p01", "gs181": "d02p02",
                 "gs182": "d03p01", "gs184": "d04p01", "gs188": "d06p01", "gs189": "d06p02", "gs190": "d06p03",
@@ -133,35 +133,35 @@ LISTS = [
     (5, "Waterfall Cave cleared", CH5, "SKY_WATERFALL_CAVE_CLEARED", (6, 5), "d04p01", False),
     (5, "The night", CH5, "SKY_CH5_NIGHT", (6, 6), "d04p01", False),
     (5, "Fainted in Waterfall Cave", CH5, "SKY_WATERFALL_CAVE_FAINTED", (6, 5), "d04p01", False),
-    (9, "The base camp", CH9, "SKY_CH9_ARRIVAL", (10, 0), "d06p01", True),
-    (9, "Foggy Forest cleared", CH9, "SKY_FOGGY_FOREST_CLEARED", (10, 2), "d06p01", False),
-    (9, "After the save", CH9, "SKY_CH9_AFTER_SAVE", (10, 2), "d06p01", False),
+    (8, "The base camp", CH8, "SKY_CH8_ARRIVAL", (10, 0), "d06p01", True),
+    (8, "Foggy Forest cleared", CH8, "SKY_FOGGY_FOREST_CLEARED", (10, 2), "d06p01", False),
+    (8, "After the save", CH8, "SKY_CH8_AFTER_SAVE", (10, 2), "d06p01", False),
     # EoS plays these two in its chapters 15 and 19 (not in the demo's story)
-    (9, "Flashbacks (EoS chapters 15, 19)", CH9, "SKY_CH9_FLASHBACKS", (10, 2), "d06p01", False),
-    (10, "Steam Cave", CH10, "SKY_CH10_ARRIVAL", (11, 0), "d06p02", True),
-    (10, "The guild at the lake", CH10, "SKY_CH10_LAKESHORE", (11, 1), "d06p02", False),
-    (10, "The vision", CH10, "SKY_CH10_VISION", (11, 3), "d06p02", False),
-    (10, "The peak: Groudon", CH10, "SKY_STEAM_CAVE_PEAK", (11, 4), "d06p02", False),
-    (10, "Groudon beaten", CH10, "SKY_GROUDON_BEATEN", (11, 5), "d06p02", False),
-    (10, "Fogbound Lake", CH10, "SKY_CH10_AFTER_SAVE", (11, 5), "d06p02", False),
+    (8, "Flashbacks (EoS chapters 15, 19)", CH8, "SKY_CH8_FLASHBACKS", (10, 2), "d06p01", False),
+    (9, "Steam Cave", CH9, "SKY_CH9_ARRIVAL", (11, 0), "d06p02", True),
+    (9, "The guild at the lake", CH9, "SKY_CH9_LAKESHORE", (11, 1), "d06p02", False),
+    (9, "The vision", CH9, "SKY_CH9_VISION", (11, 3), "d06p02", False),
+    (9, "The peak: Groudon", CH9, "SKY_STEAM_CAVE_PEAK", (11, 4), "d06p02", False),
+    (9, "Groudon beaten", CH9, "SKY_GROUDON_BEATEN", (11, 5), "d06p02", False),
+    (9, "Fogbound Lake", CH9, "SKY_CH9_AFTER_SAVE", (11, 5), "d06p02", False),
     # EoS plays this one in its chapter 20 (not in the demo's story)
-    (10, "Flashback (EoS chapter 20)", CH10, "SKY_CH10_FLASHBACKS", (11, 5), "d06p02", False),
-    (11, "The morning: Dusknoir", CH11, "SKY_CH11_ARRIVAL", (12, 0), "d06p03", True),
-    (11, "The address", CH11, "SKY_CH11_ADDRESS", (12, 0), "d06p03", False),
-    (11, "Dusknoir in town", CH11, "SKY_CH11_TOWN", (12, 3), "d06p03", False),
-    (11, "The night", CH11, "SKY_CH11_DAY_END", (12, 1), "d06p03", False),
-    (11, "Flashback (a later chapter)", CH11, "SKY_CH11_FLASHBACKS", (12, 4), "d06p03", False),
-    (12, "To Amp Plains", CH12, "SKY_AMP_PLAINS_ENTER", (13, 1), "d07p01", True),
-    (12, "Far Amp Plains: the way on", CH12, "SKY_FAR_AMP_WAY_ON", (13, 2), "d07p01", False),
-    (12, "Treasure Town", CH12, "SKY_CH12_TOWN", (13, 2), "d07p01", False),
-    (12, "After the dungeons", CH12, "SKY_CH12_GETOUT", (13, 3), "d07p01", False),
-    (12, "The beach", CH12, "SKY_CH12_AFTER_SAVE", (13, 4), "d07p01", False),
-    (12, "Flashbacks (later chapters)", CH12, "SKY_CH12_FLASHBACKS", (13, 4), "d07p01", False),
-    (13, "The news: Grovyle", CH13, "SKY_CH13_ARRIVAL", (14, 0), "d07p02", True),
-    (13, "The plan", CH13, "SKY_CH13_GUILD", (14, 1), "d07p02", False),
-    (13, "To Northern Desert", CH13, "SKY_NORTHERN_DESERT_ENTER", (14, 2), "d07p02", False),
-    (13, "After Northern Desert", CH13, "SKY_CH13_GETOUT", (14, 4), "d07p02", False),
-    (13, "The vision", CH13, "SKY_CH13_VISION", (14, 5), "d07p02", False),
+    (9, "Flashback (EoS chapter 20)", CH9, "SKY_CH9_FLASHBACKS", (11, 5), "d06p02", False),
+    (10, "The morning: Dusknoir", CH10, "SKY_CH10_ARRIVAL", (12, 0), "d06p03", True),
+    (10, "The address", CH10, "SKY_CH10_ADDRESS", (12, 0), "d06p03", False),
+    (10, "Dusknoir in town", CH10, "SKY_CH10_TOWN", (12, 3), "d06p03", False),
+    (10, "The night", CH10, "SKY_CH10_DAY_END", (12, 1), "d06p03", False),
+    (10, "Flashback (a later chapter)", CH10, "SKY_CH10_FLASHBACKS", (12, 4), "d06p03", False),
+    (10, "To Amp Plains", CH10B, "SKY_AMP_PLAINS_ENTER", (13, 1), "d07p01", True),
+    (10, "Far Amp Plains: the way on", CH10B, "SKY_FAR_AMP_WAY_ON", (13, 2), "d07p01", False),
+    (10, "Treasure Town", CH10B, "SKY_CH10B_TOWN", (13, 2), "d07p01", False),
+    (10, "After the dungeons", CH10B, "SKY_CH10B_GETOUT", (13, 3), "d07p01", False),
+    (10, "The beach", CH10B, "SKY_CH10B_AFTER_SAVE", (13, 4), "d07p01", False),
+    (10, "Flashbacks (later chapters)", CH10B, "SKY_CH10B_FLASHBACKS", (13, 4), "d07p01", False),
+    (11, "The news: Grovyle", CH11, "SKY_CH11_ARRIVAL", (14, 0), "d07p02", True),
+    (11, "The plan", CH11, "SKY_CH11_GUILD", (14, 1), "d07p02", False),
+    (11, "To Northern Desert", CH11, "SKY_NORTHERN_DESERT_ENTER", (14, 2), "d07p02", False),
+    (11, "After Northern Desert", CH11, "SKY_CH11_GETOUT", (14, 4), "d07p02", False),
+    (11, "The vision", CH11, "SKY_CH11_VISION", (14, 5), "d07p02", False),
 ]
 # the dungeons, by their debug events: (chapter, name, script id, before which list)
 DUNGEONS = [
@@ -169,8 +169,8 @@ DUNGEONS = [
     (3, "Mt. Bristle (dungeon)", "SKY_MT_BRISTLE_DEBUG_EVENT", "SKY_MT_BRISTLE_CLEARED"),
     (3, "Mt. Bristle's peak: Drowzee", "SKY_MT_BRISTLE_PEAK_DEBUG_EVENT", "SKY_MT_BRISTLE_PEAK_CLEARED"),
     (5, "Waterfall Cave (dungeon)", "SKY_WATERFALL_CAVE_DEBUG_EVENT", "SKY_WATERFALL_CAVE_CLEARED"),
-    (9, "Foggy Forest (dungeon)", "SKY_FOGGY_FOREST_DEBUG_EVENT", "SKY_FOGGY_FOREST_CLEARED"),
-    (10, "Upper Steam Cave's rest stop", "SKY_REST_STOP_DEBUG_EVENT", "SKY_STEAM_CAVE_PEAK"),
+    (8, "Foggy Forest (dungeon)", "SKY_FOGGY_FOREST_DEBUG_EVENT", "SKY_FOGGY_FOREST_CLEARED"),
+    (9, "Upper Steam Cave's rest stop", "SKY_REST_STOP_DEBUG_EVENT", "SKY_STEAM_CAVE_PEAK"),
 ]
 LABEL_MAX = 30   # what fits the list window after the chapter (src/custom_debug_menu.c)
 MAP_SCENE_FILE = {"MAP_TINY_WOODS_END": "d01p02", "MAP_TINY_WOODS_ENTRY": "d01p01"}
@@ -288,7 +288,7 @@ def main() -> int:
                 print(f"skipped {name} line {k}: a jump back before this scene", file=sys.stderr)
             elif first and divide:
                 entries.append((chapter, f"{eos} {desc}", f"Chapter {chapter} from its start: {title}",
-                                (chapter + 1, 0), None, "EVENT_DIVIDE"))
+                                (entry[0], 0) if entry else (chapter + 1, 0), None, "EVENT_DIVIDE"))
             else:
                 entries.append((chapter, f"{eos} {desc}", title, at, tail, None))
             first = False

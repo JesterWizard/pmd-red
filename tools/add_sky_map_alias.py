@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Register a map id of its own for an existing sky map (its files), so that
 SELECT_MAP on it selects another station: a chapter's scenes on an existing
-map (MAP_SKY_GUILD_B1F_CH13: MAP_SKY_GUILD_B1F's files, gs192).
+map (MAP_SKY_GUILD_B1F_CH11: MAP_SKY_GUILD_B1F's files, gs192).
 
-    tools/add_sky_map_alias.py MAP_SKY_GUILD_B1F_CH13 MAP_SKY_GUILD_B1F gs192 --after MAP_SKY_QUICKSAND_CAVE_WAY_IN \
-        --why "chapter 13's station (gs192)"
+    tools/add_sky_map_alias.py MAP_SKY_GUILD_B1F_CH11 MAP_SKY_GUILD_B1F gs192 --after MAP_SKY_QUICKSAND_CAVE_WAY_IN \
+        --why "chapter 11's station (gs192)"
 
 It adds the id to include/constants/ground_map.h (after --after), an entry in
 src/ground_map_conversion_table.c (the base map's unk0, files and place name)
@@ -24,7 +24,7 @@ def main():
     ap.add_argument("base")
     ap.add_argument("station", help="e.g. gs192")
     ap.add_argument("--after", required=True, help="the MAP_SKY_* the alias follows in the enum")
-    ap.add_argument("--why", required=True, help="what SELECT_MAP selects, e.g. \"chapter 13's station (gs192)\"")
+    ap.add_argument("--why", required=True, help="what SELECT_MAP selects, e.g. \"chapter 11's station (gs192)\"")
     a = ap.parse_args()
 
     p = ROOT / "include/constants/ground_map.h"

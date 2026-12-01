@@ -1,5 +1,5 @@
 /* Red's Silent Chasm end (gs187). The sky build reuses the slot for
- * chapter 8's station (src/data/ground/sky/ground_data_d05p02_station.h). */
+ * chapter 7's station (src/data/ground/sky/ground_data_d05p02_station.h). */
 #include "global.h"
 #include "data_script.h"
 

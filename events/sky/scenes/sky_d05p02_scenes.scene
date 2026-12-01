@@ -1,8 +1,8 @@
 prefix s_gs187_
 debug_file src/data/ground/sky/ground_data_d05p02_station.h
 
-# Explorers of Sky chapter 8 (EoS's M08 scripts) on its station gs187 (SkyChapter8.md),
-# in play order. Draft: translated by tools/event_editor/eos_import.py --chapter8-station;
+# Explorers of Sky chapter 7 (EoS's M08 scripts) on its station gs187 (SkyChapter7.md),
+# in play order. Draft: translated by tools/event_editor/eos_import.py --chapter7-station;
 # group 0 is a placeholder. Hand-tune it; `TODO eos` marks what was not translated.
 #
 #   group 1  m08a0101  (EoS SCRIPT/G01P06B/m08a0101.ssb)
@@ -58,7 +58,7 @@ debug_file src/data/ground/sky/ground_data_d05p02_station.h
 
 script g0_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # placeholder (made by hand)
     DEBUGINFO line=60
-    SELECT_MAP SKY_GUILD_B2F_CH8
+    SELECT_MAP SKY_GUILD_B2F_CH7
     JUMP_SCRIPT COMMON_ENTER
 end
 
@@ -93,7 +93,7 @@ script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=CHATOT emotion=NORMAL
     MSG_NPC who=CHATOT text=" Everyone!{WAIT_PRESS} Hold up!"
     TEXTBOX_CLEAR
-    SELECT_MAP SKY_GUILD_MESS_HALL_CH8
+    SELECT_MAP SKY_GUILD_MESS_HALL_CH7
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     WAIT 1
     SKY_CAMERA_SET x=152 y=132   # EoS camera_SetMyself<performer 0>
@@ -618,7 +618,7 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     BGM_STOP
-    SELECT_MAP SKY_GUILD_CREW_ROOM_NIGHT_CH8
+    SELECT_MAP SKY_GUILD_CREW_ROOM_NIGHT_CH7
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=64 y=108   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=30
@@ -749,7 +749,7 @@ script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     BGM_STOP
-    SELECT_MAP SKY_TIME_GEAR_LAKE_CH8
+    SELECT_MAP SKY_TIME_GEAR_LAKE_CH7
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     WAIT 1
     AWAIT_CUE_COND 64 0   # -> GROVYLE (waits until it is ready)
@@ -821,7 +821,7 @@ script g4_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     BGM_SWITCH SKY_TIME_GEAR_REMIX
-    SELECT_MAP SKY_GROVYLE_CLOSEUP_CH8
+    SELECT_MAP SKY_GROVYLE_CLOSEUP_CH7
     # eos: supervision_Acting(0); (only the camera's performer)
     SKY_CAMERA_SET x=364 y=56   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=15
@@ -861,7 +861,7 @@ script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=BIDOOF id=SKY_LIVES_BIDOOF   # the text names it
     BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
     SCENARIO_CALC SCENARIO_MAIN 9 1   # EoS scenario numbers
-    SELECT_MAP SKY_GUILD_B2F_CH8
+    SELECT_MAP SKY_GUILD_B2F_CH7
     # eos: supervision_LoadStation(LEVEL_G01P04A, 'UM08'): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
     # eos: supervision_Station(2); (the map's own NPCs: none in a scene)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
@@ -2583,7 +2583,7 @@ script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
-    SELECT_MAP SKY_GUILD_B2F_CH8   # EoS: the scene goes on on the map as it is
+    SELECT_MAP SKY_GUILD_B2F_CH7   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
@@ -2608,7 +2608,7 @@ script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 2
     TEXTBOX_CLEAR
     TEXTBOX_CLEAR
-    SET_ARRAYVAL SKY_SCENARIO_MAIN_BIT_FLAG 4 1   # EoS supervision_ExecuteCommon(CORO_EVENT_M08_05_06): sky_ch8_events.h goes on
+    SET_ARRAYVAL SKY_SCENARIO_MAIN_BIT_FLAG 4 1   # EoS supervision_ExecuteCommon(CORO_EVENT_M08_05_06): sky_ch7_events.h goes on
     RET
   LABEL 3
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
@@ -2661,7 +2661,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     TEXTBOX_CLEAR
     BGM_FADEOUT 60
     FADE_OUT wait=TRUE frames=30
-    SELECT_MAP SKY_GUILD_B2F_CH8
+    SELECT_MAP SKY_GUILD_B2F_CH7
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
     SKY_CAMERA_SET x=304 y=176   # EoS camera_SetMyself<performer 0>
@@ -2878,7 +2878,7 @@ script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
-    SELECT_MAP SKY_WORLD_MAP_CH8   # EoS: the scene goes on on the map as it is
+    SELECT_MAP SKY_WORLD_MAP_CH7   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
@@ -2941,7 +2941,7 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=BIDOOF id=SKY_LIVES_BIDOOF   # the text names it
     BGM_SWITCH SKY_WIGGLYTUFFS_GUILD_REMIX
-    SELECT_MAP SKY_GUILD_B2F_CH8
+    SELECT_MAP SKY_GUILD_B2F_CH7
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
     SKY_CAMERA_SET x=304 y=176   # EoS camera_SetMyself<performer 0>
@@ -3796,7 +3796,7 @@ script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     UPDATE_NAME kind=ACTOR_TYPE who=BIDOOF id=SKY_LIVES_BIDOOF   # the text names it
-    SELECT_MAP SKY_WORLD_MAP_CH8   # EoS: the scene goes on on the map as it is
+    SELECT_MAP SKY_WORLD_MAP_CH7   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
@@ -4720,7 +4720,7 @@ script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     UPDATE_NAME kind=ACTOR_TYPE who=BIDOOF id=SKY_LIVES_BIDOOF   # the text names it
-    SELECT_MAP SKY_WORLD_MAP_CH8   # EoS: the scene goes on on the map as it is
+    SELECT_MAP SKY_WORLD_MAP_CH7   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4

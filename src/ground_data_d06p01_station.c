@@ -1,5 +1,5 @@
 /* Red's Mt. Thunder entrance (gs188). The sky build reuses the slot for
- * chapter 9's station (src/data/ground/sky/ground_data_d06p01_station.h). */
+ * chapter 8's station (src/data/ground/sky/ground_data_d06p01_station.h). */
 #include "global.h"
 #include "data_script.h"
 

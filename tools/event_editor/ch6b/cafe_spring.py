@@ -2,7 +2,7 @@
 """Spinda's Café and the Hot Spring in the free roam (gs181), with EoS's
 townsfolk and their lines.
 
-    python3 tools/event_editor/ch7/cafe_spring.py EOS.nds
+    python3 tools/event_editor/ch6b/cafe_spring.py EOS.nds
 
 Writes gs181's placeholder groups 17 (Spinda's Café, EoS P01P04A, map
 MAP_SKY_SPINDA_CAFE) and 18 (the Hot Spring, EoS P02P01A, map
@@ -103,7 +103,7 @@ def build(rom, talk, m, done):
         kind = E.ACTORS.get(npc, (None, f"SKY_LIVES_{npc}"))[1]
         stand = "ch3_stand"
         if bathe and npc in BATHERS:
-            stand = f"ch7_bathe_{BATHERS[npc].lower()}"
+            stand = f"ch6b_bathe_{BATHERS[npc].lower()}"
         t = ""
         if sid > 0:
             src = (f"{sfile}{sid:02d}" if sfile.startswith("um") else f"enter{sid:02d}")
@@ -155,7 +155,7 @@ def build(rom, talk, m, done):
 
 
 EXTRA_SCRIPTS = "\n".join(
-    [f"""script ch7_bathe_{d.lower()}   # in the Hot Spring's water, as chapter 5's bathers (m05a0603)
+    [f"""script ch6b_bathe_{d.lower()}   # in the Hot Spring's water, as chapter 5's bathers (m05a0603)
     DEBUGINFO
     SELECT_ANIMATION 4
     SKY_ACTOR_EFFECT effect={d} dy=-8

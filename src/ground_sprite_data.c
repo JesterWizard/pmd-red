@@ -188,10 +188,10 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 4, 0x12E, "splashp" },
     { 1, 0x12F, "leafp" },
     { 16, 0x130, "geyserp" },
-    /* Chapter 7 (documentation/Features/SkyChapter7.md): the Perfect Apple
+    /* Chapter 6b (documentation/Features/SkyChapter6b.md): the Perfect Apple
      * tree's crown (GROUND/d05p31a1.wan, 224 tiles), on its own EoS palette. */
     { 14, 0x131, "appletreep" },
-    /* Chapter 9 (documentation/Features/SkyChapter9.md): the base camp's
+    /* Chapter 8 (documentation/Features/SkyChapter8.md): the base camp's
      * sparkle (GROUND/d08p11a1.wan) and the rune stone beyond Foggy Forest
      * (p03p01a1.wan; p03p02a2.wan, the same stone at rest, on its palette). */
     { 1, 0x132, "campsparklep" },

@@ -80,11 +80,11 @@ CUTAWAYS = [
     ("outlaw_board",  "v03p01a", 19.5 * 8, 16.5 * 8),   # m03a0102, m03a0502, m03a0506
     ("outlaw_board_flipped", "v03p02a", 19.5 * 8, 16.5 * 8),  # m03a0502, m03a0506
     ("drowzee_poster", "v03p04a", 19.5 * 8, 16.5 * 8),  # m03a0506
-    # chapter 9: the footprint runes at Foggy Forest's end (m09a0601 camera2 m14)
+    # chapter 8: the footprint runes at Foggy Forest's end (m09a0601 camera2 m14)
     ("rune_inscription", "v09p01a", 20 * 8, 15.5 * 8),
-    # chapter 12: the sky the hero remembers on the beach (m12a1201: its first frame's middle)
+    # chapter 10b: the sky the hero remembers on the beach (m12a1201: its first frame's middle)
     ("sky_flash", "v12p01a", 156, 120),
-    # chapter 13: Grovyle's picture at the guild's meeting (m13a0101 camera2 m16)
+    # chapter 11: Grovyle's picture at the guild's meeting (m13a0101 camera2 m16)
     ("grovyle_picture", "v13p01a", 19.5 * 8, 17.5 * 8),
 ] + [
     (f"sunset_sea{i}", "v26p05a", (19.5 + 39 * (i % 3)) * 8, (13.5 + 30 * (i // 3)) * 8)

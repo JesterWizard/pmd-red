@@ -1,4 +1,4 @@
-"""Apple Woods (chapter 7, Red's Silent Chasm slot).
+"""Apple Woods (chapter 6b, Red's Silent Chasm slot).
 
 The `applewoods` ROM boots into Apple Woods (SKY_APPLE_WOODS_DEBUG_EVENT)
 at scenario (8, 2) and walks 1F to 12F's stairs. The expected floors come
@@ -79,5 +79,5 @@ def applewoods_end(t):
     expect(f.n - start < END_WAIT, f"Apple Woods ended {f.n - start} frames after {last}F's stairs")
     expect(mode == modes["STARTMODE_DUNGEON_WON"], f"START_MODE {mode}, expected STARTMODE_DUNGEON_WON")
     expect(enter == SCRIPT_SILENT_CHASM, f"DUNGEON_ENTER {enter}, expected {SCRIPT_SILENT_CHASM}")
-    expect(main == 8, f"SCENARIO_MAIN {main}, expected 8 (chapter 7)")
+    expect(main == 8, f"SCENARIO_MAIN {main}, expected 8 (chapter 6b)")
     return f"cleared at frame {f.n}"

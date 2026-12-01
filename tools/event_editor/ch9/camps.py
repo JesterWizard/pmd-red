@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Chapter 10's free roam (gs181): Steam Cave's way in (EoS D09P11A) and
+"""Chapter 9's free roam (gs181): Steam Cave's way in (EoS D09P11A) and
 Upper Steam Cave's rest stop (EoS D10P21A).
 
-    python3 tools/event_editor/ch10/camps.py EOS.nds
+    python3 tools/event_editor/ch9/camps.py EOS.nds
 
 Adds groups 71 (MAP_SKY_STEAM_CAVE_CH3) and 72 (MAP_SKY_UPPER_STEAM_CAVE_CH3)
 to events/sky/scenes/sky_d02p02_scenes.scene and the hub's dispatch to them,
-as chapter 9's base camp (ch9/camp.py). Nobody else is there in EoS (um1000
+as chapter 8's base camp (ch8/camp.py). Nobody else is there in EoS (um1000
 shows no one at (11, x)):
 
   * the way on (EoS enter.sse layer 0's event, enter01 -> EVENT_M10_02 /
@@ -133,7 +133,7 @@ def main():
         if m:
             lines[k] = f"    DEBUGINFO line={k + 1}" + (m.group(1) or "")
     OUT.write_text("\n".join(lines))
-    print(f"{OUT}: chapter 10's camps (g71, g72)")
+    print(f"{OUT}: chapter 9's camps (g71, g72)")
     subprocess.run([sys.executable, str(ROOT / "tools/event_editor/scenes.py"), "check", "--names", str(OUT)], check=True)
 
 

@@ -1,10 +1,10 @@
 prefix s_gs189_
 debug_file src/data/ground/sky/ground_data_d06p02_station.h
 
-# Explorers of Sky chapter 10 (EoS's M10 scripts) on its station gs189 (SkyChapter10.md),
-# in play order. Draft: translated by tools/event_editor/eos_import.py --chapter10-station;
-# group 0 is a placeholder (the event scripts, src/data/ground/sky/sky_ch10_events.h, select
-# every map). Made by tools/event_editor/ch10/station.py.
+# Explorers of Sky chapter 9 (EoS's M10 scripts) on its station gs189 (SkyChapter9.md),
+# in play order. Draft: translated by tools/event_editor/eos_import.py --chapter9-station;
+# group 0 is a placeholder (the event scripts, src/data/ground/sky/sky_ch9_events.h, select
+# every map). Made by tools/event_editor/ch9/station.py.
 #
 #   group 1  m10a0101  (EoS SCRIPT/D09P11A/m10a0101.ssb)
 #   group 2  m10a0201  (EoS SCRIPT/D09P11A/m10a0201.ssb)
@@ -299,7 +299,7 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 3
   LABEL 2
     FADE_OUT wait=TRUE frames=30
-    EXECUTE_FUNCTION SKY_CH10_LAKESHORE_EVENT   # EoS supervision_ExecuteCommon(CORO_EVENT_M10_03)
+    EXECUTE_FUNCTION SKY_CH9_LAKESHORE_EVENT   # EoS supervision_ExecuteCommon(CORO_EVENT_M10_03)
     HALT
     JUMP_LABEL 3
   LABEL 3
@@ -393,7 +393,7 @@ script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE2_IN wait=TRUE frames=0   # the text layer back after the text on black
     # eos: back2_SetMode(4); (the top screen)
     # eos: back2_SetGround(LEVEL_V24P08A); (the top screen's picture: V24P08A; left out as in chapter 1)
-    SELECT_MAP SKY_FOGGY_FOREST_END_CH10
+    SELECT_MAP SKY_FOGGY_FOREST_END_CH9
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     # eos: camera2_SetPositionMark(Position<'m0', 19, 15.5>); (the top screen's view)
@@ -905,7 +905,7 @@ script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     BGM_FADEOUT 60
     FADE_OUT wait=TRUE frames=30
     WAIT_BGM MUS_SKY_UPPER_STEAM_CAVE
-    EXECUTE_FUNCTION SKY_CH10_VISION_EVENT   # EoS supervision_ExecuteCommon(CORO_EVENT_M10_07)
+    EXECUTE_FUNCTION SKY_CH9_VISION_EVENT   # EoS supervision_ExecuteCommon(CORO_EVENT_M10_07)
     HALT
     JUMP_LABEL 3
   LABEL 3
@@ -1475,7 +1475,7 @@ script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     BGM_STOP
     # eos: back2_SetMode(4); (the top screen)
     # eos: back2_SetGround(LEVEL_V24P08A); (the top screen's picture: V24P08A; left out as in chapter 1)
-    SELECT_MAP SKY_FOGGY_FOREST_END_CH10
+    SELECT_MAP SKY_FOGGY_FOREST_END_CH9
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     # eos: camera2_SetPositionMark(Position<'m0', 19, 15.5>); (the top screen's view)
@@ -3559,7 +3559,7 @@ script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     BGM_SWITCH SKY_TIME_GEAR
-    SELECT_MAP SKY_TIME_FLOW_CH10
+    SELECT_MAP SKY_TIME_FLOW_CH9
     SKY_BACK_SCROLL 768 768   # EoS back_SetBackScrollSpeed(3, 3);
     # eos: supervision_Acting(0); (only the camera's performer)
     SKY_CAMERA_SET x=44 y=68   # EoS camera_SetMyself<performer 0>
@@ -5751,7 +5751,7 @@ script g26_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     BGM_SWITCH SKY_TIME_RESTORED
-    SELECT_MAP SKY_TIME_FLOW_CH10
+    SELECT_MAP SKY_TIME_FLOW_CH9
     SKY_BACK_SCROLL 768 768   # EoS back_SetBackScrollSpeed(3, 3);
     # eos: supervision_Acting(0); (only the camera's performer)
     SKY_CAMERA_SET x=44 y=68   # EoS camera_SetMyself<performer 0>
@@ -6210,7 +6210,7 @@ script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   # EoS's top sc
     DEBUGINFO line=6210
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    SELECT_MAP SKY_WORLD_MAP_CH10
+    SELECT_MAP SKY_WORLD_MAP_CH9
     SKY_CAMERA_SET x=264 y=136   # EoS worldmap_SetCamera(15);
     SET_PLACE_MODE 4
     FADE_IN wait=TRUE frames=30

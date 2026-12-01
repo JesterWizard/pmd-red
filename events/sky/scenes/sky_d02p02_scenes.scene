@@ -127,21 +127,21 @@ script ch3_partner
     RET
 end
 
-script ch7_bathe_stuck_in_yellow_water_deep2   # in the Hot Spring's water, as chapter 5's bathers (m05a0603)
+script ch6b_bathe_stuck_in_yellow_water_deep2   # in the Hot Spring's water, as chapter 5's bathers (m05a0603)
     DEBUGINFO line=131
     SELECT_ANIMATION 4
     SKY_ACTOR_EFFECT effect=STUCK_IN_YELLOW_WATER_DEEP2 dy=-8
     HALT
 end
 
-script ch7_bathe_stuck_in_yellow_water_medium   # in the Hot Spring's water, as chapter 5's bathers (m05a0603)
+script ch6b_bathe_stuck_in_yellow_water_medium   # in the Hot Spring's water, as chapter 5's bathers (m05a0603)
     DEBUGINFO line=138
     SELECT_ANIMATION 4
     SKY_ACTOR_EFFECT effect=STUCK_IN_YELLOW_WATER_MEDIUM dy=-8
     HALT
 end
 
-script ch7_bathe_stuck_in_yellow_water_medium2   # in the Hot Spring's water, as chapter 5's bathers (m05a0603)
+script ch6b_bathe_stuck_in_yellow_water_medium2   # in the Hot Spring's water, as chapter 5's bathers (m05a0603)
     DEBUGINFO line=145
     SELECT_ANIMATION 4
     SKY_ACTOR_EFFECT effect=STUCK_IN_YELLOW_WATER_MEDIUM2 dy=-8
@@ -187,13 +187,13 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     # From (6, 2) (chapter 5: Chatot's briefing done) Waterfall Cave first: its
     # event plays EoS's EVENT_M05_03 / _05 and enters it (sky_ch5_events.h).
     JUMPIF_SCENE_LT SCENARIO_MAIN 6 2 5
-    # From (8, 1) (chapter 7: Chatot's errand) Apple Woods (sky_ch7_events.h: EoS's
+    # From (8, 1) (chapter 6b: Chatot's errand) Apple Woods (sky_ch6b_events.h: EoS's
     # EVENT_M07_04 / _06 into it while it is the story's; from (8, 3) a plain run);
     # after chapter 5 Waterfall Cave is a plain run too.
-    # From (13, 1) (chapter 12: the expedition's next leg) Amp Plains first
-    # (sky_ch12_events.h: EoS's EVENT_M12_02 / _04 into it).
-    # From (14, 2) (chapter 13: the guild's plan) Northern Desert first
-    # (sky_ch13_events.h: EoS's EVENT_M13_04 / _06 into it); after chapter 12
+    # From (13, 1) (chapter 10b: the expedition's next leg) Amp Plains first
+    # (sky_ch10b_events.h: EoS's EVENT_M12_02 / _04 into it).
+    # From (14, 2) (chapter 11: the guild's plan) Northern Desert first
+    # (sky_ch11_events.h: EoS's EVENT_M13_04 / _06 into it); after chapter 10b
     # Amp Plains is a plain run.
     JUMPIF_SCENE_GT SCENARIO_MAIN 14 1 15
     JUMPIF_SCENE_GT SCENARIO_MAIN 13 9 16
@@ -844,42 +844,42 @@ script g1_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 4 14   # ch6b (chapter 6)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 5 14   # ch6b (chapter 6)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 6 15   # ch6c (chapter 6)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 4 17   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 5 17   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 6 17   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 7 17   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 8 17   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 9 17   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 0 18   # ch8 (chapter 8)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 1 18   # ch8 (chapter 8)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 1 19   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 2 19   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 3 19   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 1 20   # ch11a (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 2 20   # ch11a (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 3 21   # ch11b (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 4 22   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 5 22   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 6 22   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 7 22   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 8 22   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 9 22   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 1 23   # ch12a (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 2 24   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 3 24   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 4 24   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 5 24   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 6 24   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 7 24   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 8 24   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 9 24   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 3 25   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 4 25   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 5 25   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 6 25   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 7 25   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 8 25   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 9 25   # ch13c (chapter 13)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 4 17   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 5 17   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 6 17   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 7 17   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 8 17   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 9 17   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 0 18   # ch7 (chapter 7)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 1 18   # ch7 (chapter 7)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 1 19   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 2 19   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 3 19   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 1 20   # ch10a (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 2 20   # ch10a (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 3 21   # ch10b (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 4 22   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 5 22   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 6 22   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 7 22   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 8 22   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 9 22   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 1 23   # ch10b_a (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 2 24   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 3 24   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 4 24   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 5 24   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 6 24   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 7 24   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 8 24   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 9 24   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 3 25   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 4 25   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 5 25   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 6 25   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 7 25   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 8 25   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 9 25   # ch11c (chapter 11)
     JUMP_LABEL 5
   LABEL 0
     SELECT_LIVES group=-1 sector=2   # morning: who is there
@@ -914,31 +914,31 @@ script g1_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     SELECT_EVENTS -1 21   # ch6a at (7, 1): the way up to B1F starts EoS EVENT_M06_02
     JUMP_LABEL 5
   LABEL 17
-    SELECT_LIVES group=-1 sector=22   # ch7: who is there
+    SELECT_LIVES group=-1 sector=22   # ch6b: who is there
     JUMP_LABEL 5
   LABEL 18
-    SELECT_LIVES group=-1 sector=23   # ch8: who is there
+    SELECT_LIVES group=-1 sector=23   # ch7: who is there
     JUMP_LABEL 5
   LABEL 19
-    SELECT_LIVES group=-1 sector=24   # ch7a: who is there
+    SELECT_LIVES group=-1 sector=24   # ch6b_a: who is there
     JUMP_LABEL 5
   LABEL 20
-    SELECT_LIVES group=-1 sector=25   # ch11a: who is there
+    SELECT_LIVES group=-1 sector=25   # ch10a: who is there
     JUMP_LABEL 5
   LABEL 21
-    SELECT_LIVES group=-1 sector=26   # ch11b: who is there
+    SELECT_LIVES group=-1 sector=26   # ch10b: who is there
     JUMP_LABEL 5
   LABEL 22
-    SELECT_LIVES group=-1 sector=27   # ch11c: who is there
+    SELECT_LIVES group=-1 sector=27   # ch10c: who is there
     JUMP_LABEL 5
   LABEL 23
-    SELECT_LIVES group=-1 sector=28   # ch12a: who is there
+    SELECT_LIVES group=-1 sector=28   # ch10b_a: who is there
     JUMP_LABEL 5
   LABEL 24
-    SELECT_LIVES group=-1 sector=29   # ch12b: who is there
+    SELECT_LIVES group=-1 sector=29   # ch10b_b: who is there
     JUMP_LABEL 5
   LABEL 25
-    SELECT_LIVES group=-1 sector=30   # ch13c: who is there
+    SELECT_LIVES group=-1 sector=30   # ch11c: who is there
     JUMP_LABEL 5
   LABEL 5
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -1523,44 +1523,44 @@ script g2_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 4 9   # ch6b (chapter 6)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 5 9   # ch6b (chapter 6)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 6 10   # ch6c (chapter 6)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 4 11   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 5 11   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 6 11   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 7 11   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 8 11   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 9 11   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 0 12   # ch8 (chapter 8)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 1 12   # ch8 (chapter 8)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 1 13   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 2 13   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 3 13   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 1 14   # ch11a (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 2 14   # ch11a (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 3 15   # ch11b (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 4 16   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 5 16   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 6 16   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 7 16   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 8 16   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 9 16   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 1 17   # ch12a (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 2 18   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 3 18   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 4 18   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 5 18   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 6 18   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 7 18   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 8 18   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 9 18   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 1 19   # ch13a (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 2 20   # ch13b (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 3 21   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 4 21   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 5 21   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 6 21   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 7 21   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 8 21   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 9 21   # ch13c (chapter 13)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 4 11   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 5 11   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 6 11   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 7 11   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 8 11   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 9 11   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 0 12   # ch7 (chapter 7)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 1 12   # ch7 (chapter 7)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 1 13   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 2 13   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 3 13   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 1 14   # ch10a (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 2 14   # ch10a (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 3 15   # ch10b (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 4 16   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 5 16   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 6 16   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 7 16   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 8 16   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 9 16   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 1 17   # ch10b_a (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 2 18   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 3 18   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 4 18   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 5 18   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 6 18   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 7 18   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 8 18   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 9 18   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 1 19   # ch11a (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 2 20   # ch11b (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 3 21   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 4 21   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 5 21   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 6 21   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 7 21   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 8 21   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 9 21   # ch11c (chapter 11)
     JUMP_LABEL 4
   LABEL 0
     SELECT_LIVES group=-1 sector=2   # open: who is there
@@ -1584,37 +1584,37 @@ script g2_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     SELECT_LIVES group=-1 sector=16   # ch6c: who is there
     JUMP_LABEL 4
   LABEL 11
-    SELECT_LIVES group=-1 sector=17   # ch7: who is there
+    SELECT_LIVES group=-1 sector=17   # ch6b: who is there
     JUMP_LABEL 4
   LABEL 12
-    SELECT_LIVES group=-1 sector=18   # ch8: who is there
+    SELECT_LIVES group=-1 sector=18   # ch7: who is there
     JUMP_LABEL 4
   LABEL 13
-    SELECT_LIVES group=-1 sector=19   # ch7a: who is there
+    SELECT_LIVES group=-1 sector=19   # ch6b_a: who is there
     JUMP_LABEL 4
   LABEL 14
-    SELECT_LIVES group=-1 sector=20   # ch11a: who is there
+    SELECT_LIVES group=-1 sector=20   # ch10a: who is there
     JUMP_LABEL 4
   LABEL 15
-    SELECT_LIVES group=-1 sector=21   # ch11b: who is there
+    SELECT_LIVES group=-1 sector=21   # ch10b: who is there
     JUMP_LABEL 4
   LABEL 16
-    SELECT_LIVES group=-1 sector=22   # ch11c: who is there
+    SELECT_LIVES group=-1 sector=22   # ch10c: who is there
     JUMP_LABEL 4
   LABEL 17
-    SELECT_LIVES group=-1 sector=23   # ch12a: who is there
+    SELECT_LIVES group=-1 sector=23   # ch10b_a: who is there
     JUMP_LABEL 4
   LABEL 18
-    SELECT_LIVES group=-1 sector=24   # ch12b: who is there
+    SELECT_LIVES group=-1 sector=24   # ch10b_b: who is there
     JUMP_LABEL 4
   LABEL 19
-    SELECT_LIVES group=-1 sector=25   # ch13a: who is there
+    SELECT_LIVES group=-1 sector=25   # ch11a: who is there
     JUMP_LABEL 4
   LABEL 20
-    SELECT_LIVES group=-1 sector=26   # ch13b: who is there
+    SELECT_LIVES group=-1 sector=26   # ch11b: who is there
     JUMP_LABEL 4
   LABEL 21
-    SELECT_LIVES group=-1 sector=27   # ch13c: who is there
+    SELECT_LIVES group=-1 sector=27   # ch11c: who is there
     JUMP_LABEL 4
   LABEL 4
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -1722,7 +1722,7 @@ script g4_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_1F_CH
     SKY_GOTO_MAP MAP_SKY_GUILD_1F_CH3 1
     HALT
   LABEL 91
-    EXECUTE_FUNCTION SKY_CH13_GUILD_EVENT   # EoS EVENT_M13_03 (G01P01A um1301 at (14, 1))
+    EXECUTE_FUNCTION SKY_CH11_GUILD_EVENT   # EoS EVENT_M13_03 (G01P01A um1301 at (14, 1))
     HALT
 end
 
@@ -1958,9 +1958,9 @@ script g5_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the crossroad
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 2   # ch4 (chapter 4)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 2   # ch4 (chapter 4)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 2   # ch4 (chapter 4)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 0 10   # ch8 (chapter 8)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 1 10   # ch8 (chapter 8)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 2 12   # ch13b (chapter 13)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 0 10   # ch7 (chapter 7)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 1 10   # ch7 (chapter 7)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 2 12   # ch11b (chapter 11)
     JUMP_LABEL 3
   LABEL 0
     SELECT_LIVES group=-1 sector=2   # fail: who is there
@@ -1972,10 +1972,10 @@ script g5_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the crossroad
     SELECT_LIVES group=-1 sector=15   # ch4: who is there
     JUMP_LABEL 3
   LABEL 10
-    SELECT_LIVES group=-1 sector=17   # ch8: who is there
+    SELECT_LIVES group=-1 sector=17   # ch7: who is there
     JUMP_LABEL 3
   LABEL 12
-    SELECT_LIVES group=-1 sector=19   # ch13b: who is there
+    SELECT_LIVES group=-1 sector=19   # ch11b: who is there
     JUMP_LABEL 3
   LABEL 3
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -2111,7 +2111,7 @@ script g8_exit1 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_TREASURE_TO
     SKY_GOTO_MAP MAP_SKY_TREASURE_TOWN_WEST 1
     HALT
   LABEL 90
-    EXECUTE_FUNCTION SKY_CH11_TOWN_EVENT   # EoS EVENT_M11_05 (T01P01A enter02 / H01P99A enter01 at (12, 3))
+    EXECUTE_FUNCTION SKY_CH10_TOWN_EVENT   # EoS EVENT_M11_05 (T01P01A enter02 / H01P99A enter01 at (12, 3))
     HALT
 end
 
@@ -2895,44 +2895,44 @@ script g8_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Treasure Town
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 4 15   # ch6b (chapter 6)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 5 15   # ch6b (chapter 6)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 6 16   # ch6c (chapter 6)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 4 17   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 5 17   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 6 17   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 7 17   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 8 17   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 9 17   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 0 18   # ch8 (chapter 8)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 1 18   # ch8 (chapter 8)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 1 19   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 2 19   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 3 19   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 1 20   # ch11a (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 2 20   # ch11a (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 3 21   # ch11b (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 4 22   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 5 22   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 6 22   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 7 22   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 8 22   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 9 22   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 1 23   # ch12a (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 2 24   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 3 24   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 4 24   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 5 24   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 6 24   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 7 24   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 8 24   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 9 24   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 1 25   # ch13a (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 2 26   # ch13b (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 3 27   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 4 27   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 5 27   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 6 27   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 7 27   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 8 27   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 9 27   # ch13c (chapter 13)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 4 17   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 5 17   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 6 17   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 7 17   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 8 17   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 9 17   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 0 18   # ch7 (chapter 7)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 1 18   # ch7 (chapter 7)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 1 19   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 2 19   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 3 19   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 1 20   # ch10a (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 2 20   # ch10a (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 3 21   # ch10b (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 4 22   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 5 22   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 6 22   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 7 22   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 8 22   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 9 22   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 1 23   # ch10b_a (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 2 24   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 3 24   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 4 24   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 5 24   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 6 24   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 7 24   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 8 24   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 9 24   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 1 25   # ch11a (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 2 26   # ch11b (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 3 27   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 4 27   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 5 27   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 6 27   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 7 27   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 8 27   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 9 27   # ch11c (chapter 11)
     JUMP_LABEL 6
   LABEL 0
     SELECT_LIVES group=-1 sector=2   # town1: who is there
@@ -2964,37 +2964,37 @@ script g8_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Treasure Town
     SELECT_LIVES group=-1 sector=20   # ch6c: who is there
     JUMP_LABEL 6
   LABEL 17
-    SELECT_LIVES group=-1 sector=21   # ch7: who is there
+    SELECT_LIVES group=-1 sector=21   # ch6b: who is there
     JUMP_LABEL 6
   LABEL 18
-    SELECT_LIVES group=-1 sector=22   # ch8: who is there
+    SELECT_LIVES group=-1 sector=22   # ch7: who is there
     JUMP_LABEL 6
   LABEL 19
-    SELECT_LIVES group=-1 sector=23   # ch7a: who is there
+    SELECT_LIVES group=-1 sector=23   # ch6b_a: who is there
     JUMP_LABEL 6
   LABEL 20
-    SELECT_LIVES group=-1 sector=24   # ch11a: who is there
+    SELECT_LIVES group=-1 sector=24   # ch10a: who is there
     JUMP_LABEL 6
   LABEL 21
-    SELECT_LIVES group=-1 sector=25   # ch11b: who is there
+    SELECT_LIVES group=-1 sector=25   # ch10b: who is there
     JUMP_LABEL 6
   LABEL 22
-    SELECT_LIVES group=-1 sector=26   # ch11c: who is there
+    SELECT_LIVES group=-1 sector=26   # ch10c: who is there
     JUMP_LABEL 6
   LABEL 23
-    SELECT_LIVES group=-1 sector=27   # ch12a: who is there
+    SELECT_LIVES group=-1 sector=27   # ch10b_a: who is there
     JUMP_LABEL 6
   LABEL 24
-    SELECT_LIVES group=-1 sector=28   # ch12b: who is there
+    SELECT_LIVES group=-1 sector=28   # ch10b_b: who is there
     JUMP_LABEL 6
   LABEL 25
-    SELECT_LIVES group=-1 sector=29   # ch13a: who is there
+    SELECT_LIVES group=-1 sector=29   # ch11a: who is there
     JUMP_LABEL 6
   LABEL 26
-    SELECT_LIVES group=-1 sector=30   # ch13b: who is there
+    SELECT_LIVES group=-1 sector=30   # ch11b: who is there
     JUMP_LABEL 6
   LABEL 27
-    SELECT_LIVES group=-1 sector=31   # ch13c: who is there
+    SELECT_LIVES group=-1 sector=31   # ch11c: who is there
     JUMP_LABEL 6
   LABEL 6
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -3522,37 +3522,37 @@ script g9_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Treasure Town
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 4 12   # ch6b (chapter 6)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 5 12   # ch6b (chapter 6)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 6 13   # ch6c (chapter 6)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 0 14   # ch8 (chapter 8)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 1 14   # ch8 (chapter 8)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 1 15   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 2 15   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 3 15   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 1 16   # ch11a (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 2 16   # ch11a (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 4 17   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 5 17   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 6 17   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 7 17   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 8 17   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 9 17   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 1 18   # ch12a (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 2 19   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 3 19   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 4 19   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 5 19   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 6 19   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 7 19   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 8 19   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 9 19   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 1 20   # ch13a (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 2 21   # ch13b (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 3 22   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 4 22   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 5 22   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 6 22   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 7 22   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 8 22   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 9 22   # ch13c (chapter 13)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 0 14   # ch7 (chapter 7)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 1 14   # ch7 (chapter 7)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 1 15   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 2 15   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 3 15   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 1 16   # ch10a (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 2 16   # ch10a (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 4 17   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 5 17   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 6 17   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 7 17   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 8 17   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 9 17   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 1 18   # ch10b_a (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 2 19   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 3 19   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 4 19   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 5 19   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 6 19   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 7 19   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 8 19   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 9 19   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 1 20   # ch11a (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 2 21   # ch11b (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 3 22   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 4 22   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 5 22   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 6 22   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 7 22   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 8 22   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 9 22   # ch11c (chapter 11)
     JUMP_LABEL 6
   LABEL 0
     SELECT_LIVES group=-1 sector=2   # town1: who is there
@@ -3582,31 +3582,31 @@ script g9_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Treasure Town
     SELECT_LIVES group=-1 sector=17   # ch6c: who is there
     JUMP_LABEL 6
   LABEL 14
-    SELECT_LIVES group=-1 sector=18   # ch8: who is there
+    SELECT_LIVES group=-1 sector=18   # ch7: who is there
     JUMP_LABEL 6
   LABEL 15
-    SELECT_LIVES group=-1 sector=19   # ch7a: who is there
+    SELECT_LIVES group=-1 sector=19   # ch6b_a: who is there
     JUMP_LABEL 6
   LABEL 16
-    SELECT_LIVES group=-1 sector=20   # ch11a: who is there
+    SELECT_LIVES group=-1 sector=20   # ch10a: who is there
     JUMP_LABEL 6
   LABEL 17
-    SELECT_LIVES group=-1 sector=21   # ch11c: who is there
+    SELECT_LIVES group=-1 sector=21   # ch10c: who is there
     JUMP_LABEL 6
   LABEL 18
-    SELECT_LIVES group=-1 sector=22   # ch12a: who is there
+    SELECT_LIVES group=-1 sector=22   # ch10b_a: who is there
     JUMP_LABEL 6
   LABEL 19
-    SELECT_LIVES group=-1 sector=23   # ch12b: who is there
+    SELECT_LIVES group=-1 sector=23   # ch10b_b: who is there
     JUMP_LABEL 6
   LABEL 20
-    SELECT_LIVES group=-1 sector=24   # ch13a: who is there
+    SELECT_LIVES group=-1 sector=24   # ch11a: who is there
     JUMP_LABEL 6
   LABEL 21
-    SELECT_LIVES group=-1 sector=25   # ch13b: who is there
+    SELECT_LIVES group=-1 sector=25   # ch11b: who is there
     JUMP_LABEL 6
   LABEL 22
-    SELECT_LIVES group=-1 sector=26   # ch13c: who is there
+    SELECT_LIVES group=-1 sector=26   # ch11c: who is there
     JUMP_LABEL 6
   LABEL 6
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -3762,42 +3762,42 @@ script g10_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Wigglytuff's
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 4 9   # ch6b (chapter 6)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 5 9   # ch6b (chapter 6)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 6 10   # ch6c (chapter 6)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 4 11   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 5 11   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 6 11   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 7 11   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 8 11   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 9 11   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 0 12   # ch8 (chapter 8)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 1 12   # ch8 (chapter 8)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 1 13   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 2 13   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 3 13   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 1 14   # ch11a (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 2 14   # ch11a (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 3 15   # ch11b (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 4 16   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 5 16   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 6 16   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 7 16   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 8 16   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 9 16   # ch11c (chapter 11)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 1 17   # ch12a (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 2 18   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 3 18   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 4 18   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 5 18   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 6 18   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 7 18   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 8 18   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 9 18   # ch12b (chapter 12)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 3 19   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 4 19   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 5 19   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 6 19   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 7 19   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 8 19   # ch13c (chapter 13)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 9 19   # ch13c (chapter 13)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 4 11   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 5 11   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 6 11   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 7 11   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 8 11   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 9 11   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 0 12   # ch7 (chapter 7)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 1 12   # ch7 (chapter 7)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 1 13   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 2 13   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 3 13   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 1 14   # ch10a (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 2 14   # ch10a (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 3 15   # ch10b (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 4 16   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 5 16   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 6 16   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 7 16   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 8 16   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 12 9 16   # ch10c (chapter 10)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 1 17   # ch10b_a (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 2 18   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 3 18   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 4 18   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 5 18   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 6 18   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 7 18   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 8 18   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 13 9 18   # ch10b_b (chapter 10b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 3 19   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 4 19   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 5 19   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 6 19   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 7 19   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 8 19   # ch11c (chapter 11)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 9 19   # ch11c (chapter 11)
     JUMP_LABEL 4
   LABEL 0
     SELECT_LIVES group=-1 sector=2   # open: who is there
@@ -3824,31 +3824,31 @@ script g10_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Wigglytuff's
     SELECT_LIVES group=-1 sector=16   # ch6c: who is there
     JUMP_LABEL 4
   LABEL 11
-    SELECT_LIVES group=-1 sector=17   # ch7: who is there
+    SELECT_LIVES group=-1 sector=17   # ch6b: who is there
     JUMP_LABEL 4
   LABEL 12
-    SELECT_LIVES group=-1 sector=18   # ch8: who is there
+    SELECT_LIVES group=-1 sector=18   # ch7: who is there
     JUMP_LABEL 4
   LABEL 13
-    SELECT_LIVES group=-1 sector=19   # ch7a: who is there
+    SELECT_LIVES group=-1 sector=19   # ch6b_a: who is there
     JUMP_LABEL 4
   LABEL 14
-    SELECT_LIVES group=-1 sector=20   # ch11a: who is there
+    SELECT_LIVES group=-1 sector=20   # ch10a: who is there
     JUMP_LABEL 4
   LABEL 15
-    SELECT_LIVES group=-1 sector=21   # ch11b: who is there
+    SELECT_LIVES group=-1 sector=21   # ch10b: who is there
     JUMP_LABEL 4
   LABEL 16
-    SELECT_LIVES group=-1 sector=22   # ch11c: who is there
+    SELECT_LIVES group=-1 sector=22   # ch10c: who is there
     JUMP_LABEL 4
   LABEL 17
-    SELECT_LIVES group=-1 sector=23   # ch12a: who is there
+    SELECT_LIVES group=-1 sector=23   # ch10b_a: who is there
     JUMP_LABEL 4
   LABEL 18
-    SELECT_LIVES group=-1 sector=24   # ch12b: who is there
+    SELECT_LIVES group=-1 sector=24   # ch10b_b: who is there
     JUMP_LABEL 4
   LABEL 19
-    SELECT_LIVES group=-1 sector=25   # ch13c: who is there
+    SELECT_LIVES group=-1 sector=25   # ch11c: who is there
     JUMP_LABEL 4
   LABEL 4
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -4013,15 +4013,15 @@ script g11_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the mess hal
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 3   # ch4 (chapter 4)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 3   # ch4 (chapter 4)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 3   # ch4 (chapter 4)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 4 7   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 5 7   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 6 7   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 7 7   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 8 7   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 9 7   # ch7 (chapter 7)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 1 8   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 2 8   # ch7a (chapter 7, the Perfect Apples missing)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 3 8   # ch7a (chapter 7, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 4 7   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 5 7   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 6 7   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 7 7   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 8 7   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 9 7   # ch6b (chapter 6b)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 1 8   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 2 8   # ch6b_a (chapter 6b, the Perfect Apples missing)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 3 8   # ch6b_a (chapter 6b, the Perfect Apples missing)
     JUMP_LABEL 4
   LABEL 0
     SELECT_LIVES group=-1 sector=2   # open: who is there
@@ -4036,10 +4036,10 @@ script g11_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the mess hal
     SELECT_LIVES group=-1 sector=12   # ch4: who is there
     JUMP_LABEL 4
   LABEL 7
-    SELECT_LIVES group=-1 sector=13   # ch7: who is there
+    SELECT_LIVES group=-1 sector=13   # ch6b: who is there
     JUMP_LABEL 4
   LABEL 8
-    SELECT_LIVES group=-1 sector=14   # ch7a: who is there
+    SELECT_LIVES group=-1 sector=14   # ch6b_a: who is there
     JUMP_LABEL 4
   LABEL 4
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -4169,7 +4169,7 @@ script g13_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_TREASURE_T
     SKY_GOTO_MAP MAP_SKY_TREASURE_TOWN_WEST 2
     HALT
   LABEL 90
-    EXECUTE_FUNCTION SKY_CH11_TOWN_EVENT   # EoS EVENT_M11_05 (T01P01A enter02 / H01P99A enter01 at (12, 3))
+    EXECUTE_FUNCTION SKY_CH10_TOWN_EVENT   # EoS EVENT_M11_05 (T01P01A enter02 / H01P99A enter01 at (12, 3))
     HALT
 end
 
@@ -4286,16 +4286,16 @@ script g13_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Sharpedo Blu
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 4 3   # ch6b / ch6c (chapter 6: um06 sectors 3 and 5, Dugtrio)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 5 3   # ch6b / ch6c (chapter 6: um06 sectors 3 and 5, Dugtrio)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 7 6 3   # ch6b / ch6c (chapter 6: um06 sectors 3 and 5, Dugtrio)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 0 3   # ch7 (chapter 7: um07 sector 6, Dugtrio)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 1 3   # ch7 (chapter 7: um07 sector 6, Dugtrio)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 2 3   # ch7 (chapter 7: um07 sector 6, Dugtrio)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 3 3   # ch7 (chapter 7: um07 sector 6, Dugtrio)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 4 3   # ch7 (chapter 7: um07 sector 6, Dugtrio)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 5 3   # ch7 (chapter 7: um07 sector 6, Dugtrio)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 6 3   # ch7 (chapter 7: um07 sector 6, Dugtrio)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 7 3   # ch7 (chapter 7: um07 sector 6, Dugtrio)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 8 3   # ch7 (chapter 7: um07 sector 6, Dugtrio)
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 9 3   # ch7 (chapter 7: um07 sector 6, Dugtrio)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 0 3   # ch6b (chapter 6b: um07 sector 6, Dugtrio)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 1 3   # ch6b (chapter 6b: um07 sector 6, Dugtrio)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 2 3   # ch6b (chapter 6b: um07 sector 6, Dugtrio)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 3 3   # ch6b (chapter 6b: um07 sector 6, Dugtrio)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 4 3   # ch6b (chapter 6b: um07 sector 6, Dugtrio)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 5 3   # ch6b (chapter 6b: um07 sector 6, Dugtrio)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 6 3   # ch6b (chapter 6b: um07 sector 6, Dugtrio)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 7 3   # ch6b (chapter 6b: um07 sector 6, Dugtrio)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 8 3   # ch6b (chapter 6b: um07 sector 6, Dugtrio)
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 9 3   # ch6b (chapter 6b: um07 sector 6, Dugtrio)
     JUMPIF_SCENE_EQ SCENARIO_MAIN 12 1 40   # um11 sector 2
     JUMPIF_SCENE_EQ SCENARIO_MAIN 12 2 40   # um11 sector 2
     JUMPIF_SCENE_EQ SCENARIO_MAIN 12 4 41   # um11 sector 5
@@ -4322,7 +4322,7 @@ script g13_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Sharpedo Blu
     SELECT_LIVES group=-1 sector=12   # ch4: Dugtrio
     JUMP_LABEL 2
   LABEL 3
-    SELECT_LIVES group=-1 sector=13   # ch5-ch7: Dugtrio, silent (EoS um0501 / um0601 / um07 speak only in a later side story)
+    SELECT_LIVES group=-1 sector=13   # ch5-ch6b: Dugtrio, silent (EoS um0501 / um0601 / um07 speak only in a later side story)
     JUMP_LABEL 2
   LABEL 34
     SELECT_LIVES group=-1 sector=14
@@ -18328,7 +18328,7 @@ script g1_talk_um0801   # EoS G01P04A um0801 (NPC_PERAPPU)
   LABEL 52
     TEXTBOX_CLEAR
     TEXTBOX_CLEAR
-    EXECUTE_FUNCTION SKY_CH8_DEPART_EVENT   # EoS supervision_ExecuteCommon(CORO_EVENT_M08_05_06)
+    EXECUTE_FUNCTION SKY_CH7_DEPART_EVENT   # EoS supervision_ExecuteCommon(CORO_EVENT_M08_05_06)
     HALT
   LABEL 53
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
@@ -25241,33 +25241,33 @@ static const struct GroundEventData s_gs181_g18_s0_evts[] = {
 ```
 
 actors g18_s2_lives
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch7_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0601   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch7_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0602   # EoS NPC_OKORIZARU
-    actor kind=SKY_LIVES_VIGOROTH facing=SOUTHEAST x=26 y=24.5 script=ch7_bathe_stuck_in_yellow_water_medium script2=g18_talk_um0603   # EoS NPC_YARUKIMONO
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0601   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0602   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_VIGOROTH facing=SOUTHEAST x=26 y=24.5 script=ch6b_bathe_stuck_in_yellow_water_medium script2=g18_talk_um0603   # EoS NPC_YARUKIMONO
     actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um0604   # EoS NPC_KOOTASU
 end
 
 actors g18_s3_lives
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch7_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0605   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch7_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0606   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0605   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0606   # EoS NPC_OKORIZARU
     actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um0607   # EoS NPC_KOOTASU
 end
 
 actors g18_s4_lives
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch7_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0701   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch7_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0702   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0701   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0702   # EoS NPC_OKORIZARU
     actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um0703   # EoS NPC_KOOTASU
 end
 
 actors g18_s5_lives
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch7_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0704   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch7_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0705   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0704   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0705   # EoS NPC_OKORIZARU
     actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um0706   # EoS NPC_KOOTASU
 end
 
 actors g18_s6_lives
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch7_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0707   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch7_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0708   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0707   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0708   # EoS NPC_OKORIZARU
     actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um0709   # EoS NPC_KOOTASU
 end
 

@@ -1,8 +1,8 @@
 /*
- * Explorers of Sky demake, chapter 12: the station of chapter 12's scenes
+ * Explorers of Sky demake, chapter 10b: the station of chapter 10b's scenes
  * (gMapScriptTable points their maps at gs191, the slot of Red's Great Canyon
  * entrance, which the sky build does not use). See
- * documentation/Features/SkyChapter12.md.
+ * documentation/Features/SkyChapter10b.md.
  *
  * The scene scripts, actors and sectors are in
  * events/sky/scenes/sky_d07p01_scenes.scene; the build compiles them into

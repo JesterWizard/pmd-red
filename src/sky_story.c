@@ -187,7 +187,7 @@ static const struct SkyDungeon sRockPath = {
     MUS_SKY_CAVE_AND_SIDE_PATH, /* EoS mappa music 7 on every floor */
 };
 
-/* Chapter 9 (documentation/Features/SkyChapter9.md): Foggy Forest on Red's Mt.
+/* Chapter 8 (documentation/Features/SkyChapter8.md): Foggy Forest on Red's Mt.
  * Blaze, Forest Path on Mt. Blaze Peak. */
 static const struct SkyDungeon sFoggyForest = {
     sFoggyForestFloors, sFoggyForestFloorCount, SKY_FOGGY_FOREST_TILESET, FIXED_ROOM_NONE, 0,
@@ -199,7 +199,7 @@ static const struct SkyDungeon sForestPath = {
     MUS_SKY_CAVE_AND_SIDE_PATH, /* EoS mappa music 7 on every floor */
 };
 
-/* Chapter 10 (documentation/Features/SkyChapter10.md): Steam Cave on Red's
+/* Chapter 9 (documentation/Features/SkyChapter9.md): Steam Cave on Red's
  * Frosty Forest, Upper Steam Cave on Frosty Grotto (both EoS tileset 12),
  * Steam Cave Peak on Magma Cavern Pit: EoS's fixed floor 3 (Groudon) in Red's
  * Skarmory room, as Mt. Bristle Peak. */
@@ -219,7 +219,7 @@ static const struct SkyDungeon sSteamCavePeak = {
     MUS_SKY_BOSS_BATTLE, /* EoS: silence, then the cutscene's Boss Battle! */
 };
 
-/* Chapter 12 (documentation/Features/SkyChapter12.md): Amp Plains on Red's Mt.
+/* Chapter 10b (documentation/Features/SkyChapter10b.md): Amp Plains on Red's Mt.
  * Freeze (EoS tileset 14), Far Amp Plains on Mt. Freeze Peak (15), Amp
  * Clearing on Sky Tower: EoS's fixed floor 4 (Manectric, eight Electrike) in
  * Red's Skarmory room, as Steam Cave Peak. */
@@ -239,7 +239,7 @@ static const struct SkyDungeon sAmpClearing = {
     MUS_SKY_BOSS_BATTLE, /* EoS: Far Amp Plains' music stops; the cutscene's Boss Battle! */
 };
 
-/* Chapter 13 (documentation/Features/SkyChapter13.md): Northern Desert on Red's
+/* Chapter 11 (documentation/Features/SkyChapter11.md): Northern Desert on Red's
  * Magma Cavern, EoS tileset 17 on 1F-7F and 18 on 8F-15F. */
 static const struct SkyDungeon sNorthernDesert = {
     sNorthernDesertFloors, sNorthernDesertFloorCount, SKY_NORTHERN_DESERT_TILESET, FIXED_ROOM_NONE, 0,
@@ -274,18 +274,18 @@ bool8 SkyStory_IsAppleWoods(u8 dungeonId)
     return dungeonId == DUNGEON_SILENT_CHASM;
 }
 
-bool8 SkyStory_IsChapter8Dungeon(u8 dungeonId)
+bool8 SkyStory_IsChapter7Dungeon(u8 dungeonId)
 {
     return dungeonId == DUNGEON_MT_THUNDER || dungeonId == DUNGEON_MT_THUNDER_PEAK
         || dungeonId == DUNGEON_GREAT_CANYON || dungeonId == DUNGEON_LAPIS_CAVE;
 }
 
-bool8 SkyStory_IsChapter9Dungeon(u8 dungeonId)
+bool8 SkyStory_IsChapter8Dungeon(u8 dungeonId)
 {
     return dungeonId == DUNGEON_MT_BLAZE || dungeonId == DUNGEON_MT_BLAZE_PEAK;
 }
 
-bool8 SkyStory_IsChapter10Dungeon(u8 dungeonId)
+bool8 SkyStory_IsChapter9Dungeon(u8 dungeonId)
 {
     return dungeonId == DUNGEON_FROSTY_FOREST || dungeonId == DUNGEON_FROSTY_GROTTO
         || dungeonId == DUNGEON_MAGMA_CAVERN_PIT;
@@ -296,7 +296,7 @@ bool8 SkyStory_IsSteamCavePeak(u8 dungeonId)
     return dungeonId == DUNGEON_MAGMA_CAVERN_PIT;
 }
 
-bool8 SkyStory_IsChapter12Dungeon(u8 dungeonId)
+bool8 SkyStory_IsChapter10bDungeon(u8 dungeonId)
 {
     return dungeonId == DUNGEON_MT_FREEZE || dungeonId == DUNGEON_MT_FREEZE_PEAK
         || dungeonId == DUNGEON_SKY_TOWER;
@@ -307,7 +307,7 @@ bool8 SkyStory_IsAmpClearing(u8 dungeonId)
     return dungeonId == DUNGEON_SKY_TOWER;
 }
 
-bool8 SkyStory_IsChapter13Dungeon(u8 dungeonId)
+bool8 SkyStory_IsChapter11Dungeon(u8 dungeonId)
 {
     return dungeonId == DUNGEON_MAGMA_CAVERN;
 }
@@ -318,9 +318,9 @@ bool8 SkyStory_IsChapter13Dungeon(u8 dungeonId)
 bool8 SkyStory_GoesUp(u8 dungeonId)
 {
     return SkyStory_IsMtBristle(dungeonId) || SkyStory_IsAppleWoods(dungeonId)
-        || dungeonId == DUNGEON_GREAT_CANYON || SkyStory_IsChapter9Dungeon(dungeonId)
-        || SkyStory_IsChapter10Dungeon(dungeonId) || dungeonId == DUNGEON_MT_FREEZE
-        || dungeonId == DUNGEON_MT_FREEZE_PEAK || SkyStory_IsChapter13Dungeon(dungeonId);
+        || dungeonId == DUNGEON_GREAT_CANYON || SkyStory_IsChapter8Dungeon(dungeonId)
+        || SkyStory_IsChapter9Dungeon(dungeonId) || dungeonId == DUNGEON_MT_FREEZE
+        || dungeonId == DUNGEON_MT_FREEZE_PEAK || SkyStory_IsChapter11Dungeon(dungeonId);
 }
 
 bool8 SkyStory_IsMtBristlePeakRun(void)

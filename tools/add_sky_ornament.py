@@ -4,7 +4,7 @@
     tools/add_sky_ornament.py EOS.nds GROUND/v10p01c1.wan lakelight SKY_OBJ_LAKE_LIGHT_1 \
         --what "Fogbound Lake: a light over the water" [--share-palette ORNAMENT]
 
-Does every step chapter 9's objects (and Sharpedo Bluff's greenery) took by
+Does every step chapter 8's objects (and Sharpedo Bluff's greenery) took by
 hand:
 
   * tools/convert_eos_wan_to_ax.py ornament (src/data/ornament/<name>.h,

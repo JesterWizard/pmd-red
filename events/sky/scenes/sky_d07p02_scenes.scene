@@ -1,10 +1,10 @@
 prefix s_gs192_
 debug_file src/data/ground/sky/ground_data_d07p02_station.h
 
-# Explorers of Sky chapter 13 (EoS's M13 scripts) on its station gs192 (SkyChapter13.md),
-# in play order. Draft: translated by tools/event_editor/eos_import.py --chapter13-station;
-# group 0 is a placeholder (the event scripts, src/data/ground/sky/sky_ch13_events.h, select
-# every map). Made by tools/event_editor/ch13/station.py.
+# Explorers of Sky chapter 11 (EoS's M13 scripts) on its station gs192 (SkyChapter11.md),
+# in play order. Draft: translated by tools/event_editor/eos_import.py --chapter11-station;
+# group 0 is a placeholder (the event scripts, src/data/ground/sky/sky_ch11_events.h, select
+# every map). Made by tools/event_editor/ch11/station.py.
 #
 #   group 1  m13a0101  (EoS SCRIPT/G01P03A/m13a0101.ssb)
 #   group 2  m13a0104  (EoS SCRIPT/T01P01A/m13a0104.ssb)
@@ -50,7 +50,7 @@ debug_file src/data/ground/sky/ground_data_d07p02_station.h
 
 script g0_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # placeholder (made by hand)
     DEBUGINFO line=52
-    SELECT_MAP SKY_GUILD_B2F_CH13
+    SELECT_MAP SKY_GUILD_B2F_CH11
     JUMP_SCRIPT COMMON_ENTER
 end
 
@@ -74,7 +74,7 @@ script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=BIDOOF id=SKY_LIVES_BIDOOF   # the text names it
     BGM_STOP
     SKY_CHAPTER_CARD 11   # EoS chapter card "Grovyle the Thief" (back_SetBanner2(LEVEL_V03P12A, 0, 168, 128, 11,)
-    SELECT_MAP SKY_GUILD_B1F_CH13   # the chapter card shows at this map load
+    SELECT_MAP SKY_GUILD_B1F_CH11   # the chapter card shows at this map load
     # eos: screen_FadeIn(1, 45); (the chapter card's)
     # eos: Wait(160); (the chapter card's)
     # eos: screen_FadeOut(1, 45); (the chapter card's)
@@ -84,7 +84,7 @@ script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_NPC who=BIDOOF text=" Huff-puff..."
     MSG_NPC who=BIDOOF text=" Come on! Hurry!"
     TEXTBOX_CLEAR
-    SELECT_MAP SKY_GUILD_B1F_CH13
+    SELECT_MAP SKY_GUILD_B1F_CH11
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SELECT_LIVES group=-1 sector=4   # EoS supervision_Acting(4)
     SKY_CAMERA_SET x=232 y=172   # EoS camera_SetMyself<performer 0>
@@ -1450,7 +1450,7 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO line=1450
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    SELECT_MAP SKY_TREASURE_TOWN_SQUARE_CH13
+    SELECT_MAP SKY_TREASURE_TOWN_SQUARE_CH11
     # eos: supervision_LoadStation(LEVEL_T01P01A, 'UM13'): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
     # eos: supervision_Station(1); (the map's own NPCs: none in a scene)
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
@@ -1499,7 +1499,7 @@ script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO line=1499
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    SELECT_MAP SKY_CROSSROADS_CH13   # EoS: the scene goes on on the map as it is
+    SELECT_MAP SKY_CROSSROADS_CH11   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
@@ -1542,7 +1542,7 @@ script g4_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=BIDOOF id=SKY_LIVES_BIDOOF   # the text names it
     SCENARIO_CALC SCENARIO_MAIN 14 2   # EoS scenario numbers
-    SELECT_MAP SKY_GUILD_B1F_CH13
+    SELECT_MAP SKY_GUILD_B1F_CH11
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
     SKY_CAMERA_SET x=232 y=176   # EoS camera_SetMyself<performer 0>
@@ -1808,7 +1808,7 @@ script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=DIGLETT id=SKY_LIVES_DIGLETT   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=CHIMECHO id=SKY_LIVES_CHIMECHO   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
-    SELECT_MAP SKY_GUILD_B1F_CH13
+    SELECT_MAP SKY_GUILD_B1F_CH11
     # eos: supervision_LoadStation(LEVEL_G01P03A, 'UM13'): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
     # eos: supervision_Station(2); (the map's own NPCs: none in a scene)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
@@ -2398,7 +2398,7 @@ script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 60
     # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
     SKY_SHOW_MAP TRUE
-    SELECT_MAP SKY_GUILD_B1F_CH13
+    SELECT_MAP SKY_GUILD_B1F_CH11
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=232 y=176   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=30
@@ -2566,7 +2566,7 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
-    SELECT_MAP SKY_GUILD_B2F_CH13   # EoS: the scene goes on on the map as it is
+    SELECT_MAP SKY_GUILD_B2F_CH11   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
@@ -2895,7 +2895,7 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=BIDOOF id=SKY_LIVES_BIDOOF   # the text names it
     BGM_STOP
-    SELECT_MAP SKY_GUILD_B1F_CH13
+    SELECT_MAP SKY_GUILD_B1F_CH11
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=232 y=176   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=30
@@ -3326,7 +3326,7 @@ script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
     BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
-    SELECT_MAP SKY_GUILD_B2F_CH13
+    SELECT_MAP SKY_GUILD_B2F_CH11
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
     SELECT_LIVES group=-1 sector=2   # EoS supervision_Acting(2)
@@ -3694,7 +3694,7 @@ script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     BGM_STOP
-    SELECT_MAP SKY_GUILD_B2F_CH13
+    SELECT_MAP SKY_GUILD_B2F_CH11
     # eos: supervision_LoadStation(LEVEL_G01P04A, 'UM13'): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
     # eos: supervision_Station(6); (the map's own NPCs: none in a scene)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)

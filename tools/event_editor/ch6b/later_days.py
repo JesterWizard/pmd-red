@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Chapter 7's free roam by EoS's own day choices (each map's um0700).
+"""Chapter 6b's free roam by EoS's own day choices (each map's um0700).
 
-    python3 tools/event_editor/ch3/free_roam.py EOS.nds    # the draft, with free_roam.py's CH7A
-    python3 tools/event_editor/ch7/later_days.py EOS.nds
+    python3 tools/event_editor/ch3/free_roam.py EOS.nds    # the draft, with free_roam.py's CH6B_A
+    python3 tools/event_editor/ch6b/later_days.py EOS.nds
 
 EoS shows um07 sector 10 while the Perfect Apples are missing ((8, 1)-(8, 3)),
 sector 6 from (8, 4) and nobody at (8, 0); Treasure Town's west side has
-nobody from (8, 4). Chapter 7's splice (ch7/free_roam_splice.py) put sector 6
+nobody from (8, 4). Chapter 6b's splice (ch6b/free_roam_splice.py) put sector 6
 on every (8, x): this takes (8, 0)-(8, 3) (and the west side's (8, 4)-(8, 9))
-out of it and splices free_roam.py's CH7A set (um07 sector 10) for (8, 1)-(8, 3).
+out of it and splices free_roam.py's CH6B_A set (um07 sector 10) for (8, 1)-(8, 3).
 Sharpedo Bluff (g13): Dugtrio's um0702 and Diglett at (8, 1)-(8, 3), um0703
 from (8, 4). Spinda's Café (g17) and the Hot Spring (g18) are made again from
-ch7/cafe_spring.py's sets (um07 2 / 65 / 8 at the café, 10 / 6 / 8 at the
+ch6b/cafe_spring.py's sets (um07 2 / 65 / 8 at the café, 10 / 6 / 8 at the
 spring, um08 at the café). Running it again does nothing.
 """
 import re
@@ -31,11 +31,11 @@ OUT = ROOT / "events/sky/scenes/sky_d02p02_scenes.scene"
 WEST = 9   # Treasure Town's west side (T01P02A)
 
 
-def drop_ch7_jumps(s):
+def drop_ch6b_jumps(s):
     def fix(m):
         g, body = int(m.group(1)), m.group(0)
         days = "0123456789" if g == WEST else "0123"
-        return re.sub(rf"\n    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 [{days}] \d+   # ch7 \(chapter 7\)", "", body)
+        return re.sub(rf"\n    JUMPIF_SCENE_EQ SCENARIO_MAIN 8 [{days}] \d+   # ch6b \(chapter 6b\)", "", body)
     return re.sub(r"^script g(\d+)_s0_station .*?\nend\n", fix, s, flags=re.S | re.M)
 
 
@@ -79,17 +79,17 @@ def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
     s = OUT.read_text()
-    if "# ch7a" in s:
+    if "# ch6b_a" in s:
         print("already there")
         return
     rom = E.Rom(sys.argv[1])
     talk = F.Talk(rom)
-    s = drop_ch7_jumps(s)
+    s = drop_ch6b_jumps(s)
     s = bluff(s, talk)
     for m in (C.CAFE, C.SPRING):
         s = remake(s, rom, talk, m)
     OUT.write_text(s)
-    S.splice("ch7a", [(8, 1), (8, 2), (8, 3)], "chapter 7, the Perfect Apples missing")
+    S.splice("ch6b_a", [(8, 1), (8, 2), (8, 3)], "chapter 6b, the Perfect Apples missing")
 
 
 if __name__ == "__main__":

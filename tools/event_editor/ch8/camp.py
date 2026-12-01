@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The expedition's base camp in the free roam (gs181), EoS D08P11A.
 
-    python3 tools/event_editor/ch9/camp.py EOS.nds
+    python3 tools/event_editor/ch8/camp.py EOS.nds
 
 Adds group 69 (MAP_SKY_BASE_CAMP_CH3) to events/sky/scenes/sky_d02p02_scenes.scene
-and the hub's dispatch to it, as chapter 8's camps (ch8/camps.py):
+and the hub's dispatch to it, as chapter 7's camps (ch7/camps.py):
 
   * EoS's um09 trigger (layer 1 at (10, 1): um0903 -> EVENT_M09_02; layer 2
     later: um0905 -> EVENT_M09_05; the same place): SKY_BASE_CAMP_WAY_ON_EVENT;
@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path[:0] = [str(HERE.parent), str(HERE.parent / "ch3"), str(HERE.parent / "ch5"), str(HERE.parent / "ch8")]
+sys.path[:0] = [str(HERE.parent), str(HERE.parent / "ch3"), str(HERE.parent / "ch5"), str(HERE.parent / "ch7")]
 import eos_import as E  # noqa: E402
 import free_roam as F  # noqa: E402
 import free_roam_splice as S  # noqa: E402  (ch5's)

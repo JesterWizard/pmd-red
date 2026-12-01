@@ -15,8 +15,8 @@
  * (SKY_MT_BRISTLE_TILESET) EoS dungeon.bin #3, and Mt. Bristle Peak
  * (SKY_MT_BRISTLE_PEAK_TILESET, a pre-drawn background id) EoS's fixed-floor
  * background dungeon_bg1. Waterfall Cave's floors (SKY_WATERFALL_CAVE_TILESET)
- * draw EoS dungeon.bin #4, Apple Woods' (SKY_APPLE_WOODS_TILESET) #5; chapter 8's
- * dungeons #6-#9, chapter 9's Foggy Forest and Forest Path #10 and #11.
+ * draw EoS dungeon.bin #4, Apple Woods' (SKY_APPLE_WOODS_TILESET) #5; chapter 7's
+ * dungeons #6-#9, chapter 8's Foggy Forest and Forest Path #10 and #11.
  */
 #include "global.h"
 

@@ -100,77 +100,77 @@ RENDER_SHA1 = {
     "MAP_SKY_APPLE_WOODS_DEPTHS": "470efc27ec74a48830351dffb21d77f2e89fca02",  # EoS D05P31A, pixel-identical to EoS (--compare)
     "MAP_SKY_SPINDA_CAFE": "71513e7a87d49938f2621eb2f19148fb9f54696f",  # EoS P01P04A, pixel-identical to EoS (--compare)
     "MAP_SKY_HOT_SPRING_CH3": "89b4fb58e0b0b148e4407a99c4bafc93aaf3556b",  # MAP_SKY_HOT_SPRING's files, gs181 script
-    "MAP_SKY_GUILD_B1F_CH7": "1ad9c2bad3bf2edd2c14d505526de3c3c05f4329",  # MAP_SKY_GUILD_B1F's files, gs186 script
-    "MAP_SKY_GUILD_B2F_CH7": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs186 script
-    "MAP_SKY_GUILD_CREW_ROOM_CH7": "fc916132cd6ae20d776da4882b1184c4d45155d0",  # MAP_SKY_GUILD_CREW_ROOM's files, gs186 script
-    "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH7": "76e98d5357a793f5c84c9cc145c16c5ed71f6d12",  # MAP_SKY_GUILD_CREW_ROOM_NIGHT's files, gs186 script
-    "MAP_SKY_GUILD_MESS_HALL_CH7": "bd7711459e728d24f57c4c8f52a7b2d0bba46733",  # MAP_SKY_GUILD_MESS_HALL's files, gs186 script
-    "MAP_SKY_GUILD_WIGGLYTUFF_NIGHT_CH7": "6ae92b58e774b3692ef14bf56dd84f0e8e565c1a",  # MAP_SKY_GUILD_WIGGLYTUFF_NIGHT's files, gs186 script
+    "MAP_SKY_GUILD_B1F_CH6B": "1ad9c2bad3bf2edd2c14d505526de3c3c05f4329",  # MAP_SKY_GUILD_B1F's files, gs186 script
+    "MAP_SKY_GUILD_B2F_CH6B": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs186 script
+    "MAP_SKY_GUILD_CREW_ROOM_CH6B": "fc916132cd6ae20d776da4882b1184c4d45155d0",  # MAP_SKY_GUILD_CREW_ROOM's files, gs186 script
+    "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH6B": "76e98d5357a793f5c84c9cc145c16c5ed71f6d12",  # MAP_SKY_GUILD_CREW_ROOM_NIGHT's files, gs186 script
+    "MAP_SKY_GUILD_MESS_HALL_CH6B": "bd7711459e728d24f57c4c8f52a7b2d0bba46733",  # MAP_SKY_GUILD_MESS_HALL's files, gs186 script
+    "MAP_SKY_GUILD_WIGGLYTUFF_NIGHT_CH6B": "6ae92b58e774b3692ef14bf56dd84f0e8e565c1a",  # MAP_SKY_GUILD_WIGGLYTUFF_NIGHT's files, gs186 script
     "MAP_SKY_GUILD_WIGGLYTUFF_CH3": "a2439888ee8aa22c87a13ccfeb85f15aed0362d6",  # MAP_SKY_GUILD_WIGGLYTUFF's files, gs181 script
     "MAP_SKY_GUILD_MESS_HALL_CH3": "bd7711459e728d24f57c4c8f52a7b2d0bba46733",  # MAP_SKY_GUILD_MESS_HALL's files, gs181 script
     "MAP_SKY_GUILD_CREW_ROOM_CH3": "fc916132cd6ae20d776da4882b1184c4d45155d0",  # MAP_SKY_GUILD_CREW_ROOM's files, gs181 script
     "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH3": "76e98d5357a793f5c84c9cc145c16c5ed71f6d12",  # MAP_SKY_GUILD_CREW_ROOM_NIGHT's files, gs181 script
     "MAP_SKY_BEACH_DAY_CH3": "53315bf6d8248b1c1a8f9c384056ce18cc620e84",  # MAP_SKY_BEACH_DAY's files, gs181 script
-    # chapter 8 (documentation/Features/SkyChapter8.md)
+    # chapter 7 (documentation/Features/SkyChapter7.md)
     "MAP_SKY_CRAGGY_COAST": "c6123b94b10778a2964cf12fe5864d1ccea6d5e0",  # EoS D06P11A, pixel-identical to EoS (--compare)
     "MAP_SKY_MT_HORN": "7e4d28276d509f98204c10cf630acaa2db2c8242",  # EoS D07P11A, pixel-identical to EoS (--compare)
-    "MAP_SKY_GUILD_B2F_CH8": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs187 script
-    "MAP_SKY_GUILD_MESS_HALL_CH8": "bd7711459e728d24f57c4c8f52a7b2d0bba46733",  # MAP_SKY_GUILD_MESS_HALL's files, gs187 script
-    "MAP_SKY_GUILD_CREW_ROOM_CH8": "fc916132cd6ae20d776da4882b1184c4d45155d0",  # MAP_SKY_GUILD_CREW_ROOM's files, gs187 script
-    "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH8": "76e98d5357a793f5c84c9cc145c16c5ed71f6d12",  # MAP_SKY_GUILD_CREW_ROOM_NIGHT's files, gs187 script
-    "MAP_SKY_WORLD_MAP_CH8": "6c4591e801207dd8aad810c6e2534d531ba78044",  # MAP_SKY_WORLD_MAP's files, gs187 script
-    "MAP_SKY_TIME_GEAR_LAKE_CH8": "6bf2f338c22708e2ff1c9ab0d599e98167ceee7c",  # MAP_SKY_TIME_GEAR_LAKE's files, gs187 script
-    "MAP_SKY_GROVYLE_CLOSEUP_CH8": "47d2d5fd95bbe941ffbb3a22b1e26cbedee874bc",  # MAP_SKY_GROVYLE_CLOSEUP's files, gs187 script
+    "MAP_SKY_GUILD_B2F_CH7": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs187 script
+    "MAP_SKY_GUILD_MESS_HALL_CH7": "bd7711459e728d24f57c4c8f52a7b2d0bba46733",  # MAP_SKY_GUILD_MESS_HALL's files, gs187 script
+    "MAP_SKY_GUILD_CREW_ROOM_CH7": "fc916132cd6ae20d776da4882b1184c4d45155d0",  # MAP_SKY_GUILD_CREW_ROOM's files, gs187 script
+    "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH7": "76e98d5357a793f5c84c9cc145c16c5ed71f6d12",  # MAP_SKY_GUILD_CREW_ROOM_NIGHT's files, gs187 script
+    "MAP_SKY_WORLD_MAP_CH7": "6c4591e801207dd8aad810c6e2534d531ba78044",  # MAP_SKY_WORLD_MAP's files, gs187 script
+    "MAP_SKY_TIME_GEAR_LAKE_CH7": "6bf2f338c22708e2ff1c9ab0d599e98167ceee7c",  # MAP_SKY_TIME_GEAR_LAKE's files, gs187 script
+    "MAP_SKY_GROVYLE_CLOSEUP_CH7": "47d2d5fd95bbe941ffbb3a22b1e26cbedee874bc",  # MAP_SKY_GROVYLE_CLOSEUP's files, gs187 script
     "MAP_SKY_CRAGGY_COAST_CH3": "c6123b94b10778a2964cf12fe5864d1ccea6d5e0",  # MAP_SKY_CRAGGY_COAST's files, gs181 script (the camp)
     "MAP_SKY_MT_HORN_CH3": "7e4d28276d509f98204c10cf630acaa2db2c8242",  # MAP_SKY_MT_HORN's files, gs181 script (the camp)
-    # chapter 9 (documentation/Features/SkyChapter9.md)
+    # chapter 8 (documentation/Features/SkyChapter8.md)
     "MAP_SKY_BASE_CAMP": "60638c1cbd8dbbb622c9bcf756eb932bd51f4c49",  # EoS D08P11A, pixel-identical to EoS (--compare)
     "MAP_SKY_FOGGY_FOREST_END": "8c956f7734f393a9842847e58ed24895f797c256",  # EoS P03P01A (P03P02A's too), pixel-identical to EoS (--compare)
     "MAP_SKY_FOGBOUND_LAKE_VIEW": "32c0e7e4a0887791708bcc5cc11dc2bf4dc59f9b",  # EoS V09P04A, pixel-identical to EoS (--compare)
     "MAP_SKY_BASE_CAMP_CH3": "60638c1cbd8dbbb622c9bcf756eb932bd51f4c49",  # MAP_SKY_BASE_CAMP's files, gs181 script (the camp)
-    # chapter 10 (documentation/Features/SkyChapter10.md)
+    # chapter 9 (documentation/Features/SkyChapter9.md)
     "MAP_SKY_STEAM_CAVE": "574cf5a97a4dfae52c95a7eb9ab0f54758ccd0b3",  # EoS D09P11A, pixel-identical to EoS (--compare)
     "MAP_SKY_UPPER_STEAM_CAVE": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # EoS D10P21A, pixel-identical to EoS (--compare)
     "MAP_SKY_STEAM_CAVE_PEAK": "895c38b4caba014e2f22e039939d04a9abac1a1c",  # EoS D10P41A, pixel-identical to EoS (--compare)
     "MAP_SKY_FOGBOUND_LAKE": "e3b3967c94973e5511385d02b8b710fda10b3e59",  # EoS P04P01C, pixel-identical to EoS (--compare)
     "MAP_SKY_FOGBOUND_LAKE_GEYSERS": "89eb3b0f74bbc8dc3540c23380e10a0499f77ae8",  # EoS V10P01C, pixel-identical to EoS (--compare)
     "MAP_SKY_FOGBOUND_LAKE_TIME_GEAR": "4af3e7cca6d030e19b1df3216323d2bf59ced976",  # EoS V10P03C, pixel-identical to EoS (--compare)
-    "MAP_SKY_FOGGY_FOREST_END_CH10": "8c956f7734f393a9842847e58ed24895f797c256",  # MAP_SKY_FOGGY_FOREST_END's files, gs189 script
+    "MAP_SKY_FOGGY_FOREST_END_CH9": "8c956f7734f393a9842847e58ed24895f797c256",  # MAP_SKY_FOGGY_FOREST_END's files, gs189 script
     "MAP_SKY_STEAM_CAVE_CH3": "574cf5a97a4dfae52c95a7eb9ab0f54758ccd0b3",  # MAP_SKY_STEAM_CAVE's files, gs181 script (the free roam)
     "MAP_SKY_UPPER_STEAM_CAVE_CH3": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # MAP_SKY_UPPER_STEAM_CAVE's files, gs181 script (the free roam)
-    # chapter 11 (documentation/Features/SkyChapter11.md)
+    # chapter 10 (documentation/Features/SkyChapter10.md)
     "MAP_SKY_GUILD_ENTRANCE_NIGHT": "f3116e65eee6df33633f2a77d95088ca54b11cd2",  # EoS G01P01C, pixel-identical to EoS (--compare)
-    "MAP_SKY_GUILD_CREW_ROOM_CH11": "fc916132cd6ae20d776da4882b1184c4d45155d0",  # MAP_SKY_GUILD_CREW_ROOM's files, gs190 script
-    "MAP_SKY_GUILD_B2F_CH11": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs190 script
-    "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH11": "76e98d5357a793f5c84c9cc145c16c5ed71f6d12",  # MAP_SKY_GUILD_CREW_ROOM_NIGHT's files, gs190 script
-    "MAP_SKY_TREASURE_TOWN_WEST_CH11": "81af7d918c8e50932d55ec39108b37d91c6d2bc8",  # MAP_SKY_TREASURE_TOWN_WEST's files, gs190 script
-    "MAP_SKY_GUILD_MESS_HALL_CH11": "bd7711459e728d24f57c4c8f52a7b2d0bba46733",  # MAP_SKY_GUILD_MESS_HALL's files, gs190 script
-    "MAP_SKY_TIME_FLOW_CH11": "603a05db6248ae0e445aae2a297440421dfe85bc",  # MAP_SKY_TIME_FLOW's files, gs190 script
-    "MAP_SKY_STEAM_CAVE_PEAK_CH11": "895c38b4caba014e2f22e039939d04a9abac1a1c",  # MAP_SKY_STEAM_CAVE_PEAK's files, gs190 script
-    "MAP_SKY_FOGBOUND_LAKE_CH11": "e3b3967c94973e5511385d02b8b710fda10b3e59",  # MAP_SKY_FOGBOUND_LAKE's files, gs190 script
-    "MAP_SKY_GROVYLE_CLOSEUP_CH11": "47d2d5fd95bbe941ffbb3a22b1e26cbedee874bc",  # MAP_SKY_GROVYLE_CLOSEUP's files, gs190 script
-    "MAP_SKY_TIME_FLOW_CH10": "603a05db6248ae0e445aae2a297440421dfe85bc",  # MAP_SKY_TIME_FLOW's files, gs189 script
-    # chapter 12 (documentation/Features/SkyChapter12.md)
+    "MAP_SKY_GUILD_CREW_ROOM_CH10": "fc916132cd6ae20d776da4882b1184c4d45155d0",  # MAP_SKY_GUILD_CREW_ROOM's files, gs190 script
+    "MAP_SKY_GUILD_B2F_CH10": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs190 script
+    "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH10": "76e98d5357a793f5c84c9cc145c16c5ed71f6d12",  # MAP_SKY_GUILD_CREW_ROOM_NIGHT's files, gs190 script
+    "MAP_SKY_TREASURE_TOWN_WEST_CH10": "81af7d918c8e50932d55ec39108b37d91c6d2bc8",  # MAP_SKY_TREASURE_TOWN_WEST's files, gs190 script
+    "MAP_SKY_GUILD_MESS_HALL_CH10": "bd7711459e728d24f57c4c8f52a7b2d0bba46733",  # MAP_SKY_GUILD_MESS_HALL's files, gs190 script
+    "MAP_SKY_TIME_FLOW_CH10": "603a05db6248ae0e445aae2a297440421dfe85bc",  # MAP_SKY_TIME_FLOW's files, gs190 script
+    "MAP_SKY_STEAM_CAVE_PEAK_CH10": "895c38b4caba014e2f22e039939d04a9abac1a1c",  # MAP_SKY_STEAM_CAVE_PEAK's files, gs190 script
+    "MAP_SKY_FOGBOUND_LAKE_CH10": "e3b3967c94973e5511385d02b8b710fda10b3e59",  # MAP_SKY_FOGBOUND_LAKE's files, gs190 script
+    "MAP_SKY_GROVYLE_CLOSEUP_CH10": "47d2d5fd95bbe941ffbb3a22b1e26cbedee874bc",  # MAP_SKY_GROVYLE_CLOSEUP's files, gs190 script
+    "MAP_SKY_TIME_FLOW_CH9": "603a05db6248ae0e445aae2a297440421dfe85bc",  # MAP_SKY_TIME_FLOW's files, gs189 script
+    # chapter 10b (documentation/Features/SkyChapter10b.md)
     "MAP_SKY_AMP_PLAINS": "14d08f660c2dcad826b45963e79273f8ba293bd2",  # EoS D11P11A (ED1111A)
     "MAP_SKY_FAR_AMP_PLAINS": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # EoS D12P21A: ED1221A is ED1021A, MAP_SKY_UPPER_STEAM_CAVE's files
     "MAP_SKY_AMP_CLEARING": "46365846b3f80fd73fbe3d15e525014a1b448851",  # EoS D12P41A (ED1241A)
-    "MAP_SKY_GUILD_B2F_CH12": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs191 script
-    "MAP_SKY_GUILD_B1F_CH12": "1ad9c2bad3bf2edd2c14d505526de3c3c05f4329",  # MAP_SKY_GUILD_B1F's files, gs191 script
-    "MAP_SKY_GUILD_ENTRANCE_DAY_CH12": "a151dc60957ebd7ba9e657310acd78b296880141",  # MAP_SKY_GUILD_ENTRANCE_DAY's files, gs191 script
-    "MAP_SKY_TREASURE_TOWN_WEST_CH12": "81af7d918c8e50932d55ec39108b37d91c6d2bc8",  # MAP_SKY_TREASURE_TOWN_WEST's files, gs191 script
-    "MAP_SKY_BEACH_DAY_CH12": "53315bf6d8248b1c1a8f9c384056ce18cc620e84",  # MAP_SKY_BEACH_DAY's files, gs191 script
+    "MAP_SKY_GUILD_B2F_CH10B": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs191 script
+    "MAP_SKY_GUILD_B1F_CH10B": "1ad9c2bad3bf2edd2c14d505526de3c3c05f4329",  # MAP_SKY_GUILD_B1F's files, gs191 script
+    "MAP_SKY_GUILD_ENTRANCE_DAY_CH10B": "a151dc60957ebd7ba9e657310acd78b296880141",  # MAP_SKY_GUILD_ENTRANCE_DAY's files, gs191 script
+    "MAP_SKY_TREASURE_TOWN_WEST_CH10B": "81af7d918c8e50932d55ec39108b37d91c6d2bc8",  # MAP_SKY_TREASURE_TOWN_WEST's files, gs191 script
+    "MAP_SKY_BEACH_DAY_CH10B": "53315bf6d8248b1c1a8f9c384056ce18cc620e84",  # MAP_SKY_BEACH_DAY's files, gs191 script
     "MAP_SKY_FAR_AMP_PLAINS_CH3": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # MAP_SKY_FAR_AMP_PLAINS's files, gs181 script (the free roam)
-    # chapter 13 (documentation/Features/SkyChapter13.md)
+    # chapter 11 (documentation/Features/SkyChapter11.md)
     "MAP_SKY_NORTHERN_DESERT": "9d177b6b59b8875cb02bea41803c3dd6d58938d4",  # EoS D13P11A (ED1311A)
     "MAP_SKY_QUICKSAND_CAVE_WAY_IN": "fc2e60b70a50a3ae3725c54b26715e09366c760d",  # EoS D14P11A (ED1411A), its palette animation kept
-    "MAP_SKY_GUILD_B1F_CH13": "1ad9c2bad3bf2edd2c14d505526de3c3c05f4329",  # MAP_SKY_GUILD_B1F's files, gs192 script
-    "MAP_SKY_TREASURE_TOWN_SQUARE_CH13": "fa5d27ae13a7c5874652021403e0fe7b63997839",  # MAP_SKY_TREASURE_TOWN_SQUARE's files, gs192 script
-    "MAP_SKY_CROSSROADS_CH13": "da304da2ab7aa2612d5dd7cbc57ab576a87dec26",  # MAP_SKY_CROSSROADS's files, gs192 script
-    "MAP_SKY_WORLD_MAP_CH13": "6c4591e801207dd8aad810c6e2534d531ba78044",  # MAP_SKY_WORLD_MAP's files, gs192 script
-    "MAP_SKY_GUILD_B2F_CH13": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs192 script
+    "MAP_SKY_GUILD_B1F_CH11": "1ad9c2bad3bf2edd2c14d505526de3c3c05f4329",  # MAP_SKY_GUILD_B1F's files, gs192 script
+    "MAP_SKY_TREASURE_TOWN_SQUARE_CH11": "fa5d27ae13a7c5874652021403e0fe7b63997839",  # MAP_SKY_TREASURE_TOWN_SQUARE's files, gs192 script
+    "MAP_SKY_CROSSROADS_CH11": "da304da2ab7aa2612d5dd7cbc57ab576a87dec26",  # MAP_SKY_CROSSROADS's files, gs192 script
+    "MAP_SKY_WORLD_MAP_CH11": "6c4591e801207dd8aad810c6e2534d531ba78044",  # MAP_SKY_WORLD_MAP's files, gs192 script
+    "MAP_SKY_GUILD_B2F_CH11": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs192 script
     "MAP_SKY_WORLD_MAP_2": "e833440befc62b2b1a0612d53dbf134a834b7397",  # EoS S01P01A's level-2 panel (--crop-chunks 21 0 21 14)
     "MAP_SKY_WORLD_MAP_3": "90135c39fc17aae88ea45dc4e3d4d212186ae98f",  # EoS S01P01A's level-3 panel (--crop-chunks 0 14 21 14)
-    "MAP_SKY_WORLD_MAP_CH10": "6c4591e801207dd8aad810c6e2534d531ba78044",  # MAP_SKY_WORLD_MAP's files, gs189 script
+    "MAP_SKY_WORLD_MAP_CH9": "6c4591e801207dd8aad810c6e2534d531ba78044",  # MAP_SKY_WORLD_MAP's files, gs189 script
 }
 
 STREAM_MAX_TILES = 4096  # GROUND_STREAM_MAX_SOURCE_TILES (sky build), 12-bit ids

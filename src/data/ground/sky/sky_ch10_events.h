@@ -1,219 +1,145 @@
 /*
- * Explorers of Sky demake, chapter 10 (EoS's M10 scripts, "The Mystery of
- * Fogbound Lake": documentation/Features/SkyChapter10.md, "What plays"): EoS's
- * coroutines EVENT_M10_01 .. EVENT_M10_11_12 (SCRIPT/COMMON/unionall.ssb) as
- * the event scripts that run the scenes on chapter 10's station gs189
- * (events/sky/scenes/sky_d06p02_scenes.scene), with the free roam at Steam
- * Cave's way in (gs181 group 71) and Upper Steam Cave's rest stop (group 72).
- * In Red's slots EVENT_M01E09A_* (include/sky_story.h). Included by
- * src/data/ground/ground_event_data.h in its sky-only block, after
- * sky_ch9_events.h.
+ * Explorers of Sky demake, chapter 10 (EoS's M11 scripts, "Dusknoir":
+ * documentation/Features/SkyChapter10.md, "What plays"): EoS's coroutines
+ * EVENT_M11_01 .. EVENT_M11_06_07 (SCRIPT/COMMON/unionall.ssb) as the event
+ * scripts that run the scenes on chapter 10's station gs190
+ * (events/sky/scenes/sky_d06p03_scenes.scene), with chapter 3's and 2's
+ * mornings, addresses and dinners (gs181, gs180) and the guild's free roam
+ * (gs181). In Red's slots EVENT_M01E09A_L013 .. EVENT_M01E10A_L002
+ * (include/sky_story.h). Included by src/data/ground/ground_event_data.h in
+ * its sky-only block, after sky_ch9_events.h.
  *
- * gs189's groups: 1 m10a0101 (the card, Steam Cave: (11, 1)), 2 m10a0201 (the
- * way on), 3 m10a0301 (the guild at the lake: (11, 2)), 4 m10a0401 (a faint),
- * 5 m10a0501 (Steam Cave cleared: (11, 3)), 6 m10a0601 (the way on), 7
- * m10a0701 (the vision: (11, 4)), 8 m10a0801 (a faint), 9-13 m10a0901 ..
- * m10a0905 (Groudon: (11, 5)), 14 m10a1001 (Groudon again), 15 m10a1101
- * (Groudon beaten, Uxie, the save), 16-27 m10a1201 .. m10a1213 (Fogbound
- * Lake, the Time Gear: (12, 0)), 28 m10d0952 (a flashback EoS plays in its
- * chapter 20: s_script_SKY_CH10_FLASHBACKS, the debug menu's Scenes).
+ * gs190's groups: 1 m11a0101 (the card), 2 m11a0201 (the address's news:
+ * (12, 1)), 3 m11a0301 (the night: (12, 2)), 4 m11a0303 (the gate at night),
+ * 5 m11a0401 ((12, 3)), 6 m11a0501 (Dusknoir in Treasure Town: (12, 4)),
+ * 7 m11a0502, 8 m11a0601 (dinner with Dusknoir), 9-14 m11a0702 .. m11a0707
+ * (the night, the dream: (13, 0)), 15 m11d0512 (a flashback EoS plays later).
  *
- * Steam Cave is Red's Frosty Forest (SCRIPT_DUNGEON_FROSTY_FOREST, DUNGEON_ENTER
- * 13), Upper Steam Cave Frosty Grotto (14), Steam Cave Peak Magma Cavern Pit
- * (18); after any of them SKY_CH10_GETOUT_EVENT runs (src/code_80A26CC.c).
+ * SKY_DAY_END (sky_ch4_events.h) goes on with SKY_CH10_DAY_END_EVENT at (12, 1)
+ * (EoS EVENT_M11_03) and (12, 4) (EVENT_M11_06_07).
  */
 
-/* The free roam (gs181): Steam Cave's way in (group 71), the rest stop in
- * Upper Steam Cave (group 72), from entry 1 */
-#define SKY_CH10_STEAM_CAVE SKY_CH3_FREE_ROAM(MAP_SKY_STEAM_CAVE_CH3, 1)
-#define SKY_CH10_REST_STOP  SKY_CH3_FREE_ROAM(MAP_SKY_UPPER_STEAM_CAVE_CH3, 1)
-
-/* (11, 0): EoS EVENT_M10_01, after m09a0701: the card ("The Mystery of
- * Fogbound Lake"), Steam Cave's way in (m10a0101: (11, 1)); then the free
- * roam. */
+/* (12, 0): EoS EVENT_M11_01, after m10a1213: the card ("Dusknoir"), the
+ * crew room (m11a0101: the morning address is due); then the free roam in
+ * the crew room. Leaving it runs SKY_CH10_ADDRESS_EVENT (SKY_CH3_ADDRESS). */
 static const struct ScriptCommand s_script_SKY_CH10_ARRIVAL[] = {
-    DEBUGINFO_O(10000),
+    DEBUGINFO_O(11000),
     SET_PLACE_MODE(1),
-    UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_STEAM_CAVE_CH3),
-    UPDATE_VARINT(CALC_SET, GROUND_ENTER_LINK, 1),
-    EXECUTE_SUBSTATION(MAP_SKY_STEAM_CAVE, 1, 0),               /* m10a0101 */
-    SKY_CH10_STEAM_CAVE,
+    UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_GUILD_CREW_ROOM_CH3),
+    UPDATE_VARINT(CALC_SET, GROUND_ENTER_LINK, 2),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_CH10, 1, 0),     /* m11a0101: the card */
+    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_CREW_ROOM_CH3, 2),
 };
 
-/* Steam Cave's way on (EoS enter01 -> EVENT_M10_02): m10a0201, "Are you
- * ready?"; at (11, 1) "Yes" goes on with SKY_CH10_LAKESHORE_EVENT, later it
- * enters Steam Cave; "Not yet" comes back here. */
-static const struct ScriptCommand s_script_SKY_STEAM_CAVE_WAY_ON[] = {
-    DEBUGINFO_O(10001),
+/* Leaving the crew room on a morning of chapters 10, 10b and 11 (SKY_CH3_ADDRESS
+ * from (12, 0); EoS G01P07A enter01's MAIN11 .. MAIN13 cases): the morning
+ * address (c00a0101), then
+ *   (12, 0): EoS EVENT_M11_02 (m11a0201: (12, 1)); (12, 2): EVENT_M11_04
+ *   (m11a0401: (12, 3));
+ *   (13, 0): EVENT_M12_01 (m12a0101: (13, 1), the gate: m12a0102);
+ *   (13, 2) .. (13, 4): EVENT_M12_03B (m12a0302);
+ *   (14, 2): (14, 3); (14, 4): EVENT_M13_05B (m13a0502); (14, 5): EVENT_M13_09
+ *   (SKY_CH11_VISION_EVENT, without the address);
+ * any other day the address alone (EoS EVENT_HA_CHO). Then the free roam on
+ * B2F (or at the gate after m12a0102). */
+static const struct ScriptCommand s_script_SKY_CH10_ADDRESS[] = {
+    DEBUGINFO_O(11001),
     SET_PLACE_MODE(1),
-    EXECUTE_SUBSTATION(MAP_SKY_STEAM_CAVE, 2, 0),               /* m10a0201 */
-    SKY_CH10_STEAM_CAVE,
-};
-
-/* EoS EVENT_M10_03: the guild at the lake's shore, Team Skull's gas
- * (m10a0301: (11, 2)); the scene enters Steam Cave. */
-static const struct ScriptCommand s_script_SKY_CH10_LAKESHORE[] = {
-    DEBUGINFO_O(10002),
-    SET_PLACE_MODE(1),
-    EXECUTE_SUBSTATION(MAP_SKY_FOGGY_FOREST_END_CH10, 3, 0),    /* m10a0301 */
-    SKY_CH10_STEAM_CAVE,
-};
-
-/* Upper Steam Cave's way on (EoS enter01 -> EVENT_M10_06): m10a0601; at
- * (11, 3) it goes on with SKY_CH10_VISION_EVENT, later it enters Upper Steam
- * Cave. */
-static const struct ScriptCommand s_script_SKY_REST_STOP_WAY_ON[] = {
-    DEBUGINFO_O(10003),
-    SET_PLACE_MODE(1),
-    EXECUTE_SUBSTATION(MAP_SKY_UPPER_STEAM_CAVE, 6, 0),         /* m10a0601 */
-    SKY_CH10_REST_STOP,
-};
-
-/* EoS EVENT_M10_07: the hero's vision (m10a0701: (11, 4)); the scene enters
- * Upper Steam Cave. */
-static const struct ScriptCommand s_script_SKY_CH10_VISION[] = {
-    DEBUGINFO_O(10004),
-    SET_PLACE_MODE(1),
-    EXECUTE_SUBSTATION(MAP_SKY_UPPER_STEAM_CAVE, 7, 0),         /* m10a0701 */
-    SKY_CH10_REST_STOP,
-};
-
-/* After Steam Cave, Upper Steam Cave or Steam Cave Peak (EoS's dungeon-result
- * cases 14-16, EVENT_DIVIDE's MAIN10_RETRY01 / 02 after a faint):
- *   Steam Cave cleared: the first time EVENT_M10_05 (m10a0501: (11, 3)), then
- *     the rest stop; later the rest stop;
- *   Upper Steam Cave cleared: at (11, 4) EVENT_M10_09 (the peak, Groudon), at
- *     (11, 5) EVENT_M10_10 (Groudon again); else the rest stop;
- *   Steam Cave Peak cleared: EVENT_M10_11_12 (SKY_GROUDON_BEATEN_EVENT);
- *   fainted (or left early) in Steam Cave: EVENT_M10_04 (m10a0401), Steam
- *     Cave's way in; in Upper Steam Cave or at the peak: EVENT_M10_08
- *     (m10a0801), the rest stop.
- * Any other dungeon, or another scenario: the day ends. */
-static const struct ScriptCommand s_script_SKY_CH10_GETOUT[] = {
-    DEBUGINFO_O(10005),
-    JUMPIF_SCENE_LT(SCENARIO_MAIN, 11, 0, /* to label */ 9),
-    JUMPIF_SCENE_GT(SCENARIO_MAIN, 11, 9, /* to label */ 9),
-    SET_PLACE_MODE(1),
-    CJUMP_VAR(DUNGEON_ENTER),
-    COND_EQUAL(13, /* to label */ 1),
-    COND_EQUAL(14, /* to label */ 2),
-    COND_EQUAL(18, /* to label */ 3),
+    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_ADDRESS, 0),
+    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, 0),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 14, 5, /* to label */ 6),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH3, 21, 0),           /* c00a0101: the morning address (gs181) */
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 14, 2, /* to label */ 7),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 14, 4, /* to label */ 5),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 0, /* to label */ 1),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 2, /* to label */ 2),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 13, 0, /* to label */ 3),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 13, 2, /* to label */ 4),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 13, 3, /* to label */ 4),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 13, 4, /* to label */ 4),
+    JUMP_LABEL(9),
+  LABEL(3),   /* EoS EVENT_M12_01 */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH10B, 1, 0),           /* m12a0101 (13, 1): Amp Plains */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_ENTRANCE_DAY_CH10B, 2, 0),  /* m12a0102: the gate */
+    CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
+    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_ENTRANCE_DAY, 0),           /* EoS main_SetGround(LEVEL_G01P01A) */
+  LABEL(4),   /* EoS EVENT_M12_03B */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH10B, 5, 0),           /* m12a0302 */
+    JUMP_LABEL(9),
+  LABEL(6),   /* EoS EVENT_M13_09: no address */
+    JUMP_SCRIPT(SKY_CH11_VISION_EVENT),
+  LABEL(7),   /* EoS MAIN13_CHOUREI at (14, 2): the address alone, (14, 3) */
+    SCENARIO_CALC(SCENARIO_MAIN, 14, 3),
+    JUMP_LABEL(9),
+  LABEL(5),   /* EoS EVENT_M13_05B */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH11, 9, 0),           /* m13a0502 */
+    JUMP_LABEL(9),
+  LABEL(1),   /* EoS EVENT_M11_02 */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH10, 2, 0),           /* m11a0201 (12, 1) */
+    JUMP_LABEL(9),
+  LABEL(2),   /* EoS EVENT_M11_04 */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH10, 5, 0),           /* m11a0401 (12, 3) */
   LABEL(9),
-    JUMP_SCRIPT(SKY_DAY_END_EVENT),
-  LABEL(1),   /* Steam Cave */
-    JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 4),
-    EXECUTE_SUBSTATION(MAP_SKY_STEAM_CAVE, 4, 0),               /* m10a0401 */
-    SKY_CH10_STEAM_CAVE,
-  LABEL(4),
-    SET_RESCUE_CONQUERED(RESCUE_DUNGEON_FROSTY_FOREST),
-    JUMPIF_SCENE_GT(SCENARIO_MAIN, 11, 2, /* to label */ 5),
-    EXECUTE_SUBSTATION(MAP_SKY_UPPER_STEAM_CAVE, 5, 0),         /* m10a0501 (11, 3) */
-  LABEL(5),
-    SKY_CH10_REST_STOP,
-  LABEL(2),   /* Upper Steam Cave */
-    JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 6),
-  LABEL(8),   /* EVENT_M10_08 */
-    EXECUTE_SUBSTATION(MAP_SKY_UPPER_STEAM_CAVE, 8, 0),         /* m10a0801 */
-    SKY_CH10_REST_STOP,
-  LABEL(6),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 11, 4, /* to label */ 7),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 11, 5, /* to label */ 10),
-    SKY_CH10_REST_STOP,
-  LABEL(7),
-    JUMP_SCRIPT(SKY_STEAM_CAVE_PEAK_EVENT),
-  LABEL(10),  /* EVENT_M10_10 */
-    EXECUTE_SUBSTATION(MAP_SKY_STEAM_CAVE_PEAK, 14, 0),         /* m10a1001: into the peak */
-    SKY_CH10_REST_STOP,
-  LABEL(3),   /* Steam Cave Peak */
-    JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 11),
-    JUMP_LABEL(8),
-  LABEL(11),
-    JUMP_SCRIPT(SKY_GROUDON_BEATEN_EVENT),
+    CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
+    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),                /* EoS main_SetGround(LEVEL_G01P04A) */
 };
 
-/* EoS EVENT_M10_09: Upper Steam Cave cleared at (11, 4): the peak (m10a0901),
- * the guild at the lake (m10a0902), the peak (m10a0903), the base camp
- * (m10a0904), Groudon (m10a0905: (11, 5)); the last scene enters Steam Cave
- * Peak. */
-static const struct ScriptCommand s_script_SKY_STEAM_CAVE_PEAK[] = {
-    DEBUGINFO_O(10006),
-    SET_RESCUE_CONQUERED(RESCUE_DUNGEON_FROSTY_FOREST),
+/* EoS EVENT_M11_05 (on the way to Treasure Town's west side at (12, 3): EoS
+ * T01P01A enter02, H01P99A enter01): Dusknoir comes to town (m11a0501:
+ * (12, 4)), the guild (m11a0502); then the free roam on B2F. */
+static const struct ScriptCommand s_script_SKY_CH10_TOWN[] = {
+    DEBUGINFO_O(11002),
     SET_PLACE_MODE(1),
-    EXECUTE_SUBSTATION(MAP_SKY_STEAM_CAVE_PEAK, 9, 0),          /* m10a0901 */
-    EXECUTE_SUBSTATION(MAP_SKY_FOGGY_FOREST_END_CH10, 10, 0),   /* m10a0902 */
-    EXECUTE_SUBSTATION(MAP_SKY_STEAM_CAVE_PEAK, 11, 0),         /* m10a0903 */
-    EXECUTE_SUBSTATION(MAP_SKY_STEAM_CAVE, 12, 0),              /* m10a0904 */
-    EXECUTE_SUBSTATION(MAP_SKY_STEAM_CAVE_PEAK, 13, 0),         /* m10a0905: into the peak */
-    SKY_CH10_REST_STOP,
+    BGM_FADEOUT(30),
+    EXECUTE_SUBSTATION(MAP_SKY_TREASURE_TOWN_WEST_CH10, 6, 0),  /* m11a0501 (12, 4): Dusknoir */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH10, 7, 0),           /* m11a0502 */
+    CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
+    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),                /* EoS main_SetGround(LEVEL_G01P04A) */
 };
 
-/* EoS EVENT_M10_11_12 up to its save: Groudon beaten, Uxie (m10a1101, the
- * compulsory save: SKY_CH10_FLAG_SAVED); then SKY_CH10_AFTER_SAVE_EVENT. */
-static const struct ScriptCommand s_script_SKY_GROUDON_BEATEN[] = {
-    DEBUGINFO_O(10007),
-    SET_RESCUE_CONQUERED(RESCUE_DUNGEON_MAGMA_CAVERN),
+/* The days' ends of chapter 10 (from SKY_DAY_END, sky_ch4_events.h):
+ *   (12, 1): EoS EVENT_M11_03: dinner (c00a0501, c00a0601), the night
+ *     (m11a0301: (12, 2)), the gate at night (m11a0303), the morning (c00a0201);
+ *   (12, 4): EoS EVENT_M11_06_07: dinner with Dusknoir (m11a0601), the night
+ *     and the dream (m11a0702 .. m11a0707: (13, 0)); then EVENT_DIVIDE: our
+ *     chapter 10b's first morning (EoS EVENT_HA_KI: c00a0201). */
+static const struct ScriptCommand s_script_SKY_CH10_DAY_END[] = {
+    DEBUGINFO_O(11004),
     SET_PLACE_MODE(1),
-    EXECUTE_SUBSTATION(MAP_SKY_STEAM_CAVE_PEAK, 15, 0),         /* m10a1101: the save */
-    JUMP_SCRIPT(SKY_CH10_AFTER_SAVE_EVENT),
-};
-
-/* EoS EVENT_M10_11_12 after its save (Continue goes on here): Fogbound Lake,
- * the Time Gear (m10a1201 .. m10a1213: (12, 0)); then EoS's chapter 11
- * (sky_ch11_events.h). */
-static const struct ScriptCommand s_script_SKY_CH10_AFTER_SAVE[] = {
-    DEBUGINFO_O(10008),
-    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH10_FLAG_SAVED, 0),
-    SET_PLACE_MODE(1),
-    EXECUTE_SUBSTATION(MAP_SKY_FOGBOUND_LAKE, 16, 0),           /* m10a1201 */
-    EXECUTE_SUBSTATION(MAP_SKY_FOGBOUND_LAKE_GEYSERS, 17, 0),   /* m10a1202 */
-    EXECUTE_SUBSTATION(MAP_SKY_FOGBOUND_LAKE, 18, 0),           /* m10a1204 */
-    EXECUTE_SUBSTATION(MAP_SKY_TIME_FLOW_CH10, 19, 0),          /* m10a1205 */
-    EXECUTE_SUBSTATION(MAP_SKY_FOGBOUND_LAKE, 20, 0),           /* m10a1206 */
-    EXECUTE_SUBSTATION(MAP_SKY_FOGBOUND_LAKE_GEYSERS, 21, 0),   /* m10a1207 */
-    EXECUTE_SUBSTATION(MAP_SKY_FOGBOUND_LAKE, 22, 0),           /* m10a1208 */
-    EXECUTE_SUBSTATION(MAP_SKY_FOGBOUND_LAKE_TIME_GEAR, 23, 0), /* m10a1209 */
-    EXECUTE_SUBSTATION(MAP_SKY_FOGBOUND_LAKE, 24, 0),           /* m10a1210 */
-    EXECUTE_SUBSTATION(MAP_SKY_FOGBOUND_LAKE_TIME_GEAR, 25, 0), /* m10a1211 */
-    EXECUTE_SUBSTATION(MAP_SKY_TIME_FLOW_CH10, 26, 0),          /* m10a1212 */
-    EXECUTE_SUBSTATION(MAP_SKY_FOGBOUND_LAKE, 27, 0),           /* m10a1213 */
-    EXECUTE_SUBSTATION(MAP_SKY_WORLD_MAP_CH10, 29, 0),          /* m10a1213: the world map (the clouds lift), (12, 0), the save */
-    SCENARIO_CALC(SCENARIO_MAIN, 12, 0),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
-    JUMP_SCRIPT(SKY_CH10_NEXT_EVENT),
+    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH4_FLAG_ASSIGNMENT, 0),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F, 17, 0),               /* c00a0501: "Dinner's on!" (gs180) */
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 4, /* to label */ 1),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_MESS_HALL, 18, 0),         /* c00a0601: dinner (gs180) */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH10, 3, 0), /* m11a0301 (12, 2) */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_ENTRANCE_NIGHT, 4, 0),     /* m11a0303: the gate at night */
+    SKY_CH4_MORNING_ROWS,                                       /* c00a0201: the morning (gs181) */
+  LABEL(1),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_MESS_HALL_CH10, 8, 0),     /* m11a0601: dinner with Dusknoir */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH10, 9, 0), /* m11a0702 */
+    EXECUTE_SUBSTATION(MAP_SKY_TIME_FLOW_CH10, 10, 0),          /* m11a0703 */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH10, 11, 0), /* m11a0704 */
+    EXECUTE_SUBSTATION(MAP_SKY_STEAM_CAVE_PEAK_CH10, 12, 0),    /* m11a0705 */
+    EXECUTE_SUBSTATION(MAP_SKY_FOGBOUND_LAKE_CH10, 13, 0),      /* m11a0706 */
+    EXECUTE_SUBSTATION(MAP_SKY_GROVYLE_CLOSEUP_CH10, 14, 0),    /* m11a0707: the dream (13, 0) */
+    SCENARIO_CALC(SCENARIO_MAIN, 13, 0),
+    UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
+    SKY_CH4_MORNING_ROWS,                                       /* EoS EVENT_HA_KI at (13, 0): the morning (gs181) */
 };
 
-/* m10d0952 (Groudon's heart, the hero's memory) is a flashback EoS plays in
- * its chapter 20, after the demo's end; for the debug menu's Scenes
- * (tools/make_sky_debug_scenes.py), then the rest stop's free roam. */
+/* m11d0512 is a flashback EoS plays in a later chapter, after the demo's
+ * end; for the debug menu's Scenes (tools/make_sky_debug_scenes.py). */
 UNUSED static const struct ScriptCommand s_script_SKY_CH10_FLASHBACKS[] = {
-    DEBUGINFO_O(10010),
+    DEBUGINFO_O(11010),
     SET_PLACE_MODE(1),
-    EXECUTE_SUBSTATION(MAP_SKY_STEAM_CAVE_PEAK, 28, 0),         /* m10d0952 (EoS chapter 20) */
-    SKY_CH10_REST_STOP,
+    EXECUTE_SUBSTATION(MAP_SKY_TREASURE_TOWN_WEST_CH10, 15, 0), /* m11d0512 */
+    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),
 };
 
-/* make DEBUG_BOOT_EVENT=SKY_CH10_START: chapter 10 from its start ((11, 0),
- * as after m09a0701). */
+/* make DEBUG_BOOT_EVENT=SKY_CH10_START: chapter 10 from its start ((12, 0),
+ * as after m10a1213). */
 static const struct ScriptCommand s_script_SKY_CH10_START[] = {
-    DEBUGINFO_O(10009),
-    SCENARIO_CALC(SCENARIO_MAIN, 11,  0),
+    DEBUGINFO_O(11003),
+    SCENARIO_CALC(SCENARIO_MAIN, 12,  0),
     JUMP_SCRIPT(SKY_CH10_ARRIVAL_EVENT),
-};
-
-/* make DEBUG_BOOT_EVENT=SKY_REST_STOP_DEBUG_EVENT: Upper Steam Cave's rest
- * stop at (11, 4), with Upper Steam Cave open (the way on enters it). */
-static const struct ScriptCommand s_script_SKY_REST_STOP_DEBUG[] = {
-    DEBUGINFO_O(10011),
-    SCENARIO_CALC(SCENARIO_MAIN, 11,  4),
-    CMD_UNK_AF(RESCUE_DUNGEON_FROSTY_FOREST, TRUE),
-    SKY_CH10_REST_STOP,
-};
-
-/* make DEBUG_BOOT_EVENT=SKY_STEAM_CAVE_PEAK_DEBUG_EVENT: Upper Steam Cave
- * cleared at (11, 4): EVENT_M10_09 and into the Groudon fight. */
-static const struct ScriptCommand s_script_SKY_STEAM_CAVE_PEAK_DEBUG[] = {
-    DEBUGINFO_O(10012),
-    SCENARIO_CALC(SCENARIO_MAIN, 11,  4),
-    CMD_UNK_AF(RESCUE_DUNGEON_FROSTY_FOREST, TRUE),
-    JUMP_SCRIPT(SKY_STEAM_CAVE_PEAK_EVENT),
 };

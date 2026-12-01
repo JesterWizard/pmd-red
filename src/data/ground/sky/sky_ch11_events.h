@@ -1,145 +1,146 @@
 /*
- * Explorers of Sky demake, chapter 11 (EoS's M11 scripts, "Dusknoir":
- * documentation/Features/SkyChapter11.md, "What plays"): EoS's coroutines
- * EVENT_M11_01 .. EVENT_M11_06_07 (SCRIPT/COMMON/unionall.ssb) as the event
- * scripts that run the scenes on chapter 11's station gs190
- * (events/sky/scenes/sky_d06p03_scenes.scene), with chapter 3's and 2's
- * mornings, addresses and dinners (gs181, gs180) and the guild's free roam
- * (gs181). In Red's slots EVENT_M01E09A_L013 .. EVENT_M01E10A_L002
- * (include/sky_story.h). Included by src/data/ground/ground_event_data.h in
- * its sky-only block, after sky_ch10_events.h.
+ * Explorers of Sky demake, chapter 11 (EoS's M13 scripts, its chapter 11,
+ * "Grovyle the Thief": documentation/Features/SkyChapter11.md, "What plays"):
+ * EoS's coroutines EVENT_M13_01 .. EVENT_M13_09 (SCRIPT/COMMON/unionall.ssb)
+ * as the event scripts that run the scenes on chapter 11's station gs192
+ * (events/sky/scenes/sky_d07p02_scenes.scene), with chapter 2's and 3's
+ * address, dinners, night and mornings (gs180, gs181) and the guild's free
+ * roam. In Red's slots EVENT_M01E04B_L000 .. _L005 (include/sky_story.h; Red's
+ * own chapter of them is never reached in the sky build). Included by
+ * src/data/ground/ground_event_data.h in its sky-only block, after
+ * sky_ch10b_events.h. EoS EVENT_M13_05B and _09 (the address at (14, 4) /
+ * (14, 5)) are in SKY_CH10_ADDRESS (sky_ch10_events.h).
  *
- * gs190's groups: 1 m11a0101 (the card), 2 m11a0201 (the address's news:
- * (12, 1)), 3 m11a0301 (the night: (12, 2)), 4 m11a0303 (the gate at night),
- * 5 m11a0401 ((12, 3)), 6 m11a0501 (Dusknoir in Treasure Town: (12, 4)),
- * 7 m11a0502, 8 m11a0601 (dinner with Dusknoir), 9-14 m11a0702 .. m11a0707
- * (the night, the dream: (13, 0)), 15 m11d0512 (a flashback EoS plays later).
+ * gs192's groups: 1 m13a0101 (the card, the news: (14, 1)), 2 m13a0104
+ * (Treasure Town), 3 m13a0201 (EoS's crossroads at (14, 1): nothing), 4
+ * m13a0301 (the meeting: (14, 2)), 5 m13a0302 (Chatot's map), 6 m13a0303 (the
+ * teams), 7 m13a0401 (Northern Desert's way in: (14, 4)), 8 m13a0501 (a
+ * faint), 9 m13a0502, 10 m13a0601 (the way in again), 11 m13a0701 (the
+ * desert's end: (14, 5)), 12 m13a0801 (the report), 13 m13a0901, 14 m13d0712
+ * (the vision), 15 m13a0903 ((14, 6)).
  *
- * SKY_DAY_END (sky_ch4_events.h) goes on with SKY_CH11_DAY_END_EVENT at (12, 1)
- * (EoS EVENT_M11_03) and (12, 4) (EVENT_M11_06_07).
+ * Northern Desert is Red's Magma Cavern (SCRIPT_DUNGEON_MAGMA_CAVERN,
+ * DUNGEON_ENTER 17); after it SKY_CH11_GETOUT_EVENT runs (src/code_80A26CC.c).
  */
 
-/* (12, 0): EoS EVENT_M11_01, after m10a1213: the card ("Dusknoir"), the
- * crew room (m11a0101: the morning address is due); then the free roam in
- * the crew room. Leaving it runs SKY_CH11_ADDRESS_EVENT (SKY_CH3_ADDRESS). */
+/* EoS EVENT_M13_01 ((14, 0): EVENT_DIVIDE after the beach, m12a1201): the
+ * card and the news at the guild (m13a0101: (14, 1)), Treasure Town
+ * (m13a0104); then the free roam in the square (EoS ExecuteStationCommon(T01P01A, 1)). */
 static const struct ScriptCommand s_script_SKY_CH11_ARRIVAL[] = {
-    DEBUGINFO_O(11000),
+    DEBUGINFO_O(13000),
     SET_PLACE_MODE(1),
-    UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_GUILD_CREW_ROOM_CH3),
-    UPDATE_VARINT(CALC_SET, GROUND_ENTER_LINK, 2),
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_CH11, 1, 0),     /* m11a0101: the card */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_CREW_ROOM_CH3, 2),
+    SCENARIO_CALC(SCENARIO_MAIN, 14, 0),
+    UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B1F_CH11, 1, 0),           /* m13a0101: the card, the news (14, 1) */
+    EXECUTE_SUBSTATION(MAP_SKY_TREASURE_TOWN_SQUARE_CH11, 2, 0), /* m13a0104 */
+    CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
+    SKY_CH3_FREE_ROAM(MAP_SKY_TREASURE_TOWN_SQUARE, 1),
 };
 
-/* Leaving the crew room on a morning of chapters 11 to 13 (SKY_CH3_ADDRESS
- * from (12, 0); EoS G01P07A enter01's MAIN11 .. MAIN13 cases): the morning
- * address (c00a0101), then
- *   (12, 0): EoS EVENT_M11_02 (m11a0201: (12, 1)); (12, 2): EVENT_M11_04
- *   (m11a0401: (12, 3));
- *   (13, 0): EVENT_M12_01 (m12a0101: (13, 1), the gate: m12a0102);
- *   (13, 2) .. (13, 4): EVENT_M12_03B (m12a0302);
- *   (14, 2): (14, 3); (14, 4): EVENT_M13_05B (m13a0502); (14, 5): EVENT_M13_09
- *   (SKY_CH13_VISION_EVENT, without the address);
- * any other day the address alone (EoS EVENT_HA_CHO). Then the free roam on
- * B2F (or at the gate after m12a0102). */
-static const struct ScriptCommand s_script_SKY_CH11_ADDRESS[] = {
-    DEBUGINFO_O(11001),
+/* EoS EVENT_M13_03 (the gate's way in at (14, 1): G01P01A um1301): the
+ * meeting (m13a0301: (14, 2)), Chatot's map (m13a0302), the teams (m13a0303);
+ * then the free roam on B1F (EoS ExecuteStationCommon(G01P03A, 1)). */
+static const struct ScriptCommand s_script_SKY_CH11_GUILD[] = {
+    DEBUGINFO_O(13001),
+    SET_PLACE_MODE(1),
+    BGM_FADEOUT(60),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B1F_CH11, 4, 0),           /* m13a0301 (14, 2) */
+    EXECUTE_SUBSTATION(MAP_SKY_WORLD_MAP_2, 5, 0),              /* m13a0302: Chatot's map (EoS's level 2) */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B1F_CH11, 6, 0),           /* m13a0303: the teams */
+    CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
+    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B1F_CH3, 1),
+};
+
+/* The crossroads' "Northern Desert" (EoS ENTER_SCENARIO_DUNGEON): at (14, 2) /
+ * (14, 3) EoS EVENT_M13_04 (m13a0401: (14, 4)), at (14, 4) / (14, 5)
+ * EVENT_M13_06 (m13a0601); the scenes enter Northern Desert. Later a plain run. */
+static const struct ScriptCommand s_script_SKY_NORTHERN_DESERT_ENTER[] = {
+    DEBUGINFO_O(13002),
+    SET_PLACE_MODE(1),
+    BGM_FADEOUT(60),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 14, 5, /* to label */ 2),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 14, 3, /* to label */ 1),
+    EXECUTE_SUBSTATION(MAP_SKY_NORTHERN_DESERT, 7, 0),          /* m13a0401 (14, 4) */
+    HALT,
+  LABEL(1),
+    EXECUTE_SUBSTATION(MAP_SKY_NORTHERN_DESERT, 10, 0),         /* m13a0601 */
+    HALT,
+  LABEL(2),
+    CMD_UNK_AF(RESCUE_DUNGEON_MAGMA_CAVERN, TRUE),
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_MAGMA_CAVERN),
+    HALT,
+};
+
+/* After Northern Desert (EoS's dungeon-result case 20):
+ *   cleared: EoS EVENT_M13_07: the desert's end (m13a0701: (14, 5)), the
+ *     report (m13a0801), dinner (c00a0501, c00a0601), the night (c00a0301),
+ *     the morning (c00a0201);
+ *   fainted (or left early): EoS EVENT_M13_05A (MAIN13_RETRY): m13a0501,
+ *     dinner, the morning;
+ * any other dungeon, or another scenario: the day ends. */
+static const struct ScriptCommand s_script_SKY_CH11_GETOUT[] = {
+    DEBUGINFO_O(13003),
+    JUMPIF_SCENE_LT(SCENARIO_MAIN, 14, 0, /* to label */ 9),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 14, 5, /* to label */ 9),
+    CJUMP_VAR(DUNGEON_ENTER),
+    COND_EQUAL(SCRIPT_DUNGEON_MAGMA_CAVERN, /* to label */ 1),
+  LABEL(9),
+    JUMP_SCRIPT(SKY_DAY_END_EVENT),
+  LABEL(1),
+    SET_PLACE_MODE(1),
+    UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
+    JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 2),
+    /* EoS EVENT_M13_05A */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B1F_CH11, 8, 0),           /* m13a0501 */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F, 17, 0),               /* c00a0501: "Dinner's on!" (gs180) */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_MESS_HALL, 18, 0),         /* c00a0601: dinner (gs180) */
+    SKY_CH4_MORNING_ROWS,                                       /* c00a0201: the morning (gs181) */
+  LABEL(2),   /* EoS EVENT_M13_07 */
+    SET_RESCUE_CONQUERED(RESCUE_DUNGEON_MAGMA_CAVERN),
+    EXECUTE_SUBSTATION(MAP_SKY_QUICKSAND_CAVE_WAY_IN, 11, 0),   /* m13a0701 (14, 5): the desert's end */
+    EXECUTE_SUBSTATION(MAP_SKY_WORLD_MAP_2, 16, 0),             /* m13a0701: the world map (the clouds part) */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B1F_CH11, 12, 0),          /* m13a0801: the report */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F, 17, 0),               /* c00a0501 (gs180) */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_MESS_HALL, 18, 0),         /* c00a0601 (gs180) */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT, 24, 0),   /* c00a0301: the night (gs180) */
+    SKY_CH4_MORNING_ROWS,                                       /* c00a0201: the morning (gs181) */
+};
+
+/* EoS EVENT_M13_09 (leaving the crew room at (14, 5): G01P07A enter01): the
+ * plan (m13a0901), the vision (m13d0712), the hero's idea (m13a0903:
+ * (14, 6)); then the demo's end (EoS: the free roam on B2F, and its
+ * chapter 12 from the crossroads). */
+static const struct ScriptCommand s_script_SKY_CH11_VISION[] = {
+    DEBUGINFO_O(13004),
     SET_PLACE_MODE(1),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_ADDRESS, 0),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, 0),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 14, 5, /* to label */ 6),
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH3, 21, 0),           /* c00a0101: the morning address (gs181) */
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 14, 2, /* to label */ 7),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 14, 4, /* to label */ 5),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 0, /* to label */ 1),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 2, /* to label */ 2),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 13, 0, /* to label */ 3),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 13, 2, /* to label */ 4),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 13, 3, /* to label */ 4),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 13, 4, /* to label */ 4),
-    JUMP_LABEL(9),
-  LABEL(3),   /* EoS EVENT_M12_01 */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH12, 1, 0),           /* m12a0101 (13, 1): Amp Plains */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_ENTRANCE_DAY_CH12, 2, 0),  /* m12a0102: the gate */
-    CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_ENTRANCE_DAY, 0),           /* EoS main_SetGround(LEVEL_G01P01A) */
-  LABEL(4),   /* EoS EVENT_M12_03B */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH12, 5, 0),           /* m12a0302 */
-    JUMP_LABEL(9),
-  LABEL(6),   /* EoS EVENT_M13_09: no address */
-    JUMP_SCRIPT(SKY_CH13_VISION_EVENT),
-  LABEL(7),   /* EoS MAIN13_CHOUREI at (14, 2): the address alone, (14, 3) */
-    SCENARIO_CALC(SCENARIO_MAIN, 14, 3),
-    JUMP_LABEL(9),
-  LABEL(5),   /* EoS EVENT_M13_05B */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH13, 9, 0),           /* m13a0502 */
-    JUMP_LABEL(9),
-  LABEL(1),   /* EoS EVENT_M11_02 */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH11, 2, 0),           /* m11a0201 (12, 1) */
-    JUMP_LABEL(9),
-  LABEL(2),   /* EoS EVENT_M11_04 */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH11, 5, 0),           /* m11a0401 (12, 3) */
-  LABEL(9),
-    CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),                /* EoS main_SetGround(LEVEL_G01P04A) */
-};
-
-/* EoS EVENT_M11_05 (on the way to Treasure Town's west side at (12, 3): EoS
- * T01P01A enter02, H01P99A enter01): Dusknoir comes to town (m11a0501:
- * (12, 4)), the guild (m11a0502); then the free roam on B2F. */
-static const struct ScriptCommand s_script_SKY_CH11_TOWN[] = {
-    DEBUGINFO_O(11002),
-    SET_PLACE_MODE(1),
-    BGM_FADEOUT(30),
-    EXECUTE_SUBSTATION(MAP_SKY_TREASURE_TOWN_WEST_CH11, 6, 0),  /* m11a0501 (12, 4): Dusknoir */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH11, 7, 0),           /* m11a0502 */
-    CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),                /* EoS main_SetGround(LEVEL_G01P04A) */
-};
-
-/* The days' ends of chapter 11 (from SKY_DAY_END, sky_ch4_events.h):
- *   (12, 1): EoS EVENT_M11_03: dinner (c00a0501, c00a0601), the night
- *     (m11a0301: (12, 2)), the gate at night (m11a0303), the morning (c00a0201);
- *   (12, 4): EoS EVENT_M11_06_07: dinner with Dusknoir (m11a0601), the night
- *     and the dream (m11a0702 .. m11a0707: (13, 0)); then EVENT_DIVIDE: our
- *     chapter 12's first morning (EoS EVENT_HA_KI: c00a0201). */
-static const struct ScriptCommand s_script_SKY_CH11_DAY_END[] = {
-    DEBUGINFO_O(11004),
-    SET_PLACE_MODE(1),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH11, 13, 0),          /* m13a0901 */
+    EXECUTE_SUBSTATION(MAP_SKY_QUICKSAND_CAVE_WAY_IN, 14, 0),   /* m13d0712: the vision */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH11, 15, 0),          /* m13a0903 (14, 6) */
+    SCENARIO_CALC(SCENARIO_MAIN, 14, 6),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
-    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH4_FLAG_ASSIGNMENT, 0),
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F, 17, 0),               /* c00a0501: "Dinner's on!" (gs180) */
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 4, /* to label */ 1),
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_MESS_HALL, 18, 0),         /* c00a0601: dinner (gs180) */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH11, 3, 0), /* m11a0301 (12, 2) */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_ENTRANCE_NIGHT, 4, 0),     /* m11a0303: the gate at night */
-    SKY_CH4_MORNING_ROWS,                                       /* c00a0201: the morning (gs181) */
-  LABEL(1),
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_MESS_HALL_CH11, 8, 0),     /* m11a0601: dinner with Dusknoir */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH11, 9, 0), /* m11a0702 */
-    EXECUTE_SUBSTATION(MAP_SKY_TIME_FLOW_CH11, 10, 0),          /* m11a0703 */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH11, 11, 0), /* m11a0704 */
-    EXECUTE_SUBSTATION(MAP_SKY_STEAM_CAVE_PEAK_CH11, 12, 0),    /* m11a0705 */
-    EXECUTE_SUBSTATION(MAP_SKY_FOGBOUND_LAKE_CH11, 13, 0),      /* m11a0706 */
-    EXECUTE_SUBSTATION(MAP_SKY_GROVYLE_CLOSEUP_CH11, 14, 0),    /* m11a0707: the dream (13, 0) */
-    SCENARIO_CALC(SCENARIO_MAIN, 13, 0),
-    UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
-    SKY_CH4_MORNING_ROWS,                                       /* EoS EVENT_HA_KI at (13, 0): the morning (gs181) */
+    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
 };
 
-/* m11d0512 is a flashback EoS plays in a later chapter, after the demo's
- * end; for the debug menu's Scenes (tools/make_sky_debug_scenes.py). */
-UNUSED static const struct ScriptCommand s_script_SKY_CH11_FLASHBACKS[] = {
-    DEBUGINFO_O(11010),
-    SET_PLACE_MODE(1),
-    EXECUTE_SUBSTATION(MAP_SKY_TREASURE_TOWN_WEST_CH11, 15, 0), /* m11d0512 */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),
-};
-
-/* make DEBUG_BOOT_EVENT=SKY_CH11_START: chapter 11 from its start ((12, 0),
- * as after m10a1213). */
+/* make DEBUG_BOOT_EVENT=SKY_CH11_START: chapter 11 from (14, 0) (EVENT_M13_01).
+ * With DEBUG_BOOT_SCENARIO: 14,1 the gate (its way in plays EVENT_M13_03);
+ * 14,2 or 14,4 the crossroads (its list's Northern Desert); 14,5 Northern
+ * Desert just cleared (EVENT_M13_07). */
 static const struct ScriptCommand s_script_SKY_CH11_START[] = {
-    DEBUGINFO_O(11003),
-    SCENARIO_CALC(SCENARIO_MAIN, 12,  0),
+    DEBUGINFO_O(13005),
+#ifdef DEBUG_BOOT_SCENARIO
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 14, 4, /* to label */ 2),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 14, 1, /* to label */ 1),
+    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_ENTRANCE_DAY, 1),
+  LABEL(1),
+    SKY_CH3_FREE_ROAM(MAP_SKY_CROSSROADS, 1),
+  LABEL(2),
+    SCENARIO_CALC(SCENARIO_MAIN, 14, 4),
+    UPDATE_VARINT(CALC_SET, DUNGEON_ENTER, SCRIPT_DUNGEON_MAGMA_CAVERN),
+    UPDATE_VARINT(CALC_SET, START_MODE, STARTMODE_DUNGEON_WON),
+    JUMP_SCRIPT(SKY_CH11_GETOUT_EVENT),
+#else
     JUMP_SCRIPT(SKY_CH11_ARRIVAL_EVENT),
+#endif
 };

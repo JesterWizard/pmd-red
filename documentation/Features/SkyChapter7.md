@@ -1,136 +1,131 @@
-# Sky demake: chapter 7, the Perfect Apples (Apple Woods)
+# Sky demake: chapter 7, "The Guild's Big Expedition"
 
-`chapter_status.py --chapter 7` means EoS's M07 scripts: the second half of
-EoS's in-game chapter 6, "Team Skull" (EoS shows no card here; the next one,
-"The Guild's Big Expedition", is in m08a0601). Team Skull eats with the guild,
-sneaks into the storeroom at night, and the Perfect Apples are gone; the team
-is sent to Apple Woods, finds the Perfect Apple tree, and Team Skull takes the
-apples with its noxious gas combo. Wigglytuff's outburst, the crew's kindness
-with their own apples, then days of jobs until EoS's chapter 8 (scenario
-(9, 0), "The Guild's Big Expedition": SkyChapter8.md).
+`chapter_status.py --chapter 7` means EoS's M08 scripts: EoS's in-game
+chapter 7, "The Guild's Big Expedition" (its card is in m08a0601). Chatot
+names the expedition's members at dinner, Grovyle reaches the second Time
+Gear, the guild gets ready for a day, and the expedition sets out: the team
+goes by Craggy Coast or Side Path to a first camp, then Mt. Horn or Rock Path
+to the next. Clearing Mt. Horn reaches EoS's chapter 9 (scenario (10, 0),
+"Groudon's Heart": SkyChapter8.md).
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
---chapter 7` (every M07 scene ported; what is left is listed under "Left
+--chapter 7` (every M08 scene ported; what is left is listed under "Left
 out").
 
 ## What plays (EoS)
 
 | Coroutine | When (EoS) | Scripts |
 |---|---|---|
-| EVENT_M07_01_02 | (8, 0): chapter 6's last day ((7, 6): EoS's EVENT_DIVIDE before dinner) | m07a0101 (G01P06B: dinner with Team Skull), c00a0301 (good night), m07a0201 (G01P07A: Team Skull goes looking), c00a0201 (the morning) |
-| EVENT_M07_03 | leaving the crew room at (8, 0) | c00a0801 (sector 2: the morning address), m07a0301 (G01P04A: the Perfect Apples are gone, (8, 1)); out at the guild's gate |
-| EVENT_M07_04 / _06 | the crossroads' Apple Woods at (8, 1) / (8, 2) | m07a0401 (D05P11A: (8, 2), into the dungeon) / m07a0601 |
-| EVENT_M07_05 | fainted in Apple Woods | m07a0501 (G01P03A), c00a0501, c00a0901 (sector 1: no dinner), c00a0301, the morning |
-| EVENT_M07_14 | the morning after a faint, at (8, 1) / (8, 2) | c00a0801, m07a1401 ("bring back some Perfect Apples today") |
-| EVENT_M07_07_12 | Apple Woods cleared | m07a0701 (D05P31A: the tree, Team Skull's gas, (8, 3); EoS's compulsory save), m07a0801 (B1F), m07a0901 (dinner), m07a1001 (G01P05C: Wigglytuff's outburst), m07a1101, m07a1201 (the night); the morning |
-| EVENT_M07_13 | leaving the crew room at (8, 3) | m07a1301 (G01P04A: "give up on the expedition"), m07a1302 (G01P07A: the crew's apples, (8, 4)) |
-| EVENT_HA_YU_KI(_DO) | each day's end at scenario 8 | c00a0501, c00a0901 (sector 0: dinner with Team Skull; sector 1 while the apples are missing), c00a0301; (8, 6) +1 job -> (8, 7), (8, 7) two days -> (8, 8), (8, 8) +1 job -> (8, 9), (8, 9) -> (9, 0) |
+| EVENT_M08_01_02 | (9, 0): chapter 6b's last day ((8, 9): its day's end) | m08a0101 (G01P06B: the expedition's members), m08a0102 (G01P07C: the night), m08a0202 / m08a0203 (V03P07A, V03P12A: Grovyle at the Time Gear), c00a0201 (the morning, the save) |
+| EVENT_M08_03 | leaving the crew room at (9, 0) | m08a0301 (G01P04A: a day to get ready, (9, 1)); free roam on B2F |
+| EVENT_M08_04 | Chatot on B2F at (9, 1) (G01P04A um0801) | m08a0401 ("Are you all ready for the expedition?"); "Yes" leads to EVENT_M08_05_06 |
+| EVENT_M08_05_06 | Chatot's "Yes" | m08a0501 (the briefing), m08a0502 (S01P01A: the way), m08a0503 (the two teams; EoS's compulsory save, $SCENARIO_MAIN_BIT_FLAG[8]); then m08a0601 (D06P11A: the card), m08a0602 (the world map), m08a0603 (Craggy Coast or Side Path, (9, 2), into the dungeon) |
+| EVENT_M08_09 | the coast camp's way on (D06P11A um0801) | m08a0901 ("Which way should we go?") |
+| EVENT_M08_07 | Side Path cleared the first time | m08a0701 ((9, 3)); the coast camp |
+| EVENT_M08_08 | fainted in Craggy Coast or Side Path | m08a0801; the coast camp |
+| EVENT_M08_10 | Craggy Coast cleared | m08a1001 (D07P11A: (9, 4)), m08a1002 (the world map), m08a1003; Mt. Horn's camp |
+| EVENT_M08_13 | Mt. Horn's camp's way on (D07P11A um0801) | m08b1301 (Mt. Horn or Rock Path; (9, 5) on the way in) |
+| EVENT_M08_11 | Rock Path cleared the first time | m08a1101 ((9, 6)); Mt. Horn's camp |
+| EVENT_M08_12 | fainted in Mt. Horn or Rock Path | m08b1201; Mt. Horn's camp |
+| (dungeon 10's result) | Mt. Horn cleared | (10, 0): EoS's chapter 9 (SkyChapter8.md) |
 
-EoS steps (8, 4) and (8, 5) outside unionall.ssb; the demake's day's end
-takes them to (8, 6).
+A second clear of Side Path or Rock Path goes straight back to its camp, as
+in EoS (unionall's LABEL_D009_CLEAR_2ND / LABEL_D011_CLEAR2ND).
 
 ## How it is built
 
-- **Dungeon**: EoS's Apple Woods (dungeon 7) on Red's Silent Chasm slot
-  (`DUNGEON_SILENT_CHASM`, `SCRIPT_DUNGEON_SILENT_CHASM`, named "Apple Woods"
-  in the sky build): twelve floors going up (1F-12F), EoS's spawns (Gen 4's
-  Burmy, Combee, Budew among them), items and floor properties, EoS tileset 5
-  on Red's tileset id 0x1D (Grass camouflage, Nature Power Razor Leaf, no
-  water: `SKY_APPLE_WOODS_TILESET`), "Apple Woods" (the Sky Jukebox's, 960)
-  on every floor.
+- **Dungeons**: EoS's four on Red's slots (src/sky_story.c `EosDungeon()`,
+  names in strings.c / ground_place.c, tilesets in src/sky_dungeon_tileset.c):
+
+  | EoS dungeon | Red's slot (script dungeon) | Floors | Tileset (EoS -> Red id) | Music |
+  |---|---|---|---|---|
+  | Craggy Coast (8) | Mt. Thunder (MT_THUNDER, DUNGEON_ENTER 7) | B1F-B9F | 6 -> 0x23 | "Craggy Coast" (961) |
+  | Side Path (9) | Mt. Thunder Peak (8) | B1F-B5F | 7 -> 0x22 | "Cave and Side Path" (962) |
+  | Mt. Horn (10) | Great Canyon (9) | 1F-14F | 8 -> 0x26 | "Mt. Horn" (963) |
+  | Rock Path (11) | Lapis Cave (10) | B1F-B5F | 9 -> 0x28 | "Cave and Side Path" |
 
   ```bash
-  tools/make_sky_dungeon_floors.py EOS.nds 7 sAppleWoods > src/data/sky_apple_woods_floors.h
-  tools/convert_eos_dungeon_tileset.py EOS.nds 5 sAppleWoods > src/data/sky_apple_woods_tileset.h
+  tools/make_sky_dungeon_floors.py EOS.nds 8 sCraggyCoast > src/data/sky_craggy_coast_floors.h
+  tools/convert_eos_dungeon_tileset.py EOS.nds 6 sCraggyCoast > src/data/sky_craggy_coast_tileset.h
+  # likewise 9 sSidePath / 7, 10 sMtHorn / 8, 11 sRockPath / 9
   ```
 
-  The floors tool now maps EoS's TMs to Red's `ITEM_TM_*` and leaves out the
-  ones Red has no TM of, and Gen 4 orbs (Foe-Fear). After the run
-  GETOUT_M01E04A (the sky version) runs at (8, 1)-(8, 2): cleared ->
-  `SKY_APPLE_WOODS_CLEARED_EVENT`, otherwise `SKY_APPLE_WOODS_FAINTED_EVENT`;
-  any other time the day ends. Drenched Bluff now goes down (B1F-B6F) as in
-  EoS (its dungeon restrictions: `SkyStory_GoesUp`, src/dungeon_info.c).
-- **Maps**: `MAP_SKY_APPLE_WOODS` (D05P11A) and `MAP_SKY_APPLE_WOODS_DEPTHS`
-  (D05P31A), pixel-identical to EoS (`convert_eos_ground_map.py --compare`),
-  and the guild's maps under gs186 ids (`MAP_SKY_*_CH7`). Station: gs186
-  (Red's Silent Chasm entrance slot),
-  [`events/sky/scenes/sky_d05p01_scenes.scene`](../../events/sky/scenes/sky_d05p01_scenes.scene):
+  The stairs go EoS's way (its dungeon restrictions, `SkyStory_GoesUp`):
+  down in Craggy Coast, Side Path and Rock Path, up on Mt. Horn. After each
+  `SKY_CH7_GETOUT_EVENT` runs (the four script dungeons' scriptID3 in
+  src/code_80A26CC.c; the story enters them with NEXT_DUNGEON from the
+  scenes).
+- **Maps**: `MAP_SKY_CRAGGY_COAST` (D06P11A) and `MAP_SKY_MT_HORN` (D07P11A),
+  pixel-identical to EoS (`convert_eos_ground_map.py --compare`); the guild's
+  maps, the world map, the Time Gear and Grovyle's close-up under gs187 ids
+  (`MAP_SKY_*_CH8`); the camps in the free roam: `MAP_SKY_CRAGGY_COAST_CH3`,
+  `MAP_SKY_MT_HORN_CH3` (gs181). Station: gs187 (Red's Silent Chasm end
+  slot), [`events/sky/scenes/sky_d05p02_scenes.scene`](../../events/sky/scenes/sky_d05p02_scenes.scene):
 
   ```bash
   python3 tools/event_editor/ch7/station.py EOS.nds   # eos_import.py --chapter7-station + its touches
   ```
-- **Object**: `SKY_OBJ_APPLE_TREE` (89), the tree's crown (GROUND/d05p31a1.wan,
-  224 tiles, its own palette: `convert_eos_wan_to_ax.py ornament ...
-  appletree --own-palette`).
-- **Sound**: EoS's five M07 scene SEs as slots 567-571 (the tree, the apples,
-  Wigglytuff's wail, the gas combo).
-- **Effects**: Team Skull's gas is chapter 6's `SKY_GAS`; Wigglytuff's
-  outburst (EoS effect 244 at five places) is a white flash each, over EoS's
-  camera shake.
+
+  Its touches: the M08_05_06 call in m08a0401 sets
+  `SKY_CH7_FLAG_DEPART` and returns; m08b1301's `scn >= [9, 5]` checks are
+  real (`JUMPIF_SCENE_GT`, then EoS's `$SCENARIO_MAIN = scn[9, 5]`).
+- **Card**: `tools/make_sky_chapter_cards.py` (chapter 6b's number on EoS's
+  card: "The Guild's Big Expedition" over V02P08A); the translator now takes
+  the banner's own chapter number.
+- **Sound**: EoS se 0x1B0B (the guild's crowd murmurs at dinner, looped) as
+  slot 572 (`SE_SKY_CROWD_MURMUR`, `tools/eos_music/sky_red_se_map.py`).
 - **Flow**: [`src/data/ground/sky/sky_ch7_events.h`](../../src/data/ground/sky/sky_ch7_events.h)
-  in Red's `EVENT_M01E07A_*` and `EVENT_M01E07B_L001` slots:
-  `SKY_CH7_EVENING_EVENT`, `SKY_CH7_ADDRESS_EVENT` (from `SKY_CH3_ADDRESS`
-  at scenario 8), `SKY_APPLE_WOODS_ENTER_EVENT` (the crossroads' list),
-  `SKY_APPLE_WOODS_CLEARED_EVENT`, `SKY_CH7_RETURN_EVENT` (after m07a0701's
-  save; Continue goes on there: `SKY_CH7_FLAG_RETURN`, EoS's bit 8, now
-  checked by scenario so chapter 5's night does not take it),
-  `SKY_APPLE_WOODS_FAINTED_EVENT`. Chapter 6's (7, 6) day's end now goes to
-  (8, 0); EVENT_DIVIDE / Continue at (8, 0) plays the evening unless the
-  morning was saved; (8, 9)'s day's end leads to (9, 0) and chapter 8.
-- **The crossroads**: from (8, 1) Apple Woods heads the list ("!" while it is
-  the story's); Waterfall Cave after chapter 5 is a plain run. The list now
-  starts these events with EXECUTE_FUNCTION (as the story's triggers): a
-  JUMP_SCRIPT from the map's own exit script reset the game once the event
-  changed the map (chapter 5's Waterfall Cave had the same flaw).
+  in Red's slots `EVENT_M01E07B_L003` .. `EVENT_M01E08A_L005`
+  (include/sky_story.h): `SKY_CH7_EVENING_EVENT`, `SKY_CH7_ADDRESS_EVENT`
+  (from `SKY_CH3_ADDRESS` at scenario 9), `SKY_CH7_DEPART_EVENT` (Chatot's
+  "Yes"), `SKY_CH7_SET_OUT_EVENT` (after m08a0503's save; Continue goes on
+  there: `SKY_CH7_FLAG_SET_OUT`, EoS's bit 8 at (9, 1)),
+  `SKY_COAST_CHOICE_EVENT` / `SKY_HORN_CHOICE_EVENT` (the camps' way on),
+  `SKY_CH7_GETOUT_EVENT`. Chapter 6b's (8, 9) day's end now goes to (9, 0);
+  a day of jobs at (9, 0)-(9, 1) ends as chapter 6b's do. EVENT_DIVIDE /
+  Continue at (9, 0) plays the evening unless the morning was saved, (9, 1)
+  with the departure's save goes on with the setting out, any other (9, x) is
+  the free roam (the guild, or a camp: GROUND_ENTER); (10, x) is chapter 8. A save from the old demo end at (9, 0) goes on with chapter 7's
+  evening.
 
 ## Free roam
 
-EoS's um07 sets by each map's own um0700 (`free_roam.py`'s CH7 and CH7A),
-spliced into chapter 3's station file:
+From (9, 0) EoS's um08 sector 2 (`free_roam.py`'s CH7, (9, 0)-(9, 1)),
+spliced into chapter 3's station file, with Spinda's Café's um08 set and
+Dugtrio's farewell to the sea at Sharpedo Bluff (um0801):
 
 ```bash
 python3 tools/event_editor/ch3/free_roam.py EOS.nds
-python3 tools/event_editor/ch7/free_roam_splice.py
-python3 tools/event_editor/ch7/bluff_talk.py EOS.nds
-python3 tools/event_editor/ch7/cafe_spring.py EOS.nds
-python3 tools/event_editor/ch7/later_days.py EOS.nds
+python3 tools/event_editor/ch7/station.py EOS.nds        # first: Chatot's question comes from gs187 group 6
+python3 tools/event_editor/ch7/free_roam_splice.py EOS.nds
+python3 tools/event_editor/ch7/camps.py EOS.nds
 ```
 
-- (8, 1)-(8, 3), the Perfect Apples missing: um07 sector 10 (the crew and the
-  townsfolk on the apples); (8, 4) on: sector 6 (Team Skull in the mess hall
-  by day); nobody at (8, 0) (the crew room only); Treasure Town's west side
-  has nobody from (8, 4).
-- Sharpedo Bluff (`ch7/bluff_talk.py`): Dugtrio with EoS's own lines from
-  chapter 5 on (um0501, um0601, um0602; um0702 and Diglett, whose father
-  calls him out to the sea, at (8, 1)-(8, 3); um0703 from (8, 4)).
-- Spinda's Café (EoS P01P04A, `MAP_SKY_SPINDA_CAFE`): down the crossroads'
-  stairs from (7, 3) ("The door is still closed" before); Spinda, Wynaut and
-  Wobbuffet, the townsfolk of um06 sectors 35 + 36 / 5, um07 sectors 2, 65,
-  8 by the day, um08 sector 2 at (9, 0)-(9, 1). The Juice Bar and Recycle
-  Shop say they are not in the demo. New actors for it: Mr. Mime, Octillery,
-  Pachirisu, Heracross, Zigzagoon (`SKY_LIVES` 208-212, EoS's sprites and
-  faces).
-- The Hot Spring (EoS P02P01A, `MAP_SKY_HOT_SPRING_CH3`): the crossroads'
-  list from (7, 0); its bathers half under water (chapter 5's
-  `SKY_ACTOR_EFFECT`), um06 sectors 3 / 5, um07 10 / 6 / 8 by the day.
+- Chatot on B2F at (9, 1): m08a0401 in his talk script itself (the hero and
+  the partner stay where they are; EoS plays it on the map as it is). "Yes"
+  starts `SKY_CH7_DEPART_EVENT`; "No" ends the talk.
+- The camps (gs181 groups 67 and 68): EoS's um08 layer-0 trigger (the way
+  on), Bidoof (D06P11A um08 sector 3; D07P11A sector 4 at (9, 4), 5 from
+  (9, 5)), the rock (enter.sse OBJECT001, enter05: "Check Storage" / "Save";
+  Continue comes back to the camp by the rock) and enter.sse's entries 1 and
+  2. The camps have no exits: only the way on leaves them.
 
-Left out: EoS's empty um0700 stubs.
+Left out: EoS's empty um0800 stubs.
+
 ## Debug boots
 
-- `make DEBUG_BOOT_EVENT=SKY_CH7_START`: (8, 0), dinner with Team Skull.
-- `make DEBUG_BOOT_EVENT=SKY_APPLE_WOODS_DEBUG_EVENT`: Apple Woods 1F at (8, 2).
+- `make DEBUG_BOOT_EVENT=SKY_CH7_START`: (9, 0), the expedition's members at dinner.
+- `make DEBUG_BOOT_EVENT=SKY_COAST_CAMP_DEBUG_EVENT`: the coast camp at (9, 2).
+- `make DEBUG_BOOT_EVENT=SKY_HORN_CAMP_DEBUG_EVENT`: Mt. Horn's camp at (9, 4).
 
 ## Tests
 
-`scripts/cloud/sky_regression.sh --rom applewoods --rom ch7 --rom ch7cleared`
-([`checks/applewoods.py`](../../scripts/cloud/sky_regression/checks/applewoods.py),
-[`checks/chapter7.py`](../../scripts/cloud/sky_regression/checks/chapter7.py)):
-`applewoods` walks 1F-12F (tiles, floor properties, spawns, music, the
-cleared result); `ch7` plays the evening, the morning and Continue,
-EVENT_M07_03 to the gate, the walk to the crossroads and its list into the
-dungeon; `ch7cleared` walks the dungeon, plays EVENT_M07_07_12 with Continue
-from m07a0701's save, and EVENT_M07_13 to (8, 4). `cafe`
-([`checks/chapter7.py`](../../scripts/cloud/sky_regression/checks/chapter7.py),
-`make DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT`: the crossroads at (8, 4))
-goes down to Spinda's Café, talks to Spinda, comes back up and takes the
-list's Hot Spring.
+`scripts/cloud/sky_regression.sh --rom ch7 --rom ch7coast --rom ch7paths --rom ch7horn --rom ch7rock`
+([`checks/chapter7.py`](../../scripts/cloud/sky_regression/checks/chapter7.py)):
+`ch7` plays the evening, the morning and Continue, EVENT_M08_03 to B2F at
+(9, 1), Chatot's question, EVENT_M08_05_06 to its save, Continue, the card
+and m08a0603 into Craggy Coast; `ch7coast` plays the coast camp (Bidoof, the
+rock's menu, the way on), Craggy Coast B1F-B9F, EVENT_M08_10 to Mt. Horn's
+camp and its way on into Mt. Horn at (9, 5); `ch7paths` takes Side Path and
+its first clear (9, 3) back to the camp; `ch7rock` takes Rock Path and its
+first clear (9, 6); `ch7horn` walks Mt. Horn to chapter 8's arrival at (10, 0).

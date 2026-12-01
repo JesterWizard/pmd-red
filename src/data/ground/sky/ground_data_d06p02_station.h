@@ -1,8 +1,8 @@
 /*
- * Explorers of Sky demake, chapter 10: the station of chapter 10's scenes
+ * Explorers of Sky demake, chapter 9: the station of chapter 9's scenes
  * (gMapScriptTable points their maps at gs189, the slot of Red's Mt. Thunder
  * middle, which the sky build does not use). See
- * documentation/Features/SkyChapter10.md.
+ * documentation/Features/SkyChapter9.md.
  *
  * The scene scripts, actors and sectors are in
  * events/sky/scenes/sky_d06p02_scenes.scene; the build compiles them into

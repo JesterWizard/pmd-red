@@ -2,14 +2,14 @@
 """The expedition's camps in the free roam (gs181), EoS D06P11A (Craggy Coast)
 and D07P11A (Mt. Horn), with Bidoof and the storage rock.
 
-    python3 tools/event_editor/ch8/camps.py EOS.nds
+    python3 tools/event_editor/ch7/camps.py EOS.nds
 
 Adds groups 67 (MAP_SKY_CRAGGY_COAST_CH3) and 68 (MAP_SKY_MT_HORN_CH3) to
 events/sky/scenes/sky_d02p02_scenes.scene and the hub's dispatch to them:
 
   * EoS's um08 layer 0 trigger (the way on): SKY_COAST_CHOICE_EVENT /
     SKY_HORN_CHOICE_EVENT (EoS um0801 -> EVENT_M08_09 / EVENT_M08_13: the
-    partner asks which way; sky_ch8_events.h);
+    partner asks which way; sky_ch7_events.h);
   * Bidoof: um08 sector 3 at Craggy Coast (um0802), sector 4 at Mt. Horn at
     (9, 4) (um0802) and sector 5 from (9, 5) (um0803);
   * the rock (EoS enter.sse OBJECT001, enter05): "Check Storage" / "Save"

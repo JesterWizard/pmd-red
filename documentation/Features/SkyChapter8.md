@@ -1,131 +1,127 @@
-# Sky demake: chapter 8, "The Guild's Big Expedition"
+# Sky demake: chapter 8, "Groudon's Heart"
 
-`chapter_status.py --chapter 8` means EoS's M08 scripts: EoS's in-game
-chapter 7, "The Guild's Big Expedition" (its card is in m08a0601). Chatot
-names the expedition's members at dinner, Grovyle reaches the second Time
-Gear, the guild gets ready for a day, and the expedition sets out: the team
-goes by Craggy Coast or Side Path to a first camp, then Mt. Horn or Rock Path
-to the next. Clearing Mt. Horn reaches EoS's chapter 9 (scenario (10, 0),
-"Groudon's Heart": SkyChapter9.md).
+`chapter_status.py --chapter 8` means EoS's M09 scripts: EoS's in-game
+chapter 8, "Groudon's Heart" (its card is in m09a0101). The expedition reaches
+its base camp past Mt. Horn; the team searches Foggy Forest (or takes Forest
+Path), finds the rune stone behind the Groudon statue, the hero's dizzy spells
+show what the Dimensional Scream saw, the fog clears over Fogbound Lake, and
+Team Skull comes along. After m09a0701 EoS's chapter 9 begins (scenario
+(11, 0)): our chapter 9 ([SkyChapter9.md](SkyChapter9.md)).
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
---chapter 8` (every M08 scene ported; what is left is listed under "Left
-out").
+--chapter 8` (every M09 scene ported, the flashbacks m09d0112 and m09d0652
+too: EoS plays them in its chapters 15 and 19, after the demo's end; the debug
+menu's Scenes plays them).
 
 ## What plays (EoS)
 
 | Coroutine | When (EoS) | Scripts |
 |---|---|---|
-| EVENT_M08_01_02 | (9, 0): chapter 7's last day ((8, 9): its day's end) | m08a0101 (G01P06B: the expedition's members), m08a0102 (G01P07C: the night), m08a0202 / m08a0203 (V03P07A, V03P12A: Grovyle at the Time Gear), c00a0201 (the morning, the save) |
-| EVENT_M08_03 | leaving the crew room at (9, 0) | m08a0301 (G01P04A: a day to get ready, (9, 1)); free roam on B2F |
-| EVENT_M08_04 | Chatot on B2F at (9, 1) (G01P04A um0801) | m08a0401 ("Are you all ready for the expedition?"); "Yes" leads to EVENT_M08_05_06 |
-| EVENT_M08_05_06 | Chatot's "Yes" | m08a0501 (the briefing), m08a0502 (S01P01A: the way), m08a0503 (the two teams; EoS's compulsory save, $SCENARIO_MAIN_BIT_FLAG[8]); then m08a0601 (D06P11A: the card), m08a0602 (the world map), m08a0603 (Craggy Coast or Side Path, (9, 2), into the dungeon) |
-| EVENT_M08_09 | the coast camp's way on (D06P11A um0801) | m08a0901 ("Which way should we go?") |
-| EVENT_M08_07 | Side Path cleared the first time | m08a0701 ((9, 3)); the coast camp |
-| EVENT_M08_08 | fainted in Craggy Coast or Side Path | m08a0801; the coast camp |
-| EVENT_M08_10 | Craggy Coast cleared | m08a1001 (D07P11A: (9, 4)), m08a1002 (the world map), m08a1003; Mt. Horn's camp |
-| EVENT_M08_13 | Mt. Horn's camp's way on (D07P11A um0801) | m08b1301 (Mt. Horn or Rock Path; (9, 5) on the way in) |
-| EVENT_M08_11 | Rock Path cleared the first time | m08a1101 ((9, 6)); Mt. Horn's camp |
-| EVENT_M08_12 | fainted in Mt. Horn or Rock Path | m08b1201; Mt. Horn's camp |
-| (dungeon 10's result) | Mt. Horn cleared | (10, 0): EoS's chapter 9 (SkyChapter9.md) |
+| EVENT_M09_01 | (10, 0): Mt. Horn cleared | m09a0101 (D08P11A: the card, the base camp, Wigglytuff's plan, (10, 1)); the camp |
+| EVENT_M09_02 | the camp's way on at (10, 1) (um0903) | m09a0201 (Foggy Forest or Forest Path; (10, 2)) |
+| EVENT_M09_05 | the camp's way on later (um0905) | m09a0501 |
+| EVENT_M09_03 | Forest Path cleared the first time | m09a0301 ((10, 3)); the camp |
+| EVENT_M09_04 | fainted in Foggy Forest or Forest Path | m09a0401; the camp |
+| EVENT_M09_06_07 | Foggy Forest cleared | m09a0601 (P03P01A: where are we, the rune inscription), m09d0612-m09d0615 between c00a0701 / c00a1701 (the dizzy spells), m09d0212 (the camp), m09a0605 (the rune stone), m09a0606 (P03P02A: Fogbound Lake), m09a0608 (V09P04A, EoS's compulsory save); then m09a0701 (Team Skull), (11, 0) |
 
-A second clear of Side Path or Rock Path goes straight back to its camp, as
-in EoS (unionall's LABEL_D009_CLEAR_2ND / LABEL_D011_CLEAR2ND).
+A second clear of Forest Path goes back to the camp, as EoS.
 
 ## How it is built
 
-- **Dungeons**: EoS's four on Red's slots (src/sky_story.c `EosDungeon()`,
-  names in strings.c / ground_place.c, tilesets in src/sky_dungeon_tileset.c):
-
-  | EoS dungeon | Red's slot (script dungeon) | Floors | Tileset (EoS -> Red id) | Music |
-  |---|---|---|---|---|
-  | Craggy Coast (8) | Mt. Thunder (MT_THUNDER, DUNGEON_ENTER 7) | B1F-B9F | 6 -> 0x23 | "Craggy Coast" (961) |
-  | Side Path (9) | Mt. Thunder Peak (8) | B1F-B5F | 7 -> 0x22 | "Cave and Side Path" (962) |
-  | Mt. Horn (10) | Great Canyon (9) | 1F-14F | 8 -> 0x26 | "Mt. Horn" (963) |
-  | Rock Path (11) | Lapis Cave (10) | B1F-B5F | 9 -> 0x28 | "Cave and Side Path" |
+- **Dungeons**: EoS's Foggy Forest (12) on Red's Mt. Blaze (`DUNGEON_ENTER`
+  11) and Forest Path (13) on Mt. Blaze Peak (12): EoS floors (1F-11F,
+  1F-5F, both going up), spawns, items, floor properties (Foggy Forest's fog),
+  EoS tilesets 10 and 11 on Red ids 0x0A and 0x0E (Grass camouflage),
+  "Foggy Forest" (964) / "Cave and Side Path" (962).
 
   ```bash
-  tools/make_sky_dungeon_floors.py EOS.nds 8 sCraggyCoast > src/data/sky_craggy_coast_floors.h
-  tools/convert_eos_dungeon_tileset.py EOS.nds 6 sCraggyCoast > src/data/sky_craggy_coast_tileset.h
-  # likewise 9 sSidePath / 7, 10 sMtHorn / 8, 11 sRockPath / 9
+  tools/make_sky_dungeon_floors.py EOS.nds 12 sFoggyForest > src/data/sky_foggy_forest_floors.h
+  tools/convert_eos_dungeon_tileset.py EOS.nds 10 sFoggyForest > src/data/sky_foggy_forest_tileset.h
+  # likewise 13 sForestPath / 11
   ```
 
-  The stairs go EoS's way (its dungeon restrictions, `SkyStory_GoesUp`):
-  down in Craggy Coast, Side Path and Rock Path, up on Mt. Horn. After each
-  `SKY_CH8_GETOUT_EVENT` runs (the four script dungeons' scriptID3 in
-  src/code_80A26CC.c; the story enters them with NEXT_DUNGEON from the
-  scenes).
-- **Maps**: `MAP_SKY_CRAGGY_COAST` (D06P11A) and `MAP_SKY_MT_HORN` (D07P11A),
-  pixel-identical to EoS (`convert_eos_ground_map.py --compare`); the guild's
-  maps, the world map, the Time Gear and Grovyle's close-up under gs187 ids
-  (`MAP_SKY_*_CH8`); the camps in the free roam: `MAP_SKY_CRAGGY_COAST_CH3`,
-  `MAP_SKY_MT_HORN_CH3` (gs181). Station: gs187 (Red's Silent Chasm end
-  slot), [`events/sky/scenes/sky_d05p02_scenes.scene`](../../events/sky/scenes/sky_d05p02_scenes.scene):
+  After either `SKY_CH8_GETOUT_EVENT` runs (their scriptID3 in src/code_80A26CC.c).
+- **Maps**: `MAP_SKY_BASE_CAMP` (D08P11A), `MAP_SKY_FOGGY_FOREST_END`
+  (P03P01A; P03P02A has the same background), `MAP_SKY_FOGBOUND_LAKE_VIEW`
+  (V09P04A), pixel-identical to EoS; the camp in the free roam is
+  `MAP_SKY_BASE_CAMP_CH3` (gs181). Station: gs188 (Red's Mt. Thunder
+  entrance slot), [`events/sky/scenes/sky_d06p01_scenes.scene`](../../events/sky/scenes/sky_d06p01_scenes.scene):
 
   ```bash
   python3 tools/event_editor/ch8/station.py EOS.nds   # eos_import.py --chapter8-station + its touches
   ```
 
-  Its touches: the M08_05_06 call in m08a0401 sets
-  `SKY_CH8_FLAG_DEPART` and returns; m08b1301's `scn >= [9, 5]` checks are
-  real (`JUMPIF_SCENE_GT`, then EoS's `$SCENARIO_MAIN = scn[9, 5]`).
-- **Card**: `tools/make_sky_chapter_cards.py` (chapter 7's number on EoS's
-  card: "The Guild's Big Expedition" over V02P08A); the translator now takes
-  the banner's own chapter number.
-- **Sound**: EoS se 0x1B0B (the guild's crowd murmurs at dinner, looped) as
-  slot 572 (`SE_SKY_CROWD_MURMUR`, `tools/eos_music/sky_red_se_map.py`).
+  Its touches: EoS's `supervision_Acting(0)` called twice (m09a0301, m09a0201)
+  is kept once (a second SELECT_ENTITIES would start the actors' scripts again,
+  one cue behind the station); the rune stone's own coroutine only holds, so
+  it waits for the station's SetAnimation calls; a WaitAnimation after an
+  animation the GBA has no counterpart for (the partner's 73, the apple's 17)
+  is left out (it would wait on the idle loop for ever); m09a0701's actors and
+  objects leave when it ends (CANCEL_ENTITIES), as EoS's acting does; groups
+  16 and 17 are the flashbacks m09d0112 (the base camp: "I know this place!")
+  and m09d0652 (the rune stone opens), EoS's flashback tint as
+  `SKY_VISION_TINT`.
+- **Objects**: `SKY_OBJ_CAMP_SPARKLE` (90, d08p11a1), `SKY_OBJ_RUNE_STONE`
+  (91, p03p01a1: 0 at rest, EoS 18 its flash, 19 open) and
+  `SKY_OBJ_RUNE_STONE_STILL` (92, p03p02a2, on the stone's palette): ornaments
+  (`convert_eos_wan_to_ax.py ornament`), extend palettes 0x132 / 0x133.
+- **CG**: the rune inscription (EoS V09P01A, `RUNE_INSCRIPTION`, id 23;
+  `tools/make_sky_cutaways.py`) at 160 tiles: it shows over the streamed
+  P03P01A (3179 tiles), where 240 tiles did not fit the heap.
+- **Card**: `tools/make_sky_chapter_cards.py`, EoS's chapter 8 card over
+  V09P01A (160, 120).
+- **Sound**: EoS se 0x1A0F-0x1A12 (the statue's stone, its two flashes, Team
+  Skull's apples) as slots 573-576. The apples' sound repeats until the scene
+  ends, as EoS's (`SCENE_SE_REPEAT` in `tools/eos_music/sky_red_se_map.py`: its
+  sequence has no loop point, so it loops whole; m09a0701 stops it with
+  `FANFARE_STOP2` at its end). It plays on SE player 7, which no other sound
+  uses: on player 5 the scene's next SE took its place (EoS gives each SE a
+  channel of its own).
 - **Flow**: [`src/data/ground/sky/sky_ch8_events.h`](../../src/data/ground/sky/sky_ch8_events.h)
-  in Red's slots `EVENT_M01E07B_L003` .. `EVENT_M01E08A_L005`
-  (include/sky_story.h): `SKY_CH8_EVENING_EVENT`, `SKY_CH8_ADDRESS_EVENT`
-  (from `SKY_CH3_ADDRESS` at scenario 9), `SKY_CH8_DEPART_EVENT` (Chatot's
-  "Yes"), `SKY_CH8_SET_OUT_EVENT` (after m08a0503's save; Continue goes on
-  there: `SKY_CH8_FLAG_SET_OUT`, EoS's bit 8 at (9, 1)),
-  `SKY_COAST_CHOICE_EVENT` / `SKY_HORN_CHOICE_EVENT` (the camps' way on),
-  `SKY_CH8_GETOUT_EVENT`. Chapter 7's (8, 9) day's end now goes to (9, 0);
-  a day of jobs at (9, 0)-(9, 1) ends as chapter 7's do. EVENT_DIVIDE /
-  Continue at (9, 0) plays the evening unless the morning was saved, (9, 1)
-  with the departure's save goes on with the setting out, any other (9, x) is
-  the free roam (the guild, or a camp: GROUND_ENTER); (10, x) is chapter 9. A save from the old demo end at (9, 0) goes on with chapter 8's
-  evening.
+  in Red's `EVENT_M01E08B_*` slots: `SKY_CH8_ARRIVAL_EVENT`,
+  `SKY_BASE_CAMP_WAY_ON_EVENT`, `SKY_CH8_GETOUT_EVENT`,
+  `SKY_FOGGY_FOREST_CLEARED_EVENT`, `SKY_CH8_AFTER_SAVE_EVENT` (Continue goes
+  on there: `SKY_CH8_FLAG_SAVED`, EoS's bit 8 at (10, x)). Mt. Horn cleared
+  now leads to (10, 0); EVENT_DIVIDE / Continue at (10, 0) plays the arrival,
+  any other (10, x) is the camp's free roam; m09a0701 goes on with chapter 9's
+  arrival (`SKY_CH9_ARRIVAL_EVENT`; its chapter card lets the forest's map go
+  first, `GroundMap_Select`: the card's art did not fit beside it). A save
+  from the old demo end at (10, 0) goes on with the arrival. A save on the
+  forest's map works as EoS's: the scripted save
+  (`SkyStory_SaveGame`, `src/sky_story.c`) lets the map's collision buffer go
+  for the write and rebuilds it after, as Red's save menu does (the save's
+  24 KB did not fit beside the forest's 35 KB of collision).
+- **Debug menu**: Scenes lists chapter 8 (the arrival, Foggy Forest, its
+  clear, after the save) and the flashbacks (`s_script_SKY_CH8_FLASHBACKS`,
+  `tools/make_sky_debug_scenes.py`).
 
 ## Free roam
 
-From (9, 0) EoS's um08 sector 2 (`free_roam.py`'s CH8, (9, 0)-(9, 1)),
-spliced into chapter 3's station file, with Spinda's Café's um08 set and
-Dugtrio's farewell to the sea at Sharpedo Bluff (um0801):
+The base camp (gs181 group 69, `tools/event_editor/ch8/camp.py`):
 
 ```bash
-python3 tools/event_editor/ch3/free_roam.py EOS.nds
-python3 tools/event_editor/ch8/station.py EOS.nds        # first: Chatot's question comes from gs187 group 6
-python3 tools/event_editor/ch8/free_roam_splice.py EOS.nds
-python3 tools/event_editor/ch8/camps.py EOS.nds
+python3 tools/event_editor/ch8/camp.py EOS.nds
 ```
 
-- Chatot on B2F at (9, 1): m08a0401 in his talk script itself (the hero and
-  the partner stay where they are; EoS plays it on the map as it is). "Yes"
-  starts `SKY_CH8_DEPART_EVENT`; "No" ends the talk.
-- The camps (gs181 groups 67 and 68): EoS's um08 layer-0 trigger (the way
-  on), Bidoof (D06P11A um08 sector 3; D07P11A sector 4 at (9, 4), 5 from
-  (9, 5)), the rock (enter.sse OBJECT001, enter05: "Check Storage" / "Save";
-  Continue comes back to the camp by the rock) and enter.sse's entries 1 and
-  2. The camps have no exits: only the way on leaves them.
-
-Left out: EoS's empty um0800 stubs.
+- EoS's um0900: at (10, 1) Chatot (um0901, drawn over the tent's front
+  layer) and Wigglytuff (um0902); from (10, 2) Chatot by the path (um0904).
+- The way on (um09's trigger): `SKY_BASE_CAMP_WAY_ON_EVENT`.
+- The Kangaskhan Rock (enter05): "Check Storage" / "Save" (Continue comes back
+  to the camp).
 
 ## Debug boots
 
-- `make DEBUG_BOOT_EVENT=SKY_CH8_START`: (9, 0), the expedition's members at dinner.
-- `make DEBUG_BOOT_EVENT=SKY_COAST_CAMP_DEBUG_EVENT`: the coast camp at (9, 2).
-- `make DEBUG_BOOT_EVENT=SKY_HORN_CAMP_DEBUG_EVENT`: Mt. Horn's camp at (9, 4).
+- `make DEBUG_BOOT_EVENT=SKY_CH8_START`: (10, 0), the arrival at the base camp.
+- `make DEBUG_BOOT_EVENT=SKY_BASE_CAMP_DEBUG_EVENT`: the camp at (10, 2).
+- `make DEBUG_BOOT_EVENT=SKY_FOGGY_FOREST_DEBUG_EVENT`: Foggy Forest 1F at (10, 2).
 
 ## Tests
 
-`scripts/cloud/sky_regression.sh --rom ch8 --rom ch8coast --rom ch8paths --rom ch8horn --rom ch8rock`
+`scripts/cloud/sky_regression.sh --rom ch8 --rom ch8forest --rom ch8path`
 ([`checks/chapter8.py`](../../scripts/cloud/sky_regression/checks/chapter8.py)):
-`ch8` plays the evening, the morning and Continue, EVENT_M08_03 to B2F at
-(9, 1), Chatot's question, EVENT_M08_05_06 to its save, Continue, the card
-and m08a0603 into Craggy Coast; `ch8coast` plays the coast camp (Bidoof, the
-rock's menu, the way on), Craggy Coast B1F-B9F, EVENT_M08_10 to Mt. Horn's
-camp and its way on into Mt. Horn at (9, 5); `ch8paths` takes Side Path and
-its first clear (9, 3) back to the camp; `ch8rock` takes Rock Path and its
-first clear (9, 6); `ch8horn` walks Mt. Horn to chapter 9's arrival at (10, 0).
+`ch8` plays the arrival, Chatot's talk and the way on into Foggy Forest;
+`ch8forest` walks Foggy Forest and plays EVENT_M09_06_07 in EoS's order to its
+save, Continue, m09a0701 and chapter 9's arrival at (11, 0); `ch8path` takes Forest
+Path from the camp, its first clear (10, 3), and saves at the camp's rock.
+The dungeon walker (drivers.py `_walk_run`) now also gets past a recruit's
+nickname keyboard.

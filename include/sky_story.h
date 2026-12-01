@@ -44,9 +44,9 @@
 #define SKY_OBJ_SPLASH          86 /* EoS GROUND/d04p11a1.wan: the splash at the waterfall */
 #define SKY_OBJ_LEAF            87 /* EoS GROUND/v05p02a1.wan: the vision's leaf */
 #define SKY_OBJ_GEYSER          88 /* EoS GROUND/v05p03a1.wan: the geyser under the Hot Spring */
-/* chapter 7 (documentation/Features/SkyChapter7.md) */
+/* chapter 6b (documentation/Features/SkyChapter6b.md) */
 #define SKY_OBJ_APPLE_TREE      89 /* EoS GROUND/d05p31a1.wan: the Perfect Apple tree's crown */
-/* chapter 9 (documentation/Features/SkyChapter9.md). The rune stone: 0 at rest,
+/* chapter 8 (documentation/Features/SkyChapter8.md). The rune stone: 0 at rest,
  * 1 its flash (EoS 18, played once), 2 open (EoS 19). */
 #define SKY_OBJ_CAMP_SPARKLE    90 /* EoS GROUND/d08p11a1.wan: a sparkle at the base camp */
 #define SKY_OBJ_RUNE_STONE      91 /* EoS GROUND/p03p01a1.wan: the stone with the runes */
@@ -145,7 +145,7 @@
 #define SKY_LIVES_PACHIRISU       210 /* NPC_PACHIRISU (Spinda's Café) */
 #define SKY_LIVES_HERACROSS       211 /* NPC_HERAKUROSU (Spinda's Café) */
 #define SKY_LIVES_ZIGZAGOON       212 /* NPC_JIGUZAGUMA (Spinda's Café) */
-/* Chapter 10 (documentation/Features/SkyChapter10.md): Groudon, Uxie, and
+/* Chapter 9 (documentation/Features/SkyChapter9.md): Groudon, Uxie, and
  * Fogbound Lake's Volbeat and Illumise (four of each on screen: a kind each,
  * as SKY_LIVES_MAGNEMITE2) */
 #define SKY_LIVES_GROUDON         213 /* NPC_GURAADON */
@@ -158,10 +158,10 @@
 #define SKY_LIVES_ILLUMISE2       220 /* NPC_IRUMIIZE2 */
 #define SKY_LIVES_ILLUMISE3       221 /* NPC_IRUMIIZE3 */
 #define SKY_LIVES_ILLUMISE4       222 /* NPC_IRUMIIZE4 */
-/* Chapter 11 (documentation/Features/SkyChapter11.md) */
+/* Chapter 10 (documentation/Features/SkyChapter10.md) */
 #define SKY_LIVES_DUSKNOIR        223 /* NPC_YONOWAARU */
-#define SKY_LIVES_SNEASEL         224 /* NPC_NYUURA (the Hot Spring, chapter 11) */
-/* Chapter 12 (documentation/Features/SkyChapter12.md): Manectric and its eight
+#define SKY_LIVES_SNEASEL         224 /* NPC_NYUURA (the Hot Spring, chapter 10) */
+/* Chapter 10b (documentation/Features/SkyChapter10b.md): Manectric and its eight
  * Electrike (a kind each, as SKY_LIVES_MAGNEMITE2) */
 #define SKY_LIVES_MANECTRIC       225 /* NPC_RAIBORUTO */
 #define SKY_LIVES_ELECTRIKE1      226 /* NPC_RAKURAI */
@@ -198,22 +198,22 @@ bool8 SkyStory_IsMtBristlePeakRun(void);
 /* Chapter 5: Sinister Woods plays Waterfall Cave (EoS dungeon 6, eight
  * floors; documentation/Features/SkyChapter5.md, "The dungeon"). */
 bool8 SkyStory_IsWaterfallCave(u8 dungeonId);
-/* Chapter 7: Silent Chasm plays Apple Woods (EoS dungeon 7, twelve floors;
- * documentation/Features/SkyChapter7.md, "The dungeon"). */
+/* Chapter 6b: Silent Chasm plays Apple Woods (EoS dungeon 7, twelve floors;
+ * documentation/Features/SkyChapter6b.md, "The dungeon"). */
 bool8 SkyStory_IsAppleWoods(u8 dungeonId);
-/* Chapter 8: Mt. Thunder plays Craggy Coast, Mt. Thunder Peak Side Path,
+/* Chapter 7: Mt. Thunder plays Craggy Coast, Mt. Thunder Peak Side Path,
  * Great Canyon Mt. Horn, Lapis Cave Rock Path (EoS dungeons 8-11). */
+bool8 SkyStory_IsChapter7Dungeon(u8 dungeonId);
+/* Chapter 8's: Mt. Blaze Foggy Forest, Mt. Blaze Peak Forest Path (EoS 12, 13). */
 bool8 SkyStory_IsChapter8Dungeon(u8 dungeonId);
-/* Chapter 9's: Mt. Blaze Foggy Forest, Mt. Blaze Peak Forest Path (EoS 12, 13). */
 bool8 SkyStory_IsChapter9Dungeon(u8 dungeonId);
-bool8 SkyStory_IsChapter10Dungeon(u8 dungeonId);
 bool8 SkyStory_IsSteamCavePeak(u8 dungeonId);
-/* Chapter 12's (documentation/Features/SkyChapter12.md): Mt. Freeze Amp
+/* Chapter 10b's (documentation/Features/SkyChapter10b.md): Mt. Freeze Amp
  * Plains, Mt. Freeze Peak Far Amp Plains, Sky Tower Amp Clearing (EoS 17-19). */
-bool8 SkyStory_IsChapter12Dungeon(u8 dungeonId);
+bool8 SkyStory_IsChapter10bDungeon(u8 dungeonId);
 bool8 SkyStory_IsAmpClearing(u8 dungeonId);
-/* Chapter 13's: Magma Cavern plays Northern Desert (EoS 20). */
-bool8 SkyStory_IsChapter13Dungeon(u8 dungeonId);
+/* Chapter 11's: Magma Cavern plays Northern Desert (EoS 20). */
+bool8 SkyStory_IsChapter11Dungeon(u8 dungeonId);
 bool8 SkyStory_GoesUp(u8 dungeonId);
 /* GetDungeonFloorCount for a dungeon that plays an EoS dungeon (floors + 1),
  * 0 for any other. */
@@ -247,7 +247,7 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 /* Apple Woods draws EoS tileset 5 on Red's tileset id 0x1D (Grass
  * camouflage, Nature Power: Razor Leaf, no water). */
 #define SKY_APPLE_WOODS_TILESET 0x1D
-/* Chapter 8's dungeons (documentation/Features/SkyChapter8.md) draw EoS
+/* Chapter 7's dungeons (documentation/Features/SkyChapter7.md) draw EoS
  * tilesets 6-9 on Red ids picked for their game logic: Craggy Coast 0x23
  * (water terrain), Side Path 0x22, Mt. Horn 0x26, Rock Path 0x28 (Rock
  * camouflage, Nature Power: Rock Slide, no water). */
@@ -255,24 +255,24 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 #define SKY_SIDE_PATH_TILESET 0x22
 #define SKY_MT_HORN_TILESET 0x26
 #define SKY_ROCK_PATH_TILESET 0x28
-/* Chapter 9's (documentation/Features/SkyChapter9.md) draw EoS tilesets 10 and
+/* Chapter 8's (documentation/Features/SkyChapter8.md) draw EoS tilesets 10 and
  * 11 on Red ids with Grass camouflage: Foggy Forest 0x0A, Forest Path 0x0E. */
 #define SKY_FOGGY_FOREST_TILESET 0x0A
 #define SKY_FOREST_PATH_TILESET 0x0E
-/* Chapter 10's (documentation/Features/SkyChapter10.md): Steam Cave and Upper
+/* Chapter 9's (documentation/Features/SkyChapter9.md): Steam Cave and Upper
  * Steam Cave draw EoS tileset 12 on Red's Magma Cavern id 0x2E (lava, Rock
  * camouflage); the peak EoS's fixed-floor background 2 (tileset 172) on the
  * pre-drawn background id 0x43. */
 #define SKY_STEAM_CAVE_TILESET 0x2E
 #define SKY_STEAM_CAVE_PEAK_TILESET 0x43
-/* Chapter 12's (documentation/Features/SkyChapter12.md): Amp Plains draws EoS
+/* Chapter 10b's (documentation/Features/SkyChapter10b.md): Amp Plains draws EoS
  * tileset 14 on Red id 0x19, Far Amp Plains EoS tileset 15 on 0x1A (Grass
  * camouflage, no water); Amp Clearing EoS's fixed-floor background 3
  * (tileset 173) on the pre-drawn background id 0x44. */
 #define SKY_AMP_PLAINS_TILESET 0x19
 #define SKY_FAR_AMP_PLAINS_TILESET 0x1A
 #define SKY_AMP_CLEARING_TILESET 0x44
-/* Chapter 13's (documentation/Features/SkyChapter13.md): Northern Desert draws
+/* Chapter 11's (documentation/Features/SkyChapter11.md): Northern Desert draws
  * EoS tileset 17 (1F-7F) on Red id 0x0B and 18 (8F-15F) on 0x15 (Ground
  * camouflage, no water). */
 #define SKY_NORTHERN_DESERT_TILESET 0x0B
@@ -340,7 +340,7 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_MT_HORN                     963 /* EoS BGM_MT_HORN (dungeon music 8) */
 #define MUS_SKY_FOGGY_FOREST                964 /* EoS BGM_FOGGY_FOREST (dungeon music 10; the Sky Jukebox's) */
 #define MUS_SKY_SPINDAS_CAFE                958 /* EoS BGM_SPINDAS_CAFE (the Sky Jukebox's): Spinda's Café */
-/* chapters 10-13 (SkyChapter10.md .. SkyChapter13.md): the Sky Jukebox's
+/* chapters 9-11 (SkyChapter9.md .. SkyChapter11.md): the Sky Jukebox's
  * conversions, and three ambience tracks of their own (story songs 84-86) */
 #define MUS_SKY_STEAM_CAVE                  965 /* EoS BGM_STEAM_CAVE */
 #define MUS_SKY_UPPER_STEAM_CAVE            966 /* EoS BGM_UPPER_STEAM_CAVE */
@@ -350,8 +350,8 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_TIME_GEAR                   992 /* EoS BGM_TIME_GEAR */
 #define MUS_SKY_TIME_RESTORED               1001 /* EoS BGM_TIME_RESTORED */
 #define MUS_SKY_MEMORIES_RETURNED           1006 /* EoS BGM_MEMORIES_RETURNED */
-#define MUS_SKY_RISING_FEAR                 970 /* EoS BGM_RISING_FEAR (chapter 13) */
-#define MUS_SKY_NORTHERN_DESERT             971 /* EoS BGM_NORTHERN_DESERT (chapter 13) */
+#define MUS_SKY_RISING_FEAR                 970 /* EoS BGM_RISING_FEAR (chapter 11) */
+#define MUS_SKY_NORTHERN_DESERT             971 /* EoS BGM_NORTHERN_DESERT (chapter 11) */
 #define MUS_SKY_RAIN1                       84 /* EoS BGM_RAIN1 (bgm0106): the rain at the base camp (m10a0904) */
 #define MUS_SKY_OCEAN3                      85 /* EoS BGM_OCEAN3 (bgm0182): the sea at night (m12a0102) */
 #define MUS_SKY_STATIC_NOISE                86 /* EoS BGM_STATIC_NOISE (bgm0112): Amp Clearing's storm (m12a1001) */
@@ -427,20 +427,20 @@ extern u8 gSkyBossExp;
 #define SE_SKY_MINIGAME_NG                  565 /* SE_NUM_EVENT_MINIGAME_NG (0x2311): a wrong one */
 /* chapter 6's scene SEs (SkyChapter6.md) */
 #define SE_SKY_SKUNTANK_GAS                 566 /* EoS se 0x1A05: Skuntank's gas */
-/* chapter 7's scene SEs (SkyChapter7.md) */
+/* chapter 6b's scene SEs (SkyChapter6b.md) */
 #define SE_SKY_TREE_SHAKE                   567 /* SE_NUM_EVENT_MAIN07_TREE_01_L (0x1A06), loops */
 #define SE_SKY_TREE_THUD                    568 /* SE_NUM_EVENT_MAIN07_TREE_02 (0x1A07) */
 #define SE_SKY_APPLES_TUMBLE                569 /* SE_NUM_EVENT_MAIN07_SEKAIICHI_L (0x1A08): the Perfect Apples tumble, loops */
 #define SE_SKY_WIGGLYTUFF_WAIL              570 /* SE_NUM_EVENT_MAIN07_GOUKUU (0x1A09) */
 #define SE_SKY_GAS_COMBO                    571 /* SE_NUM_EVENT_MAIN10_GUS_L (0x1B01): the noxious gas combo, loops */
-/* chapter 8's scene SEs (SkyChapter8.md) */
+/* chapter 7's scene SEs (SkyChapter7.md) */
 #define SE_SKY_CROWD_MURMUR                 572 /* SE_NUM_EVENT_MAIN11_GAYA_01_L (0x1B0B): the guild's crowd murmurs, loops */
-/* chapter 9's scene SEs (SkyChapter9.md) */
+/* chapter 8's scene SEs (SkyChapter8.md) */
 #define SE_SKY_STATUE_STONE                 573 /* SE_NUM_EVENT_MAIN09_HIDERIISHI_02 (0x1A0F) */
 #define SE_SKY_STATUE_FLASH                 574 /* SE_NUM_EVENT_MAIN09_FLASH_01 (0x1A10) */
 #define SE_SKY_STATUE_FLASH_2               575 /* SE_NUM_EVENT_MAIN09_FLASH_02 (0x1A11) */
 #define SE_SKY_APPLES_ROLL                  576 /* SE_NUM_EVENT_MAIN09_RINGO_L (0x1A12), played once */
-/* chapter 10 (documentation/Features/SkyChapter10.md) */
+/* chapter 9 (documentation/Features/SkyChapter9.md) */
 #define SE_SKY_GROUDON_STEP                    577 /* SE_NUM_EVENT_MAIN10_ASHIOTO_01 (0x1B02) */
 #define SE_SKY_GROUDON_STEP_2                  578 /* SE_NUM_EVENT_MAIN10_ASHIOTO_02 (0x1B03) */
 #define SE_SKY_GUILD_CHARGE                    579 /* SE_NUM_EVENT_MAIN10_TOTSUNYUU_L (0x1B04) */
@@ -455,14 +455,14 @@ extern u8 gSkyBossExp;
 #define SE_SKY_GROUDON_ROAR_FAR                588 /* SE_NUM_EVENT_MAIN10_HOUKOU_02 (0x1B15) */
 #define SE_SKY_GROUDON_ROAR_FAR_2              589 /* SE_NUM_EVENT_MAIN10_HOUKOU_03 (0x1B16) */
 #define SE_SKY_GROUDON_STEP_3                  590 /* SE_NUM_EVENT_MAIN10_ASHIOTO_03 (0x1B17) */
-/* chapter 11 (documentation/Features/SkyChapter11.md) */
+/* chapter 10 (documentation/Features/SkyChapter10.md) */
 #define SE_SKY_GUILD_CLAP                   591 /* SE_NUM_EVENT_MOTION_CLAP_01_L (0x1411): the guild applauds, loops */
-/* chapter 12 (documentation/Features/SkyChapter12.md) */
+/* chapter 10b (documentation/Features/SkyChapter10b.md) */
 #define SE_SKY_AMP_FLASH                       592 /* SE_NUM_EVENT_MAIN12_EFFECT_01 (0x1B0D) */
 #define SE_SKY_AMP_SHOCK                       593 /* SE_NUM_EVENT_MAIN12_DENGEKI_01 (0x1B0E) */
 #define SE_SKY_AMP_SHOCK_2                     594 /* SE_NUM_EVENT_MAIN12_DENGEKI_02 (0x1B0F) */
 #define SE_SKY_STONE_BLOCK                     595 /* SE_NUM_EVENT_MAIN15_BLOCK (0x1C0C) */
-/* chapter 13 (documentation/Features/SkyChapter13.md) */
+/* chapter 11 (documentation/Features/SkyChapter11.md) */
 #define SE_SKY_GUILD_CROWD                     596 /* SE_NUM_EVENT_MAIN09_GAYA_L (0x1A0D): the guild's crowd, loops */
 
 #ifndef __ASSEMBLER__
@@ -796,160 +796,160 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH6_START                    EVENT_M01E06A_L002
 #define SKY_CH6_SENTRY_START             EVENT_M01E06A_L003
 
-/* Chapter 7 (EoS's M07 scripts, documentation/Features/SkyChapter7.md) runs
+/* Chapter 6b (EoS's M07 scripts, documentation/Features/SkyChapter6b.md) runs
  * in Red's chapter 8 slots (EVENT_M01E07A_*, not reached in the sky build),
- * src/data/ground/sky/sky_ch7_events.h:
- *   SKY_CH7_EVENING_EVENT: (8, 0), after chapter 6's last day (EoS
+ * src/data/ground/sky/sky_ch6b_events.h:
+ *   SKY_CH6B_EVENING_EVENT: (8, 0), after chapter 6's last day (EoS
  *     EVENT_M07_01_02: dinner with Team Skull, the night, the morning);
- *   SKY_CH7_ADDRESS_EVENT: leaving the crew room on an (8, x) morning (EoS
+ *   SKY_CH6B_ADDRESS_EVENT: leaving the crew room on an (8, x) morning (EoS
  *     EVENT_M07_03, _14, _13, HA_CHO_DO by the day);
  *   SKY_APPLE_WOODS_ENTER_EVENT: the crossroads' "Apple Woods" (EoS
  *     EVENT_M07_04 / _06);
  *   SKY_APPLE_WOODS_CLEARED_EVENT / _FAINTED_EVENT: after Apple Woods at
  *     (8, 1)-(8, 2) (EoS EVENT_M07_07_12 / EVENT_M07_05; GETOUT_M01E04A);
- *   SKY_CH7_START / SKY_APPLE_WOODS_DEBUG_EVENT: make DEBUG_BOOT_EVENT=...
+ *   SKY_CH6B_START / SKY_APPLE_WOODS_DEBUG_EVENT: make DEBUG_BOOT_EVENT=...
  *     ((8, 0) / into the dungeon at (8, 2)). */
-#define SKY_CH7_EVENING_EVENT            EVENT_M01E07A_L001
-#define SKY_CH7_ADDRESS_EVENT            EVENT_M01E07A_L002
+#define SKY_CH6B_EVENING_EVENT            EVENT_M01E07A_L001
+#define SKY_CH6B_ADDRESS_EVENT            EVENT_M01E07A_L002
 #define SKY_APPLE_WOODS_ENTER_EVENT      EVENT_M01E07A_L003
 #define SKY_APPLE_WOODS_CLEARED_EVENT    EVENT_M01E07A_L004
 #define SKY_APPLE_WOODS_FAINTED_EVENT    EVENT_M01E07A_L005
-#define SKY_CH7_START                    EVENT_M01E07A_T001
+#define SKY_CH6B_START                    EVENT_M01E07A_T001
 #define SKY_APPLE_WOODS_DEBUG_EVENT      EVENT_M01E07A_T002
-/* SKY_CH7_RETURN_EVENT: EVENT_M07_07_12 after m07a0701's save (Continue goes
- * on there: SKY_CH7_FLAG_RETURN). */
-#define SKY_CH7_RETURN_EVENT             EVENT_M01E07B_L001
+/* SKY_CH6B_RETURN_EVENT: EVENT_M07_07_12 after m07a0701's save (Continue goes
+ * on there: SKY_CH6B_FLAG_RETURN). */
+#define SKY_CH6B_RETURN_EVENT             EVENT_M01E07B_L001
 /* make DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT: the crossroads at (8, 4). */
 #define SKY_FREE_ROAM_DEBUG_EVENT        EVENT_M01E07B_L002
 
-/* Chapter 8 (EoS's M08 scripts, "The Guild's Big Expedition":
- * documentation/Features/SkyChapter8.md) runs in Red's slots EVENT_M01E07B_L003
- * and on (not reached in the sky build), src/data/ground/sky/sky_ch8_events.h:
- *   SKY_CH8_EVENING_EVENT: (9, 0), after chapter 7's last day (EoS
+/* Chapter 7 (EoS's M08 scripts, "The Guild's Big Expedition":
+ * documentation/Features/SkyChapter7.md) runs in Red's slots EVENT_M01E07B_L003
+ * and on (not reached in the sky build), src/data/ground/sky/sky_ch7_events.h:
+ *   SKY_CH7_EVENING_EVENT: (9, 0), after chapter 6b's last day (EoS
  *     EVENT_M08_01_02: the announcement at dinner, Grovyle, the morning);
- *   SKY_CH8_ADDRESS_EVENT: leaving the crew room on a (9, x) morning (EoS
+ *   SKY_CH7_ADDRESS_EVENT: leaving the crew room on a (9, x) morning (EoS
  *     EVENT_M08_03 at (9, 0));
- *   SKY_CH8_DEPART_EVENT: Chatot's "Yes" on B2F at (9, 1) (EoS EVENT_M08_05_06
- *     up to its save), SKY_CH8_SET_OUT_EVENT after the save (Continue goes on
- *     there: SKY_CH8_FLAG_SET_OUT);
+ *   SKY_CH7_DEPART_EVENT: Chatot's "Yes" on B2F at (9, 1) (EoS EVENT_M08_05_06
+ *     up to its save), SKY_CH7_SET_OUT_EVENT after the save (Continue goes on
+ *     there: SKY_CH7_FLAG_SET_OUT);
  *   SKY_COAST_CHOICE_EVENT / SKY_HORN_CHOICE_EVENT: the camps' way on (EoS
  *     EVENT_M08_09 / EVENT_M08_13);
- *   SKY_CH8_GETOUT_EVENT: after Craggy Coast, Side Path, Mt. Horn, Rock Path
+ *   SKY_CH7_GETOUT_EVENT: after Craggy Coast, Side Path, Mt. Horn, Rock Path
  *     (src/code_80A26CC.c: their scriptID3);
- *   SKY_CH8_START / SKY_COAST_CAMP_DEBUG_EVENT / SKY_HORN_CAMP_DEBUG_EVENT:
+ *   SKY_CH7_START / SKY_COAST_CAMP_DEBUG_EVENT / SKY_HORN_CAMP_DEBUG_EVENT:
  *     make DEBUG_BOOT_EVENT=... ((9, 0) / the camps at (9, 2) and (9, 4)). */
-#define SKY_CH8_EVENING_EVENT            EVENT_M01E07B_L003
-#define SKY_CH8_ADDRESS_EVENT            EVENT_M01E07B_L004
-#define SKY_CH8_DEPART_EVENT             EVENT_M01E07B_L005
-#define SKY_CH8_SET_OUT_EVENT            EVENT_M01E07B_T001
+#define SKY_CH7_EVENING_EVENT            EVENT_M01E07B_L003
+#define SKY_CH7_ADDRESS_EVENT            EVENT_M01E07B_L004
+#define SKY_CH7_DEPART_EVENT             EVENT_M01E07B_L005
+#define SKY_CH7_SET_OUT_EVENT            EVENT_M01E07B_T001
 #define SKY_COAST_CHOICE_EVENT           EVENT_M01E07B_T002
 #define SKY_HORN_CHOICE_EVENT            EVENT_M01E08A_L001
-#define SKY_CH8_GETOUT_EVENT             EVENT_M01E08A_L002
-#define SKY_CH8_START                    EVENT_M01E08A_L003
+#define SKY_CH7_GETOUT_EVENT             EVENT_M01E08A_L002
+#define SKY_CH7_START                    EVENT_M01E08A_L003
 #define SKY_COAST_CAMP_DEBUG_EVENT       EVENT_M01E08A_L004
 #define SKY_HORN_CAMP_DEBUG_EVENT        EVENT_M01E08A_L005
 
-/* Chapter 9 (EoS's M09 scripts, "Groudon's Heart": documentation/Features/SkyChapter9.md)
- * runs in Red's slots EVENT_M01E08B_*, src/data/ground/sky/sky_ch9_events.h:
- *   SKY_CH9_ARRIVAL_EVENT: (10, 0), after Mt. Horn (EoS EVENT_M09_01);
+/* Chapter 8 (EoS's M09 scripts, "Groudon's Heart": documentation/Features/SkyChapter8.md)
+ * runs in Red's slots EVENT_M01E08B_*, src/data/ground/sky/sky_ch8_events.h:
+ *   SKY_CH8_ARRIVAL_EVENT: (10, 0), after Mt. Horn (EoS EVENT_M09_01);
  *   SKY_BASE_CAMP_WAY_ON_EVENT: the base camp's way on (EVENT_M09_02 / _05);
- *   SKY_CH9_GETOUT_EVENT: after Foggy Forest / Forest Path;
- *   SKY_FOGGY_FOREST_CLEARED_EVENT / SKY_CH9_AFTER_SAVE_EVENT: EVENT_M09_06_07
- *     before / after its save (Continue goes on there: SKY_CH9_FLAG_SAVED);
- *   SKY_CH9_START / SKY_BASE_CAMP_DEBUG_EVENT / SKY_FOGGY_FOREST_DEBUG_EVENT:
+ *   SKY_CH8_GETOUT_EVENT: after Foggy Forest / Forest Path;
+ *   SKY_FOGGY_FOREST_CLEARED_EVENT / SKY_CH8_AFTER_SAVE_EVENT: EVENT_M09_06_07
+ *     before / after its save (Continue goes on there: SKY_CH8_FLAG_SAVED);
+ *   SKY_CH8_START / SKY_BASE_CAMP_DEBUG_EVENT / SKY_FOGGY_FOREST_DEBUG_EVENT:
  *     make DEBUG_BOOT_EVENT=... ((10, 0) / the camp at (10, 2) / into Foggy Forest). */
-#define SKY_CH9_ARRIVAL_EVENT            EVENT_M01E08B_L001
+#define SKY_CH8_ARRIVAL_EVENT            EVENT_M01E08B_L001
 #define SKY_BASE_CAMP_WAY_ON_EVENT       EVENT_M01E08B_L002
-#define SKY_CH9_GETOUT_EVENT             EVENT_M01E08B_L003
+#define SKY_CH8_GETOUT_EVENT             EVENT_M01E08B_L003
 #define SKY_FOGGY_FOREST_CLEARED_EVENT   EVENT_M01E08B_L004
-#define SKY_CH9_AFTER_SAVE_EVENT         EVENT_M01E08B_L005
-#define SKY_CH9_START                    EVENT_M01E08B_L006
+#define SKY_CH8_AFTER_SAVE_EVENT         EVENT_M01E08B_L005
+#define SKY_CH8_START                    EVENT_M01E08B_L006
 #define SKY_BASE_CAMP_DEBUG_EVENT        EVENT_M01E08B_T001
 #define SKY_FOGGY_FOREST_DEBUG_EVENT     EVENT_M01E08B_T002
 
-/* Chapter 10 (EoS's M10 scripts, "The Mystery of Fogbound Lake":
- * documentation/Features/SkyChapter10.md) runs in Red's slots EVENT_M01E09A_*,
- * src/data/ground/sky/sky_ch10_events.h:
- *   SKY_CH10_ARRIVAL_EVENT: (11, 0), after m09a0701 (EoS EVENT_M10_01);
- *   SKY_STEAM_CAVE_WAY_ON_EVENT / SKY_CH10_LAKESHORE_EVENT: Steam Cave's way on
+/* Chapter 9 (EoS's M10 scripts, "The Mystery of Fogbound Lake":
+ * documentation/Features/SkyChapter9.md) runs in Red's slots EVENT_M01E09A_*,
+ * src/data/ground/sky/sky_ch9_events.h:
+ *   SKY_CH9_ARRIVAL_EVENT: (11, 0), after m09a0701 (EoS EVENT_M10_01);
+ *   SKY_STEAM_CAVE_WAY_ON_EVENT / SKY_CH9_LAKESHORE_EVENT: Steam Cave's way on
  *     (EVENT_M10_02 / _03);
- *   SKY_REST_STOP_WAY_ON_EVENT / SKY_CH10_VISION_EVENT: Upper Steam Cave's
+ *   SKY_REST_STOP_WAY_ON_EVENT / SKY_CH9_VISION_EVENT: Upper Steam Cave's
  *     (EVENT_M10_06 / _07);
- *   SKY_CH10_GETOUT_EVENT: after Steam Cave / Upper Steam Cave / the peak;
+ *   SKY_CH9_GETOUT_EVENT: after Steam Cave / Upper Steam Cave / the peak;
  *   SKY_STEAM_CAVE_PEAK_EVENT: EVENT_M10_09 (the peak, Groudon);
- *   SKY_GROUDON_BEATEN_EVENT / SKY_CH10_AFTER_SAVE_EVENT: EVENT_M10_11_12
- *     before / after its save (Continue goes on there: SKY_CH10_FLAG_SAVED);
- *   SKY_CH10_START / SKY_REST_STOP_DEBUG_EVENT / SKY_STEAM_CAVE_PEAK_DEBUG_EVENT:
+ *   SKY_GROUDON_BEATEN_EVENT / SKY_CH9_AFTER_SAVE_EVENT: EVENT_M10_11_12
+ *     before / after its save (Continue goes on there: SKY_CH9_FLAG_SAVED);
+ *   SKY_CH9_START / SKY_REST_STOP_DEBUG_EVENT / SKY_STEAM_CAVE_PEAK_DEBUG_EVENT:
  *     make DEBUG_BOOT_EVENT=... ((11, 0) / the rest stop at (11, 4) / the peak).
- * SKY_CH10_NEXT_EVENT: what (12, 0) goes on with. */
-#define SKY_CH10_ARRIVAL_EVENT           EVENT_M01E09A_L001
+ * SKY_CH9_NEXT_EVENT: what (12, 0) goes on with. */
+#define SKY_CH9_ARRIVAL_EVENT           EVENT_M01E09A_L001
 #define SKY_STEAM_CAVE_WAY_ON_EVENT      EVENT_M01E09A_L002
-#define SKY_CH10_LAKESHORE_EVENT         EVENT_M01E09A_L003
+#define SKY_CH9_LAKESHORE_EVENT         EVENT_M01E09A_L003
 #define SKY_REST_STOP_WAY_ON_EVENT       EVENT_M01E09A_L004
-#define SKY_CH10_VISION_EVENT            EVENT_M01E09A_L005
-#define SKY_CH10_GETOUT_EVENT            EVENT_M01E09A_L006
+#define SKY_CH9_VISION_EVENT            EVENT_M01E09A_L005
+#define SKY_CH9_GETOUT_EVENT            EVENT_M01E09A_L006
 #define SKY_STEAM_CAVE_PEAK_EVENT        EVENT_M01E09A_L007
 #define SKY_GROUDON_BEATEN_EVENT         EVENT_M01E09A_L008
-#define SKY_CH10_AFTER_SAVE_EVENT        EVENT_M01E09A_L009
-#define SKY_CH10_START                   EVENT_M01E09A_L010
+#define SKY_CH9_AFTER_SAVE_EVENT        EVENT_M01E09A_L009
+#define SKY_CH9_START                   EVENT_M01E09A_L010
 #define SKY_REST_STOP_DEBUG_EVENT        EVENT_M01E09A_L011
 #define SKY_STEAM_CAVE_PEAK_DEBUG_EVENT  EVENT_M01E09A_L012
-#define SKY_CH10_NEXT_EVENT              SKY_CH11_ARRIVAL_EVENT
+#define SKY_CH9_NEXT_EVENT              SKY_CH10_ARRIVAL_EVENT
 
-/* Chapter 11 (EoS's M11 scripts, "Dusknoir": documentation/Features/SkyChapter11.md)
+/* Chapter 10 (EoS's M11 scripts, "Dusknoir": documentation/Features/SkyChapter10.md)
  * runs in Red's slots EVENT_M01E09A_L013 .. EVENT_M01E10A_L002,
- * src/data/ground/sky/sky_ch11_events.h:
- *   SKY_CH11_ARRIVAL_EVENT: (12, 0), after m10a1213 (EoS EVENT_M11_01);
- *   SKY_CH11_ADDRESS_EVENT: leaving the crew room from (12, 0) (EVENT_M11_02,
- *     _04, and chapter 12's EVENT_M12_01, _03B; SKY_CH3_ADDRESS);
- *   SKY_CH11_TOWN_EVENT: on the way to the west side at (12, 3) (EVENT_M11_05);
- *   SKY_CH11_DAY_END_EVENT: (12, 1)'s and (12, 4)'s ends (EVENT_M11_03, _06_07);
- *   SKY_CH11_START: make DEBUG_BOOT_EVENT=... ((12, 0)).
- * (13, 0)'s morning: chapter 11's day end goes on with c00a0201 (gs181). */
-#define SKY_CH11_ARRIVAL_EVENT           EVENT_M01E09A_L013
-#define SKY_CH11_ADDRESS_EVENT           EVENT_M01E09A_L014
-#define SKY_CH11_TOWN_EVENT              EVENT_M01E09A_L015
-#define SKY_CH11_DAY_END_EVENT           EVENT_M01E10A_L001
-#define SKY_CH11_START                   EVENT_M01E10A_L002
+ * src/data/ground/sky/sky_ch10_events.h:
+ *   SKY_CH10_ARRIVAL_EVENT: (12, 0), after m10a1213 (EoS EVENT_M11_01);
+ *   SKY_CH10_ADDRESS_EVENT: leaving the crew room from (12, 0) (EVENT_M11_02,
+ *     _04, and chapter 10b's EVENT_M12_01, _03B; SKY_CH3_ADDRESS);
+ *   SKY_CH10_TOWN_EVENT: on the way to the west side at (12, 3) (EVENT_M11_05);
+ *   SKY_CH10_DAY_END_EVENT: (12, 1)'s and (12, 4)'s ends (EVENT_M11_03, _06_07);
+ *   SKY_CH10_START: make DEBUG_BOOT_EVENT=... ((12, 0)).
+ * (13, 0)'s morning: chapter 10's day end goes on with c00a0201 (gs181). */
+#define SKY_CH10_ARRIVAL_EVENT           EVENT_M01E09A_L013
+#define SKY_CH10_ADDRESS_EVENT           EVENT_M01E09A_L014
+#define SKY_CH10_TOWN_EVENT              EVENT_M01E09A_L015
+#define SKY_CH10_DAY_END_EVENT           EVENT_M01E10A_L001
+#define SKY_CH10_START                   EVENT_M01E10A_L002
 
-/* Chapter 12 (EoS's M12 scripts, the second half of its chapter 10:
- * documentation/Features/SkyChapter12.md) runs in Red's slots
- * EVENT_M01E10A_L003 .. _L008, src/data/ground/sky/sky_ch12_events.h:
+/* Chapter 10b (EoS's M12 scripts, the second half of its chapter 10:
+ * documentation/Features/SkyChapter10b.md) runs in Red's slots
+ * EVENT_M01E10A_L003 .. _L008, src/data/ground/sky/sky_ch10b_events.h:
  *   SKY_AMP_PLAINS_ENTER_EVENT: the crossroads' Amp Plains (EVENT_M12_02 / _04);
- *   SKY_FAR_AMP_WAY_ON_EVENT / SKY_CH12_TOWN_EVENT: the rest stop's way on
+ *   SKY_FAR_AMP_WAY_ON_EVENT / SKY_CH10B_TOWN_EVENT: the rest stop's way on
  *     (EVENT_M12_05 / _06);
- *   SKY_CH12_GETOUT_EVENT: after Amp Plains / Far Amp Plains / Amp Clearing;
- *   SKY_CH12_AFTER_SAVE_EVENT: EVENT_M12_10_12 after its save (Continue goes
- *     on there: SKY_CH12_FLAG_SAVED);
- *   SKY_CH12_START: make DEBUG_BOOT_EVENT=... ((13, 0); with DEBUG_BOOT_SCENARIO
+ *   SKY_CH10B_GETOUT_EVENT: after Amp Plains / Far Amp Plains / Amp Clearing;
+ *   SKY_CH10B_AFTER_SAVE_EVENT: EVENT_M12_10_12 after its save (Continue goes
+ *     on there: SKY_CH10B_FLAG_SAVED);
+ *   SKY_CH10B_START: make DEBUG_BOOT_EVENT=... ((13, 0); with DEBUG_BOOT_SCENARIO
  *     the rest stop).
- * (13, 0)'s morning is chapter 11's day end's (SKY_CH11_DAY_END_EVENT). */
+ * (13, 0)'s morning is chapter 10's day end's (SKY_CH10_DAY_END_EVENT). */
 #define SKY_AMP_PLAINS_ENTER_EVENT       EVENT_M01E10A_L003
 #define SKY_FAR_AMP_WAY_ON_EVENT         EVENT_M01E10A_L004
-#define SKY_CH12_TOWN_EVENT              EVENT_M01E10A_L005
-#define SKY_CH12_GETOUT_EVENT            EVENT_M01E10A_L006
-#define SKY_CH12_AFTER_SAVE_EVENT        EVENT_M01E10A_L007
-#define SKY_CH12_START                   EVENT_M01E10A_L008
+#define SKY_CH10B_TOWN_EVENT              EVENT_M01E10A_L005
+#define SKY_CH10B_GETOUT_EVENT            EVENT_M01E10A_L006
+#define SKY_CH10B_AFTER_SAVE_EVENT        EVENT_M01E10A_L007
+#define SKY_CH10B_START                   EVENT_M01E10A_L008
 
-/* Chapter 13 (EoS's M13 scripts, its chapter 11, "Grovyle the Thief":
- * documentation/Features/SkyChapter13.md) runs in Red's slots
+/* Chapter 11 (EoS's M13 scripts, its chapter 11, "Grovyle the Thief":
+ * documentation/Features/SkyChapter11.md) runs in Red's slots
  * EVENT_M01E04B_L000 .. _L005 (Red's own chapter of them is never reached in
- * the sky build), src/data/ground/sky/sky_ch13_events.h:
- *   SKY_CH13_ARRIVAL_EVENT: (14, 0), after m12a1201 (EoS EVENT_M13_01);
- *   SKY_CH13_GUILD_EVENT: the gate's way in at (14, 1) (EVENT_M13_03);
+ * the sky build), src/data/ground/sky/sky_ch11_events.h:
+ *   SKY_CH11_ARRIVAL_EVENT: (14, 0), after m12a1201 (EoS EVENT_M13_01);
+ *   SKY_CH11_GUILD_EVENT: the gate's way in at (14, 1) (EVENT_M13_03);
  *   SKY_NORTHERN_DESERT_ENTER_EVENT: the crossroads' Northern Desert
  *     (EVENT_M13_04 / _06);
- *   SKY_CH13_GETOUT_EVENT: after Northern Desert (EVENT_M13_05A / _07);
- *   SKY_CH13_VISION_EVENT: leaving the crew room at (14, 5) (EVENT_M13_09),
+ *   SKY_CH11_GETOUT_EVENT: after Northern Desert (EVENT_M13_05A / _07);
+ *   SKY_CH11_VISION_EVENT: leaving the crew room at (14, 5) (EVENT_M13_09),
  *     then the demo's end at (14, 6);
- *   SKY_CH13_START: make DEBUG_BOOT_EVENT=... ((14, 0); DEBUG_BOOT_SCENARIO
+ *   SKY_CH11_START: make DEBUG_BOOT_EVENT=... ((14, 0); DEBUG_BOOT_SCENARIO
  *     14,1 / 14,2 / 14,5: the gate, the crossroads, the desert cleared). */
-#define SKY_CH13_ARRIVAL_EVENT           EVENT_M01E04B_L000
-#define SKY_CH13_GUILD_EVENT             EVENT_M01E04B_L001
+#define SKY_CH11_ARRIVAL_EVENT           EVENT_M01E04B_L000
+#define SKY_CH11_GUILD_EVENT             EVENT_M01E04B_L001
 #define SKY_NORTHERN_DESERT_ENTER_EVENT  EVENT_M01E04B_L002
-#define SKY_CH13_GETOUT_EVENT            EVENT_M01E04B_L003
-#define SKY_CH13_VISION_EVENT            EVENT_M01E04B_L004
-#define SKY_CH13_START                   EVENT_M01E04B_L005
+#define SKY_CH11_GETOUT_EVENT            EVENT_M01E04B_L003
+#define SKY_CH11_VISION_EVENT            EVENT_M01E04B_L004
+#define SKY_CH11_START                   EVENT_M01E04B_L005
 
 /* src/pelipper_board.c: a day passed; the boards roll new jobs when next opened. */
 void SkyBoards_NewDay(void);
@@ -1007,27 +1007,27 @@ void SkyBoards_NewDay(void);
 /* Chapter 6: bit 14, the first (7, 2) morning played EoS EVENT_M06_03: the
  * next one plays EVENT_M06_04 (sentry duty). */
 #define SKY_CH6_FLAG_JOBS          14
-/* Chapter 7: bit 11 (EoS's): the first of the two days at (8, 7) passed. */
-#define SKY_CH7_FLAG_DAY           11
+/* Chapter 6b: bit 11 (EoS's): the first of the two days at (8, 7) passed. */
+#define SKY_CH6B_FLAG_DAY           11
 /* Bit 8 (EoS's) at (8, 3): m07a0701's compulsory save was made; Continue goes
- * on with the return to the guild (SKY_CH7_RETURN_EVENT). Chapter 5 uses the
+ * on with the return to the guild (SKY_CH6B_RETURN_EVENT). Chapter 5 uses the
  * same bit at (6, 6) (SKY_CH5_FLAG_NIGHT). */
-#define SKY_CH7_FLAG_RETURN        8
-/* Chapter 8: bit 8 (EoS's) at (9, 1): m08a0503's compulsory save was made;
- * Continue goes on with the setting out (SKY_CH8_SET_OUT_EVENT). Bit 5 (EoS's):
+#define SKY_CH6B_FLAG_RETURN        8
+/* Chapter 7: bit 8 (EoS's) at (9, 1): m08a0503's compulsory save was made;
+ * Continue goes on with the setting out (SKY_CH7_SET_OUT_EVENT). Bit 5 (EoS's):
  * the team chose Side Path at m08a0603 (read by the scene). Bit 4: Chatot's
  * "Yes" (gs187 group 6, when played as a scene). */
-#define SKY_CH8_FLAG_SET_OUT       8
-#define SKY_CH8_FLAG_DEPART        4
-/* Chapter 9: bit 8 (EoS's) at (10, x): m09a0608's compulsory save was made;
- * Continue goes on with m09a0701 (SKY_CH9_AFTER_SAVE_EVENT). */
-#define SKY_CH9_FLAG_SAVED         8
-/* Chapter 10: bit 8 (EoS's) at (11, 5): m10a1101's compulsory save was made;
- * Continue goes on with Fogbound Lake (SKY_CH10_AFTER_SAVE_EVENT). */
-#define SKY_CH10_FLAG_SAVED        8
-/* Chapter 12: bit 8 (EoS's) at (13, 4): m12a1001's compulsory save was made;
- * Continue goes on with Treasure Town and the beach (SKY_CH12_AFTER_SAVE_EVENT). */
-#define SKY_CH12_FLAG_SAVED        8
+#define SKY_CH7_FLAG_SET_OUT       8
+#define SKY_CH7_FLAG_DEPART        4
+/* Chapter 8: bit 8 (EoS's) at (10, x): m09a0608's compulsory save was made;
+ * Continue goes on with m09a0701 (SKY_CH8_AFTER_SAVE_EVENT). */
+#define SKY_CH8_FLAG_SAVED         8
+/* Chapter 9: bit 8 (EoS's) at (11, 5): m10a1101's compulsory save was made;
+ * Continue goes on with Fogbound Lake (SKY_CH9_AFTER_SAVE_EVENT). */
+#define SKY_CH9_FLAG_SAVED        8
+/* Chapter 10b: bit 8 (EoS's) at (13, 4): m12a1001's compulsory save was made;
+ * Continue goes on with Treasure Town and the beach (SKY_CH10B_AFTER_SAVE_EVENT). */
+#define SKY_CH10B_FLAG_SAVED        8
 bool8 SkyStory_SaveGame(void);
 void SkyStory_DemoToTitle(void);
 void SkyBubbles_DrawCutaway(void);

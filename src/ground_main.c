@@ -228,9 +228,9 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                 if (!ScriptVarScenarioBefore(SCENARIO_MAIN, 4, 0)) {
                     if (GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE)) {
                         /* An older demo ended at (6, 0) .. (14, 0): its save goes on with
-                         * chapter 5's or 6's morning, chapter 7's or 8's evening,
-                         * chapter 9's, 10's or 11's arrival, chapter 12's morning or
-                         * chapter 13's start now. */
+                         * chapter 5's or 6's morning, chapter 6b's or 8's evening,
+                         * chapter 8's, 10's or 11's arrival, chapter 10b's morning or
+                         * chapter 11's start now. */
                         if (ScriptVarScenarioBefore(SCENARIO_MAIN, 7, 0)) {
                             SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
                             scriptID = SKY_CH5_MORNING_EVENT;
@@ -240,39 +240,39 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                             scriptID = SKY_CH6_MORNING_EVENT;
                         }
                         else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 9, 0)) {
-                            /* ... or (8, 0): chapter 7's evening */
+                            /* ... or (8, 0): chapter 6b's evening */
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_CH6B_EVENING_EVENT;
+                        }
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 10, 0)) {
+                            /* ... or (9, 0): chapter 7's evening */
                             SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
                             scriptID = SKY_CH7_EVENING_EVENT;
                         }
-                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 10, 0)) {
-                            /* ... or (9, 0): chapter 8's evening */
-                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
-                            scriptID = SKY_CH8_EVENING_EVENT;
-                        }
                         else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 11, 0)) {
-                            /* ... or (10, 0): chapter 9's arrival at the base camp */
+                            /* ... or (10, 0): chapter 8's arrival at the base camp */
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_CH8_ARRIVAL_EVENT;
+                        }
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 12, 0)) {
+                            /* ... or (11, 0): chapter 9's arrival at Steam Cave */
                             SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
                             scriptID = SKY_CH9_ARRIVAL_EVENT;
                         }
-                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 12, 0)) {
-                            /* ... or (11, 0): chapter 10's arrival at Steam Cave */
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 13, 0)) {
+                            /* ... or (12, 0): chapter 10's morning */
                             SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
                             scriptID = SKY_CH10_ARRIVAL_EVENT;
                         }
-                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 13, 0)) {
-                            /* ... or (12, 0): chapter 11's morning */
-                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
-                            scriptID = SKY_CH11_ARRIVAL_EVENT;
-                        }
                         else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 14, 0)) {
-                            /* ... or (13, 0): chapter 12's first morning */
+                            /* ... or (13, 0): chapter 10b's first morning */
                             SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
-                            scriptID = SKY_CH12_START;
+                            scriptID = SKY_CH10B_START;
                         }
                         else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 14, 1)) {
-                            /* ... or (14, 0): chapter 13's start */
+                            /* ... or (14, 0): chapter 11's start */
                             SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
-                            scriptID = SKY_CH13_ARRIVAL_EVENT;
+                            scriptID = SKY_CH11_ARRIVAL_EVENT;
                         }
                         else
                             scriptID = SKY_DEMO_END_EVENT;
@@ -285,8 +285,8 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                     /* Saved after the Perfect Apples (m07a0701): the return goes on. */
                     else if (!ScriptVarScenarioBefore(SCENARIO_MAIN, 8, 3)
                              && ScriptVarScenarioBefore(SCENARIO_MAIN, 8, 4)
-                             && GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH7_FLAG_RETURN))
-                        scriptID = SKY_CH7_RETURN_EVENT;
+                             && GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH6B_FLAG_RETURN))
+                        scriptID = SKY_CH6B_RETURN_EVENT;
                     else if (GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_DONE))
                         scriptID = SKY_NEXT_MORNING_EVENT;
                 }

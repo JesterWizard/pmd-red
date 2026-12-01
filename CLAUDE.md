@@ -4,9 +4,10 @@
 
 - Decompilation of Pokémon Mystery Dungeon: Red Rescue Team (GBA), plus a ROM hack.
 - Default build (`MODERN=1`) is the **modern hack build** → `pmd_red.gba`.
-- This branch: the modern build plays the **Explorers of Sky demake, chapters 1–13**
+- This branch: the modern build plays the **Explorers of Sky demake, chapters 1–11**
   (`STORY=sky`, default; `make STORY=vanilla` for Red's story). See
-  `documentation/Features/SkyDemake.md` (chapters 5-13: `SkyChapter5.md` .. `SkyChapter13.md`).
+  `documentation/Features/SkyDemake.md` (chapters 5-11, numbered as EoS's own chapters, 6b / 10b their second halves:
+  `SkyChapter5.md` .. `SkyChapter11.md`).
 - `MODERN=0` is the **retail-matching** build (agbcc, pinned layout). Its gate is
   `make MODERN=0 compare`.
 - `RescueEditor/` is a separate C# tool with its own tests.
@@ -22,7 +23,7 @@ scripts/cloud/screenshot.sh     # screenshots into build/screenshots/
 scripts/cloud/sky_regression.sh # sky demake regression suite (PASS/FAIL per check, ~4 min)
 scripts/cloud/build_emulators.sh # mGBA + melonDS from third_party/ -> build/tools/melonds_rpc, melonds_shot
 scripts/cloud/compare/side_by_side.py -o DIR   # EoS vs GBA: report.txt + contact sheets
-tools/event_editor/chapter_status.py EOS.nds --chapter N   # static: what of chapter N is ported
+tools/event_editor/chapter_status.py EOS.nds --chapter N   # static: what of EoS chapter N is ported (--scripts NN: its mNN set)
 ```
 
 - Run the sky regression suite after any sky change. `--no-vanilla` skips the

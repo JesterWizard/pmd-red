@@ -78,7 +78,7 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
     /* chapter 6 (sky_ch6_events.h): EoS's (7, 6) case: (8, 0), EVENT_DIVIDE
      * before dinner: EoS's chapter 7, the demo's end */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 7, 6, /* to label */ 14),
-    /* chapter 7's days (sky_ch7_events.h): scenario 8 */
+    /* chapter 6b's days (sky_ch6b_events.h): scenario 8 */
     JUMPIF_SCENE_GT(SCENARIO_MAIN, 7, 9, /* to label */ 15),
     JUMP_LABEL(10),
   LABEL(1),   /* M03_CLEAR00: three jobs cleared -> M04_START */
@@ -113,13 +113,13 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
   LABEL(14),
     SCENARIO_CALC(SCENARIO_MAIN, 8, 0),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
-    JUMP_SCRIPT(SKY_CH7_EVENING_EVENT),                         /* EoS EVENT_M07_01_02 (sky_ch7_events.h) */
+    JUMP_SCRIPT(SKY_CH6B_EVENING_EVENT),                         /* EoS EVENT_M07_01_02 (sky_ch6b_events.h) */
   LABEL(15),
     /* EoS's scenario-8 cases: (8, 6) with a cleared job -> (8, 7); (8, 7) two
      * days -> (8, 8) ($SCENARIO_MAIN_BIT_FLAG[11]); (8, 8) with a cleared job
      * -> (8, 9); (8, 9) -> (9, 0) and EVENT_DIVIDE: EoS's chapter 8
-     * (sky_ch8_events.h). (8, 4) and (8, 5), which EoS steps elsewhere, go on to (8, 6). */
-    /* chapter 11 (sky_ch11_events.h): (12, 1) EoS EVENT_M11_03, (12, 4) EVENT_M11_06_07 */
+     * (sky_ch7_events.h). (8, 4) and (8, 5), which EoS steps elsewhere, go on to (8, 6). */
+    /* chapter 10 (sky_ch10_events.h): (12, 1) EoS EVENT_M11_03, (12, 4) EVENT_M11_06_07 */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 1, /* to label */ 25),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 4, /* to label */ 25),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 4, /* to label */ 16),
@@ -131,7 +131,7 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
     /* (9, 0)-(9, 1): a day of jobs before the expedition leaves */
     JUMP_LABEL(21),
   LABEL(25),
-    JUMP_SCRIPT(SKY_CH11_DAY_END_EVENT),
+    JUMP_SCRIPT(SKY_CH10_DAY_END_EVENT),
   LABEL(16),
     SCENARIO_CALC(SCENARIO_MAIN, 8, 6),
     JUMP_LABEL(21),
@@ -140,11 +140,11 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
     SCENARIO_CALC(SCENARIO_MAIN, 8, 7),
     JUMP_LABEL(21),
   LABEL(18),   /* LABEL_SET_M07_CLEAR01_END */
-    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH7_FLAG_DAY, /* to label */ 22),
-    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH7_FLAG_DAY, 1),
+    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH6B_FLAG_DAY, /* to label */ 22),
+    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH6B_FLAG_DAY, 1),
     JUMP_LABEL(21),
   LABEL(22),
-    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH7_FLAG_DAY, 0),
+    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH6B_FLAG_DAY, 0),
     SCENARIO_CALC(SCENARIO_MAIN, 8, 8),
     JUMP_LABEL(21),
   LABEL(19),   /* LABEL_SET_M07_CLEAR02_END */
@@ -154,7 +154,7 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
   LABEL(20),   /* M06_START (EoS's name): (9, 0) */
     SCENARIO_CALC(SCENARIO_MAIN, 9, 0),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
-    JUMP_SCRIPT(SKY_CH8_EVENING_EVENT),                         /* EoS EVENT_M08_01_02 (sky_ch8_events.h) */
+    JUMP_SCRIPT(SKY_CH7_EVENING_EVENT),                         /* EoS EVENT_M08_01_02 (sky_ch7_events.h) */
   LABEL(21),
     /* EoS EVENT_HA_YU_KI_DO: dinner with Team Skull (c00a0901 sector 0),
      * none while the Perfect Apples are missing ((8, 1)-(8, 2): sector 1) */
@@ -163,10 +163,10 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F, 17, 0),               /* c00a0501: "Dinner's on!" (gs180) */
     JUMPIF_SCENE_LT(SCENARIO_MAIN, 8, 1, /* to label */ 23),
     JUMPIF_SCENE_GT(SCENARIO_MAIN, 8, 2, /* to label */ 23),
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_MESS_HALL_CH7, 9, 0),      /* c00a0901 (sector 1): no dinner */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_MESS_HALL_CH6B, 9, 0),      /* c00a0901 (sector 1): no dinner */
     JUMP_LABEL(24),
   LABEL(23),
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_MESS_HALL_CH7, 18, 0),     /* c00a0901 (sector 0): dinner */
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_MESS_HALL_CH6B, 18, 0),     /* c00a0901 (sector 0): dinner */
   LABEL(24),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT, 24, 0),   /* c00a0301: good night (gs180) */
     SKY_CH4_MORNING_ROWS,

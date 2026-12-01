@@ -250,7 +250,7 @@ SONG_SRCS := $(wildcard sound/songs/*.s)
 # The EoS jingles (sky_me_*), sound effects (sky_se_*) and the songs added after Red's ids
 # (seq_069: EoS Storm, seq_070: EoS Ocean1, seq_071: EoS Fire Crackling, seq_072: EoS Eating, seq_073: EoS Storm (Inside),
 # seq_074: EoS Earthquake1, seq_075-078: EoS the sentry-duty results, seq_079-081: chapter 5's That Shape, Rain2,
-# Stormy Ocean1, seq_082-083: chapter 6's Earthquake2, Earthquake3, seq_084-086: chapters 10 and 12's Rain1, Ocean3,
+# Stormy Ocean1, seq_082-083: chapter 6's Earthquake2, Earthquake3, seq_084-086: chapters 9 and 10b's Rain1, Ocean3,
 # Static Noise) are sky-only; leaving their (empty) objects out of the other links keeps
 # those builds byte-identical (a new object reorders the linker's long-call stubs).
 ifneq ($(GROUND_STORY_DIR),sky)

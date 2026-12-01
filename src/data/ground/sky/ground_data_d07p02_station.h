@@ -1,8 +1,8 @@
 /*
- * Explorers of Sky demake, chapter 13: the station of chapter 13's scenes
+ * Explorers of Sky demake, chapter 11: the station of chapter 11's scenes
  * (gMapScriptTable points their maps at gs192, the slot of Red's Hill of the
  * Ancients, which the sky build does not use). See
- * documentation/Features/SkyChapter13.md.
+ * documentation/Features/SkyChapter11.md.
  *
  * The scene scripts, actors and sectors are in
  * events/sky/scenes/sky_d07p02_scenes.scene; the build compiles them into

@@ -1,5 +1,5 @@
 /*
- * Explorers of Sky demake: the Manectric fight at Amp Clearing (chapter 12).
+ * Explorers of Sky demake: the Manectric fight at Amp Clearing (chapter 10b).
  *
  * EoS plays the clearing as dungeon 19 (fixed floor 4: Manectric and eight
  * Electrike), entered from the end of m12a0801 (first fight) or m12a0901
@@ -11,7 +11,7 @@
  * Electrike Gengar's (BEHAVIOR_GENGAR). The transition (src/sky_boss_wipe.c)
  * and Boss Battle! play here; the dungeon is won once all nine are down. Red's
  * Sky Tower Summit cutscene flags mark the clearing reached and cleared.
- * documentation/Features/SkyChapter12.md.
+ * documentation/Features/SkyChapter10b.md.
  */
 #include "global.h"
 

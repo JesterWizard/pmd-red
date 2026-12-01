@@ -66,8 +66,8 @@ enum CutsceneKind
 #ifdef SKY_STORY
     CUTSCENE_BEACH_CAVE_PIT, /* Explorers of Sky demake: Zubat & Koffing */
     CUTSCENE_MT_BRISTLE_PEAK, /* Explorers of Sky demake: Drowzee */
-    CUTSCENE_STEAM_CAVE_PEAK, /* Explorers of Sky demake: Groudon (chapter 10) */
-    CUTSCENE_AMP_CLEARING, /* Explorers of Sky demake: Manectric (chapter 12) */
+    CUTSCENE_STEAM_CAVE_PEAK, /* Explorers of Sky demake: Groudon (chapter 9) */
+    CUTSCENE_AMP_CLEARING, /* Explorers of Sky demake: Manectric (chapter 10b) */
 #endif
 
     NUM_CUTSCENES

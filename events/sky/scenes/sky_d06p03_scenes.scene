@@ -1,10 +1,10 @@
 prefix s_gs190_
 debug_file src/data/ground/sky/ground_data_d06p03_station.h
 
-# Explorers of Sky chapter 11 (EoS's M11 scripts) on its station gs190 (SkyChapter11.md),
-# in play order. Draft: translated by tools/event_editor/eos_import.py --chapter11-station;
-# group 0 is a placeholder (the event scripts, src/data/ground/sky/sky_ch11_events.h, select
-# every map). Made by tools/event_editor/ch11/station.py.
+# Explorers of Sky chapter 10 (EoS's M11 scripts) on its station gs190 (SkyChapter10.md),
+# in play order. Draft: translated by tools/event_editor/eos_import.py --chapter10-station;
+# group 0 is a placeholder (the event scripts, src/data/ground/sky/sky_ch10_events.h, select
+# every map). Made by tools/event_editor/ch10/station.py.
 #
 #   group 1  m11a0101  (EoS SCRIPT/G01P07A/m11a0101.ssb)
 #   group 2  m11a0201  (EoS SCRIPT/G01P04A/m11a0201.ssb)
@@ -60,7 +60,7 @@ debug_file src/data/ground/sky/ground_data_d06p03_station.h
 
 script g0_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # placeholder (made by hand)
     DEBUGINFO line=62
-    SELECT_MAP SKY_GUILD_B2F_CH11
+    SELECT_MAP SKY_GUILD_B2F_CH10
     JUMP_SCRIPT COMMON_ENTER
 end
 
@@ -77,7 +77,7 @@ script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     BGM_STOP
     # eos: $PERFORMANCE_PROGRESS_LIST[30] = 1; (unlocks EoS menus: nothing on the GBA)
     SKY_CHAPTER_CARD 10   # EoS chapter card "Dusknoir" (back_SetBanner2(LEVEL_V02P02A, 0, 156, 140, 10,)
-    SELECT_MAP SKY_GUILD_CREW_ROOM_CH11   # the chapter card shows at this map load
+    SELECT_MAP SKY_GUILD_CREW_ROOM_CH10   # the chapter card shows at this map load
     # eos: screen_FadeIn(1, 45); (the chapter card's)
     # eos: Wait(160); (the chapter card's)
     # eos: screen_FadeOut(1, 45); (the chapter card's)
@@ -93,7 +93,7 @@ script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     PORTRAIT place=LEFT_BOTTOM_2 who=LOUDRED emotion=NORMAL
     MSG_NPC who=LOUDRED text=" UP AND AT 'EM!{WAIT_PRESS} IT'S MORNING!"
     TEXTBOX_CLEAR
-    SELECT_MAP SKY_GUILD_CREW_ROOM_CH11
+    SELECT_MAP SKY_GUILD_CREW_ROOM_CH10
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=64 y=108   # EoS camera_SetMyself<performer 0>
     AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
@@ -233,7 +233,7 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=DIGLETT id=SKY_LIVES_DIGLETT   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=BIDOOF id=SKY_LIVES_BIDOOF   # the text names it
-    SELECT_MAP SKY_GUILD_B2F_CH11   # EoS: the scene goes on on the map as it is
+    SELECT_MAP SKY_GUILD_B2F_CH10   # EoS: the scene goes on on the map as it is
     BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
     SCENARIO_CALC SCENARIO_MAIN 12 1   # EoS scenario numbers
     # eos: supervision_LoadStation(LEVEL_G01P04A, 'UM11'): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
@@ -1178,7 +1178,7 @@ script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     SCENARIO_CALC SCENARIO_MAIN 12 2   # EoS scenario numbers
     BGM_STOP
-    SELECT_MAP SKY_GUILD_CREW_ROOM_NIGHT_CH11
+    SELECT_MAP SKY_GUILD_CREW_ROOM_NIGHT_CH10
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=64 y=108   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=30
@@ -1412,7 +1412,7 @@ script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
-    SELECT_MAP SKY_GUILD_B2F_CH11   # EoS: the scene goes on on the map as it is
+    SELECT_MAP SKY_GUILD_B2F_CH10   # EoS: the scene goes on on the map as it is
     SCENARIO_CALC SCENARIO_MAIN 12 3   # EoS scenario numbers
     BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
@@ -1539,7 +1539,7 @@ script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=AZURILL id=SKY_LIVES_AZURILL   # the text names it
     SCENARIO_CALC SCENARIO_MAIN 12 4   # EoS scenario numbers
     BGM_SWITCH SKY_TREASURE_TOWN
-    SELECT_MAP SKY_TREASURE_TOWN_WEST_CH11
+    SELECT_MAP SKY_TREASURE_TOWN_WEST_CH10
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=308 y=136   # EoS camera_SetMyself<performer 0>
     WAIT 1
@@ -2109,7 +2109,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
     BGM_STOP
-    SELECT_MAP SKY_GUILD_B2F_CH11
+    SELECT_MAP SKY_GUILD_B2F_CH10
     # eos: supervision_LoadStation(LEVEL_G01P04A, 'UM11'): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
     # eos: supervision_Station(5); (the map's own NPCs: none in a scene)
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
@@ -2269,7 +2269,7 @@ script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     PORTRAIT place=RIGHT_BOTTOM_FLIP who=CHATOT emotion=NORMAL
     MSG_NPC who=CHATOT text=" Hold on, everyone!"
     TEXTBOX_CLEAR
-    SELECT_MAP SKY_GUILD_MESS_HALL_CH11
+    SELECT_MAP SKY_GUILD_MESS_HALL_CH10
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     WAIT 1
     SKY_CAMERA_SET x=164 y=136   # EoS camera_SetMyself<performer 0>
@@ -2815,7 +2815,7 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 150
     # eos: screen2_FadeOut(1, 60); (the top screen)
     # eos: back2_SetMode(0); (the top screen)
-    SELECT_MAP SKY_GUILD_CREW_ROOM_NIGHT_CH11
+    SELECT_MAP SKY_GUILD_CREW_ROOM_NIGHT_CH10
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=64 y=108   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=60
@@ -2876,7 +2876,7 @@ script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     BGM_SWITCH SKY_GOODNIGHT
-    SELECT_MAP SKY_TIME_FLOW_CH11
+    SELECT_MAP SKY_TIME_FLOW_CH10
     SKY_BACK_SCROLL 768 768   # EoS back_SetBackScrollSpeed(3, 3);
     # eos: supervision_Acting(0); (only the camera's performer)
     SKY_CAMERA_SET x=44 y=68   # EoS camera_SetMyself<performer 0>
@@ -2909,7 +2909,7 @@ script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     BGM_SWITCH SKY_GOODNIGHT
-    SELECT_MAP SKY_GUILD_CREW_ROOM_NIGHT_CH11
+    SELECT_MAP SKY_GUILD_CREW_ROOM_NIGHT_CH10
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=64 y=108   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=30
@@ -2934,7 +2934,7 @@ script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     TEXTBOX_CLEAR
     BGM_FADEOUT 160
     FADE_OUT wait=TRUE frames=60
-    SELECT_MAP SKY_GUILD_B2F_CH11   # EoS LEVEL_S04P01A: a black screen
+    SELECT_MAP SKY_GUILD_B2F_CH10   # EoS LEVEL_S04P01A: a black screen
     SKY_SHOW_MAP FALSE
     WAIT_BGM MUS_SKY_GOODNIGHT
     # eos: message_SetActor(ACTOR_NPC_YUKUSHII);
@@ -2990,7 +2990,7 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=UXIE id=SKY_LIVES_UXIE   # the text names it
     BGM_STOP
-    SELECT_MAP SKY_STEAM_CAVE_PEAK_CH11
+    SELECT_MAP SKY_STEAM_CAVE_PEAK_CH10
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=208 y=128   # EoS camera_SetMyself<performer 0>
     AWAIT_CUE_COND 64 0   # -> GROUDON (waits until it is ready)
@@ -3037,7 +3037,7 @@ script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=UXIE id=SKY_LIVES_UXIE   # the text names it
     BGM_STOP
-    SELECT_MAP SKY_FOGBOUND_LAKE_CH11
+    SELECT_MAP SKY_FOGBOUND_LAKE_CH10
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=40 y=308   # EoS camera_SetMyself<performer 0>
     WAIT 1
@@ -3096,7 +3096,7 @@ script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     BGM_SWITCH SKY_TIME_GEAR_REMIX
-    SELECT_MAP SKY_GROVYLE_CLOSEUP_CH11
+    SELECT_MAP SKY_GROVYLE_CLOSEUP_CH10
     # eos: supervision_Acting(0); (only the camera's performer)
     SKY_CAMERA_SET x=364 y=56   # EoS camera_SetPositionMark(Position<'m0', 60, 16.5>);
     FADE_IN wait=TRUE frames=15
@@ -3129,7 +3129,7 @@ script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 1
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     SET_PLACE_MODE 4
-    SELECT_MAP SKY_TREASURE_TOWN_WEST_CH11
+    SELECT_MAP SKY_TREASURE_TOWN_WEST_CH10
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=220 y=136   # EoS camera_SetMyself<performer 0>
     # eos: back_SetWeather(9); (the background's weather: no GBA counterpart)

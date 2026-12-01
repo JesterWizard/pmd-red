@@ -1,5 +1,5 @@
 /*
- * Explorers of Sky demake: the Groudon fight at Steam Cave Peak (chapter 10).
+ * Explorers of Sky demake: the Groudon fight at Steam Cave Peak (chapter 9).
  *
  * EoS plays the peak as dungeon 16 (fixed floor 3), entered from the end of
  * m10a0905 (first fight) or m10a1001 (again) on the ground map D10P41A:
@@ -11,7 +11,7 @@
  * Red's Skarmory room (FIXED_ROOM_MT_STEEL_SKARMORY) patched with EoS's fixed
  * floor; Groudon takes Skarmory's slot (BEHAVIOR_SKARMORY). Red's Magma Cavern
  * Pit cutscene flags mark the peak reached and cleared.
- * documentation/Features/SkyChapter10.md.
+ * documentation/Features/SkyChapter9.md.
  */
 #include "global.h"
 

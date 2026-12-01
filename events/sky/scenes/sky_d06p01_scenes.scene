@@ -1,8 +1,8 @@
 prefix s_gs188_
 debug_file src/data/ground/sky/ground_data_d06p01_station.h
 
-# Explorers of Sky chapter 9 (EoS's M09 scripts) on its station gs188 (SkyChapter9.md),
-# in play order. Draft: translated by tools/event_editor/eos_import.py --chapter9-station;
+# Explorers of Sky chapter 8 (EoS's M09 scripts) on its station gs188 (SkyChapter8.md),
+# in play order. Draft: translated by tools/event_editor/eos_import.py --chapter8-station;
 # group 0 is a placeholder. Hand-tune it; `TODO eos` marks what was not translated.
 #
 #   group 1  m09a0101  (EoS SCRIPT/D08P11A/m09a0101.ssb)

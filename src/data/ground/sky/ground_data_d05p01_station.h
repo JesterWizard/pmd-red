@@ -1,8 +1,8 @@
 /*
- * Explorers of Sky demake, chapter 7: the station of chapter 7's scenes
+ * Explorers of Sky demake, chapter 6b: the station of chapter 6b's scenes
  * (gMapScriptTable points their maps at gs186, the slot of Red's Silent
  * Chasm entrance, which the sky build does not use). See
- * documentation/Features/SkyChapter7.md.
+ * documentation/Features/SkyChapter6b.md.
  *
  * The scene scripts, actors and sectors are in
  * events/sky/scenes/sky_d05p01_scenes.scene; the build compiles them into

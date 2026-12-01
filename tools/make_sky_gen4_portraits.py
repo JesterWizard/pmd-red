@@ -55,7 +55,7 @@ SKY_RED_SPECIES = {  # folder: national dex
     "arbok": 24, "wynaut": 360, "wobbuffet": 202,
     # chapter 5's actors (documentation/Features/SkyChapter5.md)
     "bellsprout": 69, "mankey": 56, "primeape": 57, "ponyta": 77, "sandslash": 28, "scyther": 123, "slowpoke": 79, "slakoth": 287, "torkoal": 324, "zangoose": 335, "camerupt": 323,
-    # Spinda's Café's patrons (SkyChapter7.md, "Free roam")
+    # Spinda's Café's patrons (SkyChapter6b.md, "Free roam")
     "mr_mime": 122, "octillery": 224, "heracross": 214, "zigzagoon": 263,
 }
 # Species whose faces come from another EoS md entry than the species' first

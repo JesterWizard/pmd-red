@@ -775,46 +775,46 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_SINISTER_WOODS] = { _("Sinister Woods"), _("Sinister Woods")},
 #endif
 #ifdef SKY_STORY
-    /* Chapter 7: Silent Chasm plays the part of Apple Woods. */
+    /* Chapter 6b: Silent Chasm plays the part of Apple Woods. */
     [DUNGEON_SILENT_CHASM] = { _("Apple Woods"), _("Apple Woods")},
 #else
     [DUNGEON_SILENT_CHASM] = { _("Silent Chasm"), _("Silent Chasm")},
 #endif
 #ifdef SKY_STORY
-    [DUNGEON_MT_THUNDER] = { _("Craggy Coast"), _("Craggy Coast")},   /* chapter 8 */
+    [DUNGEON_MT_THUNDER] = { _("Craggy Coast"), _("Craggy Coast")},   /* chapter 7 */
 #else
     [DUNGEON_MT_THUNDER] = { _("Mt. Thunder"), _("Mt. Thunder")},
 #endif
 #ifdef SKY_STORY
-    [DUNGEON_MT_THUNDER_PEAK] = { _("Side Path"), _("Side Path")},   /* chapter 8 */
+    [DUNGEON_MT_THUNDER_PEAK] = { _("Side Path"), _("Side Path")},   /* chapter 7 */
 #else
     [DUNGEON_MT_THUNDER_PEAK] = { _("Mt. Thunder Peak"), _("Mt. Thunder Peak")},
 #endif
 #ifdef SKY_STORY
-    [DUNGEON_GREAT_CANYON] = { _("Mt. Horn"), _("Mt. Horn")},   /* chapter 8 */
+    [DUNGEON_GREAT_CANYON] = { _("Mt. Horn"), _("Mt. Horn")},   /* chapter 7 */
 #else
     [DUNGEON_GREAT_CANYON] = { _("Great Canyon"), _("Great Canyon")},
 #endif
 #ifdef SKY_STORY
-    [DUNGEON_LAPIS_CAVE] = { _("Rock Path"), _("Rock Path")},   /* chapter 8 */
+    [DUNGEON_LAPIS_CAVE] = { _("Rock Path"), _("Rock Path")},   /* chapter 7 */
 #else
     [DUNGEON_LAPIS_CAVE] = { _("Lapis Cave"), _("Lapis Cave")},
 #endif
 #ifdef SKY_STORY
-    [DUNGEON_MT_BLAZE] = { _("Foggy Forest"), _("Foggy Forest")},   /* chapter 9 */
+    [DUNGEON_MT_BLAZE] = { _("Foggy Forest"), _("Foggy Forest")},   /* chapter 8 */
     [DUNGEON_MT_BLAZE_PEAK] = { _("Forest Path"), _("Forest Path")},
 #else
     [DUNGEON_MT_BLAZE] = { _("Mt. Blaze"), _("Mt. Blaze")},
     [DUNGEON_MT_BLAZE_PEAK] = { _("Mt. Blaze Peak"), _("Mt. Blaze Peak")},
 #endif
 #ifdef SKY_STORY
-    [DUNGEON_FROSTY_FOREST] = { _("Steam Cave"), _("Steam Cave")},   /* chapter 10 */
+    [DUNGEON_FROSTY_FOREST] = { _("Steam Cave"), _("Steam Cave")},   /* chapter 9 */
     [DUNGEON_FROSTY_GROTTO] = { _("Upper Steam Cave"), _("Upper Steam Cave")},
-    [DUNGEON_MT_FREEZE] = { _("Amp Plains"), _("Amp Plains")},   /* chapter 12 */
+    [DUNGEON_MT_FREEZE] = { _("Amp Plains"), _("Amp Plains")},   /* chapter 10b */
     [DUNGEON_MT_FREEZE_PEAK] = { _("Far Amp Plains"), _("Far Amp Plains")},
-    [DUNGEON_MAGMA_CAVERN] = { _("Northern Desert"), _("Northern Desert")},   /* chapter 13 */
-    [DUNGEON_MAGMA_CAVERN_PIT] = { _("Steam Cave Peak"), _("Steam Cave Peak")},   /* chapter 10 */
-    [DUNGEON_SKY_TOWER] = { _("Amp Clearing"), _("Amp Clearing")},   /* chapter 12 */
+    [DUNGEON_MAGMA_CAVERN] = { _("Northern Desert"), _("Northern Desert")},   /* chapter 11 */
+    [DUNGEON_MAGMA_CAVERN_PIT] = { _("Steam Cave Peak"), _("Steam Cave Peak")},   /* chapter 9 */
+    [DUNGEON_SKY_TOWER] = { _("Amp Clearing"), _("Amp Clearing")},   /* chapter 10b */
 #else
     [DUNGEON_FROSTY_FOREST] = { _("Frosty Forest"), _("Frosty Forest")},
     [DUNGEON_FROSTY_GROTTO] = { _("Frosty Grotto"), _("Frosty Grotto")},

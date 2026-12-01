@@ -64,7 +64,7 @@ static const ChapterTitle sChapterTitles[CHAPTER_TITLE_COUNT] = {
     {  0, FRIEND_AREA_THUNDER_MEADOW,   _("Chapter 4"),  _("The Gatekeepers") },
     {  0, FRIEND_AREA_RAINBOW_PEAK,     _("Chapter 5"),  _("The First Official Exploration") },
     {  0, FRIEND_AREA_MT_MOONVIEW,      _("Chapter 6"),  _("Team Skull") },
-    /* EoS m08a0601 (our chapter 8: SkyChapter8.md) shows EoS's chapter 7 card
+    /* EoS m08a0601 (chapter 7: SkyChapter7.md) shows EoS's chapter 7 card
      * (SKY_CHAPTER_CARD 7) */
     {  0, FRIEND_AREA_SCORCHED_PLAINS,  _("Chapter 7"),  _("The Guild's Big Expedition") },
 #else
@@ -76,19 +76,19 @@ static const ChapterTitle sChapterTitles[CHAPTER_TITLE_COUNT] = {
     { 11, FRIEND_AREA_SCORCHED_PLAINS,  _("Chapter 7"),  _("On the Run") },                /* Lapis Cave, Mt. Blaze */
 #endif
 #ifdef SKY_STORY
-    /* EoS m09a0101 (our chapter 9: SkyChapter9.md) shows EoS's chapter 8 card
+    /* EoS m09a0101 (chapter 8: SkyChapter8.md) shows EoS's chapter 8 card
      * (SKY_CHAPTER_CARD 8) */
     {  0, FRIEND_AREA_ICE_FLOE_BEACH,   _("Chapter 8"),  _("Groudon's Heart") },
 #else
     { 13, FRIEND_AREA_ICE_FLOE_BEACH,   _("Chapter 8"),  _("The Frozen North") },          /* Frosty Forest, Mt. Freeze */
 #endif
 #ifdef SKY_STORY
-    /* EoS m10a0101 / m11a0101 (our chapters 10 and 11: SkyChapter10.md,
-     * SkyChapter11.md) show EoS's chapter 9 and 10 cards (SKY_CHAPTER_CARD 9,
-     * 10); our chapter 12 goes on with EoS's chapter 10 (no card) */
+    /* EoS m10a0101 / m11a0101 (chapters 9 and 10: SkyChapter9.md,
+     * SkyChapter10.md) show EoS's chapter 9 and 10 cards (SKY_CHAPTER_CARD 9,
+     * 10); chapter 10b goes on with chapter 10 (no card) */
     {  0, FRIEND_AREA_CRATER,           _("Chapter 9"),  _("The Mystery of Fogbound Lake") },
     {  0, FRIEND_AREA_STRATOS_LOOKOUT,  _("Chapter 10"), _("Dusknoir") },
-    /* EoS m13a0101 (our chapter 13: SkyChapter13.md) shows EoS's chapter 11
+    /* EoS m13a0101 (chapter 11: SkyChapter11.md) shows EoS's chapter 11
      * card (SKY_CHAPTER_CARD 11) */
     {  0, FRIEND_AREA_NONE,             _("Chapter 11"), _("Grovyle the Thief") },
 #else

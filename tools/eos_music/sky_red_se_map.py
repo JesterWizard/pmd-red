@@ -139,20 +139,20 @@ SE_MAP = {
     565: (0x2311, "SE_NUM_EVENT_MINIGAME_NG: sentry duty, a wrong answer / out of time / the right answer shown (overlay 14 refers to 0x2311 twice)"),
     # 566: chapter 6 scene SEs (documentation/Features/SkyChapter6.md), the same way.
     566: (0x1A05, "SE_NUM_EVENT_MAIN06 (0x1A05): Skuntank's gas (EoS m06a0203, m06a0501 se_Play(6661))"),
-    # 567..571: chapter 7 scene SEs (documentation/Features/SkyChapter7.md), the same way.
+    # 567..571: chapter 6b scene SEs (documentation/Features/SkyChapter6b.md), the same way.
     567: (0x1A06, "SE_NUM_EVENT_MAIN07_TREE_01_L: the Perfect Apple tree shakes, looped (EoS m07a0701 se_Play(6662))"),
     568: (0x1A07, "SE_NUM_EVENT_MAIN07_TREE_02: the tree, a thud (EoS m07a0701 se_Play(6663))"),
     569: (0x1A08, "SE_NUM_EVENT_MAIN07_SEKAIICHI_L: the Perfect Apples tumble down, looped (EoS m07a0701 se_Play(6664))"),
     570: (0x1A09, "SE_NUM_EVENT_MAIN07_GOUKUU: Wigglytuff's wail (EoS m07a1001 se_Play(6665))"),
     571: (0x1B01, "SE_NUM_EVENT_MAIN10_GUS_L: Team Skull's noxious gas combo, looped (EoS m07a0701 se_Play(6913), se_FadeOut)"),
-    # 572: chapter 8 scene SEs (documentation/Features/SkyChapter8.md), the same way.
+    # 572: chapter 7 scene SEs (documentation/Features/SkyChapter7.md), the same way.
     572: (0x1B0B, "SE_NUM_EVENT_MAIN11_GAYA_01_L: the guild's crowd murmurs, looped (EoS m08a0101 se_Play(6923), se_FadeOut)"),
-    # 573..576: chapter 9 scene SEs (documentation/Features/SkyChapter9.md), the same way.
+    # 573..576: chapter 8 scene SEs (documentation/Features/SkyChapter8.md), the same way.
     573: (0x1A0F, "SE_NUM_EVENT_MAIN09_HIDERIISHI_02: the Groudon statue's stone (EoS m09a0601 se_Play(6671))"),
     574: (0x1A10, "SE_NUM_EVENT_MAIN09_FLASH_01: the statue flashes (EoS m09a0601 se_Play(6672))"),
     575: (0x1A11, "SE_NUM_EVENT_MAIN09_FLASH_02: the statue flashes again (EoS m09a0601 se_Play(6673))"),
     576: (0x1A12, "SE_NUM_EVENT_MAIN09_RINGO_L: Team Skull's apples, repeated until the scene ends (EoS m09a0701 se_Play(6674); the scene stops it)"),
-    # 577..590: chapter 10 scene SEs (documentation/Features/SkyChapter10.md), the same way.
+    # 577..590: chapter 9 scene SEs (documentation/Features/SkyChapter9.md), the same way.
     577: (0x1B02, "SE_NUM_EVENT_MAIN10_ASHIOTO_01: Groudon's footstep (EoS m10a0901, m10a0905) se_Play(6914)"),
     578: (0x1B03, "SE_NUM_EVENT_MAIN10_ASHIOTO_02: Groudon's footstep, nearer (EoS m10a09xx) se_Play(6915)"),
     579: (0x1B04, "SE_NUM_EVENT_MAIN10_TOTSUNYUU_L: the guild members charge in, looped (EoS m10a0904, m10a1208; se_FadeOut) se_Play(6916)"),
@@ -167,14 +167,14 @@ SE_MAP = {
     588: (0x1B15, "SE_NUM_EVENT_MAIN10_HOUKOU_02: a roar from afar (EoS m10a0701) se_Play(6933)"),
     589: (0x1B16, "SE_NUM_EVENT_MAIN10_HOUKOU_03: a roar from afar (EoS m10a0501) se_Play(6934)"),
     590: (0x1B17, "SE_NUM_EVENT_MAIN10_ASHIOTO_03: Groudon's footstep (EoS m10a1001) se_Play(6935)"),
-    # 591: chapter 11 scene SEs (documentation/Features/SkyChapter11.md), the same way.
+    # 591: chapter 10 scene SEs (documentation/Features/SkyChapter10.md), the same way.
     591: (0x1411, "SE_NUM_EVENT_MOTION_CLAP_01_L: the guild applauds, looped (EoS m11a0201 se_Play(5137), se_FadeOut)"),
-    # 592..595: chapter 12 scene SEs (documentation/Features/SkyChapter12.md), the same way.
+    # 592..595: chapter 10b scene SEs (documentation/Features/SkyChapter10b.md), the same way.
     592: (0x1B0D, "SE_NUM_EVENT_MAIN12_EFFECT_01: the Time Gear flashes (EoS m12a0801) se_Play(6925)"),
     593: (0x1B0E, "SE_NUM_EVENT_MAIN12_DENGEKI_01: an electric shock (EoS m12a1001) se_Play(6926)"),
     594: (0x1B0F, "SE_NUM_EVENT_MAIN12_DENGEKI_02: an electric shock (EoS m12a1001) se_Play(6927)"),
     595: (0x1C0C, "SE_NUM_EVENT_MAIN15_BLOCK: a stone block (EoS m12d1215) se_Play(7180)"),
-    # 596: chapter 13 scene SEs (documentation/Features/SkyChapter13.md), the same way.
+    # 596: chapter 11 scene SEs (documentation/Features/SkyChapter11.md), the same way.
     596: (0x1A0D, "SE_NUM_EVENT_MAIN09_GAYA_L: the guild's crowd, looped (EoS m13a0101 se_Play(6669), se_FadeOut)"),
     600: (0x101C, "SE_NUM_EFF_NIGHTMARE: effect animation #1 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     601: (0x0705, "SE_NUM_EFF_DIVE: effect animation #2 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),

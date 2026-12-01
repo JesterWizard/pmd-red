@@ -2452,54 +2452,54 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_GUILD_B1F_CH7] = {
+    [MAP_SKY_GUILD_B1F_CH6B] = {
         /* MAP_SKY_GUILD_B1F's files; a map id of its own so that SELECT_MAP
-         * selects chapter 7's station (gs186) */
+         * selects chapter 6b's station (gs186) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B1F,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_GUILD_B2F_CH7] = {
+    [MAP_SKY_GUILD_B2F_CH6B] = {
         /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
-         * selects chapter 7's station (gs186) */
+         * selects chapter 6b's station (gs186) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_GUILD_CREW_ROOM_CH7] = {
+    [MAP_SKY_GUILD_CREW_ROOM_CH6B] = {
         /* MAP_SKY_GUILD_CREW_ROOM's files; a map id of its own so that SELECT_MAP
-         * selects chapter 7's station (gs186) */
+         * selects chapter 6b's station (gs186) */
         .unk0 = 1,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH7] = {
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH6B] = {
         /* MAP_SKY_GUILD_CREW_ROOM_NIGHT's files; a map id of its own so that SELECT_MAP
-         * selects chapter 7's station (gs186) */
+         * selects chapter 6b's station (gs186) */
         .unk0 = 1,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_NIGHT,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_GUILD_MESS_HALL_CH7] = {
+    [MAP_SKY_GUILD_MESS_HALL_CH6B] = {
         /* MAP_SKY_GUILD_MESS_HALL's files; a map id of its own so that SELECT_MAP
-         * selects chapter 7's station (gs186) */
+         * selects chapter 6b's station (gs186) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_MESS_HALL,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_GUILD_WIGGLYTUFF_NIGHT_CH7] = {
+    [MAP_SKY_GUILD_WIGGLYTUFF_NIGHT_CH6B] = {
         /* MAP_SKY_GUILD_WIGGLYTUFF_NIGHT's files; a map id of its own so that SELECT_MAP
-         * selects chapter 7's station (gs186) */
+         * selects chapter 6b's station (gs186) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_WIGGLYTUFF_NIGHT,
@@ -2515,63 +2515,63 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Hot Spring"),
     },
-    [MAP_SKY_GUILD_B2F_CH8] = {
+    [MAP_SKY_GUILD_B2F_CH7] = {
         /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
-         * selects chapter 8's station (gs187) */
+         * selects chapter 7's station (gs187) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_GUILD_MESS_HALL_CH8] = {
+    [MAP_SKY_GUILD_MESS_HALL_CH7] = {
         /* MAP_SKY_GUILD_MESS_HALL's files; a map id of its own so that SELECT_MAP
-         * selects chapter 8's station (gs187) */
+         * selects chapter 7's station (gs187) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_MESS_HALL,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_GUILD_CREW_ROOM_CH8] = {
+    [MAP_SKY_GUILD_CREW_ROOM_CH7] = {
         /* MAP_SKY_GUILD_CREW_ROOM's files; a map id of its own so that SELECT_MAP
-         * selects chapter 8's station (gs187) */
+         * selects chapter 7's station (gs187) */
         .unk0 = 1,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH8] = {
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH7] = {
         /* MAP_SKY_GUILD_CREW_ROOM_NIGHT's files; a map id of its own so that SELECT_MAP
-         * selects chapter 8's station (gs187) */
+         * selects chapter 7's station (gs187) */
         .unk0 = 1,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_NIGHT,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_WORLD_MAP_CH8] = {
+    [MAP_SKY_WORLD_MAP_CH7] = {
         /* MAP_SKY_WORLD_MAP's files; a map id of its own so that SELECT_MAP
-         * selects chapter 8's station (gs187) */
+         * selects chapter 7's station (gs187) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_WORLD_MAP,
         .unk6 = -1,
         .text = _("Treasure Town"),
     },
-    [MAP_SKY_TIME_GEAR_LAKE_CH8] = {
+    [MAP_SKY_TIME_GEAR_LAKE_CH7] = {
         /* MAP_SKY_TIME_GEAR_LAKE's files; a map id of its own so that SELECT_MAP
-         * selects chapter 8's station (gs187) */
+         * selects chapter 7's station (gs187) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_TIME_GEAR_LAKE,
         .unk6 = -1,
         .text = _("Time Gear"),
     },
-    [MAP_SKY_GROVYLE_CLOSEUP_CH8] = {
+    [MAP_SKY_GROVYLE_CLOSEUP_CH7] = {
         /* MAP_SKY_GROVYLE_CLOSEUP's files; a map id of its own so that SELECT_MAP
-         * selects chapter 8's station (gs187) */
+         * selects chapter 7's station (gs187) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GROVYLE_CLOSEUP,
@@ -2605,18 +2605,18 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Base Camp"),
     },
-    [MAP_SKY_FOGGY_FOREST_END_CH10] = {
+    [MAP_SKY_FOGGY_FOREST_END_CH9] = {
         /* MAP_SKY_FOGGY_FOREST_END's files; a map id of its own so that SELECT_MAP
-         * selects chapter 10's station (gs189) */
+         * selects chapter 9's station (gs189) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_FOGGY_FOREST_END,
         .unk6 = -1,
         .text = _("Foggy Forest"),
     },
-    [MAP_SKY_TIME_FLOW_CH10] = {
+    [MAP_SKY_TIME_FLOW_CH9] = {
         /* MAP_SKY_TIME_FLOW's files; a map id of its own so that SELECT_MAP
-         * selects chapter 10's station (gs189) */
+         * selects chapter 9's station (gs189) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_TIME_FLOW,
@@ -2641,126 +2641,126 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Upper Steam Cave"),
     },
-    [MAP_SKY_GUILD_CREW_ROOM_CH11] = {
+    [MAP_SKY_GUILD_CREW_ROOM_CH10] = {
         /* MAP_SKY_GUILD_CREW_ROOM's files; a map id of its own so that SELECT_MAP
-         * selects chapter 11's station (gs190) */
+         * selects chapter 10's station (gs190) */
         .unk0 = 1,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_GUILD_B2F_CH11] = {
+    [MAP_SKY_GUILD_B2F_CH10] = {
         /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
-         * selects chapter 11's station (gs190) */
+         * selects chapter 10's station (gs190) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH11] = {
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH10] = {
         /* MAP_SKY_GUILD_CREW_ROOM_NIGHT's files; a map id of its own so that SELECT_MAP
-         * selects chapter 11's station (gs190) */
+         * selects chapter 10's station (gs190) */
         .unk0 = 1,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_NIGHT,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_TREASURE_TOWN_WEST_CH11] = {
+    [MAP_SKY_TREASURE_TOWN_WEST_CH10] = {
         /* MAP_SKY_TREASURE_TOWN_WEST's files; a map id of its own so that SELECT_MAP
-         * selects chapter 11's station (gs190) */
+         * selects chapter 10's station (gs190) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_WEST,
         .unk6 = -1,
         .text = _("Treasure Town"),
     },
-    [MAP_SKY_GUILD_MESS_HALL_CH11] = {
+    [MAP_SKY_GUILD_MESS_HALL_CH10] = {
         /* MAP_SKY_GUILD_MESS_HALL's files; a map id of its own so that SELECT_MAP
-         * selects chapter 11's station (gs190) */
+         * selects chapter 10's station (gs190) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_MESS_HALL,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_TIME_FLOW_CH11] = {
+    [MAP_SKY_TIME_FLOW_CH10] = {
         /* MAP_SKY_TIME_FLOW's files; a map id of its own so that SELECT_MAP
-         * selects chapter 11's station (gs190) */
+         * selects chapter 10's station (gs190) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_TIME_FLOW,
         .unk6 = -1,
         .text = _("Time Gear"),
     },
-    [MAP_SKY_STEAM_CAVE_PEAK_CH11] = {
+    [MAP_SKY_STEAM_CAVE_PEAK_CH10] = {
         /* MAP_SKY_STEAM_CAVE_PEAK's files; a map id of its own so that SELECT_MAP
-         * selects chapter 11's station (gs190) */
+         * selects chapter 10's station (gs190) */
         .unk0 = 1,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_STEAM_CAVE_PEAK,
         .unk6 = -1,
         .text = _("Steam Cave Peak"),
     },
-    [MAP_SKY_FOGBOUND_LAKE_CH11] = {
+    [MAP_SKY_FOGBOUND_LAKE_CH10] = {
         /* MAP_SKY_FOGBOUND_LAKE's files; a map id of its own so that SELECT_MAP
-         * selects chapter 11's station (gs190) */
+         * selects chapter 10's station (gs190) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_FOGBOUND_LAKE,
         .unk6 = -1,
         .text = _("Fogbound Lake"),
     },
-    [MAP_SKY_GROVYLE_CLOSEUP_CH11] = {
+    [MAP_SKY_GROVYLE_CLOSEUP_CH10] = {
         /* MAP_SKY_GROVYLE_CLOSEUP's files; a map id of its own so that SELECT_MAP
-         * selects chapter 11's station (gs190) */
+         * selects chapter 10's station (gs190) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GROVYLE_CLOSEUP,
         .unk6 = -1,
         .text = _("Time Gear"),
     },
-    [MAP_SKY_GUILD_B2F_CH12] = {
+    [MAP_SKY_GUILD_B2F_CH10B] = {
         /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
-         * selects chapter 12's station (gs191) */
+         * selects chapter 10b's station (gs191) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_GUILD_B1F_CH12] = {
+    [MAP_SKY_GUILD_B1F_CH10B] = {
         /* MAP_SKY_GUILD_B1F's files; a map id of its own so that SELECT_MAP
-         * selects chapter 12's station (gs191) */
+         * selects chapter 10b's station (gs191) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B1F,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_GUILD_ENTRANCE_DAY_CH12] = {
+    [MAP_SKY_GUILD_ENTRANCE_DAY_CH10B] = {
         /* MAP_SKY_GUILD_ENTRANCE_DAY's files; a map id of its own so that SELECT_MAP
-         * selects chapter 12's station (gs191) */
+         * selects chapter 10b's station (gs191) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_ENTRANCE_DAY,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_TREASURE_TOWN_WEST_CH12] = {
+    [MAP_SKY_TREASURE_TOWN_WEST_CH10B] = {
         /* MAP_SKY_TREASURE_TOWN_WEST's files; a map id of its own so that SELECT_MAP
-         * selects chapter 12's station (gs191) */
+         * selects chapter 10b's station (gs191) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_WEST,
         .unk6 = -1,
         .text = _("Treasure Town"),
     },
-    [MAP_SKY_BEACH_DAY_CH12] = {
+    [MAP_SKY_BEACH_DAY_CH10B] = {
         /* MAP_SKY_BEACH_DAY's files; a map id of its own so that SELECT_MAP
-         * selects chapter 12's station (gs191) */
+         * selects chapter 10b's station (gs191) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_BEACH_DAY,
@@ -2776,54 +2776,54 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Far Amp Plains"),
     },
-    [MAP_SKY_GUILD_B1F_CH13] = {
+    [MAP_SKY_GUILD_B1F_CH11] = {
         /* MAP_SKY_GUILD_B1F's files; a map id of its own so that SELECT_MAP
-         * selects chapter 13's station (gs192) */
+         * selects chapter 11's station (gs192) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B1F,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_TREASURE_TOWN_SQUARE_CH13] = {
+    [MAP_SKY_TREASURE_TOWN_SQUARE_CH11] = {
         /* MAP_SKY_TREASURE_TOWN_SQUARE's files; a map id of its own so that SELECT_MAP
-         * selects chapter 13's station (gs192) */
+         * selects chapter 11's station (gs192) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_SQUARE,
         .unk6 = -1,
         .text = _("Treasure Town"),
     },
-    [MAP_SKY_CROSSROADS_CH13] = {
+    [MAP_SKY_CROSSROADS_CH11] = {
         /* MAP_SKY_CROSSROADS's files; a map id of its own so that SELECT_MAP
-         * selects chapter 13's station (gs192) */
+         * selects chapter 11's station (gs192) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_CROSSROADS,
         .unk6 = -1,
         .text = _("Crossroads"),
     },
-    [MAP_SKY_WORLD_MAP_CH13] = {
+    [MAP_SKY_WORLD_MAP_CH11] = {
         /* MAP_SKY_WORLD_MAP's files; a map id of its own so that SELECT_MAP
-         * selects chapter 13's station (gs192) */
+         * selects chapter 11's station (gs192) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_WORLD_MAP,
         .unk6 = -1,
         .text = _("Treasure Town"),
     },
-    [MAP_SKY_GUILD_B2F_CH13] = {
+    [MAP_SKY_GUILD_B2F_CH11] = {
         /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
-         * selects chapter 13's station (gs192) */
+         * selects chapter 11's station (gs192) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
-    [MAP_SKY_WORLD_MAP_CH10] = {
+    [MAP_SKY_WORLD_MAP_CH9] = {
         /* MAP_SKY_WORLD_MAP's files; a map id of its own so that SELECT_MAP
-         * selects chapter 10's station (gs189): m10a1213's world map */
+         * selects chapter 9's station (gs189): m10a1213's world map */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_WORLD_MAP,
