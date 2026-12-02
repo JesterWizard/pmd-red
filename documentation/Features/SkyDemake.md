@@ -103,8 +103,15 @@ opening (Shaymin flying over the land, then thirteen more scenes to the end of
 EoS title (EoS's English logo, blinking "Press START", fading in from white
 as the song ends). The top
 menu has EoS's options and background and plays the EoS top-menu theme; the quiz uses EoS's intro wording and "Welcome to the World
-of Pokémon". The starter list adds Turtwig, Chimchar, Piplup, Munchlax and
-Riolu (with Vulpix, Meowth, Phanpy). Then:
+of Pokémon". The hero and partner choices are Explorers of Sky's own (overlay 13's
+lists, read from the EoS ROM): heroes Bulbasaur, Charmander, Squirtle,
+Pikachu, Chikorita, Cyndaquil, Totodile, Treecko, Torchic, Mudkip, Turtwig,
+Chimchar, Piplup, Eevee, Shinx, Riolu, Phanpy, Vulpix and Skitty; partners
+the same plus Meowth and Munchlax (still none of the hero's types). Red's
+Psyduck, Machop and Cubone are not offered (EoS has no full portrait set for
+them: Psyduck's "Determined" face is a smile), and the quiz's natures give
+EoS's species (`gStarters` in `src/data/personality_test1.h`; Red's quiz has
+no Quiet, Rash or Bold, but every EoS hero is still reachable). Then:
 
 | # | EoS script | Map (converted EoS level) | Scene |
 |---|---|---|---|
