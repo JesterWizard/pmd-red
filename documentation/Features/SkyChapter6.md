@@ -69,7 +69,12 @@ the next (7, 2) morning plays EVENT_M06_04.
   source: `SKY_GAS x y` / `SKY_GAS_MOVE dx dy` (special 0x83 / 0x84; the
   translator emits them). OBJ tiles 0x390-0x394, palette 14; the pieces and
   the saved palette are the confetti's (src/sky_confetti.c: never on the
-  same map).
+  same map). The puffs go in front of the actors (`AddSpriteOnTop`,
+  `src/sprite.c`; with `AddSprite`'s bucket 0, after the ground loop's
+  `sub_8005180`, Skuntank and the crowd covered the cloud) at the actors'
+  OBJ priority 2, under the text box. EoS's own picture (effect 639, a
+  type-4 effect file, effect.bin 260, ten purple shades) is still not
+  decoded.
 - **Card**: `tools/make_sky_chapter_cards.py` (chapter 6 over D05P31A, the
   view EoS's back_SetBanner2 centres on (276, 128)).
 - **Flashback**: m01d0712's `screen_FlushOut(.., 0, 0, 0)` frames a memory;
