@@ -830,6 +830,16 @@ void sub_80A7040(struct UnkGroundSpriteStruct *ptr, s32 a1_, s32 a2_, s32 a3)
         }
     }
     else {
+#ifdef SKY_STORY
+        /* EoS's SetEffect replaces the actor's running effect. Red only
+         * started the new one once the old had ended, so a looping effect
+         * (the laugh) dropped it and played on for good: Dusknoir's laugh
+         * in m11a0501 ("NONE" and "!" on one frame), Diglett's in m13a0101. */
+        if (ptr->unk5C != -1) {
+            sub_800DC14(ptr->unk5C);
+            ptr->unk5C = -1;
+        }
+#endif
         ptr->unk58 = a1;
         ptr->unk5A = a2;
         ptr->unk60 = a3;
