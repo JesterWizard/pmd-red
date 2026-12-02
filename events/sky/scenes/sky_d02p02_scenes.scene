@@ -6138,11 +6138,16 @@ actors g13_s13_lives
     actor kind=SKY_LIVES_DUGTRIO facing=WEST x=22 y=16.5 script=ch3_stand   # EoS NPC_DAGUTORIO (um05 sector 7)
 end
 
+script g13_still   # A at the greenery's blocking boxes: nothing (EoS's NULL objects are not talked to; DEC-169)
+    DEBUGINFO
+    JUMP_SCRIPT END_TALK
+end
+
 objects g13_s1_objs
     object kind=15 w=3 h=1 x=52.5 y=20.5 script2=g13_sign_enter12   # EoS H01P99A enter12
     object kind=SKY_OBJ_SHARPEDO_BOULDER w=2 h=1 x=35 y=19 script=g8_obj   # EoS enter.sse layer 10 (h01p99d1_111): the cave's mouth covered until EoS's chapter 21
-    object kind=15 w=1 h=4 x=37.5 y=21 script=g8_obj   # EoS layer 10 NULL (its 1x4 box from (37.25, 19)): the greenery's side blocks the way
-    object kind=15 w=1 h=2 x=38.5 y=21 script=g8_obj   # EoS layer 10 NULL (1x2 from (38.25, 20))
+    object kind=15 w=1 h=4 x=37.5 y=21 script=g8_obj script2=g13_still   # EoS layer 10 NULL (its 1x4 box from (37.25, 19)): the greenery's side blocks the way
+    object kind=15 w=1 h=2 x=38.5 y=21 script=g8_obj script2=g13_still   # EoS layer 10 NULL (1x2 from (38.25, 20))
 end
 
 ```c

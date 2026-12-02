@@ -1064,6 +1064,48 @@ def beachcave(run):
     yield from d.idle(30)
 
 
+def bluffbush(run):
+    """Sharpedo Bluff's greenery over the cave's mouth (EoS H01P99A layer 10) at any
+    scenario (DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT): from the crossroads through
+    town to the bluff, up into the greenery from below, then A at it. Posts
+    "bush_free" (the map), "bush_walk" (the hero's tile after walking up into it),
+    "bush_a" (the box A brought up, '' for none; and whether free roam went on)."""
+    d = D(run)
+    game = run.game
+    in_town = lambda name: lambda f: (game.map_name(f) or "").startswith(name)  # noqa: E731
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_walk(d, "LEFT", 600, in_town("MAP_SKY_TREASURE_TOWN_SQUARE"))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_through(d, -2, None)
+    yield from ch3_through(d, -2, None)
+    d.post("bush_free", game.map_name(d.f))
+    yield from ch3_goto(d, 35.5, None)
+    yield from ch3_walk(d, "UP", 120, lambda f: False)
+    d.post("bush_walk", game.hero_tile(d.f))
+    yield from d.press("A", 4, 60)
+    text = ""
+    for _ in range(20):
+        text = game.textbox_text(d.f)
+        if text.strip():
+            break
+        yield from d.idle(6)
+    yield from d.idle(60)
+    # its blocking box on the right (EoS's NULL object): A there too
+    yield from d.hold("RIGHT", 40)
+    yield from d.press("A", 4, 60)
+    for _ in range(20):
+        if game.textbox_text(d.f).strip():
+            text += " | " + game.textbox_text(d.f)
+            break
+        yield from d.idle(6)
+    yield from d.idle(60)
+    d.post("bush_a", (text, game.ground_free(d.f)))
+    yield from d.idle(30)
+
+
 def ch10dusk(run):
     """(12, 4)'s end (DEBUG_BOOT_EVENT=SKY_CH10_DAY_END_EVENT DEBUG_BOOT_SCENARIO=12,4):
     EVENT_M11_06_07 (dinner with Dusknoir, the night, the dream: (13, 0)), then

@@ -73,3 +73,16 @@ def beach_cave(t):
     expect(t.run.data.get("beach_cave_entered"), "Yes did not enter a dungeon")
     t.snap(f, "dungeon")
     return f"{where}: {ask[-50:]!r}; in the dungeon"
+
+
+@check("bluffbush", "Sharpedo Bluff's greenery over the cave's mouth (EoS H01P99A layer 10, there until EoS's "
+                    "chapter 21) is solid and A at it does nothing (DEC-169)")
+def bluff_bush(t):
+    f = yield from t.wait_event("bush_a")
+    t.snap(f, "bush")
+    where, at = t.run.data.get("bush_free"), t.run.data.get("bush_walk")
+    text, free = t.run.data.get("bush_a")
+    expect(where == "MAP_SKY_SHARPEDO_BLUFF", f"town west's left exit went to {where}")
+    expect(at and at[1] >= 20, f"the hero walked into the greenery, to {at}")
+    expect(not text.strip() and free, f"A at the greenery: {text!r} (free roam: {free})")
+    return f"stopped at {at}; A: nothing"

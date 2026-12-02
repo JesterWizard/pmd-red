@@ -145,7 +145,8 @@ static const struct GroundObjectTypeData sSkyGroundObjectTypes[] = {
     [SKY_OBJ_CAMP_SPARKLE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
     [SKY_OBJ_RUNE_STONE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
     [SKY_OBJ_RUNE_STONE_STILL - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_SHARPEDO_BOULDER - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    /* type 9 (flags 1 | 4): the team cannot walk through it, and A finds nothing (no 0x80 / 0x100); EoS H01P99A: DEC-169 */
+    [SKY_OBJ_SHARPEDO_BOULDER - SKY_OBJ_TOTEM_POLE_1] = { 9, 0, 0 },
     [SKY_OBJ_LAKE_LIGHT_1 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
     [SKY_OBJ_LAKE_LIGHT_2 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
     [SKY_OBJ_LAKE_LIGHT_3 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
