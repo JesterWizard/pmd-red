@@ -201,6 +201,16 @@ void CreateYesNoDialogueBoxAndPortrait_DefaultNo(const u8 *text, MonPortraitMsg 
  * DS; text 4 px below and 6 px right of the frame's inner edge, 13 px between
  * lines. New pages clear instead of scrolling like Red. */
 static EWRAM_INIT bool8 sSkyTextbox = FALSE;
+/* A question whose text starts with {SKY_ONE_ROW_BOX} (charmap 87 5E): a box
+ * one text row high at the screen's bottom, its menu just above it, so a long
+ * menu (the crossroads' destinations) has the room the box would take. */
+#define SKY_ONE_ROW_BOX_0 0x87
+#define SKY_ONE_ROW_BOX_1 0x5E
+#define SKY_ONE_ROW_BOX_Y 15     /* the box's window row: its rows 15-18 */
+static EWRAM_INIT bool8 sSkyOneRowBox = FALSE;
+/* the entries its menu shows (rows 1-12, above the box's top frame row 14);
+ * a longer menu scrolls with its cursor (SkyMenuSetScroll) */
+#define SKY_ONE_ROW_MENU_SHOWN 8
 #define TEXTBOX_TEXT_X (sSkyTextbox ? 5 : 4)
 #define TEXTBOX_TEXT_Y (sSkyTextbox ? 11 : 4)
 #define TEXTBOX_LINE_HEIGHT (sSkyTextbox ? 13 : 11)
@@ -316,6 +326,13 @@ void CreateMenuDialogueBoxAndPortrait(const u8 *text, void *a1, u32 r9, const Me
 {
     bool8 portraitOn = FALSE;
 
+#ifdef SKY_STORY
+    sSkyOneRowBox = FALSE;
+    if (menuItems != NULL && text != NULL && text[0] == SKY_ONE_ROW_BOX_0 && text[1] == SKY_ONE_ROW_BOX_1) {
+        sSkyOneRowBox = TRUE;
+        text += 2;
+    }
+#endif
     FormatString(text, sDialogueTextBuffer, sDialogueTextBuffer + DIALOGUE_TEXT_BUFFER_SIZE - 1, flags);
     sCurrStr = sDialogueTextBuffer;
     sTextPrintStruct.unk24 = a1;
@@ -336,6 +353,15 @@ void CreateMenuDialogueBoxAndPortrait(const u8 *text, void *a1, u32 r9, const Me
         sDialogueBoxWinTemplates.id[0].pos.y = 12;
         sDialogueBoxWinTemplates.id[0].height = 7;
         sDialogueBoxWinTemplates.id[0].totalHeight = 8;
+        if (sSkyOneRowBox) {
+            /* the frames' rows, one text row (11-23 px) between them */
+            sDialogueBoxWinTemplates.id[0].pos.y = SKY_ONE_ROW_BOX_Y;
+            sDialogueBoxWinTemplates.id[0].height = 4;
+            sDialogueBoxWinTemplates.id[0].totalHeight = 5;
+        }
+    }
+    else {
+        sSkyOneRowBox = FALSE;
     }
 #endif
 
@@ -741,8 +767,14 @@ static void GetDialogueMenuSize(const MenuItem *menuItem, s32 *width, s32 *heigh
     s32 r5 = 0;
     s32 r7 = 0;
     s32 i;
+    s32 maxItems = 10;
 
-    for (i = 0; i < 10; menuItem++, i++) {
+#ifdef SKY_STORY
+    /* a scrolling menu: all its entries' widths, the shown ones' height */
+    if (sSkyOneRowBox)
+        maxItems = 64;
+#endif
+    for (i = 0; i < maxItems; menuItem++, i++) {
         s32 val;
         const u8 *linePtr;
 
@@ -770,6 +802,10 @@ static void GetDialogueMenuSize(const MenuItem *menuItem, s32 *width, s32 *heigh
         }
     }
 
+#ifdef SKY_STORY
+    if (sSkyOneRowBox && r5 > SKY_ONE_ROW_MENU_SHOWN * 12)
+        r5 = SKY_ONE_ROW_MENU_SHOWN * 12;
+#endif
     *height = r5 / 8;
     if (r5 % 8)
         (*height)++;
@@ -793,6 +829,8 @@ static void sub_8014A88(void)
         /* its bottom frame row sits above the dialogue box's top frame row
          * (row 11), not on it */
         sDialogueBoxWinTemplates.id[2].pos.y = 10 - r2;
+        if (sSkyOneRowBox)
+            sDialogueBoxWinTemplates.id[2].pos.y = SKY_ONE_ROW_BOX_Y - 2 - r2;
         if (sDialogueBoxWinTemplates.id[2].pos.y < 1)
             sDialogueBoxWinTemplates.id[2].pos.y = 1;
     }
@@ -805,6 +843,10 @@ static void sub_8014A88(void)
     ResetUnusedInputStruct();
     ShowWindows(&sDialogueBoxWinTemplates, TRUE, FALSE);
     sub_8012D60(&gUnknown_202EBC0, sDialogueMenuItems, gUnknown_80D48A0, gUnknown_202EC18, gUnknown_202EC1C, 2);
+#ifdef SKY_STORY
+    if (sSkyOneRowBox)
+        SkyMenuSetScroll(&gUnknown_202EBC0, SKY_ONE_ROW_MENU_SHOWN);
+#endif
     if (sNeverWrittenToUnknownStructPtr != NULL) {
         sub_80073B8(3);
         PrintStringOnWindow(4, 2, sNeverWrittenToUnknownStructPtr->unk18, 3, 0);

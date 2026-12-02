@@ -190,12 +190,12 @@ static const struct ScriptCommand s_script_SKY_BOARDS_DEBUG[] = {
     SPECIAL_TEXT(SPECIAL_TEXT_JOB_BOARD, 0, 0),
     SPECIAL_TEXT(SPECIAL_TEXT_OUTLAW_BOARD, 0, 0),
     /* the crossroads' list (gs181 g5_cross_exploration from (6, 2)): the marks of the jobs just taken */
-    ASK2(FALSE, /*default*/ -1, /* speaker */ -1, _("{CENTER_ALIGN}Where would you like to go?")),
-    CHOICE(/* label */ 0, _("{ICON_STORY_DUNGEON}Waterfall Cave")),
-    CHOICE(/* label */ 0, _("{JOB_MARK_MT_STEEL}Mt. Bristle")),
-    CHOICE(/* label */ 0, _("{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff")),
+    ASK2(FALSE, /*default*/ -1, /* speaker */ -1, _("{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?")),
     CHOICE(/* label */ 0, _("{JOB_MARK_TINY_WOODS}Beach Cave")),
-    CHOICE(/* label */ 0, _("Cancel")),
+    CHOICE(/* label */ 0, _("{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff")),
+    CHOICE(/* label */ 0, _("{JOB_MARK_MT_STEEL}Mt. Bristle")),
+    CHOICE(/* label */ 0, _("*{ICON_STORY_DUNGEON}Waterfall Cave")),
+    CHOICE(/* label */ 0, _("{ICON_BLANK_MARK}Cancel")),
     JUMP_LABEL(0),
 };
 

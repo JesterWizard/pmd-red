@@ -21,6 +21,15 @@
 
 const u32 gDefaultMenuTextColors[3] = { COLOR_WHITE_2, COLOR_RED, COLOR_RED };
 
+#ifdef SKY_STORY
+/* A menu showing only sSkyScrollShown of its entries, from sSkyScrollTop, and
+ * scrolling with the cursor (SkyMenuSetScroll: the crossroads' destinations
+ * above the one-row box). menuIndex stays the entry's own index. */
+static EWRAM_INIT MenuStruct *sSkyScrollMenu = NULL;
+static EWRAM_INIT s32 sSkyScrollShown = 0;
+static EWRAM_INIT s32 sSkyScrollTop = 0;
+#endif
+
 const WindowHeader UnkData_80D47C4 = {0x01, 0x00, 0x10, 0x00};
 
 const WindowTemplate gUnknown_80D47C8[MAX_WINDOWS] = {
@@ -60,6 +69,43 @@ static bool8 sub_8013DD0(unkStructFor8013AA0 *);
 static void MenuScrollLeft(MenuInputStruct *menuInput);
 static void MenuScrollRight(MenuInputStruct *menuInput);
 static s32 GetCurrMenuIndex(MenuInputStruct *menuInput);
+#ifdef SKY_STORY
+static void SetEntryHeight(MenuInputStruct *menuInput, s32 height);
+
+static s32 SkyMenuTop(const MenuInputStruct *menuInput)
+{
+    if (sSkyScrollMenu != NULL && &sSkyScrollMenu->input == menuInput)
+        return sSkyScrollTop;
+    return 0;
+}
+
+/* TRUE if the shown entries moved to keep the cursor's entry among them */
+static bool8 SkyMenuScrollToCursor(MenuStruct *menu)
+{
+    s32 top = sSkyScrollTop;
+
+    if (menu != sSkyScrollMenu)
+        return FALSE;
+    if (menu->input.menuIndex < sSkyScrollTop)
+        sSkyScrollTop = menu->input.menuIndex;
+    else if (menu->input.menuIndex >= sSkyScrollTop + sSkyScrollShown)
+        sSkyScrollTop = menu->input.menuIndex - sSkyScrollShown + 1;
+    return sSkyScrollTop != top;
+}
+
+void SkyMenuSetScroll(MenuStruct *menu, s32 shown)
+{
+    sSkyScrollMenu = NULL;
+    if (shown < 1 || menu->input.currPageEntries <= shown)
+        return;
+    sSkyScrollMenu = menu;
+    sSkyScrollShown = shown;
+    sSkyScrollTop = 0;
+    SkyMenuScrollToCursor(menu);
+    SetEntryHeight(&menu->input, DEFAULT_MENU_ENTRY_HEIGHT);
+    menu->unk4D = TRUE;
+}
+#endif
 
 void sub_8012A18(s32 unused)
 {
@@ -266,6 +312,10 @@ void sub_8012D60(MenuStruct *menu, const MenuItem *menuItems, const u32 *colorAr
     menuIndex = -1;
     iVar1 = 0;
     menu->index = index;
+#ifdef SKY_STORY
+    if (sSkyScrollMenu == menu)
+        sSkyScrollMenu = NULL;
+#endif
     menu->menuItems = menuItems;
     menu->menuTextColorArray = colorArray;
 
@@ -405,8 +455,19 @@ void sub_8012EBC(MenuStruct *menu)
                     color = colorArray[0]; // Use the default white
 
                 sprintfStatic(buffer,_("{COLOR}%c%s"), color, textPtr);
-                y = GetMenuEntryYCoord(&menu->input, counter);
-                PrintFormattedStringOnWindow(8, y, buffer, menu->index, 0);
+#ifdef SKY_STORY
+                if (menu == sSkyScrollMenu) {
+                    if (counter >= sSkyScrollTop && counter < sSkyScrollTop + sSkyScrollShown) {
+                        y = GetMenuEntryYCoord(&menu->input, counter - sSkyScrollTop);
+                        PrintFormattedStringOnWindow(8, y, buffer, menu->index, 0);
+                    }
+                }
+                else
+#endif
+                {
+                    y = GetMenuEntryYCoord(&menu->input, counter);
+                    PrintFormattedStringOnWindow(8, y, buffer, menu->index, 0);
+                }
                 menuItemsPtr++;
                 counter++;
             } while (menuItemsPtr->text != NULL);
@@ -438,11 +499,19 @@ bool8 sub_8012FD8(MenuStruct *menu)
                 MoveMenuCursorDown(&menu->input);
                 if (prevMenuIndex != menu->input.menuIndex)
                     PlayMenuSoundEffect(MENU_SFX_NAVIGATE);
+#ifdef SKY_STORY
+                if (SkyMenuScrollToCursor(menu))
+                    menu->unk4D = TRUE;
+#endif
                 break;
             case INPUT_DPAD_UP:
                 MoveMenuCursorUp(&menu->input);
                 if (prevMenuIndex != menu->input.menuIndex)
                     PlayMenuSoundEffect(MENU_SFX_NAVIGATE);
+#ifdef SKY_STORY
+                if (SkyMenuScrollToCursor(menu))
+                    menu->unk4D = TRUE;
+#endif
                 break;
             case INPUT_A_BUTTON:
                 index = GetCurrMenuIndex(&menu->input);
@@ -693,7 +762,11 @@ void UpdateMenuCursorSpriteCoords(MenuInputStruct *menuInput)
 {
     Window *window = &gWindows[menuInput->windowId];
     menuInput->cursorArrowPos.x = window->x * 8 + menuInput->unk4;
+#ifdef SKY_STORY
+    menuInput->cursorArrowPos.y = window->y * 8 + GetMenuEntryYCoord(menuInput, menuInput->menuIndex - SkyMenuTop(menuInput));
+#else
     menuInput->cursorArrowPos.y = window->y * 8 + GetMenuEntryYCoord(menuInput, menuInput->menuIndex);
+#endif
 }
 
 void MoveMenuCursorDown(MenuInputStruct *menuInput)

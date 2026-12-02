@@ -241,8 +241,20 @@ next dungeon, the one not open to jobs yet (`DUNGEON_REQUEST_LIST`); the
 names line up. The demake's "Where would you like to go?" lists use
 `{ICON_STORY_DUNGEON}`: Mt. Bristle at (4, 5)-(4, 6), Waterfall Cave from
 (6, 2). The other dungeons get `{JOB_MARK_<dungeon>}`, Red's envelope when
-the Job List has a job there and a blank otherwise
+the Job List has a job there and a blank otherwise, and the places without
+jobs (Waterfall Cave once cleared, the Hot Spring, Cancel) `{ICON_BLANK_MARK}`,
+a blank of the same width, so every name starts in the same column
 ([`src/custom_graphics.c`](../../src/custom_graphics.c), `GetSkyIconChar`).
+
+The list is in the order the places opened (Beach Cave first, the newest
+last, then Cancel); the story's next dungeon is marked `*` in its `CHOICE`
+(Red's menus' default item), so the cursor starts on it. The question is
+`{SKY_ONE_ROW_BOX}` (a box one text row high at the bottom of the screen,
+[`src/string_format.c`](../../src/string_format.c)), which leaves the menu
+above it 12 tile rows (8 places) instead of 9. A longer list shows 8 places
+at a time and scrolls with the cursor (`SkyMenuSetScroll`,
+[`src/menu_input.c`](../../src/menu_input.c)); it opens scrolled to its
+cursor (the story dungeon, near the end). There is no scroll arrow yet.
 
 ## Where the team stands after a scene
 

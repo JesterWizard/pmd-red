@@ -102,7 +102,7 @@ sector, which its story never reaches).
   end now saves (EoS's save 12) and goes on with `SKY_CH12_MORNING_EVENT`;
   Continue after it (bit 8 at (15, 3)) or after m15b1001's (bit 8 at (16, x))
   goes on from EVENT_DIVIDE_SECOND. The crossroads' list has Crystal Cave
-  first from (15, 4), Crystal Crossing from (16, 2). The demo ends at (17, 0)
+  (its cursor) from (15, 4), Crystal Crossing from (16, 2). The demo ends at (17, 0)
   (`SKY_DEMO_END_EVENT`); a save from the old demo end at (15, 3) goes on with
   chapter 12's card.
 

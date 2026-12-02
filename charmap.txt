@@ -488,6 +488,8 @@ SKY_ICON_LIST = 87 59 @ sky build: EoS's buttons under its lists (list, close, p
 SKY_ICON_CLOSE = 87 5A
 SKY_ICON_LEFT = 87 5B
 SKY_ICON_RIGHT = 87 5C
+SKY_ONE_ROW_BOX = 87 5E @ sky build: at a question's start, a box one text row high (src/string_format.c)
+ICON_BLANK_MARK = 87 5D @ sky build: a blank of the marks' width (the crossroads' names line up)
 @ 87 5F ?????
 SELECT_BUTTON = 87 72 87 73
 L_BUTTON = 87 74

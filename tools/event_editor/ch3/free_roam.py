@@ -764,10 +764,10 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     # event plays EoS's EVENT_M05_03 / _05 and enters it (sky_ch5_events.h).
     JUMPIF_SCENE_LT SCENARIO_MAIN 6 2 5
     ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=6 text="{ICON_STORY_DUNGEON}Waterfall Cave"
-    CHOICE label=1 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=3 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
     CHOICE label=4 text="{JOB_MARK_TINY_WOODS}Beach Cave"
+    CHOICE label=3 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=1 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
+    CHOICE label=6 text="{ICON_STORY_DUNGEON}Waterfall Cave"
     CHOICE label=2 text="Cancel"
     JUMP_LABEL 2
   LABEL 6
@@ -777,16 +777,16 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     # (4, 5) / (4, 6): Mt. Bristle is the story's next dungeon (EoS's "!" mark)
     JUMPIF_SCENE_LT SCENARIO_MAIN 4 7 7
     ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=1 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=3 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
     CHOICE label=4 text="{JOB_MARK_TINY_WOODS}Beach Cave"
+    CHOICE label=3 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=1 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
     CHOICE label=2 text="Cancel"
     JUMP_LABEL 2
   LABEL 7
     ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=1 text="{ICON_STORY_DUNGEON}Mt. Bristle"
-    CHOICE label=3 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
     CHOICE label=4 text="{JOB_MARK_TINY_WOODS}Beach Cave"
+    CHOICE label=3 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=1 text="{ICON_STORY_DUNGEON}Mt. Bristle"
     CHOICE label=2 text="Cancel"
     JUMP_LABEL 2
   LABEL 1

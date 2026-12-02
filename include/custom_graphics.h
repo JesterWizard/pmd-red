@@ -42,6 +42,8 @@
 #define SKY_ICON_CLOSE_CHR 0x875A
 #define SKY_ICON_LEFT_CHR 0x875B
 #define SKY_ICON_RIGHT_CHR 0x875C
+/* a blank of the marks' width (charmap ICON_BLANK_MARK): the crossroads' other names */
+#define SKY_MARK_BLANK_CHR 0x875D
 const unkChar *GetSkyIconChar(s32 chr);
 #endif
 

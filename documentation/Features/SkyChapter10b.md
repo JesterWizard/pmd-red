@@ -94,7 +94,7 @@ plays them).
   in Red's `EVENT_M01E10A_L003` .. `_L008`. Chapter 10's day end at (12, 4)
   now goes on with the morning (13, 0); leaving the crew room runs
   `SKY_CH10_ADDRESS_EVENT`, which plays EVENT_M12_01 at (13, 0) and m12a0302
-  at (13, 2)-(13, 4). The crossroads' list has "Amp Plains" first from (13, 1)
+  at (13, 2)-(13, 4). The crossroads' list has "Amp Plains" (its cursor) from (13, 1)
   (`SKY_AMP_PLAINS_ENTER_EVENT`). EVENT_DIVIDE_SECOND at (13, x): after
   m12a1001's save (`SKY_CH10B_FLAG_SAVED`, EoS's bit 8) Continue plays
   `SKY_CH10B_AFTER_SAVE_EVENT` (Treasure Town, the beach), any other (13, x)

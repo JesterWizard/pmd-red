@@ -209,46 +209,46 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     JUMPIF_SCENE_GT SCENARIO_MAIN 13 0 13
     JUMPIF_SCENE_GT SCENARIO_MAIN 8 0 8
     JUMPIF_SCENE_GT SCENARIO_MAIN 6 6 9
-    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=6 text="{ICON_STORY_DUNGEON}Waterfall Cave"
-    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
-    CHOICE label=3 text="Cancel"
+    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
+    CHOICE label=6 text="*{ICON_STORY_DUNGEON}Waterfall Cave"
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 6
     TEXTBOX_CLEAR
     EXECUTE_FUNCTION SKY_WATERFALL_CAVE_ENTER_EVENT   # as the story's triggers: the event changes the map under this script
     HALT
   LABEL 9
-    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=6 text="Waterfall Cave"
-    CHOICE label=12 text="Hot Spring"
-    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
-    CHOICE label=3 text="Cancel"
+    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
+    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 8
     JUMPIF_SCENE_GT SCENARIO_MAIN 8 2 10
-    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=11 text="{ICON_STORY_DUNGEON}Apple Woods"
-    CHOICE label=6 text="Waterfall Cave"
-    CHOICE label=12 text="Hot Spring"
-    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
-    CHOICE label=3 text="Cancel"
+    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
+    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
+    CHOICE label=11 text="*{ICON_STORY_DUNGEON}Apple Woods"
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 10
-    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=11 text="Apple Woods"
-    CHOICE label=6 text="Waterfall Cave"
-    CHOICE label=12 text="Hot Spring"
-    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
-    CHOICE label=3 text="Cancel"
+    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
+    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
+    CHOICE label=11 text="{ICON_BLANK_MARK}Apple Woods"
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 12
     TEXTBOX_CLEAR
@@ -259,96 +259,96 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     EXECUTE_FUNCTION SKY_APPLE_WOODS_ENTER_EVENT   # as the story's triggers: the event changes the map under this script
     HALT
   LABEL 13
-    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=14 text="{ICON_STORY_DUNGEON}Amp Plains"
-    CHOICE label=11 text="Apple Woods"
-    CHOICE label=6 text="Waterfall Cave"
-    CHOICE label=12 text="Hot Spring"
-    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
-    CHOICE label=3 text="Cancel"
+    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
+    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
+    CHOICE label=11 text="{ICON_BLANK_MARK}Apple Woods"
+    CHOICE label=14 text="*{ICON_STORY_DUNGEON}Amp Plains"
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 14
     TEXTBOX_CLEAR
     EXECUTE_FUNCTION SKY_AMP_PLAINS_ENTER_EVENT   # as the story's triggers: the event changes the map under this script
     HALT
   LABEL 15
-    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=17 text="{ICON_STORY_DUNGEON}Northern Desert"
-    CHOICE label=14 text="Amp Plains"
-    CHOICE label=11 text="Apple Woods"
-    CHOICE label=6 text="Waterfall Cave"
-    CHOICE label=12 text="Hot Spring"
-    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
-    CHOICE label=3 text="Cancel"
+    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
+    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
+    CHOICE label=11 text="{ICON_BLANK_MARK}Apple Woods"
+    CHOICE label=14 text="{ICON_BLANK_MARK}Amp Plains"
+    CHOICE label=17 text="*{ICON_STORY_DUNGEON}Northern Desert"
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 16
-    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=14 text="Amp Plains"
-    CHOICE label=11 text="Apple Woods"
-    CHOICE label=6 text="Waterfall Cave"
-    CHOICE label=12 text="Hot Spring"
-    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
-    CHOICE label=3 text="Cancel"
+    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
+    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
+    CHOICE label=11 text="{ICON_BLANK_MARK}Apple Woods"
+    CHOICE label=14 text="{ICON_BLANK_MARK}Amp Plains"
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 17
     TEXTBOX_CLEAR
     EXECUTE_FUNCTION SKY_NORTHERN_DESERT_ENTER_EVENT   # as the story's triggers: the event changes the map under this script
     HALT
   LABEL 18
-    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=19 text="{ICON_STORY_DUNGEON}Quicksand Cave"
-    CHOICE label=17 text="Northern Desert"
-    CHOICE label=14 text="Amp Plains"
-    CHOICE label=11 text="Apple Woods"
-    CHOICE label=6 text="Waterfall Cave"
-    CHOICE label=12 text="Hot Spring"
-    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
-    CHOICE label=3 text="Cancel"
+    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
+    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
+    CHOICE label=11 text="{ICON_BLANK_MARK}Apple Woods"
+    CHOICE label=14 text="{ICON_BLANK_MARK}Amp Plains"
+    CHOICE label=17 text="{ICON_BLANK_MARK}Northern Desert"
+    CHOICE label=19 text="*{ICON_STORY_DUNGEON}Quicksand Cave"
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 19
     TEXTBOX_CLEAR
     EXECUTE_FUNCTION SKY_QUICKSAND_CAVE_ENTER_EVENT   # as the story's triggers: the event changes the map under this script
     HALT
   LABEL 20
-    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=21 text="{ICON_STORY_DUNGEON}Crystal Cave"
-    CHOICE label=19 text="Quicksand Cave"
-    CHOICE label=17 text="Northern Desert"
-    CHOICE label=14 text="Amp Plains"
-    CHOICE label=11 text="Apple Woods"
-    CHOICE label=6 text="Waterfall Cave"
-    CHOICE label=12 text="Hot Spring"
-    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
-    CHOICE label=3 text="Cancel"
+    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
+    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
+    CHOICE label=11 text="{ICON_BLANK_MARK}Apple Woods"
+    CHOICE label=14 text="{ICON_BLANK_MARK}Amp Plains"
+    CHOICE label=17 text="{ICON_BLANK_MARK}Northern Desert"
+    CHOICE label=19 text="{ICON_BLANK_MARK}Quicksand Cave"
+    CHOICE label=21 text="*{ICON_STORY_DUNGEON}Crystal Cave"
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 21
     TEXTBOX_CLEAR
     EXECUTE_FUNCTION SKY_CRYSTAL_CAVE_ENTER_EVENT   # as the story's triggers: the event changes the map under this script
     HALT
   LABEL 22
-    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=21 text="{ICON_STORY_DUNGEON}Crystal Crossing"
-    CHOICE label=23 text="Crystal Cave"
-    CHOICE label=19 text="Quicksand Cave"
-    CHOICE label=17 text="Northern Desert"
-    CHOICE label=14 text="Amp Plains"
-    CHOICE label=11 text="Apple Woods"
-    CHOICE label=6 text="Waterfall Cave"
-    CHOICE label=12 text="Hot Spring"
-    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
-    CHOICE label=3 text="Cancel"
+    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
+    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
+    CHOICE label=11 text="{ICON_BLANK_MARK}Apple Woods"
+    CHOICE label=14 text="{ICON_BLANK_MARK}Amp Plains"
+    CHOICE label=17 text="{ICON_BLANK_MARK}Northern Desert"
+    CHOICE label=19 text="{ICON_BLANK_MARK}Quicksand Cave"
+    CHOICE label=23 text="{ICON_BLANK_MARK}Crystal Cave"
+    CHOICE label=21 text="*{ICON_STORY_DUNGEON}Crystal Crossing"
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 23
     TEXTBOX_CLEAR
@@ -358,18 +358,18 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
   LABEL 5
     # (4, 5) / (4, 6): Mt. Bristle is the story's next dungeon (EoS's "!" mark)
     JUMPIF_SCENE_LT SCENARIO_MAIN 4 7 7
-    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
-    CHOICE label=3 text="Cancel"
+    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 7
-    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=0 text="{ICON_STORY_DUNGEON}Mt. Bristle"
-    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
-    CHOICE label=3 text="Cancel"
+    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=0 text="*{ICON_STORY_DUNGEON}Mt. Bristle"
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 0
     TEXTBOX_CLEAR
