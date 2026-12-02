@@ -72,7 +72,14 @@ empty in EoS; the townsfolk's um13 / um14 talks are in the free roam).
 
   After it `SKY_CH11_GETOUT_EVENT` runs (its scriptID3 in src/code_80A26CC.c).
 - **Maps**: `MAP_SKY_NORTHERN_DESERT` (D13P11A), `MAP_SKY_QUICKSAND_CAVE_WAY_IN`
-  (D14P11A, its palette animation kept), `MAP_SKY_QUICKSAND_CAVE` (D14P12A),
+  (D14P11A, its palette animation kept), `MAP_SKY_QUICKSAND_CAVE` (D14P12A,
+  `--crop-chunks 5 1 13 12`: whole, its 2229 tiles were streamed and the
+  falling sand's BPA stood still; cropped to what m14a0103 shows, 772 tiles,
+  the BPA flows as EoS's, `ED1412A1.bpa`. m14a0103's camera and actors move by
+  (-120, -24) px, in `tools/event_editor/ch11/station.py`. Its upper layer is
+  the sand strands, which EoS draws over the team: this map alone keeps
+  actors behind the front layer, `GroundSprite_ActorsBehindFrontLayer` in
+  src/ground_sprite.c),
   `MAP_SKY_UNDERGROUND_LAKE` (D15P41A), `MAP_SKY_UNDERGROUND_LAKE_VIEW` /
   `_VIEW_2` (V14P03A / V14P04A: their upper layers alone, `--upper-only`:
   opaque everywhere, and both layers do not fit one view), `MAP_SKY_WORLD_MAP_4`;

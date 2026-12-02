@@ -103,6 +103,18 @@ def main():
     t = t.replace("    SELECT_ANIMATION 23   # EoS SetAnimation(63)\n    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation\n",
                   "    SELECT_ANIMATION 23   # EoS SetAnimation(63)\n    WAIT 30   # EoS WaitAnimation (the pose loops)\n")
     s = s[:a] + t + s[b:]
+    # D14P12A is cropped to chunks (5, 1) 13x12 (tools/convert_eos_ground_map.py
+    # --crop-chunks 5 1 13 12) so it fits VRAM and its sand BPA flows: the
+    # scene's camera and actors move by (-120, -24) px (15, 3 tiles)
+    a = s.index("script g19_s0_station")
+    b = s.index("\nend\n", s.index("actors g19_s0_lives", a))
+    t = s[a:b].replace("SKY_CAMERA_SET x=180 y=144", "SKY_CAMERA_SET x=60 y=120")
+
+    def shift(m):
+        x, y = float(m.group(2)) - 15, float(m.group(3)) - 3
+        return f"{m.group(1)} x={x:g} y={y:g} "
+    t = re.sub(r"(facing=\w+) x=([\d.]+) y=([\d.]+) ", shift, t)
+    s = s[:a] + t + s[b:]
     lines = s.split("\n")
     for i, ln in enumerate(lines):
         m = re.fullmatch(r"    DEBUGINFO(?: line=\d+)?(\s*#.*)?", ln)

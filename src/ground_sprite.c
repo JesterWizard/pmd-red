@@ -102,9 +102,13 @@ void sub_80A62F0(void)
 /* Explorers of Sky draws its ground actors over both map layers (what covers
  * an actor is an object sprite): on the EoS maps the actors and their shadows
  * take BG2's priority, so the upper layer (ladders, shop counters, floor
- * patches) is behind them. Red's dual-layer maps (the café) keep priority 3. */
+ * patches) is behind them. Red's dual-layer maps (the café) keep priority 3.
+ * Quicksand Cave's way in (D14P12A) is the exception: its upper layer is the
+ * falling sand, which EoS draws over the team (m14a0103). */
 static bool8 GroundSprite_ActorsBehindFrontLayer(s16 map)
 {
+    if (map == MAP_SKY_QUICKSAND_CAVE)
+        return TRUE;
     if (map >= MAP_SKY_STORM_SEA && map < MAP_COUNT)
         return FALSE;
     return sub_80A4D48(map);

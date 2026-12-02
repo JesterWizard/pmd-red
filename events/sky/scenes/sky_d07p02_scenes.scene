@@ -4237,7 +4237,7 @@ script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_QUICKSAND_CAVE
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
-    SKY_CAMERA_SET x=180 y=144   # EoS camera_SetMyself<performer 0>
+    SKY_CAMERA_SET x=60 y=120   # EoS camera_SetMyself<performer 0>
     # eos: WaitLockLives(5, ACTOR_PLAYER); (Unlock below waits for it)
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
@@ -4387,8 +4387,8 @@ script g19_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 actors g19_s0_lives
-    actor kind=0 facing=EAST x=40 y=4.5 script=g19_s0_player   # EoS PLAYER
-    actor kind=34 facing=WEST x=34 y=4.5 script=g19_s0_partner   # EoS ATTENDANT1
+    actor kind=0 facing=EAST x=25 y=1.5 script=g19_s0_player   # EoS PLAYER
+    actor kind=34 facing=WEST x=19 y=1.5 script=g19_s0_partner   # EoS ATTENDANT1
 end
 
 # ------------------------------------------------------------------------
