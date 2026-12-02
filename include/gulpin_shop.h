@@ -6,6 +6,14 @@
 #include "structs/str_moves.h"
 #include "structs/str_text.h"
 
+#ifdef SKY_STORY
+/* Explorers of Sky demake: Red's Gulpin Link Shop is Treasure Town's Electivire
+ * Link Shop (his EoS lines: tools/make_sky_shop_text.py) */
+#define LINK_SHOP_SPECIES MONSTER_ELECTIVIRE
+#else
+#define LINK_SHOP_SPECIES MONSTER_GULPIN
+#endif
+
 // size: 0x18C
 typedef struct GulpinShopWork
 {

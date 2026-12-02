@@ -307,6 +307,7 @@ enum SpecialTextKind
     SPECIAL_TEXT_CUSTOM_DEBUG_MENU,
     SPECIAL_TEXT_SPINDA_JUICE_SERVE, // after Spinda's dance (see café station script)
     SPECIAL_TEXT_JOB_BOARD, // EoS's Job Bulletin Board: the usual jobs, straight to the list
+    SPECIAL_TEXT_TEAM_ASSEMBLY, // EoS's Chimecho Assembly (sky build: src/sky_assembly.c)
 };
 
 #endif // GUARD_CONSTANTS_SCRIPT_CMD_H

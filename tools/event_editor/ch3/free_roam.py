@@ -244,10 +244,20 @@ TOWN2_EXTRA = [("NPC_RURIRI", 47, 17.5, "WEST", None), ("NPC_SURIIPU", 43, 18.5,
 
 # shopkeepers who stand inside their building's doorway, which the map's front layer
 # (EoS's upper layer) draws over: drawn over it (EoS shows them)
-FRONT = {"NPC_GARUURA"}
+FRONT = {"NPC_GARUURA", "NPC_EREKIBURU"}
 
 # shopkeepers behind a counter: (rows down to the counter's front, its width in tiles)
-COUNTERS = {"NPC_KAKUREON1": (2, 2), "NPC_KAKUREON2": (2, 2), "NPC_GARUURA": (2, 2), "NPC_YOMAWARU": (2, 2)}
+COUNTERS = {"NPC_KAKUREON1": (2, 2), "NPC_KAKUREON2": (2, 2), "NPC_GARUURA": (2, 2), "NPC_YOMAWARU": (2, 2),
+            "NPC_EREKIBURU": (2, 2)}
+
+# enter.sse layer 99's shopkeepers that EoS's enter00 destroys before a scenario
+# (`def N for actor X`: `if scn($SCENARIO_MAIN) >= [a, b]` ... else Destroy()):
+# (group, sector, (a, b), EoS actor, x, y, facing, talk source). Shown from (a, b)
+# by the map's enter script; tools/event_editor/ch3/refresh_talk.py puts them in
+# gs181 (DEC-147, DEC-168). Marowak (def 3, (6, 0)) is not on layer 99: the dojo.
+LATE_NPCS = [(8, 36, (8, 0), "NPC_EREKIBURU", 22.5, 20.5, "SOUTH", ("T01P01A", "enter06")),
+             (8, 37, (12, 0), "NPC_RAKKII", 34, 44.5, "SOUTH", ("T01P01A", "enter07")),
+             (9, 31, (12, 0), "NPC_NEITYIO", 30, 43.5, "SOUTH", ("T01P02A", "enter09"))]
 
 # the scripts the exits run that are not a plain map change
 SPECIAL_EXITS = {
@@ -370,6 +380,10 @@ def ends_flow(stmts):
                             or (stmts[-1].kind == "call" and stmts[-1].name == "JumpCommon"))
 
 
+# EoS's service menus Red has no system for: the talk before them plays, then a notice
+NOT_IN_DEMO = {"MENU_SWAP_SHOP": "Croagunk's Swap Shop", "MENU_DAY_CARE": "Chansey Day Care",
+               "MENU_APPRAISAL": "Xatu Appraisal"}
+
 # the free roam's talk: one script binds the names it speaks with in slots 7-9 (no two
 # talk scripts run at once)
 TALK_SLOTS = ["TALK_A", "TALK_B", "TALK_C"]
@@ -421,7 +435,10 @@ class Talk:
             for k, (_, scs) in enumerate(groups):
                 for a, b in scs:
                     out.append(f"    JUMPIF_SCENE_EQ SCENARIO_MAIN {a} {b} {900 + k}")
-            out.append("    JUMP_SCRIPT END_TALK")
+            # a scenario SCN does not list (a chapter added later, a debug skip): the
+            # latest one's branch, so a shopkeeper still opens the shop (DEC-149)
+            last = next(k for k, (_, scs) in enumerate(groups) if SCN[-1] in scs)
+            out.append(f"    JUMP_LABEL {900 + last}   # another scenario: the latest one's")
         for k, (body, scs) in enumerate(groups):
             if len(groups) > 1:
                 out.append(f"  LABEL {900 + k}   # scenario {', '.join(f'({a}, {b})' for a, b in scs)}")
@@ -438,6 +455,7 @@ class Talk:
         if me is not None:
             me.spawned = True
         keep = []
+        notice = None
         for s in body:
             if s.kind == "call" and s.name in DROP_CALLS and (s.target is None or not me or
                                                              E.re.sub(r"^ACTOR_", "", str(s.target[1])) != me.eos):
@@ -448,9 +466,14 @@ class Talk:
                 break         # CORO_END_TALK: the script ends with JUMP_SCRIPT END_TALK
             if s.kind == "ctrl" and s.name in ("end", "hold", "return"):
                 break
+            notice = next((v for k, v in NOT_IN_DEMO.items() if f"message_Menu({k})" in s.src), None)
+            if notice:
+                break          # a service Red has no system for: its talk, then a notice
             keep.append(s)
         rows = []
         tr.block(keep, me, rows)
+        if notice:
+            rows += ["TEXTBOX_CLEAR", f'MSG_INSTANT text="{{CENTER_ALIGN}}{notice} is not in this demo."']
         lines = []
         names = {}
         for r in rows:
@@ -467,6 +490,10 @@ class Talk:
             if r.startswith("EXECUTE_FUNCTION"):
                 lines.append("    HALT   # the event takes over")
                 break
+        # message_SetFaceOnly's speaker comes as NPC_<name>+SKY_SPEAKER_FACE_ONLY: the bare
+        # name, as every other who= here (Spinda's "Hopes and dreams..." is his own face)
+        lines = [re.sub(r"\bwho=NPC_([A-Z]\w*)\+SKY_SPEAKER_FACE_ONLY", r"who=\1+SKY_SPEAKER_FACE_ONLY", ln)
+                 for ln in lines]
         # names: the speaker itself is TALK_A, the hero and the partner keep theirs, others B, C
         out = []
         own = me.npc if me is not None else None
@@ -487,6 +514,8 @@ class Talk:
                 bind.append(f"    UPDATE_NAME kind=ACTOR_TYPE who={n} id={'0x21' if n == 'PLAYER' else '0x22'}")
         for ln in lines:
             ln = re.sub(r"\bwho=([A-Z]\w*)", lambda m: f"who={slot.get(m.group(1), m.group(1))}", ln)
+            # an expression is C as it stands (the bare name alone gets NPC_ added)
+            ln = re.sub(r"\bwho=(TALK_[ABC])\+", r"who=NPC_\1+", ln)
             ln = re.sub(r"@([A-Z]\w*)@", lambda m: "@" + slot.get(m.group(1), m.group(1)) + "@", ln)
             out.append(ln)
         return bind + out + ["    JUMP_SCRIPT END_TALK"]
@@ -820,9 +849,46 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     JUMP_SCRIPT END_TALK
 end
 
-script g7_beach_cave control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS D01P11A enter02: Beach Cave
+script g7_beach_cave control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS D01P11A enter02: Beach Cave (DEC-170)
     DEBUGINFO
-    MSG_INSTANT text="{CENTER_ALIGN}The Beach Cave is not in this demo."
+    JUMPIF_SCENE_LT SCENARIO_MAIN 4 5 0   # EoS: before (4, 5) the partner says no
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 1 1   # the expedition's preparations
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 1 2   # getting ready for Grovyle
+    TEXTBOX_CLEAR
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Would you like to go to the Beach Cave?"
+    CHOICE label=3 text="Yes"
+    CHOICE label=4 text="No"
+  LABEL 4
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 3
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 60
+    NEXT_DUNGEON frames=30 dungeon=TINY_WOODS   # EoS main_EnterAdventure(1) (Beach Cave: Red's Tiny Woods, as the crossroads' list)
+    HALT
+  LABEL 0
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" We can't take any detours."
+    MSG_NPC who=PARTNER text=" We have the guild's work to\\ndo now."
+    MSG_NPC who=PARTNER text=" Bidoof's waiting at the guild.\\nWe have to hurry!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 1
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" If we're late now, they'll leave\\nus behind on the expedition!"
+    MSG_NPC who=PARTNER text=" When we're ready for the\\nexpedition, we have to go back to the guild."
+    MSG_NPC who=PARTNER text=" We have to let Chatot know\\nwe're ready!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 2
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" No, we can't, {NAME_0}."
+    MSG_NPC who=PARTNER text=" Aren't we supposed to get ready\\nfor capturing Grovyle first?"
+    MSG_NPC who=PARTNER text=" We'll go back to the guild as\\nsoon as we're ready."
+    TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
 

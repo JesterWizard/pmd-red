@@ -2138,6 +2138,11 @@ path is printed. The script exits 1 when a check fails. It builds the tools
 | `opening` | plain (plays `sky`'s build) | START at 600 (the health warning), then nothing: the whole opening to the title; START there | ~7700 |
 | `skip` | plain (plays `sky`'s build) | START at 600, then START 60 frames into Bidoof's scene, then START at the title | ~4500 |
 | `items` | `bluff`'s + `DEBUG_EOS_ITEMS=1` | as `bluff` to B2F; the EoS items' self-test runs at each floor's start ([EosItems.md](EosItems.md)) | ~5300 |
+| `town7` | `DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT DEBUG_BOOT_SCENARIO=7,2` | `drivers.town`: the crossroads, the square, Kecleon Market (A at the green brother until the shop's welcome, B out), the guild's B1F: A at Chimecho's counter, A (Members) | ~6800 |
+| `town13` | the same at `13,1` | as `town7` (the square's Electivire and Chansey, Kecleon Market's Xatu) | ~3600 |
+| `cafe12` | the same at `12,3` | `drivers.cafe` at (12, 3): Spinda's Juice Bar (B out) | ~4000 |
+| `beachcave` | the same at `7,2` | the crossroads south to the beach path, west to the beach, along the shore and up into the cave's mouth; A (Yes) into Beach Cave | ~3700 |
+| `bluffbush` | the same at `7,2` | through town to Sharpedo Bluff, up into the greenery, A at it and at its blocking box | ~4100 |
 
 Runs are deterministic (`build/tools/mgba_rpc`, a clean boot with no save;
 its `reset` keeps the save data the game wrote, for the Continue checks).

@@ -620,8 +620,8 @@ def ch6b_cleared(run):
 def cafe(run):
     """The free roam's new places (DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT, the
     crossroads at (8, 4)): down the stairs at (16, 28) into Spinda's Café, talk
-    to Spinda (A facing up at the counter), back up; then the crossroads' list
-    (east exit): the Hot Spring. Posts "cross_free", "cafe_free", "cafe_talk",
+    to Spinda (A facing up at his counter: the Juice Bar, B out), back up; then the crossroads' list
+    (east exit): the Hot Spring. Posts "cross_free", "cafe_free", "cafe_spinda" (his first box), "cafe_talk",
     "cafe_back", "spring_free" (each with the map)."""
     d = D(run)
     game = run.game
@@ -635,12 +635,23 @@ def cafe(run):
     yield from ch3_through(d, 18, None)                  # east to the boulder's door (16, 28)
     yield from ch3_settle(d)
     d.post("cafe_free", (game.map_name(d.f), game.hero_tile(d.f)))
-    yield from ch3_goto(d, None, 20)
-    yield from ch3_goto(d, 31, None)
+    yield from ch3_goto(d, None, 23.5)                   # below Spinda's counter
+    yield from ch3_goto(d, 32, None)
     yield from d.hold("UP", 30)
     yield from d.press("UP+A", 4, 60)
+    said = ""
+    for _ in range(30):
+        said = game.textbox_text(d.f)
+        if said.strip():
+            break
+        yield from d.idle(10)
+    d.post("cafe_spinda", said)
+    for _ in range(10):                                  # B out of the Juice Bar (its menu, "goodbye")
+        yield from d.press("B", 4, 40)
     yield from ch3_story(d, lambda f: game.ground_free(f), free_frames=30, limit=3000)
     d.post("cafe_talk", game.map_name(d.f))
+    yield from ch3_goto(d, 29, None)                     # round the partner (beside the hero)
+    yield from ch3_goto(d, None, 24.5)
     yield from ch3_goto(d, 43, None)
     yield from ch3_through(d, None, 46)
     yield from ch3_settle(d)
@@ -957,6 +968,156 @@ def ch10town(run):
     yield from _story_to(d, "MAP_SKY_GUILD_B2F_CH3")
     d.post("ch10_town", (game.scenario(d.f), game.map_name(d.f)))
     yield from d.idle(60)
+
+
+def town(run):
+    """Treasure Town's free roam at any scenario (DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT
+    DEBUG_BOOT_SCENARIO=a,b): from the crossroads west into the square, west again
+    to Kecleon Market, A at the green brother. Posts "town_square" and "town_west"
+    ((scenario, map, the ground actors' species)), "town_shop" (the first box's text)."""
+    d = D(run)
+    game = run.game
+    in_town = lambda name: lambda f: (game.map_name(f) or "").startswith(name)  # noqa: E731
+    species = lambda: sorted({s for _, s, _ in game.lives_positions(d.f)})  # noqa: E731
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_walk(d, "LEFT", 600, in_town("MAP_SKY_TREASURE_TOWN_SQUARE"))
+    yield from ch3_settle(d)
+    d.post("town_square", (game.scenario(d.f), game.map_name(d.f), species()))
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_through(d, -2, None)
+    d.post("town_west", (game.scenario(d.f), game.map_name(d.f), species()))
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_goto(d, 41.5, None)
+    yield from ch3_goto(d, None, 21.5)
+    yield from d.hold("UP", 3)
+    yield from d.press("A", 4, 30)
+    text = ""
+    for _ in range(90):
+        text = game.textbox_text(d.f)
+        if text.strip():
+            break
+        yield from d.idle(10)
+    # on through the brother's lines (A) until the shop's own greeting
+    seen = [text]
+    for _ in range(12):
+        if "Welcome" in text:
+            break
+        yield from d.press("A", 4, 40)
+        text = game.textbox_text(d.f)
+        if text.strip() and text != seen[-1]:
+            seen.append(text)
+    d.post("town_shop", " | ".join(seen))
+    for _ in range(6):
+        yield from d.idle(60)
+        yield from d.press("B", 4, 30)
+    yield from ch3_settle(d)
+    # the square, the crossroads, the guild's entrance, 1F, B1F: Chimecho (65, 29.5)
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_through(d, 70, None)
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_through(d, 85, None)
+    yield from ch3_through(d, 27, 0)
+    yield from ch3_through(d, 30, 15)
+    yield from ch3_through(d, 25.5, 18)
+    yield from ch3_goto(d, None, 34.5)   # below the Assembly's counter
+    yield from ch3_goto(d, 65, None)
+    yield from d.hold("UP", 40)                          # up to the counter
+    yield from d.press("A", 4, 30)
+    seen = []
+    for _ in range(14):
+        text = game.textbox_text(d.f)
+        if text.strip() and (not seen or text != seen[-1]):
+            seen.append(text)
+        if "Assembly!" in text:
+            break
+        yield from d.press("A", 4, 40)
+    d.post("town_chimecho", (game.map_name(d.f), " | ".join(seen), game.lives_positions(d.f)[:2]))
+    # Members: the friend list
+    yield from d.idle(60)
+    yield from d.press("A", 4, 90)
+    d.post("town_assembly_list")
+    yield from d.idle(30)
+
+
+def beachcave(run):
+    """The beach's cave mouth (EoS D01P11A enter02) at any scenario (DEBUG_BOOT_EVENT=
+    SKY_FREE_ROAM_DEBUG_EVENT DEBUG_BOOT_SCENARIO=a,b): from the crossroads south to
+    the beach path, west to the beach, west into the mouth; A (Yes) into Beach Cave.
+    Posts "beach_free" (the map), "beach_cave_ask" (the box at the mouth),
+    "beach_cave_entered" (in a dungeon)."""
+    d = D(run)
+    game = run.game
+    on = lambda name: lambda f: game.map_name(f) == name  # noqa: E731
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, 27, None)
+    yield from ch3_walk(d, "DOWN", 900, on("MAP_SKY_BEACH_PATH"))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 30)
+    yield from ch3_walk(d, "LEFT", 900, lambda f: (game.map_name(f) or "").startswith("MAP_SKY_BEACH_DAY"))
+    yield from ch3_settle(d)
+    d.post("beach_free", game.map_name(d.f))
+    yield from ch3_goto(d, 9, None)                      # along the shore (rocks above)
+    yield from ch3_walk(d, "UP", 600, lambda f: not game.ground_free(f))
+    text = ""
+    for _ in range(60):
+        text = game.textbox_text(d.f)
+        if text.strip():
+            break
+        yield from d.idle(10)
+    d.post("beach_cave_ask", text)
+    d.post("beach_cave_at", game.hero_tile(d.f))
+    for _ in range(30):
+        if game.in_dungeon(d.f):
+            break
+        yield from d.press("A", 4, 40)
+    yield from ch3_story(d, lambda f: game.in_dungeon(f), limit=3000)
+    d.post("beach_cave_entered", game.in_dungeon(d.f))
+    yield from d.idle(30)
+
+
+def bluffbush(run):
+    """Sharpedo Bluff's greenery over the cave's mouth (EoS H01P99A layer 10) at any
+    scenario (DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT): from the crossroads through
+    town to the bluff, up into the greenery from below, then A at it. Posts
+    "bush_free" (the map), "bush_walk" (the hero's tile after walking up into it),
+    "bush_a" (the box A brought up, '' for none; and whether free roam went on)."""
+    d = D(run)
+    game = run.game
+    in_town = lambda name: lambda f: (game.map_name(f) or "").startswith(name)  # noqa: E731
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_walk(d, "LEFT", 600, in_town("MAP_SKY_TREASURE_TOWN_SQUARE"))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_through(d, -2, None)
+    yield from ch3_through(d, -2, None)
+    d.post("bush_free", game.map_name(d.f))
+    yield from ch3_goto(d, 35.5, None)
+    yield from ch3_walk(d, "UP", 120, lambda f: False)
+    d.post("bush_walk", game.hero_tile(d.f))
+    yield from d.press("A", 4, 60)
+    text = ""
+    for _ in range(20):
+        text = game.textbox_text(d.f)
+        if text.strip():
+            break
+        yield from d.idle(6)
+    yield from d.idle(60)
+    # its blocking box on the right (EoS's NULL object): A there too
+    yield from d.hold("RIGHT", 40)
+    yield from d.press("A", 4, 60)
+    for _ in range(20):
+        if game.textbox_text(d.f).strip():
+            text += " | " + game.textbox_text(d.f)
+            break
+        yield from d.idle(6)
+    yield from d.idle(60)
+    d.post("bush_a", (text, game.ground_free(d.f)))
+    yield from d.idle(30)
 
 
 def ch10dusk(run):

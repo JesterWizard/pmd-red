@@ -222,6 +222,17 @@ hall, T01P03A. The demake:
 - T01P04A (the Final Maze's room, the hall's left doorway in EoS's
   post-game) is not converted.
 
+## Chimecho Assembly
+
+EoS opens the Assembly in chapter 5: Chimecho announces it on guild B1F at
+(5, 5)-(6, 0) (um0502's earlier branch), and from (6, 1) every station's
+Chimecho talk ends in `message_Menu(MENU_TEAM_ASSEMBLY)`. The demake's is
+`SPECIAL_TEXT_TEAM_ASSEMBLY` ([`src/sky_assembly.c`](../../src/sky_assembly.c)):
+Chimecho's EoS lines (text_e.str 1053, 1054, 1062-1064) around Red's friend
+list of every recruit (A: Red's party menu: Join Team, Standby, Make Leader,
+...). She stands behind her counter, so an invisible object on it takes the
+talk (`ch3/refresh_talk.py`). Check: `town_assembly` (`town7`, (7, 2)).
+
 ## The guild's boards
 
 The sky build fills the Job Bulletin Board and the Outlaw Notice Board when

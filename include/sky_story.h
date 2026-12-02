@@ -189,7 +189,11 @@
 #define SKY_LIVES_MESPRIT         234 /* NPC_EMURITTO */
 /* Chapter 12 (documentation/Features/SkyChapter12.md): Azelf */
 #define SKY_LIVES_AZELF           235 /* NPC_AGUNOMU */
-#define SKY_LIVES_KIND_COUNT 89
+/* Treasure Town's shopkeepers that EoS places from (12, 0) (enter00's layer 99:
+ * Chansey Day Care in the square, Xatu Appraisal on the west side) */
+#define SKY_LIVES_CHANSEY         236 /* NPC_RAKKII */
+#define SKY_LIVES_XATU            237 /* NPC_NEITYIO */
+#define SKY_LIVES_KIND_COUNT 91
 
 #ifndef __ASSEMBLER__
 #include "global.h"

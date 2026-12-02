@@ -158,6 +158,9 @@ ACTORS = {
     "NPC_RAKURAI8": ("ELECTRIKE8", "SKY_LIVES_ELECTRIKE8"),
     "NPC_EMURITTO": ("MESPRIT", "SKY_LIVES_MESPRIT"),
     "NPC_AGUNOMU": ("AZELF", "SKY_LIVES_AZELF"),
+    # Treasure Town's Chansey Day Care and Xatu Appraisal (T01P01A / T01P02A layer 99, from (12, 0))
+    "NPC_RAKKII": ("CHANSEY", "SKY_LIVES_CHANSEY"),
+    "NPC_NEITYIO": ("XATU", "SKY_LIVES_XATU"),
 }
 
 # EoS object (SSA object name) -> object kind
@@ -435,7 +438,11 @@ SHOP_MENUS = {"MENU_KECLEON_SHOP": "SPECIAL_TEXT_GREEN_KECLEON_SHOP",
               "MENU_DUSKULL_BANK": "SPECIAL_TEXT_BANK",
               "MENU_KANGASKHAN_STORAGE": "SPECIAL_TEXT_STORAGE_WITH_DIALOG",
               # chapter 7's camps (D06P11A / D07P11A enter05: "Check Storage"): Red's storage list
-              "MENU_STORAGE": "SPECIAL_TEXT_STORAGE"}
+              "MENU_STORAGE": "SPECIAL_TEXT_STORAGE",
+              # Electivire Link Shop (T01P01A, from (8, 0)): Red's Gulpin Link Shop as his
+              "MENU_LINK_SHOP": "SPECIAL_TEXT_LINK_SHOP",
+              # Chimecho Assembly (guild B1F, from (6, 1)): src/sky_assembly.c
+              "MENU_TEAM_ASSEMBLY": "SPECIAL_TEXT_TEAM_ASSEMBLY"}
 # EoS's story coroutines a free-roam script starts -> the event scripts that play them
 # (src/data/ground/sky/sky_ch3_events.h, names in include/sky_story.h)
 CH3_EVENTS = {"CORO_EVENT_M03_01B": "SKY_CH3_TOWN_EVENT", "CORO_EVENT_M03_02": "SKY_CH3_DETOUR_EVENT",
