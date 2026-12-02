@@ -1618,7 +1618,7 @@ script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 30
     FADE_IN wait=TRUE frames=30
     BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
-    # eos: $SCENARIO_BALANCE_FLAG = 2; (EoS's dungeon-balance stage: nothing on the GBA)
+    UPDATE_VARINT CALC_SET SKY_SCENARIO_BALANCE_FLAG 2   # EoS $SCENARIO_BALANCE_FLAG = 2; (the bag level: GetBagCapacity)
     RET
 end
 

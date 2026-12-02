@@ -1054,6 +1054,12 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CRYSTAL_COLOR_1              EVENT_ORNAMENT_01
 #define SKY_CRYSTAL_COLOR_2              EVENT_ORNAMENT_02
 #define SKY_CRYSTAL_COLOR_3              EVENT_ORNAMENT_03
+/* EoS's $SCENARIO_BALANCE_FLAG: the story's bag level (m03a1314 sets 1 after
+ * Drowzee, m08a0301 2, m10a1213 3). The bag holds EoS's BAG_CAPACITY_TABLE
+ * (arm9: 16, 24, 32, 40, 40, 40, 48, 48) items for it (GetBagCapacity,
+ * src/items.c). Red's EVENT_ORNAMENT_04 (s8, kept in the save), which the sky
+ * build has no other use for (no save-layout change). */
+#define SKY_SCENARIO_BALANCE_FLAG        EVENT_ORNAMENT_04
 /* Chapter 11: bit 8 (EoS's) at (15, 3): m14a0804's compulsory save was made;
  * Continue goes on with chapter 12's card (SKY_CH12_MORNING_EVENT). Chapter 12:
  * bit 8 at (16, x): m15b1001's save; Continue goes on with SKY_CH12_AFTER_SAVE_EVENT. */

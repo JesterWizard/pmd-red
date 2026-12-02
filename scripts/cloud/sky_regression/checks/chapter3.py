@@ -332,16 +332,22 @@ def ch3_grovyle_run(t):
 
 
 @check("bristle", "After m03a1314 the next morning (4, 7) asks to save (EoS EVENT_HA_KI: chapter 4's days); "
-                  "Continue comes back to the crew room's free roam")
+                  "Continue comes back to the crew room's free roam; the bag's level is 1 (EoS "
+                  "$SCENARIO_BALANCE_FLAG: 24 items, DEC-140)")
 def ch3_next_morning(t):
     yield from t.wait_event("left_peak")
     f = yield from t.wait(lambda f: on_map(t, f, "MAP_SKY_GROVYLE_CLOSEUP"), "m03a1314")
     f = yield from t.wait(lambda f: "save your adventure" in f.text, "the next morning's save prompt")
     expect(t.game.scenario(f) == (4, 7), f"scenario {t.game.scenario(f)}")
+    # SKY_SCENARIO_BALANCE_FLAG (include/sky_story.h): m03a1314 sets 1, the bag holds 24
+    bag = t.game.script_var(f, "EVENT_ORNAMENT_04")
+    expect(bag == 1, f"bag level (SKY_SCENARIO_BALANCE_FLAG) {bag}, expected 1")
     f = yield from t.wait_event("next_morning_continued")
     where = t.run.data.get("next_morning_continued")
     expect(where == "MAP_SKY_GUILD_CREW_ROOM_CH3", f"Continue went to {where}")
-    return f"the morning (4, 7), its save; Continue: {where}"
+    bag2 = t.game.script_var(f, "EVENT_ORNAMENT_04")
+    expect(bag2 == 1, f"bag level after Continue {bag2}, expected 1 (kept in the save)")
+    return f"the morning (4, 7), its save, bag level {bag}; Continue: {where}, bag level {bag2}"
 
 
 @check("peak", "Fainting at the peak: EVENT_M03_07A (m03a0701, the morning's save) to the crew room; "

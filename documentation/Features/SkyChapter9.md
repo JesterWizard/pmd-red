@@ -70,9 +70,9 @@ its chapter 20, after the demo's end: the debug menu's Scenes plays it).
 
   Its touches: m10a0201 / m10a0601 hand over to the event scripts
   (`SKY_CH9_LAKESHORE_EVENT`, `SKY_CH9_VISION_EVENT`) where EoS calls
-  EVENT_M10_03 / _07; m10a1213's Treasure Bag reward and the Special
-  Episode's unlock (Igglybuff the Prodigy) are left out (Red's bag keeps its
-  size; the demo has no Special Episodes); EoS's effects with no GBA
+  EVENT_M10_03 / _07; m10a1213's Special Episode unlock (Igglybuff the
+  Prodigy) is left out (the demo has no Special Episodes); its Treasure Bag
+  reward stays (the bag holds 40 items from then on); EoS's effects with no GBA
   counterpart are comments.
 - **Actors**: Groudon, Uxie, and Fogbound Lake's four Volbeat and four
   Illumise (a kind each, as `SKY_LIVES_MAGNEMITE2`: Red keeps one ground actor
@@ -117,7 +117,7 @@ python3 tools/event_editor/ch9/camps.py EOS.nds
 - m10a1213's world map (the clouds lift from Fogbound Lake: EoS's level 1 to
   2, gs189 group 29, [SkyChapter11.md](SkyChapter11.md), "The world map's
   levels") fades between the two panels where EoS's clouds dissolve.
-- The Treasure Bag reward and the Special Episode's unlock are left out.
+- The Special Episode's unlock is left out.
 - Two of Steam Cave's steam objects are left out (above).
 
 ## Debug boots
