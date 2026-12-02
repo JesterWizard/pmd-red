@@ -967,6 +967,14 @@ static void InitMapTilemapRenderContext(MapRender *mapRender, GroundBg *groundBg
 static void UpdateMapCameraPosition(MapRender *mapRender, PixelPos *cameraPos)
 {
     mapRender->cameraPos.x = cameraPos->x;
+#ifdef SKY_STORY
+    /* The health and safety screen's camera sits at x = -1: the BG offset
+     * (-1 % 8) then shows the tilemap's last pixel column (not drawn for the
+     * map: Red's black, or tiles left over from an earlier screen) down the
+     * screen's left edge. A map at least a screen wide starts at its edge. */
+    if (mapRender->cameraPos.x < 0 && mapRender->mapSizePixels.x >= DISPLAY_WIDTH)
+        mapRender->cameraPos.x = 0;
+#endif
     mapRender->tilePos.x = mapRender->cameraPos.x / 8;
     mapRender->cameraPos.y = cameraPos->y;
     mapRender->tilePos.y = mapRender->cameraPos.y / 8;
