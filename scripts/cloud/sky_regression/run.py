@@ -193,6 +193,9 @@ ROMS = {
     "ch9": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH9_START"], driver=drivers.ch9, frames=30000,
                  what="chapter 9 from (11, 0): the card, Steam Cave's way in, the way on, the guild at the lake, "
                       "into Steam Cave"),
+    "ch9cave": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH9_START", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
+                           f"DEBUG_BOOT_LEVEL={GROUDON_LEVEL}"], driver=drivers.ch9cave, frames=90000,
+                     what="chapter 9 into Steam Cave and through its floors (DEC-162)"),
     "ch9rest": dict(vars=["DEBUG_BOOT_EVENT=SKY_REST_STOP_DEBUG_EVENT"], driver=drivers.ch9rest, frames=12000,
                      what="Upper Steam Cave's rest stop at (11, 4): the free roam, the way on into Upper Steam Cave"),
     "ch9peak": dict(vars=["DEBUG_BOOT_EVENT=SKY_STEAM_CAVE_PEAK_DEBUG_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",

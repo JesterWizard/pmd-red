@@ -140,6 +140,10 @@ python3 tools/event_editor/ch9/camps.py EOS.nds
 
 ## Tests
 
+`ch9cave` walks Steam Cave floor by floor (level 45, seed 7) to the rest stop
+(DEC-162: no freeze after the first floor; not reproduced in the debug boot,
+at level 20 with seeds 1-3, or with a faint on 1F).
+
 `scripts/cloud/sky_regression.sh --rom ch9 --rom ch9peak`
 ([`checks/chapter9.py`](../../scripts/cloud/sky_regression/checks/chapter9.py)):
 `ch9` plays the arrival, the free roam and the way on (m10a0301) into Steam
