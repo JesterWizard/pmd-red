@@ -56,6 +56,12 @@ struct TeamBadgeData
 
 static EWRAM_INIT struct unk_203B250 *sUnknown_203B250 = {NULL};
 static EWRAM_INIT u32 sUnknown_203B254 = {0};
+#ifdef SKY_STORY
+/* The EoS ground maps (the guild's boards on B1F, ...) draw with BG bank 13,
+ * the rank badge's: the map's colours, kept while the menu is up */
+static EWRAM_DATA u16 sSkyMapBank13[16] = {0};
+static EWRAM_DATA bool8 sSkyMapBank13Saved = {0};
+#endif
 
 #include "data/code_801D014.h"
 
@@ -201,6 +207,15 @@ void sub_801D1E0(void)
         sUnknown_203B254 = sUnknown_203B250->menuAction;
         MemoryFree(sUnknown_203B250);
         sUnknown_203B250 = NULL;
+#ifdef SKY_STORY
+        if (sSkyMapBank13Saved) {
+            s32 i;
+
+            for (i = 0; i < 16; i++)
+                SetBGPaletteBufferColor(i + RANK_ICON_PAL_INDEX, &sSkyMapBank13[i]);
+            sSkyMapBank13Saved = FALSE;
+        }
+#endif
     }
 }
 
@@ -701,6 +716,14 @@ static void LoadTeamRankBadge(u32 winID, u32 x, u32 y)
     gfx = TMRKPAT_DATA->gfx;
     pal = TMRKPAT_DATA->palette;
 
+#ifdef SKY_STORY
+    /* the map's bank 13, put back when the menu closes (sub_801D1E0) */
+    if (!sSkyMapBank13Saved) {
+        for (i = 0; i < 16; i++)
+            sSkyMapBank13[i] = GetBGPaletteBufferColor(i + RANK_ICON_PAL_INDEX);
+        sSkyMapBank13Saved = TRUE;
+    }
+#endif
     for (i = 0; i < 16; i++) {
         SetBGPaletteBufferColorArray(i + RANK_ICON_PAL_INDEX, pal);
         pal++;
