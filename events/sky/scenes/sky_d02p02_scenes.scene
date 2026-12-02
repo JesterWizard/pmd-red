@@ -4734,6 +4734,579 @@ script g15_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_CREW
     HALT
 end
 
+# ---- diaries.py: begin (generated: tools/event_editor/ch3/diaries.py) ----
+
+script g16_diary   # EoS G01P10A enter04: Bidoof's diary (an invisible object over it)
+    DEBUGINFO
+    WAIT 1
+    # eos: the team turns to the diary; SetAnimation<object ...>(18): the book opens (no GBA picture)
+    MSG_INSTANT text="{CENTER_ALIGN}Something is written here..."   # EoS message_Notice
+  LABEL 0
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}This is Bidoof's diary.\n{CENTER_ALIGN}Should we sneak a peek?"
+    CHOICE label=1 text="Read"
+    CHOICE label=99 text="Ignore it"
+    JUMP_LABEL 99   # (B)
+  LABEL 1
+    TEXTBOX_CLEAR
+    # EoS $EVENT_LOCAL: the entries written by the scenario (enter04's thresholds)
+    JUMPIF_SCENE_LT SCENARIO_MAIN 4 7 101
+    JUMPIF_SCENE_LT SCENARIO_MAIN 5 5 102
+    JUMPIF_SCENE_LT SCENARIO_MAIN 6 1 103
+    JUMPIF_SCENE_LT SCENARIO_MAIN 7 1 104
+    JUMPIF_SCENE_LT SCENARIO_MAIN 7 6 105
+    JUMPIF_SCENE_LT SCENARIO_MAIN 8 1 106
+    JUMPIF_SCENE_LT SCENARIO_MAIN 8 3 107
+    JUMPIF_SCENE_LT SCENARIO_MAIN 12 1 108
+    JUMPIF_SCENE_LT SCENARIO_MAIN 14 1 109
+    JUMPIF_SCENE_LT SCENARIO_MAIN 14 5 110
+    JUMP_LABEL 111
+  LABEL 101   # entries 1-1
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Bidoof's Journal"   # EoS message_Menu's title
+    CHOICE label=11 text="1. I'll Try Hard!"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 102   # entries 1-2
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Bidoof's Journal"   # EoS message_Menu's title
+    CHOICE label=11 text="1. I'll Try Hard!"
+    CHOICE label=12 text="2. Happy Time!"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 103   # entries 1-3
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Bidoof's Journal"   # EoS message_Menu's title
+    CHOICE label=11 text="1. I'll Try Hard!"
+    CHOICE label=12 text="2. Happy Time!"
+    CHOICE label=13 text="3. Bulletin Board Goof-Up"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 104   # entries 1-4
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Bidoof's Journal"   # EoS message_Menu's title
+    CHOICE label=11 text="1. I'll Try Hard!"
+    CHOICE label=12 text="2. Happy Time!"
+    CHOICE label=13 text="3. Bulletin Board Goof-Up"
+    CHOICE label=14 text="4. Exploring with Sunflora"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 105   # entries 1-5
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Bidoof's Journal"   # EoS message_Menu's title
+    CHOICE label=11 text="1. I'll Try Hard!"
+    CHOICE label=12 text="2. Happy Time!"
+    CHOICE label=13 text="3. Bulletin Board Goof-Up"
+    CHOICE label=14 text="4. Exploring with Sunflora"
+    CHOICE label=15 text="5. Moves Are Awesome!"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 106   # entries 1-6
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Bidoof's Journal"   # EoS message_Menu's title
+    CHOICE label=11 text="1. I'll Try Hard!"
+    CHOICE label=12 text="2. Happy Time!"
+    CHOICE label=13 text="3. Bulletin Board Goof-Up"
+    CHOICE label=14 text="4. Exploring with Sunflora"
+    CHOICE label=15 text="5. Moves Are Awesome!"
+    CHOICE label=16 text="6. Gas Attack!"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 107   # entries 1-7
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Bidoof's Journal"   # EoS message_Menu's title
+    CHOICE label=11 text="1. I'll Try Hard!"
+    CHOICE label=12 text="2. Happy Time!"
+    CHOICE label=13 text="3. Bulletin Board Goof-Up"
+    CHOICE label=14 text="4. Exploring with Sunflora"
+    CHOICE label=15 text="5. Moves Are Awesome!"
+    CHOICE label=16 text="6. Gas Attack!"
+    CHOICE label=17 text="7. Expedition!"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 108   # entries 1-8
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Bidoof's Journal"   # EoS message_Menu's title
+    CHOICE label=11 text="1. I'll Try Hard!"
+    CHOICE label=12 text="2. Happy Time!"
+    CHOICE label=13 text="3. Bulletin Board Goof-Up"
+    CHOICE label=14 text="4. Exploring with Sunflora"
+    CHOICE label=15 text="5. Moves Are Awesome!"
+    CHOICE label=16 text="6. Gas Attack!"
+    CHOICE label=158 text="Next page"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 109   # entries 1-9
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Bidoof's Journal"   # EoS message_Menu's title
+    CHOICE label=11 text="1. I'll Try Hard!"
+    CHOICE label=12 text="2. Happy Time!"
+    CHOICE label=13 text="3. Bulletin Board Goof-Up"
+    CHOICE label=14 text="4. Exploring with Sunflora"
+    CHOICE label=15 text="5. Moves Are Awesome!"
+    CHOICE label=16 text="6. Gas Attack!"
+    CHOICE label=159 text="Next page"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 110   # entries 1-10
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Bidoof's Journal"   # EoS message_Menu's title
+    CHOICE label=11 text="1. I'll Try Hard!"
+    CHOICE label=12 text="2. Happy Time!"
+    CHOICE label=13 text="3. Bulletin Board Goof-Up"
+    CHOICE label=14 text="4. Exploring with Sunflora"
+    CHOICE label=15 text="5. Moves Are Awesome!"
+    CHOICE label=16 text="6. Gas Attack!"
+    CHOICE label=160 text="Next page"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 111   # entries 1-11
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Bidoof's Journal"   # EoS message_Menu's title
+    CHOICE label=11 text="1. I'll Try Hard!"
+    CHOICE label=12 text="2. Happy Time!"
+    CHOICE label=13 text="3. Bulletin Board Goof-Up"
+    CHOICE label=14 text="4. Exploring with Sunflora"
+    CHOICE label=15 text="5. Moves Are Awesome!"
+    CHOICE label=16 text="6. Gas Attack!"
+    CHOICE label=161 text="Next page"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 158   # entries 1-8: the second page
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Bidoof's Journal"   # EoS message_Menu's title
+    CHOICE label=17 text="7. Expedition!"
+    CHOICE label=18 text="8. Camaraderie"
+    CHOICE label=108 text="Previous page"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 159   # entries 1-9: the second page
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Bidoof's Journal"   # EoS message_Menu's title
+    CHOICE label=17 text="7. Expedition!"
+    CHOICE label=18 text="8. Camaraderie"
+    CHOICE label=19 text="9. Awesome Expedition"
+    CHOICE label=109 text="Previous page"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 160   # entries 1-10: the second page
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Bidoof's Journal"   # EoS message_Menu's title
+    CHOICE label=17 text="7. Expedition!"
+    CHOICE label=18 text="8. Camaraderie"
+    CHOICE label=19 text="9. Awesome Expedition"
+    CHOICE label=20 text="10. No Sleep!"
+    CHOICE label=110 text="Previous page"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 161   # entries 1-11: the second page
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Bidoof's Journal"   # EoS message_Menu's title
+    CHOICE label=17 text="7. Expedition!"
+    CHOICE label=18 text="8. Camaraderie"
+    CHOICE label=19 text="9. Awesome Expedition"
+    CHOICE label=20 text="10. No Sleep!"
+    CHOICE label=21 text="11. The Guild at Night"
+    CHOICE label=111 text="Previous page"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 11   # 1. I'll Try Hard!
+    MSG_INSTANT text="{CENTER_ALIGN}Bidoof's Yup Yup Journal\n{CENTER_ALIGN}Entry 1: I'll Try Hard!\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="Oof...!{WAIT_PRESS} Seems that it's been a mighty long time\nsince I apprenticed at this here guild."   # EoS message_Mail
+    MSG_INSTANT text="I get so frustrated being so klutzy and slow...\nYup yup! Don't I know it!"   # EoS message_Mail
+    MSG_INSTANT text="I'm a slow worker. And it takes me longer to\nlearn than others."   # EoS message_Mail
+    MSG_INSTANT text="Oof... I sure miss my home and folks. Yup yup!"   # EoS message_Mail
+    MSG_INSTANT text="But!{WAIT_PRESS} I can't be what I want to be if I admit\ndefeat now! No sirree, by golly!"   # EoS message_Mail
+    MSG_INSTANT text="Yup yup! I have my big dream!{WAIT_PRESS} I'm surely going\nto become a first-class explorer, yup!"   # EoS message_Mail
+    MSG_INSTANT text="And that's why I've started this here diary!\nIt's a way for me to keep track of what I'm\nmade of. Yup yup!"   # EoS message_Mail
+    MSG_INSTANT text="Yup yup! Tomorrow, I'll hold my head up high!\nI'll get things done!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 12   # 2. Happy Time!
+    MSG_INSTANT text="{CENTER_ALIGN}Bidoof's Yup Yup Journal\n{CENTER_ALIGN}Entry 2: Happy Time!\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="Yup yup! I'm happy, by golly!"   # EoS message_Mail
+    MSG_INSTANT text="Oh?{WAIT_PRESS} Why am I so downright happy?"   # EoS message_Mail
+    MSG_INSTANT text="Well...{WAIT_PRESS} Finally..."   # EoS message_Mail
+    MSG_INSTANT text="Finally, I've got junior members under me!"   # EoS message_Mail
+    MSG_INSTANT text="Oof! This is some kind of wonderful!{WAIT_PRESS} And the\ntwo are both so friendly and kind.{WAIT_PRESS} I feel so\nlucky. Yup yup!"   # EoS message_Mail
+    MSG_INSTANT text="I've got to set a good example for my\nnew pals! I have to be better. Yup yup!"   # EoS message_Mail
+    MSG_INSTANT text="Yeaaah! I'll do better starting tomorrow!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 13   # 3. Bulletin Board Goof-Up
+    MSG_INSTANT text="{CENTER_ALIGN}Bidoof's Yup Yup Journal\n{CENTER_ALIGN}Entry 3: Bulletin Board Goof-Up\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="I... I didn't realize it!"   # EoS message_Mail
+    MSG_INSTANT text="After you take jobs on the Job Bulletin Board\nand Outlaw Notice Board...to actually do 'em,\nyou need to use \"Take Job\" on your Job List!"   # EoS message_Mail
+    MSG_INSTANT text="I didn't know that... So I went to dungeons\nwithout first activating the jobs with that\n\"Take Job\" command, by golly..."   # EoS message_Mail
+    MSG_INSTANT text="Oof! It's no wonder why I could never do my\njobs once I got to a dungeon..."   # EoS message_Mail
+    MSG_INSTANT text="I finally understand why Chatot's always so\nupset with me, by golly..."   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 14   # 4. Exploring with Sunflora
+    MSG_INSTANT text="{CENTER_ALIGN}Bidoof's Yup Yup Journal\n{CENTER_ALIGN}Entry 4: Exploring with Sunflora\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="Sunflora is some kind of awesome!"   # EoS message_Mail
+    MSG_INSTANT text="Yup yup! I went exploring with Sunflora the\nother day."   # EoS message_Mail
+    MSG_INSTANT text="It turns out Sunflora's a real expert at\nfighting in dungeons."   # EoS message_Mail
+    MSG_INSTANT text="When an enemy is just out of reach, she\ndoesn't move toward it! Instead she uses A to\nlaunch her regular attack, striking at nothing!"   # EoS message_Mail
+    MSG_INSTANT text="Then the enemy usually spends that turn closing\nthe distance on her. And then, on her next turn,\nshe's the first one close enough to hit!"   # EoS message_Mail
+    MSG_INSTANT text="Yup yup! She sure knows what she's doing,\nby golly!"   # EoS message_Mail
+    MSG_INSTANT text="Why, I wanted to whoop and holler when I saw\nher use that trick. So thrilling!{WAIT_PRESS} Sigh..."   # EoS message_Mail
+    MSG_INSTANT text="As for me, I always rush into a fight...{WAIT_PRESS}\nThat's why I end up being first to get hit!"   # EoS message_Mail
+    MSG_INSTANT text="But it's all right, I reckon. I know the way to\ndo it now and can explore better now. Yup yup!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 15   # 5. Moves Are Awesome!
+    MSG_INSTANT text="{CENTER_ALIGN}Bidoof's Yup Yup Journal\n{CENTER_ALIGN}Entry 5: Moves Are Awesome!\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="Well, seems there's another thing I was\nclueless about!"   # EoS message_Mail
+    MSG_INSTANT text="When you use moves instead of regular attacks\nto defeat an enemy, you get more Exp. Points.\nDid everyone know that but me?"   # EoS message_Mail
+    MSG_INSTANT text="I didn't know that! But there's more!"   # EoS message_Mail
+    MSG_INSTANT text="You need to hit the foe only once with a move."   # EoS message_Mail
+    MSG_INSTANT text="Other than that one move, you can strike it\nwith regular attacks. And you still get the\nboosted Exp. Points. How about that, by golly?"   # EoS message_Mail
+    MSG_INSTANT text="Moves also have higher critical-hit rates than\nthe regular attack. So you're cheating yourself\nif you're not using moves!"   # EoS message_Mail
+    MSG_INSTANT text="I'll be using more moves! Starting tomorrow!\nYup yup!"   # EoS message_Mail
+    MSG_INSTANT text="P.S. So... I did exactly what I promised I\nwould! I used lots of moves while exploring!"   # EoS message_Mail
+    MSG_INSTANT text="But I used my moves so often that I ran out\nof PP for my moves almost right away..."   # EoS message_Mail
+    MSG_INSTANT text="Oof...{WAIT_PRESS} Exploring is never as easy as it looks,\nI reckon."   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 16   # 6. Gas Attack!
+    MSG_INSTANT text="{CENTER_ALIGN}Bidoof's Yup Yup Journal\n{CENTER_ALIGN}Entry 6: Gas Attack!\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="Something was sure a surprise the other day!"   # EoS message_Mail
+    MSG_INSTANT text="I was checking out the Outlaw Notice Board,\nwhen it suddenly stank like rotten sulfur!"   # EoS message_Mail
+    MSG_INSTANT text="But then everyone turned and looked at me like\nI had something to do with it, by golly!"   # EoS message_Mail
+    MSG_INSTANT text="I swear! I really had nothing to do with that\nawful stink, by golly!"   # EoS message_Mail
+    MSG_INSTANT text="I know I've been guilty in the past, like that\ntime in my room once..."   # EoS message_Mail
+    MSG_INSTANT text="then twice in the Mess Hall, and once in\nthe Guildmaster's quarters, but..."   # EoS message_Mail
+    MSG_INSTANT text="By golly, I surely am not guilty of anything\nthis time, I swear!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 17   # 7. Expedition!
+    MSG_INSTANT text="{CENTER_ALIGN}Bidoof's Yup Yup Journal\n{CENTER_ALIGN}Entry 7: Expedition!\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="The guild's going on an expedition soon!"   # EoS message_Mail
+    MSG_INSTANT text="It'll be my first expedition...{WAIT_PRESS} That's sure got\nmy heart racing, by golly."   # EoS message_Mail
+    MSG_INSTANT text="But will they think about choosing me?"   # EoS message_Mail
+    MSG_INSTANT text="Compared to everyone else, I'm slow and\nklutzy..."   # EoS message_Mail
+    MSG_INSTANT text="Even Team {TEAM_NAME}'s rookies are getting\nbetter and better..."   # EoS message_Mail
+    MSG_INSTANT text="But I'm surely not giving up, by golly!"   # EoS message_Mail
+    MSG_INSTANT text="I'll do the best I can to get picked for the\nexpedition, yup yup!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 18   # 8. Camaraderie
+    MSG_INSTANT text="{CENTER_ALIGN}Bidoof's Yup Yup Journal\n{CENTER_ALIGN}Entry 8: Camaraderie\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="There was sort of a scene today!"   # EoS message_Mail
+    MSG_INSTANT text="Those Team {TEAM_NAME} members were\ndenied dinner tonight. They went to bed hungry."   # EoS message_Mail
+    MSG_INSTANT text="I reckon they goofed up something bad to be\npunished that way. Yup yup!"   # EoS message_Mail
+    MSG_INSTANT text="Still...going without dinner's a rotten thing."   # EoS message_Mail
+    MSG_INSTANT text="I know that I surely can't last a night without\na full belly. Yup yup!"   # EoS message_Mail
+    MSG_INSTANT text="So I decided that I'd save a bit of my dinner so\nI could share it with them."   # EoS message_Mail
+    MSG_INSTANT text="Turns out that everyone had the same idea!"   # EoS message_Mail
+    MSG_INSTANT text="We all saved a bit of our dinners, it seems."   # EoS message_Mail
+    MSG_INSTANT text="So we all met up that night, and we\ntalked it over. Yup yup."   # EoS message_Mail
+    MSG_INSTANT text="And we decided we'll share our food with\nTeam {TEAM_NAME}."   # EoS message_Mail
+    MSG_INSTANT text="We reckon we'll sneak them the food tomorrow\nmorning after the morning briefing. Yup yup!"   # EoS message_Mail
+    MSG_INSTANT text="The older apprentices are usually really strict,\nbut it turns out they're awfully nice at heart..."   # EoS message_Mail
+    MSG_INSTANT text="Oof... This is making me all emotional, by golly."   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 19   # 9. Awesome Expedition
+    MSG_INSTANT text="{CENTER_ALIGN}Bidoof's Yup Yup Journal\n{CENTER_ALIGN}Entry 9: Awesome Expedition\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="We're back home! Back from our expedition at\nlast! Yup yup!"   # EoS message_Mail
+    MSG_INSTANT text="It was my first expedition. So, yup yup, I was\nscared something awful. But here I am, back\nhome at the guild, yup yup."   # EoS message_Mail
+    MSG_INSTANT text="The expedition sure was inspiring. We got to\nsee pretty Fogbound Lake and other stuff!"   # EoS message_Mail
+    MSG_INSTANT text="But what sticks most in my mind, by golly..."   # EoS message_Mail
+    MSG_INSTANT text="was reaching base camp with {NAME_0}'s\nteam. Yup yup."   # EoS message_Mail
+    MSG_INSTANT text="It was the first expedition for all three of\nus. So it wasn't easy, no sirree."   # EoS message_Mail
+    MSG_INSTANT text="I ended up causing a lot of trouble for\nTeam {TEAM_NAME}, but..."   # EoS message_Mail
+    MSG_INSTANT text="We helped each other the best we could,\nby golly."   # EoS message_Mail
+    MSG_INSTANT text="And we finally made it to base camp. I swear,\nthat had to be one of the happiest times in my\nlife, by golly."   # EoS message_Mail
+    MSG_INSTANT text="Oof... If it wasn't for Team {TEAM_NAME}, this\nexpedition wouldn't have been quite so fun..."   # EoS message_Mail
+    MSG_INSTANT text="I surely have to thank that {NAME_0} and\n{NAME_1}!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 20   # 10. No Sleep!
+    MSG_INSTANT text="{CENTER_ALIGN}Bidoof's Yup Yup Journal\n{CENTER_ALIGN}Entry 10: No Sleep!\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="Oof... I'm feeling foggy from not getting my\nfair share of sleep."   # EoS message_Mail
+    MSG_INSTANT text="I share my room with Loudred and Corphish,\nbut..."   # EoS message_Mail
+    MSG_INSTANT text="Lately, Croagunk's taken to slipping into our\nroom for some shut-eye every so often."   # EoS message_Mail
+    MSG_INSTANT text="Well, that Croagunk, he usually beds down by\nthat Swap Cauldron of his...{WAIT_PRESS} But lately he's\ntaken to sleeping here..."   # EoS message_Mail
+    MSG_INSTANT text="Just the other day, I was surprised to find\nCroagunk sleeping nearby, by golly..."   # EoS message_Mail
+    MSG_INSTANT text="And then he murmured, \"Meh-heh-heh! Morning\nthere, Bidoof!\" I mean, I don't want my day to\nstart that way!"   # EoS message_Mail
+    MSG_INSTANT text="That surely put a scare in me. Yup yup! Now I\ncan't sleep because that Croagunk might\nwant to hang out again... Oof..."   # EoS message_Mail
+    MSG_INSTANT text="P.S. The great Dusknoir is sure mighty wise."   # EoS message_Mail
+    MSG_INSTANT text="Not only that, he shows respect to everyone.\nEven me! By golly, you have to respect\nsomeone like that back!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 21   # 11. The Guild at Night
+    MSG_INSTANT text="{CENTER_ALIGN}Bidoof's Yup Yup Journal\n{CENTER_ALIGN}Entry 11: The Guild at Night\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="Thanks to Croagunk, I haven't been able to\nget a good night's sleep lately."   # EoS message_Mail
+    MSG_INSTANT text="There's nothing to do if you're awake at night,\nso I took a stroll through the guild. Yup yup!"   # EoS message_Mail
+    MSG_INSTANT text="I glanced in {NAME_1} and {NAME_0}'s\nroom, but they were deep in sleep, by golly."   # EoS message_Mail
+    MSG_INSTANT text="I reckon they must be exhausted from their\ndaily training, yup yup."   # EoS message_Mail
+    MSG_INSTANT text="I didn't peek into Chimecho and Sunflora's\nroom. That'd be downright rude. Yup yup."   # EoS message_Mail
+    MSG_INSTANT text="Huh, diary? You wanted me to peek?"   # EoS message_Mail
+    MSG_INSTANT text="I surely can't do that. It's just not done.{WAIT_PRESS}\nWho could live that down?"   # EoS message_Mail
+    MSG_INSTANT text="And sneaking into the Guildmaster's room was\ntoo scary. So I gave that a pass and kept\nnosing around elsewhere. Yup yup."   # EoS message_Mail
+    MSG_INSTANT text="Now, that Chatot! By golly, that one gave me\nquite the start!"   # EoS message_Mail
+    MSG_INSTANT text="So, diary, where'd you reckon that Chatot\nsleeps at night?"   # EoS message_Mail
+    MSG_INSTANT text="Well, surprise, surprise!{WAIT_PRESS} He sleeps on the top\nrung of the guild's entry ladder!"   # EoS message_Mail
+    MSG_INSTANT text="When I crept nearby, he thought I was trying\nto run away, by golly..."   # EoS message_Mail
+    MSG_INSTANT text="So he wildly attacked me!{WAIT_PRESS} I'm still sore all\nover from that, by gosh!"   # EoS message_Mail
+    MSG_INSTANT text="P.S. Crystal Cave sure lived up to its name,\nbeing full of crystals and all."   # EoS message_Mail
+    MSG_INSTANT text="It surely was a pretty place! Yup yup."   # EoS message_Mail
+    MSG_INSTANT text="It was so pretty, I couldn't help...{WAIT_PRESS}helping\nmyself to a crystal!"   # EoS message_Mail
+    MSG_INSTANT text="It's my own precious treasure! Yup yup!"   # EoS message_Mail
+    MSG_INSTANT text="But when everyone found out about it... All I\ngot was a bunch of grief... Sigh..."   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 99
+    TEXTBOX_CLEAR
+    # eos: SetAnimation<object ...>(20): the book closes
+    JUMP_SCRIPT END_TALK
+end
+
+script g15_diary   # EoS G01P09A enter04: Sunflora's diary (an invisible object over it)
+    DEBUGINFO
+    WAIT 1
+    # eos: the team turns to the diary; SetAnimation<object ...>(18): the book opens (no GBA picture)
+    MSG_INSTANT text="{CENTER_ALIGN}Something is written here..."   # EoS message_Notice
+  LABEL 0
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}This is Sunflora's diary.\n{CENTER_ALIGN}Should we sneak a peek?"
+    CHOICE label=1 text="Read"
+    CHOICE label=99 text="Ignore it"
+    JUMP_LABEL 99   # (B)
+  LABEL 1
+    TEXTBOX_CLEAR
+    # EoS $EVENT_LOCAL: the entries written by the scenario (enter04's thresholds)
+    JUMPIF_SCENE_LT SCENARIO_MAIN 4 7 101
+    JUMPIF_SCENE_LT SCENARIO_MAIN 5 5 102
+    JUMPIF_SCENE_LT SCENARIO_MAIN 6 1 103
+    JUMPIF_SCENE_LT SCENARIO_MAIN 7 1 104
+    JUMPIF_SCENE_LT SCENARIO_MAIN 7 6 105
+    JUMPIF_SCENE_LT SCENARIO_MAIN 8 1 106
+    JUMPIF_SCENE_LT SCENARIO_MAIN 8 3 107
+    JUMPIF_SCENE_LT SCENARIO_MAIN 12 1 108
+    JUMPIF_SCENE_LT SCENARIO_MAIN 14 1 109
+    JUMPIF_SCENE_LT SCENARIO_MAIN 14 5 110
+    JUMP_LABEL 111
+  LABEL 101   # entries 1-1
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Sunflora's Diary"   # EoS message_Menu's title
+    CHOICE label=11 text="1. What a Scream!"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 102   # entries 1-2
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Sunflora's Diary"   # EoS message_Menu's title
+    CHOICE label=11 text="1. What a Scream!"
+    CHOICE label=12 text="2. That Silly Loudred!"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 103   # entries 1-3
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Sunflora's Diary"   # EoS message_Menu's title
+    CHOICE label=11 text="1. What a Scream!"
+    CHOICE label=12 text="2. That Silly Loudred!"
+    CHOICE label=13 text="3. Lovely Food!"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 104   # entries 1-4
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Sunflora's Diary"   # EoS message_Menu's title
+    CHOICE label=11 text="1. What a Scream!"
+    CHOICE label=12 text="2. That Silly Loudred!"
+    CHOICE label=13 text="3. Lovely Food!"
+    CHOICE label=14 text="4. Exploration Basics"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 105   # entries 1-5
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Sunflora's Diary"   # EoS message_Menu's title
+    CHOICE label=11 text="1. What a Scream!"
+    CHOICE label=12 text="2. That Silly Loudred!"
+    CHOICE label=13 text="3. Lovely Food!"
+    CHOICE label=14 text="4. Exploration Basics"
+    CHOICE label=15 text="5. Types and Matchups"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 106   # entries 1-6
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Sunflora's Diary"   # EoS message_Menu's title
+    CHOICE label=11 text="1. What a Scream!"
+    CHOICE label=12 text="2. That Silly Loudred!"
+    CHOICE label=13 text="3. Lovely Food!"
+    CHOICE label=14 text="4. Exploration Basics"
+    CHOICE label=15 text="5. Types and Matchups"
+    CHOICE label=16 text="6. Mystery!"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 107   # entries 1-7
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Sunflora's Diary"   # EoS message_Menu's title
+    CHOICE label=11 text="1. What a Scream!"
+    CHOICE label=12 text="2. That Silly Loudred!"
+    CHOICE label=13 text="3. Lovely Food!"
+    CHOICE label=14 text="4. Exploration Basics"
+    CHOICE label=15 text="5. Types and Matchups"
+    CHOICE label=16 text="6. Mystery!"
+    CHOICE label=17 text="7. A Rare Expedition"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 108   # entries 1-8
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Sunflora's Diary"   # EoS message_Menu's title
+    CHOICE label=11 text="1. What a Scream!"
+    CHOICE label=12 text="2. That Silly Loudred!"
+    CHOICE label=13 text="3. Lovely Food!"
+    CHOICE label=14 text="4. Exploration Basics"
+    CHOICE label=15 text="5. Types and Matchups"
+    CHOICE label=16 text="6. Mystery!"
+    CHOICE label=158 text="Next page"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 109   # entries 1-9
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Sunflora's Diary"   # EoS message_Menu's title
+    CHOICE label=11 text="1. What a Scream!"
+    CHOICE label=12 text="2. That Silly Loudred!"
+    CHOICE label=13 text="3. Lovely Food!"
+    CHOICE label=14 text="4. Exploration Basics"
+    CHOICE label=15 text="5. Types and Matchups"
+    CHOICE label=16 text="6. Mystery!"
+    CHOICE label=159 text="Next page"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 110   # entries 1-10
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Sunflora's Diary"   # EoS message_Menu's title
+    CHOICE label=11 text="1. What a Scream!"
+    CHOICE label=12 text="2. That Silly Loudred!"
+    CHOICE label=13 text="3. Lovely Food!"
+    CHOICE label=14 text="4. Exploration Basics"
+    CHOICE label=15 text="5. Types and Matchups"
+    CHOICE label=16 text="6. Mystery!"
+    CHOICE label=160 text="Next page"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 111   # entries 1-11
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Sunflora's Diary"   # EoS message_Menu's title
+    CHOICE label=11 text="1. What a Scream!"
+    CHOICE label=12 text="2. That Silly Loudred!"
+    CHOICE label=13 text="3. Lovely Food!"
+    CHOICE label=14 text="4. Exploration Basics"
+    CHOICE label=15 text="5. Types and Matchups"
+    CHOICE label=16 text="6. Mystery!"
+    CHOICE label=161 text="Next page"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 158   # entries 1-8: the second page
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Sunflora's Diary"   # EoS message_Menu's title
+    CHOICE label=17 text="7. A Rare Expedition"
+    CHOICE label=18 text="8. Inspiration!"
+    CHOICE label=108 text="Previous page"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 159   # entries 1-9: the second page
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Sunflora's Diary"   # EoS message_Menu's title
+    CHOICE label=17 text="7. A Rare Expedition"
+    CHOICE label=18 text="8. Inspiration!"
+    CHOICE label=19 text="9. Back Home!"
+    CHOICE label=109 text="Previous page"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 160   # entries 1-10: the second page
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Sunflora's Diary"   # EoS message_Menu's title
+    CHOICE label=17 text="7. A Rare Expedition"
+    CHOICE label=18 text="8. Inspiration!"
+    CHOICE label=19 text="9. Back Home!"
+    CHOICE label=20 text="10. Oh My Gosh! Dusknoir!"
+    CHOICE label=110 text="Previous page"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 161   # entries 1-11: the second page
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Sunflora's Diary"   # EoS message_Menu's title
+    CHOICE label=17 text="7. A Rare Expedition"
+    CHOICE label=18 text="8. Inspiration!"
+    CHOICE label=19 text="9. Back Home!"
+    CHOICE label=20 text="10. Oh My Gosh! Dusknoir!"
+    CHOICE label=21 text="11. Where's Grovyle?"
+    CHOICE label=111 text="Previous page"
+    JUMP_LABEL 0   # (B): back to the question
+  LABEL 11   # 1. What a Scream!
+    MSG_INSTANT text="{CENTER_ALIGN}Sunflora's Oh My Gosh Diary\n{CENTER_ALIGN}Entry 1: What a Scream!\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="Oh my gosh! So glad to meet you! I'm Sunflora,\nan apprentice at the guild!"   # EoS message_Mail
+    MSG_INSTANT text="Eek! But does this mean someone else is\nreading my diary besides me?!"   # EoS message_Mail
+    MSG_INSTANT text="Double-eek! Is someone sneaking a peek?"   # EoS message_Mail
+    MSG_INSTANT text="Oh my gosh! How horrifying! Eeek!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 12   # 2. That Silly Loudred!
+    MSG_INSTANT text="{CENTER_ALIGN}Sunflora's Oh My Gosh Diary\n{CENTER_ALIGN}Entry 2: That Silly Loudred!\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="Oh my gosh! That silly Loudred! Ooooh! He can\nbe so absentminded!"   # EoS message_Mail
+    MSG_INSTANT text="Everyone knows that if you get totally wiped\nout in a dungeon...you lose some items...and\nhalf your money!"   # EoS message_Mail
+    MSG_INSTANT text="But of course that silly Loudred forgets all\nthat and goes storming off into the dungeon..."   # EoS message_Mail
+    MSG_INSTANT text="And that wound up making us both wipe out!\nSo I got sent back to the guild too!"   # EoS message_Mail
+    MSG_INSTANT text="Eek! So frustrating! Oh my gosh, I never, ever\nwant to go to a dungeon with Loudred again!"   # EoS message_Mail
+    MSG_INSTANT text="P.S. Two new kids joined the guild!"   # EoS message_Mail
+    MSG_INSTANT text="I think they were called {NAME_1} and\n{NAME_0}..."   # EoS message_Mail
+    MSG_INSTANT text="Oh my gosh. They're both adorable. Yippee!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 13   # 3. Lovely Food!
+    MSG_INSTANT text="{CENTER_ALIGN}Sunflora's Oh My Gosh Diary\n{CENTER_ALIGN}Entry 3: Lovely Food!\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="Tomorrow, I'll be off exploring with Bidoof."   # EoS message_Mail
+    MSG_INSTANT text="That Bidoof is sure to wander needlessly, so\nI should stock up on lots of food."   # EoS message_Mail
+    MSG_INSTANT text="Oh? Why do we need lots of food?"   # EoS message_Mail
+    MSG_INSTANT text="Well, as you move around in a dungeon, you'll\nget hungry as your Belly empties of food."   # EoS message_Mail
+    MSG_INSTANT text="If your Belly gets empty, you'll get weaker and\nweaker...until you faint! Oh my gosh! Terrible!"   # EoS message_Mail
+    MSG_INSTANT text="Bidoof is a little short on experience, so I'll\nback him up."   # EoS message_Mail
+    MSG_INSTANT text="P.S. I plan to write about how my exploration\nwent with Bidoof..."   # EoS message_Mail
+    MSG_INSTANT text="Now that should really be something to look\nforward to! Eek!"   # EoS message_Mail
+    MSG_INSTANT text="...Which again makes me think that someone\nmay be peeking at my diary?"   # EoS message_Mail
+    MSG_INSTANT text="Oh my gosh! How horrifying!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 14   # 4. Exploration Basics
+    MSG_INSTANT text="{CENTER_ALIGN}Sunflora's Oh My Gosh Diary\n{CENTER_ALIGN}Entry 4: Exploration Basics\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="I promised, and now I'll deliver! Here's my\nreport on exploring with Bidoof!"   # EoS message_Mail
+    MSG_INSTANT text="Oh my gosh! I was amazed at how little Bidoof\nknew about exploring."   # EoS message_Mail
+    MSG_INSTANT text="An example! If an enemy stands beside you,\npushing  will make you face it. Easy, right?"   # EoS message_Mail
+    MSG_INSTANT text="He didn't even know that!"   # EoS message_Mail
+    MSG_INSTANT text="But all he needed was a little coaching.{WAIT_PRESS} When I\ntaught him, Bidoof picked things up quickly.\nHe's not so bad after all! Oh my gosh!"   # EoS message_Mail
+    MSG_INSTANT text="We got the job done too! ♪{WAIT_PRESS} Another fun day!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 15   # 5. Types and Matchups
+    MSG_INSTANT text="{CENTER_ALIGN}Sunflora's Oh My Gosh Diary\n{CENTER_ALIGN}Entry 5: Types and Matchups\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="Oh my gosh! I had a nasty scare the other day!"   # EoS message_Mail
+    MSG_INSTANT text="While exploring a dungeon, I was careless and\ntook a hit from a Fire-type move! Silly me!"   # EoS message_Mail
+    MSG_INSTANT text="I'm a Grass type! So I ended up taking a lot of\ndamage! Eek!"   # EoS message_Mail
+    MSG_INSTANT text="I should really explain what all this is about."   # EoS message_Mail
+    MSG_INSTANT text="As you know, Pokémon come in many types,\nlike Fire and Water."   # EoS message_Mail
+    MSG_INSTANT text="All moves have types too! The matchup\nbetween the attacking move's type and the\ndefending Pokémon's type affects damage!"   # EoS message_Mail
+    MSG_INSTANT text="As a Grass type, I should really watch out for\nFire-type moves! Knowing how types match up\nis so important."   # EoS message_Mail
+    MSG_INSTANT text="P.S. When I got into trouble because of all\nthis...{WAIT_PRESS} It was Loudred who saved me."   # EoS message_Mail
+    MSG_INSTANT text="Thank you, Loudred."   # EoS message_Mail
+    MSG_INSTANT text="That other time I yelled at him! I said, \"Oh my\ngosh, Loudred! I never want to go exploring\nwith you ever again!\""   # EoS message_Mail
+    MSG_INSTANT text="But...eek! Am I ever sorry for saying that!\nI take back everything nasty I said!"   # EoS message_Mail
+    MSG_INSTANT text="I wonder if he would go to a dungeon with me\never again?"   # EoS message_Mail
+    MSG_INSTANT text="I think I will go apologize to him sincerely\ntomorrow. Yes, that's what I will do."   # EoS message_Mail
+    MSG_INSTANT text="I'm sorry, Loudred. I hope we can keep on\nbeing teammates."   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 16   # 6. Mystery!
+    MSG_INSTANT text="{CENTER_ALIGN}Sunflora's Oh My Gosh Diary\n{CENTER_ALIGN}Entry 6: Mystery!\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="Something very mysterious happened at our\nguild the other day!"   # EoS message_Mail
+    MSG_INSTANT text="We were in the guild when (oh my gosh!) the\nplace was stunk up by an atrocious stench!"   # EoS message_Mail
+    MSG_INSTANT text="Oh my gosh! I'd never experienced such a foul\ncloud of fumes. It was an eek-worthy moment!"   # EoS message_Mail
+    MSG_INSTANT text="But...everyone denied responsibility for it!"   # EoS message_Mail
+    MSG_INSTANT text="But there's no fooling me! Oh my gosh, I know\nwhat I smelled, and there was no mistaking it!"   # EoS message_Mail
+    MSG_INSTANT text="Eek, how mysteriously it crept upon us!"   # EoS message_Mail
+    MSG_INSTANT text="Who is the culprit?! Eek!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 17   # 7. A Rare Expedition
+    MSG_INSTANT text="{CENTER_ALIGN}Sunflora's Oh My Gosh Diary\n{CENTER_ALIGN}Entry 7: A Rare Expedition\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="In the morning briefing, Chatot told us\nsomething that's worth a good scream. Eek!"   # EoS message_Mail
+    MSG_INSTANT text="There's an expedition coming up! Yippee!"   # EoS message_Mail
+    MSG_INSTANT text="Oh my gosh! It's been simply ages since our\nlast one!"   # EoS message_Mail
+    MSG_INSTANT text="On our last expedition, we brought home simply\nmassive amounts of treasures!"   # EoS message_Mail
+    MSG_INSTANT text="We shared everything with everyone in\nTreasure Town. It was a happy, happy time!"   # EoS message_Mail
+    MSG_INSTANT text="Oooh, the upcoming expedition should be fun!\nI wonder where we'll explore this time?"   # EoS message_Mail
+    MSG_INSTANT text="My roommate Chimecho and I got all excited\nguessing about the destination!"   # EoS message_Mail
+    MSG_INSTANT text="Of course, I'm going to do everything I can to\nbe picked for the expedition!"   # EoS message_Mail
+    MSG_INSTANT text="Oooh, I'm feeling motivated! Yippee!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 18   # 8. Inspiration!
+    MSG_INSTANT text="{CENTER_ALIGN}Sunflora's Oh My Gosh Diary\n{CENTER_ALIGN}Entry 8: Inspiration!\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="Oh my gosh! Something happened that was\ntotally uplifting!"   # EoS message_Mail
+    MSG_INSTANT text="Tonight, Team {TEAM_NAME} had to go without\ndinner for some silly reason..."   # EoS message_Mail
+    MSG_INSTANT text="While we were eating (oh my gosh!), Bidoof\nwas leaving a part of his dinner untouched!"   # EoS message_Mail
+    MSG_INSTANT text="And this is Bidoof, right? The one we call the\n\"bottomless barrel\" because of his big appetite!"   # EoS message_Mail
+    MSG_INSTANT text="Whatever could have caused that?! Maybe he's\nheartbroken!"   # EoS message_Mail
+    MSG_INSTANT text="Well, I guessed that at first. But then I\nfigured out what he was really doing."   # EoS message_Mail
+    MSG_INSTANT text="He was leaving some of his dinner for\n{NAME_0}'s team."   # EoS message_Mail
+    MSG_INSTANT text="Then (oh my gosh!) the others noticed too."   # EoS message_Mail
+    MSG_INSTANT text="So we all did what Bidoof was doing. We left\nbits and pieces of our dinner.{WAIT_PRESS} (Though Loudred\nagonized over the decision to the end.)"   # EoS message_Mail
+    MSG_INSTANT text="Yippee! Everyone pitched in to help! How sweet\nof them! Oh my gosh, I am getting emotional!"   # EoS message_Mail
+    MSG_INSTANT text="In the end, we decided to share the smaller\nthings ourselves and leave them with one\nwhole {COLOR PINK}Apple{RESET} each!"   # EoS message_Mail
+    MSG_INSTANT text="Chimecho, Bidoof, and I will keep those two\n{COLOR PINK}Apples{RESET} for the night."   # EoS message_Mail
+    MSG_INSTANT text="Tomorrow morning, we'll give them to\nTeam {TEAM_NAME}."   # EoS message_Mail
+    MSG_INSTANT text="They must be hungry now, but they have to\nendure it just a little longer..."   # EoS message_Mail
+    MSG_INSTANT text="We all have to stick together and try to make\nit into the expedition party!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 19   # 9. Back Home!
+    MSG_INSTANT text="{CENTER_ALIGN}Sunflora's Oh My Gosh Diary\n{CENTER_ALIGN}Entry 9: Back Home!\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="We just got back from our expedition now!\nOh my gosh! Am I exhausted!"   # EoS message_Mail
+    MSG_INSTANT text="Ooh! This expedition left a big impression\non me in every way!"   # EoS message_Mail
+    MSG_INSTANT text="Especially the sight of Fogbound Lake...{WAIT_PRESS} Oh my\ngosh, it moved me in ways I can't express!"   # EoS message_Mail
+    MSG_INSTANT text="Oh! But if I write any more details, Uxie would\nbe so upset. And that wouldn't be good! Eek!"   # EoS message_Mail
+    MSG_INSTANT text="This was the best of all the expeditions I've\nattended!"   # EoS message_Mail
+    MSG_INSTANT text="Ooh, I hope I can go with everyone again\nsometime!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 20   # 10. Oh My Gosh! Dusknoir!
+    MSG_INSTANT text="{CENTER_ALIGN}Sunflora's Oh My Gosh Diary\n{CENTER_ALIGN}Entry 10: Oh My Gosh! Dusknoir!\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="Oh my gosh oh my gosh oh my gosh!\nThe famous Dusknoir came to our guild!\nYippee!"   # EoS message_Mail
+    MSG_INSTANT text="And...and...and...! He plans to stay in Treasure\nTown for a while! Yippee!"   # EoS message_Mail
+    MSG_INSTANT text="I got to talk to him! He's wise! And courteous!\nAnd handsome! And oh my gosh...{WAIT_PRESS}yippee!"   # EoS message_Mail
+    MSG_INSTANT text="Yip-yip-yippee! That's what it feels like!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 21   # 11. Where's Grovyle?
+    MSG_INSTANT text="{CENTER_ALIGN}Sunflora's Oh My Gosh Diary\n{CENTER_ALIGN}Entry 11: Where's Grovyle?\n{CENTER_ALIGN}OO Month XX Day, Sunny"   # EoS message_Mail
+    MSG_INSTANT text="The whole guild is now searching for that\nthieving Grovyle."   # EoS message_Mail
+    MSG_INSTANT text="Bidoof, Dugtrio, and I searched Crystal Cave."   # EoS message_Mail
+    MSG_INSTANT text="But our search turned up nothing."   # EoS message_Mail
+    MSG_INSTANT text="Where could that Grovyle be...?"   # EoS message_Mail
+    MSG_INSTANT text="But he must be caught, no matter what!"   # EoS message_Mail
+    MSG_INSTANT text="For Uxie's sake too, we'll catch that criminal!"   # EoS message_Mail
+    MSG_INSTANT text="P.S. That silly Bidoof...{WAIT_PRESS} Oh my gosh, he was\nno help looking for Grovyle..."   # EoS message_Mail
+    MSG_INSTANT text="Not only that, he even brought home a crystal\nas a souvenir! Eeek!"   # EoS message_Mail
+    MSG_INSTANT text="That reminds me...{WAIT_PRESS} When we were leaving\nCrystal Cave, I caught Bidoof grinning to\nhimself..."   # EoS message_Mail
+    MSG_INSTANT text="Now that I think about it... Oh my gosh, that\nwas him grinning about that crystal!"   # EoS message_Mail
+    MSG_INSTANT text="Oh my gosh, I never suspected Bidoof could\nleer in such an icky way! Eek!"   # EoS message_Mail
+    MSG_INSTANT text="It's another new discovery! Eek!"   # EoS message_Mail
+    JUMP_LABEL 99
+  LABEL 99
+    TEXTBOX_CLEAR
+    # eos: SetAnimation<object ...>(20): the book closes
+    JUMP_SCRIPT END_TALK
+end
+
+# ---- diaries.py: end ----
+
+objects g15_s1_objs
+    # EoS enter.sse layer 5: NULL_7 (3x3 at (32.5, 16.5), enter04) over the diary (g01p09a1,
+    # no GBA picture): its bottom row, so the hero can face it from below
+    object kind=15 w=3 h=1 x=32.5 y=17.5 script2=g15_diary   # EoS G01P09A enter04
+end
+
 actors g15_s10_lives
     actor kind=0 facing=NORTH x=27 y=25.5 script=ch3_hero   # entry 1
     actor kind=4 facing=NORTH x=27 y=28.5 script=ch3_partner
@@ -4750,6 +5323,7 @@ script g15_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Sunflora's r
     DEBUGINFO line=4685
     SELECT_MAP SKY_GUILD_SUNFLORA_ROOM
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
+    SELECT_ENTITIES group=-1 sector=1   # the diary
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
     COND_EQUAL 1 0
     JUMP_LABEL 0
@@ -4769,6 +5343,12 @@ script g16_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_CREW
     HALT
 end
 
+objects g16_s1_objs
+    # EoS enter.sse layer 5: NULL_7 (2x2 at (27, 30), enter04) over the diary (g01p10a1, no
+    # GBA picture)
+    object kind=15 w=2 h=2 x=27 y=30 script2=g16_diary   # EoS G01P10A enter04
+end
+
 actors g16_s10_lives
     actor kind=0 facing=SOUTH x=27 y=21.5 script=ch3_hero   # entry 1
     actor kind=4 facing=SOUTH x=27 y=18.5 script=ch3_partner
@@ -4785,6 +5365,7 @@ script g16_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Bidoof's roo
     DEBUGINFO line=4720
     SELECT_MAP SKY_GUILD_BIDOOF_ROOM
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
+    SELECT_ENTITIES group=-1 sector=1   # the diary
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
     COND_EQUAL 1 0
     JUMP_LABEL 0
@@ -4797,6 +5378,7 @@ script g16_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Bidoof's roo
     FADE_IN wait=FALSE frames=-1
     RET
 end
+
 
 
 
@@ -57866,7 +58448,7 @@ end
 
 sectors g15
     sector events=g15_s0_evts station=15
-    sector
+    sector objects=g15_s1_objs
     sector
     sector
     sector
@@ -57880,7 +58462,7 @@ end
 
 sectors g16
     sector events=g16_s0_evts station=16
-    sector
+    sector objects=g16_s1_objs
     sector
     sector
     sector
