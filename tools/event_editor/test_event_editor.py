@@ -84,7 +84,8 @@ class SceneFormat(unittest.TestCase):
             self.assertEqual(c1, c2)
 
     def test_committed_scenes_keep_debug_lines(self):
-        """Each script starts with DEBUGINFO line=N, compiled with #line N (the modern build records it)."""
+        """Each script starts with DEBUGINFO, compiled with #line N (the modern build records it).
+        N is line= when given, else the DEBUGINFO's own line in the scene file (generated scripts)."""
         for f in SCENE_FILES:
             model = scenes.parse(f.read_text(), f.name)
             c = scenes.compile_c(model, f.name)
@@ -93,8 +94,8 @@ class SceneFormat(unittest.TestCase):
                     continue
                 first = next(r for r in b["rows"] if r["type"] == "cmd")
                 self.assertEqual(first["op"], "DEBUGINFO", b["name"])
-                self.assertTrue(first["args"], f"{b['name']}: DEBUGINFO without line=")
-                self.assertIn(f'#line {first["args"][0]} "{model["debug_file"]}"\n    DEBUGINFO_O({first["args"][0]}),', c)
+                n = first["args"][0] if first["args"] else first["line"]
+                self.assertIn(f'#line {n} "{model["debug_file"]}"\n    DEBUGINFO_O({n}),', c, b["name"])
 
     def test_sample_compiles(self):
         m = scenes.parse(SAMPLE, "t.scene")
