@@ -37,6 +37,7 @@
 #include "constants/script_dungeon_id.h"
 #include "constants/trap.h"
 #include "event_flag.h"
+#include "runtime.h"
 #include "adventure_info.h"
 #include "menu_input.h"
 #include "music_util.h"
@@ -133,6 +134,7 @@ struct SkyFloor {
 #include "data/sky_crystal_cave_floors.h"
 #include "data/sky_crystal_crossing_floors.h"
 #include "data/sky_crystal_lake_floors.h"
+#include "data/sky_dojo_maze_floors.h"
 
 _Static_assert(sizeof(FloorProperties) == 0x1C, "FloorProperties is EoS's floor layout (0x00-0x1B)");
 
@@ -147,6 +149,11 @@ struct SkyDungeon {
     u8 deepTileset; /* from floor deepFrom on, this Red tileset id (0: none) */
     u8 deepFrom;
 };
+
+/* A SkyDungeon's tileset / music: Red's own (the dojo's mazes: EoS's maze
+ * tilesets and song are not converted). */
+#define SKY_TILESET_RED 0xFF
+#define SKY_MUSIC_RED 0
 
 static const struct SkyDungeon sDrenchedBluff = {
     sDrenchedBluffFloors, sDrenchedBluffFloorCount, SKY_DRENCHED_BLUFF_TILESET, FIXED_ROOM_NONE, 0,
@@ -291,6 +298,46 @@ static const struct SkyDungeon sCrystalLake = {
     sCrystalLakeFloors, sCrystalLakeFloorCount, SKY_CRYSTAL_LAKE_TILESET,
     FIXED_ROOM_MT_STEEL_SKARMORY, 0,
     MUS_SKY_BOSS_BATTLE, /* EoS: silence, then the cutscene's Boss Battle! */
+};
+
+/* Marowak Dojo's training mazes (DEC-150): EoS's ten mazes (dungeons 180-189,
+ * mappa_s.bin floor list 0x35, 5 floors each: their species at levels 1, 10,
+ * 20, 25 and 35, Oran Berries, Poké and Escape Orbs) under Red's 17 mazes,
+ * each by its type. Red's tileset, music and 5-floor run
+ * (gRuntimeConfig.pmd2_training_grounds) stay. */
+#define SKY_MAZE(name) { name##Floors, name##FloorCount, SKY_TILESET_RED, FIXED_ROOM_NONE, 0, SKY_MUSIC_RED }
+static const struct SkyDungeon sDojoMazes[] = {
+    SKY_MAZE(sNormalFlyMaze),
+    SKY_MAZE(sDarkFireMaze),
+    SKY_MAZE(sRockWaterMaze),
+    SKY_MAZE(sGrassMaze),
+    SKY_MAZE(sElecSteelMaze),
+    SKY_MAZE(sIceGroundMaze),
+    SKY_MAZE(sFightPsychMaze),
+    SKY_MAZE(sPoisonBugMaze),
+    SKY_MAZE(sDragonMaze),
+    SKY_MAZE(sGhostMaze),
+};
+
+/* Red's maze (DUNGEON_NORMAL_MAZE_2 .. DUNGEON_STEEL_MAZE) -> EoS's maze of its type. */
+static const u8 sDojoMazeOfRedMaze[DUNGEON_STEEL_MAZE - DUNGEON_NORMAL_MAZE_2 + 1] = {
+    0, /* Normal -> Normal/Fly */
+    1, /* Fire -> Dark/Fire */
+    2, /* Water -> Rock/Water */
+    3, /* Grass */
+    4, /* Electric -> Elec/Steel */
+    5, /* Ice -> Ice/Ground */
+    6, /* Fighting -> Fight/Psych */
+    5, /* Ground -> Ice/Ground */
+    0, /* Flying -> Normal/Fly */
+    6, /* Psychic -> Fight/Psych */
+    7, /* Poison -> Poison/Bug */
+    7, /* Bug -> Poison/Bug */
+    2, /* Rock -> Rock/Water */
+    9, /* Ghost */
+    8, /* Dragon */
+    1, /* Dark -> Dark/Fire */
+    4, /* Steel -> Elec/Steel */
 };
 
 bool8 SkyStory_IsBeachCave(u8 dungeonId)
@@ -451,6 +498,9 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sCrystalCrossing;
     if (dungeonId == DUNGEON_PITFALL_VALLEY)
         return &sCrystalLake;
+    if (dungeonId >= DUNGEON_NORMAL_MAZE_2 && dungeonId <= DUNGEON_STEEL_MAZE
+        && gRuntimeConfig.pmd2_training_grounds)   /* EoS's 5 floors; Red's 3 + boss otherwise */
+        return &sDojoMazes[sDojoMazeOfRedMaze[dungeonId - DUNGEON_NORMAL_MAZE_2]];
     return NULL;
 }
 
@@ -521,11 +571,15 @@ static void ApplyEosFloor(const struct SkyDungeon *d, const struct SkyFloor *fl)
     FloorProperties *fp = &gDungeon->floorProperties;
     u8 *dst = (u8 *)fp;
     u8 music = fp->bgMusic;
+    u8 tileset = fp->tileset;
     s32 i;
 
     for (i = 0; i < (s32)sizeof(FloorProperties); i++)
         dst[i] = fl->props[i];
-    fp->tileset = d->tileset;
+    if (d->tileset != SKY_TILESET_RED)
+        fp->tileset = d->tileset;
+    else
+        fp->tileset = tileset;
     if (d->deepTileset != 0 && fl - d->floors + 1 >= d->deepFrom)
         fp->tileset = d->deepTileset;
     fp->bgMusic = music;
@@ -615,7 +669,7 @@ s32 SkyStory_GetDungeonBgm(s32 defaultSong)
     const struct SkyDungeon *d = EosDungeon(gDungeon->unk644.dungeonLocation.id);
 
     if (d != NULL)
-        return d->music;
+        return d->music != SKY_MUSIC_RED ? d->music : defaultSong;
     if (!SkyStory_IsBeachCave(gDungeon->unk644.dungeonLocation.id))
         return defaultSong;
     if (gDungeon->floorProperties.fixedRoomNumber == FIXED_ROOM_SINISTER_WOODS_TEAM_MEANIES)

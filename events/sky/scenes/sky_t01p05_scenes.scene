@@ -12,11 +12,13 @@ debug_file src/data/ground/sky/ground_data_t01p05_station.h
 #            src/textbox.c SPECIAL_TEXT_DOJO_LIST, then EoS's caution)
 #   group 1  m00p0501, the first visit (EoS EVENT_M00_05), translated by
 #            tools/event_editor/eos_import.py and tuned by hand
+#   group 2  m00p0901, back from a maze: Marowak's "You've completed it!" or
+#            "You couldn't get through..." (fainted or escaped)
 #
 # Entries (GROUND_ENTER_LINK): 1 from Treasure Town, 3 the first visit (the
-# square's door: group 1), 4 where m00p0501 leaves the team. Back from a maze
-# (START_MODE: the dungeon won or lost; GETOUT_T00E01A -> EVENT_DIVIDE) the
-# team stands at the mazes' doorway.
+# square's door: group 1), 4 where m00p0501 and m00p0901 leave the team. Back
+# from a maze (START_MODE: the dungeon won or lost; GETOUT_T00E01A ->
+# EVENT_DIVIDE) group 2 plays.
 
 ```c
 #include "sky_story.h"
@@ -43,22 +45,20 @@ script g0_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # EoS T01P03A e
     DEBUGINFO line=43
     CJUMP_VAR GROUND_ENTER_LINK
     COND_EQUAL 3 0   # the first visit: m00p0501
-    SELECT_MAP SKY_MAROWAK_DOJO
-    UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
-    SELECT_ENTITIES group=-1 sector=1   # Marowak
     CJUMP_VAR START_MODE
-    COND_EQUAL STARTMODE_DUNGEON_WON 1
+    COND_EQUAL STARTMODE_DUNGEON_WON 1   # back from a training maze: m00p0901
     COND_EQUAL STARTMODE_DUNGEON_LOST 1
     COND_EQUAL STARTMODE_10 1
     COND_EQUAL STARTMODE_11 1
+    SELECT_MAP SKY_MAROWAK_DOJO
+    UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
+    SELECT_ENTITIES group=-1 sector=1   # Marowak
     CJUMP_VAR GROUND_ENTER_LINK
     COND_EQUAL 4 2
     SELECT_LIVES group=-1 sector=2   # from Treasure Town (entry 1)
     JUMP_LABEL 3
   LABEL 1
-    SELECT_LIVES group=-1 sector=3   # back from a training maze: at its doorway
-    UPDATE_VARINT CALC_SET START_MODE 1   # once: a later visit comes in from the town
-    JUMP_LABEL 3
+    JUMP_STATION 2 0
   LABEL 2
     SELECT_LIVES group=-1 sector=4   # where m00p0501 left them (entry 4)
   LABEL 3
@@ -171,7 +171,8 @@ actors g0_s2_lives
 end
 
 actors g0_s3_lives
-    actor kind=0 facing=SOUTH x=37 y=19.5 script=g0_hero   # back from a maze: its doorway
+    # (unused since group 2: the mazes' doorway; kept so the sectors keep their numbers)
+    actor kind=0 facing=SOUTH x=37 y=19.5 script=g0_hero
     actor kind=4 facing=SOUTH x=34 y=19.5 script=g0_partner
 end
 
@@ -332,9 +333,122 @@ actors g1_s0_lives
     actor kind=SKY_LIVES_MAROWAK facing=SOUTH x=31.5 y=26.5 script=g1_s0_marowak   # EoS NPC_GARAGARA
 end
 
+# ------------------------------------------------------------------------
+# group 2: EoS m00p0901 (T01P03A), back from a training maze
+# ------------------------------------------------------------------------
+# EoS: GROUND_START_MODE 8 (cleared) -> "You've completed it!"; 9-11
+# (fainted, escaped with an Escape Orb...) -> "You couldn't get through...".
+# Red's START_MODE: STARTMODE_DUNGEON_WON is EoS's 8. Not ported: the first
+# time every maze is cleared (EoS bits 14-24: the Joy Seed, "You've cleared
+# all the training mazes!") and the Final Maze's lines (191-193: the GBA has
+# no Final Maze).
+
+script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=MAROWAK id=SKY_LIVES_MAROWAK   # the text names it
+    BGM_STOP
+    SELECT_MAP SKY_MAROWAK_DOJO
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=136 y=152   # EoS camera_SetMyself<performer 0>
+    WAIT 1
+    CJUMP_VAR START_MODE
+    COND_EQUAL STARTMODE_DUNGEON_WON 1
+    # EoS GROUND_START_MODE 9-11: lost
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    WAIT 30
+    FANFARE_PLAY2 470   # EoS se_Play(8972)
+    AWAIT_CUE_COND 68 1   # -> MAROWAK: sweat
+    AWAIT_CUE 69   # <- MAROWAK done
+    PORTRAIT place=CENTERLEFT_TOP who=MAROWAK emotion=NORMAL
+    MSG_NPC who=MAROWAK text=" Ack!{WAIT_PRESS} You couldn't get through..."
+    MSG_NPC who=MAROWAK text=" But one must try and try again\nin the face of failure..."
+    MSG_NPC who=MAROWAK text=" That's how everyone grows up!"
+    MSG_NPC who=MAROWAK text=" I'll try harder!{WAIT_PRESS} I expect you to\ndo the same.{WAIT_PRESS} We'll all try harder!"
+    AWAIT_CUE_COND 68 2   # -> MAROWAK: CORO_JUMP_ANGRY_FUNC_SERIES
+    AWAIT_CUE 69   # <- MAROWAK done
+    TEXTBOX_CLEAR
+    BGM_SWITCH SKY_WIGGLYTUFFS_GUILD_REMIX
+    JUMP_LABEL 2
+  LABEL 1   # EoS GROUND_START_MODE 8: cleared
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    WAIT 30
+    FANFARE_PLAY2 466   # EoS se_Play(8967)
+    AWAIT_CUE_COND 68 3   # -> MAROWAK: "!"
+    AWAIT_CUE 69   # <- MAROWAK done
+    PORTRAIT place=CENTERLEFT_TOP who=MAROWAK emotion=NORMAL
+    MSG_NPC who=MAROWAK text=" Oh!{WAIT_PRESS} You've completed it!"
+    MSG_NPC who=MAROWAK text=" That's good work, you two!"
+    AWAIT_CUE_COND 68 4   # -> MAROWAK: CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE 69   # <- MAROWAK done
+    BGM_SWITCH SKY_WIGGLYTUFFS_GUILD_REMIX
+    MSG_NPC who=MAROWAK text=" But don't get too comfortable!\nTrain more! Become more powerful!"
+    MSG_NPC who=MAROWAK text=" I'll try harder!{WAIT_PRESS} I expect you to\ndo the same.{WAIT_PRESS} We'll all try harder!"
+    TEXTBOX_CLEAR
+  LABEL 2
+    UPDATE_VARINT CALC_SET START_MODE 1   # once: a later visit comes in from the town
+    # EoS: the scene ends and the hall's free roam goes on where it stands
+    SKY_GOTO_MAP MAP_SKY_MAROWAK_DOJO 4
+    HALT
+end
+
+script g2_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g2_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g2_s0_marowak   # EoS actor NPC_GARAGARA, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=MAROWAK id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+  LABEL 0
+    AWAIT_CUE 68
+    COND_EQUAL 1 1
+    COND_EQUAL 2 2
+    COND_EQUAL 3 3
+    COND_EQUAL 4 4
+    JUMP_LABEL 0
+  LABEL 1
+    CALL_SCRIPT SWEAT_FUNC   # EoS EFFECT_SWEAT_DROPS_FROM_BOTH_SIDES_MEDIUM
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 2
+    CALL_SCRIPT JUMP_ANGRY_FUNC   # EoS CORO_JUMP_ANGRY_FUNC_SERIES
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 3
+    CALL_SCRIPT NOTICE_FUNC   # EoS EFFECT_EXCLAMATION_MARK
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 4
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    JUMP_LABEL 0
+end
+
+actors g2_s0_lives
+    actor kind=0 facing=NORTH x=33.5 y=28.5 script=g2_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=29.5 y=28.5 script=g2_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_MAROWAK facing=SOUTH x=31.5 y=25.5 script=g2_s0_marowak   # EoS NPC_GARAGARA
+end
+
 stations
     g0_s0_station
     g1_s0_station
+    g2_s0_station
 end
 
 sectors g0
@@ -349,7 +463,12 @@ sectors g1
     sector actors=g1_s0_lives station=1
 end
 
+sectors g2
+    sector actors=g2_s0_lives station=2
+end
+
 groups
     g0
     g1
+    g2
 end

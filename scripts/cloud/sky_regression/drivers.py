@@ -452,14 +452,51 @@ def boards(run):
 
 def dojo(run):
     """Marowak Dojo (DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT): mash through
-    m00p0501 to the hall's free roam. Posts "dojo_free" with the map name."""
+    m00p0501 to the hall's free roam. Posts "dojo_free" with the map name.
+    Then the mazes' doorway: the list's first maze (Normal Maze), Yes;
+    "dojo_maze" on B1F; the leader's HP poked to 1 and A pressed until he
+    faints; "dojo_back" with Marowak's lines (m00p0901) on the way back to
+    the hall's free roam."""
+    import struct
     d = D(run)
     game = run.game
     f = yield from d.mash_until(lambda f: game.ground_free(f) and game.map_name(f) == "MAP_SKY_MAROWAK_DOJO"
                                 and f.n > 1500)
     run.data["dojo_free"] = game.map_name(f)
     d.post("dojo_free")
-    yield from d.idle(60)
+    yield from d.idle(30)
+    yield from ch3_goto(d, 37, None)
+    for _ in range(300):   # up into enter02 (35, 15): the maze list
+        yield from d.step("UP")
+        if d.f.text:
+            break
+    for _ in range(12):    # the first maze, the caution's Yes
+        yield from d.press("A", 4, 40)
+        if game.in_dungeon(d.f):
+            break
+    for _ in range(2000):
+        yield from d.step()
+        if game.in_dungeon(d.f):
+            break
+    yield from d.idle(400)
+    d.post("dojo_maze", game.dungeon_location(d.f))
+    base = d.f.u32(run.syms["gDungeon"])
+    info = d.f.u32(d.f.u32(base + game._dungeon_offsets(d.f)[0]) + 0x70)
+    run.emu.write(info + 0xE, struct.pack("<h", 1))   # EntityInfo.HP
+    for k in range(6000):
+        yield from d.step("A" if k % 8 == 0 else 0)
+        if not game.in_dungeon(d.f) and game.map_name(d.f) == "MAP_SKY_MAROWAK_DOJO":
+            break
+    lines = []
+    for k in range(80):
+        yield from d.idle(20)
+        if d.f.text and d.f.text not in lines:
+            lines.append(d.f.text)
+        if game.ground_free(d.f) and k > 5:
+            break
+        yield from d.press("A", 4, 4)
+    d.post("dojo_back", lines)
+    yield from d.idle(30)
 
 
 def ch5(run):
