@@ -26,7 +26,7 @@ EWRAM_DATA TeamInventory gTeamInventory = {0}; // NDS=0213BEF8
 EWRAM_INIT TeamInventory *gTeamInventoryRef = {NULL}; // NDS=020EAF98
 
 static void SortKecleonShopInventory(void);
-static bool8 AddKecleonWareItem(u8 itemIndex);
+static bool8 AddKecleonWareItem(ItemId itemIndex);
 static void sub_8090F58(u8 *, u8 *, Item *, const unkStruct_8090F58 *);
 
 #define UNK_8108F64_ARR_COUNT 64
@@ -216,7 +216,7 @@ u8 GetRankRewardItemId(u8 rank)
     return sRankRewardItems[rank];
 }
 
-void GrantRankRewardItem(u8 itemId)
+void GrantRankRewardItem(ItemId itemId)
 {
     Item item;
 
@@ -286,7 +286,7 @@ s32 GetStorageDepositQuantity(const Item *slot)
 
 /* Ranked-capacity cost of depositing `quantity` of itemId.
  * Storage stack items cost 1 only when opening a new stack (id was empty). */
-s32 GetStorageDepositCapacityCost(u8 itemId, s32 quantity)
+s32 GetStorageDepositCapacityCost(ItemId itemId, s32 quantity)
 {
     if (quantity <= 0 || itemId >= STORAGE_SIZE)
         return 0;
@@ -295,7 +295,7 @@ s32 GetStorageDepositCapacityCost(u8 itemId, s32 quantity)
     return quantity;
 }
 
-bool8 CanAddQuantityToStorage(u8 itemId, s32 quantity)
+bool8 CanAddQuantityToStorage(ItemId itemId, s32 quantity)
 {
     s32 newQty;
     s32 maxQty;
@@ -343,7 +343,7 @@ s32 GetNumberOfFilledInventorySlots(void)
 }
 
 // arm9.bin::02060FB0
-bool8 IsThrownItem(u8 id)
+bool8 IsThrownItem(ItemId id)
 {
   if ((GetItemCategory(id) != CATEGORY_THROWN_LINE) && (GetItemCategory(id) != CATEGORY_THROWN_ARC))
     return FALSE;
@@ -353,7 +353,7 @@ bool8 IsThrownItem(u8 id)
 
 /* Items that occupy one ranked-capacity slot regardless of quantity.
  * Compact mode: only Stick and Gravelerock. Otherwise: all thrown items. */
-bool8 IsStorageStackItem(u8 id)
+bool8 IsStorageStackItem(ItemId id)
 {
     if (gRuntimeConfig.compact_kangaskhan_storage)
         return (id == ITEM_STICK || id == ITEM_GRAVELEROCK);
@@ -361,7 +361,11 @@ bool8 IsStorageStackItem(u8 id)
 }
 
 // arm9.bin::02060F04
+#ifdef SKY_STORY
+void ItemIdToItem(Item *item, ItemId id, bool8 makeSticky)
+#else
 void ItemIdToItem(Item *item, u8 id, bool8 makeSticky)
+#endif
 {
     if (id != ITEM_NOTHING) {
         item->flags = ITEM_FLAG_EXISTS;
@@ -390,7 +394,7 @@ void ItemIdToItem(Item *item, u8 id, bool8 makeSticky)
 }
 
 // arm9.bin::02060E80
-void InitBulkItem(BulkItem *dst, u8 id)
+void InitBulkItem(BulkItem *dst, ItemId id)
 {
     if (id != ITEM_NOTHING) {
         dst->id = id;
@@ -444,7 +448,7 @@ void ItemToBulkItem(BulkItem *dst, Item *src)
 }
 
 // arm9.bin::02060DA8
-u8 GetItemCategory(u8 index)
+u8 GetItemCategory(ItemId index)
 {
     return gItemParametersData[index].category;
 }
@@ -494,49 +498,49 @@ s32 GetActualSellPrice(Item *param_1)
 }
 
 // arm9.bin::02060C00
-s32 GetItemBuyPrice(u8 id)
+s32 GetItemBuyPrice(ItemId id)
 {
     return gItemParametersData[id].buyPrice;
 }
 
 // arm9.bin::02060BE8
-s32 GetItemSellPrice(u8 id)
+s32 GetItemSellPrice(ItemId id)
 {
     return gItemParametersData[id].sellPrice;
 }
 
 // arm9.bin::02060BD0
-s32 GetItemOrder(u8 id)
+s32 GetItemOrder(ItemId id)
 {
     return gItemParametersData[id].order;
 }
 
 // arm9.bin::02060BB8
-s32 GetItemPalette(u8 id)
+s32 GetItemPalette(ItemId id)
 {
     return gItemParametersData[id].palette;
 }
 
 // arm9.bin::02060BA0
-u32 GetItemActionType(u8 id)
+u32 GetItemActionType(ItemId id)
 {
     return gItemParametersData[id].actionType;
 }
 
 // arm9.bin::02060B84
-u32 GetThrownItemQuantityLimit(u8 id, u32 rangeIndex)
+u32 GetThrownItemQuantityLimit(ItemId id, u32 rangeIndex)
 {
     return gItemParametersData[id].spawnAmountRange[rangeIndex];
 }
 
 // arm9.bin::02060B6C
-u8 *GetItemDescription(u8 id)
+u8 *GetItemDescription(ItemId id)
 {
     return gItemParametersData[id].description;
 }
 
 // arm9.bin::02060B50
-bool8 TestItemAIFlag(u8 id, u32 aiFlag)
+bool8 TestItemAIFlag(ItemId id, u32 aiFlag)
 {
     return gItemParametersData[id].aiFlags[aiFlag];
 }
@@ -545,7 +549,7 @@ bool8 TestItemAIFlag(u8 id, u32 aiFlag)
 // This func probably appends the quantity of 1, but I haven't checked
 // If it appends quantity, we can rename the func
 // arm9.bin::02060AEC
-void BufferItemName(u8* dest, u8 id, struct unkStruct_8090F58* a2)
+void BufferItemName(u8* dest, ItemId id, struct unkStruct_8090F58* a2)
 {
     u8 acStack104[80]; // 85 in NDS
     Item unkItem;
@@ -756,7 +760,7 @@ void FillInventoryGaps(void)
 }
 
 // arm9.bin::020605A4
-s32 FindItemInInventory(u8 id)
+s32 FindItemInInventory(ItemId id)
 {
     s32 i;
     s32 capacity = GetBagCapacity();
@@ -772,7 +776,7 @@ s32 FindItemInInventory(u8 id)
 }
 
 // arm9.bin::02060540
-s32 GetItemCountInInventory(u8 id)
+s32 GetItemCountInInventory(ItemId id)
 {
     s32 i;
     s32 count = 0;
@@ -789,7 +793,7 @@ s32 GetItemCountInInventory(u8 id)
 }
 
 // arm9.bin::0206049C
-s32 GetItemPossessionCount(u8 id)
+s32 GetItemPossessionCount(ItemId id)
 {
     s32 count = GetItemCountInInventory(id);
     s32 i = 0;
@@ -828,7 +832,11 @@ void ClearItemSlotAt(u32 index)
 }
 
 // arm9.bin::020603D4
+#ifdef SKY_STORY
+bool8 AddItemIdToInventory(ItemId id, bool8 makeSticky)
+#else
 bool8 AddItemIdToInventory(u8 id, bool8 makeSticky)
+#endif
 {
     Item item;
 
@@ -922,7 +930,7 @@ void AddToTeamMoney(s32 amount)
 }
 
 // arm9.bin::0206011C
-u16 GetItemMoveID(u8 index)
+u16 GetItemMoveID(ItemId index)
 {
     return gItemParametersData[index].moveID;
 }
@@ -969,8 +977,8 @@ u32 sub_80913E0(Item* slot, u32 windowId, STATUSTEXTS(statuses))
 // arm9.bin::0205FF28
 bool8 IsShoppableItem(u32 id)
 {
-    u8 id_;
-    id = (u8)id;
+    ItemId id_;
+    id = (ItemId)id;
     id_ = id;
 
     if (id != ITEM_NOTHING
@@ -987,7 +995,7 @@ bool8 IsShoppableItem(u32 id)
 }
 
 // arm9.bin::0205FEFC
-bool8 IsNotMoneyOrUsedTMItem(u8 id)
+bool8 IsNotMoneyOrUsedTMItem(ItemId id)
 {
     if (id == ITEM_NOTHING)
         return FALSE;
@@ -999,7 +1007,7 @@ bool8 IsNotMoneyOrUsedTMItem(u8 id)
 }
 
 // arm9.bin::0205FEAC
-bool8 IsNotSpecialItem(u8 id)
+bool8 IsNotSpecialItem(ItemId id)
 {
     if (id == ITEM_NOTHING)
         return FALSE;
@@ -1017,7 +1025,7 @@ bool8 IsNotSpecialItem(u8 id)
 }
 
 // arm9.bin::0205FE78
-bool8 IsEdibleItem(u8 id)
+bool8 IsEdibleItem(ItemId id)
 {
     if (!(GetItemCategory(id) == CATEGORY_BERRIES_SEEDS_VITAMINS
         || GetItemCategory(id) == CATEGORY_FOOD_GUMMIES)) {
@@ -1027,7 +1035,7 @@ bool8 IsEdibleItem(u8 id)
 }
 
 // arm9.bin::0205FE10
-bool8 IsHMItem(u8 id)
+bool8 IsHMItem(ItemId id)
 {
     if (id == ITEM_HM_CUT)
         return TRUE;
@@ -1064,7 +1072,7 @@ u32 GetMoneyValueHeld(BulkItem* slot)
 static const u16 sGummiStatBoostsFlags[] = {1, 2, 4, 8};
 
 // arm9.bin::0205FC30
-void GetGummiItemStatBoost(Pokemon* pokemon, u8 id, bool8 checkBoostFlags, Gummi *gummi)
+void GetGummiItemStatBoost(Pokemon* pokemon, ItemId id, bool8 checkBoostFlags, Gummi *gummi)
 {
   // item stat buff?
   s8 result;
@@ -1178,7 +1186,7 @@ u8 GetBestGummiIndexForTypes(u8 type0, u8 type1)
     return best;
 }
 
-bool8 IsGummiItem(u8 id)
+bool8 IsGummiItem(ItemId id)
 {
     if (id == ITEM_WONDER_GUMMI)
         return TRUE;
@@ -1358,7 +1366,7 @@ void ChooseKecleonShopInventory(u8 index)
 }
 
 // arm9.bin::0205F850
-bool8 AddKecleonShopItem(u8 itemIndex)
+bool8 AddKecleonShopItem(ItemId itemIndex)
 {
     BulkItem held;
     s32 i;
@@ -1474,7 +1482,7 @@ void ChooseKecleonWareInventory(u8 index)
 }
 
 // arm9.bin::0205F590
-static bool8 AddKecleonWareItem(u8 itemIndex)
+static bool8 AddKecleonWareItem(ItemId itemIndex)
 {
     BulkItem held;
     s32 i;
@@ -1554,34 +1562,88 @@ s32 RestoreTeamInventory(u8 *unk0, u32 size)
     return seri.count;
 }
 
+#ifdef SKY_STORY
+/* Item ids past 255 (EoS's items) keep the save layout: an id is still
+ * written in 8 bits. An item slot's id bit 8 rides in its flags
+ * (ITEM_FLAG_ID_HIGH, never set before); a held item (no flags) marks it with
+ * quantity HELD_ITEM_ID_HIGH_QTY, which no older save has (quantities top at
+ * 99), and holds those items singly. */
+#define HELD_ITEM_ID_HIGH_QTY 127
+
+#endif
 // arm9.bin::0205F328
 void ReadHeldItemBits(DataSerializer *a1, BulkItem *item)
 {
+#ifdef SKY_STORY
+    u8 id = 0;
+
+    ReadBits(a1, &id, 8);
+#else
     ReadBits(a1, &item->id, 8);
+#endif
     ReadBits(a1, &item->quantity, 7);
+#ifdef SKY_STORY
+    item->id = id;
+    if (item->quantity == HELD_ITEM_ID_HIGH_QTY) {
+        item->id |= 0x100;
+        item->quantity = 1;
+    }
+#endif
 }
 
 // arm9.bin::0205F2F8
 void WriteHeldItemBits(DataSerializer *a1, BulkItem *item)
 {
+#ifdef SKY_STORY
+    u8 id = item->id;
+    u8 quantity = (item->id > 0xFF) ? HELD_ITEM_ID_HIGH_QTY : item->quantity;
+
+    WriteBits(a1, &id, 8);
+    WriteBits(a1, &quantity, 7);
+#else
     WriteBits(a1, &item->id, 8);
     WriteBits(a1, &item->quantity, 7);
+#endif
 }
 
 // arm9.bin::0205F2B8
 void ReadItemSlotBits(DataSerializer *a1, Item *slot)
 {
+#ifdef SKY_STORY
+    u8 id = 0;
+
+#endif
     ReadBits(a1, &slot->flags, 8);
     ReadBits(a1, &slot->quantity, 7);
+#ifdef SKY_STORY
+    ReadBits(a1, &id, 8);
+    slot->id = id;
+    if (slot->flags & ITEM_FLAG_ID_HIGH) {
+        slot->id |= 0x100;
+        slot->flags &= ~ITEM_FLAG_ID_HIGH;
+    }
+#else
     ReadBits(a1, &slot->id, 8);
+#endif
 }
 
 // arm9.bin::0205F278
 void WriteItemSlotBits(DataSerializer *a1, Item *slot)
 {
+#ifdef SKY_STORY
+    u8 flags = slot->flags | ((slot->id > 0xFF) ? ITEM_FLAG_ID_HIGH : 0);
+    u8 id = slot->id;
+
+    WriteBits(a1, &flags, 8);
+#else
     WriteBits(a1, &slot->flags, 8);
+#endif
     WriteBits(a1, &slot->quantity, 7);
+#ifdef SKY_STORY
+    WriteBits(a1, &id, 8);
+#else
     WriteBits(a1, &slot->id, 8);
+#endif
 }
 
 #if (GAME_VERSION == VERSION_RED)
@@ -1600,7 +1662,7 @@ u8 xxx_bit_lut_lookup_8091E50(u8 i0, u8 i1)
 }
 
 // arm9.bin::0205F0C8
-u8 GetRandomItemForSet(s32 setId, s32 rndValCategory, s32 rndValItem)
+ItemId GetRandomItemForSet(s32 setId, s32 rndValCategory, s32 rndValItem)
 {
     s32 id, i, arrId;
     u8 foundCategory, ret;
@@ -1688,7 +1750,7 @@ void ClearAllItems_8091FB4(void)
 }
 
 // arm9.bin::0205EF6C
-bool8 IsInvalidItemReward(u8 itemID)
+bool8 IsInvalidItemReward(ItemId itemID)
 {
     if (itemID >= NUMBER_OF_ITEM_IDS)
         return TRUE;

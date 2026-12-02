@@ -13,19 +13,24 @@ static const struct SkyItemWeight sUndergroundLakeItems1[] = {
     { ITEM_GRIMY_FOOD, 9091 },
     { ITEM_SILVER_GUMMI, 10000 },
     { ITEM_POKE, 10000 },
-    { ITEM_SWITCHER_ORB, 667 },
-    { ITEM_BLOWBACK_ORB, 1333 },
-    { ITEM_WARP_ORB, 2000 },
-    { ITEM_TRANSFER_ORB, 2667 },
-    { ITEM_LUMINOUS_ORB, 3333 },
-    { ITEM_PETRIFY_ORB, 4667 },
-    { ITEM_DECOY_ORB, 5333 },
-    { ITEM_SLUMBER_ORB, 6000 },
-    { ITEM_TOTTER_ORB, 6667 },
-    { ITEM_ESCAPE_ORB, 8000 },
-    { ITEM_DROUGHT_ORB, 8667 },
-    { ITEM_ROLLCALL_ORB, 9333 },
-    { ITEM_HURL_ORB, 10000 },
+    { ITEM_SWITCHER_ORB, 500 },
+    { ITEM_BLOWBACK_ORB, 1000 },
+    { ITEM_WARP_ORB, 1500 },
+    { ITEM_TRANSFER_ORB, 2000 },
+    { ITEM_LUMINOUS_ORB, 2500 },
+    { ITEM_PETRIFY_ORB, 3500 },
+    { ITEM_DECOY_ORB, 4000 },
+    { ITEM_SLUMBER_ORB, 4500 },
+    { ITEM_TOTTER_ORB, 5000 },
+    { ITEM_ESCAPE_ORB, 6000 },
+    { ITEM_DROUGHT_ORB, 6500 },
+    { ITEM_ROLLCALL_ORB, 7000 },
+    { ITEM_HURL_ORB, 7500 },
+    { ITEM_SPURN_ORB, 8000 },
+    { ITEM_ALL_MACH_ORB, 8500 },
+    { ITEM_FOE_FEAR_ORB, 9000 },
+    { ITEM_ALL_HIT_ORB, 9500 },
+    { ITEM_FOE_SEAL_ORB, 10000 },
     { 0, 0 },
 };
 /* B1F: EoS fixed floor 5 (20x20) in Red's fixedmap encoding: # wall, . floor, B boss,
@@ -102,11 +107,6 @@ static const struct SkyFloor sUndergroundLakeFloors[sUndergroundLakeFloorCount] 
 };
 
 /* Approximations:
- *  - left out: Spurn Orb (EoS item 354, Red has none)
  *  - stand-in: Foe-Hold Orb (EoS item 355) -> ITEM_PETRIFY_ORB
- *  - left out: All-Mach Orb (EoS item 356, Red has none)
- *  - left out: Foe-Fear Orb (EoS item 357, Red has none)
- *  - left out: All-Hit Orb (EoS item 358, Red has none)
- *  - left out: Foe-Seal Orb (EoS item 359, Red has none)
  *  - B1F: the floor's spawn list has MONSTER_MESPRIT L52; the room's boss is L42 (its spawn stats), which the GBA spawns
  */

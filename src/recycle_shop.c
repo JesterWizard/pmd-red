@@ -135,7 +135,7 @@ static void HandleRecItemPick(void);
 static void HandleRecLotteryMenu(void);
 static void HandleRecCardMenu(void);
 
-static bool8 CanRecycleItem(u8 itemId)
+static bool8 CanRecycleItem(ItemId itemId)
 {
     u8 cat;
 
@@ -198,7 +198,7 @@ static s32 CountRecyclableInventory(void)
 }
 
 /* Toolbox slots holding itemId (unequipped). Fills indices if non-NULL. */
-static s32 FindInventorySlotsOf(u8 itemId, s32 *indices, s32 max)
+static s32 FindInventorySlotsOf(ItemId itemId, s32 *indices, s32 max)
 {
     s32 i, n = 0;
 
@@ -220,7 +220,7 @@ static s32 CountTicketsOfTier(s32 tier)
 }
 
 /* Adds to the toolbox, or storage when full. Returns TRUE if it went in the bag. */
-static bool8 GiveRewardItem(u8 itemId)
+static bool8 GiveRewardItem(ItemId itemId)
 {
     Item slot;
 
@@ -237,7 +237,7 @@ static bool8 GiveRewardItem(u8 itemId)
 }
 
 /* Shows the reward line next (or the "went to storage" note first). */
-static void ShowReward(u8 itemId, u32 rewardState, u32 afterState)
+static void ShowReward(ItemId itemId, u32 rewardState, u32 afterState)
 {
     sRecWork->afterRewardState = afterState;
     if (GiveRewardItem(itemId)) {

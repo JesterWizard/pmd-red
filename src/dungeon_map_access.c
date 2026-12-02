@@ -21,6 +21,9 @@
 #include "dungeon_data.h"
 #include "dungeon_8041AD0.h"
 #include "sky_story.h"
+#ifdef SKY_STORY
+#include "sky_eos_items.h"
+#endif
 
 EWRAM_DATA OpenedFile *gDungeonPaletteFile = {0};
 EWRAM_DATA AnimatedColor gDungeonAnimatedColors[32] = {0};
@@ -1068,7 +1071,13 @@ void DiscoverMinimap(DungeonPos *pos)
         if (visibilityRange == 0) {
             visibilityRange = 2;
         }
+#ifdef SKY_STORY
+        if (EosItems_CameraDropeye())
+            visibilityRange = 1;
+        if (roomIndex >= MAX_ROOM_COUNT || EosItems_CameraDropeye()) {
+#else
         if (roomIndex >= MAX_ROOM_COUNT) {
+#endif
             xMin = pos->x - visibilityRange;
             yMin = pos->y - visibilityRange;
             xMax = pos->x + visibilityRange;

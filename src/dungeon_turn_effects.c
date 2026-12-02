@@ -544,7 +544,12 @@ void TickStatusAndHealthRegen(Entity *entity)
     if (!EntityIsValid(entity) || IsFloorOver())
         return;
 
+#ifdef SKY_STORY
+    /* EoS's STATUS_SLIP lasts the floor */
+    if (entityInfo->invisibleClassStatus.status != 0 && entityInfo->invisibleClassStatus.status != STATUS_SLIP) {
+#else
     if (entityInfo->invisibleClassStatus.status != 0) {
+#endif
         sub_80838EC(&entityInfo->invisibleClassStatus.turns);
         if (entityInfo->invisibleClassStatus.turns == 0) {
             SendTransformEndMessage(entity, entity);
@@ -553,7 +558,12 @@ void TickStatusAndHealthRegen(Entity *entity)
     if (!EntityIsValid(entity) || IsFloorOver())
         return;
 
+#ifdef SKY_STORY
+    /* EoS's STATUS_DROPEYE lasts the floor */
+    if (entityInfo->blinkerClassStatus.status != 0 && entityInfo->blinkerClassStatus.status != STATUS_DROPEYE) {
+#else
     if (entityInfo->blinkerClassStatus.status != 0) {
+#endif
         sub_80838EC(&entityInfo->blinkerClassStatus.turns);
         if (entityInfo->blinkerClassStatus.turns == 0) {
             SendEyesightEndMessage(entity, entity);

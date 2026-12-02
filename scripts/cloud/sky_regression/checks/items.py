@@ -1,0 +1,77 @@
+"""EoS's items (ids 245-259, sky build: documentation/Features/EosItems.md).
+`items` is Drenched Bluff with the self-test of src/sky_eos_items.c
+(DEBUG_EOS_ITEMS=1), which applies the effects to the leader at B1F's start
+and counts B2F's Poke after the Dough Seed; the check reads its results
+(gEosItemsTest). The static checks read the sky build's item table."""
+
+import re
+
+from game import ROOT
+from harness import check, expect
+
+# struct EosItemsTest's fields, in order (src/sky_eos_items.c)
+FIELDS = ["floors", "slotRoundTrip", "heldRoundTrip", "violentAtk", "violentSpAtk", "slip", "slipTerrain",
+          "floorWater", "dropeye", "dropeyeCamera", "xEye", "orenDamage", "allMachSpeed", "pureStairsDist",
+          "doughPiles", "categoryOk", "floorPoke", "viaStairsDist"]
+STATUS_SLIP = STATUS_DROPEYE = 4
+STATUS_CROSS_EYED = 2
+MAX_STAT_STAGE = 20
+CROSSABLE_TERRAIN_LIQUID = 1
+EOS_ITEMS = ["X-Eye Seed", "Pure Seed", "Violent Seed", "Dropeye Seed", "Reviser Seed", "Slip Seed", "Via Seed",
+             "Dough Seed", "Mix Elixir", "Oren Berry", "Spurn Orb", "All-Mach Orb", "Foe-Fear Orb", "All-Hit Orb",
+             "Foe-Seal Orb"]
+
+
+def results(t, f):
+    raw = f.read(t.syms["gEosItemsTest"], len(FIELDS))
+    return dict(zip(FIELDS, raw))
+
+
+@check("items", "The EoS items' effects on the leader (Drenched Bluff B1F): Violent Seed both offensive stages "
+                "to 20, Slip (water crossable), Dropeye (dark even in rooms), X-Eye (cross-eyed), Oren Berry 10 "
+                "damage, All-Mach Orb speed, Pure Seed to the stairs, Via Seed a warp; ids past 255 survive the save format")
+def items_effects(t):
+    f = yield from t.wait_event("floor_1")
+    # the self-test runs before the leader's first turn
+    r = results(t, f)
+    errs = []
+    want = dict(floors=1, slotRoundTrip=1, heldRoundTrip=1, categoryOk=1, violentAtk=MAX_STAT_STAGE,
+                violentSpAtk=MAX_STAT_STAGE, slip=STATUS_SLIP, dropeye=STATUS_DROPEYE, dropeyeCamera=1,
+                xEye=STATUS_CROSS_EYED, orenDamage=10)
+    for k, v in want.items():
+        if r[k] != v:
+            errs.append(f"{k} {r[k]}, expected {v}")
+    if r["floorWater"] == CROSSABLE_TERRAIN_LIQUID and r["slipTerrain"] < CROSSABLE_TERRAIN_LIQUID:
+        errs.append(f"Slip: crossable terrain {r['slipTerrain']} on a water floor")
+    if r["allMachSpeed"] < 2:
+        errs.append(f"All-Mach Orb: speed stage {r['allMachSpeed']}")
+    if r["pureStairsDist"] > 1:
+        errs.append(f"Pure Seed: {r['pureStairsDist']} tiles from the stairs")
+    if r["viaStairsDist"] in (0, 0xFF):
+        errs.append(f"Via Seed: the leader stayed on the stairs ({r['viaStairsDist']})")
+    expect(not errs, "; ".join(errs))
+    return ", ".join(f"{k}={v}" for k, v in r.items())
+
+
+@check("items", "The Dough Seed eaten on B1F brings 4 more Poké piles on B2F")
+def items_dough(t):
+    f = yield from t.wait_event("floor_2")
+    r = results(t, f)
+    expect(r["floors"] == 2, f"the self-test ran on {r['floors']} floors")
+    expect(r["doughPiles"] == 4, f"the Dough Seed added {r['doughPiles']} Poké piles on B2F")
+    expect(r["floorPoke"] >= r["doughPiles"], f"{r['floorPoke']} Poké piles on B2F in all")
+    return f"the Dough Seed's {r['doughPiles']} Poké piles on B2F ({r['floorPoke']} in all)"
+
+
+@check("tools", "The sky build's item table has EoS's 15 items at ids 245-259, with their names")
+def items_table(t):
+    inc = (ROOT / "data/item/item_data_sky.inc").read_text()
+    names = (ROOT / "data/item/item_names_sky.s").read_text()
+    labels = re.findall(r"^\.4byte (ItemName\w+)", inc, re.M)
+    strings = dict(re.findall(r"^(ItemName\w+):\n\.string \"([^\"\\]+)", names, re.M))
+    got = [strings.get(l) for l in labels]
+    expect(got == EOS_ITEMS, f"item_data_sky.inc names {got}")
+    consts = (ROOT / "include/constants/item.h").read_text()
+    ids = [int(m) for m in re.findall(r"#define ITEM_(?:X_EYE_SEED|FOE_SEAL_ORB) (\d+)", consts)]
+    expect(ids == [245, 259], f"ITEM_X_EYE_SEED / ITEM_FOE_SEAL_ORB {ids}")
+    return f"{len(got)} items: {got[0]} .. {got[-1]}"

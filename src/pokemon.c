@@ -220,7 +220,7 @@ void CreateLevel1Pokemon(Pokemon *pokemon, s16 _species, u8* name, u32 _itemID, 
     s32 i;
 
     s32 species = _species;
-    u8 itemID = _itemID;
+    ItemId itemID = _itemID;
 
     pokemon->flags = POKEMON_FLAG_EXISTS;
     pokemon->isTeamLeader = FALSE;

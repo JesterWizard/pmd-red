@@ -285,8 +285,31 @@
 #define ITEM_GOLD_TICKET 242
 #define ITEM_PRISM_TICKET 243
 #define ITEM_WONDER_GUMMI 244
+/* Explorers of Sky's items Red lacks (documentation/Features/EosItems.md).
+ * Sky build only (STORY=sky). Ids past 255 are 16-bit in memory (ItemId); in saves an id keeps its 8 bits and its
+ * bit 8 rides in a spare bit (ITEM_FLAG_ID_HIGH, src/items.c). */
+#define ITEM_X_EYE_SEED 245
+#define ITEM_PURE_SEED 246
+#define ITEM_VIOLENT_SEED 247
+#define ITEM_DROPEYE_SEED 248
+#define ITEM_REVISER_SEED 249
+#define ITEM_SLIP_SEED 250
+#define ITEM_VIA_SEED 251
+#define ITEM_DOUGH_SEED 252
+#define ITEM_MIX_ELIXIR 253
+#define ITEM_OREN_BERRY 254
+#define ITEM_SPURN_ORB 255
+#define ITEM_ALL_MACH_ORB 256
+#define ITEM_FOE_FEAR_ORB 257
+#define ITEM_ALL_HIT_ORB 258
+#define ITEM_FOE_SEAL_ORB 259
+#define ITEM_FIRST_EOS ITEM_X_EYE_SEED
 
+#ifdef SKY_STORY
+#define NUMBER_OF_ITEM_IDS (ITEM_FOE_SEAL_ORB + 1)
+#else
 #define NUMBER_OF_ITEM_IDS (ITEM_WONDER_GUMMI + 1)
+#endif
 /* First id added by this hack; vanilla data (job items, spawn LUTs) stops before it. */
 #define ITEM_FIRST_CUSTOM ITEM_PRIZE_TICKET
 
@@ -300,8 +323,8 @@
 #define BAG_PAGES_MAX 6
 
 /* Kangaskhan storage: u8 count per item id. Sized for future catalog growth
- * (up to 480 ids). Item.id is still u8 today, so only 0..255 are addressable
- * until ids are widened; NUMBER_OF_ITEM_IDS remains the live catalog size. */
+ * (up to 480 ids; Item.id is u16, saves carry 9 bits: ids up to 511);
+ * NUMBER_OF_ITEM_IDS remains the live catalog size. */
 #define STORAGE_SIZE 480
 #define TEAM_INVENTORY_SAVE_SIZE 0x290 /* was 0x230; fits STORAGE_SIZE * 8-bit counts */
 

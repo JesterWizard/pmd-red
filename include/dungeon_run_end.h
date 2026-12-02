@@ -4,6 +4,6 @@
 #include "structs/str_dungeon.h"
 
 void PrintOnDungeonFinishedWindow(u32 windowId, const u8 *headerText, DungeonExitSummary *param_3);
-s16 GetDungeonExitReasonFromMoveOrItemID(u16 moveID, u8 id);
+s16 GetDungeonExitReasonFromMoveOrItemID(u16 moveID, ItemId id);
 
 #endif

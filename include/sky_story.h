@@ -250,7 +250,7 @@ s32 SkyStory_GetEosFloorCount(u8 dungeonId);
 /* Called after the floor's item lists are loaded (SetFloorItemMonsterSpawns). */
 void SkyStory_ApplyFloorItemOverrides(void);
 /* Floor item placement: EoS's guaranteed items take the first normal spots. */
-u8 SkyStory_TakeGuaranteedItem(u8 itemId);
+ItemId SkyStory_TakeGuaranteedItem(ItemId itemId);
 struct OpenedFile;
 void SkyStory_PatchFixedMap(struct OpenedFile *file);
 /* EoS Beach Cave dungeon tileset (src/sky_dungeon_tileset.c). Beach Cave's

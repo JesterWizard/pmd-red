@@ -269,7 +269,14 @@ void HandleDealingDamage_Async(Entity *attacker, Entity *target, struct DamageSt
     }
 }
 
-static inline u32 ItemId(Item *item)
+/* The seeds Item Master revives with: EoS's Reviser Seed too in the sky build. */
+#ifdef SKY_STORY
+#define IS_ITEM_MASTER_REVIVER(id) ((id) == ITEM_REVIVER_SEED || (id) == ITEM_REVISER_SEED)
+#else
+#define IS_ITEM_MASTER_REVIVER(id) ((id) == ITEM_REVIVER_SEED)
+#endif
+
+static inline u32 GetItemId(Item *item)
 {
     return item->id;
 }
@@ -582,7 +589,7 @@ static bool8 HandleDealingDamageInternal_Async(Entity *attacker, Entity *target,
         // This do/while 0 loop has no effect other than matching asm, and can be removed.
         do
         {
-            if (!(ItemSticky(&targetData->heldItem)) && !(ItemInShop(&targetData->heldItem)) && ItemId(&targetData->heldItem) == ITEM_REVIVER_ORB) {
+            if (!(ItemSticky(&targetData->heldItem)) && !(ItemInShop(&targetData->heldItem)) && GetItemId(&targetData->heldItem) == ITEM_REVIVER_ORB) {
                 sub_8042148(target);
                 target->unk22 = 0;
                 targetData->HP = targetData->maxHPStat;
@@ -617,7 +624,7 @@ static bool8 HandleDealingDamageInternal_Async(Entity *attacker, Entity *target,
     if (targetData->isTeamLeader)
     {
         Item *heldItem = &targetData->heldItem;
-        if (ItemExists(heldItem) && !(ItemSticky(heldItem)) && ItemId(heldItem) == ITEM_POSSESS_ORB ) {
+        if (ItemExists(heldItem) && !(ItemSticky(heldItem)) && GetItemId(heldItem) == ITEM_POSSESS_ORB ) {
             s32 i;
             Entity *teamMember;
 
@@ -677,7 +684,7 @@ static bool8 HandleDealingDamageInternal_Async(Entity *attacker, Entity *target,
     if (IqSkillIsEnabled(target, IQ_ITEM_MASTER)) {
         s32 i; // r3
         Item *reviverSeed = NULL; // r4
-        if (ItemExists(&targetData->heldItem) && !ItemSticky(&targetData->heldItem) && ItemId(&targetData->heldItem) == ITEM_REVIVER_SEED)
+        if (ItemExists(&targetData->heldItem) && !ItemSticky(&targetData->heldItem) && IS_ITEM_MASTER_REVIVER(GetItemId(&targetData->heldItem)))
             reviverSeed = &targetData->heldItem;
         if (reviverSeed == NULL && !targetData->isNotTeamMember) {
             for (i = 0; i < INVENTORY_SIZE; i++) {
@@ -686,7 +693,7 @@ static bool8 HandleDealingDamageInternal_Async(Entity *attacker, Entity *target,
                     continue;
                 if (bagItem->flags & ITEM_FLAG_STICKY)
                     continue;
-                if (bagItem->id == ITEM_REVIVER_SEED) {
+                if (IS_ITEM_MASTER_REVIVER(bagItem->id)) {
                     reviverSeed = bagItem;
                     break;
                 }

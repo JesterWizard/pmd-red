@@ -18,9 +18,9 @@
 #include "dungeon_8041AD0.h"
 #include "sky_story.h"
 
-static bool8 sub_805210C(u8 itemId);
+static bool8 sub_805210C(ItemId itemId);
 
-static void SpawnItemAtPos(u8 itemId, s32 x, s32 y, s32 quantity, u32 itemFlags)
+static void SpawnItemAtPos(ItemId itemId, s32 x, s32 y, s32 quantity, u32 itemFlags)
 {
     Item item;
     DungeonPos pos = {x, y};
@@ -1088,7 +1088,7 @@ static inline bool8 MonHasItem(Pokemon *mon)
     return (mon->heldItem.id != 0);
 }
 
-static bool8 sub_805210C(u8 itemId)
+static bool8 sub_805210C(ItemId itemId)
 {
     s32 i;
 

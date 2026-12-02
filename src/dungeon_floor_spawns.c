@@ -188,7 +188,7 @@ u8 GetRandomFloorTrap(void)
     return TRAP_CHESTNUT_TRAP;
 }
 
-u8 GetRandomFloorItem(s32 spawnType)
+ItemId GetRandomFloorItem(s32 spawnType)
 {
     s32 i;
     s32 rand = DungeonRandInt(ITEM_SETS_RANDOM_CAP + 1);

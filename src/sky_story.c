@@ -79,7 +79,7 @@ static const struct SkySpawn sBeachCavePitSpawns[] = {
 
 /* EoS floors from BALANCE/mappa_s.bin (tools/make_sky_dungeon_floors.py). */
 struct SkyItemWeight {
-    u8 item;
+    ItemId item;
     u16 value; /* cumulative within the item's category, out of 10000 */
 };
 
@@ -100,7 +100,7 @@ struct SkyFloor {
     u16 traps[NUM_TRAPS]; /* cumulative, out of 10000 */
     s16 categories[NUM_ITEM_CATEGORIES]; /* floor items: cumulative, out of 10000 */
     const struct SkyItemWeight *items; /* ends with { 0, 0 } */
-    u8 guaranteed[2]; /* EoS's "guaranteed" floor items (weight 0xFFFF) */
+    ItemId guaranteed[2]; /* EoS's "guaranteed" floor items (weight 0xFFFF) */
     /* EoS fixed floor (a boss room), or NULL: */
     const u8 *room; /* Red fixedmap encoding */
     const struct SkyBoss *bosses;
@@ -478,7 +478,7 @@ static const struct SkyFloor *EosFloor(void)
 }
 
 /* EoS's next guaranteed floor items (SkyStory_TakeGuaranteedItem). */
-static EWRAM_DATA u8 sSkyGuaranteedItems[2] = {0};
+static EWRAM_DATA ItemId sSkyGuaranteedItems[2] = {0};
 
 bool8 SkyStory_IsBeachCaveStoryRun(void)
 {
@@ -565,7 +565,7 @@ void SkyStory_ApplyFloorItemOverrides(void)
     sSkyGuaranteedItems[1] = fl->guaranteed[1];
 }
 
-u8 SkyStory_TakeGuaranteedItem(u8 itemId)
+ItemId SkyStory_TakeGuaranteedItem(ItemId itemId)
 {
     s32 i;
 

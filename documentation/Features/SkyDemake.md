@@ -18,6 +18,7 @@ under `events/sky/`, with a local editor: see [EventEditor.md](../EventEditor.md
 - [Dungeon talk](#dungeon-talk)
 - [Title screens](#title-screens)
 - [Gen 4 Pokémon and moves](#gen-4-pokémon-and-moves)
+- [EoS items](EosItems.md): X-Eye Seed .. Foe-Seal Orb (ids 245-259)
 - [Testing](#testing)
 - [Code Locations](#code-locations)
 - [Limitations](#limitations)
@@ -2048,6 +2049,9 @@ Old saves need a new game. Following the save-layout checklist
   is 0x140 (`ADVENTURE_SAVE_SIZE`) and `unk448` 0x5A80 (`SAVE_CHUNKS_SIZE`).
 - Dungeon spawn entries carry species bits 9+ (`SpawnPokemonData.speciesHi`);
   `mapparam` is read through the 9-bit `FileSpawnPokemonData`.
+- Item ids are 9 bits (EoS's items 245-259) without a layout change: bit 8
+  rides in a spare flags bit or a held item's quantity
+  ([EosItems.md](EosItems.md)); older saves load as they are.
 - Wonder Mail keeps 9-bit species, because its bits are also the rescue
   password format. The mailbox, Pelipper board and job slots stay in the
   save with the same layout, but the sky build never fills them (no job
@@ -2095,6 +2099,7 @@ path is printed. The script exits 1 when a check fails. It builds the tools
 | `sky` | plain | the smoke test; Other > Sky Jukebox, then A on every track for 50 frames (Down per row, Right per page) | ~14700 |
 | `opening` | plain (plays `sky`'s build) | START at 600 (the health warning), then nothing: the whole opening to the title; START there | ~7700 |
 | `skip` | plain (plays `sky`'s build) | START at 600, then START 60 frames into Bidoof's scene, then START at the title | ~4500 |
+| `items` | `bluff`'s + `DEBUG_EOS_ITEMS=1` | as `bluff` to B2F; the EoS items' self-test runs at each floor's start ([EosItems.md](EosItems.md)) | ~5300 |
 
 Runs are deterministic (`build/tools/mgba_rpc`, a clean boot with no save;
 its `reset` keeps the save data the game wrote, for the Continue checks).
@@ -2125,6 +2130,7 @@ spots or colour counts in a region. No check compares whole-screen hashes.
 | `smoke_boot` | sky | `smoke_test.sh` on the sky ROM |
 | `event_editor_tests` | tools | `tools/event_editor/test_event_editor.py`: the scene files read back unchanged (also through the editor's JSON), keep their debug lines, compile; the CG and opening settings as shipped give the shipped tables; CG ids stay put; re-aiming an opening scene by nothing rebuilds its blob's frames exactly |
 | `sky_map_files` | tools | every `MAP_SKY_*` map (`scripts/cloud/sky_regression/checks/maps.py`): a `gMapScriptTable` entry; its files in `ground_map_files_sky.c` and `gGroundFiles`; VRAM maps within their slots (animated tiles included), streamed maps ≤ 4096 tiles with every screen's tiles ≤ the VRAM slots; the render (`render_rt_image`) has the sha1 recorded when it was found identical to EoS's |
+| `items_table`, `items_effects`, `items_dough` | tools, items | EoS's items 245-259 ([EosItems.md](EosItems.md)): their names and ids; Violent, Slip, Dropeye, X-Eye, Pure, Via, Oren, the All-Mach Orb on the leader; an id-259 slot and an id-256 held item through the save bits; the Dough Seed's 4 Poké piles on B2F |
 | `pan_beach_handoff`, `pan_guild_handoff` | divide | from 20 frames before the cover (`gSkyCoverActive`) to 20 frames after it: OBJ layer on and the actors' sprite pixels ≥ 50% of their count before the cover (no blink); the best-matching shift between consecutive frames ≤ 2 px (no jump) |
 | `dialogue_box_frame` | divide | every ground box: the Sky frame's colours (top, bottom, sides) and the (33,33,33) fill |
 | `dialogue_wrap_opening`, `dialogue_wrap_aftermath` | divide, after | every box: no glyph pixels in the fill's last columns (x 223–224) |

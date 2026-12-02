@@ -9,6 +9,14 @@
 #include "config.h" // We need to define config before gba headers as print stuff needs the functions nulled before defines.
 #include "gba/gba.h"
 
+/* An item id. The sky build has Explorers of Sky's items past 255
+ * (documentation/Features/EosItems.md); the vanilla build keeps Red's u8. */
+#ifdef SKY_STORY
+typedef u16 ItemId;
+#else
+typedef u8 ItemId;
+#endif
+
 #include "constants/global.h"
 #include "constants/monster.h"
 

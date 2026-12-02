@@ -32,6 +32,9 @@
 #include "runtime.h"
 #include "constants/colors.h"
 #include "sky_story.h"
+#ifdef SKY_STORY
+#include "sky_eos_items.h"
+#endif
 
 static void MusicBoxCreation_Async(void);
 static bool8 sub_8046D70(void);
@@ -85,7 +88,7 @@ void sub_8045C18(u8 *buffer, Item *item)
     sub_8090E14(buffer, item, &gUnknown_80F6990);
 }
 
-void CreateItemWithStickyChance(Item *item, u8 itemID, u32 forceSticky)
+void CreateItemWithStickyChance(Item *item, ItemId itemID, u32 forceSticky)
 {
     bool8 stickyFlag;
 
@@ -114,7 +117,7 @@ void CreateItemWithStickyChance(Item *item, u8 itemID, u32 forceSticky)
 
 void CreateFloorItems(void)
 {
-    u8 itemID;
+    ItemId itemID;
     s32 yCounter, xCounter;
     const Tile *tile;
     s32 spawnType;
@@ -173,6 +176,9 @@ void CreateFloorItems(void)
             }
         }
     }
+#ifdef SKY_STORY
+    EosItems_SpawnDoughSeedPoke();
+#endif
 }
 
 void TryLeaderItemPickUp_Async(struct DungeonPos *pos, bool8 printMsg)
@@ -723,7 +729,7 @@ void sub_804687C(Entity *entity, DungeonPos *pos1, DungeonPos *pos2, Item *item,
     }
 }
 
-bool8 HasHeldItem(Entity *pokemon, u8 id)
+bool8 HasHeldItem(Entity *pokemon, ItemId id)
 {
     EntityInfo *pokemonInfo = GetEntInfo(pokemon);
     if (!ItemExists(&pokemonInfo->heldItem)) {

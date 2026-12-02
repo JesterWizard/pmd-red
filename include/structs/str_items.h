@@ -47,13 +47,13 @@ typedef struct Item
 {
     /* 0x0 */ u8 flags;
     /* 0x1 */ u8 quantity;
-    /* 0x2 */ u8 id;
+    /* 0x2 */ ItemId id; /* u16 in the sky build (EoS's items past 255); still 4 bytes */
 } Item;
 
 // size: R=0x4 | B=0x2
 typedef struct BulkItem
 {
-    /* 0x0 */ u8 id;
+    /* 0x0 */ ItemId id; /* u16 in the sky build: quantity then at 0x2, still 4 bytes */
     /* 0x1 */ u8 quantity;
 } BulkItem;
 
@@ -78,7 +78,11 @@ enum ItemFlag
     ITEM_FLAG_IN_SHOP = 1 << 1, // in a Kecleon shop
     ITEM_FLAG_UNPAID = 1 << 2, // Picked up in Kecleon shop but not paid for yet
     ITEM_FLAG_STICKY = 1 << 3,
-    ITEM_FLAG_SET = 1 << 4 // This item can be thrown by pressing L+R instead of having to go to the bag menu.
+    ITEM_FLAG_SET = 1 << 4, // This item can be thrown by pressing L+R instead of having to go to the bag menu.
+    /* Serialized only (saves, quicksaves, mail): the item id's bit 8. Item ids
+     * past 255 keep every save layout: the 8 bits of flags written before
+     * never had this bit set. */
+    ITEM_FLAG_ID_HIGH = 1 << 7
 };
 
 enum ItemAIFlag

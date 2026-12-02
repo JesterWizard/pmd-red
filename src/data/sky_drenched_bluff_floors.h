@@ -13,12 +13,11 @@ static const struct SkyItemWeight sDrenchedBluffItems1[] = {
     { ITEM_HEAL_SEED, 855 },
     { ITEM_ORAN_BERRY, 2564 },
     { ITEM_PECHA_BERRY, 5129 },
-    { ITEM_TOTTER_SEED, 5556 },
-    { ITEM_SLEEP_SEED, 6410 },
-    { ITEM_WARP_SEED, 7009 },
-    { ITEM_BLAST_SEED, 7863 },
-    { ITEM_STUN_SEED, 8718 },
-    { ITEM_MAX_ELIXIR, 10000 },
+    { ITEM_SLEEP_SEED, 5983 },
+    { ITEM_WARP_SEED, 6582 },
+    { ITEM_BLAST_SEED, 7436 },
+    { ITEM_STUN_SEED, 8291 },
+    { ITEM_MAX_ELIXIR, 9573 },
     { ITEM_APPLE, 4000 },
     { ITEM_WHITE_GUMMI, 5000 },
     { ITEM_RED_GUMMI, 6000 },
@@ -27,6 +26,7 @@ static const struct SkyItemWeight sDrenchedBluffItems1[] = {
     { ITEM_YELLOW_GUMMI, 9000 },
     { ITEM_PINK_GUMMI, 10000 },
     { ITEM_POKE, 10000 },
+    { ITEM_X_EYE_SEED, 10000 },
     { 0, 0 },
 };
 static const struct SkySpawn sDrenchedBluffSpawns2[] = {
@@ -41,12 +41,11 @@ static const struct SkyItemWeight sDrenchedBluffItems2[] = {
     { ITEM_HEAL_SEED, 855 },
     { ITEM_ORAN_BERRY, 2564 },
     { ITEM_PECHA_BERRY, 5129 },
-    { ITEM_TOTTER_SEED, 5556 },
-    { ITEM_SLEEP_SEED, 6410 },
-    { ITEM_WARP_SEED, 7009 },
-    { ITEM_BLAST_SEED, 7863 },
-    { ITEM_STUN_SEED, 8718 },
-    { ITEM_MAX_ELIXIR, 10000 },
+    { ITEM_SLEEP_SEED, 5983 },
+    { ITEM_WARP_SEED, 6582 },
+    { ITEM_BLAST_SEED, 7436 },
+    { ITEM_STUN_SEED, 8291 },
+    { ITEM_MAX_ELIXIR, 9573 },
     { ITEM_APPLE, 4000 },
     { ITEM_WHITE_GUMMI, 5000 },
     { ITEM_RED_GUMMI, 6000 },
@@ -55,6 +54,7 @@ static const struct SkyItemWeight sDrenchedBluffItems2[] = {
     { ITEM_YELLOW_GUMMI, 9000 },
     { ITEM_PINK_GUMMI, 10000 },
     { ITEM_POKE, 10000 },
+    { ITEM_X_EYE_SEED, 10000 },
     { 0, 0 },
 };
 static const struct SkySpawn sDrenchedBluffSpawns3[] = {
@@ -70,12 +70,11 @@ static const struct SkyItemWeight sDrenchedBluffItems3[] = {
     { ITEM_HEAL_SEED, 855 },
     { ITEM_ORAN_BERRY, 2564 },
     { ITEM_PECHA_BERRY, 5129 },
-    { ITEM_TOTTER_SEED, 5556 },
-    { ITEM_SLEEP_SEED, 6410 },
-    { ITEM_WARP_SEED, 7009 },
-    { ITEM_BLAST_SEED, 7863 },
-    { ITEM_STUN_SEED, 8718 },
-    { ITEM_MAX_ELIXIR, 10000 },
+    { ITEM_SLEEP_SEED, 5983 },
+    { ITEM_WARP_SEED, 6582 },
+    { ITEM_BLAST_SEED, 7436 },
+    { ITEM_STUN_SEED, 8291 },
+    { ITEM_MAX_ELIXIR, 9573 },
     { ITEM_APPLE, 4000 },
     { ITEM_WHITE_GUMMI, 5000 },
     { ITEM_RED_GUMMI, 6000 },
@@ -84,6 +83,7 @@ static const struct SkyItemWeight sDrenchedBluffItems3[] = {
     { ITEM_YELLOW_GUMMI, 9000 },
     { ITEM_PINK_GUMMI, 10000 },
     { ITEM_POKE, 10000 },
+    { ITEM_X_EYE_SEED, 10000 },
     { 0, 0 },
 };
 static const struct SkySpawn sDrenchedBluffSpawns4[] = {
@@ -99,11 +99,10 @@ static const struct SkyItemWeight sDrenchedBluffItems4[] = {
     { ITEM_HEAL_SEED, 980 },
     { ITEM_ORAN_BERRY, 2941 },
     { ITEM_PECHA_BERRY, 5883 },
-    { ITEM_TOTTER_SEED, 6373 },
-    { ITEM_SLEEP_SEED, 7353 },
-    { ITEM_WARP_SEED, 8039 },
-    { ITEM_BLAST_SEED, 9020 },
-    { ITEM_STUN_SEED, 10000 },
+    { ITEM_SLEEP_SEED, 6863 },
+    { ITEM_WARP_SEED, 7549 },
+    { ITEM_BLAST_SEED, 8530 },
+    { ITEM_STUN_SEED, 9510 },
     { ITEM_APPLE, 4000 },
     { ITEM_WHITE_GUMMI, 5000 },
     { ITEM_RED_GUMMI, 6000 },
@@ -112,6 +111,7 @@ static const struct SkyItemWeight sDrenchedBluffItems4[] = {
     { ITEM_YELLOW_GUMMI, 9000 },
     { ITEM_PINK_GUMMI, 10000 },
     { ITEM_POKE, 10000 },
+    { ITEM_X_EYE_SEED, 10000 },
     { 0, 0 },
 };
 static const struct SkySpawn sDrenchedBluffSpawns5[] = {
@@ -152,14 +152,14 @@ static const struct SkySpawn sDrenchedBluffSpawns6[] = {
 };
 static const struct SkyItemWeight sDrenchedBluffItems6[] = {
     { ITEM_GEO_PEBBLE, 10000 },
-    { ITEM_HEAL_SEED, 893 },
-    { ITEM_ORAN_BERRY, 2679 },
-    { ITEM_PECHA_BERRY, 5357 },
-    { ITEM_SLEEP_SEED, 6250 },
-    { ITEM_WARP_SEED, 6875 },
-    { ITEM_BLAST_SEED, 7768 },
-    { ITEM_STUN_SEED, 8661 },
-    { ITEM_MAX_ELIXIR, 10000 },
+    { ITEM_HEAL_SEED, 870 },
+    { ITEM_ORAN_BERRY, 2609 },
+    { ITEM_PECHA_BERRY, 5217 },
+    { ITEM_SLEEP_SEED, 6087 },
+    { ITEM_WARP_SEED, 6696 },
+    { ITEM_BLAST_SEED, 7565 },
+    { ITEM_STUN_SEED, 8435 },
+    { ITEM_MAX_ELIXIR, 9739 },
     { ITEM_APPLE, 4000 },
     { ITEM_WHITE_GUMMI, 5000 },
     { ITEM_RED_GUMMI, 6000 },
@@ -168,6 +168,9 @@ static const struct SkyItemWeight sDrenchedBluffItems6[] = {
     { ITEM_YELLOW_GUMMI, 9000 },
     { ITEM_PINK_GUMMI, 10000 },
     { ITEM_POKE, 10000 },
+    { ITEM_DOUGH_SEED, 9826 },
+    { ITEM_MIX_ELIXIR, 9913 },
+    { ITEM_OREN_BERRY, 10000 },
     { 0, 0 },
 };
 
@@ -210,7 +213,7 @@ static const struct SkyFloor sDrenchedBluffFloors[sDrenchedBluffFloorCount] = {
         .traps = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10000, 0, 0 },
         .categories = { 0, 1402, 5607, 6729, 0, 0, 10000, 0, 0, 0, 0, 0 },
         .items = sDrenchedBluffItems5,
-        .guaranteed = { 0 },
+        .guaranteed = { ITEM_OREN_BERRY },
     },
     { /* B6F: layout 8, rooms 7, connectivity 12, enemies 7, items 4, traps 3, water 8, darkness 0, weather 0, EoS tileset 2, music 2, coins 75 */
         .props = { 8, 7, 2, 2, 0, 12, 7, 0, 0, 0, 0, 1, 0, 1, 0, 4, 3, 6, 0, 0, 0, 8, 0, 15, 3, 0, 0, 0 },
@@ -221,11 +224,3 @@ static const struct SkyFloor sDrenchedBluffFloors[sDrenchedBluffFloorCount] = {
         .guaranteed = { 0 },
     },
 };
-
-/* Approximations:
- *  - stand-in: X-Eye Seed (EoS item 76) -> ITEM_TOTTER_SEED
- *  - left out: Oren Berry (EoS item 117, Red has none)
- *  - B5F: guaranteed Oren Berry left out
- *  - left out: Mix Elixir (EoS item 116, Red has none)
- *  - left out: Dough Seed (EoS item 118, Red has none)
- */

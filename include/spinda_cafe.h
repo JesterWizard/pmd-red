@@ -25,7 +25,7 @@ enum RecycleTicketTierId
     RECYCLE_TICKET_TIERS,
 };
 
-static inline bool8 IsRecycleTicket(u8 itemId)
+static inline bool8 IsRecycleTicket(ItemId itemId)
 {
     return itemId >= ITEM_PRIZE_TICKET && itemId <= ITEM_PRISM_TICKET;
 }

@@ -5,6 +5,7 @@
 #include "constants/item.h"
 #include "constants/iq_skill.h"
 #include "constants/status.h"
+#include "constants/walkable_tile.h"
 #include "constants/type.h"
 #include "constants/weather.h"
 #include "run_dungeon.h"
@@ -38,6 +39,23 @@
 // This file deals with things like controlling movement, walkable tiles, ai targeting, status checks and pokemon attributes.
 
 EWRAM_DATA u8 gWalkableTileToCrossableTerrain[8] = {0};
+
+#ifdef SKY_STORY
+/* EoS's Slip status (Slip Seed): the Pokemon crosses the floor's water as a
+ * Water-type would (nothing on a lava floor). */
+u8 SkyEntityCrossableTerrain(EntityInfo *info)
+{
+    u8 terrain = GetCrossableTerrain(info->id);
+
+    if (info->invisibleClassStatus.status == STATUS_SLIP && terrain < CROSSABLE_TERRAIN_LIQUID
+        && gWalkableTileToCrossableTerrain[MOVEMENT_TYPE_WATER] == CROSSABLE_TERRAIN_LIQUID)
+        terrain = CROSSABLE_TERRAIN_LIQUID;
+    return terrain;
+}
+#define CROSSABLE_TERRAIN_OF(info) SkyEntityCrossableTerrain(info)
+#else
+#define CROSSABLE_TERRAIN_OF(info) GetCrossableTerrain((info)->id)
+#endif
 
 u8 GetCrossableTerrain(s16 species)
 {
@@ -106,7 +124,7 @@ u8 sub_80703A0(Entity *pokemon, DungeonPos *pos)
         return TRUE;
 
     if ((IsCurrentFixedRoomBossFight()) || ((entityInfo->invisibleClassStatus.status != STATUS_MOBILE && (!HasHeldItem(pokemon, ITEM_MOBILE_SCARF))))) {
-        crossableTerrain = GetCrossableTerrain(entityInfo->id);
+        crossableTerrain = CROSSABLE_TERRAIN_OF(entityInfo);
         tileFlags = tile->terrainFlags & (TERRAIN_TYPE_NORMAL | TERRAIN_TYPE_SECONDARY);
         if (IqSkillIsEnabled(pokemon, IQ_ALL_TERRAIN_HIKER)) {
             crossableTerrain = CROSSABLE_TERRAIN_CREVICE;
@@ -172,7 +190,7 @@ bool8 sub_807049C(Entity *pokemon, DungeonPos *pos)
         return TRUE;
 
     if (IsCurrentFixedRoomBossFight() || (entityInfo->invisibleClassStatus.status != STATUS_MOBILE && !HasHeldItem(pokemon, ITEM_MOBILE_SCARF))) {
-        crossableTerrain = GetCrossableTerrain(entityInfo->id);
+        crossableTerrain = CROSSABLE_TERRAIN_OF(entityInfo);
         tileFlags = tile->terrainFlags & (TERRAIN_TYPE_NORMAL | TERRAIN_TYPE_SECONDARY);
         if (IqSkillIsEnabled(pokemon, IQ_ALL_TERRAIN_HIKER)) {
             crossableTerrain = CROSSABLE_TERRAIN_CREVICE;
@@ -218,7 +236,7 @@ bool8 sub_8070564(Entity *pokemon, DungeonPos *pos)
     if (tile->monster != NULL && GetEntityType(tile->monster) != ENTITY_MONSTER)
         return TRUE;
 
-    crossableTerrain = GetCrossableTerrain(entityInfo->id);
+    crossableTerrain = CROSSABLE_TERRAIN_OF(entityInfo);
     tileFlags = GetTerrainType(tile);
 
     switch (crossableTerrain)
@@ -256,7 +274,7 @@ bool8 sub_80705F0(Entity *pokemon, DungeonPos *pos)
         return TRUE;
     if (((tile->terrainFlags & TERRAIN_TYPE_IMPASSABLE_WALL) == 0) && (tile->monster == NULL || (GetEntityType(tile->monster) == ENTITY_MONSTER))) {
         if (IsCurrentFixedRoomBossFight() || (entityInfo->invisibleClassStatus.status != STATUS_MOBILE && !HasHeldItem(pokemon, ITEM_MOBILE_SCARF))) {
-            crossableTerrain = GetCrossableTerrain(entityInfo->id);
+            crossableTerrain = CROSSABLE_TERRAIN_OF(entityInfo);
             tileFlags = tile->terrainFlags & (TERRAIN_TYPE_NORMAL | TERRAIN_TYPE_SECONDARY);
             if (IqSkillIsEnabled(pokemon, IQ_ALL_TERRAIN_HIKER)) {
                 crossableTerrain = CROSSABLE_TERRAIN_CREVICE;
@@ -297,7 +315,7 @@ bool8 sub_80706A4(Entity *pokemon, DungeonPos *pos)
     if ((((tile->terrainFlags & TERRAIN_TYPE_IMPASSABLE_WALL) == 0))
         && (tile->monster == NULL || ((GetEntityType(tile->monster) == ENTITY_MONSTER) && (GetEntInfo(tile->monster) == entityInfo)))) {
         if (IsCurrentFixedRoomBossFight() || (entityInfo->invisibleClassStatus.status != STATUS_MOBILE && !HasHeldItem(pokemon, ITEM_MOBILE_SCARF))) {
-            crossableTerrain = GetCrossableTerrain(entityInfo->id);
+            crossableTerrain = CROSSABLE_TERRAIN_OF(entityInfo);
             tileFlags = tile->terrainFlags & (TERRAIN_TYPE_NORMAL | TERRAIN_TYPE_SECONDARY);
             if (IqSkillIsEnabled(pokemon, IQ_ALL_TERRAIN_HIKER)) {
                 crossableTerrain = CROSSABLE_TERRAIN_CREVICE;
@@ -699,7 +717,7 @@ static const u8 gTreatmentData[3][2][2][2] = {
 
 bool8 CanMoveInDirection(Entity *pokemon, u32 direction)
 {
-    u8 crossableTerrain = GetCrossableTerrain(GetEntInfo(pokemon)->id);
+    u8 crossableTerrain = CROSSABLE_TERRAIN_OF(GetEntInfo(pokemon));
     const Tile *currentMapTile = GetTile(pokemon->pos.x + gAdjacentTileOffsets[direction].x,
         pokemon->pos.y + gAdjacentTileOffsets[direction].y);
 
@@ -733,7 +751,7 @@ bool8 sub_8070F3C(Entity * pokemon, DungeonPos *pos, s32 direction)
   u8 terrain;
   const Tile *tile;
 
-  terrain = GetCrossableTerrain(GetEntInfo(pokemon)->id);
+  terrain = CROSSABLE_TERRAIN_OF(GetEntInfo(pokemon));
 
   tile = GetTile(pos->x + gAdjacentTileOffsets[direction].x, pos->y + gAdjacentTileOffsets[direction].y);
   if ((!(tile->terrainFlags & TERRAIN_TYPE_IMPASSABLE_WALL)) &&
@@ -796,7 +814,7 @@ bool8 sub_8070F80(Entity * pokemon, s32 direction)
   u8 terrain;
   const Tile *tile;
 
-  terrain = GetCrossableTerrain(GetEntInfo(pokemon)->id);
+  terrain = CROSSABLE_TERRAIN_OF(GetEntInfo(pokemon));
 
   tile = GetTile(pokemon->pos.x + gAdjacentTileOffsets[direction].x, pokemon->pos.y + gAdjacentTileOffsets[direction].y);
   if ((!(tile->terrainFlags & TERRAIN_TYPE_IMPASSABLE_WALL)) &&
@@ -841,7 +859,7 @@ UNUSED static bool8 sub_8071058(Entity * pokemon, s32 direction)
   u8 terrain;
   const Tile *tile;
 
-  terrain = GetCrossableTerrain(GetEntInfo(pokemon)->id);
+  terrain = CROSSABLE_TERRAIN_OF(GetEntInfo(pokemon));
 
   tile = GetTile(pokemon->pos.x + gAdjacentTileOffsets[direction].x, pokemon->pos.y + gAdjacentTileOffsets[direction].y);
   if ((!(tile->terrainFlags & TERRAIN_TYPE_IMPASSABLE_WALL)) &&
@@ -883,7 +901,7 @@ UNUSED static bool8 sub_8071058(Entity * pokemon, s32 direction)
 
 bool8 CanAttackInDirection(Entity *pokemon, s32 direction)
 {
-    u8 crossableTerrain = GetCrossableTerrain(GetEntInfo(pokemon)->id);
+    u8 crossableTerrain = CROSSABLE_TERRAIN_OF(GetEntInfo(pokemon));
     const Tile *tile;
     if (crossableTerrain < CROSSABLE_TERRAIN_CREVICE)
     {
@@ -930,7 +948,7 @@ bool8 CanAttackInDirection(Entity *pokemon, s32 direction)
 
 bool8 CanAIMonsterMoveInDirection(Entity *pokemon, s32 direction, bool8 *pokemonInFront)
 {
-    u8 crossableTerrain = GetCrossableTerrain(GetEntInfo(pokemon)->id);
+    u8 crossableTerrain = CROSSABLE_TERRAIN_OF(GetEntInfo(pokemon));
     const Tile *currentTile;
     const Tile *frontTile;
     *pokemonInFront = FALSE;
@@ -1001,7 +1019,7 @@ bool8 CanAIMonsterMoveInDirection(Entity *pokemon, s32 direction, bool8 *pokemon
 
 bool8 IsAtJunction(Entity *pokemon)
 {
-    u32 crossableTerrain = GetCrossableTerrain(GetEntInfo(pokemon)->id);
+    u32 crossableTerrain = CROSSABLE_TERRAIN_OF(GetEntInfo(pokemon));
     if (!IsCurrentFixedRoomBossFight())
     {
         if (GetEntInfo(pokemon)->invisibleClassStatus.status == STATUS_MOBILE || HasHeldItem(pokemon, ITEM_MOBILE_SCARF))

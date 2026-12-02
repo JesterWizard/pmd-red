@@ -966,11 +966,21 @@ void SetMonSummaryInfoFromEntity(MonSummaryInfo *param_1, Entity *target)
         uVar15++;
     }
     if ((info->invisibleClassStatus.status != STATUS_NONE) && (uVar15 < 0xc)) {
+#ifdef SKY_STORY
+        param_1->unk58[uVar15] = (info->invisibleClassStatus.status == STATUS_SLIP) ? 89
+                                 : info->invisibleClassStatus.status + 70;
+#else
         param_1->unk58[uVar15] = info->invisibleClassStatus.status + 70;
+#endif
         uVar15++;
     }
     if ((info->blinkerClassStatus.status != STATUS_NONE) && (uVar15 < 0xc)) {
+#ifdef SKY_STORY
+        param_1->unk58[uVar15] = (info->blinkerClassStatus.status == STATUS_DROPEYE) ? 90
+                                 : info->blinkerClassStatus.status + 74;
+#else
         param_1->unk58[uVar15] = info->blinkerClassStatus.status + 74;
+#endif
         uVar15++;
     }
     if ((info->muzzled.muzzled) && (uVar15 < 0xc)) {

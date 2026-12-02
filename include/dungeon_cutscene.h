@@ -42,7 +42,7 @@ void sub_8085EB0(void);
 u32 sub_8085EC8(s16 param_1,u32 param_2,u32 param_3,DungeonPos *param_4, bool32 param_5);
 void sub_8085F44(s32 param_1);
 void sub_8085F78(void);
-bool8 ItemInInventoryOrHeld(u8 id);
+bool8 ItemInInventoryOrHeld(ItemId id);
 void FrostyForestIntrusionCutscene_Async(void);
 void sub_80861A8(Entity *a0);
 void sub_80861B8(Entity *a0, u8 r1, s32 direction);

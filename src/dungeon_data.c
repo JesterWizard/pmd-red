@@ -27,7 +27,7 @@ const u8 gInvalidDungeonIDs[11] =
 };
 
 // NDS=020C3448
-const u8 gInvalidItemIDs[INVALID_ITEM_IDS_COUNT] =
+const ItemId gInvalidItemIDs[INVALID_ITEM_IDS_COUNT] =
 {
     ITEM_G_MACHINE_6,
     ITEM_G_MACHINE_7,

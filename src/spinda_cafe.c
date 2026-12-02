@@ -126,7 +126,7 @@ static void ApplyPermanentJuiceEffect(Pokemon *mon, u8 itemId);
 static void ApplyMiracleBonus(Pokemon *mon);
 static void ShowNextStatSystemMessage(void);
 static void ShowNextIqSkillMessage(void);
-static bool8 IsJuiceFoodItem(u8 itemId);
+static bool8 IsJuiceFoodItem(ItemId itemId);
 static bool8 TeamHasJuiceFood(void);
 static void CollectTeamMons(void);
 
@@ -191,7 +191,7 @@ u32 RestoreSpindaCafeData(u8 *buffer, u32 bufLen)
     return seri.count;
 }
 
-static bool8 IsJuiceFoodItem(u8 itemId)
+static bool8 IsJuiceFoodItem(ItemId itemId)
 {
     u8 cat;
 

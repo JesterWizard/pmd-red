@@ -9,31 +9,41 @@ static const struct SkySpawn sMtBristlePeakSpawns1[] = {
 static const struct SkyItemWeight sMtBristlePeakItems1[] = {
     { ITEM_STICK, 10000 },
     { ITEM_GEO_PEBBLE, 10000 },
-    { ITEM_HEAL_SEED, 611 },
-    { ITEM_ORAN_BERRY, 2901 },
-    { ITEM_REVIVER_SEED, 3358 },
-    { ITEM_RAWST_BERRY, 4503 },
-    { ITEM_PECHA_BERRY, 5267 },
-    { ITEM_CHERI_BERRY, 6030 },
-    { ITEM_TOTTER_SEED, 6488 },
-    { ITEM_SLEEP_SEED, 7252 },
-    { ITEM_WARP_SEED, 7786 },
-    { ITEM_BLAST_SEED, 8549 },
-    { ITEM_STUN_SEED, 9313 },
-    { ITEM_MAX_ELIXIR, 10000 },
+    { ITEM_HEAL_SEED, 580 },
+    { ITEM_ORAN_BERRY, 2754 },
+    { ITEM_REVIVER_SEED, 3188 },
+    { ITEM_RAWST_BERRY, 4275 },
+    { ITEM_PECHA_BERRY, 5000 },
+    { ITEM_CHERI_BERRY, 5724 },
+    { ITEM_SLEEP_SEED, 6449 },
+    { ITEM_WARP_SEED, 6956 },
+    { ITEM_BLAST_SEED, 7681 },
+    { ITEM_STUN_SEED, 8406 },
+    { ITEM_MAX_ELIXIR, 9058 },
     { ITEM_APPLE, 5000 },
     { ITEM_WHITE_GUMMI, 6250 },
     { ITEM_BLUE_GUMMI, 7500 },
     { ITEM_GRASS_GUMMI, 8750 },
     { ITEM_ORANGE_GUMMI, 10000 },
     { ITEM_POKE, 10000 },
-    { ITEM_SWITCHER_ORB, 556 },
-    { ITEM_BLOWBACK_ORB, 1667 },
-    { ITEM_WARP_ORB, 3333 },
-    { ITEM_ESCAPE_ORB, 5555 },
-    { ITEM_DROUGHT_ORB, 6667 },
-    { ITEM_ROLLCALL_ORB, 8889 },
-    { ITEM_HURL_ORB, 10000 },
+    { ITEM_SWITCHER_ORB, 455 },
+    { ITEM_BLOWBACK_ORB, 1364 },
+    { ITEM_WARP_ORB, 2727 },
+    { ITEM_ESCAPE_ORB, 4545 },
+    { ITEM_DROUGHT_ORB, 5455 },
+    { ITEM_ROLLCALL_ORB, 7273 },
+    { ITEM_HURL_ORB, 8182 },
+    { ITEM_X_EYE_SEED, 9493 },
+    { ITEM_DROPEYE_SEED, 9565 },
+    { ITEM_REVISER_SEED, 9638 },
+    { ITEM_SLIP_SEED, 9710 },
+    { ITEM_VIA_SEED, 9783 },
+    { ITEM_DOUGH_SEED, 9855 },
+    { ITEM_MIX_ELIXIR, 9927 },
+    { ITEM_OREN_BERRY, 10000 },
+    { ITEM_SPURN_ORB, 9091 },
+    { ITEM_ALL_HIT_ORB, 9545 },
+    { ITEM_FOE_SEAL_ORB, 10000 },
     { 0, 0 },
 };
 /* 1F: EoS fixed floor 2 (24x22) in Red's fixedmap encoding: # wall, . floor, B boss,
@@ -115,16 +125,5 @@ static const struct SkyFloor sMtBristlePeakFloors[sMtBristlePeakFloorCount] = {
 };
 
 /* Approximations:
- *  - stand-in: X-Eye Seed (EoS item 76) -> ITEM_TOTTER_SEED
- *  - left out: Dropeye Seed (EoS item 104, Red has none)
- *  - left out: Reviser Seed (EoS item 105, Red has none)
- *  - left out: Slip Seed (EoS item 106, Red has none)
- *  - left out: Via Seed (EoS item 107, Red has none)
- *  - left out: Mix Elixir (EoS item 116, Red has none)
- *  - left out: Oren Berry (EoS item 117, Red has none)
- *  - left out: Dough Seed (EoS item 118, Red has none)
- *  - left out: Spurn Orb (EoS item 354, Red has none)
- *  - left out: All-Hit Orb (EoS item 358, Red has none)
- *  - left out: Foe-Seal Orb (EoS item 359, Red has none)
  *  - 1F: the floor's spawn list has MONSTER_DROWZEE L50; the room's boss is L12 (its spawn stats), which the GBA spawns
  */

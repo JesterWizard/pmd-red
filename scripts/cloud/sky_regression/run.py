@@ -186,6 +186,10 @@ ROMS = {
                      driver=drivers.ch12lake, frames=110000,
                      what="Crystal Crossing cleared: EVENT_M15_09, the Grovyle fight, EVENT_M15_10_12 to its "
                           "save, Continue: the guild (17, 0), the demo's end"),
+    "items": dict(vars=["DEBUG_BOOT_EVENT=SKY_DRENCHED_BLUFF_DEBUG_EVENT", f"DEBUG_BOOT_SEED={BLUFF_SEED}",
+                        f"DEBUG_BOOT_LEVEL={BLUFF_LEVEL}", "DEBUG_EOS_ITEMS=1"], driver=drivers.bluff, frames=9000,
+                  what="Drenched Bluff B1F-B2F with the EoS items' self-test (src/sky_eos_items.c) at each "
+                       "floor's start"),
     "ch9": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH9_START"], driver=drivers.ch9, frames=30000,
                  what="chapter 9 from (11, 0): the card, Steam Cave's way in, the way on, the guild at the lake, "
                       "into Steam Cave"),

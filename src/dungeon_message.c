@@ -739,7 +739,7 @@ void TryDisplayGeneralTutorialMessage(void)
     }
 }
 
-void DisplayItemTip(u8 itemId)
+void DisplayItemTip(ItemId itemId)
 {
     u32 itemCategory = GetItemCategory(itemId);
 

@@ -109,6 +109,13 @@ static EWRAM_DATA u8 sRankRewardItemRead = 0;
 
 static bool8 IsTrackableDungeon(u8 dungeonId);
 static bool8 HasVisitedAllDungeons(void);
+#ifdef SKY_STORY
+/* itemsEverGot has a bit per item id below 256 (its save layout); the ids past
+ * 255 (EoS's items) are not part of the item achievements. */
+#define ACHIEVEMENT_ITEM_IDS ((NUMBER_OF_ITEM_IDS < (s32)sizeof(((struct AchievementsData *)0)->itemsEverGot) * 8) \
+                              ? NUMBER_OF_ITEM_IDS : (s32)sizeof(((struct AchievementsData *)0)->itemsEverGot) * 8)
+
+#endif
 static bool8 HasCollectedAllTMs(void);
 static bool8 HasCollectedAllItems(void);
 static bool8 HasRecruitedAllSpecies(void);
@@ -116,7 +123,7 @@ static void UnlockAchievement(u8 id);
 static void GrantAchievementReward(u8 id);
 static void QueueAchievementPopup(u8 id);
 static void QueueRankRewardPopups(u8 rankBefore, u8 rankAfter);
-static void AddItemQtyToStorage(u8 itemId, s32 qty);
+static void AddItemQtyToStorage(ItemId itemId, s32 qty);
 
 void InitAchievements(void)
 {
@@ -167,7 +174,7 @@ u32 GetAchievementCriticalHits(void)
     return gAchievementsData.criticalHits;
 }
 
-static void AddItemQtyToStorage(u8 itemId, s32 qty)
+static void AddItemQtyToStorage(ItemId itemId, s32 qty)
 {
     Item slot;
     s32 i;
@@ -302,7 +309,11 @@ static bool8 HasCollectedAllTMs(void)
 {
     s32 i;
 
+#ifdef SKY_STORY
+    for (i = 1; i < ACHIEVEMENT_ITEM_IDS; i++) {
+#else
     for (i = 1; i < NUMBER_OF_ITEM_IDS; i++) {
+#endif
         if (GetItemCategory(i) != CATEGORY_TMS_HMS)
             continue;
         if (i == ITEM_TM_USED_TM)
@@ -317,7 +328,11 @@ static bool8 HasCollectedAllItems(void)
 {
     s32 i;
 
+#ifdef SKY_STORY
+    for (i = 1; i < ACHIEVEMENT_ITEM_IDS; i++) {
+#else
     for (i = 1; i < NUMBER_OF_ITEM_IDS; i++) {
+#endif
         if (i == ITEM_TM_USED_TM)
             continue;
         if (GetItemCategory(i) == CATEGORY_POKE)
@@ -578,14 +593,20 @@ void NoteAchievementDungeonVisited(u8 dungeonId)
 }
 
 _Static_assert(sizeof(struct AchievementsData) == ACHIEVEMENTS_DATA_SIZE, "AchievementsData layout");
+#ifndef SKY_STORY
 _Static_assert(NUMBER_OF_ITEM_IDS <= sizeof(((struct AchievementsData *)0)->itemsEverGot) * 8,
                "itemsEverGot needs a bit per item ID");
+#endif
 
-void NoteAchievementItemObtained(u8 itemId)
+void NoteAchievementItemObtained(ItemId itemId)
 {
     if (!gRuntimeConfig.achievements)
         return;
+#ifdef SKY_STORY
+    if (itemId == ITEM_NOTHING || itemId >= ACHIEVEMENT_ITEM_IDS)
+#else
     if (itemId == ITEM_NOTHING || itemId >= NUMBER_OF_ITEM_IDS)
+#endif
         return;
     gAchievementsData.itemsEverGot[itemId / 8] |= (1 << (itemId % 8));
     EvaluateAchievements();

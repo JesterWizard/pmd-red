@@ -69,6 +69,9 @@
 #include "adventure_info.h"
 #include "decompress_sir.h"
 #include "sky_story.h"
+#if defined(SKY_STORY) && defined(DEBUG_EOS_ITEMS)
+#include "sky_eos_items.h"
+#endif
 
 EWRAM_INIT struct UnkStruct_203B414 *gUnknown_203B414 = NULL;
 EWRAM_INIT Dungeon *gDungeon = NULL;
@@ -473,6 +476,9 @@ void RunDungeon_Async(DungeonSetupStruct *setupPtr)
             TryTriggerMonsterHouseWithMsg_Async(GetLeader(), gDungeon->forceMonsterHouse);
             sub_807EAA0(1, 0);
         }
+#if defined(SKY_STORY) && defined(DEBUG_EOS_ITEMS)
+        EosItems_DebugSelfTest_Async();
+#endif
 
         nullsub_16();
         if (gDungeon->unk5 == 0) {

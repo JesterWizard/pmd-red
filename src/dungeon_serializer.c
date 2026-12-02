@@ -462,9 +462,21 @@ static void WriteDungeonMusic(DataSerializer *seri)
 
 static void WriteItem(DataSerializer *seri, Item *src)
 {
+#ifdef SKY_STORY
+    /* the id's bit 8 in the flags (ITEM_FLAG_ID_HIGH): the quicksave keeps its layout */
+    u8 flags = src->flags | ((src->id > 0xFF) ? ITEM_FLAG_ID_HIGH : 0);
+    u8 id = src->id;
+
+    WriteBytes(seri, &flags, 1);
+#else
     WriteBytes(seri, &src->flags, 1);
+#endif
     WriteBytes(seri, &src->quantity, 1);
+#ifdef SKY_STORY
+    WriteBytes(seri, &id, 1);
+#else
     WriteBytes(seri, &src->id, 1);
+#endif
 }
 
 static void WriteMonsterUnk64(DataSerializer *seri, u8 value)
@@ -881,10 +893,23 @@ static void ReadDungeonItems(DataSerializer *seri)
 
 static void ReadItem(DataSerializer *seri, Item *dst)
 {
+#ifdef SKY_STORY
+    u8 id = 0;
+
+#endif
     memset(dst, 0, sizeof(Item));
     ReadBytes(seri, &dst->flags, 1);
     ReadBytes(seri, &dst->quantity, 1);
+#ifdef SKY_STORY
+    ReadBytes(seri, &id, 1);
+    dst->id = id;
+    if (dst->flags & ITEM_FLAG_ID_HIGH) {
+        dst->id |= 0x100;
+        dst->flags &= ~ITEM_FLAG_ID_HIGH;
+    }
+#else
     ReadBytes(seri, &dst->id, 1);
+#endif
 }
 
 static void ReadDungeonTraps(DataSerializer *seri)

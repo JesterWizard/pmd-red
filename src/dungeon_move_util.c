@@ -48,7 +48,7 @@
 
 static EWRAM_INIT Entity *gUnknown_203B438 = NULL;
 
-static u8 ToItemID(u32 itemID);
+static ItemId ToItemID(u32 itemID);
 
 bool32 sub_8055A00(Entity *attacker, s32 firstMoveId, s32 var_34, s32 itemId, s32 arg_0)
 {
@@ -1462,7 +1462,7 @@ s16 GetDungeonExitReasonFromMoveOrItem(Move *move, s32 itemID)
     return GetDungeonExitReasonFromMoveOrItemID(move->id, ToItemID(itemID));
 }
 
-static u8 ToItemID(u32 itemID)
+static ItemId ToItemID(u32 itemID)
 {
     if(itemID == ITEM_NOTHING)
         return ITEM_NOTHING;

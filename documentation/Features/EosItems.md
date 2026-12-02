@@ -1,0 +1,87 @@
+# Sky demake: Explorers of Sky's items
+
+The sky build (`STORY=sky`) has the 15 items EoS added to Red's catalogue,
+as Red items 245-259. The vanilla build (`STORY=vanilla`) has none of this
+and stays byte-identical (the regression suite's `vanilla_sha1`).
+
+| Id | Item | Effect (from EoS's item text) |
+|---|---|---|
+| 245 | X-Eye Seed | Cross-eyed: hallucinations (Red's `CrossEyeVisionTarget`) |
+| 246 | Pure Seed | Warps the Pokémon to the stairs (`WarpTarget` type 1) |
+| 247 | Violent Seed | Attack and Sp. Atk. to their maximums (stage 20) |
+| 248 | Dropeye Seed | `STATUS_DROPEYE`: the floor is dark around the Pokémon, even in rooms, for the floor |
+| 249 | Reviser Seed | With **Item Master**, held or in the bag, it revives a fainted Pokémon and becomes a Plain Seed (as the Reviver Seed does there). Eaten, it does nothing |
+| 250 | Slip Seed | `STATUS_SLIP`: walks on the floor's water for the floor (nothing on a lava floor) |
+| 251 | Via Seed | A random warp on the floor |
+| 252 | Dough Seed | Eaten by a team member: 4 more piles of Poké on the next floor |
+| 253 | Mix Elixir | Restores a Linoone's PP. Other Pokémon: no effect |
+| 254 | Oren Berry | 10 damage (EoS overlay 10's value) |
+| 255 | Spurn Orb | Warps the room's enemies |
+| 256 | All-Mach Orb | Speeds up every team member on the floor |
+| 257 | Foe-Fear Orb | The room's enemies cower ("Terrified") |
+| 258 | All-Hit Orb | Focus Energy on the team in the room (critical hits) |
+| 259 | Foe-Seal Orb | Pauses the room's enemies (Red's pause turns) |
+
+EoS's Foe-Hold Orb is Red's Petrify Orb (EoS renamed it).
+
+They appear where EoS puts them: the EoS floors' item lists
+(`tools/make_sky_dungeon_floors.py`, `src/data/sky_*_floors.h`) carry them
+with EoS's weights, including EoS's guaranteed Oren Berry on Drenched Bluff
+B5F. Before this, X-Eye Seed stood in as a Totter Seed and the rest were left
+out. As in Red, the AI's item weights (`dungeon_ai_item_weight.c`) give
+items it does not list a weight of 0, so the AI does not use these.
+
+## Item ids past 255
+
+`ItemId` (`include/global.h`) is `u16` in the sky build and Red's `u8` in the
+vanilla build. `Item` is `{u8 flags, u8 quantity, ItemId id}` and `BulkItem`
+is `{ItemId id, u8 quantity}`. Both stay 4 bytes either way, so no EWRAM
+layout changes.
+
+**Saves keep their layout.** An id is still written in 8 bits, and its 9th
+bit rides in a bit the old format never set:
+
+- an item slot (bag, storage, quicksave items, mail): flags bit 7
+  (`ITEM_FLAG_ID_HIGH`, serialized only; `src/items.c`,
+  `src/dungeon_serializer.c`, `src/code_8094F88.c`);
+- a held item (no flags): quantity 127 (`HELD_ITEM_ID_HIGH_QTY`), which no
+  older save has (quantities stop at 99). Such an item is held singly.
+
+So ids up to 511 fit, and older saves load unchanged. The item achievements'
+bit array (`itemsEverGot`, a bit per id below 256) leaves ids 256 and up out.
+
+## Where things are
+
+- Ids and counts: `include/constants/item.h` (`ITEM_X_EYE_SEED` ..
+  `ITEM_FOE_SEAL_ORB`; `NUMBER_OF_ITEM_IDS` is 260 in the sky build).
+- Data: `data/item/item_data_sky.inc`, `item_names_sky.s`,
+  `item_descriptions_sky.s`, appended to Red's tables by `data/system_sbin.s`
+  in the sky build; their thrown/eaten effect ids are in `src/effect_data.c`.
+- Effects: `src/sky_eos_items.c`. The foods and the Mix Elixir go through
+  `ApplyBerrySeedEffect` (`src/dungeon_item_action.c`), so they also work
+  when thrown. The orbs go through `HandleUseOrbAction_Async`
+  (`src/dungeon_ai_attack.c`).
+- Statuses: Slip is invisible-class value 4 and Dropeye is blinker-class
+  value 4 (`include/constants/status.h`). Both last the floor
+  (`dungeon_turn_effects.c`). Their names are `gStatusNames` /
+  `gFormattedStatusNames` 89-90 and `gStatusDescriptions` 98-99.
+  - Slip: `SkyEntityCrossableTerrain` (`dungeon_logic.c`).
+  - Dropeye: the corridor dim and reveal radius in rooms
+    (`dungeon_tilemap.c`, `DiscoverMinimap`).
+- Reviser Seed: `IS_ITEM_MASTER_REVIVER` (`src/dungeon_damage.c`).
+- Dough Seed: `EosItems_SpawnDoughSeedPoke` after `CreateFloorItems`.
+
+## Tests
+
+`scripts/cloud/sky_regression.sh --rom items --rom tools`
+([`checks/items.py`](../../scripts/cloud/sky_regression/checks/items.py)).
+
+The `items` ROM (`make DEBUG_EOS_ITEMS=1`, Drenched Bluff) runs
+`EosItems_DebugSelfTest_Async` at B1F's start. It:
+
+- writes and reads back an id-259 item slot and an id-256 held item;
+- applies the Violent, Slip, Dropeye, X-Eye, Pure, Via, Oren and Dough Seeds
+  and the All-Mach Orb to the leader, and records the results;
+- on B2F, counts the Dough Seed's Poké piles.
+
+`items_table` checks the data files' names and ids.

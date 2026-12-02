@@ -136,7 +136,7 @@ void PrintOnDungeonFinishedWindow(u32 windowId, const u8 *headerText, DungeonExi
     sub_80073E0(windowId);
 }
 
-s16 GetDungeonExitReasonFromMoveOrItemID(u16 moveID, u8 id)
+s16 GetDungeonExitReasonFromMoveOrItemID(u16 moveID, ItemId id)
 {
     if(id != 0)
     {

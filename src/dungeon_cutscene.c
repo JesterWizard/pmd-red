@@ -1460,7 +1460,7 @@ void sub_8085F78(void)
     }
 }
 
-bool8 ItemInInventoryOrHeld(u8 id)
+bool8 ItemInInventoryOrHeld(ItemId id)
 {
     s32 i;
 

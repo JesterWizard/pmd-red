@@ -15,17 +15,16 @@ static const struct SkyItemWeight sAmpClearingItems1[] = {
     { ITEM_INSOMNISCOPE, 6176 },
     { ITEM_STAMINA_BAND, 8235 },
     { ITEM_SPECIAL_BAND, 10000 },
-    { ITEM_HEAL_SEED, 819 },
-    { ITEM_ORAN_BERRY, 3688 },
-    { ITEM_REVIVER_SEED, 4099 },
-    { ITEM_PECHA_BERRY, 5328 },
-    { ITEM_CHERI_BERRY, 5738 },
-    { ITEM_TOTTER_SEED, 6231 },
-    { ITEM_SLEEP_SEED, 7050 },
-    { ITEM_WARP_SEED, 7624 },
-    { ITEM_BLAST_SEED, 8443 },
-    { ITEM_STUN_SEED, 9263 },
-    { ITEM_MAX_ELIXIR, 10000 },
+    { ITEM_HEAL_SEED, 719 },
+    { ITEM_ORAN_BERRY, 3237 },
+    { ITEM_REVIVER_SEED, 3597 },
+    { ITEM_PECHA_BERRY, 4676 },
+    { ITEM_CHERI_BERRY, 5036 },
+    { ITEM_SLEEP_SEED, 5755 },
+    { ITEM_WARP_SEED, 6259 },
+    { ITEM_BLAST_SEED, 6978 },
+    { ITEM_STUN_SEED, 7697 },
+    { ITEM_MAX_ELIXIR, 8344 },
     { ITEM_APPLE, 3200 },
     { ITEM_WHITE_GUMMI, 3600 },
     { ITEM_RED_GUMMI, 4000 },
@@ -71,20 +70,34 @@ static const struct SkyItemWeight sAmpClearingItems1[] = {
     { ITEM_TM_ATTRACT, 8899 },
     { ITEM_TM_STEEL_WING, 9153 },
     { ITEM_TM_WIDE_SLASH, 9492 },
-    { ITEM_SWITCHER_ORB, 667 },
-    { ITEM_BLOWBACK_ORB, 1333 },
-    { ITEM_WARP_ORB, 2000 },
-    { ITEM_TRANSFER_ORB, 2667 },
-    { ITEM_LUMINOUS_ORB, 3333 },
-    { ITEM_PETRIFY_ORB, 4667 },
-    { ITEM_DECOY_ORB, 5333 },
-    { ITEM_SLUMBER_ORB, 6000 },
-    { ITEM_TOTTER_ORB, 6667 },
-    { ITEM_ESCAPE_ORB, 8000 },
-    { ITEM_DROUGHT_ORB, 8667 },
-    { ITEM_ROLLCALL_ORB, 9333 },
+    { ITEM_SWITCHER_ORB, 500 },
+    { ITEM_BLOWBACK_ORB, 1000 },
+    { ITEM_WARP_ORB, 1500 },
+    { ITEM_TRANSFER_ORB, 2000 },
+    { ITEM_LUMINOUS_ORB, 2500 },
+    { ITEM_PETRIFY_ORB, 3500 },
+    { ITEM_DECOY_ORB, 4000 },
+    { ITEM_SLUMBER_ORB, 4500 },
+    { ITEM_TOTTER_ORB, 5000 },
+    { ITEM_ESCAPE_ORB, 6000 },
+    { ITEM_DROUGHT_ORB, 6500 },
+    { ITEM_ROLLCALL_ORB, 7000 },
     { ITEM_TM_VACUUM_CUT, 10000 },
-    { ITEM_HURL_ORB, 10000 },
+    { ITEM_HURL_ORB, 7500 },
+    { ITEM_X_EYE_SEED, 8776 },
+    { ITEM_PURE_SEED, 9496 },
+    { ITEM_DROPEYE_SEED, 9568 },
+    { ITEM_REVISER_SEED, 9640 },
+    { ITEM_SLIP_SEED, 9712 },
+    { ITEM_VIA_SEED, 9784 },
+    { ITEM_DOUGH_SEED, 9856 },
+    { ITEM_MIX_ELIXIR, 9928 },
+    { ITEM_OREN_BERRY, 10000 },
+    { ITEM_SPURN_ORB, 8000 },
+    { ITEM_ALL_MACH_ORB, 8500 },
+    { ITEM_FOE_FEAR_ORB, 9000 },
+    { ITEM_ALL_HIT_ORB, 9500 },
+    { ITEM_FOE_SEAL_ORB, 10000 },
     { 0, 0 },
 };
 /* B1F: EoS fixed floor 4 (18x12) in Red's fixedmap encoding: # wall, . floor, B boss,
@@ -161,15 +174,6 @@ static const struct SkyFloor sAmpClearingFloors[sAmpClearingFloorCount] = {
 };
 
 /* Approximations:
- *  - stand-in: X-Eye Seed (EoS item 76) -> ITEM_TOTTER_SEED
- *  - left out: Pure Seed (EoS item 95, Red has none)
- *  - left out: Dropeye Seed (EoS item 104, Red has none)
- *  - left out: Reviser Seed (EoS item 105, Red has none)
- *  - left out: Slip Seed (EoS item 106, Red has none)
- *  - left out: Via Seed (EoS item 107, Red has none)
- *  - left out: Mix Elixir (EoS item 116, Red has none)
- *  - left out: Oren Berry (EoS item 117, Red has none)
- *  - left out: Dough Seed (EoS item 118, Red has none)
  *  - left out: TM Roost (EoS item 238, Red has none)
  *  - left out: TM Focus Blast (EoS item 239, Red has none)
  *  - left out: TM Energy Ball (EoS item 240, Red has none)
@@ -189,12 +193,7 @@ static const struct SkyFloor sAmpClearingFloors[sAmpClearingFloorCount] = {
  *  - left out: TM Rock Slide (EoS item 272, Red has none)
  *  - left out: TM Natural Gift (EoS item 275, Red has none)
  *  - left out: TM Poison Jab (EoS item 276, Red has none)
- *  - left out: Spurn Orb (EoS item 354, Red has none)
  *  - stand-in: Foe-Hold Orb (EoS item 355) -> ITEM_PETRIFY_ORB
- *  - left out: All-Mach Orb (EoS item 356, Red has none)
- *  - left out: Foe-Fear Orb (EoS item 357, Red has none)
- *  - left out: All-Hit Orb (EoS item 358, Red has none)
- *  - left out: Foe-Seal Orb (EoS item 359, Red has none)
  *  - fixed floor 4: rows 12-31 left out (Red's map is 32 rows)
  *  - B1F: the floor's spawn list has MONSTER_MANECTRIC L32; the room's boss is L33 (its spawn stats), which the GBA spawns
  *  - B1F: the floor's spawn list has MONSTER_ELECTRIKE L22; the room's boss is L18 (its spawn stats), which the GBA spawns

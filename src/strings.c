@@ -401,7 +401,11 @@ const u8 *const gTextStat = _("Stat");
 const u8 *const gTextPhysical = _("Physical");
 const u8 *const gTextSpecial = _("Special");
 const u8 *const gTextPower = _("Power");
+#ifdef SKY_STORY
+const u8 *const gStatusNames[91] = {
+#else
 const u8 *const gStatusNames[89] = {
+#endif
     [0] = _("-"),
     [1] = _("Asleep"),
     [2] = _("Won't get sleepy"),
@@ -491,9 +495,18 @@ const u8 *const gStatusNames[89] = {
     [86] = _("Heard Perish Song"),
     [87] = _("Sped up attacks"),
     [88] = _("Can locate stairs"),
+#ifdef SKY_STORY
+    /* EoS's statuses (its Slip / Dropeye Seeds) */
+    [89] = _("Can walk on water"),
+    [90] = _("Shrouded in darkness"),
+#endif
 };
 
+#ifdef SKY_STORY
+const u8 *const gFormattedStatusNames[91] = {
+#else
 const u8 *const gFormattedStatusNames[89] = {
+#endif
     [0] = _("- "),
     [1] = _("{color CYAN}Sleep{reset}  "),
     [2] = _("{color CYAN}Sleepless{reset}  "),
@@ -583,6 +596,11 @@ const u8 *const gFormattedStatusNames[89] = {
     [86] = _("{color CYAN}Perish Song{reset}  "),
     [87] = _("{color CYAN}Doubled Attack{reset}  "),
     [88] = _("{color CYAN}Stair Spotter{reset}  "),
+#ifdef SKY_STORY
+    /* EoS's statuses (its Slip / Dropeye Seeds): dungeon_misc.c maps them here */
+    [89] = _("{color CYAN}Slip{reset}  "),
+    [90] = _("{color CYAN}Dropeye{reset}  "),
+#endif
 };
 
 const u8 *const gUnknown_810DD58 = _("Status");
@@ -647,7 +665,11 @@ const u8 *const gUnknown_810E02C[6] = {
     [5] = _("{STAR_BULLET}{STAR_BULLET}{STAR_BULLET}{STAR_BULLET}{STAR_BULLET} "),
 };
 
+#ifdef SKY_STORY
+const StatusText gStatusDescriptions[101] = {
+#else
 const StatusText gStatusDescriptions[99] = {
+#endif
     [0] = { _("{color CYAN}Sleepless{reset}  "), _("The Pokémon becomes incapable of falling\nasleep.\nIts effect lasts a set amount of turns.")},
     [1] = { _("{color CYAN}Sleep{reset}  "), _("The Pokémon falls asleep and becomes\nincapable of any action.\nIts effect lasts a set amount of turns.")},
     [2] = { _("{color CYAN}Nightmare{reset}  "), _("The Pokémon falls asleep and becomes\nincapable of any action.\nIt also takes damage upon awakening.")},
@@ -746,7 +768,14 @@ const StatusText gStatusDescriptions[99] = {
     [95] = { _("{color CYAN}Stair Spotter{reset}  "), _("The Pokémon gains the ability to pinpoint\nthe location of the stairs on the map.\nThis effect wears off upon moving to the\nnext floor.")},
     [96] = { _("{color CYAN}Special Attack Moves{reset}  "), _("Special Attack moves are those based on\nthe stats {color YELLOW}Special Attack{reset} and\n{color YELLOW}Special Defense{reset}.\nSpecial Attack moves are of the types\nFire, Water, Grass, Electric, Ice, Psychic,\nDragon, and Dark.")},
     [97] = { _("{color CYAN}Physical Attack Moves{reset}  "), _("Physical Attack moves are those based on\nthe stats {color YELLOW}Attack{reset} and {color YELLOW}Defense{reset}.\nPhysical Attack moves are of the types\nNormal, Fighting, Poison, Ground, Flying,\nBug, Rock, Ghost, and Steel.")},
+#ifdef SKY_STORY
+    /* EoS's statuses (its Slip / Dropeye Seeds) */
+    [98] = { _("{color CYAN}Slip{reset}  "), _("The Pokémon can walk on water.\nThis effect wears off upon moving to the\nnext floor.")},
+    [99] = { _("{color CYAN}Dropeye{reset}  "), _("The Pokémon's surroundings become dark,\neven in rooms, so it can see only the\narea right around it.\nThis effect wears off upon moving to the\nnext floor.")},
+    [100] = { NULL, NULL}
+#else
     [98] = { NULL, NULL}
+#endif
 };
 
 const DungeonName gDungeonNames[NUM_DUNGEONS] = {

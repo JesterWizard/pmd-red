@@ -57,21 +57,8 @@ EOS_TRIP_TRAP = 22
 # EoS item name -> Red item constant, where the names differ or Red has a
 # stand-in. None: Red has no such item (left out).
 ITEM_EOS_TO_RED = {
-    "X-Eye Seed": "ITEM_TOTTER_SEED",  # EoS: hallucination; Red has no such status, Totter Seed confuses
-    "Mix Elixir": None,   # EoS's look-alike items ("...?"): no Red counterpart
-    "Oren Berry": None,
-    "Dough Seed": None,
-    "Dropeye Seed": None,  # EoS: the map can't be seen; Red has no such status
-    "Reviser Seed": None,  # EoS-only items (Gen 4 seeds and orbs): no Red counterpart
-    "Slip Seed": None,
-    "Via Seed": None,
-    "Spurn Orb": None,
-    "All-Hit Orb": None,
-    "Foe-Seal Orb": None,
-    "Foe-Fear Orb": None,
-    "Pure Seed": None,     # EoS: to the stairs; Red has none
-    "Violent Seed": None,  # EoS: Attack and Sp. Atk up for the floor; Red has none
-    "All-Mach Orb": None,
+    # EoS's own items (X-Eye Seed .. Foe-Seal Orb) are Red items 245-259 in the
+    # sky build (documentation/Features/EosItems.md): no entry, same names.
     "Foe-Hold Orb": "ITEM_PETRIFY_ORB",   # EoS renamed Red's Petrify Orb
     "Poké": "ITEM_POKE",
 }
@@ -233,6 +220,9 @@ def main() -> int:
     items = constants("include/constants/item.h", "ITEM_")
     item_data = json.loads((ROOT / "data/item/item_data.json").read_text())
     red_cat = {i: e["category"] for i, e in enumerate(item_data)}
+    # the sky build's EoS items (ids 245 on: data/item/item_data_sky.inc)
+    sky_cats = re.findall(r"^\.byte (CATEGORY_\w+)", (ROOT / "data/item/item_data_sky.inc").read_text(), re.M)
+    red_cat.update({len(item_data) + i: c for i, c in enumerate(sky_cats)})
     cats = constants("include/constants/item.h", "CATEGORY_")
     cats.pop("CATEGORY_7", None)
     cat_by_id = {v: k for k, v in cats.items()}
