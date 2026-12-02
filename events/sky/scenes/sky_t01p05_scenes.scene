@@ -190,7 +190,7 @@ script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=MAROWAK id=SKY_LIVES_MAROWAK   # the text names it
     BGM_STOP
-    SET_ARRAYVAL SKY_SCENARIO_MAIN_BIT_FLAG 12 1   # EoS $SCENARIO_MAIN_BIT_FLAG[12] = 1;
+    SET_ARRAYVAL SKY_SCENARIO_MAIN_BIT_FLAG SKY_DOJO_FLAG_SEEN 1   # EoS $SCENARIO_MAIN_BIT_FLAG[12] = 1;
     SELECT_MAP SKY_MAROWAK_DOJO
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=136 y=192   # EoS camera_SetMyself<performer 0>

@@ -420,6 +420,15 @@ class GameInfo:
             return struct.unpack(fmt[typ], f.read(buf, struct.calcsize(fmt[typ])))[0]
         return None
 
+    def array_bit(self, f, name, i):
+        """Element i of a bit-array script variable (GetScriptVarArrayValue), e.g.
+        EVENT_T01P01 (the sky build's SKY_SCENARIO_MAIN_BIT_FLAG)."""
+        self.script_var(f, "SCENARIO_MAIN")    # loads the ids
+        vid = self._var_ids[name]
+        _typ, _, off, bit = struct.unpack("<hhhh", f.read(self.syms["gScriptVarInfo"] + 16 * vid, 8))
+        b = bit + i
+        return (f.u8(self.syms["gScriptVarBuffer"] + off + b // 8) >> (b % 8)) & 1
+
     def input_waits(self, f):
         """sArrowsFrames (src/dungeon_main.c): counts frames while the dungeon
         waits for the leader's input."""

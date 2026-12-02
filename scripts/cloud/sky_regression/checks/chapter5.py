@@ -98,6 +98,16 @@ def dojo_first_visit(t):
     return f"free roam on {t.run.data['dojo_free']}"
 
 
+@check("dojo", "Marowak Dojo's first visit is marked seen in its own flag (SKY_DOJO_FLAG_SEEN, bit 15), "
+               "not in bit 12 (SKY_DEMO_FLAG_DONE: Continue would replay a chapter's start)")
+def dojo_seen_flag(t):
+    f = yield from t.wait_event("dojo_free")
+    seen, done = (t.game.array_bit(f, "EVENT_T01P01", i) for i in (15, 12))
+    expect(seen == 1, "bit 15 (the first visit seen) is not set")
+    expect(done == 0, "bit 12 (the demo done) is set: Continue goes back to a chapter's start")
+    return "bit 15 set, bit 12 clear"
+
+
 def _oam(f):
     """[(tile, palette)] of the shown OBJs (OBJ-window and hidden entries left out)."""
     import struct

@@ -210,6 +210,12 @@ hall, T01P03A. The demake:
   group 0 the hall's free roam, group 1 m00p0501 (translated by
   `eos_import.py`). Entries: 1 from the square, 3 the first visit, 4 after
   it; the square's entry 8 is outside the Dojo's door.
+- The first visit is marked in GBA bit 15 (`SKY_DOJO_FLAG_SEEN`;
+  `eos_import.py` maps EoS's bit 12 there, `BIT_FLAGS`): the GBA's bit 12 is
+  `SKY_DEMO_FLAG_DONE`, so sharing it sent every Continue after the first
+  visit back to a chapter's start (at (15, 4), a bed save Continued replayed
+  chapter 12's card, the dimensional scream and the teams' cheer: DEC-186).
+  Check: `dojo_seen_flag`.
 - Marowak (enter07): "Welcome to Marowak Dojo" with Info / Cancel and
   EoS's Info lines. EoS leaves him silent at exactly (6, 0); the demake has
   him talk from (6, 0).

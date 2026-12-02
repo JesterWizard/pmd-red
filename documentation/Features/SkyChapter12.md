@@ -105,6 +105,12 @@ sector, which its story never reaches).
   first from (15, 4), Crystal Crossing from (16, 2). The demo ends at (17, 0)
   (`SKY_DEMO_END_EVENT`); a save from the old demo end at (15, 3) goes on with
   chapter 12's card.
+  At (15, 4) the crew room's bed saves (link 2, bit 7) and Continue comes back
+  to the crew room's free roam; leaving it goes to the corridor (bit 1, the
+  morning address, is only set by a morning). Marowak Dojo's first visit
+  used to set bit 12 (`SKY_DEMO_FLAG_DONE`), which made that Continue replay
+  the card, the vision and m14a0905's cheer (DEC-186): the Dojo has its own
+  bit now (SkyChapter5.md, "Marowak Dojo").
 
 ## Free roam
 
