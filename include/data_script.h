@@ -244,6 +244,11 @@
  * the sparkle and the burst to white (60 frames), 2 from white back to black
  * (24 frames), 0 stop. No wait. */
 #define SKY_SCREAM(mode)                SPECIAL_PROCESS(0x7B, mode)
+/* The Time Gear taken (EoS SpecialActing(17) / (18), m14a0802 / m14a0803;
+ * src/sky_scream.c): a lightning bolt sweeps across the screen, 1 leftwards,
+ * 2 rightwards, and the picture turns to stone (grey) behind it; 0 stops it
+ * and the grey (EoS SpecialActing(3)). No wait. */
+#define SKY_TIME_STOP(dir)              SPECIAL_PROCESS(0x7B, (dir) ? 2 + (dir) : 0)
 /* EoS screen_FlushOut / FlushIn in a scream's vision: the map and sprites
  * tinted (TRUE: violet, or one of the SKY_VISION_TINT_* below), or not
  * (FALSE); text windows untouched. */

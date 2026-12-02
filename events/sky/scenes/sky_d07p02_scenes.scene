@@ -5854,7 +5854,7 @@ script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_UNDERGROUND_LAKE_VIEW
     # eos: supervision_Acting(0); (only the camera's performer)
     SKY_CAMERA_SET x=548 y=72   # EoS camera_SetMyself<performer 0>
-    # eos: supervision_SpecialActing(17, 0, 0); (no GBA counterpart)
+    SKY_TIME_STOP dir=1   # EoS supervision_SpecialActing(17, 0, 0)
     FANFARE_PLAY2 SE_SKY_TIME_CRACKLE   # EoS se_Play(7174)
     FADE_IN wait=TRUE frames=15
     SET_PLACE_MODE 4
@@ -5864,7 +5864,7 @@ script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 134   # EoS WaitExecutePerformer(0): the rest of the camera's move
     FADE_OUT wait=TRUE frames=0
     FADE2_OUT wait=TRUE frames=0
-    # eos: supervision_SpecialActing(3, 0, 0); (no GBA counterpart)
+    SKY_TIME_STOP dir=0   # EoS supervision_SpecialActing(3, 0, 0)
     # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
     FADE2_IN wait=TRUE frames=0   # the text layer back for the next scene
     RET
@@ -5882,7 +5882,7 @@ script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_UNDERGROUND_LAKE_VIEW_2
     # eos: supervision_Acting(0); (only the camera's performer)
     SKY_CAMERA_SET x=12 y=72   # EoS camera_SetMyself<performer 0>
-    # eos: supervision_SpecialActing(18, 0, 0); (no GBA counterpart)
+    SKY_TIME_STOP dir=2   # EoS supervision_SpecialActing(18, 0, 0)
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
     FADE2_IN wait=TRUE frames=0
@@ -5892,7 +5892,7 @@ script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FANFARE_FADEOUT2 60 SE_SKY_TIME_CRACKLE
     FADE_OUT wait=TRUE frames=15
     FADE2_OUT wait=TRUE frames=0
-    # eos: supervision_SpecialActing(3, 0, 0); (no GBA counterpart)
+    SKY_TIME_STOP dir=0   # EoS supervision_SpecialActing(3, 0, 0)
     WAIT 30
     # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
     FADE2_IN wait=TRUE frames=0   # the text layer back for the next scene

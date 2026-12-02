@@ -115,6 +115,16 @@ def main():
         return f"{m.group(1)} x={x:g} y={y:g} "
     t = re.sub(r"(facing=\w+) x=([\d.]+) y=([\d.]+) ", shift, t)
     s = s[:a] + t + s[b:]
+    # m14a0802 / m14a0803: SpecialActing(17) / (18), the time stop (its bolt
+    # leftwards / rightwards), until SpecialActing(3)
+    for grp, act, d in (("g28", 17, 1), ("g29", 18, 2)):
+        a = s.index(f"script {grp}_s0_station")
+        b = s.index("\nend\n", a)
+        t = s[a:b].replace(f"    # eos: supervision_SpecialActing({act}, 0, 0); (no GBA counterpart)",
+                           f"    SKY_TIME_STOP dir={d}   # EoS supervision_SpecialActing({act}, 0, 0)")
+        t = t.replace("    # eos: supervision_SpecialActing(3, 0, 0); (no GBA counterpart)",
+                      "    SKY_TIME_STOP dir=0   # EoS supervision_SpecialActing(3, 0, 0)")
+        s = s[:a] + t + s[b:]
     lines = s.split("\n")
     for i, ln in enumerate(lines):
         m = re.fullmatch(r"    DEBUGINFO(?: line=\d+)?(\s*#.*)?", ln)

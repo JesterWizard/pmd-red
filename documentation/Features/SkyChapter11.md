@@ -177,8 +177,21 @@ groups 32 and 33, gs189 group 29), played after the scene.
 ## Differences from EoS
 
 - EoS's clouds dissolve; the GBA fades between the two panels.
-- m14a0802 / m14a0803's screen effects as time stops
-  (`supervision_SpecialActing`) and m14a0103's slide heights are not drawn.
+- m14a0802 / m14a0803's time stop (`supervision_SpecialActing(17)` /
+  `(18)`, until `(3)`): EoS sweeps a jagged cyan-white lightning bolt, with
+  sparks, dotted rings and a glowing ball, across the picture at about 3 px a
+  frame (leftwards in m14a0802, rightwards in m14a0803), and the picture behind
+  the bolt is grey stone. The GBA draws the bolt (`SKY_TIME_STOP dir=1 / 2`,
+  then `dir=0`: src/sky_scream.c's modes 3 / 4, its pixels generated at run
+  time), but greys the *whole* picture as the bolt crosses
+  (palette_fade_util.c's `SKY_TINT_STONE` levels): V14P03A / V14P04A use 13 of
+  the 16 BG palettes, so there is no room for a grey copy on one side of the
+  bolt. The bolt is 16 px wide (EoS's swings wider). `ch11/station.py` puts the
+  commands in.
+- m14a0103's slide heights are not drawn.
+- V14P04A's first frame (m14a0803's `screen_FadeIn` of 0 frames) shows
+  garbled tiles in its top 64 lines for one frame (streamed tiles not yet
+  loaded); it did before the time stop too.
 
 The flashbacks' `screen_FlushOut(.., 8, 0, 0, 0)` (m13d0712, m14d0122 at the
 desert's end) warm the scene in EoS (melonDS: G x3/4, B x1/2):
@@ -220,6 +233,8 @@ and EVENT_M13_09 to B2F's free roam at (14, 6); `ch11quick` takes the
 crossroads' Quicksand Cave (EVENT_M14_01's four scenes into the dungeon at
 (15, 1)); `ch11rest` takes the rest stop's way on (m14a0501 to Quicksand Pit
 at (15, 2)); `ch11lake` plays EVENT_M14_06 into Underground Lake, beats
-Mesprit (`ch11_mesprit`) and plays EVENT_M14_08_09 to its save at (15, 3);
+Mesprit (`ch11_mesprit`) and plays EVENT_M14_08_09 to its save at (15, 3)
+(`ch11_time_stop`: m14a0802's bolt leftwards, m14a0803's rightwards, each to
+full stone, off by the world map);
 Continued, chapter 12 (`ch12_morning`). `ch10b_clearing` now goes on through EVENT_M13_01 to the square's
 free roam at (14, 1).
