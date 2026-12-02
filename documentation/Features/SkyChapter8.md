@@ -72,6 +72,13 @@ A second clear of Forest Path goes back to the camp, as EoS.
   stone's biggest pose takes 120 tiles and the still one 104, and the old
   sizes (3 and 1) let the next sprite's tiles (m09a0605's Corphish) overwrite
   the statue's face.
+- **Layers**: P03P01A / P03P02A's waterfalls are its front layer, and EoS's
+  m09a0701 ends with the team walking behind the right one ((66, 64),
+  (68, 64)); EoS lifts its objects over that layer with `SetOutputAttribute`
+  (lives / object flag `0x80000`). So on `MAP_SKY_FOGGY_FOREST_END` (and
+  `_CH9`) the actors take priority 3, under the front layer, as on Red's
+  dual-layer maps (`GroundSprite_ActorsBehindFrontLayer` in
+  `src/ground_sprite.c`); the other EoS maps keep them over both layers.
 - **CG**: the rune inscription (EoS V09P01A, `RUNE_INSCRIPTION`, id 23;
   `tools/make_sky_cutaways.py`) at 160 tiles: it shows over the streamed
   P03P01A (3179 tiles), where 240 tiles did not fit the heap.
