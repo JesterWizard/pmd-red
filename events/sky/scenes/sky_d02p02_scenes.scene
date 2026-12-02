@@ -872,6 +872,16 @@ actors g1_s14_lives
     actor kind=4 facing=EAST x=4 y=35.5 script=ch3_partner
 end
 
+actors g1_s35_lives
+    actor kind=0 facing=SOUTH x=42 y=28.5 script=ch3_hero   # entry 5: where m11a0201 leaves them (EoS m22, m23)
+    actor kind=4 facing=SOUTH x=38 y=28.5 script=ch3_partner
+end
+
+actors g1_s36_lives
+    actor kind=0 facing=NORTH x=59.5 y=30.5 script=ch3_hero   # entry 6: where m11a0502 leaves them
+    actor kind=4 facing=NORTH x=55.5 y=30.5 script=ch3_partner
+end
+
 ```c
 /* EoS G01P04A enter.sse: the exits */
 static const struct GroundEventData s_gs181_g1_s0_evts[] = {
@@ -1045,9 +1055,17 @@ script g1_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     COND_EQUAL 2 8
     COND_EQUAL 3 9
     COND_EQUAL 4 10
+    COND_EQUAL 5 30
+    COND_EQUAL 6 31
     JUMP_LABEL 6
   LABEL 6
     SELECT_LIVES group=-1 sector=10
+    JUMP_LABEL 11
+  LABEL 30
+    SELECT_LIVES group=-1 sector=35
+    JUMP_LABEL 11
+  LABEL 31
+    SELECT_LIVES group=-1 sector=36
     JUMP_LABEL 11
   LABEL 7
     SELECT_LIVES group=-1 sector=11
@@ -20587,7 +20605,7 @@ static const struct GroundEventData s_gs181_g67_s0_evts[] = {
 ```
 
 objects g67_s1_objs
-    object kind=15 w=2 h=1 x=40 y=27.5 script2=g67_rock   # EoS D06P11A enter05 (OBJECT001)
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=40 y=27.5 script2=g67_rock   # EoS D06P11A enter05 (OBJECT001)
 end
 
 actors g67_s2_lives
@@ -20950,7 +20968,7 @@ static const struct GroundEventData s_gs181_g68_s0_evts[] = {
 ```
 
 objects g68_s1_objs
-    object kind=15 w=2 h=1 x=36 y=20.5 script2=g68_rock   # EoS D07P11A enter05 (OBJECT001)
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=20.5 script2=g68_rock   # EoS D07P11A enter05 (OBJECT001)
 end
 
 actors g68_s2_lives
@@ -26992,7 +27010,7 @@ static const struct GroundEventData s_gs181_g69_s0_evts[] = {
 ```
 
 objects g69_s1_objs
-    object kind=15 w=2 h=1 x=49 y=44.5 script2=g69_rock   # EoS D08P11A enter05 (OBJECT001)
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=49 y=44.5 script2=g69_rock   # EoS D08P11A enter05 (OBJECT001)
 end
 
 actors g69_s2_lives
@@ -27212,7 +27230,7 @@ static const struct GroundEventData s_gs181_g71_s0_evts[] = {
 ```
 
 objects g71_s1_objs
-    object kind=15 w=2 h=1 x=25 y=28.5 script2=g71_rock   # EoS D09P11A enter06 (the rock)
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=25 y=28.5 script2=g71_rock   # EoS D09P11A enter06 (the rock)
     object kind=SKY_OBJ_STEAM_2 w=2 h=1 x=37.5 y=27.5   # EoS D09P11A enter.sse layer 0
     object kind=SKY_OBJ_STEAM_3 w=2 h=1 x=44.5 y=41   # EoS D09P11A enter.sse layer 0
     object kind=SKY_OBJ_STEAM_3 w=2 h=1 x=19 y=47.5   # EoS D09P11A enter.sse layer 0
@@ -27284,7 +27302,7 @@ static const struct GroundEventData s_gs181_g72_s0_evts[] = {
 ```
 
 objects g72_s1_objs
-    object kind=15 w=2 h=1 x=29.5 y=29 script2=g72_rock   # EoS D10P21A enter02 (the rock)
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=29.5 y=29 script2=g72_rock   # EoS D10P21A enter02 (the rock)
 end
 
 actors g72_s10_lives
@@ -33410,7 +33428,7 @@ static const struct GroundEventData s_gs181_g73_s0_evts[] = {
 ```
 
 objects g73_s1_objs
-    object kind=15 w=2 h=1 x=29.5 y=29 script2=g73_rock   # EoS D12P21A enter02 (the rock)
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=29.5 y=29 script2=g73_rock   # EoS D12P21A enter02 (the rock)
 end
 
 actors g73_s10_lives
@@ -44924,7 +44942,7 @@ static const struct GroundEventData s_gs181_g74_s0_evts[] = {
 ```
 
 objects g74_s1_objs
-    object kind=15 w=2 h=1 x=29.5 y=29 script2=g74_rock   # EoS D15P21A enter02 (the rock)
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=29.5 y=29 script2=g74_rock   # EoS D15P21A enter02 (the rock)
 end
 
 actors g74_s10_lives
@@ -57497,6 +57515,8 @@ sectors g1
     sector actors=g1_s32_lives
     sector actors=g1_s33_lives
     sector actors=g1_s34_lives
+    sector actors=g1_s35_lives
+    sector actors=g1_s36_lives
 end
 
 sectors g2

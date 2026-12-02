@@ -685,7 +685,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_LATIAS - 1] = { "ax408", &gAxLatias,},
     [MONSTER_LATIOS - 1] = { "ax409", &gAxLatios,},
     [MONSTER_KYOGRE - 1] = { "ax410", &gAxKyogre,},
+#ifdef SKY_STORY
+    [MONSTER_GROUDON - 1] = { "ax411", &gAxGroudonsky,}, /* Red sprite + EoS ground groups (the illusion's flicker) */
+#else
     [MONSTER_GROUDON - 1] = { "ax411", &gAxGroudon,},
+#endif
     [MONSTER_RAYQUAZA - 1] = { "ax412", &gAxRayquaza,},
     [MONSTER_JIRACHI - 1] = { "ax413", &gAxJirachi,},
     [MONSTER_DEOXYS_NORMAL - 1] = { "ax414", &gAxDeoxysNormal,},

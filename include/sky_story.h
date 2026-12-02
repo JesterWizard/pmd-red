@@ -76,6 +76,7 @@
 #define SKY_OBJ_CRYSTAL_VIEW_2   113 /* EoS GROUND/v15p01a2.wan: Crystal Cave, a view: m15a0602 */
 #define SKY_OBJ_CRYSTAL_VIEW_3   114 /* EoS GROUND/v15p01a3.wan: Crystal Cave, a view: m15a0602 */
 #define SKY_OBJ_CRYSTAL_VIEW_4   115 /* EoS GROUND/v15p01a4.wan: Crystal Cave, a view: m15a0602 */
+#define SKY_OBJ_KANGASKHAN_ROCK  116 /* EoS monster.md 554 (actors OBJECT001 / OBJECT002): the camps' Kangaskhan Rock */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148

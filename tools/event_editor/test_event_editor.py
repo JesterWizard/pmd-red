@@ -144,7 +144,7 @@ class CutawaysFile(unittest.TestCase):
 
     def test_shipped(self):
         h = self.header(cutaways.CFG.read_text())
-        for line in ("#define SKY_CG_COUNT 27", "#define SKY_CG_PANS_AS_SHIPPED 1", "#define SKY_CG_FADE_FRAMES_PER_STEP 1",
+        for line in ("#define SKY_CG_COUNT 34", "#define SKY_CG_PANS_AS_SHIPPED 1", "#define SKY_CG_FADE_FRAMES_PER_STEP 1",
                      "#define SKY_CG_SKIP_AFTER 30", "#define SKY_CG_SEA_FRAMES 8", "#define SKY_CG_PAN_BEACH_NUM 3",
                      "#define SKY_CG_PAN_BEACH_DEN 5", "[SKY_CUTAWAY_GUILD_SKY] = { sGuildSkyGfx, sGuildSkyPal },",
                      "[SKY_CUTAWAY_SUNSET_SEA0 + 7] = { sSunsetSea7Gfx, sSunsetSea7Pal },"):
@@ -161,10 +161,17 @@ class CutawaysFile(unittest.TestCase):
                         "\n[cg NEW2]\nid = 15\npicture = graphics/custom/sky_cutaways/sky_day.png\n")
         # a removed CG leaves a hole; an added one keeps its id
         text = re.sub(r"\[cg SKY_DUSK\]\n(.*\n)*?\n", "", base, count=1)
-        h = self.header(text + "\n[cg NEW]\nid = 27\npicture = graphics/custom/sky_cutaways/sky_day.png\n")
+        new = cutaways.next_id(cutaways.load())
+        h = self.header(text + f"\n[cg NEW]\nid = {new}\npicture = graphics/custom/sky_cutaways/sky_day.png\n")
         self.assertNotIn("SKY_CUTAWAY_SKY_DUSK]", h)
-        self.assertIn("[27] = { sNewGfx, sNewPal },", h)
-        self.assertIn("#define SKY_CG_COUNT 28", h)
+        self.assertIn(f"[{new}] = {{ sNewGfx, sNewPal }},", h)
+        self.assertIn(f"#define SKY_CG_COUNT {new + 1}", h)
+
+    def test_flash_sequence(self):
+        # cg=SKY_FLASH plays SKY_FLASH, SKY_FLASH1.. in turn (src/sky_cutaways.c)
+        h = self.header(cutaways.CFG.read_text())
+        self.assertIn("#define SKY_CG_FLASH_SEQ 24, 27, 28, 29, 30, 31, 32, 33", h)
+        self.assertIn("#define SKY_CG_FLASH_SEQ_LEN 8", h)
 
     def test_pan_settings(self):
         text = cutaways.CFG.read_text().replace("direction = down\nspeed = 100", "direction = up\nspeed = 150", 1)

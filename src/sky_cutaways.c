@@ -378,6 +378,11 @@ static void Hold(s32 frames)
         RunFullscreenArtFrame();
 }
 
+#ifdef SKY_CG_FLASH_SEQ
+/* cg=SKY_FLASH's pictures in turn (events/sky/cutaways.cfg: SKY_FLASH, SKY_FLASH1..) */
+static const u8 sSkyFlashSeq[SKY_CG_FLASH_SEQ_LEN] = { SKY_CG_FLASH_SEQ };
+#endif
+
 /*
  * The storm cliff (EoS m01a0102, level v01p02a on the top screen), frame for
  * frame as recorded from EoS (documentation/Features/SkyDemake.md, "The
@@ -801,6 +806,24 @@ void SkyStory_ShowCutaway_Async(s32 id, s32 frames)
         }
         Fade(&gSkyCutaways[SKY_CUTAWAY_SUNSET_SEA0 + ((i - 1) % 8)], FALSE);
     }
+#ifdef SKY_CG_FLASH_SEQ
+    else if (id == sSkyFlashSeq[0]) {
+        /* EoS m12a1201: the sky the hero remembers, its eight Pelipper
+         * flying off (Move2PositionOffset); SKY_FLASH, SKY_FLASH1.. in turn,
+         * the scene's frames shared out among them. */
+        s32 per = frames / SKY_CG_FLASH_SEQ_LEN;
+
+        first = &gSkyCutaways[sSkyFlashSeq[0]];
+        LoadFullscreenArt(first->at4px);
+        Fade(first, TRUE);
+        for (i = 1; i < SKY_CG_FLASH_SEQ_LEN; i++) {
+            Hold(per - 1);
+            SwapArt(&gSkyCutaways[sSkyFlashSeq[i]]);
+        }
+        Hold(frames - per * (SKY_CG_FLASH_SEQ_LEN - 1));
+        Fade(&gSkyCutaways[sSkyFlashSeq[SKY_CG_FLASH_SEQ_LEN - 1]], FALSE);
+    }
+#endif
     else {
         if (id < 0 || id >= SKY_CG_COUNT || gSkyCutaways[id].at4px == NULL)
             return;

@@ -207,7 +207,7 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     /* Fogbound Lake: a light (EoS GROUND/v10p01c3.wan) */
     { 1, 0x135, "lakelight3p" },
     /* Fogbound Lake: the water over the Time Gear (m10a1209) (EoS GROUND/v10p03c1.wan) */
-    { 11, 0x136, "lakewaterp" },
+    { 9, 0x136, "lakewaterp" },
     /* Team Skull's gas (m10a0301) (EoS GROUND/g01p03a2.wan) */
     { 6, 0x137, "skullgasp" },
     /* Steam Cave: a steam vent (EoS GROUND/d09p11a2.wan) */
@@ -244,6 +244,8 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 3, 0x002, "crystalview3p" },
     /* Crystal Cave, a view: m15a0602 (EoS GROUND/v15p01a4.wan) */
     { 18, 0x00A, "crystalview4p" },
+    /* the camps' Kangaskhan Rock (EoS monster.md 554: actors OBJECT001 / OBJECT002) */
+    { 1, 0x005, "kangaskhanrockp" },
 #endif
     { -1, 0x000, NULL }
 };

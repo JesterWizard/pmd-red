@@ -15,66 +15,66 @@ static const ax_pose sLakewaterPose0[] = {
 	AX_POSE(8, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(184, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(108, 3, 0)),
 	AX_POSE(9, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(224, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(116, 3, 0)),
 	AX_POSE(10, OAM1(208, ST_OAM_SQUARE     , 1), OAM2(208, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(124, 3, 0)),
-	AX_POSE(11, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(352, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(128, 3, 0)),
-	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(320, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(128, 3, 0)),
-	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(288, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(128, 3, 0)),
-	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(256, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(128, 3, 0)),
-	AX_POSE(-1, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(256, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(128, 3, 0)),
-	AX_POSE(-1, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(288, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(128, 3, 0)),
-	AX_POSE(12, OAM1(224, ST_OAM_V_RECTANGLE, 1), OAM2(320, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(144, 3, 0)),
-	AX_POSE(-1, OAM1(240, ST_OAM_SQUARE     , 1), OAM2(336, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(124, 3, 0)),
-	AX_POSE(13, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(304, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(152, 3, 0)),
-	AX_POSE(-1, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(256, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(152, 3, 0)),
-	AX_POSE(14, OAM1(208, ST_OAM_SQUARE     , 1), OAM2(288, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(160, 3, 0)),
+	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(352, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(320, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(16, 3, 0)),
+	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(288, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(32, 3, 0)),
+	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(256, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(48, 3, 0)),
+	AX_POSE(-1, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(256, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(64, 3, 0)),
+	AX_POSE(-1, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(288, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(80, 3, 0)),
+	AX_POSE(-1, OAM1(224, ST_OAM_V_RECTANGLE, 1), OAM2(320, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(96, 3, 0)),
+	AX_POSE(-1, OAM1(240, ST_OAM_SQUARE     , 1), OAM2(336, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(104, 3, 0)),
+	AX_POSE(11, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(304, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(128, 3, 0)),
+	AX_POSE(-1, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(256, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(116, 3, 0)),
+	AX_POSE(-1, OAM1(208, ST_OAM_SQUARE     , 1), OAM2(288, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(124, 3, 0)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sLakewaterPose1[] = {
-	AX_POSE(15, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(128, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 0)),
-	AX_POSE(16, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(160, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(16, 3, 0)),
-	AX_POSE(17, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(192, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(32, 3, 0)),
-	AX_POSE(18, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(224, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(48, 3, 0)),
-	AX_POSE(19, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(224, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(64, 3, 0)),
-	AX_POSE(20, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(192, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(80, 3, 0)),
-	AX_POSE(21, OAM1(224, ST_OAM_V_RECTANGLE, 1), OAM2(176, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(96, 3, 0)),
-	AX_POSE(22, OAM1(240, ST_OAM_SQUARE     , 1), OAM2(160, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(104, 3, 0)),
-	AX_POSE(23, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(176, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(108, 3, 0)),
-	AX_POSE(24, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(208, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(116, 3, 0)),
-	AX_POSE(25, OAM1(208, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(124, 3, 0)),
-	AX_POSE(26, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(352, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(128, 3, 0)),
-	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(320, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(128, 3, 0)),
-	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(288, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(128, 3, 0)),
-	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(256, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(128, 3, 0)),
-	AX_POSE(-1, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(256, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(128, 3, 0)),
-	AX_POSE(-1, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(288, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(128, 3, 0)),
-	AX_POSE(27, OAM1(224, ST_OAM_V_RECTANGLE, 1), OAM2(320, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(144, 3, 0)),
-	AX_POSE(-1, OAM1(240, ST_OAM_SQUARE     , 1), OAM2(336, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(124, 3, 0)),
-	AX_POSE(28, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(304, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(152, 3, 0)),
-	AX_POSE(-1, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(272, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(152, 3, 0)),
+	AX_POSE(12, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(128, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(13, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(160, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(16, 3, 0)),
+	AX_POSE(14, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(192, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(32, 3, 0)),
+	AX_POSE(15, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(224, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(48, 3, 0)),
+	AX_POSE(16, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(224, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(64, 3, 0)),
+	AX_POSE(17, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(192, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(80, 3, 0)),
+	AX_POSE(18, OAM1(224, ST_OAM_V_RECTANGLE, 1), OAM2(176, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(96, 3, 0)),
+	AX_POSE(19, OAM1(240, ST_OAM_SQUARE     , 1), OAM2(160, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(104, 3, 0)),
+	AX_POSE(20, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(176, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(108, 3, 0)),
+	AX_POSE(21, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(208, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(116, 3, 0)),
+	AX_POSE(22, OAM1(208, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(124, 3, 0)),
+	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(352, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(320, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(16, 3, 0)),
+	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(288, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(32, 3, 0)),
+	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(256, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(48, 3, 0)),
+	AX_POSE(-1, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(256, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(64, 3, 0)),
+	AX_POSE(-1, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(288, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(80, 3, 0)),
+	AX_POSE(-1, OAM1(224, ST_OAM_V_RECTANGLE, 1), OAM2(320, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(96, 3, 0)),
+	AX_POSE(-1, OAM1(240, ST_OAM_SQUARE     , 1), OAM2(336, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(104, 3, 0)),
+	AX_POSE(-1, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(304, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(108, 3, 0)),
+	AX_POSE(-1, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(272, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(116, 3, 0)),
 	AX_POSE(-1, OAM1(208, ST_OAM_SQUARE     , 1), OAM2(256, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(124, 3, 0)),
 	AX_POSE_TERMINATOR
 };
 static const ax_pose sLakewaterPose2[] = {
-	AX_POSE(29, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(128, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 0)),
-	AX_POSE(30, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(160, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(16, 3, 0)),
-	AX_POSE(31, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(192, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(32, 3, 0)),
-	AX_POSE(32, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(224, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(48, 3, 0)),
-	AX_POSE(33, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(224, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(64, 3, 0)),
-	AX_POSE(34, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(192, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(80, 3, 0)),
-	AX_POSE(35, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(160, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(96, 3, 0)),
-	AX_POSE(36, OAM1(240, ST_OAM_SQUARE     , 1), OAM2(144, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(112, 3, 0)),
-	AX_POSE(37, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(176, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(116, 3, 0)),
-	AX_POSE(38, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(208, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(124, 3, 0)),
-	AX_POSE(39, OAM1(208, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(132, 3, 0)),
-	AX_POSE(40, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(352, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(136, 3, 0)),
-	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(320, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(136, 3, 0)),
-	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(288, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(136, 3, 0)),
-	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(256, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(136, 3, 0)),
-	AX_POSE(-1, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(256, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(136, 3, 0)),
-	AX_POSE(-1, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(288, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(136, 3, 0)),
-	AX_POSE(-1, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(320, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(136, 3, 0)),
-	AX_POSE(-1, OAM1(240, ST_OAM_SQUARE     , 1), OAM2(352, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(132, 3, 0)),
-	AX_POSE(41, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(304, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(152, 3, 0)),
-	AX_POSE(-1, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(272, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(152, 3, 0)),
+	AX_POSE(23, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(128, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(24, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(160, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(16, 3, 0)),
+	AX_POSE(25, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(192, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(32, 3, 0)),
+	AX_POSE(26, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(224, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(48, 3, 0)),
+	AX_POSE(27, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(224, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(64, 3, 0)),
+	AX_POSE(28, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(192, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(80, 3, 0)),
+	AX_POSE(29, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(160, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(96, 3, 0)),
+	AX_POSE(30, OAM1(240, ST_OAM_SQUARE     , 1), OAM2(144, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(112, 3, 0)),
+	AX_POSE(31, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(176, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(116, 3, 0)),
+	AX_POSE(32, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(208, ST_OAM_SIZE_2, FLIP(0, 0), 0, 0), OAM3(124, 3, 0)),
+	AX_POSE(33, OAM1(208, ST_OAM_SQUARE     , 1), OAM2(240, ST_OAM_SIZE_1, FLIP(0, 0), 0, 0), OAM3(132, 3, 0)),
+	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(352, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(0, 3, 0)),
+	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(320, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(16, 3, 0)),
+	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(288, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(32, 3, 0)),
+	AX_POSE(-1, OAM1(0, ST_OAM_SQUARE     , 2), OAM2(256, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(48, 3, 0)),
+	AX_POSE(-1, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(256, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(64, 3, 0)),
+	AX_POSE(-1, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(288, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(80, 3, 0)),
+	AX_POSE(-1, OAM1(224, ST_OAM_SQUARE     , 1), OAM2(320, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(96, 3, 0)),
+	AX_POSE(-1, OAM1(240, ST_OAM_SQUARE     , 1), OAM2(352, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(112, 3, 0)),
+	AX_POSE(-1, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(304, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(116, 3, 0)),
+	AX_POSE(-1, OAM1(208, ST_OAM_H_RECTANGLE, 1), OAM2(272, ST_OAM_SIZE_2, FLIP(1, 0), 0, 0), OAM3(124, 3, 0)),
 	AX_POSE(-1, OAM1(208, ST_OAM_SQUARE     , 1), OAM2(256, ST_OAM_SIZE_1, FLIP(1, 0), 0, 0), OAM3(132, 3, 0)),
 	AX_POSE_TERMINATOR
 };
@@ -143,22 +143,22 @@ static const ax_sprite sLakewaterSprites11[] = {
 };
 static const u8 sLakewaterGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_12.4bpp");
 static const ax_sprite sLakewaterSprites12[] = {
-	{sLakewaterGfx12, 512}, 
+	{sLakewaterGfx12, 256}, 
 	{NULL, 0}
 };
 static const u8 sLakewaterGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_13.4bpp");
 static const ax_sprite sLakewaterSprites13[] = {
-	{sLakewaterGfx13, 256}, 
+	{sLakewaterGfx13, 512}, 
 	{NULL, 0}
 };
 static const u8 sLakewaterGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_14.4bpp");
 static const ax_sprite sLakewaterSprites14[] = {
-	{sLakewaterGfx14, 256}, 
+	{sLakewaterGfx14, 512}, 
 	{NULL, 0}
 };
 static const u8 sLakewaterGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_15.4bpp");
 static const ax_sprite sLakewaterSprites15[] = {
-	{sLakewaterGfx15, 128}, 
+	{sLakewaterGfx15, 512}, 
 	{NULL, 0}
 };
 static const u8 sLakewaterGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_16.4bpp");
@@ -178,17 +178,17 @@ static const ax_sprite sLakewaterSprites18[] = {
 };
 static const u8 sLakewaterGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_19.4bpp");
 static const ax_sprite sLakewaterSprites19[] = {
-	{sLakewaterGfx19, 512}, 
+	{sLakewaterGfx19, 256}, 
 	{NULL, 0}
 };
 static const u8 sLakewaterGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_20.4bpp");
 static const ax_sprite sLakewaterSprites20[] = {
-	{sLakewaterGfx20, 512}, 
+	{sLakewaterGfx20, 128}, 
 	{NULL, 0}
 };
 static const u8 sLakewaterGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_21.4bpp");
 static const ax_sprite sLakewaterSprites21[] = {
-	{sLakewaterGfx21, 512}, 
+	{sLakewaterGfx21, 256}, 
 	{NULL, 0}
 };
 static const u8 sLakewaterGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_22.4bpp");
@@ -203,17 +203,17 @@ static const ax_sprite sLakewaterSprites23[] = {
 };
 static const u8 sLakewaterGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_24.4bpp");
 static const ax_sprite sLakewaterSprites24[] = {
-	{sLakewaterGfx24, 256}, 
+	{sLakewaterGfx24, 512}, 
 	{NULL, 0}
 };
 static const u8 sLakewaterGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_25.4bpp");
 static const ax_sprite sLakewaterSprites25[] = {
-	{sLakewaterGfx25, 256}, 
+	{sLakewaterGfx25, 512}, 
 	{NULL, 0}
 };
 static const u8 sLakewaterGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_26.4bpp");
 static const ax_sprite sLakewaterSprites26[] = {
-	{sLakewaterGfx26, 128}, 
+	{sLakewaterGfx26, 512}, 
 	{NULL, 0}
 };
 static const u8 sLakewaterGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_27.4bpp");
@@ -223,12 +223,12 @@ static const ax_sprite sLakewaterSprites27[] = {
 };
 static const u8 sLakewaterGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_28.4bpp");
 static const ax_sprite sLakewaterSprites28[] = {
-	{sLakewaterGfx28, 256}, 
+	{sLakewaterGfx28, 512}, 
 	{NULL, 0}
 };
 static const u8 sLakewaterGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_29.4bpp");
 static const ax_sprite sLakewaterSprites29[] = {
-	{sLakewaterGfx29, 256}, 
+	{sLakewaterGfx29, 512}, 
 	{NULL, 0}
 };
 static const u8 sLakewaterGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_30.4bpp");
@@ -238,62 +238,22 @@ static const ax_sprite sLakewaterSprites30[] = {
 };
 static const u8 sLakewaterGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_31.4bpp");
 static const ax_sprite sLakewaterSprites31[] = {
-	{sLakewaterGfx31, 512}, 
+	{sLakewaterGfx31, 128}, 
 	{NULL, 0}
 };
 static const u8 sLakewaterGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_32.4bpp");
 static const ax_sprite sLakewaterSprites32[] = {
-	{sLakewaterGfx32, 512}, 
+	{sLakewaterGfx32, 256}, 
 	{NULL, 0}
 };
 static const u8 sLakewaterGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_33.4bpp");
 static const ax_sprite sLakewaterSprites33[] = {
-	{sLakewaterGfx33, 512}, 
+	{sLakewaterGfx33, 256}, 
 	{NULL, 0}
 };
 static const u8 sLakewaterGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_34.4bpp");
 static const ax_sprite sLakewaterSprites34[] = {
-	{sLakewaterGfx34, 512}, 
-	{NULL, 0}
-};
-static const u8 sLakewaterGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_35.4bpp");
-static const ax_sprite sLakewaterSprites35[] = {
-	{sLakewaterGfx35, 512}, 
-	{NULL, 0}
-};
-static const u8 sLakewaterGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_36.4bpp");
-static const ax_sprite sLakewaterSprites36[] = {
-	{sLakewaterGfx36, 512}, 
-	{NULL, 0}
-};
-static const u8 sLakewaterGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_37.4bpp");
-static const ax_sprite sLakewaterSprites37[] = {
-	{sLakewaterGfx37, 128}, 
-	{NULL, 0}
-};
-static const u8 sLakewaterGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_38.4bpp");
-static const ax_sprite sLakewaterSprites38[] = {
-	{sLakewaterGfx38, 256}, 
-	{NULL, 0}
-};
-static const u8 sLakewaterGfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_39.4bpp");
-static const ax_sprite sLakewaterSprites39[] = {
-	{sLakewaterGfx39, 256}, 
-	{NULL, 0}
-};
-static const u8 sLakewaterGfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_40.4bpp");
-static const ax_sprite sLakewaterSprites40[] = {
-	{sLakewaterGfx40, 128}, 
-	{NULL, 0}
-};
-static const u8 sLakewaterGfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_41.4bpp");
-static const ax_sprite sLakewaterSprites41[] = {
-	{sLakewaterGfx41, 512}, 
-	{NULL, 0}
-};
-static const u8 sLakewaterGfx42[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_42.4bpp");
-static const ax_sprite sLakewaterSprites42[] = {
-	{sLakewaterGfx42, 256}, 
+	{sLakewaterGfx34, 128}, 
 	{NULL, 0}
 };
 
@@ -359,14 +319,6 @@ static const ax_sprite *const sAxSpritesLakewater[] = {
 	sLakewaterSprites32,
 	sLakewaterSprites33,
 	sLakewaterSprites34,
-	sLakewaterSprites35,
-	sLakewaterSprites36,
-	sLakewaterSprites37,
-	sLakewaterSprites38,
-	sLakewaterSprites39,
-	sLakewaterSprites40,
-	sLakewaterSprites41,
-	sLakewaterSprites42,
 };
 
 static const axmain sAxMainLakewater = {

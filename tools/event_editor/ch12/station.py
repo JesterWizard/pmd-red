@@ -232,7 +232,7 @@ def room(talk):
     out += [f"script g{g}_hint   # the partner's talk (EoS S00P01A partner2: case 38, CORO_EVENT_M15_05)", "    DEBUGINFO",
             "    EXECUTE_FUNCTION SKY_CRYSTAL_HINT_EVENT   # m15a0501, then this room again", "    HALT", "end", ""]
     sectors = {0: f"    sector station={g}", 1: f"    sector objects=g{g}_s1_objs"}   # 1: the rock, the touches
-    out += [f"objects g{g}_s1_objs", f"    object kind=15 w=2 h=1 x=27 y=38 script2=g{g}_rock   # EoS D16P31A OBJECT001 (enter08: the rock)"]
+    out += [f"objects g{g}_s1_objs", f"    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=27 y=38 script2=g{g}_rock   # EoS D16P31A OBJECT001 (enter08: the rock)"]
     out += [f"    object kind=15 w=3 h=2 x={x} y={y + 1} script2=g{g}_touch{c + 1}   # EoS layer 0's NULL object (enter0{c + 1})"
             for c, (x, y) in enumerate(CRYSTALS)]
     out += ["end", ""]

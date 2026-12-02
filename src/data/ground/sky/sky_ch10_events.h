@@ -89,7 +89,8 @@ static const struct ScriptCommand s_script_SKY_CH10_ADDRESS[] = {
     JUMP_LABEL(9),
   LABEL(1),   /* EoS EVENT_M11_02 */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH10, 2, 0),           /* m11a0201 (12, 1) */
-    JUMP_LABEL(9),
+    CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
+    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 5),                /* where m11a0201 leaves them (EoS m22, m23) */
   LABEL(2),   /* EoS EVENT_M11_04 */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH10, 5, 0),           /* m11a0401 (12, 3) */
   LABEL(9),
@@ -107,7 +108,7 @@ static const struct ScriptCommand s_script_SKY_CH10_TOWN[] = {
     EXECUTE_SUBSTATION(MAP_SKY_TREASURE_TOWN_WEST_CH10, 6, 0),  /* m11a0501 (12, 4): Dusknoir */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH10, 7, 0),           /* m11a0502 */
     CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),                /* EoS main_SetGround(LEVEL_G01P04A) */
+    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 6),                /* EoS main_SetGround(LEVEL_G01P04A): where m11a0502 leaves them */
 };
 
 /* The days' ends of chapter 10 (from SKY_DAY_END, sky_ch4_events.h):

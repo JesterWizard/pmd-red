@@ -79,6 +79,7 @@ extern const SiroArchive gAxCrystalview1;
 extern const SiroArchive gAxCrystalview2;
 extern const SiroArchive gAxCrystalview3;
 extern const SiroArchive gAxCrystalview4;
+extern const SiroArchive gAxKangaskhanrock;
 #endif
 extern const SiroArchive gAxFlag00;
 extern const RGB_Struct gFlag01Pal[];

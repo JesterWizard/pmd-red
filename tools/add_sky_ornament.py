@@ -3,6 +3,12 @@
 
     tools/add_sky_ornament.py EOS.nds GROUND/v10p01c1.wan lakelight SKY_OBJ_LAKE_LIGHT_1 \
         --what "Fogbound Lake: a light over the water" [--share-palette ORNAMENT]
+    tools/add_sky_ornament.py EOS.nds md:554 kangaskhanrock SKY_OBJ_KANGASKHAN_ROCK \
+        --what "..." --red-palette   # monster.md entry 554's sprite (the Kangaskhan Rock) on a Red palette
+
+(`md:N` takes monster.md entry N's sprite from MONSTER/monster.bin, as an
+object; `--red-palette [N]` puts it on one of Red's overworld palettes, so it
+takes no extra object palette.)
 
 Does every step chapter 8's objects (and Sharpedo Bluff's greenery) took by
 hand:
@@ -46,16 +52,23 @@ def main():
     ap.add_argument("kind", help="SKY_OBJ_* constant")
     ap.add_argument("--what", required=True, help="a few words: what it is (comments)")
     ap.add_argument("--share-palette", metavar="ORNAMENT", help="use that ornament's own palette")
+    ap.add_argument("--red-palette", metavar="N", type=int, nargs="?", const=-1,
+                    help="one of Red's overworld palettes (N, or the closest): no extra object palette")
     a = ap.parse_args()
     name, kind = a.name.lower(), a.kind
     cap = name.capitalize()
     eos = Path(a.wan).stem.lower()
     conv = [sys.executable, str(ROOT / "tools/convert_eos_wan_to_ax.py"), "ornament", a.rom, a.wan, name]
-    conv += ["--share-palette", a.share_palette] if a.share_palette else ["--own-palette"]
+    if a.red_palette is not None:
+        conv += ["--palette", str(a.red_palette)] if a.red_palette >= 0 else []
+    else:
+        conv += ["--share-palette", a.share_palette] if a.share_palette else ["--own-palette"]
+    own = a.red_palette is None and not a.share_palette
     out = subprocess.run(conv, check=True, capture_output=True, text=True, cwd=ROOT).stdout
     m = re.search(r"max (\d+) tiles", out)
     tiles = int(m.group(1)) if m else 16
     units = max(1, math.ceil(tiles / 16))
+    m = re.search(r"palette (\d+),", out) if a.red_palette is not None else None
     print(out.strip().splitlines()[0] if out.strip() else name)
 
     h = (ROOT / "include/sky_story.h").read_text()
@@ -71,7 +84,9 @@ def main():
     def sprite_data(s):
         if f'"{name}p"' in s:
             return s
-        if a.share_palette:
+        if m:
+            pal = f"0x{int(m.group(1)):03X}"
+        elif a.share_palette:
             pal = re.search(rf'\{{ \d+, (0x[0-9A-F]+), "{a.share_palette}p" \}}', s).group(1)
         else:
             i = s.index("const char *const gUnknown_81178F4[] = {")
@@ -89,7 +104,7 @@ def main():
         if f'"{name}p"' in s:
             return s
         rows = [f'    {{ "{name}p", &gAx{cap}, }},\n']
-        if not a.share_palette:
+        if own:
             rows.append(f'    {{ "{name}c", &g{cap}Pal, }},\n')
         for r in rows:
             nm = re.search(r'"(\w+)"', r).group(1)
@@ -110,7 +125,7 @@ def main():
     def gfx_h(s):
         if f"gAx{cap};" in s:
             return s
-        add = f"extern const SiroArchive gAx{cap};\n" + ("" if a.share_palette else f"extern const RGB_Struct g{cap}Pal[];\n")
+        add = f"extern const SiroArchive gAx{cap};\n" + (f"extern const RGB_Struct g{cap}Pal[];\n" if own else "")
         i = s.index("#endif\nextern const SiroArchive gAxFlag00;")
         return s[:i] + add + s[i:]
     rw("include/ornament_gfx.h", gfx_h)
@@ -118,7 +133,7 @@ def main():
        s[:s.rindex("#endif")] + f'#include "data/ornament/{name}.h"\n' + s[s.rindex("#endif"):])
 
     def objs(s):
-        if f'"{eos}": "{kind}"' in s:
+        if a.wan.lower().startswith("md:") or f'"{eos}": "{kind}"' in s:   # md:N is an EoS actor, not an object
             return s
         i = s.index("OBJECTS = {")
         j = s.index("\n}\n", i)

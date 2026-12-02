@@ -168,6 +168,7 @@ static const struct GroundObjectTypeData sSkyGroundObjectTypes[] = {
     [SKY_OBJ_CRYSTAL_VIEW_2 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
     [SKY_OBJ_CRYSTAL_VIEW_3 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
     [SKY_OBJ_CRYSTAL_VIEW_4 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    [SKY_OBJ_KANGASKHAN_ROCK - SKY_OBJ_TOTEM_POLE_1] = { 5, 0, 0 }, /* as Red kind 15: solid, talked to */
 };
 #endif
 

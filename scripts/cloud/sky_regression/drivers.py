@@ -867,6 +867,20 @@ def ch9(run):
     yield from d.idle(60)
 
 
+def ch9cave(run):
+    """Chapter 9 as `ch9`, then Steam Cave floor by floor (as `bluff`) to its end
+    (DEC-162: the floors after the first). Posts "ch9cave_floor_<n>",
+    "ch9cave_stairs_<n>", then "ch9cave_after" (scenario, map) once out."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_STEAM_CAVE_CH3" and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from _camp_way_on(d, 32, 25)
+    yield from _walk_run(d, "ch9cave_")
+    yield from d.mash_until(lambda f: game.ground_free(f) or game.in_dungeon(f))
+    d.post("ch9cave_after", (game.scenario(d.f), game.map_name(d.f), game.in_dungeon(d.f)))
+    yield from d.idle(60)
+
 
 def ch9rest(run):
     """Upper Steam Cave's rest stop at (11, 4) (DEBUG_BOOT_EVENT=SKY_REST_STOP_DEBUG_EVENT):
@@ -1715,7 +1729,7 @@ def ch3(run):
         yield from d.press("A", 4, 26)
         if not game.ground_free(d.f) and game.print_state(d.f) not in (4, 7, 8, 9):
             break
-    yield from ch3_story(d, lambda f: game.in_dungeon(f), limit=20000)
+    yield from ch3_story(d, lambda f: game.in_dungeon(f))
     d.post("bristle_entered")
     yield from d.idle(600)
 

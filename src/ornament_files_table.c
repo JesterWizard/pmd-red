@@ -124,6 +124,7 @@ const File gOrnamentFiles[ORNAMENT_FILES_COUNT] = {
     { "guildletterc", &gGuildletterPal, },
     { "guildletterp", &gAxGuildletter, },
     { "item01p", &gAxItem01, },
+    { "kangaskhanrockp", &gAxKangaskhanrock, },
     { "lakelight1c", &gLakelight1Pal, },
     { "lakelight1p", &gAxLakelight1, },
     { "lakelight2p", &gAxLakelight2, },
