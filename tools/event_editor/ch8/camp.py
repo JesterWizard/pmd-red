@@ -47,7 +47,9 @@ ROCK = (49, 44.5)
 def build(talk):
     out, sectors, done = [], {}, set()
     out += [f"script g{G}_way_on control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS {LEVEL} um0903 / um0905: the way on",
-            "    DEBUGINFO", "    EXECUTE_FUNCTION SKY_BASE_CAMP_WAY_ON_EVENT   # as the story's triggers: the event changes the map under this script",
+            "    DEBUGINFO",
+            "    SKY_TEAM_POS mode=1   # m09a0201 / m09a0501 ask on the map as it is: the team where the player left them",
+            "    EXECUTE_FUNCTION SKY_BASE_CAMP_WAY_ON_EVENT   # as the story's triggers: the event changes the map under this script",
             "    HALT", "end", ""]
     out += [C8.rock_script(talk, G, LEVEL), ""]
     for _, rows in SETS:

@@ -183,20 +183,22 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 2, 0x12C, "crumblingrockp" },
     /* Chapter 5 (documentation/Features/SkyChapter5.md): the splash at the
      * waterfall (GROUND/d04p11a1.wan, 64 tiles), the vision's leaf
-     * (v05p02a1.wan) and the Hot Spring's geyser (v05p03a1.wan, 252 tiles),
+     * (v05p02a1.wan) and the Hot Spring's geyser (v05p03a1.wan, 160 tiles),
      * each on its own EoS palette. */
     { 4, 0x12E, "splashp" },
     { 1, 0x12F, "leafp" },
-    { 16, 0x130, "geyserp" },
+    { 10, 0x130, "geyserp" },
     /* Chapter 6b (documentation/Features/SkyChapter6b.md): the Perfect Apple
      * tree's crown (GROUND/d05p31a1.wan, 224 tiles), on its own EoS palette. */
     { 14, 0x131, "appletreep" },
     /* Chapter 8 (documentation/Features/SkyChapter8.md): the base camp's
      * sparkle (GROUND/d08p11a1.wan) and the rune stone beyond Foggy Forest
-     * (p03p01a1.wan; p03p02a2.wan, the same stone at rest, on its palette). */
+     * (p03p01a1.wan, 120 tiles; p03p02a2.wan, the same stone at rest, 104
+     * tiles, on its palette): VRAM in 16-tile units, so a smaller size let
+     * the next sprite's tiles (Corphish's) overwrite the statue's face. */
     { 1, 0x132, "campsparklep" },
-    { 3, 0x133, "runestonep" },
-    { 1, 0x133, "runestonestillp" },
+    { 8, 0x133, "runestonep" },
+    { 7, 0x133, "runestonestillp" },
     /* Sharpedo Bluff's greenery over the cave (GROUND/h01p99d1.wan), on its own
      * EoS palette (Red's shared ones turn its leaves orange). */
     { 3, 0x134, "sharpedoboulderp" },

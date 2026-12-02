@@ -49,7 +49,7 @@ Usage:
     tools/convert_eos_wan_to_ax.py render-ax <name> OUT.png [--palette N]
     tools/convert_eos_wan_to_ax.py list-ground EOS.nds OUTDIR [filter]
     tools/convert_eos_wan_to_ax.py ornament EOS.nds GROUND/<file>.wan <name> [--palette N | --own-palette |
-                                   --share-palette ORNAMENT] [--rest-first] [--check OUTDIR]
+                                   --share-palette ORNAMENT] [--palette-rows] [--rest-first] [--check OUTDIR]
     tools/convert_eos_wan_to_ax.py render-wan EOS.nds <eos_md_id|dexN> OUT.png
 
 `ornament` writes src/data/ornament/<name>.h + graphics/ornament/<Name>/sprite_N.png
@@ -1195,52 +1195,77 @@ def pixels_to_tiles(pix, w, h) -> bytes:
     return bytes(out)
 
 
-def wan_raw_frames(raw: bytes, count: int):
-    """Each meta-frame's pieces as (image index, EoS tile number), read from the
-    SIR0 WAN itself: skytemple's rust reader gives a piece with no image of its
-    own (image -1: it draws tiles an earlier piece loaded, e.g. the mirrored
-    half of v10p03c1) the last image's bytes, not the tiles it points at."""
-    import struct
-    try:
-        u32 = lambda o: struct.unpack_from("<I", raw, o)[0]
-        table = u32(u32(u32(4)))
-        frames = []
-        for fid in range(count):
-            p = u32(table + 4 * fid)
-            out = []
-            while True:
-                img, _unk, _a0, a1, a2 = struct.unpack_from("<hHHHH", raw, p)
-                out.append((img, a2 & 0x3FF))
-                p += 10
-                if a1 & 0x800:   # the frame's last piece
-                    break
-            frames.append(out)
-        return frames
-    except struct.error:
-        return []
+def wan_row_palette(wan):
+    """One 16-colour palette for a WAN whose pieces use several palette rows.
+
+    EoS draws some object pieces with another row of the WAN's palette (the
+    Groudon statue, p03p01a1: its red eye on row 4, its flash on rows 1-3); a
+    GBA ornament has one 16-colour palette. Every (row, index) colour the
+    frames use is a candidate weighted by its pixel count, folded to 15 as
+    merge_palettes does. Returns (palette, {(row, index): new index}).
+    """
+    m = wan.model
+    pal = [tuple(c[:3]) for c in m.palette.palette]
+    used = {}
+    seen = set()
+    for fr in wan.frames:
+        for frag in fr.fragments:
+            key = (frag.fragment_bytes_index, frag.resolution.x, frag.resolution.y, frag.pal_idx)
+            if key in seen:
+                continue
+            seen.add(key)
+            fb = m.fragment_bytes_store.fragment_bytes[frag.fragment_bytes_index]
+            for v in fb.decode_fragment(frag.resolution):
+                if v & 0xF:
+                    k = (frag.pal_idx, v & 0xF)
+                    used[k] = used.get(k, 0) + 1
+    by_colour = {}
+    for (row, i), n in used.items():
+        c = pal[row * 16 + i]
+        # row 0 is the object at rest, on screen far longer than the other rows' frames
+        by_colour[c] = by_colour.get(c, 0) + n * (4 if row == 0 else 1)
+    if len(by_colour) > 15:
+        # merge_palettes reads 16-entry palettes (index 0 transparent)
+        items = list(by_colour.items())
+        chunks = [items[k:k + 15] for k in range(0, len(items), 15)]
+        merged = merge_palettes([([pal[0]] + [c for c, _ in ch] + [(0, 0, 0)] * (15 - len(ch)),
+                                  [0] + [n for _, n in ch] + [0] * (15 - len(ch))) for ch in chunks])
+    else:
+        merged = [pal[0]] + sorted(by_colour, key=lambda c: rgb_to_lab(c)[0]) + [(0, 0, 0)] * (15 - len(by_colour))
+    mp = {}
+    for (row, i) in used:
+        c = pal[row * 16 + i]
+        mp[(row, i)] = min(range(1, 16), key=lambda j: colour_dist(c, merged[j]))
+    return merged, mp
 
 
-def object_wan_model(raw: bytes):
+def object_wan_model(raw: bytes, palette_rows: bool = False):
     """Object/prop WAN (GROUND/*.wan, not a character sprite) -> Model.
 
     Uses skytemple's rust reader, which understands every WAN type. Returns the
     model in EoS colour indices with the EoS palette, the anim groups and the
-    pixel count per colour index.
+    pixel count per colour index. `palette_rows`: pieces drawn with another
+    palette row keep their colours (wan_row_palette: the model's palette is
+    then that merged one, the indices its own).
     """
     from skytemple_files.graphics.wan_wat.model import Wan
     wan = Wan(raw)
     m = wan.model
+    raw_frames = wan_raw_frames(raw, len(wan.frames))
     model = Model()
     counts = [0] * 16
     frag_sprite = {}
     pose_of_frame = {}
-    raw_frames = wan_raw_frames(raw, len(wan.frames))
+    row_pal, row_map = wan_row_palette(wan) if palette_rows else (None, None)
 
     def sprite_for(frag):
-        key = (frag.fragment_bytes_index, frag.resolution.x, frag.resolution.y)
+        row = frag.pal_idx if palette_rows else 0
+        key = (frag.fragment_bytes_index, frag.resolution.x, frag.resolution.y, row)
         if key not in frag_sprite:
             fb = m.fragment_bytes_store.fragment_bytes[frag.fragment_bytes_index]
             pix = fb.decode_fragment(frag.resolution)
+            if palette_rows:
+                pix = [row_map[(row, v & 0xF)] if v & 0xF else 0 for v in pix]
             for v in pix:
                 counts[v & 0xF] += 1
             frag_sprite[key] = len(model.sprites)
@@ -1253,33 +1278,45 @@ def object_wan_model(raw: bytes):
         pieces = []
         loaded = {}
         cursor = 0
-        blocks = {}   # EoS tile number (128-byte blocks) of a loaded image -> its GBA tile
-        refs = raw_frames[fid] if fid < len(raw_frames) else []
-        for k, frag in enumerate(wan.frames[fid].fragments):
-            if frag.pal_idx != 0:
-                print(f"warning: frame {fid} uses palette row {frag.pal_idx}", file=sys.stderr)
-            w, h = frag.resolution.x // 8, frag.resolution.y // 8
-            img, block = refs[k] if k < len(refs) else (0, None)
-            if img < 0 and block is not None and blocks:
-                # an EoS piece with no image of its own draws the tiles at its
-                # tile number (a mirrored half); skytemple's reader names the
-                # last image instead
-                base = max((b for b in blocks if b <= block), default=min(blocks))
-                pieces.append(Piece(-1, frag.offset_x, frag.offset_y, w, h,
-                                    bool(frag.flip.flip_h), bool(frag.flip.flip_v),
-                                    blocks[base] + (block - base) * 4))
+        frags = wan.frames[fid].fragments
+        # EoS: a piece with image -1 draws the tiles already in its VRAM block
+        # (128-byte blocks, 4 tiles), loaded by another piece of the frame;
+        # skytemple's reader gives it the previous piece's image instead, so
+        # those pieces come from the raw meta-frame (wan_raw_frames)
+        rawf = raw_frames[fid] if fid < len(raw_frames) and len(raw_frames[fid]) == len(frags) else None
+        block_map = {}
+        for i, frag in enumerate(frags):
+            if rawf is not None and rawf[i][0] < 0:
                 continue
+            if frag.pal_idx != 0 and not palette_rows:
+                print(f"warning: frame {fid} uses palette row {frag.pal_idx} (--palette-rows keeps its colours)",
+                      file=sys.stderr)
             sid = sprite_for(frag)
+            w, h = frag.resolution.x // 8, frag.resolution.y // 8
             if sid in loaded:
-                spr, tile = -1, loaded[sid]
-                if block is not None:
-                    blocks.setdefault(block, tile)
+                tile = loaded[sid]
             else:
-                if block is not None:
-                    blocks[block] = cursor
-                spr, tile = sid, cursor
+                tile = cursor
                 loaded[sid] = cursor
                 cursor += w * h
+            if rawf is not None:
+                block_map.setdefault(rawf[i][1], tile)
+        placed = set()
+        for i, frag in enumerate(frags):
+            w, h = frag.resolution.x // 8, frag.resolution.y // 8
+            if rawf is not None and rawf[i][0] < 0:
+                blk = rawf[i][1]
+                if blk in block_map:
+                    tile = block_map[blk]
+                else:
+                    base = max((k for k in block_map if k <= blk), default=None)
+                    tile = 0 if base is None else block_map[base] + (blk - base) * 4
+                spr = -1
+            else:
+                sid = sprite_for(frag)
+                tile = loaded[sid]
+                spr = -1 if sid in placed else sid
+                placed.add(sid)
             pieces.append(Piece(spr, frag.offset_x, frag.offset_y, w, h,
                                 bool(frag.flip.flip_h), bool(frag.flip.flip_v), tile))
         pose_of_frame[fid] = len(model.poses)
@@ -1299,9 +1336,39 @@ def object_wan_model(raw: bytes):
             seqs.append([Frame(f.duration, f.flag, pose_for(f.frame_id), f.offset_x, f.offset_y,
                                f.shadow_offset_x, f.shadow_offset_y) for f in anim.frames])
         groups.append((g, seqs))
+    if palette_rows:
+        model.palette = list(row_pal)
+        return model, groups, counts
     pal = [bytes(c) for c in m.palette.palette]
     model.palette = [tuple(c[:3]) for c in pal[:16]] + [(0, 0, 0)] * max(0, 16 - len(pal))
     return model, groups, counts
+
+
+def wan_raw_frames(raw: bytes, count: int) -> list:
+    """Each meta-frame's pieces as (image index, VRAM block) from the raw WAN
+    (SIR0 header -> anim info -> meta-frame table; a piece is 10 bytes:
+    image s16, unknown u16, OAM attributes 0-2, attribute 1's bit 11 ends the
+    frame, attribute 2's low 10 bits the block in 128-byte units)."""
+    u32 = lambda o: struct.unpack_from("<I", raw, o)[0]
+    u16 = lambda o: struct.unpack_from("<H", raw, o)[0]
+    try:
+        anim = u32(u32(4))
+        table = u32(anim)
+        frames = []
+        for o in range(table, table + 4 * count, 4):
+            p = u32(o)
+            pieces = []
+            while p + 10 <= len(raw):
+                img = struct.unpack_from("<h", raw, p)[0]
+                a1, a2 = u16(p + 6), u16(p + 8)
+                pieces.append((img, a2 & 0x3FF))
+                p += 10
+                if a1 & 0x800:
+                    break
+            frames.append(pieces)
+        return frames
+    except struct.error:
+        return []
 
 
 def merge_palettes(pals_counts):
@@ -1376,7 +1443,9 @@ def cmd_list_ground(a):
 
 def cmd_ornament(a):
     rom = EosRom(a.rom)
-    model, groups, counts = object_wan_model(rom.raw_wan(a.wan))
+    if a.palette_rows and not a.own_palette:
+        raise SystemExit("--palette-rows needs --own-palette")
+    model, groups, counts = object_wan_model(rom.raw_wan(a.wan), a.palette_rows)
     kept = [g for g, seqs in groups if seqs]
     model.anims = ornament_groups(groups, a.rest_first)
     src_pal = model.palette
@@ -1436,7 +1505,7 @@ def cmd_ornament(a):
           f"tiles {size['tiles_raw']} B uncompressed, ~{(size['tiles_raw'] + size['tables']) / 1024:.1f} KB")
     if a.check:
         out = Path(a.check)
-        ref, groups2, _ = object_wan_model(rom.raw_wan(a.wan))
+        ref, groups2, _ = object_wan_model(rom.raw_wan(a.wan), a.palette_rows)
         ref.anims = ornament_groups(groups2, a.rest_first)
         shown = list(range(len(ref.anims)))
         render_sheet(ref, shown, out / f"{a.name}_eos.png", cell=64, title=a.wan)
@@ -1531,6 +1600,9 @@ def main(argv=None):
                    help="own palette (graphics/ornament/pal/<name>.pal) of 15 colours that fits this "
                         "object and another one (GROUND/xxx.wan), which then uses --share-palette <name>")
     p.add_argument("--check", metavar="OUTDIR", help="also write EoS/AX comparison sheets here")
+    p.add_argument("--palette-rows", action="store_true",
+                   help="with --own-palette: pieces EoS draws with another row of the WAN's palette keep "
+                        "their colours (one merged 15-colour palette; the Groudon statue's red eye)")
     p.add_argument("--rest-first", action="store_true",
                    help="sequence 0 = the first frame held (the object rests until direction 1 plays)")
     common(p)

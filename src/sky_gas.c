@@ -245,11 +245,15 @@ void SkyGas_Draw(void)
         SpriteSetShape(&sprite, 0);
         SpriteSetSize(&sprite, p->shape ? 1 : 0);
         SpriteSetPalNum(&sprite, GAS_OBJ_PAL);
-        SpriteSetPriority(&sprite, 1);
+        /* EoS draws the effect over Skuntank and the crowd it drifts
+         * across: in front of the actors by OAM order (AddSpriteOnTop; with
+         * AddSprite's bucket 0 every actor covered it), priority 2 like
+         * them, under the text box */
+        SpriteSetPriority(&sprite, 2);
         SpriteSetTileNum(&sprite, GAS_TILE_NUM + (p->shape ? 1 : 0));
         SpriteSetX(&sprite, sx & 0x1FF);
         SpriteSetY(&sprite, sy & 0xFF);
-        AddSprite(&sprite, 0, NULL, NULL);
+        AddSpriteOnTop(&sprite);
     }
     if (!any && sLinger <= 0)
         Stop();

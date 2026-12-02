@@ -5,6 +5,8 @@ the base camp), the camp's free roam, Chatot, the way on into Foggy Forest;
 m09a0701 and chapter 9's arrival at (11, 0); `ch8path` takes Forest Path from the
 camp and its first clear (m09a0301: (10, 3))."""
 
+from types import SimpleNamespace
+
 from harness import check, expect
 
 from .chapter2 import maps_in_order
@@ -51,6 +53,41 @@ def ch8_forest_cleared(t):
     return r
 
 
+@check("ch8", "The base camp's way on asks \"Are you ready?\" on the lit camp with the hero and the partner "
+              "there (EoS m09a0201 goes on on the map as it is: no black screen)")
+def ch8_way_on_ask(t):
+    yield from t.wait_event("ch8_way_on_ask")
+    (colours, mean), text, lives = t.run.data["ch8_way_on_ask"]
+    expect(colours > 24 and mean > 24, f"the screen at {text!r}: {colours} colours, mean {mean} (black?)")
+    return f"{colours} colours, mean {mean}; lives {lives}"
+
+
+@check("ch8forest", "m09d0612 (\"That's it!\") and m09d0614 show their lines on black after the dizzy spell's "
+                    "white; m09d0212 (the partner finds the stone) shows the camp in the flashback's tint")
+def ch8_vision_screens(t):
+    yield from t.wait_event("ch8_eye_red")   # (m09a0605: after both)
+    expect("ch8_vision_text" in t.run.data, "m09d0612's \"That's it!\" never showed")
+    expect("ch8_stone_flashback" in t.run.data, "m09d0212's \"Huh? What is this?\" never showed")
+    (c1, m1), fb1 = t.run.data["ch8_vision_text"]
+    (c2, m2), fb2 = t.run.data["ch8_stone_flashback"]
+    t.snap(SimpleNamespace(**{"fb": fb1, "n": t.run.events["ch8_vision_text"]}), "thats_it")
+    t.snap(SimpleNamespace(**{"fb": fb2, "n": t.run.events["ch8_stone_flashback"]}), "stone_flashback")
+    expect(m1 < 96, f"\"That's it!\": mean brightness {m1} (the dizzy spell's white stayed?)")
+    expect(c2 > 24 and m2 > 24, f"m09d0212: {c2} colours, mean {m2} (a black screen?)")
+    return f"\"That's it!\" mean {m1}; the flashback {c2} colours, mean {m2}"
+
+
+@check("ch8forest", "m09a0605: the Groudon statue's eye glows red when the Drought Stone goes in (EoS's p03p01a1 "
+                    "pieces on its palette row 4)")
+def ch8_statue_eye(t):
+    yield from t.wait_event("ch8_eye_red")
+    n, fb = t.run.data["ch8_eye_red"]
+    if fb is not None:
+        t.snap(SimpleNamespace(**{"fb": fb, "n": t.run.events["ch8_eye_red"]}), "statue_eye")
+    expect(n >= 12, f"{n} red pixels on the statue's map after the stone went in")
+    return f"{n} red pixels at most"
+
+
 @check("ch8forest", "Continue from m09a0608's save plays m09a0701 (the apples' sound looping to its end), then "
                     "(11, 0): chapter 9's arrival at Steam Cave, the apples stopped")
 def ch8_after_save(t):
@@ -92,3 +129,4 @@ def ch8_camp_save(t):
     text = t.run.data.get("camp_saved") or ""
     expect("adventure has been saved" in text, f"the rock said {text!r}")
     return text.strip()[:40]
+

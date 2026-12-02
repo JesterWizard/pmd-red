@@ -747,14 +747,30 @@ def ch7(run):
     yield from d.idle(120)
 
 
-def _camp_way_on(d, x, y, second=False):
+def _screen_stats(f):
+    """(colours on an 8-pixel grid, mean brightness) of a frame: a picture or a
+    plain black / white screen."""
+    fb = np.asarray(f.fb)
+    return len({tuple(p) for row in fb[::8, ::8] for p in row}), round(float(fb.mean()), 1)
+
+
+def _camp_way_on(d, x, y, second=False, ask=None):
     """In a camp's free roam: walk to (x, y) (the way on's trigger) and take the
     partner's first answers (A) until the dungeon; second: "Which way should we
-    go?" takes the second way (Side Path, Rock Path)."""
+    go?" takes the second way (Side Path, Rock Path). ask: post this name with
+    the screen (_screen_stats, the hero's and the partner's places) once the
+    first question waits."""
     game = d.run.game
     yield from ch3_settle(d)
     yield from ch3_goto(d, x, None, stop=lambda f: not game.ground_free(f))
     yield from ch3_goto(d, None, y, stop=lambda f: not game.ground_free(f))
+    if ask:
+        for _ in range(3000):
+            f = yield from d.step(0)
+            if game.print_state(f) in PRINT_WAITING and "ready" in (f.text or ""):
+                break
+        yield from d.idle(20)
+        d.post(ask, (_screen_stats(d.f), d.f.text, game.lives_positions(d.f)[:2]))
     if second:
         # A on each box and the first question ("Are you ready?": "All set!"), not on this one
         for _ in range(3000):
@@ -874,7 +890,7 @@ def ch8(run):
     # around Chatot: down, across to the camp's path, then up to the way on
     yield from ch3_goto(d, None, 51.5)
     yield from ch3_goto(d, 38, None)
-    yield from _camp_way_on(d, 38, 37)
+    yield from _camp_way_on(d, 38, 37, ask="ch8_way_on_ask")
     d.post("ch8_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from d.idle(60)
 
@@ -889,7 +905,32 @@ def ch8forest(run):
     yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
     yield from _walk_run(d, "forest_")
     d.post("forest_left")
-    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING and "adventure has been saved" in (f.text or ""))
+    # on the way: the screens of m09d0612 ("That's it!", after the dizzy spell's
+    # white), m09d0212 (the flashback at the camp) and m09a0605's statue (its eye
+    # glows red: EoS's palette row 4, the most red pixels after the stone goes in)
+    seen, first, red = set(), {}, [0, None]
+
+    def watch(f):
+        text = f.text or ""
+        # (the text as the game holds it: "'" and "," come as ~27 / ~2c)
+        for key, name in (("s it!", "ch8_vision_text"), ("Huh? What is this", "ch8_stone_flashback")):
+            # the line's screen once it has been up a moment (the box drawn, any fade done)
+            if key in text and name not in seen:
+                first.setdefault(name, f.n)
+                if f.n - first[name] >= 20:
+                    seen.add(name)
+                    d.post(name, (_screen_stats(f), np.asarray(f.fb).copy()))
+        if "stone chest" in text:
+            seen.add("stone")
+        if "stone" in seen and game.map_name(f) == "MAP_SKY_FOGGY_FOREST_END":
+            fb = np.asarray(f.fb).astype(int)
+            n = int(((fb[..., 0] >= 224) & (fb[..., 1] < 64) & (fb[..., 2] < 64)).sum())
+            if n > red[0]:
+                red[0], red[1] = n, fb.astype(np.uint8)
+        return game.print_state(f) in PRINT_WAITING and "adventure has been saved" in text
+
+    yield from d.mash_until(watch)
+    d.post("ch8_eye_red", tuple(red))
     d.post("ch8_saved", game.scenario(d.f))
     yield from d.reset_and_continue("ch8_saved_continued",
                                     lambda f: game.map_name(f) == "MAP_SKY_FOGGY_FOREST_END")
