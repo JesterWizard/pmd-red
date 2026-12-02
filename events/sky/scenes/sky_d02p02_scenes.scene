@@ -11155,7 +11155,7 @@ script g64_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SKY_AMBIENCE_FADEOUT 120
     FADE_OUT wait=TRUE frames=120
     WAIT 60
-    # eos: $SCENARIO_BALANCE_FLAG = 1; (EoS's dungeon-balance stage: nothing on the GBA)
+    UPDATE_VARINT CALC_SET SKY_SCENARIO_BALANCE_FLAG 1   # EoS $SCENARIO_BALANCE_FLAG = 1; (the bag level: GetBagCapacity)
     # eos: $SPECIAL_EPISODE_OPEN[0] = 1; (special episodes: nothing on the GBA)
     RET
 end

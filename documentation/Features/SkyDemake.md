@@ -2037,6 +2037,27 @@ The sky build reads species, moves, learnsets and level data from these tables
 (`LoadMonsterParameters`, `LoadWazaParameters`, `GetLvlUpEntry`); Red's
 entries in them match the retail data except the alphabetical order.
 
+### The Treasure Bag's size
+
+EoS's bag grows with the story, not the rank: arm9's `BAG_CAPACITY_TABLE`
+(16, 24, 32, 40, 40, 40, 48, 48 items) indexed by `$SCENARIO_BALANCE_FLAG`,
+which m03a1314 sets to 1 (after Drowzee), m08a0301 to 2 and m10a1213 to 3,
+each after the Federation's "enlarged / bigger Treasure Bag" message. The sky
+build keeps the flag in `SKY_SCENARIO_BALANCE_FLAG` (Red's unused saved
+`EVENT_ORNAMENT_04`, [`include/sky_story.h`](../../include/sky_story.h)), and
+`GetBagCapacity` / `GetBagPageCount` ([`src/items.c`](../../src/items.c)) read
+EoS's table when `pmd2_rank_rewards` is on (the default; off, Red's 20). The
+rank no longer changes the bag (no rank-up bag message). EWRAM and the save
+already hold `INVENTORY_SIZE` (48) slots, so nothing in the layout changes; a
+debug boot past chapter 3 starts with level 0 (16 items) unless its scene
+sets the flag. The `ch3_next_morning` check reads the level after m03a1314
+and after Continue.
+
+Kangaskhan storage keeps every thrown item (Geo Pebble, Gravelerock, Iron
+Thorn, ...) as one row with its count, as EoS's storage does
+(`IsStorageStackItem`; Red's compact storage's toolbox rule of one row per
+unit for everything but Stick and Gravelerock is vanilla only).
+
 ### Save format (sky build)
 
 Old saves need a new game. Following the save-layout checklist

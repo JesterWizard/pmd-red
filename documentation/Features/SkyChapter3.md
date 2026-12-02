@@ -123,7 +123,9 @@ sentry-duty songs in these scripts belong to it.
   Episode "Bidoof's Wish" unlocked, on Bidoof's home with
   `back_SetBackEffect(4)` / `(5)`) is cut, the GBA has no special episodes
   (`tools/event_editor/ch3/station.py`'s cuts, as m03a0801's and m03a0901's
-  ends). The bag message is EoS's; Red's bag size does not change. EoS's top
+  ends). The bag message is EoS's; m03a1314 sets EoS's `$SCENARIO_BALANCE_FLAG` to 1
+  (`SKY_SCENARIO_BALANCE_FLAG`, [SkyDemake.md](SkyDemake.md#the-treasure-bags-size)):
+  the bag holds 24 items from then on. EoS's top
   screen shows nothing on the GBA.
 - `EFFECT_TWO_ARROWS_AT_SIDE_RIGHT` has no GBA picture: the Notice emote.
 - Drowzee's closing speech after 9F plays in the peak's dungeon cutscene

@@ -10,10 +10,9 @@ touches below, then checks the names:
   * group 0's map (a placeholder: the event scripts select every map);
   * m10a0201 / m10a0601's supervision_ExecuteCommon(CORO_EVENT_M10_03 / _07):
     the event script that plays it (EXECUTE_FUNCTION, as chapter 7's Chatot);
-  * m10a1213: EoS's Treasure Bag reward and the Special Episode's unlock
-    (Igglybuff the Prodigy, LEVEL_P17P01A) have no counterpart in the demo
-    (Red's bag keeps its size; there are no Special Episodes): left out, the
-    save stays;
+  * m10a1213: the Special Episode's unlock (Igglybuff the Prodigy,
+    LEVEL_P17P01A) has no counterpart in the demo (there are no Special
+    Episodes): left out, the Treasure Bag's reward and the save stay;
   * m10a1213's top-screen world map ("The clouds lifted from Fogbound
     Lake...!", EoS's level 1 to 2) and what follows it (the Federation's
     message, the save) as group 29 on the world map (world_map_tail.py);
@@ -52,12 +51,15 @@ def main():
                   "    EXECUTE_FUNCTION SKY_CH9_LAKESHORE_EVENT   # EoS supervision_ExecuteCommon(CORO_EVENT_M10_03)\n")
     s = s.replace("    # TODO eos: supervision_ExecuteCommon(CORO_EVENT_M10_07);\n",
                   "    EXECUTE_FUNCTION SKY_CH9_VISION_EVENT   # EoS supervision_ExecuteCommon(CORO_EVENT_M10_07)\n")
-    # m10a1213: the Treasure Bag and the Special Episode (no counterpart): from the
-    # first reward box to the fade before the save
+    # m10a1213: the Treasure Bag's reward stays (SKY_SCENARIO_BALANCE_FLAG 3: the bag
+    # holds 40); the Special Episode (no counterpart): from "Wait... There's one
+    # more message." to the fade before the save
     a = s.index('    MSG_NPC who=-1 text="{CENTER_ALIGN}{NAME_0}\'s team was rewarded!')
+    a = s.index('    MSG_NPC who=-1 text="{CENTER_ALIGN}Wait...', a)
     b = s.index("    FADE_OUT wait=TRUE frames=30\n", s.index("SELECT_MAP SKY_P17P01A", a))
-    s = (s[:a] + "    # eos: the Treasure Bag grows and the Special Episode \"Igglybuff the Prodigy\" is\n"
-         "    # unlocked (LEVEL_P17P01A): neither is in the demo (Red's bag keeps its size)\n" + s[b:])
+    s = (s[:a] + "    TEXTBOX_CLEAR\n"
+         "    # eos: \"Wait... There's one more message.\": the Special Episode \"Igglybuff the\n"
+         "    # Prodigy\" is unlocked (LEVEL_P17P01A): not in the demo (no special episodes)\n" + s[b:])
     s = world_map_tail.split(s, group=27, new_group=29, select_map="SKY_WORLD_MAP_CH9", to_end=True)
     s = s.replace("# group 0 is a placeholder. Hand-tune it; `TODO eos` marks what was not translated.",
                   "# group 0 is a placeholder (the event scripts, src/data/ground/sky/sky_ch9_events.h, select\n"

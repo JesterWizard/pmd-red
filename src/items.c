@@ -19,6 +19,11 @@
 #include "rescue_team_info.h"
 #include "runtime.h"
 #include "achievements.h"
+#ifdef SKY_STORY
+#include "event_flag.h"
+#include "constants/event_flag.h"
+#include "sky_story.h"
+#endif
 
 EWRAM_DATA OpenedFile *gItemParametersFile = {NULL};
 EWRAM_DATA ItemDataEntry *gItemParametersData = {NULL}; // NDS=0213BEF0
@@ -163,6 +168,26 @@ s32 GetBagItemsPerPage(void)
     return BAG_ITEMS_PER_PAGE_VANILLA;
 }
 
+#ifdef SKY_STORY
+/* Explorers of Sky's bag grows with the story, not the rank: EoS's
+ * BAG_CAPACITY_TABLE (arm9), indexed by $SCENARIO_BALANCE_FLAG
+ * (SKY_SCENARIO_BALANCE_FLAG, set by the story's scenes: 1 after Drowzee,
+ * 2 at m08a0301, 3 at m10a1213). Every entry is whole 8-item pages and at
+ * most INVENTORY_SIZE (the bag's array in EWRAM and the save hold 48). */
+static const u8 sSkyBagCapacityByLevel[] = {16, 24, 32, 40, 40, 40, 48, 48};
+
+static s32 GetSkyBagCapacity(void)
+{
+    s32 level = GetScriptVarValue(NULL, SKY_SCENARIO_BALANCE_FLAG);
+
+    if (level < 0)
+        level = 0;
+    if (level >= (s32)ARRAY_COUNT(sSkyBagCapacityByLevel))
+        level = ARRAY_COUNT(sSkyBagCapacityByLevel) - 1;
+    return sSkyBagCapacityByLevel[level];
+}
+#endif
+
 s32 GetBagPageCount(void)
 {
     s32 pages;
@@ -170,7 +195,11 @@ s32 GetBagPageCount(void)
     if (!gRuntimeConfig.pmd2_rank_rewards)
         return BAG_PAGES_MIN;
 
+#ifdef SKY_STORY
+    pages = GetSkyBagCapacity() / BAG_ITEMS_PER_PAGE_RANK;
+#else
     pages = BAG_PAGES_MIN + GetRescueTeamRank();
+#endif
     if (pages > BAG_PAGES_MAX)
         pages = BAG_PAGES_MAX;
     return pages;
@@ -183,6 +212,10 @@ s32 GetBagCapacityForRank(u8 rank)
     if (!gRuntimeConfig.pmd2_rank_rewards)
         return INVENTORY_SIZE_VANILLA;
 
+#ifdef SKY_STORY
+    /* The rank does not change the bag (no rank-up bag message). */
+    return GetBagCapacity();
+#endif
     pages = BAG_PAGES_MIN + rank;
     if (pages > BAG_PAGES_MAX)
         pages = BAG_PAGES_MAX;
@@ -352,11 +385,15 @@ bool8 IsThrownItem(ItemId id)
 }
 
 /* Items that occupy one ranked-capacity slot regardless of quantity.
- * Compact mode: only Stick and Gravelerock. Otherwise: all thrown items. */
+ * Compact mode: only Stick and Gravelerock. Otherwise: all thrown items.
+ * The sky build keeps every thrown item (Geo Pebble, Iron Thorn, ...) as one
+ * stacked row with a count, as Explorers of Sky's storage does (DEC-136). */
 bool8 IsStorageStackItem(ItemId id)
 {
+#ifndef SKY_STORY
     if (gRuntimeConfig.compact_kangaskhan_storage)
         return (id == ITEM_STICK || id == ITEM_GRAVELEROCK);
+#endif
     return IsThrownItem(id);
 }
 

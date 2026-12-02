@@ -578,12 +578,14 @@ COROS = {
 VARS = {"CARRY_GOLD": "GOLD", "BANK_GOLD": "BANK_GOLD", "SCENARIO_MAIN_BIT_FLAG": "SKY_SCENARIO_MAIN_BIT_FLAG",
         # chapter 12's crystals (include/sky_story.h: Red's EVENT_ORNAMENT_01 .. 03)
         "CRYSTAL_COLOR_01": "SKY_CRYSTAL_COLOR_1", "CRYSTAL_COLOR_02": "SKY_CRYSTAL_COLOR_2",
-        "CRYSTAL_COLOR_03": "SKY_CRYSTAL_COLOR_3"}
+        "CRYSTAL_COLOR_03": "SKY_CRYSTAL_COLOR_3",
+        # the story's bag level (include/sky_story.h: Red's EVENT_ORNAMENT_04; src/items.c GetBagCapacity)
+        "SCENARIO_BALANCE_FLAG": "SKY_SCENARIO_BALANCE_FLAG"}
 # EoS variables with nothing to do on the GBA: setting them does nothing
 VARS_DROPPED = {"PERFORMANCE_PROGRESS_LIST": "unlocks EoS menus", "COMPULSORY_SAVE_POINT": "EoS's bed save point",
                 # chapter 3
                 "REQUEST_CLEAR_COUNT": "EoS's count of jobs done (its job list)",
-                "SCENARIO_BALANCE_FLAG": "EoS's dungeon-balance stage", "SPECIAL_EPISODE_OPEN": "special episodes",
+                "SPECIAL_EPISODE_OPEN": "special episodes",
                 "SCENARIO_TALK_BIT_FLAG": "EoS's talked-to flags: the free roam's NPCs keep none"}
 # EoS variables the GBA can't ask: a switch on one takes this case
 VARS_FIXED = {"CONFIG_COLOR_KIND": (0, "the quiz's colour, which Red's quiz does not ask")}
