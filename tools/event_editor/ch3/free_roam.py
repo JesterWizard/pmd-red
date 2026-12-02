@@ -242,10 +242,20 @@ TOWN2_EXTRA = [("NPC_RURIRI", 47, 17.5, "WEST", None), ("NPC_SURIIPU", 43, 18.5,
 
 # shopkeepers who stand inside their building's doorway, which the map's front layer
 # (EoS's upper layer) draws over: drawn over it (EoS shows them)
-FRONT = {"NPC_GARUURA"}
+FRONT = {"NPC_GARUURA", "NPC_EREKIBURU"}
 
 # shopkeepers behind a counter: (rows down to the counter's front, its width in tiles)
-COUNTERS = {"NPC_KAKUREON1": (2, 2), "NPC_KAKUREON2": (2, 2), "NPC_GARUURA": (2, 2), "NPC_YOMAWARU": (2, 2)}
+COUNTERS = {"NPC_KAKUREON1": (2, 2), "NPC_KAKUREON2": (2, 2), "NPC_GARUURA": (2, 2), "NPC_YOMAWARU": (2, 2),
+            "NPC_EREKIBURU": (2, 2)}
+
+# enter.sse layer 99's shopkeepers that EoS's enter00 destroys before a scenario
+# (`def N for actor X`: `if scn($SCENARIO_MAIN) >= [a, b]` ... else Destroy()):
+# (group, sector, (a, b), EoS actor, x, y, facing, talk source). Shown from (a, b)
+# by the map's enter script; tools/event_editor/ch3/refresh_talk.py puts them in
+# gs181 (DEC-147, DEC-168). Marowak (def 3, (6, 0)) is not on layer 99: the dojo.
+LATE_NPCS = [(8, 36, (8, 0), "NPC_EREKIBURU", 22.5, 20.5, "SOUTH", ("T01P01A", "enter06")),
+             (8, 37, (12, 0), "NPC_RAKKII", 34, 44.5, "SOUTH", ("T01P01A", "enter07")),
+             (9, 31, (12, 0), "NPC_NEITYIO", 30, 43.5, "SOUTH", ("T01P02A", "enter09"))]
 
 # the scripts the exits run that are not a plain map change
 SPECIAL_EXITS = {
@@ -368,6 +378,10 @@ def ends_flow(stmts):
                             or (stmts[-1].kind == "call" and stmts[-1].name == "JumpCommon"))
 
 
+# EoS's service menus Red has no system for: the talk before them plays, then a notice
+NOT_IN_DEMO = {"MENU_SWAP_SHOP": "Croagunk's Swap Shop", "MENU_DAY_CARE": "Chansey Day Care",
+               "MENU_APPRAISAL": "Xatu Appraisal"}
+
 # the free roam's talk: one script binds the names it speaks with in slots 7-9 (no two
 # talk scripts run at once)
 TALK_SLOTS = ["TALK_A", "TALK_B", "TALK_C"]
@@ -419,7 +433,10 @@ class Talk:
             for k, (_, scs) in enumerate(groups):
                 for a, b in scs:
                     out.append(f"    JUMPIF_SCENE_EQ SCENARIO_MAIN {a} {b} {900 + k}")
-            out.append("    JUMP_SCRIPT END_TALK")
+            # a scenario SCN does not list (a chapter added later, a debug skip): the
+            # latest one's branch, so a shopkeeper still opens the shop (DEC-149)
+            last = next(k for k, (_, scs) in enumerate(groups) if SCN[-1] in scs)
+            out.append(f"    JUMP_LABEL {900 + last}   # another scenario: the latest one's")
         for k, (body, scs) in enumerate(groups):
             if len(groups) > 1:
                 out.append(f"  LABEL {900 + k}   # scenario {', '.join(f'({a}, {b})' for a, b in scs)}")
@@ -436,6 +453,7 @@ class Talk:
         if me is not None:
             me.spawned = True
         keep = []
+        notice = None
         for s in body:
             if s.kind == "call" and s.name in DROP_CALLS and (s.target is None or not me or
                                                              E.re.sub(r"^ACTOR_", "", str(s.target[1])) != me.eos):
@@ -446,9 +464,14 @@ class Talk:
                 break         # CORO_END_TALK: the script ends with JUMP_SCRIPT END_TALK
             if s.kind == "ctrl" and s.name in ("end", "hold", "return"):
                 break
+            notice = next((v for k, v in NOT_IN_DEMO.items() if f"message_Menu({k})" in s.src), None)
+            if notice:
+                break          # a service Red has no system for: its talk, then a notice
             keep.append(s)
         rows = []
         tr.block(keep, me, rows)
+        if notice:
+            rows += ["TEXTBOX_CLEAR", f'MSG_INSTANT text="{{CENTER_ALIGN}}{notice} is not in this demo."']
         lines = []
         names = {}
         for r in rows:
