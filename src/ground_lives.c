@@ -1865,13 +1865,22 @@ static bool8 sub_80A9750(struct GroundLive *livesPtr, u16 a1)
             }
             else
 #ifdef SKY_STORY
-            /* EoS's actors hold still on animation 2 (EoS SetAnimation(2)),
-             * as in EoS's scenes (measured in melonDS: Chatot and Wigglytuff
-             * at the morning address, Loudred and Diglett in m04a0101 do not
-             * move until a script animates them). Free roam's actors select
+            /* EoS's SetAnimation(2) stands as Red's does, by species: most
+             * hold their first walk frame (0x300: Chatot and Wigglytuff at
+             * the morning address, Loudred in m04a0101 do not move until a
+             * script animates them), fliers and floaters loop their idle
+             * (0x807: Zubat flaps, Koffing and Magnemite float) and the
+             * species below hold their idle's first frame (0x307: Diglett
+             * and Dugtrio stand with the head out of the ground; their walk
+             * is the dirt mound). Red's switch knows Red's species; EoS's
+             * floaters among the sky actors that Red lacks loop as Red's
+             * relatives do (Magnezone as Magneton, Dusknoir as Duskull, the
+             * lake guardians as Mew and Celebi). Free roam's actors select
              * the idle loop (4) themselves, as EoS's stations' actors idle. */
-            if (livesPtr->unk2 >= SKY_LIVES_KIND_FIRST) {
-                r2 = 0x300;
+            if (livesPtr->speciesId == MONSTER_MAGNEZONE || livesPtr->speciesId == MONSTER_DUSKNOIR
+                || livesPtr->speciesId == MONSTER_UXIE || livesPtr->speciesId == MONSTER_MESPRIT
+                || livesPtr->speciesId == MONSTER_AZELF) {
+                r2 = 0x807;
             }
             else
 #endif
