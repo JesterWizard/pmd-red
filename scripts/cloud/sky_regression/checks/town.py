@@ -60,3 +60,16 @@ def cafe_ch10(t):
     said = (t.run.data.get("cafe_spinda") or "").replace("\n", " ")
     expect("Juice Bar" in said, f"Spinda said {said!r}, not the Juice Bar's welcome")
     return f"down: {down}, back: {back}; Spinda: {said[-40:]!r}"
+
+
+@check("beachcave", "The beach's cave mouth (EoS D01P11A enter02) asks to go to Beach Cave from (4, 5) "
+                    "(DEC-170), and Yes enters it (Red's Tiny Woods, as the crossroads' list)")
+def beach_cave(t):
+    f = yield from t.wait_event("beach_cave_entered")
+    where = t.run.data.get("beach_free")
+    ask = (t.run.data.get("beach_cave_ask") or "").replace("\n", " ")
+    expect((where or "").startswith("MAP_SKY_BEACH_DAY"), f"the beach path's west exit went to {where}")
+    expect("Beach Cave" in ask, f"the cave mouth showed {ask!r} (hero at {t.run.data.get('beach_cave_at')})")
+    expect(t.run.data.get("beach_cave_entered"), "Yes did not enter a dungeon")
+    t.snap(f, "dungeon")
+    return f"{where}: {ask[-50:]!r}; in the dungeon"

@@ -400,9 +400,46 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     JUMP_SCRIPT END_TALK
 end
 
-script g7_beach_cave control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS D01P11A enter02: Beach Cave
+script g7_beach_cave control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS D01P11A enter02: Beach Cave (DEC-170)
     DEBUGINFO line=404
-    MSG_INSTANT text="{CENTER_ALIGN}The Beach Cave is not in this demo."
+    JUMPIF_SCENE_LT SCENARIO_MAIN 4 5 0   # EoS: before (4, 5) the partner says no
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 1 1   # the expedition's preparations
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 1 2   # getting ready for Grovyle
+    TEXTBOX_CLEAR
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Would you like to go to the Beach Cave?"
+    CHOICE label=3 text="Yes"
+    CHOICE label=4 text="No"
+  LABEL 4
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 3
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 60
+    NEXT_DUNGEON frames=30 dungeon=TINY_WOODS   # EoS main_EnterAdventure(1) (Beach Cave: Red's Tiny Woods, as the crossroads' list)
+    HALT
+  LABEL 0
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" We can't take any detours."
+    MSG_NPC who=PARTNER text=" We have the guild's work to\ndo now."
+    MSG_NPC who=PARTNER text=" Bidoof's waiting at the guild.\nWe have to hurry!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 1
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" If we're late now, they'll leave\nus behind on the expedition!"
+    MSG_NPC who=PARTNER text=" When we're ready for the\nexpedition, we have to go back to the guild."
+    MSG_NPC who=PARTNER text=" We have to let Chatot know\nwe're ready!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 2
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" No, we can't, {NAME_0}."
+    MSG_NPC who=PARTNER text=" Aren't we supposed to get ready\nfor capturing Grovyle first?"
+    MSG_NPC who=PARTNER text=" We'll go back to the guild as\nsoon as we're ready."
+    TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
 

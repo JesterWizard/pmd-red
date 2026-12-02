@@ -1027,6 +1027,43 @@ def town(run):
     yield from d.idle(30)
 
 
+def beachcave(run):
+    """The beach's cave mouth (EoS D01P11A enter02) at any scenario (DEBUG_BOOT_EVENT=
+    SKY_FREE_ROAM_DEBUG_EVENT DEBUG_BOOT_SCENARIO=a,b): from the crossroads south to
+    the beach path, west to the beach, west into the mouth; A (Yes) into Beach Cave.
+    Posts "beach_free" (the map), "beach_cave_ask" (the box at the mouth),
+    "beach_cave_entered" (in a dungeon)."""
+    d = D(run)
+    game = run.game
+    on = lambda name: lambda f: game.map_name(f) == name  # noqa: E731
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, 27, None)
+    yield from ch3_walk(d, "DOWN", 900, on("MAP_SKY_BEACH_PATH"))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 30)
+    yield from ch3_walk(d, "LEFT", 900, lambda f: (game.map_name(f) or "").startswith("MAP_SKY_BEACH_DAY"))
+    yield from ch3_settle(d)
+    d.post("beach_free", game.map_name(d.f))
+    yield from ch3_goto(d, 9, None)                      # along the shore (rocks above)
+    yield from ch3_walk(d, "UP", 600, lambda f: not game.ground_free(f))
+    text = ""
+    for _ in range(60):
+        text = game.textbox_text(d.f)
+        if text.strip():
+            break
+        yield from d.idle(10)
+    d.post("beach_cave_ask", text)
+    d.post("beach_cave_at", game.hero_tile(d.f))
+    for _ in range(30):
+        if game.in_dungeon(d.f):
+            break
+        yield from d.press("A", 4, 40)
+    yield from ch3_story(d, lambda f: game.in_dungeon(f), limit=3000)
+    d.post("beach_cave_entered", game.in_dungeon(d.f))
+    yield from d.idle(30)
+
+
 def ch10dusk(run):
     """(12, 4)'s end (DEBUG_BOOT_EVENT=SKY_CH10_DAY_END_EVENT DEBUG_BOOT_SCENARIO=12,4):
     EVENT_M11_06_07 (dinner with Dusknoir, the night, the dream: (13, 0)), then
