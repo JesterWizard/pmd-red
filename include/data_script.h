@@ -245,8 +245,12 @@
  * (24 frames), 0 stop. No wait. */
 #define SKY_SCREAM(mode)                SPECIAL_PROCESS(0x7B, mode)
 /* EoS screen_FlushOut / FlushIn in a scream's vision: the map and sprites
- * tinted violet (TRUE), or not (FALSE); text windows untouched. */
+ * tinted (TRUE: violet, or one of the SKY_VISION_TINT_* below), or not
+ * (FALSE); text windows untouched. */
 #define SKY_VISION_TINT(on)             SPECIAL_PROCESS(0x7C, on)
+#define SKY_VISION_TINT_VIOLET          1   /* chapters 3 and 5 (D03P41A) */
+#define SKY_VISION_TINT_WARM            2   /* m14d0812: R, G x3/4, B x1/2 */
+#define SKY_VISION_TINT_BLUE            3   /* m15b0904's vision: R x1/2, G x9/16, B */
 /* Chapter 5's flood (src/sky_flood.c, EoS SpecialActing(7)): the band's crest
  * `top` px down the screen, rushing in from the right; 0 stops it. No wait. */
 #define SKY_FLOOD(top)                  SPECIAL_PROCESS(0x7F, top)

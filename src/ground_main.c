@@ -509,7 +509,7 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
         SkyFlood_Stop();
         SkyWorldMap_Stop();
         SkyActorEffect_StopAll();
-        SkyPaletteFade_SetVisionTint(FALSE);
+        SkyPaletteFade_SetVisionTint(0);
 #endif
         scriptID = -1;
     }

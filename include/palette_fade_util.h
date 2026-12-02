@@ -15,8 +15,9 @@ void RunPaletteFadeFunctions(void);
 #ifdef SKY_STORY
 RGB_Array SkyPaletteFade_GetColor(u16 idx);
 s32 SkyPaletteFade_GetBrightness(u16 row);
-/* SKY_VISION_TINT: a dimensional scream vision's violet (EoS screen_FlushOut) */
-void SkyPaletteFade_SetVisionTint(bool8 on);
+/* SKY_VISION_TINT: a dimensional scream vision's tint (EoS screen_FlushOut):
+ * 0 off, SKY_VISION_TINT_VIOLET / _WARM / _BLUE (include/data_script.h) */
+void SkyPaletteFade_SetVisionTint(u8 mode);
 #endif
 
 #endif // GUARD_PALETTE_FADE_UTIL_H

@@ -31,7 +31,7 @@ empty in EoS; the townsfolk's um13 / um14 talks are in the free roam).
 | EVENT_M13_07 | Northern Desert cleared | m13a0701 (D14P11A: the desert's end, (14, 5)), m13a0801 (the report), dinner, c00a0301 (the night), c00a0201 (the morning) |
 | EVENT_M13_09 | leaving the crew room at (14, 5) | m13a0901, m13d0712 (D14P11A: the vision), m13a0903 ((14, 6)); the free roam on B2F |
 | EVENT_M14_01 | the crossroads' "Quicksand Cave" at (14, 6) | m14a0101 (D14P11A: (15, 1)), m05d0334 (the waterfall's vision again), m14a0112, m14a0103 (D14P12A: the fall); into Quicksand Cave |
-| EVENT_M14_03 | the crossroads' "Quicksand Cave" at (15, 1) | m14a0301; into Quicksand Cave |
+| EVENT_M14_03 | the crossroads' "Quicksand Cave" at (15, 1) - (15, 3) | m14a0301; into Quicksand Cave |
 | EVENT_M14_02A | fainted in Quicksand Cave | m14a0201 (B1F), dinner, the morning |
 | (the rest stop) | Quicksand Cave cleared | D15P21A's free roam |
 | EVENT_M14_05 | the rest stop's way on | m14a0501 ("Yes": (15, 2) the first time; into Quicksand Pit) |
@@ -122,7 +122,9 @@ empty in EoS; the townsfolk's um13 / um14 talks are in the free roam).
   (14, 5). A save from the old demo end at (14, 0) goes on with chapter 11;
   one from the end at (14, 6) goes on with the next morning.
 - **M14 flow**: `SKY_QUICKSAND_CAVE_ENTER_EVENT` (`EVENT_M01E04B_L006`, the
-  crossroads' list has Quicksand Cave first from (14, 6)),
+  crossroads' list has Quicksand Cave first from (14, 6); by EoS's ranges:
+  EVENT_M14_01 at (14, 6) - (15, 0), EVENT_M14_03 at (15, 1) - (15, 3), a
+  plain run from (15, 4)),
   `SKY_QUICKSAND_WAY_ON_EVENT` (`_L007`, the rest stop's way on), and
   `SKY_CH11_GETOUT_EVENT` after each of the three dungeons (table above).
   The address at (15, 0)-(15, 3) is m14a0202 (no c00a0101). After Mesprit,
@@ -170,6 +172,11 @@ groups 32 and 33, gs189 group 29), played after the scene.
 - EoS's clouds dissolve; the GBA fades between the two panels.
 - m14a0802 / m14a0803's screen effects as time stops
   (`supervision_SpecialActing`) and m14a0103's slide heights are not drawn.
+
+The flashbacks' `screen_FlushOut(.., 8, 0, 0, 0)` (m13d0712, m14d0122 at the
+desert's end) warm the scene in EoS (melonDS: G x3/4, B x1/2):
+`SKY_VISION_TINT_WARM`; m05d0334 (chapter 5's vision again) is tinted as in
+chapter 5. They were drawn black.
 
 Checked and the same as EoS (not differences): no save is forced on the
 night after Northern Desert (EVENT_M13_07's `$COMPULSORY_SAVE_POINT` 11
