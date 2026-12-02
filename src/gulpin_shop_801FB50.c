@@ -85,9 +85,9 @@ bool8 sub_801FB50(u32 mode)
     gUnknown_203B27C->menuAction4 = 0;
     gUnknown_203B27C->mode = mode;
     gUnknown_203B27C->unk15 = FALSE;
-    CopyYellowMonsterNametoBuffer(gSpeakerNameBuffer, MONSTER_GULPIN);
-    CopyYellowMonsterNametoBuffer(gFormatBuffer_Monsters[7], MONSTER_GULPIN);
-    name = GetMonSpecies(MONSTER_GULPIN);
+    CopyYellowMonsterNametoBuffer(gSpeakerNameBuffer, LINK_SHOP_SPECIES);
+    CopyYellowMonsterNametoBuffer(gFormatBuffer_Monsters[7], LINK_SHOP_SPECIES);
+    name = GetMonSpecies(LINK_SHOP_SPECIES);
     strcpy(gFormatBuffer_Monsters[6], name);
     PrintPokeNameToBuffer(gFormatBuffer_Monsters[4], GetLeaderMon1());
 
@@ -96,7 +96,7 @@ bool8 sub_801FB50(u32 mode)
     else
         gUnknown_203B27C->monPortraitPtr = &gUnknown_203B27C->monPortrait;
 
-    faceFile = GetDialogueSpriteDataPtr(MONSTER_GULPIN);
+    faceFile = GetDialogueSpriteDataPtr(LINK_SHOP_SPECIES);
     gUnknown_203B27C->monPortrait.faceFile = faceFile;
     gUnknown_203B27C->monPortrait.faceData = (PortraitGfx *) faceFile->data;
     gUnknown_203B27C->monPortrait.spriteId = 0;
