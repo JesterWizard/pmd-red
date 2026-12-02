@@ -210,6 +210,8 @@ const u8 gFileEV0401Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0401Am.bma.lz"
 const u8 gFileED0411A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0411A.bpl");
 const u8 gFileED0411Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0411Ac.bpc");
 const u8 gFileED0411Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0411Am.bma.lz");
+/* the waterfall's BPA tile animation, streamed (stream BPA: tools/convert_eos_ground_map.py) */
+const u8 gFileED0411A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/ED0411A1.bpa");
 const u8 gFileED0412A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0412A.bpl");
 const u8 gFileED0412Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0412Ac.bpc");
 const u8 gFileED0412Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0412Am.bma.lz");
@@ -258,6 +260,8 @@ const u8 gFileED0811Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0811Am.bma.lz"
 const u8 gFileEP0301A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP0301A.bpl");
 const u8 gFileEP0301Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP0301Ac.bpc");
 const u8 gFileEP0301Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0301Am.bma.lz");
+/* the waterfall's BPA tile animation, streamed (stream BPA: tools/convert_eos_ground_map.py) */
+const u8 gFileEP0301A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EP0301A1.bpa");
 const u8 gFileEV0904A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0904A.bpl");
 const u8 gFileEV0904Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0904Ac.bpc");
 const u8 gFileEV0904Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0904Am.bma.lz");

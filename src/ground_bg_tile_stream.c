@@ -69,7 +69,7 @@ void GroundBgTileStream_Reset(void)
     sClockHand = 1;
     sCachedTileX = -1;
     sCachedTileY = -1;
-    sUploadCount = 0;
+    sUploadCount = 0; GROUND_STREAM_RESET_ANIM();
     GROUND_STREAM_SOURCE_TABLE_FREE(sSourceToSlot);
     CpuFill16(0, sSlotToSource, sizeof(sSlotToSource));
     CpuFill16(0, sSlotStamp, sizeof(sSlotStamp));
@@ -225,6 +225,178 @@ bool8 GroundBgTileStream_NeedsRebuild(GroundBg *groundBg)
     return TRUE;
 }
 
+#ifdef SKY_STORY
+/* Explorers of Sky demake: tile animation on streamed maps (EoS BPAs).
+ * tools/convert_eos_ground_map.py gives each animated BPA tile of a streamed
+ * map (one per flip a chunk uses) a pool id of its own: frame 0 is in the
+ * BPC like any tile, frames 1.. are in the map's stream BPA (<STEM>1.bpa):
+ *   u16 0 (an RT BPA's tile count is never 0), u16 number of groups,
+ *   per group: u16 first pool id, u16 tiles, u16 frames, u16 0,
+ *              u32 offset of frames 1.. (frame-major, 32 bytes a tile),
+ *              u32 duration (in ground frames) of each of up to 8 frames.
+ * Uploads of those ids take the group's current frame; when a group's frame
+ * changes, the next flush re-uploads its tiles the current view shows and
+ * drops the cached ones it does not (they upload the right frame when they
+ * come back). EoS shows each frame for its duration, as here. */
+#define STREAM_ANIM_MAX_GROUPS 2
+#define STREAM_ANIM_MAX_FRAMES 8
+
+struct StreamAnimGroupFile
+{
+    u16 firstSource;
+    u16 numTiles;
+    u16 numFrames;
+    u16 unused;
+    u32 framesOffset;
+    u32 duration[STREAM_ANIM_MAX_FRAMES];
+};
+
+struct StreamAnimGroup
+{
+    const u8 *frames;   /* frames 1.., numTiles * 32 bytes each */
+    const u32 *duration;
+    u16 firstSource;
+    u16 numTiles;
+    u8 numFrames;
+    u8 frame;
+    bool8 dirty;
+    s16 timer;
+};
+
+static EWRAM_DATA struct StreamAnimGroup sAnimGroups[STREAM_ANIM_MAX_GROUPS] = {0};
+static EWRAM_DATA u8 sNumAnimGroups = 0;
+
+static const u8 *StreamTileGfx(u16 sourceId)
+{
+    s32 g;
+
+    for (g = 0; g < sNumAnimGroups; g++) {
+        struct StreamAnimGroup *grp = &sAnimGroups[g];
+        u32 k = (u32)(sourceId - grp->firstSource);
+
+        if (k < grp->numTiles && grp->frame != 0)
+            return grp->frames + ((grp->frame - 1) * grp->numTiles + k) * 32;
+    }
+    return sTileGfx + (sourceId - 1) * sTileBytes;
+}
+
+void GroundBgTileStream_ClearAnim(void)
+{
+    sNumAnimGroups = 0;
+}
+
+void GroundBgTileStream_SetAnim(const void *streamBpa)
+{
+    const u16 *hdr = streamBpa;
+    const struct StreamAnimGroupFile *files;
+    s32 g, n;
+
+    sNumAnimGroups = 0;
+    if (!sActive || sBppMode != GROUND_STREAM_4BPP || hdr == NULL || hdr[0] != 0)
+        return;
+    n = hdr[1];
+    if (n > STREAM_ANIM_MAX_GROUPS)
+        n = STREAM_ANIM_MAX_GROUPS;
+    files = (const struct StreamAnimGroupFile *)(hdr + 2);
+    for (g = 0; g < n; g++) {
+        struct StreamAnimGroup *grp = &sAnimGroups[sNumAnimGroups];
+        const struct StreamAnimGroupFile *f = &files[g];
+
+        if (f->numFrames < 2 || f->numFrames > STREAM_ANIM_MAX_FRAMES
+            || f->firstSource == 0 || f->firstSource + f->numTiles > sNumTiles)
+            continue;
+        grp->frames = (const u8 *)streamBpa + f->framesOffset;
+        grp->duration = f->duration;
+        grp->firstSource = f->firstSource;
+        grp->numTiles = f->numTiles;
+        grp->numFrames = f->numFrames;
+        grp->frame = 0;
+        grp->dirty = FALSE;
+        grp->timer = f->duration[0];
+        sNumAnimGroups++;
+    }
+}
+
+void GroundBgTileStream_TickAnim(void)
+{
+    s32 g;
+
+    if (!sActive)
+        return;
+    for (g = 0; g < sNumAnimGroups; g++) {
+        struct StreamAnimGroup *grp = &sAnimGroups[g];
+
+        if (--grp->timer <= 0) {
+            if (++grp->frame >= grp->numFrames)
+                grp->frame = 0;
+            grp->timer = grp->duration[grp->frame];
+            grp->dirty = TRUE;
+        }
+    }
+}
+
+/* One group's re-upload: ARM code in IWRAM (ROM-fetched Thumb took about
+ * twice the VBlank for d04p11a's ~450 visible waterfall tiles). For each
+ * source id of the group that has a slot: shown by the latest remap
+ * (stamp == clock) -> copy its tile of this frame (gfx: the group's tiles,
+ * 32 bytes each, in id order), else drop it from the cache (its slot goes
+ * to the free bitmap). Returns the number of slots freed. */
+__attribute__((section("iwram_init"), target("arm"), noinline))
+static u32 StreamAnim_Reupload(u16 *sourceToSlot, u16 *slotToSource, const u16 *stamps,
+                               u32 *freeBits, u32 clock, const u8 *gfx, u32 n, u8 *vram)
+{
+    u32 k, freed = 0;
+
+    for (k = 0; k < n; k++, gfx += 32) {
+        u32 slot = sourceToSlot[k];
+
+        if (slot == 0)
+            continue;
+        if (stamps[slot] == clock) {
+            const u8 *s = gfx;
+            u8 *d = vram + slot * 32;
+
+            asm volatile("ldmia %0!, {r4-r7}\n\tstmia %1!, {r4-r7}\n\t"
+                         "ldmia %0!, {r4-r7}\n\tstmia %1!, {r4-r7}"
+                         : "+r"(s), "+r"(d) : : "r4", "r5", "r6", "r7", "memory");
+        }
+        else {
+            sourceToSlot[k] = 0;
+            slotToSource[slot] = 0;
+            freeBits[slot >> 5] |= 1u << (slot & 31);
+            freed++;
+        }
+    }
+    return freed;
+}
+
+/* After the queued uploads, before the tilemaps are copied: the tiles of a
+ * group whose frame changed, where the latest remap (sClock) shows them.
+ * The slots it frees were taken (not free) before, so sFreeCount grows by
+ * as many. */
+static void StreamAnim_Flush(void)
+{
+    s32 g;
+
+    for (g = 0; g < sNumAnimGroups; g++) {
+        struct StreamAnimGroup *grp = &sAnimGroups[g];
+        const u8 *gfx;
+
+        if (!grp->dirty)
+            continue;
+        grp->dirty = FALSE;
+        gfx = (grp->frame == 0) ? sTileGfx + (grp->firstSource - 1) * 32
+                                : grp->frames + (grp->frame - 1) * grp->numTiles * 32;
+        sFreeCount += StreamAnim_Reupload(sSourceToSlot + grp->firstSource, sSlotToSource, sSlotStamp,
+                                          sFreeBits, sClock, gfx, grp->numTiles, (u8 *)sVramBase);
+    }
+}
+
+#define STREAM_TILE_GFX(sourceId) StreamTileGfx(sourceId)
+#else
+#define STREAM_TILE_GFX(sourceId) (sTileGfx + ((sourceId) - 1) * sTileBytes)
+#endif
+
 static void QueueUpload(u16 sourceId, u16 slot)
 {
     if (sUploadCount < STREAM_MAX_UPLOADS) {
@@ -233,7 +405,7 @@ static void QueueUpload(u16 sourceId, u16 slot)
         sUploadCount++;
         return;
     }
-    CpuFastCopy(sTileGfx + (sourceId - 1) * sTileBytes,
+    CpuFastCopy(STREAM_TILE_GFX(sourceId),
                 (void *)(sVramBase + slot * sTileBytes),
                 sTileBytes);
 }
@@ -242,19 +414,27 @@ void GroundBgTileStream_FlushUploads(void)
 {
     u16 i;
 
-    if (!sActive || sUploadCount == 0)
+    if (!sActive || sUploadCount == 0) {
+#ifdef SKY_STORY
+        if (sActive)
+            StreamAnim_Flush();
+#endif
         return;
+    }
 
     for (i = 0; i < sUploadCount; i++) {
         u16 sourceId = sUploadSource[i];
         u16 slot = sUploadSlot[i];
 
-        CpuFastCopy(sTileGfx + (sourceId - 1) * sTileBytes,
+        CpuFastCopy(STREAM_TILE_GFX(sourceId),
                     (void *)(sVramBase + slot * sTileBytes),
                     sTileBytes);
     }
     sUploadCount = 0;
     sOnScreenClock = sClock;
+#ifdef SKY_STORY
+    StreamAnim_Flush();
+#endif
 }
 
 /* Index of the lowest set bit; `bits` must be non-zero.

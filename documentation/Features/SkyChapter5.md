@@ -39,6 +39,18 @@ and _06_09.
    | `MAP_SKY_WATERFALL_VISION_2` | V05P02A | the vision's leaves (grey) |
    | `MAP_SKY_HOT_SPRING_SKY` | V05P03A | the sky over the Hot Spring |
 
+   The waterfall (D04P11A, streamed: 2471 tiles) animates as EoS's: its
+   BPA (749 tiles, 3 frames of 6 ground frames; 847 tiles with the flips
+   baked) has frames 1-2 in `data/map_bg_anim/ED0411A1.bpa`, which the
+   streamer re-uploads where the view shows them ([SkyDemake.md](SkyDemake.md#eos-maps),
+   tile animation on streamed maps); each frame is pixel-identical to
+   EoS's (`--compare --frame N`). Check `ch5_waterfall_animates` (and
+   `ch11_waterfall_animates` for chapter 11's `MAP_SKY_WATERFALL_CH11`).
+   The chapter card (`tools/make_sky_chapter_cards.py`) is still one
+   picture of frame 0: EoS's `back_SetBanner2(LEVEL_D04P11A, ...)` shows
+   the level itself, presumably with its BPA running (not checked in
+   melonDS).
+
    Not maps: S04P01A (a black screen) and S02P01A (the scream's red
    backdrop) are drawn as in chapter 3 (src/sky_scream.c); V02P06A (the night
    sky) is EoS's top screen, left out as in chapters 1-4; S01P01A is EoS's

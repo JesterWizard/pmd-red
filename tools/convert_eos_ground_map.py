@@ -19,8 +19,12 @@ rather than re-quantized.
   * Palette animations are kept (RT's BPL has EoS's layout) unless
     --no-palette-animation. On maps that fit
     VRAM, up to two animated BPAs keep their animation (RT BPA slots 0/1,
-    written as data/map_bg_anim/<STEM>1.bpa / <STEM>2.bpa); streamed maps and further BPAs use
-    frame 0.
+    written as data/map_bg_anim/<STEM>1.bpa / <STEM>2.bpa); further BPAs use
+    frame 0. On streamed maps the animated BPAs' tiles (one per flip used)
+    get pool ids of their own, frame 0 in the BPC and the other frames in
+    data/map_bg_anim/<STEM>1.bpa in the streamer's layout (stream BPA), which
+    re-uploads the visible ones on each frame (--no-stream-anim: frame 0
+    only).
   * Collision comes from the EoS BMA's first collision layer.
   * --crop-chunks X Y W H keeps only that rectangle of the EoS map (and only
     the tiles its chunks use): for a level larger than what its scripts show
@@ -52,6 +56,8 @@ CHUNK = 3
 MAX_PALETTES = 14          # SubStruct_52C.unk2 for dual-layer ground maps
 VRAM_TILE_SLOTS = 1024     # SubStruct_52C.unk6
 STREAM_MAX_TILES = 4096    # GROUND_STREAM_MAX_SOURCE_TILES (sky build; 12-bit ids)
+STREAM_ANIM_MAX_GROUPS = 2  # src/ground_bg_tile_stream.c
+STREAM_ANIM_MAX_FRAMES = 8
 
 
 def flip_tile(tile: bytes, fx: bool, fy: bool) -> bytes:
@@ -130,7 +136,7 @@ def crop_bma(bma, crop: tuple[int, int, int, int] | None) -> None:
 
 def convert(rom_path: Path, name: str, stem: str, render: Path | None,
             palette_animation: bool = True, crop: tuple[int, int, int, int] | None = None,
-            upper_only: bool = False) -> None:
+            upper_only: bool = False, stream_anim: bool = True) -> None:
     rom = ndspy.rom.NintendoDSRom.fromFile(str(rom_path))
     bpc, bma, bpl, bpas = load_eos(rom, name)
     crop_bma(bma, crop)
@@ -196,23 +202,45 @@ def convert(rom_path: Path, name: str, stem: str, render: Path | None,
     # tiles are not pooled; chunk entries point at slot positions, resolved
     # once the static pool size is known.
     anim_slots: list = []          # (bpa, n_tiles)
-    layer_bpa_ranges: dict = {}    # layer -> [(first idx, bpa, slot or None)]
+    layer_bpa_ranges: dict = {}    # layer -> [(first idx, bpa, slot or None, stream group or None)]
+    # Streamed maps: each animated BPA is a stream animation group. Its tiles
+    # (one per flip a chunk uses, frames 1.. flipped the same way) get pool
+    # ids of their own after the static pool, frame 0 in the BPC, the other
+    # frames in <STEM>1.bpa (stream layout, see below); the streamer
+    # re-uploads the visible ones when the frame changes.
+    stream_groups: list = []       # [bpa, {frames key: variant index}, [frames]]
     for _, layer, _ in sources:
         first = len(bpc.layers[layer].tiles)
         ranges = []
         for bpa in bpc.get_bpas_for_layer(layer, bpas):
-            slot = None
+            slot = group = None
             if not bake_flips and bpa.number_of_frames > 1 and len(anim_slots) < 2:
                 slot = len(anim_slots)
                 anim_slots.append((bpa, bpa.number_of_tiles))
-            ranges.append((first, bpa, slot))
+            elif bake_flips and bpa.number_of_frames > 1 and stream_anim:
+                group = len(stream_groups)
+                stream_groups.append([bpa, {}, []])
+            ranges.append((first, bpa, slot, group))
             first += bpa.number_of_tiles
         layer_bpa_ranges[layer] = ranges
 
     def anim_ref(layer: int, idx: int):
-        for first, bpa, slot in layer_bpa_ranges[layer]:
+        for first, bpa, slot, _ in layer_bpa_ranges[layer]:
             if slot is not None and first <= idx < first + bpa.number_of_tiles:
                 return slot, idx - first
+        return None
+
+    def stream_ref(layer: int, idx: int, fx: bool, fy: bool):
+        for first, bpa, _, group in layer_bpa_ranges[layer]:
+            if group is not None and first <= idx < first + bpa.number_of_tiles:
+                g = stream_groups[group]
+                frames = tuple(flip_tile(bytes(bpa.tiles_for_frame(f)[idx - first]), fx, fy)
+                               for f in range(bpa.number_of_frames))
+                v = g[1].get(frames)
+                if v is None:
+                    v = g[1][frames] = len(g[2])
+                    g[2].append(frames)
+                return group, v
         return None
 
     for label, layer, bma_layer in sources:
@@ -231,6 +259,10 @@ def convert(rom_path: Path, name: str, stem: str, render: Path | None,
                 if ref is not None:
                     out.append(("anim", ref[0], ref[1], (e.pal_idx << 12) | (e.flip_y << 11) | (e.flip_x << 10)))
                     continue
+                sref = stream_ref(layer, e.idx, e.flip_x, e.flip_y) if stream_groups else None
+                if sref is not None:
+                    out.append(("stream", sref[0], sref[1], e.pal_idx << 12))
+                    continue
                 if bake_flips:
                     t = flip_tile(t, e.flip_x, e.flip_y)
                     tid = pool_add(t)
@@ -246,12 +278,19 @@ def convert(rom_path: Path, name: str, stem: str, render: Path | None,
             remap[c] = chunk_index[key]
         rt_layers[label] = [remap[i] if i < n_chunks else 0 for i in bma_layer]
 
+    # stream animation groups: their frame-0 tiles follow the static pool
+    group_first = []
+    for g in stream_groups:
+        group_first.append(len(pool))
+        pool += [frames[0] for frames in g[2]]
     n_tiles = len(pool)
     slot_base = [n_tiles, n_tiles + (anim_slots[0][1] if anim_slots else 0)]
 
     def resolve(entry):
         if isinstance(entry, tuple):
-            _, slot, k, flags = entry
+            kind, slot, k, flags = entry
+            if kind == "stream":
+                return flags | (group_first[slot] + k)
             return flags | (slot_base[slot] + k)
         return entry
     chunks = [[resolve(e) for e in ch] for ch in chunks]
@@ -326,6 +365,33 @@ def convert(rom_path: Path, name: str, stem: str, render: Path | None,
         elif f.exists():
             f.unlink()
 
+    # Stream BPA (streamed maps; src/ground_bg_tile_stream.c, StreamTileAnim*):
+    # u16 0 (an RT BPA's tile count is never 0), u16 number of groups, then
+    # per group u16 first pool id, u16 tiles, u16 frames, u16 0, u32 offset of
+    # frames 1.. (frame-major, 32 bytes a tile, flips baked), u32 duration of
+    # each of up to STREAM_ANIM_MAX_FRAMES frames. Written as <STEM>1.bpa.
+    if stream_groups:
+        if len(stream_groups) > STREAM_ANIM_MAX_GROUPS:
+            raise SystemExit(f"{name}: {len(stream_groups)} animated BPAs > {STREAM_ANIM_MAX_GROUPS}")
+        f = ROOT / "data" / "map_bg_anim" / f"{stem}1.bpa"
+        head = bytearray(struct.pack("<HH", 0, len(stream_groups)))
+        body = bytearray()
+        base = 4 + len(stream_groups) * (12 + 4 * STREAM_ANIM_MAX_FRAMES)
+        for gi, (bpa, _, variants) in enumerate(stream_groups):
+            nf = bpa.number_of_frames
+            if nf > STREAM_ANIM_MAX_FRAMES:
+                raise SystemExit(f"{name}: BPA with {nf} frames > {STREAM_ANIM_MAX_FRAMES}")
+            durs = [max(1, fi.duration_per_frame) for fi in bpa.frame_info][:nf]
+            durs += [0] * (STREAM_ANIM_MAX_FRAMES - len(durs))
+            head += struct.pack("<HHHHI", group_first[gi], len(variants), nf, 0, base + len(body))
+            head += struct.pack(f"<{STREAM_ANIM_MAX_FRAMES}I", *durs)
+            for fr in range(1, nf):
+                for frames in variants:
+                    body += frames[fr]
+            print(f"{name}: streamed BPA {gi}: {bpa.number_of_tiles} tiles -> {len(variants)} "
+                  f"(flips baked) x {nf} frames, ids {group_first[gi]}.. -> {f.name}")
+        f.write_bytes(bytes(head + body))
+
     # BMA: reuse the EoS model; RT layer0 = front (EoS upper), layer1 = back.
     rt = bma
     rt.unknown_data_block = None
@@ -389,6 +455,18 @@ def render_rt_image(bpl: str, bpc: str | None = None, bma: str | None = None,
         nt, nf = struct.unpack_from("<HH", a, 0)
         o = 4 + 4 * nf + (frame % nf) * nt * 32
         tiles += [a[o + t * 32:o + (t + 1) * 32] for t in range(nt)]
+    # a streamed map's stream BPA (see convert): frame `frame` of each group
+    stream_bpa = anim_dir.joinpath(f"{(list(bpas) or [bpl + '1'])[0]}.bpa")
+    if not slot_tiles[0] and stream_bpa.exists() and frame:
+        a = stream_bpa.read_bytes()
+        marker, n_groups = struct.unpack_from("<HH", a, 0)
+        for g in range(n_groups if marker == 0 else 0):
+            first, nt, nf, _, off = struct.unpack_from("<HHHHI", a, 4 + g * (12 + 4 * STREAM_ANIM_MAX_FRAMES))
+            fr = frame % nf
+            if fr:
+                o = off + (fr - 1) * nt * 32
+                for t in range(nt):
+                    tiles[first + t] = a[o + t * 32:o + (t + 1) * 32]
     m = FileType.BMA.deserialize(d.joinpath(f"{bma or bpl}m.bma").read_bytes())
     # dual-layer maps get 1024 VRAM tile slots, single-layer 0x380; past
     # that the map is streamed: 12-bit tile ids, no flip bits
@@ -420,9 +498,10 @@ def render_rt_image(bpl: str, bpc: str | None = None, bma: str | None = None,
     return Image.fromarray(img[:m.map_height_camera * 8, :m.map_width_camera * 8])
 
 
-def render_eos_image(rom_path: Path, name: str, crop: tuple[int, int, int, int] | None = None) -> Image.Image:
-    """skytemple's render of the EoS level `name` (BPA frame 0; with `crop`,
-    the chunks (x, y, width, height) of it)."""
+def render_eos_image(rom_path: Path, name: str, crop: tuple[int, int, int, int] | None = None,
+                     frame: int = 0) -> Image.Image:
+    """skytemple's render of the EoS level `name` (BPA animation `frame`;
+    with `crop`, the chunks (x, y, width, height) of it)."""
     # skytemple hands Pillow an iterator as the palette; newer Pillow wants a
     # sequence (as tools/make_sky_cutaways.py)
     orig = Image.Image.putpalette
@@ -435,9 +514,9 @@ def render_eos_image(rom_path: Path, name: str, crop: tuple[int, int, int, int] 
         Image.Image.putpalette = putpalette
     rom = ndspy.rom.NintendoDSRom.fromFile(str(rom_path))
     bpc, bma, bpl, bpas = load_eos(rom, name)
-    img = bma.to_pil(bpc, bpl, bpas, False, False)
+    img = bma.to_pil(bpc, bpl, bpas, False, False, pal_ani=frame == 0, single_frame=frame == 0)
     if isinstance(img, list):
-        img = img[0]
+        img = img[frame % len(img)]
     if crop:
         x0, y0, w, h = (v * CHUNK * 8 for v in crop)
         img = img.crop((x0, y0, x0 + w, y0 + h))
@@ -457,6 +536,10 @@ def main() -> int:
                          "tiles they use (also with --compare)")
     ap.add_argument("--upper-only", action="store_true",
                     help="keep only EoS's upper layer (opaque everywhere), as a one-layer map")
+    ap.add_argument("--no-stream-anim", action="store_true",
+                    help="streamed map: bake BPA frame 0 only (no stream BPA)")
+    ap.add_argument("--frame", type=int, default=0,
+                    help="with --compare: the BPA animation frame to compare")
     ap.add_argument("--compare", action="store_true",
                     help="only compare the files already written for STEM (--bpl/--bpc/--bma for "
                          "files shared with another map) with skytemple's render of NAME")
@@ -466,8 +549,9 @@ def main() -> int:
     args = ap.parse_args()
     if args.compare:
         import numpy as np
-        ours = render_rt_image(args.bpl or args.stem, args.bpc or args.stem, args.bma or args.stem)
-        eos = render_eos_image(args.rom, args.name, args.crop_chunks)
+        ours = render_rt_image(args.bpl or args.stem, args.bpc or args.stem, args.bma or args.stem,
+                               frame=args.frame)
+        eos = render_eos_image(args.rom, args.name, args.crop_chunks, args.frame)
         a, b = np.asarray(ours), np.asarray(eos)
         if a.shape != b.shape:
             print(f"{args.name}: size {a.shape[1]}x{a.shape[0]} != EoS {b.shape[1]}x{b.shape[0]}")
@@ -478,7 +562,8 @@ def main() -> int:
             ours.save(args.render)
         return 1 if diff else 0
     convert(args.rom, args.name, args.stem, args.render, not args.no_palette_animation,
-            tuple(args.crop_chunks) if args.crop_chunks else None, args.upper_only)
+            tuple(args.crop_chunks) if args.crop_chunks else None, args.upper_only,
+            not args.no_stream_anim)
     return 0
 
 

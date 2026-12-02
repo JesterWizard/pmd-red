@@ -481,6 +481,28 @@ void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
     vramPtr = (void *)(VRAM + 0x8000 + (groundBg->unk52C.unk4 + layerSpecs->numTiles) * 32);
     for (id = 0; id < 2; id++) {
         SubStruct_3E0 *sub3E0 = &groundBg->unk3E0[id];
+#ifdef SKY_STORY
+        if (mapFilesPtr->bpaFileNames[id] != NULL && GroundBgTileStream_IsActive()) {
+            /* A streamed map's stream BPA (tools/convert_eos_ground_map.py):
+             * its tiles are in the streamed pool, which animates them. The
+             * file stays open in bpaFile; this slot's RT animation stays off. */
+            sub3E0->unk0 = 0;
+            sub3E0->unk1 = 0;
+            sub3E0->unk4 = 0;
+            sub3E0->unk2 = 0;
+            sub3E0->unkC = 0;
+            sub3E0->unk14 = 0;
+            sub3E0->unk10 = 0;
+            sub3E0->unk1C = 0;
+            sub3E0->unk18 = 0;
+            sub3E0->unk20 = 0;
+            sub3E0->unk24 = 0;
+            sub3E0->bpaFile = OpenGroundFileAndGetFileDataPtr(mapFilesPtr->bpaFileNames[id], &gGroundFileArchive);
+            if (id == 0)
+                GroundBgTileStream_SetAnim(sub3E0->bpaFile->data);
+        }
+        else
+#endif
         if (mapFilesPtr->bpaFileNames[id] != NULL) {
             const struct BpaHeader *bpaHeader;
             const void *r1, *r0;
@@ -1593,6 +1615,10 @@ void sub_80A4764(GroundBg *groundBg)
             sub3E0Ptr->unk4 = *(u32 *)(sub3E0Ptr->unk14);
         }
     }
+#ifdef SKY_STORY
+    if (groundBg->layerSpecs.numTiles > groundBg->unk52C.unk6)
+        GroundBgTileStream_TickAnim();   /* this streamed map's BPA animation */
+#endif
 
     mapRender = groundBg->mapRender;
     map478 = groundBg->cameraPixelPosition;

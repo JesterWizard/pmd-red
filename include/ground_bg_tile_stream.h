@@ -44,6 +44,20 @@
 #define GROUND_STREAM_SOURCE_TABLE_ALLOC(name, n) do { } while (0)
 #endif
 
+/* Sky build: tile animation (EoS BPAs) on streamed maps, see
+ * ground_bg_tile_stream.c. A macro so Reset keeps its line count in Red's
+ * build. */
+#ifdef SKY_STORY
+void GroundBgTileStream_ClearAnim(void);
+/* streamBpa: the map's stream BPA (tools/convert_eos_ground_map.py), after Install */
+void GroundBgTileStream_SetAnim(const void *streamBpa);
+/* once a ground frame (sub_80A4764): advance the animations */
+void GroundBgTileStream_TickAnim(void);
+#define GROUND_STREAM_RESET_ANIM() GroundBgTileStream_ClearAnim()
+#else
+#define GROUND_STREAM_RESET_ANIM() do { } while (0)
+#endif
+
 #define GROUND_STREAM_8BPP_FIRST_SLOT 128
 #define GROUND_STREAM_8BPP_VRAM_SLOTS 768 /* absolute end; free pool = 128..767 */
 /* Wide-UI: art maps park at SB 30/31 (CHARBASE1 slots 704–767). */

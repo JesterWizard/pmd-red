@@ -43,7 +43,8 @@ A second clear of Forest Path goes back to the camp, as EoS.
   After either `SKY_CH8_GETOUT_EVENT` runs (their scriptID3 in src/code_80A26CC.c).
 - **Maps**: `MAP_SKY_BASE_CAMP` (D08P11A), `MAP_SKY_FOGGY_FOREST_END`
   (P03P01A; P03P02A has the same background), `MAP_SKY_FOGBOUND_LAKE_VIEW`
-  (V09P04A), pixel-identical to EoS; the camp in the free roam is
+  (V09P04A), pixel-identical to EoS (P03P01A in each of its BPA's three
+  frames, `--compare --frame N`); the camp in the free roam is
   `MAP_SKY_BASE_CAMP_CH3` (gs181). Station: gs188 (Red's Mt. Thunder
   entrance slot), [`events/sky/scenes/sky_d06p01_scenes.scene`](../../events/sky/scenes/sky_d06p01_scenes.scene):
 
@@ -72,6 +73,13 @@ A second clear of Forest Path goes back to the camp, as EoS.
   stone's biggest pose takes 120 tiles and the still one 104, and the old
   sizes (3 and 1) let the next sprite's tiles (m09a0605's Corphish) overwrite
   the statue's face.
+- **Waterfalls**: P03P01A's BPA (590 tiles, 3 frames of 10 ground frames)
+  animates as in EoS although the map streams (3289 tiles): its 958
+  animated tiles (one per flip used) have frames 1-2 in
+  `data/map_bg_anim/EP0301A1.bpa`, re-uploaded where the view shows them
+  ([SkyDemake.md](SkyDemake.md#eos-maps), tile animation on streamed maps;
+  checks `ch8_waterfalls_animate`, `ch9_waterfalls_animate`). Before, the
+  falls stood still on frame 0.
 - **Layers**: P03P01A / P03P02A's waterfalls are its front layer, and EoS's
   m09a0701 ends with the team walking behind the right one ((66, 64),
   (68, 64)); EoS lifts its objects over that layer with `SetOutputAttribute`
@@ -148,7 +156,9 @@ python3 tools/event_editor/ch8/camp.py EOS.nds
 (the question on the lit camp, not on black);
 `ch8forest` walks Foggy Forest and plays EVENT_M09_06_07 in EoS's order to its
 save (m09d0612's lines on black after the dizzy spell's white, m09d0212's
-flashback on the tinted camp, the statue's red eye in m09a0605), then its
+flashback on the tinted camp, the statue's red eye in m09a0605, the
+waterfalls animating: `ch8_waterfalls_animate` in
+[`checks/stream_anim.py`](../../scripts/cloud/sky_regression/checks/stream_anim.py)), then its
 Continue, m09a0701 and chapter 9's arrival at (11, 0); `ch8path` takes Forest
 Path from the camp, its first clear (10, 3), and saves at the camp's rock.
 The dungeon walker (drivers.py `_walk_run`) now also gets past a recruit's

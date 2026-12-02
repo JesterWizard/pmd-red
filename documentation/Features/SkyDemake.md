@@ -715,12 +715,35 @@ tools/convert_eos_ground_map.py EOS.nds v03p09a EV0309A --crop-chunks 1 2 11 8  
 - Both EoS layers become the RT dual-layer map (EoS upper layer → RT layer 0,
   in front of sprites). On maps that fit VRAM, palette animations and up to
   two animated BPAs are kept (`--no-palette-animation` leaves the palette
-  animation out); streamed maps bake BPA frame 0.
+  animation out); streamed maps animate their BPAs as below.
 - Maps over the VRAM tile budget (1024 dual-layer, 896 single-layer) are
   streamed by `src/ground_bg_tile_stream.c`, which has no tile-flip bits, so
   the converter bakes flipped tiles for those. In the sky build a streamed map
   can have up to 4096 tiles (the source-to-slot table comes from the heap
   while it streams), and one screen of it must fit the 1023 VRAM slots.
+- **Tile animation on streamed maps** (the waterfalls of D04P11A and
+  P03P01A / P03P02A): each animated BPA tile, once per flip a chunk uses,
+  gets a pool id of its own after the static tiles (frame 0 in the BPC, so
+  the render hashes stay frame 0's); its other frames go to
+  `data/map_bg_anim/<STEM>1.bpa` in the streamer's layout (a *stream BPA*:
+  u16 0, u16 groups, then per group the first id, tiles, frames, the offset
+  of frames 1.. and up to 8 durations), named as the map's first BPA in
+  `gMapFilesTable`. `ground_bg.c` hands it to the streamer
+  (`GroundBgTileStream_SetAnim`) instead of RT's BPA slots; the streamer
+  ticks each group once a ground frame (each frame shows for EoS's
+  duration), uploads an animated id in its current frame, and when the
+  frame changes, the next flush (`DoScheduledMemCopies`, before the
+  tilemaps) re-copies the ids the latest remap shows and drops the other
+  cached ones from VRAM (ARM code in IWRAM: about 35k cycles for
+  D04P11A's ~450 visible waterfall tiles, inside VBlank). `--compare
+  --frame N` checks frame N against skytemple's render (both waterfalls:
+  identical for frames 0-2); `--no-stream-anim` writes frame 0 only.
+  Drenched Bluff's end (D02P31A), the mess hall (G01P06B) and Treasure
+  Town's square (T01P01A, its river) are streamed maps that still bake
+  frame 0 (not converted again). Checks: `ch5_waterfall_animates`, `ch8_waterfalls_animate`,
+  `ch9_waterfalls_animate`, `ch11_waterfall_animates`
+  (`checks/stream_anim.py`: the visible animated tiles in VRAM are their
+  current frame's, every frame comes round, no dropped frames).
 - Collision comes from the EoS BMA.
 - New BPCs stay uncompressed in ROM (streamed like the café's);
   `compress_ground_assets.py` skips `E*.bpc`.
