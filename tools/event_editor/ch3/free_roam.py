@@ -114,7 +114,9 @@ MAPS = [
          what="the guild's B2F (EoS G01P04A, station UM03)",
          links={0: ((60.5, 31.5, "WEST"), (60.5, 34)), 1: ((40.5, 24.5, "SOUTH"), (40.5, 21.5)),
                 2: ((73, 35.5, "WEST"), (77, 35.5)), 3: ((52.5, 27.5, "SOUTH"), (52.5, 24.5)),
-                4: ((8, 35.5, "EAST"), (4, 35.5))},
+                4: ((8, 35.5, "EAST"), (4, 35.5)),
+                5: ((42, 28.5, "SOUTH"), (38, 28.5)),    # where m11a0201 leaves them (EoS m22, m23)
+                6: ((59.5, 30.5, "NORTH"), (55.5, 30.5))},  # where m11a0502 leaves them
          exits=[(39, 11, 3, 2, "to SKY_GUILD_B1F_CH3 2"), (0, 31, 2, 7, "to SKY_GUILD_MESS_HALL_CH3 1"),
                 (50, 21, 5, 2, "to SKY_GUILD_WIGGLYTUFF_CH3 1"), (79, 31, 2, 7, "to SKY_GUILD_CREW_ROOM_CH3 1")],
          signs=[(4.5, 32.5, 5, 1, "G01P04A", "enter24"), (76.5, 32.5, 5, 1, "G01P04A", "enter25")],
