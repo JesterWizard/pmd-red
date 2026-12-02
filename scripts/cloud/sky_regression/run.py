@@ -157,17 +157,17 @@ ROMS = {
                      driver=drivers.ch11gate, frames=30000,
                      what="(14, 1): the gate's way into the guild plays EVENT_M13_03 (the plan) to B1F (14, 2)"),
     "ch11desert": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_START", "DEBUG_BOOT_SCENARIO=14,2"],
-                       driver=drivers.ch11desert, frames=30000,
+                       driver=drivers.ch11desert, frames=70000,
                        what="(14, 2): the crossroads' Northern Desert: EVENT_M13_04 into the dungeon (14, 4)"),
     "ch11end": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_START", "DEBUG_BOOT_SCENARIO=14,5"],
                     driver=drivers.ch11end, frames=40000,
                     what="Northern Desert cleared: EVENT_M13_07 to the morning (14, 5), EVENT_M13_09 to B2F "
                          "(14, 6)"),
     "ch11quick": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_START", "DEBUG_BOOT_SCENARIO=14,6"],
-                      driver=drivers.ch11quick, frames=40000,
+                      driver=drivers.ch11quick, frames=60000,
                       what="(14, 6): the crossroads' Quicksand Cave: EVENT_M14_01 into the dungeon (15, 1)"),
     "ch11rest": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_START", "DEBUG_BOOT_SCENARIO=15,2"],
-                     driver=drivers.ch11rest, frames=30000,
+                     driver=drivers.ch11rest, frames=50000,
                      what="Quicksand Pit's rest stop (15, 2): the way on (m14a0501) into Quicksand Pit"),
     "ch11lake": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_START", "DEBUG_BOOT_SCENARIO=15,3",
                            f"DEBUG_BOOT_SEED={WATERFALL_SEED}", f"DEBUG_BOOT_LEVEL={GROUDON_LEVEL}"],
@@ -219,8 +219,9 @@ ROMS = {
                          "(confetti, the rewards)"),
     "sentry": dict(vars=["DEBUG_BOOT_EVENT=SKY_SENTRY_DUTY_EVENT"], driver=drivers.story, frames=9000,
                    what="the sentry-duty mini-game alone (Loudred's offer), mashed through"),
-    "scenes": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.debug_scenes, frames=40000,
-                   what="the debug menu's Scenes: from chapter 3's crew room to m02a0111, then to m03a1308; "
+    "scenes": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.debug_scenes, frames=70000,
+                   what="the debug menu's Scenes: from chapter 3's crew room to m02a0111, m06a0501, m08a1101, "
+                        "then m03a1308; "
                         "the story goes on from each"),
     "sky": dict(vars=[], driver=drivers.jukebox, frames=16000,
                 what="the normal sky ROM: boot, the Sky Jukebox"),

@@ -553,7 +553,7 @@ def ch6b(run):
     EVENT_M07_01_02 (dinner with Team Skull, the night, the morning and its
     save); reset and Continue (the crew room); out of the crew room:
     EVENT_M07_03 (the address, Chatot's errand) to the guild's gate at (8, 1);
-    down to the crossroads and east: "Apple Woods" (the list's first entry),
+    down to the crossroads and east: "Apple Woods" (the list's cursor starts on it),
     EVENT_M07_04 into the dungeon at (8, 2). Posts "ch6b_first_map",
     "ch6b_morning_free", "ch6b_morning_continued", "ch6b_address_start",
     "ch6b_gate_free", "ch6b_cross", "ch6b_dungeon"."""
@@ -647,9 +647,9 @@ def cafe(run):
     d.post("cafe_back", game.map_name(d.f))
     yield from ch3_goto(d, None, 24.5)
     yield from ch3_walk(d, "RIGHT", 400, not_free)
-    # the list: Apple Woods, Waterfall Cave, Hot Spring, ...
+    # the list (oldest first): Beach Cave, Drenched Bluff, Mt. Bristle, Waterfall Cave, Hot Spring, ...
     yield from d.idle(30)
-    for k in ("DOWN", "DOWN", "A"):
+    for k in ("DOWN", "DOWN", "DOWN", "DOWN", "A"):
         yield from d.press(k, 4, 30)
     yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_HOT_SPRING_CH3" and game.ground_free(f))
     yield from ch3_settle(d)
@@ -960,7 +960,7 @@ def ch10b(run):
     """Chapter 10b from its morning (DEBUG_BOOT_EVENT=SKY_CH10B_START, (13, 0)): out of
     the crew room: EVENT_M12_01 (the address, m12a0101; the gate, m12a0102: (13, 1)) to
     the gate's free roam; down to the crossroads and east: "Amp Plains" (the list's
-    first entry), EVENT_M12_02 (m12a0201) into Amp Plains at (13, 2). Posts
+    cursor starts on it), EVENT_M12_02 (m12a0201) into Amp Plains at (13, 2). Posts
     "ch10b_crew", "ch10b_gate", "ch10b_cross", "ch10b_dungeon"."""
     d = D(run)
     game = run.game
@@ -1041,7 +1041,7 @@ def ch11gate(run):
 
 def ch11desert(run):
     """(14, 2) at the crossroads (DEBUG_BOOT_EVENT=SKY_CH11_START
-    DEBUG_BOOT_SCENARIO=14,2): east, "Northern Desert" (the list's first entry):
+    DEBUG_BOOT_SCENARIO=14,2): east, "Northern Desert" (the list's cursor starts on it):
     EVENT_M13_04 (m13a0401) into the dungeon at (14, 4). Posts "ch11_cross",
     "ch11_dungeon"."""
     d = D(run)
@@ -1056,6 +1056,20 @@ def ch11desert(run):
     yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
     d.post("ch11_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from d.idle(120)
+    # the debug menu's R+B clear: on as a real clear (EVENT_M13_07: m13a0701 at the
+    # desert's end, the report, dinner, the night, the morning)
+    yield from d.press("R+B", 4, 30)
+    maps = []
+    run.data["ch11_desert_rb_maps"] = maps
+
+    def to_morning(f):
+        m = None if game.in_dungeon(f) else game.map_name(f)
+        if m and m.startswith("MAP_SKY") and (not maps or maps[-1] != m):
+            maps.append(m)
+        return bool(maps) and game.ground_free(f)
+    yield from ch3_story(d, to_morning, free_frames=None, limit=40000)
+    d.post("ch11_desert_rb", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
 
 
 def ch11end(run):
@@ -1076,9 +1090,11 @@ def ch11end(run):
 
 def ch11quick(run):
     """(14, 6) at the crossroads (DEBUG_BOOT_EVENT=SKY_CH11_START
-    DEBUG_BOOT_SCENARIO=14,6): east, "Quicksand Cave" (the list's first entry):
+    DEBUG_BOOT_SCENARIO=14,6): east, "Quicksand Cave" (the list's cursor starts on it):
     EVENT_M14_01 (m14a0101, (15, 1); m05d0334; m14a0112; m14a0103) into Quicksand
-    Cave. Posts "ch11_quick_cross", "ch11_quick_dungeon"."""
+    Cave; then the debug menu's R+B clear (runtime option rb_complete_dungeon):
+    out to the rest stop's free roam, as a real clear. Posts "ch11_quick_cross",
+    "ch11_quick_dungeon", "ch11_quick_rb" (the scenario and the map)."""
     d = D(run)
     game = run.game
     not_free = lambda f: not game.ground_free(f)  # noqa: E731
@@ -1091,6 +1107,13 @@ def ch11quick(run):
     yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
     d.post("ch11_quick_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from d.idle(120)
+    yield from d.press("R+B", 4, 30)
+    # the first free roam out of the dungeon (the rest stop; the day's end
+    # would be the crew room)
+    yield from ch3_story(d, lambda f: not game.in_dungeon(f) and game.ground_free(f)
+                         and (game.map_name(f) or "").startswith("MAP_SKY"), free_frames=None, limit=20000)
+    d.post("ch11_quick_rb", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
 
 
 def ch11rest(run):
@@ -1105,6 +1128,19 @@ def ch11rest(run):
                               len({tuple(p) for row in d.f.fb[::8, ::8] for p in row})))
     yield from _camp_way_on(d, 26, 13)   # left of the rock (29.5, 29), then up
     d.post("ch11_rest_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(60)
+    # the debug menu's R+B clear: on as a real clear (EVENT_M14_06: m14a0601 into Underground Lake)
+    yield from d.press("R+B", 4, 30)
+    maps = []
+    run.data["ch11_rest_rb_maps"] = maps
+
+    def out_and_in(f):
+        m = None if game.in_dungeon(f) else game.map_name(f)
+        if m and m.startswith("MAP_SKY") and (not maps or maps[-1] != m):
+            maps.append(m)
+        return bool(maps) and game.in_dungeon(f) and game.input_waits(f) > 0
+    yield from ch3_story(d, out_and_in, free_frames=None, limit=20000)
+    d.post("ch11_rest_rb", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from d.idle(60)
 
 
@@ -1132,7 +1168,7 @@ def ch11lake(run):
 
 def ch12cave(run):
     """(15, 4) at the crossroads (DEBUG_BOOT_EVENT=SKY_CH12_START
-    DEBUG_BOOT_SCENARIO=15,4): east, "Crystal Cave" (the list's first entry):
+    DEBUG_BOOT_SCENARIO=15,4): east, "Crystal Cave" (the list's cursor starts on it):
     EVENT_M15_01 (m15a0101, (16, 1)) into Crystal Cave. Posts "ch12_cave_dungeon"."""
     d = D(run)
     game = run.game
@@ -1806,6 +1842,10 @@ def opening_skip(run):
 # The debug menu's Scenes (src/sky_debug_scene.c): (EoS script, the scene's
 # map, the next scene's map: the story goes on from there)
 SCENE_JUMPS = [("m02a0111", "MAP_SKY_GUILD_CREW_ROOM", "MAP_SKY_GUILD_CREW_ROOM_NIGHT"),
+               # chapters 6 and 7: scenes in lists that branch on the scenario (the
+               # script jumps into the list at the scene)
+               ("m06a0501", "MAP_SKY_GUILD_B2F_CH6", "MAP_SKY_GUILD_B2F_CH3"),
+               ("m08a1101", "MAP_SKY_MT_HORN", "MAP_SKY_MT_HORN_CH3"),
                ("m03a1308", "MAP_SKY_TIME_FLOW", "MAP_SKY_STORM_CLOUDS")]
 
 

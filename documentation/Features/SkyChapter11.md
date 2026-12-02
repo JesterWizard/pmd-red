@@ -116,13 +116,13 @@ empty in EoS; the townsfolk's um13 / um14 talks are in the free roam).
   `SKY_CH11_ARRIVAL_EVENT`; EVENT_DIVIDE_SECOND at (14, 0) plays it, any other
   (14, x) is the free roam. The gate's way into the guild runs
   `SKY_CH11_GUILD_EVENT` at (14, 1); the crossroads' list has Northern Desert
-  first from (14, 2) (Amp Plains is a plain run after chapter 10b); leaving
+  (its cursor) from (14, 2) (Amp Plains is a plain run after chapter 10b); leaving
   the crew room runs `SKY_CH10_ADDRESS_EVENT`, which sets (14, 3) at (14, 2),
   plays m13a0502 at (14, 4) and `SKY_CH11_VISION_EVENT` (no address) at
   (14, 5). A save from the old demo end at (14, 0) goes on with chapter 11;
   one from the end at (14, 6) goes on with the next morning.
 - **M14 flow**: `SKY_QUICKSAND_CAVE_ENTER_EVENT` (`EVENT_M01E04B_L006`, the
-  crossroads' list has Quicksand Cave first from (14, 6)),
+  crossroads' list has Quicksand Cave (its cursor) from (14, 6)),
   `SKY_QUICKSAND_WAY_ON_EVENT` (`_L007`, the rest stop's way on), and
   `SKY_CH11_GETOUT_EVENT` after each of the three dungeons (table above).
   The address at (15, 0)-(15, 3) is m14a0202 (no c00a0101). After Mesprit,
@@ -201,11 +201,14 @@ other Crystal lines (scenarios (15, 4) on).
 ([`checks/chapter11.py`](../../scripts/cloud/sky_regression/checks/chapter11.py)):
 `ch11gate` walks into the guild at (14, 1) (EVENT_M13_03 to B1F at (14, 2));
 `ch11desert` takes the crossroads' Northern Desert (EVENT_M13_04 into the
-dungeon at (14, 4)); `ch11end` plays EVENT_M13_07 to the morning at (14, 5)
+dungeon at (14, 4)) and clears it with the debug menu's R+B (`ch11_desert_rb`:
+EVENT_M13_07 to the morning at (14, 5), as a real clear); `ch11end` plays EVENT_M13_07 to the morning at (14, 5)
 and EVENT_M13_09 to B2F's free roam at (14, 6); `ch11quick` takes the
 crossroads' Quicksand Cave (EVENT_M14_01's four scenes into the dungeon at
-(15, 1)); `ch11rest` takes the rest stop's way on (m14a0501 to Quicksand Pit
-at (15, 2)); `ch11lake` plays EVENT_M14_06 into Underground Lake, beats
+(15, 1)), then clears it with the debug menu's R+B (`ch11_quicksand_rb`: out
+to the rest stop's free roam at (15, 1), as a real clear); `ch11rest` takes the rest stop's way on (m14a0501 to Quicksand Pit
+at (15, 2)) and clears it with R+B (`ch11_quicksand_pit_rb`: EVENT_M14_06 into
+Underground Lake at (15, 3)); `ch11lake` plays EVENT_M14_06 into Underground Lake, beats
 Mesprit (`ch11_mesprit`) and plays EVENT_M14_08_09 to its save at (15, 3);
 Continued, chapter 12 (`ch12_morning`). `ch10b_clearing` now goes on through EVENT_M13_01 to the square's
 free roam at (14, 1).
