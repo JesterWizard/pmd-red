@@ -74,11 +74,34 @@ take any detours..." lines).
   (text_e.str 884-898, in
   [`src/data/locale/felicity_bank_usa.h`](../../src/data/locale/felicity_bank_usa.h));
   Red's rules (EoS's speech still says half the money is lost).
-- **Croagunk's Swap Shop** and Electivire (not there in EoS's chapter 3):
-  Croagunk only talks (Red has no swap shop).
-- The beach cave, the dojo (Marowak's) and Sharpedo Bluff's entrance say
-  they are not in this demo; the mess hall's free roam (G01P06A) uses
-  g01p06b's map.
+- **Croagunk's Swap Shop**: Croagunk talks, then "Croagunk's Swap Shop is
+  not in this demo." (Red has no swap shop).
+- **Later townsfolk** (EoS enter.sse layer 99, which enter00 destroys before
+  their scenario; `free_roam.LATE_NPCS`): Electivire in the square from (8, 0)
+  runs the Link Shop (Red's, reskinned: `LINK_SHOP_SPECIES`, his EoS lines,
+  text_e.str 1016-1039); Chansey in the square and Xatu in Kecleon Market
+  from (12, 0) talk, and their Day Care and Appraisal say they are not in
+  this demo. Checks: `town_ch6`, `town_ch10b`.
+- **Chimecho Assembly** (guild B1F, from (6, 1), EoS chapter 5: Chimecho
+  announces it at (5, 5)-(6, 0)): `SPECIAL_TEXT_TEAM_ASSEMBLY`
+  (`src/sky_assembly.c`), Chimecho's EoS lines around Red's friend list and
+  party menu. She is talked to across her counter (an invisible object on
+  it). Check: `town_assembly`.
+- **Every scenario's talk**: chapter 3 generated the always-present talk
+  scripts (signs, shopkeepers, counters) for scenarios up to (5, 8) only, so
+  from (6, 0) the shops said nothing (DEC-149).
+  `python3 tools/event_editor/ch3/refresh_talk.py EOS.nds` regenerates them,
+  the café's and the Hot Spring's, the late townsfolk and the Assembly's
+  counters for every scenario in `free_roam.SCN`; a scenario a script has no
+  branch for takes the latest one's. Run it after extending `SCN`.
+- **The beach's cave mouth** (EoS D01P11A enter02): before (4, 5) the
+  partner's "We can't take any detours...", at (9, 1) and (14, 1) EoS's
+  refusals, otherwise "Would you like to go to the Beach Cave?" (Yes: Red's
+  Tiny Woods, as the crossroads' list). Check: `beach_cave`.
+- **Sharpedo Bluff's greenery** over the cave's mouth is solid and has
+  nothing to say (EoS's, until its chapter 21). Check: `bluff_bush`.
+- The dojo (Marowak's) opens from (6, 0); the mess hall's free roam
+  (G01P06A) uses g01p06b's map.
 - **The guild's boards** (B1F, EoS enter11 / enter12, from scenario (4, 4)):
   Red's job board, each opened straight at its own list
   (`SPECIAL_TEXT_JOB_BOARD`: the usual jobs on the Job Bulletin Board;
