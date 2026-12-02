@@ -195,8 +195,7 @@ groups 32 and 33, gs189 group 29), played after the scene.
 
 The flashbacks' `screen_FlushOut(.., 8, 0, 0, 0)` (m13d0712, m14d0122 at the
 desert's end) warm the scene in EoS (melonDS: G x3/4, B x1/2):
-`SKY_VISION_TINT_WARM`; m05d0334 (chapter 5's vision again) is tinted as in
-chapter 5. They were drawn black.
+`SKY_VISION_TINT_WARM`; m05d0334 (chapter 5's vision again, kind 8) too. They were drawn black.
 
 Checked and the same as EoS (not differences): no save is forced on the
 night after Northern Desert (EVENT_M13_07's `$COMPULSORY_SAVE_POINT` 11

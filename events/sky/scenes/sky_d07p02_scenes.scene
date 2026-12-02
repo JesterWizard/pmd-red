@@ -4065,7 +4065,7 @@ script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_WATERFALL_CH11
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=136 y=188   # EoS camera_SetMyself<performer 0>
-    SKY_VISION_TINT on=TRUE   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30

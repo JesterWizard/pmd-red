@@ -12,7 +12,8 @@ scenario is (14, 0), where EoS's chapter 11 begins: our chapter 11
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
 --chapter 10b` (every M12 scene ported; m12d1112, m12d1212, m12d1214 and
 m12d1215 are flashbacks EoS plays in later chapters: the debug menu's Scenes
-plays them).
+plays them, in EoS's warm flashback tint `SKY_VISION_TINT_WARM`, once drawn
+black).
 
 ## What plays (EoS)
 

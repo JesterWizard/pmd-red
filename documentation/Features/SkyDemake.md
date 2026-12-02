@@ -168,8 +168,10 @@ to map it onto one of Red's overworld palettes instead of an extra object
 palette. The object converter reads each piece's tile number from the WAN
 itself: a piece with no image of its own (a mirrored half) draws the tiles it
 points at, which skytemple's reader does not give (Fogbound Lake's water,
-v10p03c1). Objects converted before that and with such pieces: crystalway
-(d16p31a9), dinner (g01p06b1) and geyser (v05p03a1), not yet reconverted.
+v10p03c1). Objects converted before that and with such pieces were
+reconverted: crystalway (d16p31a9: the lightning's mirrored arms were
+missing), dinner (g01p06b1: the side plates showed pink berries instead of
+EoS's green and yellow) and geyser (v05p03a1).
 
 Losing in Beach Cave plays m01a0301 on the beach ("Ouch! We didn't do too
 well...") and goes straight back in; the re-fight uses m01a0501's text.

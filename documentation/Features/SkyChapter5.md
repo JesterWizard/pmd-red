@@ -146,8 +146,11 @@ and _06_09.
      and the arrow are EoS's pixels (`tools/make_sky_world_map_marks.py`,
      `graphics/custom/sky_world_map/marks.png`).
    - **The visions** (m05d0314, m05a0302, m05d0614, m05d0615, m05a0704): EoS's
-     black `screen_FlushOut` tints the scene blue-violet, as chapter 3's
-     visions: `SKY_VISION_TINT` (on at the flush, off at `screen_FlushIn`);
+     black `screen_FlushOut(.., 6, ..)` tints the scene blue-violet, as chapter 3's
+     visions: `SKY_VISION_TINT` (on at the flush, off at `screen_FlushIn`); the
+     replays and memories (`.., 8, ..`: m05d0314 / m05d0614 sector 0, m05a0606,
+     m05d0312, m05d0335, m05d0612, the night's m03d0312 / m03d0412) are EoS's
+     warm flashback tint, `SKY_VISION_TINT_WARM` (melonDS, m03d0312);
      after the scream the vision clears its white first.
    - **The flood** (m05d0615's vision and m05d0616, `supervision_SpecialActing(7)`,
      3 ends it; `src/sky_flood.c`, `SKY_FLOOD`): a band of water, its foam

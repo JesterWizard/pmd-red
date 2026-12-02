@@ -80,7 +80,8 @@ Translator notes (`eos_import.py`, chapter 4 mode):
 - A deleted actor (`Destroy` after a move) the station waits for reports done
   before it goes (m04a0105 hung on Loudred otherwise).
 - The gate's flashback (m02d0112, m04a0103: `screen_FlushOut(1, 0, 8, 0, 0,
-  0)`) stays lit, as EoS shows it (melonDS), instead of a flash to black.
+  0)`) is EoS's warm flashback tint, `SKY_VISION_TINT_WARM` (melonDS: G x3/4,
+  B x1/2 against G01P01B's own colours), not a flash to black.
 
 ## Sentry duty
 

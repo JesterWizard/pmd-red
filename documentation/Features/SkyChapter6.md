@@ -77,9 +77,8 @@ the next (7, 2) morning plays EVENT_M06_04.
   decoded.
 - **Card**: `tools/make_sky_chapter_cards.py` (chapter 6 over D05P31A, the
   view EoS's back_SetBanner2 centres on (276, 128)).
-- **Flashback**: m01d0712's `screen_FlushOut(.., 0, 0, 0)` frames a memory;
-  EoS's scene stays lit (as chapter 4's m02d0112), so the translator leaves it
-  out for chapter 6 too.
+- **Flashback**: m01d0712's `screen_FlushOut(.., 8, 0, 0, 0)` frames a memory
+  in EoS's warm flashback tint (as chapter 4's m02d0112): `SKY_VISION_TINT_WARM`.
 
 ## Free roam
 

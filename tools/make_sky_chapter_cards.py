@@ -93,8 +93,11 @@ BACKGROUNDS = {1: ("v01p02a", 0.44, (120, 96)), 2: ("g01p07c", 0.44, (148, 168))
 # An entry's 4th value: draw only that BMA layer of the level. V03P09A's
 # layer 0 is the Time Gear in its green glow, layer 1 a grey swirl over it
 # (blended in later by m14a0901's back_SetEffect); EoS's chapter 12 card
-# shows layer 0 alone (melonDS). back_SetBanner2's second argument (0) is
-# probably that layer; the other cards keep both layers (not checked).
+# shows layer 0 alone (melonDS). The other cards show both layers, as EoS's
+# (melonDS captures of cards 4-11 against these renders: the chest, the tree,
+# the tablet and Grovyle are their levels' layer 1); cards 1-3's levels have
+# one layer. back_SetBanner2's second argument is 0 on every card, so it does
+# not pick the layer.
 LINE_GAP = 22  # a two-line title's second line, under the first
 
 

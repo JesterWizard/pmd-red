@@ -9,7 +9,9 @@ m10a1213 EoS's chapter 10 begins (scenario (12, 0)): our chapter 10
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
 --chapter 9` (every M10 scene ported; m10d0952 is a flashback EoS plays in
-its chapter 20, after the demo's end: the debug menu's Scenes plays it).
+its chapter 20, after the demo's end: the debug menu's Scenes plays it, in
+EoS's warm flashback tint, `SKY_VISION_TINT_WARM`: its `screen_FlushOut(..,
+8, 0, 0, 0)` was drawn black).
 
 ## What plays (EoS)
 

@@ -59,8 +59,8 @@ A second clear of Forest Path goes back to the camp, as EoS.
   is left out (it would wait on the idle loop for ever); m09a0701's actors and
   objects leave when it ends (CANCEL_ENTITIES), as EoS's acting does; groups
   16 and 17 are the flashbacks m09d0112 (the base camp: "I know this place!")
-  and m09d0652 (the rune stone opens), EoS's flashback tint as
-  `SKY_VISION_TINT`.
+  and m09d0652 (the rune stone opens), EoS's warm flashback tint as
+  `SKY_VISION_TINT_WARM` (as m09d0212).
 - **Objects**: `SKY_OBJ_CAMP_SPARKLE` (90, d08p11a1), `SKY_OBJ_RUNE_STONE`
   (91, p03p01a1: 0 at rest, EoS 18 its flash, 19 open; converted with
   `--own-palette --palette-rows`: EoS draws the statue's glowing red eye with

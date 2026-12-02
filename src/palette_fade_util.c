@@ -211,7 +211,10 @@ s32 SkyPaletteFade_GetBrightness(u16 row)
 /* The same call tints other scenes otherwise (measured in melonDS against the
  * levels' own colours, per channel): m14d0812's memory of Mesprit
  * (D15P41A) warm (R, G x3/4, B x1/2); m15b0904's vision of Crystal Lake
- * (D17P34A) blue (R x1/2, G x9/16, B). Mode: 0 off, 1 violet, 2 warm, 3 blue;
+ * (D17P34A) blue (R x1/2, G x9/16, B). The call's third argument picks the
+ * tint: 8 (every memory or flashback: m02d0112, m03d0312, m03d0812 sector 0,
+ * m09d0212, ... the same warm on every level measured), 6 (the scream's
+ * visions) violet or blue. Mode: 0 off, 1 violet, 2 warm, 3 blue;
  * SKY_TINT_STONE + k (k 0-16): k/16 of the way to a darkened grey, for the
  * Time Gear's theft (src/sky_scream.c's time stop). */
 static EWRAM_INIT u8 sSkyVisionTint = 0;

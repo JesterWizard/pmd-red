@@ -1655,7 +1655,7 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 1
     FADE_OUT wait=TRUE frames=0
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
-    SKY_VISION_TINT on=TRUE   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
     BGM_SWITCH SKY_THAT_SHAPE
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
@@ -3633,14 +3633,14 @@ script g22_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
   LABEL 8
     FADE_OUT wait=TRUE frames=30
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     JUMP_LABEL 7
   LABEL 9
     JUMP_LABEL 11
   LABEL 10
     FADE_OUT wait=TRUE frames=0
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
-    SKY_VISION_TINT on=TRUE   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=144 y=140   # EoS camera_SetMyself<performer 0>
     WAIT 1
@@ -4005,7 +4005,7 @@ script g24_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 1
     FADE_OUT wait=TRUE frames=0
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
-    SKY_VISION_TINT on=TRUE   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
     BGM_SWITCH SKY_THAT_SHAPE
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
@@ -4110,7 +4110,7 @@ script g25_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 1
     FADE_OUT wait=TRUE frames=0
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
-    SKY_VISION_TINT on=TRUE   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
@@ -4785,7 +4785,7 @@ script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SKY_CAMERA_SET x=136 y=188   # EoS camera_SetMyself<performer 0>
     FADE_OUT wait=TRUE frames=0
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
-    SKY_VISION_TINT on=TRUE   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
@@ -4926,7 +4926,7 @@ script g31_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SKY_CAMERA_SET x=220 y=120   # EoS camera_SetMyself<performer 0>
     FADE_OUT wait=TRUE frames=0
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
-    SKY_VISION_TINT on=TRUE   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
     FADE_IN wait=FALSE frames=30
     SET_PLACE_MODE 4
@@ -5117,7 +5117,7 @@ script g33_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SKY_CAMERA_SET x=240 y=104   # EoS camera_SetMyself<performer 0>
     FADE_OUT wait=TRUE frames=0
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
-    SKY_VISION_TINT on=TRUE   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
     WAIT 1
     AWAIT_CUE_COND 64 0   # -> DROWZEE (waits until it is ready)
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
@@ -5235,7 +5235,7 @@ script g35_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SKY_CAMERA_SET x=136 y=144   # EoS camera_SetMyself<performer 0>
     FADE_OUT wait=TRUE frames=0
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
-    SKY_VISION_TINT on=TRUE   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
@@ -5306,7 +5306,7 @@ script g36_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SKY_CAMERA_SET x=136 y=120   # EoS camera_SetMyself<performer 0>
     FADE_OUT wait=TRUE frames=0
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
-    SKY_VISION_TINT on=TRUE   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30

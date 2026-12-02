@@ -556,7 +556,10 @@ in the repository root the Makefile does all of this itself, at build time.)
 - **The dimensional scream (c00a0701 / c00a1701)**: `src/sky_scream.c`
   (`SKY_SCREAM 1` / `2`), its sprites drawn by `tools/make_sky_scream_fx.py`
   to match melonDS captures of EoS's effects 621 / 635 frame by frame; the
-  vision's violet is `SKY_VISION_TINT` (EoS `screen_FlushOut`). Checks:
+  vision's violet is `SKY_VISION_TINT` (EoS `screen_FlushOut(.., 6, 0, 0,
+  0)`); the vision told again (m03d0812 sector 0, group 49: `.., 8, ..`) is
+  EoS's warm flashback tint, `SKY_VISION_TINT_WARM` (melonDS: G x0.72, B x0.47
+  against D03P41A's own colours; it was a fade to black). Checks:
   `ch3_kecleon`, `ch3_vision`, `ch3_scream_pictures`.
 
 ### How it was checked
