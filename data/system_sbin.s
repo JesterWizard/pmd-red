@@ -2747,15 +2747,24 @@ gUnknown_8306570:
 
 @ Address 0x306580
 #include "item/item_descriptions.s"
+#ifdef SKY_STORY
+#include "item/item_descriptions_sky.s"
+#endif
 .align 2,0
 
 @ Address 0x30cc28
 .global gUnknown_830CC28
 gUnknown_830CC28:
 #include "item/item_data.inc"
+#ifdef SKY_STORY
+#include "item/item_data_sky.inc"
+#endif
 
 @ Address 0x30ea28
 #include "item/item_names.s"
+#ifdef SKY_STORY
+#include "item/item_names_sky.s"
+#endif
 .global gUnknown_830F66C
 gUnknown_830F66C:
 .string "SIRO"
