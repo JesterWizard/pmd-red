@@ -2024,7 +2024,7 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bplFileName = "ED1412A",
         .bpcFileName = "ED1412Ac",
         .bmaFileName = "ED1412Am",
-        .bpaFileNames = {NULL, NULL, NULL, NULL},
+        .bpaFileNames = {"ED1412A1", NULL, NULL, NULL},
     },
     [MAP_FILE_ID_SKY_UNDERGROUND_LAKE] = {
         /* d15p41a: Underground Lake (Mesprit) */

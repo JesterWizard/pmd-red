@@ -25,6 +25,17 @@
  * VRAM: OBJ tiles SCREAM_TILE_NUM.. (kept and put back), bank 15's palette
  * (the thought bubbles'; kept and put back), as src/sky_storm.c. The scenes
  * have no actors.
+ *
+ * Modes 3 and 4 are the Time Gear's theft (EoS supervision_SpecialActing(17)
+ * in m14a0802, (18) in m14a0803; SKY_TIME_STOP(1) / (2)). Measured in melonDS:
+ * a jagged cyan-white bolt, the screen's height, with sparks, rings and a
+ * glowing ball along it, crosses the picture at about 3 px a frame (leftwards
+ * in m14a0802, rightwards in m14a0803), and the picture behind it is grey
+ * stone. The GBA cannot grey only one side of a 13-palette picture, so the
+ * whole picture greys as the bolt crosses (palette_fade_util.c's
+ * SKY_TINT_STONE levels). The bolt's pixels are drawn here (a fresh zigzag
+ * every few frames, from a generator of its own: the game's RNG is left
+ * alone), the sparks and rings too.
  */
 #include "global.h"
 
@@ -79,7 +90,7 @@ static const u16 sOpenBurst[] = {
 static const u16 sCloseBurst[] = { 511, 511, 384, 384, 256, 256, 156, 156, 96, 96, 80, 80, 64, 64 };
 static const u16 sCloseSparkle[] = { 64, 64, 154, 154, 205, 205, 205, 154, 154, 64 };
 
-static EWRAM_INIT u8 sScreamMode = 0;   /* 0 off, 1 into a vision, 2 out of one */
+static EWRAM_INIT u8 sScreamMode = 0;   /* 0 off, 1 into a vision, 2 out of one, 3 / 4 the time stop */
 static EWRAM_INIT u8 sScreamTimer = 0;
 static EWRAM_INIT u8 sScreamFrame = 0;  /* the affine matrix set: frame parity */
 static EWRAM_DATA u32 *sSavedTiles = NULL;
@@ -110,10 +121,15 @@ static void Load(void)
     }
 }
 
+static void TimeStop_Free(void);
+static void TimeStop_Start(s32 mode);
+static void AddPlain(u16 tile, s32 shape, s32 size, s32 x, s32 y);
+
 void SkyScream_Stop(void)
 {
     s32 i;
 
+    TimeStop_Free();
     if (sSavedTiles != NULL) {
         CpuFastCopy(sSavedTiles, SCREAM_VRAM, SCREAM_TILES * 32);
         MemoryFree(sSavedTiles);
@@ -121,12 +137,181 @@ void SkyScream_Stop(void)
         for (i = 0; i < 16; i++)
             sub_8003810(SCREAM_PAL_BASE + i, sSavedPal[i]);
     }
+    if (sScreamMode >= 3)
+        SkyPaletteFade_SetVisionTint(0);
     sScreamMode = 0;
+}
+
+/* ---- the time stop (modes 3 and 4) ---- */
+
+#define TS_BOLT_TILE 0      /* 2 x 20 tiles: 16 x 160, five 16x32 OBJs */
+#define TS_STAR_TILE 40     /* 8 x 8 */
+#define TS_RING_TILE 41     /* 16 x 16 */
+#define TS_BALL_TILE 45     /* 16 x 16 */
+#define TS_TILES 49
+#define TS_DELAY 10         /* frames before the bolt comes in */
+#define TS_SPEED 3          /* px a frame */
+#define TS_CROSS ((DISPLAY_WIDTH + 16) / TS_SPEED)
+
+static EWRAM_INIT u32 sTimeStopSeed = 0;
+static EWRAM_DATA u32 *sTimeStopGfx = NULL;
+
+static s32 TimeStop_Rand(s32 n)
+{
+    sTimeStopSeed = sTimeStopSeed * 1103515245 + 12345;
+    return (s32)((sTimeStopSeed >> 16) % (u32)n);
+}
+
+/* a pixel of a picture wTiles tiles wide (1D OBJ tiles: row-major) */
+static void TimeStop_Plot(s32 tile0, s32 wTiles, s32 x, s32 y, s32 c, bool8 under)
+{
+    u32 *w;
+    s32 sh;
+
+    if (x < 0 || y < 0 || x >= wTiles * 8)
+        return;
+    w = &sTimeStopGfx[(tile0 + (y >> 3) * wTiles + (x >> 3)) * 8 + (y & 7)];
+    sh = (x & 7) * 4;
+    if (under && ((*w >> sh) & 0xF) != 0)
+        return;
+    *w = (*w & ~(0xFu << sh)) | ((u32)c << sh);
+}
+
+static void TimeStop_DrawBolt(void)
+{
+    s32 x = 8, y = 0, yy, i;
+
+    for (i = 0; i < 40 * 8; i++)
+        sTimeStopGfx[TS_BOLT_TILE * 8 + i] = 0;
+    while (y < 160) {
+        s32 ny = y + 4 + TimeStop_Rand(10);
+        s32 nx = 3 + TimeStop_Rand(10);
+        s32 px = x;
+
+        if (ny > 160)
+            ny = 160;
+        for (yy = y; yy < ny; yy++) {
+            s32 cx = x + (nx - x) * (yy - y + 1) / (ny - y);
+            s32 a = px < cx ? px : cx, b = px < cx ? cx : px, xx;
+
+            for (xx = a; xx <= b; xx++) {
+                TimeStop_Plot(TS_BOLT_TILE, 2, xx, yy, 1, FALSE);
+                TimeStop_Plot(TS_BOLT_TILE, 2, xx - 1, yy, 3, TRUE);
+                TimeStop_Plot(TS_BOLT_TILE, 2, xx + 1, yy, 3, TRUE);
+            }
+            px = cx;
+        }
+        x = nx;
+        y = ny;
+    }
+    CpuCopy32(&sTimeStopGfx[TS_BOLT_TILE * 8], SCREAM_VRAM, 40 * 32);
+}
+
+static void TimeStop_DrawFixed(void)
+{
+    s32 x, y;
+
+    for (x = 0; x < 9 * 8; x++)
+        sTimeStopGfx[TS_STAR_TILE * 8 + x] = 0;
+    /* a star: a white centre, cyan arms */
+    for (x = 0; x < 8; x++) {
+        TimeStop_Plot(TS_STAR_TILE, 1, x, 3, (x == 3 || x == 4) ? 1 : 2, FALSE);
+        TimeStop_Plot(TS_STAR_TILE, 1, 3, x, (x == 3 || x == 4) ? 1 : 2, FALSE);
+    }
+    for (y = 0; y < 16; y++) {
+        for (x = 0; x < 16; x++) {
+            s32 dx = 2 * x - 15, dy = 2 * y - 15, d = dx * dx + dy * dy;
+
+            /* a dotted ring, radius 6 */
+            if (d >= 11 * 11 && d <= 13 * 13 && ((x + y) & 1))
+                TimeStop_Plot(TS_RING_TILE, 2, x, y, 3, FALSE);
+            /* the ball: a white core in a cyan glow */
+            if (d <= 6 * 6)
+                TimeStop_Plot(TS_BALL_TILE, 2, x, y, 1, FALSE);
+            else if (d <= 11 * 11)
+                TimeStop_Plot(TS_BALL_TILE, 2, x, y, 2, FALSE);
+            else if (d <= 14 * 14 && (dx == 0 || dy == 0 || dx == dy || dx == -dy || (x + y) % 3 == 0))
+                TimeStop_Plot(TS_BALL_TILE, 2, x, y, 3, FALSE);
+        }
+    }
+    CpuCopy32(&sTimeStopGfx[TS_STAR_TILE * 8], (u8 *)SCREAM_VRAM + TS_STAR_TILE * 32, 9 * 32);
+}
+
+static void TimeStop_Start(s32 mode)
+{
+    static const RGB_Array sBoltPal[4] = {
+        { .c = { 0, 0, 0, 0 } },
+        { .c = { 248, 248, 248, 0 } },
+        { .c = { 200, 255, 240, 0 } },
+        { .c = { 88, 224, 200, 0 } },
+    };
+    s32 i;
+
+    if (sSavedTiles == NULL) {
+        sSavedTiles = MemoryAlloc(SCREAM_TILES * 32, MEMALLOC_GROUP_0);
+        if (sSavedTiles == NULL)
+            return;
+        CpuFastCopy(SCREAM_VRAM, sSavedTiles, SCREAM_TILES * 32);
+        for (i = 0; i < 16; i++)
+            sSavedPal[i] = SkyPaletteFade_GetColor(SCREAM_PAL_BASE + i);
+    }
+    sTimeStopGfx = MemoryAlloc(TS_TILES * 32, MEMALLOC_GROUP_0);
+    if (sTimeStopGfx == NULL) {
+        SkyScream_Stop();
+        return;
+    }
+    for (i = 0; i < 4; i++)
+        sub_8003810(SCREAM_PAL_BASE + i, sBoltPal[i]);
+    sTimeStopSeed = 0x5EED0000 + mode;
+    TimeStop_DrawFixed();
+    TimeStop_DrawBolt();
+    sScreamMode = mode;
+    sScreamTimer = 0;
+    REG_DISPCNT |= DISPCNT_OBJ_ON;
+}
+
+static void TimeStop_Draw(s32 t)
+{
+    s32 s, x, i;
+    bool8 left = (sScreamMode == 3);
+
+    if (t < TS_DELAY)
+        return;
+    s = t - TS_DELAY;
+    /* the stone follows the bolt across */
+    i = s * 16 / TS_CROSS;
+    SkyPaletteFade_SetVisionTint(SKY_TINT_STONE + (i < 16 ? i : 16));
+    if (s > TS_CROSS)
+        return;
+    x = left ? DISPLAY_WIDTH - TS_SPEED * s : -16 + TS_SPEED * s;
+    if ((s % 3) == 0)
+        TimeStop_DrawBolt();
+    for (i = 0; i < 5; i++)
+        AddPlain(TS_BOLT_TILE, 2, 2, x, i * 32);
+    /* sparks along it, rings and the ball a little behind (the stone side) */
+    for (i = 0; i < 3; i++)
+        AddPlain(TS_STAR_TILE, 0, 0, x + TimeStop_Rand(28) - 6, TimeStop_Rand(152));
+    AddPlain(TS_RING_TILE, 0, 1, x + (left ? 6 : -6) + TimeStop_Rand(12) - 6, TimeStop_Rand(144));
+    if ((s & 1) == 0)
+        AddPlain(TS_RING_TILE, 0, 1, x + (left ? 14 : -14), TimeStop_Rand(144));
+    AddPlain(TS_BALL_TILE, 0, 1, x, 40 + ((s * 7) % 80));
+}
+
+static void TimeStop_Free(void)
+{
+    if (sTimeStopGfx != NULL) {
+        MemoryFree(sTimeStopGfx);
+        sTimeStopGfx = NULL;
+    }
 }
 
 void SkyScream_Start(s32 mode)
 {
     SkyScream_Stop();
+    if (mode == 3 || mode == 4) {
+        TimeStop_Start(mode);
+        return;
+    }
     if (mode != 1 && mode != 2)
         return;
     Load();
@@ -251,6 +436,12 @@ void SkyScream_Draw(void)
         return;
     t = sScreamTimer;
     sScreamFrame++;
+    if (sScreamMode >= 3) {
+        TimeStop_Draw(t);
+        if (t < 255)
+            sScreamTimer++;
+        return;
+    }
     if (sScreamMode == 1) {
         if (t >= OPEN_END) {
             SkyScream_Stop();

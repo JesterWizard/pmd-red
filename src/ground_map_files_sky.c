@@ -302,6 +302,7 @@ const u8 gFileEW0003A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EW0003A.bpl");
 const u8 gFileEW0003Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EW0003Ac.bpc");
 const u8 gFileEW0003Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EW0003Am.bma.lz");
 const u8 gFileED1412A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED1412A.bpl");
+const u8 gFileED1412A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/ED1412A1.bpa");
 const u8 gFileED1412Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED1412Ac.bpc");
 const u8 gFileED1412Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED1412Am.bma.lz");
 const u8 gFileED1541A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED1541A.bpl");

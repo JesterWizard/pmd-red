@@ -41,6 +41,13 @@ def ch12_cave(t):
     return f"{r}; into Crystal Cave at {sc}"
 
 
+@check("ch12cave16", "The crossroads' \"Crystal Cave\" at (16, 0) (the day after (15, 4)'s address) plays "
+                     "EVENT_M15_01 (m15a0101) into Crystal Cave at (16, 1), as EoS's >= (15, 4) (it went into "
+                     "Crystal Crossing)")
+def ch12_cave16(t):
+    return (yield from ch12_cave(t))
+
+
 @check("ch12crystals", "The crystal room draws; the partner's talk plays the hint (m15a0501); the three crystals "
                        "touched to blue play EVENT_M15_06 (m15a0601, m15a0602, m15b0603) into Crystal Crossing")
 def ch12_crystals(t):

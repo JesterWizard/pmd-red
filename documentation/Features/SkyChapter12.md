@@ -92,8 +92,19 @@ sector, which its story never reaches).
 - **Faces without names**: EoS's `message_SetFaceOnly` (Azelf before the team
   knows him) is `MSG_NPC who=NPC_X+SKY_SPEAKER_FACE_ONLY`: X's face, the
   speech bubble for a name (src/textbox.c).
-- **Card**: chapter 12 "The Only Option" over V03P09A (156, 140);
-  `CHAPTER_TITLE_COUNT` 12.
+- **Card**: chapter 12 "The Only Option" over V03P09A (156, 140), its layer
+  0 alone (the Time Gear in its green glow, as EoS's card in melonDS; layer 1
+  is a grey swirl m14a0901's `back_SetEffect` blends in later:
+  `tools/make_sky_chapter_cards.py`); `CHAPTER_TITLE_COUNT` 12. The card's
+  own fades are the map load's (m14a0901's `screen_FadeInAll` / `FadeOutAll`
+  around it are comments, as the other chapters'): fading in there showed
+  B2F from its top-left corner before the scene's camera was set.
+- **Visions**: EoS's `screen_FlushOut(.., 0, 0, 0)` is `SKY_VISION_TINT`
+  (measured in melonDS against the levels' own colours): m15b0904's vision of
+  Crystal Lake (`.., 6, ..`) `SKY_VISION_TINT_BLUE` (R x1/2, G x9/16),
+  m14d0812's memory of Mesprit (`.., 8, ..`) `SKY_VISION_TINT_WARM` (G x3/4,
+  B x1/2), the text windows as they are; the vision after the scream fades in
+  from the scream's white on every palette (it left the text box white).
 - **Sound**: EoS se 0x1418, 0x1C07 - 0x1C0E, 0x1C1D, 0x1E0A as Red's empty
   slots 319 - 328 (`tools/eos_music/sky_red_se_map.py`; 322 and 326 loop).
 - **Flow**: [`src/data/ground/sky/sky_ch12_events.h`](../../src/data/ground/sky/sky_ch12_events.h)
@@ -102,7 +113,10 @@ sector, which its story never reaches).
   end now saves (EoS's save 12) and goes on with `SKY_CH12_MORNING_EVENT`;
   Continue after it (bit 8 at (15, 3)) or after m15b1001's (bit 8 at (16, x))
   goes on from EVENT_DIVIDE_SECOND. The crossroads' list has Crystal Cave
-  (its cursor) from (15, 4), Crystal Crossing from (16, 2). The demo ends at (17, 0)
+  (its cursor) from (15, 4), Crystal Crossing from (16, 2); its story dungeon goes by
+  EoS's ranges (>= (16, 2) EVENT_M15_08, (16, 1) EVENT_M15_03, else
+  EVENT_M15_01), so (16, 0), the day after (15, 4)'s address, plays Crystal
+  Cave too (it went into Crystal Crossing). The demo ends at (17, 0)
   (`SKY_DEMO_END_EVENT`); a save from the old demo end at (15, 3) goes on with
   chapter 12's card.
 
@@ -125,16 +139,17 @@ Spinda's Café and the Hot Spring as sectors of their own.
 ## Debug boots
 
 - `make DEBUG_BOOT_EVENT=SKY_CH12_START`: chapter 12's card ((15, 3)).
-- `... DEBUG_BOOT_SCENARIO=15,4`: the crossroads; `16,1`: Crystal Cave just
+- `... DEBUG_BOOT_SCENARIO=15,4` (or `16,0`): the crossroads; `16,1`: Crystal Cave just
   cleared; `16,2`: the crystal room (EoS's colours); `16,3`: Crystal Crossing
   just cleared; `16,4`: Crystal Lake fought.
 
 ## Tests
 
-`scripts/cloud/sky_regression.sh --rom ch11lake --rom ch12cave --rom ch12crystals --rom ch12lake`
+`scripts/cloud/sky_regression.sh --rom ch11lake --rom ch12cave --rom ch12cave16 --rom ch12crystals --rom ch12lake`
 ([`checks/chapter12.py`](../../scripts/cloud/sky_regression/checks/chapter12.py)):
 `ch11lake` saves at chapter 11's end, Continues into chapter 12's card to B2F
-at (15, 4); `ch12cave` takes the crossroads' Crystal Cave; `ch12crystals` plays
+at (15, 4); `ch12cave` takes the crossroads' Crystal Cave, `ch12cave16` the
+same at (16, 0) (the day after the address); `ch12crystals` plays
 the hint and solves the crystals (4, 2 and 5 touches) into Crystal Crossing;
 `ch12lake` plays EVENT_M15_09, the Grovyle fight, the save and, Continued, the
 guild to the demo's end at (17, 0).

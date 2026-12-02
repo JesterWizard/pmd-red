@@ -177,6 +177,10 @@ ROMS = {
     "ch12cave": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH12_START", "DEBUG_BOOT_SCENARIO=15,4"],
                      driver=drivers.ch12cave, frames=30000,
                      what="(15, 4): the crossroads' Crystal Cave: EVENT_M15_01 into the dungeon (16, 1)"),
+    "ch12cave16": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH12_START", "DEBUG_BOOT_SCENARIO=16,0"],
+                       driver=drivers.ch12cave, frames=30000,
+                       what="(16, 0) (the day after (15, 4)'s address): the crossroads' Crystal Cave: "
+                            "EVENT_M15_01 into the dungeon (16, 1), not Crystal Crossing"),
     "ch12crystals": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH12_START", "DEBUG_BOOT_SCENARIO=16,2"],
                          driver=drivers.ch12crystals, frames=40000,
                          what="the crystal room (16, 2): the hint, the crystals to blue: EVENT_M15_06 into "

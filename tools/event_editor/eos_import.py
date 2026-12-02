@@ -1180,7 +1180,12 @@ class Translator:
     def stmt(self, s, me, rows, nxt):
         k = s.kind
         if self.banner and me is None:
-            if k == "call" and s.name in ("screen_FadeIn", "screen_FadeOut", "Wait"):
+            if k == "call" and (s.name in ("screen_FadeIn", "screen_FadeOut", "screen_FadeInAll", "screen_FadeOutAll",
+                                           "Wait", "back_SetEffect")
+                                or (s.name == "CallCommon" and "CORO_FADE_OUT_ALL_" in s.src)):
+                # m14a0901 fades the card in and out with screen_FadeInAll / FadeOutAll: the card
+                # is shown by the map load (SKY_CHAPTER_CARD), whose fades are its own; fading
+                # the screen in here would show the map before its camera is set (top-left)
                 rows.append(f"# eos: {s.src} (the chapter card's)")
                 return
             self.banner = False
@@ -2411,6 +2416,20 @@ class Translator:
             rows.append(f"SKY_VISION_TINT on=TRUE   # EoS {s.src}")
             self.vision_tint = True
             return
+        if self.chapter_n in (13, 14) and all(ival(x) == 0 for x in a[3:6]):
+            # chapters 11 and 12 (melonDS, against the levels' own colours): screen_FlushOut(.., 8,
+            # 0, 0, 0) warms the scene (m13d0712, m14d0122, m14d0812: the desert and the lake
+            # orange), (.., 6, ..) turns m15b0904's vision of Crystal Lake deep blue; m05d0334
+            # (chapter 5's vision again) as chapter 5's own. The text windows stay as they are.
+            tint = ("TRUE" if self.name.startswith("m05")
+                    else "SKY_VISION_TINT_WARM" if f == 8 else "SKY_VISION_TINT_BLUE")
+            rows.append(f"SKY_VISION_TINT on={tint}   # EoS {s.src}")
+            self.vision_tint = True
+            if self.screen.startswith("white"):
+                # a sector-1 vision right after the scream (c00a0701 leaves every palette
+                # white, the text windows' too): the fade in clears them all
+                self.screen = "white_all"
+            return
         if (self.chapter4 or self.chapter6) and all(ival(x) == 0 for x in a[3:6]):
             # chapter 4's flashback (m02d0112, m04a0103 at the gate), chapter 6's
             # (m01d0712 in the Beach Cave pit): EoS's scene stays lit
@@ -2421,7 +2440,10 @@ class Translator:
         rows.append(f"FLASH_TO wait={'TRUE' if w else 'FALSE'} kind=PALUTIL_KIND_05 frames={f} color=RGB_U32({col})")
 
     def c_screen_FlushIn(self, s, a, me, rows, nxt):
-        if getattr(self, "vision_tint", False) and all(ival(x) == 0 for x in a[3:6]):
+        if ((getattr(self, "vision_tint", False) or self.chapter_n in (13, 14))
+                and all(ival(x) == 0 for x in a[3:6])):
+            # (chapters 11 and 12: also a FlushIn met before its FlushOut in the text, as
+            # m15b0904's sector-1 end, above the sector-1 start)
             rows.append(f"SKY_VISION_TINT on=FALSE   # EoS {s.src}")
             self.vision_tint = False
             return

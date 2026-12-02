@@ -56,17 +56,19 @@ static const struct ScriptCommand s_script_SKY_CH12_MORNING[] = {
     SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),                /* EoS main_SetGround(LEVEL_G01P04A) */
 };
 
-/* The crossroads' story dungeon (EoS ENTER_SCENARIO_DUNGEON): at (15, 4) EoS
- * EVENT_M15_01 (m15a0101: (16, 1), into Crystal Cave), at (16, 1)
- * EVENT_M15_03 (m15a0301), from (16, 2) EVENT_M15_08 (m15b0801: into Crystal
- * Crossing). */
+/* The crossroads' story dungeon (EoS ENTER_SCENARIO_DUNGEON, by ranges as
+ * EoS's: >= (16, 2), >= (16, 1), >= (15, 4)): from (15, 4) EoS EVENT_M15_01
+ * (m15a0101: (16, 1), into Crystal Cave; (16, 0), the morning after (15, 4)'s
+ * address, too), at (16, 1) EVENT_M15_03 (m15a0301), from (16, 2)
+ * EVENT_M15_08 (m15b0801: into Crystal Crossing). */
 static const struct ScriptCommand s_script_SKY_CRYSTAL_CAVE_ENTER[] = {
     DEBUGINFO_O(14001),
     SET_PLACE_MODE(1),
     BGM_FADEOUT(60),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 15, 4, /* to label */ 1),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 16, 1, /* to label */ 3),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 16, 1, /* to label */ 2),
-    /* EoS EVENT_M15_08 */
+    JUMP_LABEL(1),
+  LABEL(3),   /* EoS EVENT_M15_08 */
     EXECUTE_SUBSTATION(MAP_SKY_CRYSTAL_CROSSING, 19, 0),        /* m15b0801: into Crystal Crossing */
     HALT,
   LABEL(1),   /* EoS EVENT_M15_01 */
@@ -177,8 +179,8 @@ static const struct ScriptCommand s_script_SKY_CH12_AFTER_SAVE[] = {
 };
 
 /* make DEBUG_BOOT_EVENT=SKY_CH12_START: chapter 12 from its card ((15, 3),
- * after chapter 11's save). With DEBUG_BOOT_SCENARIO: 15,4 the crossroads
- * (Crystal Cave); 16,1 Crystal Cave just cleared (EVENT_M15_04); 16,2 the
+ * after chapter 11's save). With DEBUG_BOOT_SCENARIO: 15,4 (or 16,0, the day
+ * after (15, 4)'s address) the crossroads (Crystal Cave); 16,1 Crystal Cave just cleared (EVENT_M15_04); 16,2 the
  * crystal room (the colours EoS sets: green, orange, red); 16,3 Crystal
  * Crossing just cleared (EVENT_M15_09); 16,4 Crystal Lake fought
  * (EVENT_M15_10_12). */
@@ -186,6 +188,7 @@ static const struct ScriptCommand s_script_SKY_CH12_START[] = {
     DEBUGINFO_O(14006),
 #ifdef DEBUG_BOOT_SCENARIO
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 15, 4, /* to label */ 1),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 16, 0, /* to label */ 1),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 16, 1, /* to label */ 2),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 16, 2, /* to label */ 3),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 16, 3, /* to label */ 4),

@@ -155,3 +155,28 @@ def ch11_mesprit(t):
     expect(sc == (15, 3), f"saved at {sc}")
     yield from t.wait_event("ch11_continued")
     return f"{r}; saved at {sc}; Continue: {t.run.data['ch11_continued']}"
+
+
+@check("ch11lake", "m14a0802 / m14a0803 (Grovyle takes the Time Gear): EoS's time stop, the lightning bolt "
+                   "sweeping leftwards then rightwards (src/sky_scream.c modes 3 / 4) and the picture greying "
+                   "behind it to full stone (SKY_TINT_STONE + 16), both gone by the world map")
+def ch11_time_stop(t):
+    seen = {}
+    while True:
+        f = yield
+        if f is None or t.events.get("ch11_saved") == f.n:
+            break
+        name = t.game.map_name(f) if t.game.map_id(f) is not None else None
+        mode, tint = f.u8(t.syms["sScreamMode"]), f.u8(t.syms["sSkyVisionTint"])
+        if name in ("MAP_SKY_UNDERGROUND_LAKE_VIEW", "MAP_SKY_UNDERGROUND_LAKE_VIEW_2"):
+            s = seen.setdefault(name, {"modes": set(), "tint": 0})
+            s["modes"].add(mode)
+            s["tint"] = max(s["tint"], tint)
+        elif name == "MAP_SKY_WORLD_MAP_3":
+            expect(mode == 0 and tint == 0, f"on the world map: scream mode {mode}, tint {tint} left on")
+    for name, mode in (("MAP_SKY_UNDERGROUND_LAKE_VIEW", 3), ("MAP_SKY_UNDERGROUND_LAKE_VIEW_2", 4)):
+        s = seen.get(name)
+        expect(s is not None, f"{name} never shown")
+        expect(mode in s["modes"], f"{name}: no time stop (modes {sorted(s['modes'])})")
+        expect(s["tint"] == 32, f"{name}: the grey reached tint {s['tint']}, not 32 (full stone)")
+    return "bolt leftwards (m14a0802), rightwards (m14a0803); both to full stone, off by the world map"
