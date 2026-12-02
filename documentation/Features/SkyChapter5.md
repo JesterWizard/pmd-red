@@ -210,15 +210,43 @@ hall, T01P03A. The demake:
   group 0 the hall's free roam, group 1 m00p0501 (translated by
   `eos_import.py`). Entries: 1 from the square, 3 the first visit, 4 after
   it; the square's entry 8 is outside the Dojo's door.
+- The first visit is marked in GBA bit 15 (`SKY_DOJO_FLAG_SEEN`;
+  `eos_import.py` maps EoS's bit 12 there, `BIT_FLAGS`): the GBA's bit 12 is
+  `SKY_DEMO_FLAG_DONE`, so sharing it sent every Continue after the first
+  visit back to a chapter's start (at (15, 4), a bed save Continued replayed
+  chapter 12's card, the dimensional scream and the teams' cheer: DEC-186).
+  Check: `dojo_seen_flag`.
 - Marowak (enter07): "Welcome to Marowak Dojo" with Info / Cancel and
   EoS's Info lines. EoS leaves him silent at exactly (6, 0); the demake has
   him talk from (6, 0).
 - The up-right doorway (enter02, EoS `main_EnterTraining`): Red's maze list
   (`SPECIAL_TEXT_DOJO_LIST`, which in the sky build also stores the maze in
   `DUNGEON_ENTER`), then EoS's caution and Yes / No; Yes enters the maze
-  (`DUNGEON_ENTER_VAR`, Red's command 0x07 with -1). The mazes are Red's
-  (every course listed, `all_makuhita_dojo`). Out of a maze, won or lost,
-  `GETOUT_T00E01A` and EVENT_DIVIDE bring the team back to the doorway.
+  (`DUNGEON_ENTER_VAR`, Red's command 0x07 with -1). Red's 17 mazes are
+  listed (every course, `all_makuhita_dojo`), 5 floors each
+  (`gRuntimeConfig.pmd2_training_grounds`).
+- The mazes' floors are EoS's (DEC-150): EoS's ten mazes (dungeons 180-189,
+  `BALANCE/mappa_s.bin` floor list 0x35, 5 floors each) are
+  `src/data/sky_dojo_maze_floors.h` (`tools/make_sky_dungeon_floors.py ...
+  --floors 0x35:5k:5`, one call a maze), played under Red's maze of the same
+  type (`sDojoMazeOfRedMaze` in `src/sky_story.c`: Normal and Flying ->
+  Normal/Fly, Fire and Dark -> Dark/Fire, Water and Rock -> Rock/Water,
+  Electric and Steel -> Elec/Steel, Ice and Ground -> Ice/Ground, Fighting
+  and Psychic -> Fight/Psych, Poison and Bug -> Poison/Bug; Grass, Dragon,
+  Ghost). So: EoS's species (Normal/Fly: Doduo and Staravia) at levels 1,
+  10, 20, 25, 35, EoS's layouts and traps, and the floor items Oran Berries,
+  Poké and Escape Orbs (Red's mazes had no items). Red's maze tileset and
+  music stay (EoS's are not converted). The Final Maze and the Explorer Maze
+  are not there.
+- Out of a maze `GETOUT_T00E01A` and EVENT_DIVIDE bring the team back, and
+  group 2 plays m00p0901: with Marowak in front of the team, "Oh! You've
+  completed it! ..." when cleared (`STARTMODE_DUNGEON_WON`, EoS's
+  GROUND_START_MODE 8), "Ack! You couldn't get through... But one must try
+  and try again..." when fainted or escaped with an Escape Orb (EoS's 9-11);
+  then the hall's free roam where they stand (entry 4). Not ported: the
+  first time every maze is cleared (EoS bits 14-24: "You've cleared all the
+  training mazes!" and the Joy Seed; the GBA's scenario bit flag has no 11
+  bits left) and the Final Maze's lines.
 - T01P04A (the Final Maze's room, the hall's left doorway in EoS's
   post-game) is not converted.
 
@@ -284,7 +312,8 @@ it was in EoS instead of jumping to a map entry.
 - `make DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_ENTER_EVENT`: the crossroads'
   "Waterfall Cave" the first time (EVENT_M05_03 into the dungeon).
 - `make DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_DEBUG_EVENT`: straight into B1F.
-- `make DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT`: Marowak Dojo's first visit at (6, 2).
+- `make DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT`: Marowak Dojo's first visit at (6, 2);
+  the mazes are through the doorway up and right.
 - `make DEBUG_BOOT_EVENT=SKY_BOARDS_DEBUG_EVENT`: the guild's two boards, then
   the crossroads' list with its marks, over and over.
 
@@ -298,7 +327,9 @@ cleared result); `ch5` plays the card, the morning, Continue and the briefing
 to (6, 2); `ch5cave` plays EVENT_M05_03, the dungeon, EVENT_M05_06_09 with the
 save, the night and chapter 6's morning at (7, 0) (SkyChapter6.md), checking each scene's map in
 EoS's order, the world map's marks, the flood and the bathers (their OBJs in
-OAM); `dojo` plays the Dojo's first visit to the hall's free roam; `boards`
+OAM); `dojo` plays the Dojo's first visit to the hall's free roam, enters the
+Normal Maze (B1F: EoS's species and items), faints there (the leader's HP
+poked to 1) and checks Marowak's m00p0901 lines; `boards`
 takes a job from each board (look at it with the snaps below).
 
 Debugging: `SKY_REG_EVENTS=1` prints the drivers' steps as they happen;

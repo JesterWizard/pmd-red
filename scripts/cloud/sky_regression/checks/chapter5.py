@@ -98,6 +98,50 @@ def dojo_first_visit(t):
     return f"free roam on {t.run.data['dojo_free']}"
 
 
+@check("dojo", "Marowak Dojo's first visit is marked seen in its own flag (SKY_DOJO_FLAG_SEEN, bit 15), "
+               "not in bit 12 (SKY_DEMO_FLAG_DONE: Continue would replay a chapter's start)")
+def dojo_seen_flag(t):
+    f = yield from t.wait_event("dojo_free")
+    seen, done = (t.game.array_bit(f, "EVENT_T01P01", i) for i in (15, 12))
+    expect(seen == 1, "bit 15 (the first visit seen) is not set")
+    expect(done == 0, "bit 12 (the demo done) is set: Continue goes back to a chapter's start")
+    return "bit 15 set, bit 12 clear"
+
+
+@check("dojo", "The Normal Maze's B1F is EoS's Normal/Fly Maze (mappa_s.bin 0x35): its species at level 1, "
+               "only Oran Berries, Poké and Escape Orbs on the floor")
+def dojo_maze_floor(t):
+    import re
+    from game import load_defines
+    f = yield from t.wait_event("dojo_maze")
+    loc = t.run.data["dojo_maze"]
+    expect(loc == (75, 1), f"dungeon/floor {loc}, expected the Normal Maze's (75) B1F")
+    mons = load_defines("include/constants/monster.h", "MONSTER_")
+    mons.update(load_defines("include/constants/sky_gen4.h", "MONSTER_"))
+    body = re.search(r"sNormalFlyMazeSpawns1\[\] = \{(.*?)\};",
+                     (ROOT / "src/data/sky_dojo_maze_floors.h").read_text(), re.S).group(1)
+    spawns = {mons[m] for m, _lv, w in re.findall(r"\{ (MONSTER_\w+), (\d+), (\d+) \}", body) if w != "0"}
+    wild = t.game.pokemon(f)
+    for m in wild:
+        if m["species"] not in spawns or m["level"] != 1:
+            fail(f"species {m['species']} L{m['level']}: not in EoS's B1F list {sorted(spawns)} at L1")
+    items = load_defines("include/constants/item.h", "ITEM_")
+    allowed = {items["ITEM_ORAN_BERRY"], items["ITEM_POKE"], items["ITEM_ESCAPE_ORB"]}
+    have = t.game.floor_items(f)
+    expect(have and set(have) <= allowed, f"floor items {have}")
+    expect(wild, "no wild Pokémon")
+    return f"{len(wild)} wild Pokémon from EoS's list, items {sorted(have)}"
+
+
+@check("dojo", "Fainted in a maze: back in the hall, Marowak's \"You couldn't get through...\" (EoS m00p0901)")
+def dojo_maze_lost(t):
+    yield from t.wait_event("dojo_back")
+    lines = t.run.data["dojo_back"]
+    expect(any("You couldn~27t get through" in s for s in lines), f"Marowak's lines {lines[:3]}")
+    expect(any("We~27ll all try harder" in s for s in lines), "the last line is missing")
+    return f"{len(lines)} lines"
+
+
 def _oam(f):
     """[(tile, palette)] of the shown OBJs (OBJ-window and hidden entries left out)."""
     import struct

@@ -5,6 +5,7 @@ sky build's dungeon overrides (src/sky_story.c).
     tools/make_sky_dungeon_floors.py EOS.nds 3 sDrenchedBluff > src/data/sky_drenched_bluff_floors.h
     tools/make_sky_dungeon_floors.py EOS.nds 4 sMtBristle > src/data/sky_mt_bristle_floors.h
     tools/make_sky_dungeon_floors.py EOS.nds 5 sMtBristlePeak --boss-codes 16 > src/data/sky_mt_bristle_peak_floors.h
+    tools/make_sky_dungeon_floors.py EOS.nds 180 sNormalFlyMaze --floors 0x35:0:5 >> src/data/sky_dojo_maze_floors.h
 
 For each floor of EoS dungeon N (the dungeon list in arm9 gives its floors in
 mappa_s.bin) it writes:
@@ -195,6 +196,9 @@ def main() -> int:
                     help="for a fixed floor: the Red room code of each EoS entity, e.g. 16 or 18,19")
     ap.add_argument("--room-rows", type=int, default=0,
                     help="for a fixed floor: keep only its first N rows (Red's map: room at y 5, 32 rows)")
+    ap.add_argument("--floors", default="",
+                    help="LIST:FIRST:COUNT: these mappa_s.bin floors instead of arm9's list's "
+                         "(a dojo maze, e.g. 0x35:0:5 for dungeon 180, Normal/Fly Maze)")
     args = ap.parse_args()
     dungeon, name = args.dungeon, args.name
     boss_codes = [int(c) for c in args.boss_codes.split(",") if c]
@@ -206,11 +210,18 @@ def main() -> int:
     def text(block, i):
         return strings[blocks[block].begin + i]
 
-    dlist = HardcodedDungeons.get_dungeon_list(rom.arm9, cfg)[dungeon]
     mappa = FileType.MAPPA_BIN.deserialize(rom.getFileByName("BALANCE/mappa_s.bin"))
-    floors = mappa.floor_lists[dlist.mappa_index][dlist.start_after:dlist.start_after + dlist.number_floors]
     dname = text("Dungeon Names (Main)", dungeon)
-    up = HardcodedDungeons.get_dungeon_restrictions(rom.arm9, cfg)[dungeon].direction.value == 1
+    if args.floors:
+        # the dojo's mazes (180-189) are not in arm9's dungeon list: overlay 11's
+        # training code reads mappa_s.bin floor list 0x35 from 5 x the maze
+        lst, first, count = (int(v, 0) for v in args.floors.split(":"))
+        floors = mappa.floor_lists[lst][first:first + count]
+        up = False
+    else:
+        dlist = HardcodedDungeons.get_dungeon_list(rom.arm9, cfg)[dungeon]
+        floors = mappa.floor_lists[dlist.mappa_index][dlist.start_after:dlist.start_after + dlist.number_floors]
+        up = HardcodedDungeons.get_dungeon_restrictions(rom.arm9, cfg)[dungeon].direction.value == 1
 
     def label(n):
         return f"{n}F" if up else f"B{n}F"

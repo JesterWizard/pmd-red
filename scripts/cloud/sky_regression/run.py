@@ -86,8 +86,9 @@ ROMS = {
     "jobreward": dict(vars=["DEBUG_BOOT_EVENT=SKY_JOB_REWARD_DEBUG_EVENT"], driver=drivers.story, frames=5000,
                       what="back from a job run with two jobs done (an outlaw, a rescue): the rewards at the guild's B1F, "
                            "then the day's end"),
-    "dojo": dict(vars=["DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT"], driver=drivers.dojo, frames=8000,
-                 what="Marowak Dojo's first visit at (6, 2): m00p0501, then the hall's free roam"),
+    "dojo": dict(vars=["DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT"], driver=drivers.dojo, frames=16000,
+                 what="Marowak Dojo's first visit at (6, 2): m00p0501, the hall's free roam, the Normal Maze's B1F "
+                      "(EoS's floor) and a faint: m00p0901"),
     "ch5": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH5_START"], driver=drivers.ch5, frames=30000,
                 what="chapter 5 from its card: the morning, Continue, EVENT_M05_01_02 (the vision, the world map) "
                      "to free roam at (6, 2)"),
@@ -233,7 +234,7 @@ ROMS = {
     "ch3": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.ch3, frames=48000,
                 what="chapter 3 from its card: the morning, Continue, Treasure Town, the free roam's story "
                      "triggers (the shop, the visions), Bidoof, into Mt. Bristle"),
-    "ch4": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH4_START"], driver=drivers.ch4, frames=36000,
+    "ch4": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH4_START"], driver=drivers.ch4, frames=37000,
                 what="chapter 4 from its card: the morning, Continue, EVENT_M04_01 to the sentry post, "
                      "the sentry-duty mini-game, Chatot's results, the next morning (5, 5)"),
     "perfect": dict(vars=["DEBUG_BOOT_EVENT=SKY_SENTRY_DUTY_EVENT"], driver=drivers.sentry_perfect, frames=16000,

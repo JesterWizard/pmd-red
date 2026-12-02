@@ -1925,6 +1925,17 @@ static bool8 sub_80A9750(struct GroundLive *livesPtr, u16 a1)
     }
     else {
         r2 = gUnknown_8117F64[livesPtr->unk160];
+#ifdef SKY_STORY
+        /* 32 (EoS SetAnimation(64)): the hero and partner eating, group 15
+         * of EoS's starter sprites. Psyduck, Machop and Cubone keep Red's
+         * sprites (SkyChapter2.md, "Hero and partner"), whose group 15 is
+         * Red's beaten pose, seen from behind (DEC-144): they eat in their
+         * idle loop (4), facing the table as the others do. */
+        if (livesPtr->unk160 == 32
+            && (livesPtr->speciesId == MONSTER_PSYDUCK || livesPtr->speciesId == MONSTER_MACHOP
+                || livesPtr->speciesId == MONSTER_CUBONE))
+            r2 = gUnknown_8117F64[4];
+#endif
     }
 
     if (!(r2 & 0x700)) {

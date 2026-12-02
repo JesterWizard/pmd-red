@@ -222,9 +222,12 @@ MAPS = [
          links={1: ((8, 22.5, "EAST"), (4, 22.5)), 2: ((25.5, 23, "SOUTH"), (19.5, 23))},
          exits=[(0, 19, 2, 7, "crew_exit")],
          signs=[(7.5, 21.5, 5, 1, "G01P07A", "enter07")],
-         # EoS enter.sse layer 5: stepping onto the beds saves (enter04); not when the morning
-         # starts on them (entry 2)
-         link_events={1: [(24, 21, 3, 3, "G01P07A", "enter04")]}),
+         # EoS enter.sse layer 5: stepping onto the beds saves (enter04), from either entry: a
+         # morning that starts on the bed (entry 2) saves once the hero steps off and back on
+         # (an event added under a lives counts as already entered: GroundEvent_Add ->
+         # GroundLives_CancelBlank_2; a SCRIPT_TYPE_07 event fires on stepping in only), as in EoS
+         link_events={1: [(24, 21, 3, 3, "G01P07A", "enter04")]},
+         shared_events={2: 1}),
 ]
 # Treasure Town's townsfolk at (4, 1)-(4, 4) (EoS T01P01A / T01P02A UM03 sector 10)
 FOLK = {
@@ -638,7 +641,10 @@ def build(rom) -> str:
             evs = m.get("link_events", {}).get(link, [])
             if evs:
                 for x, y, w, h, lv, sc in evs:
-                    out += [ln.replace(f"script g{g}_ev_{sc}   #", f"script g{g}_ev_{sc} control=GETOUT_NORMAL type=SCRIPT_TYPE_02   #")
+                    # SCRIPT_TYPE_07: an event the hero steps into (GroundEvent flag 0x20), as EoS's;
+                    # SCRIPT_TYPE_02's 0x40 also fires on every step taken inside it (an exit's
+                    # bump), so a hero standing on it would be asked at every step
+                    out += [ln.replace(f"script g{g}_ev_{sc}   #", f"script g{g}_ev_{sc} control=GETOUT_NORMAL type=SCRIPT_TYPE_07   #")
                             for ln in talk.script(f"g{g}_ev_{sc}", lv, sc, None)] + [""]
                 out.append("```c")
                 out.append(f"/* EoS {m['level']} enter.sse: the events at entry {link} */")
@@ -687,6 +693,8 @@ def build(rom) -> str:
             st += [f"  LABEL {100 + link}", f"    SELECT_LIVES group=-1 sector={sec}"]
             if m["_linkev"].get(link):
                 st.append(f"    SELECT_EVENTS g=-1 s={sec}")
+            elif m.get("shared_events", {}).get(link):   # another entry's events (its sector)
+                st.append(f"    SELECT_EVENTS g=-1 s={linksec[m['shared_events'][link]]}")
             st.append("    JUMP_LABEL 2")
         st += ["  LABEL 2", "    SELECT_EVENTS g=-1 s=0   # the exits"]
         if m["bgm"]:

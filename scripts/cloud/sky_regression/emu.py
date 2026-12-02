@@ -84,6 +84,10 @@ class Emu:
     def read(self, addr, n):
         return self._data(f"read {addr:#x} {n}")
 
+    def write(self, addr, data):
+        """Poke bytes (a test's shortcut, e.g. a Pokémon's HP)."""
+        self._cmd(f"write {addr:#x} {bytes(data).hex()}")
+
     def fb(self):
         return np.frombuffer(self._data("fb"), np.uint8).reshape(160, 240, 3)
 

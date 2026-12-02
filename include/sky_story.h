@@ -1118,6 +1118,11 @@ void SkyBoards_NewDay(void);
  * Continue shows the demo end. (A save made at chapter 3's old demo end has
  * bit 10 at (4, 7): Continue goes on with the next morning.) */
 #define SKY_DEMO_FLAG_DONE         12
+/* Bit 15: Marowak Dojo's first visit (m00p0501) was seen: EoS's
+ * $SCENARIO_MAIN_BIT_FLAG[12], whose GBA bit 12 is SKY_DEMO_FLAG_DONE (sharing it
+ * sent every Continue after the first visit back to a chapter's start:
+ * src/ground_main.c, DEC-186). */
+#define SKY_DOJO_FLAG_SEEN         15
 /* Bit 13: Chatot's assignment for the day is due (EoS's $SCENARIO_MAIN_BIT_FLAG[10],
  * whose GBA bit 10 is SKY_CH3_FLAG_DONE): set by chapter 3's end and by each day
  * of jobs that ends without moving the story on (EoS EVENT_M03_10_13,

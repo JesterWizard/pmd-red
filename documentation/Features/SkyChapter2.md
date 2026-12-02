@@ -607,7 +607,12 @@ EoS's `SetAnimation` ids show EoS's cutscene poses (table above):
 EoS's ground set has 22 groups past the dungeon 13 (13-34) for its starters.
 Psyduck, Machop and Cubone are not EoS starters: their EoS ground set is Red's
 28 groups, frame for frame (checked: every group's masks and timing are
-Red's), so Red's sprites already have them.
+Red's), so Red's sprites already have them. Their groups past 12 are not
+the starters' poses, though: their group 15 is Red's beaten pose, seen from
+behind, where the starters eat. Red id 32 (EoS 64, eating at dinner) plays
+their idle loop (4) instead (`src/ground_lives.c`; DEC-144: a Psyduck
+partner had its back to the table). Vulpix's eating frames show its tails
+raised as it bends to the bowl: that is EoS's own group 15.
 
 Red species are converted with
 

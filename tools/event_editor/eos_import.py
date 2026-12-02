@@ -588,6 +588,9 @@ VARS = {"CARRY_GOLD": "GOLD", "BANK_GOLD": "BANK_GOLD", "SCENARIO_MAIN_BIT_FLAG"
         "CRYSTAL_COLOR_03": "SKY_CRYSTAL_COLOR_3",
         # the story's bag level (include/sky_story.h: Red's EVENT_ORNAMENT_04; src/items.c GetBagCapacity)
         "SCENARIO_BALANCE_FLAG": "SKY_SCENARIO_BALANCE_FLAG"}
+# EoS $SCENARIO_MAIN_BIT_FLAG bits that sit elsewhere on the GBA (include/sky_story.h): bit 12
+# (Marowak Dojo's first visit seen) is the GBA's SKY_DEMO_FLAG_DONE
+BIT_FLAGS = {12: "SKY_DOJO_FLAG_SEEN"}
 # EoS variables with nothing to do on the GBA: setting them does nothing
 VARS_DROPPED = {"PERFORMANCE_PROGRESS_LIST": "unlocks EoS menus", "COMPULSORY_SAVE_POINT": "EoS's bed save point",
                 # chapter 3
@@ -1292,8 +1295,12 @@ class Translator:
         if c[0] == "bin" and c[1] == "==" and c[2][0] == "var" and ival(c[3]) is not None:
             return [f"JUMPIF_EQUAL {self.var(c[2][1])} {ival(c[3])} {label}"]
         if c[0] == "index" and c[1][0] == "var" and ival(c[2]) is not None:
-            return [f"JUMPIF_ARRAY {self.var(c[1][1])} {ival(c[2])} {label}"]
+            return [f"JUMPIF_ARRAY {self.var(c[1][1])} {self.bit(c[1][1], ival(c[2]))} {label}"]
         return None
+
+    def bit(self, v, i):
+        """The GBA index of element i of EoS array v (BIT_FLAGS)."""
+        return BIT_FLAGS.get(i, i) if v.lstrip("$") == "SCENARIO_MAIN_BIT_FLAG" else i
 
     def var(self, v):
         n = v.lstrip("$")
@@ -1591,7 +1598,7 @@ class Translator:
                 self.translated += 1
                 return
             if lhs[0] == "index" and lhs[1][0] == "var" and ival(lhs[2]) is not None and op == "CALC_SET":
-                rows.append(f"SET_ARRAYVAL {self.var(lhs[1][1])} {ival(lhs[2])} {val}   # EoS {s.src}")
+                rows.append(f"SET_ARRAYVAL {self.var(lhs[1][1])} {self.bit(lhs[1][1], ival(lhs[2]))} {val}   # EoS {s.src}")
                 self.translated += 1
                 return
         self.todo_row(s, rows, "script variable")
