@@ -179,6 +179,21 @@ static const u8 sSkyBagCapacityByLevel[] = {16, 24, 32, 40, 40, 40, 48, 48};
 static s32 GetSkyBagCapacity(void)
 {
     s32 level = GetScriptVarValue(NULL, SKY_SCENARIO_BALANCE_FLAG);
+    u32 main, sub;
+    s32 floorLevel = 0;
+
+    /* A debug scene jump skips the scenes that set the flag: the main
+     * scenario past each of them gives the level at least (m03a1314 at (4,7),
+     * m08a0301 at (9,1), m10a1213 at (11,5)). */
+    GetScriptVarScenario(SCENARIO_MAIN, &main, &sub);
+    if (main >= 12)
+        floorLevel = 3;
+    else if (main >= 10)
+        floorLevel = 2;
+    else if (main >= 5)
+        floorLevel = 1;
+    if (level < floorLevel)
+        level = floorLevel;
 
     if (level < 0)
         level = 0;
