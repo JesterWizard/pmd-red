@@ -37,6 +37,9 @@ CH2 = "src/data/ground/sky/sky_ch2_events.h"
 CH3 = "src/data/ground/sky/sky_ch3_events.h"
 CH4 = "src/data/ground/sky/sky_ch4_events.h"
 CH5 = "src/data/ground/sky/sky_ch5_events.h"
+CH6 = "src/data/ground/sky/sky_ch6_events.h"
+CH6B = "src/data/ground/sky/sky_ch6b_events.h"
+CH7 = "src/data/ground/sky/sky_ch7_events.h"
 CH8 = "src/data/ground/sky/sky_ch8_events.h"
 CH9 = "src/data/ground/sky/sky_ch9_events.h"
 CH10 = "src/data/ground/sky/sky_ch10_events.h"
@@ -50,6 +53,9 @@ SCENES = {
     "d02p02": "events/sky/scenes/sky_d02p02_scenes.scene",   # gs181, chapter 3
     "d03p01": "events/sky/scenes/sky_d03p01_scenes.scene",   # gs182, chapter 4
     "d04p01": "events/sky/scenes/sky_d04p01_scenes.scene",   # gs184, chapter 5
+    "d04p02": "events/sky/scenes/sky_d04p02_scenes.scene",   # gs185, chapter 6
+    "d05p01": "events/sky/scenes/sky_d05p01_scenes.scene",   # gs186, chapter 6b
+    "d05p02": "events/sky/scenes/sky_d05p02_scenes.scene",   # gs187, chapter 7
     "d06p01": "events/sky/scenes/sky_d06p01_scenes.scene",   # gs188, chapter 8
     "d06p02": "events/sky/scenes/sky_d06p02_scenes.scene",   # gs189, chapter 9
     "d06p03": "events/sky/scenes/sky_d06p03_scenes.scene",   # gs190, chapter 10
@@ -58,7 +64,8 @@ SCENES = {
     "d08p01": "events/sky/scenes/sky_d08p01_scenes.scene",   # gs193, chapter 12
 }
 STATION_FILE = {"gs178": "d01p01", "gs179": "d01p02", "gs180": "d02p01", "gs181": "d02p02",
-                "gs182": "d03p01", "gs184": "d04p01", "gs188": "d06p01", "gs189": "d06p02", "gs190": "d06p03",
+                "gs182": "d03p01", "gs184": "d04p01", "gs185": "d04p02",
+                "gs186": "d05p01", "gs187": "d05p02", "gs188": "d06p01", "gs189": "d06p02", "gs190": "d06p03",
                 "gs191": "d07p01", "gs192": "d07p02", "gs193": "d08p01"}
 # chapter 1's scene names (its scene file lists them in a header table)
 CH1_NAMES = {
@@ -103,10 +110,32 @@ NAMES = {
     "m11a0703": "time's flow", "m11a0704": "the hero's doubts", "m11a0705": "Groudon, remembered",
     "m11a0706": "Uxie, remembered", "m11a0707": "the dream: Grovyle", "m11d0512": "Dusknoir, remembered", "m10a1211": "the Time Gear's glow", "m10a1212": "time restored", "m10d0952": "Groudon's heart, remembered",
 }
+NAMES.update({
+    "m06a0201": "Chimecho at the boards", "m06a0401": "Loudred's sentry duty",
+    "m07a0501": "back empty-handed", "m07a1101": "the crew room",
+    "m08a0102": "the crew room at night", "m08a0203": "Grovyle at the Time Gear",
+    "m08a0301": "the day to get ready", "m08a0502": "the way on the map", "m08a0602": "the world map",
+    "m08a0801": "fainted at the coast", "m08a0901": "which way?", "m08a1001": "Craggy Coast cleared",
+    "m08a1002": "the world map", "m08a1003": "Mt. Horn's camp", "m08a0701": "Side Path cleared",
+    "m08b1201": "fainted on Mt. Horn", "m08a1101": "Rock Path cleared", "m08b1301": "which way?",
+})
 # scenes that start at another scenario than the one carried to them
-# ((list, group): scenario): the faint path's first night back (m02a0601-0603)
+# ((list, group) or (list, EoS script) or (list, EoS script, its nth time in
+# the list): scenario): the faint path's first night back (m02a0601-0603);
+# the scenes of lists that branch on the scenario (each branch's scenario)
 SCENARIO_AT = {("SKY_DRENCHED_BLUFF_FAINTED", 21): (3, 4), ("SKY_DRENCHED_BLUFF_FAINTED", 22): (3, 4),
-               ("SKY_DRENCHED_BLUFF_FAINTED", 23): (3, 4)}
+               ("SKY_DRENCHED_BLUFF_FAINTED", 23): (3, 4),
+               # chapter 6's mornings: any other day, EVENT_M06_01 (7, 0), _03 and _04 (7, 2), _05 (7, 5)
+               ("SKY_CH6_ADDRESS", "c00a0101", 1): (7, 1), ("SKY_CH6_ADDRESS", "m06a0101"): (7, 0),
+               ("SKY_CH6_ADDRESS", "c00a0101", 2): (7, 2), ("SKY_CH6_ADDRESS", "m06a0301"): (7, 2),
+               ("SKY_CH6_ADDRESS", "c00a0101", 3): (7, 2), ("SKY_CH6_ADDRESS", "m06a0401"): (7, 2),
+               ("SKY_CH6_ADDRESS", "m06a0402"): (7, 4), ("SKY_CH6_ADDRESS", "m06a0403"): (7, 4),
+               ("SKY_CH6_ADDRESS", "m06a0501"): (7, 5),
+               # chapter 6b's mornings: EVENT_M07_13 at (8, 3)
+               ("SKY_CH6B_ADDRESS", "m07a1301"): (8, 3), ("SKY_CH6B_ADDRESS", "m07a1302"): (8, 3),
+               # chapter 7's dungeons: each branch's scenario
+               ("SKY_CH7_GETOUT", "m08a0701"): (9, 2), ("SKY_CH7_GETOUT", "m08b1201"): (9, 4),
+               ("SKY_CH7_GETOUT", "m08a1101"): (9, 5)}
 
 # (chapter, title, source file, script array, entry scenario or None (carried
 # from the list before), default scene file, first scene through EVENT_DIVIDE)
@@ -135,6 +164,22 @@ LISTS = [
     (5, "Waterfall Cave cleared", CH5, "SKY_WATERFALL_CAVE_CLEARED", (6, 5), "d04p01", False),
     (5, "The night", CH5, "SKY_CH5_NIGHT", (6, 6), "d04p01", False),
     (5, "Fainted in Waterfall Cave", CH5, "SKY_WATERFALL_CAVE_FAINTED", (6, 5), "d04p01", False),
+    (6, "The card", CH6, "SKY_CH6_MORNING", (7, 0), "d04p02", False),
+    (6, "The address", CH6, "SKY_CH6_ADDRESS", (7, 0), "d04p02", False),
+    (6, "The way up to B1F", CH6, "SKY_CH6_B1F", (7, 1), "d04p02", False),
+    (6, "Dinner with Team Skull", CH6B, "SKY_CH6B_EVENING", (8, 0), "d05p01", False),
+    (6, "The address: Perfect Apples", CH6B, "SKY_CH6B_ADDRESS", (8, 0), "d05p01", False),
+    (6, "To Apple Woods", CH6B, "SKY_APPLE_WOODS_ENTER", (8, 1), "d05p01", False),
+    (6, "Apple Woods cleared", CH6B, "SKY_APPLE_WOODS_CLEARED", (8, 2), "d05p01", False),
+    (6, "Back without the apples", CH6B, "SKY_CH6B_RETURN", (8, 3), "d05p01", False),
+    (6, "Fainted in Apple Woods", CH6B, "SKY_APPLE_WOODS_FAINTED", (8, 2), "d05p01", False),
+    (7, "The expedition's members", CH7, "SKY_CH7_EVENING", (9, 0), "d05p02", False),
+    (7, "The address", CH7, "SKY_CH7_ADDRESS", (9, 0), "d05p02", False),
+    (7, "The briefing", CH7, "SKY_CH7_DEPART", (9, 1), "d05p02", False),
+    (7, "Setting out", CH7, "SKY_CH7_SET_OUT", (9, 1), "d05p02", False),
+    (7, "The coast camp: which way?", CH7, "SKY_COAST_CHOICE", (9, 2), "d05p02", False),
+    (7, "After the dungeons", CH7, "SKY_CH7_GETOUT", (9, 2), "d05p02", False),
+    (7, "Mt. Horn's camp: which way?", CH7, "SKY_HORN_CHOICE", (9, 4), "d05p02", False),
     (8, "The base camp", CH8, "SKY_CH8_ARRIVAL", (10, 0), "d06p01", True),
     (8, "Foggy Forest cleared", CH8, "SKY_FOGGY_FOREST_CLEARED", (10, 2), "d06p01", False),
     (8, "After the save", CH8, "SKY_CH8_AFTER_SAVE", (10, 2), "d06p01", False),
@@ -179,6 +224,9 @@ DUNGEONS = [
     (3, "Mt. Bristle (dungeon)", "SKY_MT_BRISTLE_DEBUG_EVENT", "SKY_MT_BRISTLE_CLEARED"),
     (3, "Mt. Bristle's peak: Drowzee", "SKY_MT_BRISTLE_PEAK_DEBUG_EVENT", "SKY_MT_BRISTLE_PEAK_CLEARED"),
     (5, "Waterfall Cave (dungeon)", "SKY_WATERFALL_CAVE_DEBUG_EVENT", "SKY_WATERFALL_CAVE_CLEARED"),
+    (6, "Apple Woods (dungeon)", "SKY_APPLE_WOODS_DEBUG_EVENT", "SKY_APPLE_WOODS_CLEARED"),
+    (7, "Craggy Coast's camp", "SKY_COAST_CAMP_DEBUG_EVENT", "SKY_COAST_CHOICE"),
+    (7, "Mt. Horn's camp", "SKY_HORN_CAMP_DEBUG_EVENT", "SKY_HORN_CHOICE"),
     (8, "Foggy Forest (dungeon)", "SKY_FOGGY_FOREST_DEBUG_EVENT", "SKY_FOGGY_FOREST_CLEARED"),
     (9, "Upper Steam Cave's rest stop", "SKY_REST_STOP_DEBUG_EVENT", "SKY_STEAM_CAVE_PEAK"),
 ]
@@ -236,6 +284,15 @@ def scene_info(key: str, group: int) -> tuple[str | None, str | None, list[tuple
     return name, note, calcs
 
 
+# set-up rows that belong to the scene after them (where the free roam after it
+# starts, the dungeons it opens)
+PRELUDE = re.compile(r"UPDATE_VARINT\(CALC_SET, GROUND_ENTER(?:_LINK)?,|SET_RESCUE_CONQUERED\(|CMD_UNK_AF\(")
+ENTRY_LABEL = 250   # the label a scene's script jumps to in its list (no list uses it)
+# the lists whose scenes after a jump back are played by jumping into the whole
+# list (their scenarios checked in SCENARIO_AT); the others skip those scenes
+JUMP_IN = {"SKY_CH6_ADDRESS", "SKY_CH6B_ADDRESS", "SKY_CH7_GETOUT"}
+
+
 def labels_ok(tail: list[str]) -> bool:
     """every label the tail jumps to is in the tail"""
     defined = {int(m) for l in tail for m in re.findall(r"LABEL\((\d+)\)", l) if "JUMP_LABEL" not in l}
@@ -265,6 +322,7 @@ def main() -> int:
             scenario = entry
         body = script_body(path, name)
         first = True
+        seen: dict[str | None, int] = {}
         for k, line in enumerate(body):
             m = CALC.search(line)
             if m and not SUB.search(line):
@@ -288,12 +346,22 @@ def main() -> int:
                 if re.match(r"[cm]\d\d[ad]\d{4}", cm.group(1)):
                     eos = eos or cm.group(1)
                 desc = cm.group(2)
+            desc = re.sub(r"^/\s*\([^)]*\)\s*:?\s*", "", desc)   # "m06a0401 (7, 4) / (7, 5): ..."
             desc = re.sub(r"\s*\(gs18[01]\)", "", desc).strip(' :"')
             if eos in NAMES and (not desc or desc == title):
                 desc = NAMES[eos]
             desc = desc or title
-            at = SCENARIO_AT.get((name, group), scenario)
-            tail = body[k:]
+            seen[eos] = seen.get(eos, 0) + 1
+            at = SCENARIO_AT.get((name, eos, seen[eos]),
+                                 SCENARIO_AT.get((name, eos), SCENARIO_AT.get((name, group), scenario)))
+            start = k   # the set-up rows right before the scene go with it
+            while start > 0 and PRELUDE.search(body[start - 1]):
+                start -= 1
+            tail = body[start:]
+            if not labels_ok(tail) and name in JUMP_IN:
+                # a jump back before this scene (a list that branches on the
+                # scenario, its branches meeting again): jump into the whole list
+                tail = [f"    JUMP_LABEL({ENTRY_LABEL}),"] + body[:start] + [f"  LABEL({ENTRY_LABEL}),"] + tail
             if not labels_ok(tail):
                 print(f"skipped {name} line {k}: a jump back before this scene", file=sys.stderr)
             elif first and divide:

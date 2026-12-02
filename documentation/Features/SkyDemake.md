@@ -2279,8 +2279,10 @@ e.profdump("build/idle.prof")
 In free roam, **Start** opens the debug menu (runtime option `debug_menu`, on
 by default in `configs/runtime.c`). Its first entry, **Scenes**, lists every
 Explorers of Sky scene the demo plays, in story order, by EoS script name
-and what happens (`3 m03a1308 the flow of time`), with entries for the
-dungeons (Drenched Bluff, Mt. Bristle, the peak's Drowzee fight).
+and what happens (`3 m03a1308 the flow of time`), chapters 1-12 (6b and
+10b under 6 and 10), with entries for the dungeons and camps (Drenched Bluff,
+Mt. Bristle, the peak's Drowzee fight, Waterfall Cave, Apple Woods, Craggy
+Coast's and Mt. Horn's camps, Foggy Forest, Upper Steam Cave's rest stop).
 
 - **A** plays the scene; the story then goes on from there as it would (the
   next scenes, free roam, the next dungeon). **R** shows its details: the
@@ -2294,14 +2296,23 @@ dungeons (Drenched Bluff, Mt. Bristle, the peak's Drowzee fight).
   and runs the rest of its event list from that scene. The scenario is the
   list's entry scenario carried through the scenario changes of the scenes
   before it; a chapter's first scene goes through `EVENT_DIVIDE` (the
-  chapter card). New scenes added to an event list appear by themselves.
+  chapter card). The set-up rows right before a scene (where the free roam
+  after it starts, `SET_RESCUE_CONQUERED`, the dungeons it opens) go with it.
+  A list that branches on the scenario (chapter 6's and 6b's mornings,
+  chapter 7's dungeons: `JUMP_IN` in the script) has a script for each of its
+  scenes that jumps into the whole list at that scene (label 250), with the
+  branch's scenario from `SCENARIO_AT`; elsewhere a scene after a jump back is
+  left out. New scenes added to an event list appear by themselves; a new
+  event list (a chapter) is a `LISTS` row, its station's scene file a
+  `SCENES` / `STATION_FILE` entry.
 - `src/sky_debug_scene.c` queues the choice; the ground loop starts it once
   the menu has closed, as the spare event `SKY_DEBUG_SCENE_EVENT`
   (`EVENT_M01E03A_L008`), whose script `GetFunctionScript` takes from the
   list. The team, items and story flags stay as they are (only the scenario
   is set), so a scene that checks other flags plays the branch they select.
 - Check: `debug_scene_jumps` (test ROM `scenes`): from chapter 3's crew room
-  to m02a0111, then to m03a1308, the story going on from each.
+  to m02a0111, m06a0501, m08a1101 (chapters 6 and 7), then m03a1308, the
+  story going on from each.
 
 ### Debug boot hooks
 

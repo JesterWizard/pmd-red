@@ -454,7 +454,7 @@ def ch3_scream_pictures(t):
 
 
 @check("scenes", "The debug menu's Scenes (Start, Scenes): picking an EoS scene plays it, and the story goes on "
-                 "from there (m02a0111 from chapter 3, then m03a1308)")
+                 "from there (m02a0111 from chapter 3, m06a0501 and m08a1101 (chapters 6 and 7), then m03a1308)")
 def debug_scene_jumps(t):
     from drivers import SCENE_JUMPS
     done = []
