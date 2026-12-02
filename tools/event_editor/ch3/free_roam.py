@@ -386,6 +386,13 @@ def ends_flow(stmts):
 # EoS's service menus Red has no system for: the talk before them plays, then a notice
 NOT_IN_DEMO = {"MENU_SWAP_SHOP": "Croagunk's Swap Shop", "MENU_DAY_CARE": "Chansey Day Care",
                "MENU_APPRAISAL": "Xatu Appraisal"}
+# ... except these, which end with the menu's own greeting instead (EoS text_e.str): Red has no
+# Exclusive Items to swap, so Croagunk greets and the talk ends
+MENU_GREETING = {"MENU_SWAP_SHOP": [
+    "# eos: message_Menu(MENU_SWAP_SHOP) / MENU_SWAP_SHOP2: Red has no Exclusive Items to swap: the shop's greeting only",
+    "PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL",
+    'MSG_NPC who=TALK_A text=" Meh-heh-heh. Welcome to the\\nCroagunk Swap Shop."   # EoS MENU_SWAP_SHOP\'s greeting (text_e 945)',
+    "TEXTBOX_CLEAR"]}
 
 # the free roam's talk: one script binds the names it speaks with in slots 7-9 (no two
 # talk scripts run at once)
@@ -469,14 +476,18 @@ class Talk:
                 break         # CORO_END_TALK: the script ends with JUMP_SCRIPT END_TALK
             if s.kind == "ctrl" and s.name in ("end", "hold", "return"):
                 break
-            notice = next((v for k, v in NOT_IN_DEMO.items() if f"message_Menu({k})" in s.src), None)
+            notice = next((k for k in NOT_IN_DEMO if f"message_Menu({k})" in s.src), None)
             if notice:
                 break          # a service Red has no system for: its talk, then a notice
             keep.append(s)
         rows = []
         tr.block(keep, me, rows)
-        if notice:
-            rows += ["TEXTBOX_CLEAR", f'MSG_INSTANT text="{{CENTER_ALIGN}}{notice} is not in this demo."']
+        if notice in MENU_GREETING:
+            # the speaker is the talking NPC itself (its EoS name: bound to TALK_A below)
+            rows += ["TEXTBOX_CLEAR"] + [r.replace("who=TALK_A", f"who={me.npc}") if me is not None else r
+                                         for r in MENU_GREETING[notice]]
+        elif notice:
+            rows += ["TEXTBOX_CLEAR", f'MSG_INSTANT text="{{CENTER_ALIGN}}{NOT_IN_DEMO[notice]} is not in this demo."']
         lines = []
         names = {}
         for r in rows:
