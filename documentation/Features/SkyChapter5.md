@@ -157,7 +157,8 @@ and _06_09.
      crest 55 px down EoS's screen (39 on the GBA), rushes in from the right
      at 2.3 px a frame with a wall of foam in front and streaks every 64 px;
      the pictures are cut from EoS's frames (`tools/make_sky_flood_fx.py`,
-     `graphics/custom/sky_flood/flood.png`).
+     `graphics/custom/sky_flood/flood.png`). It goes in front of the actors
+     (`AddSpriteOnTop`): EoS's foam covers the fleeing team (melonDS).
    - **The Hot Spring's bathers** (m05a0603, m05a0606): EoS's own water
      effects 625-629 (`EFFECT_STUCK_IN_YELLOW_WATER*`, the rings;
      `tools/make_sky_eos_effects.py`, `SKY_EFFECT_STUCK_IN_YELLOW_WATER*`) at

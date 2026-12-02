@@ -73,7 +73,8 @@ Translator notes (`eos_import.py`, chapter 4 mode):
   in melonDS).
 - `EFFECT_CONFETTI` (the perfect result in m04a0201 and c00a1701, at five
   performers over the crew) is `SKY_CONFETTI x y`: a burst of paper bits
-  thrown up and fluttering down (src/sky_confetti.c).
+  thrown up and fluttering down (src/sky_confetti.c), in front of the actors
+  (`AddSpriteOnTop`, as EoS's effects).
 - `MENU_GIVE_ITEM2` gives the item like `MENU_GIVE_ITEM`. EoS's Nectar (the
   good result's reward) is Red's Wonder Gummi (both raise IQ): the text says
   Wonder Gummi.
