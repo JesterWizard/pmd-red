@@ -68,7 +68,7 @@ ROMS = {
                   what="Drenched Bluff (chapter 2) from B1F to B6F's stairs, the cleared scenes, chapter 3's "
                        "morning, Continue"),
     "bristle": dict(vars=["DEBUG_BOOT_EVENT=SKY_MT_BRISTLE_DEBUG_EVENT", f"DEBUG_BOOT_SEED={BRISTLE_SEED}",
-                          f"DEBUG_BOOT_LEVEL={BRISTLE_LEVEL}"], driver=drivers.bristle, frames=50000,
+                          f"DEBUG_BOOT_LEVEL={BRISTLE_LEVEL}"], driver=drivers.bristle, frames=54000,
                     what="Mt. Bristle (chapter 3) 1F to 9F's stairs, then the peak: Drowzee's cutscene and fight; "
                          "EVENT_M03_10_13 to the next morning (4, 7), Continue"),
     "peak": dict(vars=["DEBUG_BOOT_EVENT=SKY_MT_BRISTLE_PEAK_DEBUG_EVENT", f"DEBUG_BOOT_SEED={BRISTLE_SEED}"],

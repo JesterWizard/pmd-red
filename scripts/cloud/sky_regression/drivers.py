@@ -357,6 +357,7 @@ def _walk_run(d, prefix, limit=BLUFF_FLOOR_LIMIT):
             if not game.in_dungeon(d.f):
                 break
             floor, floor_start = game.dungeon_location(d.f)[1], d.n
+            d._saw_stairs = False
             d.post(f"{prefix}floor_{floor}", game.dungeon_location(d.f))
             continue
         if d.n - floor_start > limit:
@@ -364,7 +365,10 @@ def _walk_run(d, prefix, limit=BLUFF_FLOOR_LIMIT):
             break
         m = game.dungeon_map(f)
         p = tuple(game.leader_pos(f))
-        boss = not any("S" in row for row in m)
+        # the leader on the stairs hides them ('L'): a floor once seen with
+        # stairs is no boss floor
+        d._saw_stairs = getattr(d, "_saw_stairs", False) or any("S" in row for row in m)
+        boss = not d._saw_stairs
         path = _path(m, p, "m" if boss else "S")
         if boss and f"{prefix}fight" not in d.run.events:
             d.post(f"{prefix}fight")
