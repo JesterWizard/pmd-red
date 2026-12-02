@@ -77,6 +77,12 @@ its chapter 20, after the demo's end: the debug menu's Scenes plays it).
 - **Actors**: Groudon, Uxie, and Fogbound Lake's four Volbeat and four
   Illumise (a kind each, as `SKY_LIVES_MAGNEMITE2`: Red keeps one ground actor
   a kind): `SKY_LIVES_GROUDON` .. `SKY_LIVES_ILLUMISE4` (213-222).
+  Groudon is `gAxGroudonsky` (Red's sprite with EoS's ground groups 13-18,
+  `convert ... dex383 groudonsky --colours-from groudon --keep-red
+  --ground-groups all --max-tiles 0 --ground-max-tiles 64`): the illusion's
+  flicker (group 15, BEATEN, m10a1206 / m10a1208), its roar (14), its blast
+  (16) and m11a0705's looping flicker (18). Red's 13 groups made those fall
+  back to its attack (DEC-164, DEC-174).
 - **Objects**: `tools/add_sky_ornament.py` (new: every table an EoS object
   needs, in one step): the lake's lights (v10p01c1-3, one palette: Red has two
   extra object palettes on screen, and three made the geysers' scene stop on a
