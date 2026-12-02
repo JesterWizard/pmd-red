@@ -161,7 +161,12 @@ and _06_09.
      the feet, a patch of the spring's colour over each body below its
      waterline (by depth; `src/sky_actor_effect.c`), and no shadow: EoS's
      `ResetOutputAttribute(256)` is Red's actor flag 0x1000000
-     (`CLEAR_OBJ_FLAGS`).
+     (`CLEAR_OBJ_FLAGS`). The patch and the rings go in front of the actors
+     with `AddSpriteOnTop` (`src/sprite.c`: the ground loop draws its effects
+     after `sub_8005180` flattened the sprite buckets, where `AddSprite`'s
+     bucket 0 put them behind every actor, so the bodies showed through), the
+     patch first and the rings over it, at the actors' OBJ priority 2 so the
+     text box covers them.
    - Kecleon in m03d0312: the SSA places `NPC_TEST001` for the
      `NPC_KAKUREON1` the script names (`ENT_STAND_INS`).
 
@@ -172,7 +177,10 @@ and _06_09.
    level-1 panel: `--crop-chunks 0 0 21 14`), `MAP_SKY_THAT_SHAPE`
    (S02P01A), and the guild's and Treasure Town's maps under gs184 map ids
    (`MAP_SKY_*_CH5`). Objects: `SKY_OBJ_SPLASH` (86, d04p11a1), `SKY_OBJ_LEAF`
-   (87, v05p02a1), `SKY_OBJ_GEYSER` (88, v05p03a1, 252 tiles). Scene SEs
+   (87, v05p02a1), `SKY_OBJ_GEYSER` (88, v05p03a1, 160 tiles; its pieces with
+   image -1 draw an earlier piece's VRAM block, which `convert_eos_wan_to_ax.py`
+   reads from the raw meta-frames, `wan_raw_frames`: skytemple's reader hands
+   them the previous piece's image, which cut gaps into the spout). Scene SEs
    555-563 (`SE_SKY_FLASH_LIGHT` .. `SE_SKY_WATERFALL_DASH`,
    `tools/eos_music/sky_red_se_map.py`).
 
@@ -272,7 +280,8 @@ cleared result); `ch5` plays the card, the morning, Continue and the briefing
 to (6, 2); `ch5cave` plays EVENT_M05_03, the dungeon, EVENT_M05_06_09 with the
 save, the night and chapter 6's morning at (7, 0) (SkyChapter6.md), checking each scene's map in
 EoS's order, the world map's marks, the flood and the bathers (their OBJs in
-OAM); `dojo` plays the Dojo's first visit to the hall's free roam; `boards`
+OAM; `ch5_bathers_in_front`: the patches before the actors in OAM, at
+priority 2); `dojo` plays the Dojo's first visit to the hall's free roam; `boards`
 takes a job from each board (look at it with the snaps below).
 
 Debugging: `SKY_REG_EVENTS=1` prints the drivers' steps as they happen;

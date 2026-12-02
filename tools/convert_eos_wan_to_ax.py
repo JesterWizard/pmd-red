@@ -1244,6 +1244,7 @@ def object_wan_model(raw: bytes, palette_rows: bool = False):
     from skytemple_files.graphics.wan_wat.model import Wan
     wan = Wan(raw)
     m = wan.model
+    raw_frames = wan_raw_frames(raw, len(wan.frames))
     model = Model()
     counts = [0] * 16
     frag_sprite = {}
@@ -1270,18 +1271,45 @@ def object_wan_model(raw: bytes, palette_rows: bool = False):
         pieces = []
         loaded = {}
         cursor = 0
-        for frag in wan.frames[fid].fragments:
+        frags = wan.frames[fid].fragments
+        # EoS: a piece with image -1 draws the tiles already in its VRAM block
+        # (128-byte blocks, 4 tiles), loaded by another piece of the frame;
+        # skytemple's reader gives it the previous piece's image instead, so
+        # those pieces come from the raw meta-frame (wan_raw_frames)
+        rawf = raw_frames[fid] if fid < len(raw_frames) and len(raw_frames[fid]) == len(frags) else None
+        block_map = {}
+        for i, frag in enumerate(frags):
+            if rawf is not None and rawf[i][0] < 0:
+                continue
             if frag.pal_idx != 0 and not palette_rows:
                 print(f"warning: frame {fid} uses palette row {frag.pal_idx} (--palette-rows keeps its colours)",
                       file=sys.stderr)
             sid = sprite_for(frag)
             w, h = frag.resolution.x // 8, frag.resolution.y // 8
             if sid in loaded:
-                spr, tile = -1, loaded[sid]
+                tile = loaded[sid]
             else:
-                spr, tile = sid, cursor
+                tile = cursor
                 loaded[sid] = cursor
                 cursor += w * h
+            if rawf is not None:
+                block_map.setdefault(rawf[i][1], tile)
+        placed = set()
+        for i, frag in enumerate(frags):
+            w, h = frag.resolution.x // 8, frag.resolution.y // 8
+            if rawf is not None and rawf[i][0] < 0:
+                blk = rawf[i][1]
+                if blk in block_map:
+                    tile = block_map[blk]
+                else:
+                    base = max((k for k in block_map if k <= blk), default=None)
+                    tile = 0 if base is None else block_map[base] + (blk - base) * 4
+                spr = -1
+            else:
+                sid = sprite_for(frag)
+                tile = loaded[sid]
+                spr = -1 if sid in placed else sid
+                placed.add(sid)
             pieces.append(Piece(spr, frag.offset_x, frag.offset_y, w, h,
                                 bool(frag.flip.flip_h), bool(frag.flip.flip_v), tile))
         pose_of_frame[fid] = len(model.poses)
@@ -1307,6 +1335,33 @@ def object_wan_model(raw: bytes, palette_rows: bool = False):
     pal = [bytes(c) for c in m.palette.palette]
     model.palette = [tuple(c[:3]) for c in pal[:16]] + [(0, 0, 0)] * max(0, 16 - len(pal))
     return model, groups, counts
+
+
+def wan_raw_frames(raw: bytes, count: int) -> list:
+    """Each meta-frame's pieces as (image index, VRAM block) from the raw WAN
+    (SIR0 header -> anim info -> meta-frame table; a piece is 10 bytes:
+    image s16, unknown u16, OAM attributes 0-2, attribute 1's bit 11 ends the
+    frame, attribute 2's low 10 bits the block in 128-byte units)."""
+    u32 = lambda o: struct.unpack_from("<I", raw, o)[0]
+    u16 = lambda o: struct.unpack_from("<H", raw, o)[0]
+    try:
+        anim = u32(u32(4))
+        table = u32(anim)
+        frames = []
+        for o in range(table, table + 4 * count, 4):
+            p = u32(o)
+            pieces = []
+            while p + 10 <= len(raw):
+                img = struct.unpack_from("<h", raw, p)[0]
+                a1, a2 = u16(p + 6), u16(p + 8)
+                pieces.append((img, a2 & 0x3FF))
+                p += 10
+                if a1 & 0x800:
+                    break
+            frames.append(pieces)
+        return frames
+    except struct.error:
+        return []
 
 
 def merge_palettes(pals_counts):

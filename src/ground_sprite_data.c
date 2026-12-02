@@ -183,11 +183,11 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 2, 0x12C, "crumblingrockp" },
     /* Chapter 5 (documentation/Features/SkyChapter5.md): the splash at the
      * waterfall (GROUND/d04p11a1.wan, 64 tiles), the vision's leaf
-     * (v05p02a1.wan) and the Hot Spring's geyser (v05p03a1.wan, 252 tiles),
+     * (v05p02a1.wan) and the Hot Spring's geyser (v05p03a1.wan, 160 tiles),
      * each on its own EoS palette. */
     { 4, 0x12E, "splashp" },
     { 1, 0x12F, "leafp" },
-    { 16, 0x130, "geyserp" },
+    { 10, 0x130, "geyserp" },
     /* Chapter 6b (documentation/Features/SkyChapter6b.md): the Perfect Apple
      * tree's crown (GROUND/d05p31a1.wan, 224 tiles), on its own EoS palette. */
     { 14, 0x131, "appletreep" },
