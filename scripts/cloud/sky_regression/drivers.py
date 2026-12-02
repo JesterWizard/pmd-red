@@ -620,8 +620,8 @@ def ch6b_cleared(run):
 def cafe(run):
     """The free roam's new places (DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT, the
     crossroads at (8, 4)): down the stairs at (16, 28) into Spinda's Café, talk
-    to Spinda (A facing up at the counter), back up; then the crossroads' list
-    (east exit): the Hot Spring. Posts "cross_free", "cafe_free", "cafe_talk",
+    to Spinda (A facing up at his counter: the Juice Bar, B out), back up; then the crossroads' list
+    (east exit): the Hot Spring. Posts "cross_free", "cafe_free", "cafe_spinda" (his first box), "cafe_talk",
     "cafe_back", "spring_free" (each with the map)."""
     d = D(run)
     game = run.game
@@ -635,12 +635,23 @@ def cafe(run):
     yield from ch3_through(d, 18, None)                  # east to the boulder's door (16, 28)
     yield from ch3_settle(d)
     d.post("cafe_free", (game.map_name(d.f), game.hero_tile(d.f)))
-    yield from ch3_goto(d, None, 20)
-    yield from ch3_goto(d, 31, None)
+    yield from ch3_goto(d, None, 23.5)                   # below Spinda's counter
+    yield from ch3_goto(d, 32, None)
     yield from d.hold("UP", 30)
     yield from d.press("UP+A", 4, 60)
+    said = ""
+    for _ in range(30):
+        said = game.textbox_text(d.f)
+        if said.strip():
+            break
+        yield from d.idle(10)
+    d.post("cafe_spinda", said)
+    for _ in range(10):                                  # B out of the Juice Bar (its menu, "goodbye")
+        yield from d.press("B", 4, 40)
     yield from ch3_story(d, lambda f: game.ground_free(f), free_frames=30, limit=3000)
     d.post("cafe_talk", game.map_name(d.f))
+    yield from ch3_goto(d, 29, None)                     # round the partner (beside the hero)
+    yield from ch3_goto(d, None, 24.5)
     yield from ch3_goto(d, 43, None)
     yield from ch3_through(d, None, 46)
     yield from ch3_settle(d)

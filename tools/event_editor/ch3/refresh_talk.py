@@ -114,7 +114,7 @@ def assembly_counters(lines):
     the GBA's talk reaches the next tile only): each B1F sector that has her there gets
     an invisible object on the counter with her talk script (DEC-166). Returns how
     many sectors changed."""
-    g, (cx, cy), (dy, w, h) = 2, ("65", "29.5"), (2, 3, 3)
+    g, (cx, cy), (dy, w, h) = 2, ("65", "29.5"), (1.5, 3, 2)
     n = 0
     s, e = block(lines, f"sectors g{g}")
     todo = []
@@ -152,6 +152,58 @@ def assembly_counters(lines):
     return n
 
 
+def cafe_counters(lines):
+    """Spinda, Wynaut and Wobbuffet stand behind the café's counters (EoS talks across
+    them): invisible objects on the counters take the talk, and the station selects
+    sector 1's objects too. Returns how many places changed."""
+    g, n = 17, 0
+    objs = ["objects g17_s1_objs",
+            "    object kind=15 w=5 h=2 x=32 y=21 script2=g17_talk_enter06   # Spinda's counter: the Juice Bar",
+            "    object kind=15 w=3 h=2 x=54 y=21 script2=g17_talk_enter04   # Wynaut's counter: the Recycle Shop",
+            "    object kind=15 w=3 h=2 x=57 y=21 script2=g17_talk_enter05   # Wobbuffet's counter",
+            "end"]
+    hit = block(lines, objs[0])
+    if hit is None:
+        at = block(lines, f"sectors g{g}")[0]
+        lines[at:at] = objs + [""]
+        n += 1
+    elif lines[hit[0]:hit[1] + 1] != objs:
+        lines[hit[0]:hit[1] + 1] = objs
+        n += 1
+    s, e = block(lines, f"sectors g{g}")
+    for i in range(s, e):
+        if lines[i] == f"    sector actors=g{g}_s1_lives":
+            lines[i] += f" objects=g{g}_s1_objs"
+            n += 1
+    s, e = block(lines, f"script g{g}_s0_station ")
+    for i in range(s, e):
+        if lines[i].startswith("    SELECT_LIVES group=-1 sector=1 "):
+            lines[i] = lines[i].replace("SELECT_LIVES", "SELECT_ENTITIES", 1)
+            n += 1
+    return n
+
+
+def cafe_spring_talk(lines, talk):
+    """Spinda's Café's and the Hot Spring's talk scripts (g17, g18: ch6b/cafe_spring.py
+    made them when SCN stopped at (9, 1), so from (12, 0) on Spinda and his staff
+    said nothing: DEC-171), with Red's Juice Bar and Recycle Shop for EoS's."""
+    sys.path.insert(0, str(HERE.parent / "ch6b"))
+    import cafe_spring as C  # noqa: E402
+    n = 0
+    heads = [(i, m) for i, ln in enumerate(lines)
+             for m in [re.match(r"script (g1[78]_talk_(\w+))   # EoS (P0\dP0\dA) (\w+)(?: \((\w+)\))?$", ln)] if m]
+    for _i, m in heads:
+        sname, level, src, npc = m.group(1), m.group(3), m.group(4), m.group(5)
+        new = C.talk_script(talk, sname, level, src, npc).split("\n")
+        start = next(i for i, ln in enumerate(lines) if ln.startswith(f"script {sname} "))
+        end = next(i for i in range(start, len(lines)) if lines[i] == "end")
+        new[0] = lines[start]
+        if lines[start:end + 1] != new:
+            lines[start:end + 1] = new
+            n += 1
+    return n
+
+
 def main() -> int:
     rom = E.Rom(sys.argv[1])
     talk = F.Talk(rom)
@@ -175,6 +227,8 @@ def main() -> int:
             changed += 1
     changed += late_npcs(lines)
     changed += assembly_counters(lines)
+    changed += cafe_spring_talk(lines, talk)
+    changed += cafe_counters(lines)
     SCENE.write_text("\n".join(lines))
     if talk.todo:
         print("TODO in talk scripts:\n  " + "\n  ".join(talk.todo), file=sys.stderr)

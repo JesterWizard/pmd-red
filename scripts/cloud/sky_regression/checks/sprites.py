@@ -8,7 +8,7 @@ from harness import check, fail
 
 # every sky ROM the suite plays (run.py's ROMS)
 STORY_ROMS = ("divide", "after", "pit", "perf", "bluff", "bristle", "peak", "ch2", "ch3",
-              "ch4", "waterfall", "ch5", "ch5cave", "ch6", "ch6sentry", "applewoods", "ch6b", "ch6b_cleared", "cafe", "ch7", "ch7coast", "ch7horn", "ch7paths", "ch7rock", "ch8", "ch8forest", "ch8path", "ch9", "ch9rest", "ch9peak", "ch10", "ch10night", "ch10town", "ch10dusk", "boards", "jobreward", "crossave", "sentry", "scenes", "sky", "opening", "skip", "town7", "town13")
+              "ch4", "waterfall", "ch5", "ch5cave", "ch6", "ch6sentry", "applewoods", "ch6b", "ch6b_cleared", "cafe", "ch7", "ch7coast", "ch7horn", "ch7paths", "ch7rock", "ch8", "ch8forest", "ch8path", "ch9", "ch9rest", "ch9peak", "ch10", "ch10night", "ch10town", "ch10dusk", "boards", "jobreward", "crossave", "sentry", "scenes", "sky", "opening", "skip", "town7", "town13", "cafe12")
 
 
 def _missed_name(t, f):

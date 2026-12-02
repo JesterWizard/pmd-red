@@ -42,7 +42,21 @@ def town_assembly(t):
     f = yield from t.wait_event("town_assembly_list")
     where, text, at = t.run.data.get("town_chimecho") or (None, "", None)
     text = text.replace("\n", " ")
-    expect((where or "").startswith("MAP_SKY_GUILD_B1F"), f"Chimecho's talk on {where} at {at}")
-    expect("Assembly!" in text, f"Chimecho said {text!r} (hero at {at})")
+    expect((where or "").startswith("MAP_SKY_GUILD_B1F"), f"Chimecho's talk on {where} (team at {at})")
+    expect("Assembly!" in text, f"Chimecho said {text!r} (team at {at})")
     t.snap(f, "members")
     return f"{where}: {text[-60:]!r}"
+
+
+@check("cafe12", "(12, 3) (chapter 10, as after a debug skip): the crossroads' stairs go down to Spinda's "
+                 "Café (open from EoS's (7, 3); DEC-171), Spinda opens the Juice Bar, and back up")
+def cafe_ch10(t):
+    f = yield from t.wait_event("cafe_spinda")
+    t.snap(f, "spinda")
+    f = yield from t.wait_event("cafe_back")
+    down, back = (t.run.data.get("cafe_free") or (None,))[0], t.run.data.get("cafe_back")
+    expect(down == "MAP_SKY_SPINDA_CAFE", f"the stairs went to {down}")
+    expect(back == "MAP_SKY_CROSSROADS", f"the café's way out went to {back}")
+    said = (t.run.data.get("cafe_spinda") or "").replace("\n", " ")
+    expect("Juice Bar" in said, f"Spinda said {said!r}, not the Juice Bar's welcome")
+    return f"down: {down}, back: {back}; Spinda: {said[-40:]!r}"

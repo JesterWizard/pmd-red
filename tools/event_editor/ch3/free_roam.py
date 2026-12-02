@@ -488,6 +488,10 @@ class Talk:
             if r.startswith("EXECUTE_FUNCTION"):
                 lines.append("    HALT   # the event takes over")
                 break
+        # message_SetFaceOnly's speaker comes as NPC_<name>+SKY_SPEAKER_FACE_ONLY: the bare
+        # name, as every other who= here (Spinda's "Hopes and dreams..." is his own face)
+        lines = [re.sub(r"\bwho=NPC_([A-Z]\w*)\+SKY_SPEAKER_FACE_ONLY", r"who=\1+SKY_SPEAKER_FACE_ONLY", ln)
+                 for ln in lines]
         # names: the speaker itself is TALK_A, the hero and the partner keep theirs, others B, C
         out = []
         own = me.npc if me is not None else None
@@ -508,6 +512,8 @@ class Talk:
                 bind.append(f"    UPDATE_NAME kind=ACTOR_TYPE who={n} id={'0x21' if n == 'PLAYER' else '0x22'}")
         for ln in lines:
             ln = re.sub(r"\bwho=([A-Z]\w*)", lambda m: f"who={slot.get(m.group(1), m.group(1))}", ln)
+            # an expression is C as it stands (the bare name alone gets NPC_ added)
+            ln = re.sub(r"\bwho=(TALK_[ABC])\+", r"who=NPC_\1+", ln)
             ln = re.sub(r"@([A-Z]\w*)@", lambda m: "@" + slot.get(m.group(1), m.group(1)) + "@", ln)
             out.append(ln)
         return bind + out + ["    JUMP_SCRIPT END_TALK"]
