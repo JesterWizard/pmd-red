@@ -22,8 +22,8 @@
 const u32 gDefaultMenuTextColors[3] = { COLOR_WHITE_2, COLOR_RED, COLOR_RED };
 
 #ifdef SKY_STORY
-/* A menu showing only sSkyScrollShown of its entries, from sSkyScrollTop, and
- * scrolling with the cursor (SkyMenuSetScroll: the crossroads' destinations
+/* A menu showing only sSkyScrollShown of its entries, from sSkyScrollTop, in
+ * pages turned with Left/Right (SkyMenuSetScroll: the crossroads' destinations
  * above the one-row box). menuIndex stays the entry's own index. */
 static EWRAM_INIT MenuStruct *sSkyScrollMenu = NULL;
 static EWRAM_INIT s32 sSkyScrollShown = 0;
@@ -79,50 +79,97 @@ static s32 SkyMenuTop(const MenuInputStruct *menuInput)
     return 0;
 }
 
-/* TRUE if the shown entries moved to keep the cursor's entry among them */
+/* The paged menu's page starts at the cursor's page: TRUE if it changed */
 static bool8 SkyMenuScrollToCursor(MenuStruct *menu)
 {
     s32 top = sSkyScrollTop;
 
     if (menu != sSkyScrollMenu)
         return FALSE;
-    if (menu->input.menuIndex < sSkyScrollTop)
-        sSkyScrollTop = menu->input.menuIndex;
-    else if (menu->input.menuIndex >= sSkyScrollTop + sSkyScrollShown)
-        sSkyScrollTop = menu->input.menuIndex - sSkyScrollShown + 1;
+    sSkyScrollTop = (menu->input.menuIndex / sSkyScrollShown) * sSkyScrollShown;
     return sSkyScrollTop != top;
 }
 
-/* A scrolling menu shows the dialogue's "more" arrow (OBJ tiles 0x3F0-0x3F1,
- * 16x8) under its last row while entries are hidden below, and the same arrow
- * flipped over its first row while entries are hidden above. */
+/* Entries on the page starting at top */
+static s32 SkyMenuPageLen(const MenuStruct *menu, s32 top)
+{
+    s32 len = menu->input.currPageEntries - top;
+
+    return len < sSkyScrollShown ? len : sSkyScrollShown;
+}
+
+/* Up/Down: the cursor wraps on its page. Left/Right: the previous/next page
+ * (wrapping), on the same row or the new page's last. TRUE if handled. */
+static bool8 SkyPagedMenuKey(MenuStruct *menu, s32 key)
+{
+    s32 prev = menu->input.menuIndex;
+    s32 pages, page, row, len;
+
+    if (menu != sSkyScrollMenu)
+        return FALSE;
+    pages = (menu->input.currPageEntries + sSkyScrollShown - 1) / sSkyScrollShown;
+    page = sSkyScrollTop / sSkyScrollShown;
+    row = prev - sSkyScrollTop;
+    len = SkyMenuPageLen(menu, sSkyScrollTop);
+
+    switch (key) {
+        case INPUT_DPAD_DOWN:
+            row = (row + 1 < len) ? row + 1 : 0;
+            break;
+        case INPUT_DPAD_UP:
+            row = (row > 0) ? row - 1 : len - 1;
+            break;
+        case INPUT_DPAD_LEFT:
+        case INPUT_DPAD_RIGHT:
+            if (pages < 2)
+                return TRUE;
+            page = (key == INPUT_DPAD_RIGHT) ? (page + 1) % pages : (page + pages - 1) % pages;
+            len = SkyMenuPageLen(menu, page * sSkyScrollShown);
+            if (row >= len)
+                row = len - 1;
+            break;
+        default:
+            return FALSE;
+    }
+    menu->input.menuIndex = page * sSkyScrollShown + row;
+    menu->input.unk24 = 0;
+    if (menu->input.menuIndex != prev)
+        PlayMenuSoundEffect(MENU_SFX_NAVIGATE);
+    if (SkyMenuScrollToCursor(menu))
+        menu->unk4D = TRUE;
+    return TRUE;
+}
+
+/* A paged menu shows Red's page arrows (OBJ tiles 0x3F2 / 0x3F3) on its
+ * frame's top right while it has other pages: left unless on the first page,
+ * right unless on the last. */
 static void SkyShowScrollArrows(MenuInputStruct *menuInput)
 {
     struct SpriteOAM sp = {0};
     Window *window;
-    s32 x;
+    s32 x, y;
 
     if (sSkyScrollMenu == NULL || &sSkyScrollMenu->input != menuInput)
         return;
     window = &gWindows[menuInput->windowId];
-    x = window->x * 8 + window->width * 4 - 8;
+    x = window->x * 8 + window->width * 8 - 14;
+    y = window->y * 8 - 4;
 
     SpriteSetObjMode(&sp, 0);
-    SpriteSetShape(&sp, 1);
+    SpriteSetShape(&sp, 0);
     SpriteSetSize(&sp, 0);
-    SpriteSetTileNum(&sp, 0x3F0);
     SpriteSetPriority(&sp, 0);
     SpriteSetPalNum(&sp, 15);
     if (sSkyScrollTop > 0) {
-        SpriteSetVFlip(&sp, 1);
-        SpriteSetX(&sp, x);
-        SpriteSetY(&sp, window->y * 8 - 6);
+        SpriteSetTileNum(&sp, 0x3F2);
+        SpriteSetX(&sp, x - 10);
+        SpriteSetY(&sp, y);
         AddSprite(&sp, 0xFF, NULL, NULL);
     }
     if (sSkyScrollTop + sSkyScrollShown < menuInput->currPageEntries) {
-        SpriteSetVFlip(&sp, 0);
+        SpriteSetTileNum(&sp, 0x3F3);
         SpriteSetX(&sp, x);
-        SpriteSetY(&sp, window->y * 8 + GetMenuEntryYCoord(menuInput, sSkyScrollShown) - 2);
+        SpriteSetY(&sp, y);
         AddSprite(&sp, 0xFF, NULL, NULL);
     }
 }
@@ -535,23 +582,31 @@ bool8 sub_8012FD8(MenuStruct *menu)
     if (menu->unk4C) {
         switch (GetKeyPress(&menu->input)) {
             case INPUT_DPAD_DOWN:
+#ifdef SKY_STORY
+                if (SkyPagedMenuKey(menu, INPUT_DPAD_DOWN))
+                    break;
+#endif
                 MoveMenuCursorDown(&menu->input);
                 if (prevMenuIndex != menu->input.menuIndex)
                     PlayMenuSoundEffect(MENU_SFX_NAVIGATE);
-#ifdef SKY_STORY
-                if (SkyMenuScrollToCursor(menu))
-                    menu->unk4D = TRUE;
-#endif
                 break;
             case INPUT_DPAD_UP:
+#ifdef SKY_STORY
+                if (SkyPagedMenuKey(menu, INPUT_DPAD_UP))
+                    break;
+#endif
                 MoveMenuCursorUp(&menu->input);
                 if (prevMenuIndex != menu->input.menuIndex)
                     PlayMenuSoundEffect(MENU_SFX_NAVIGATE);
-#ifdef SKY_STORY
-                if (SkyMenuScrollToCursor(menu))
-                    menu->unk4D = TRUE;
-#endif
                 break;
+#ifdef SKY_STORY
+            case INPUT_DPAD_LEFT:
+                SkyPagedMenuKey(menu, INPUT_DPAD_LEFT);
+                break;
+            case INPUT_DPAD_RIGHT:
+                SkyPagedMenuKey(menu, INPUT_DPAD_RIGHT);
+                break;
+#endif
             case INPUT_A_BUTTON:
                 index = GetCurrMenuIndex(&menu->input);
                 item = &menu->menuItems[index];

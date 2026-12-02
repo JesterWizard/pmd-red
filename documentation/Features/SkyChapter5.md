@@ -262,10 +262,13 @@ last, then Cancel); the story's next dungeon is marked `*` in its `CHOICE`
 (Red's menus' default item), so the cursor starts on it. The question is
 `{SKY_ONE_ROW_BOX}` (a box one text row high at the bottom of the screen,
 [`src/string_format.c`](../../src/string_format.c)), which leaves the menu
-above it 12 tile rows (8 places) instead of 9. A longer list shows 8 places
-at a time and scrolls with the cursor (`SkyMenuSetScroll`,
-[`src/menu_input.c`](../../src/menu_input.c)); it opens scrolled to its
-cursor (the story dungeon, near the end). There is no scroll arrow yet.
+above it 12 tile rows (8 places) instead of 9. A longer list is in pages
+of 8 (`SkyMenuSetScroll`, [`src/menu_input.c`](../../src/menu_input.c)):
+Left / Right turn the page (wrapping; the cursor keeps its row, or takes the
+page's last), Up / Down wrap on the page, and Red's page arrows on the
+frame's top right show the other pages (left unless on the first, right
+unless on the last). It opens on its cursor's page (the story dungeon's,
+near the end); the window is cleared before a page is drawn.
 
 ## Where the team stands after a scene
 
