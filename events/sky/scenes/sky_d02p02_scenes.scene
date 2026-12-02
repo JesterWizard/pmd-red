@@ -565,20 +565,18 @@ script g1_talk_enter05   # EoS G01P04A enter05 (NPC_GUREGGURU)
     DEBUGINFO line=565
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CROAGUNK
     WAIT 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 0
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 0
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 0
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 0
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 2
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 2
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 2
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 2
-    JUMP_SCRIPT END_TALK
+    # EoS's thresholds (enter05: scn >= [...]): the first scenario of each of its lines
+    JUMPIF_SCENE_LT SCENARIO_MAIN 4 7 0
+    JUMPIF_SCENE_LT SCENARIO_MAIN 5 5 1
+    JUMPIF_SCENE_LT SCENARIO_MAIN 7 2 2
+    JUMPIF_SCENE_LT SCENARIO_MAIN 7 6 3
+    JUMPIF_SCENE_LT SCENARIO_MAIN 8 1 4
+    JUMPIF_SCENE_LT SCENARIO_MAIN 8 3 5
+    JUMPIF_SCENE_LT SCENARIO_MAIN 9 1 6
+    JUMPIF_SCENE_LT SCENARIO_MAIN 12 1 7
+    JUMPIF_SCENE_LT SCENARIO_MAIN 14 1 8
+    JUMPIF_SCENE_LT SCENARIO_MAIN 15 4 9
+    JUMP_LABEL 10
   LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" The name's Croagunk."
@@ -592,7 +590,7 @@ script g1_talk_enter05   # EoS G01P04A enter05 (NPC_GUREGGURU)
     MSG_NPC who=TALK_A text=" Of course, what you did is only\nwhat's expected of any exploration team.\nMeh-heh-heh."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 2   # scenario (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 2   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6), (7, 0), (7, 1)
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
     MSG_NPC who=TALK_A text=" Meh-heh-heh... You two...{WAIT_PRESS}\nTrain hard every day. Meh-heh-heh."
@@ -606,6 +604,88 @@ script g1_talk_enter05   # EoS G01P04A enter05 (NPC_GUREGGURU)
     MSG_NPC who=TALK_A text=" Meh-heh-heh-heh-heh..."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
+  LABEL 3   # scenario (7, 2), (7, 3), (7, 4), (7, 5)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Meh-heh-heh. That aroma\nwafting down from upstairs..."
+    MSG_NPC who=TALK_A text=" I don't mind it at all. Nope, it's\nquite all right with me. Meh-heh-heh."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 4   # scenario (7, 6), (8, 0)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Meh-heh-heh. I guess I get to\nenjoy this fine, ripe aroma for a while yet."
+    MSG_NPC who=TALK_A text=" It's another thing that makes me\nhappy. Meh-heh-heh."
+    MSG_NPC who=TALK_A text=" Oh, by the way..."
+    TEXTBOX_CLEAR
+    # eos: Croagunk turns to his Swap Cauldron and back (ROTATE_TO speed=4 turn=SPINRIGHT1 direction=NORTH)
+    MSG_NPC who=TALK_A text=" I'm almost done repairing my\nSwap Cauldron here..."
+    TEXTBOX_CLEAR
+    # eos: Croagunk turns to his Swap Cauldron and back (ROTATE_TO_LIVES speed=4 turn=SPINLEFT1 kind=LIVES_KIND_PLAYER)
+    MSG_NPC who=TALK_A text=" When I'm done fixing it, I'll\nbe sure to let you know."
+    MSG_NPC who=TALK_A text=" You'll finally learn what I'm up\nto here. Meh-heh-heh."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 5   # scenario (8, 1), (8, 2)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" I'm almost done repairing my\nSwap Cauldron here... Almost, but not yet."
+    MSG_NPC who=TALK_A text=" I'll tell you when I'm done. It's\nsomething you should look forward to.\nMeh-heh-heh."
+    MSG_NPC who=TALK_A text=" You'll finally learn what I'm up\nto here. Meh-heh-heh."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 6   # scenario (8, 3), (8, 4), (8, 5), (8, 6), (8, 7), (8, 8), (8, 9), (9, 0)
+    # eos: message_Menu(MENU_SWAP_SHOP) / MENU_SWAP_SHOP2 (the Swap Shop, the Swap Cauldron):
+    # Red has no Exclusive Items to swap: the shop's greeting only
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Meh-heh-heh. Welcome to the\nCroagunk Swap Shop."   # EoS message_Menu(MENU_SWAP_SHOP)'s greeting (text_e 945): Red has no Swap Shop
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 7   # scenario (9, 1), (12, 0)
+    # eos: $SCENARIO_TALK_BIT_FLAG[29] = 1; (EoS's talked-to flags: the free roam's NPCs keep none: nothing on the GBA)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" We're closing up the guild while\nwe're on the expedition. I have to leave my\nSwap Cauldron behind. Meh-heh-heh."
+    MSG_NPC who=TALK_A text=" I can't do this while on the\nexpedition, so if you have anything to swap,\ndo it now. Meh-heh-heh."
+    TEXTBOX_CLEAR
+    # eos: message_Menu(MENU_SWAP_SHOP) / MENU_SWAP_SHOP2 (the Swap Shop, the Swap Cauldron):
+    # Red has no Exclusive Items to swap: the shop's greeting only
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Meh-heh-heh. Welcome to the\nCroagunk Swap Shop."   # EoS message_Menu(MENU_SWAP_SHOP)'s greeting (text_e 945): Red has no Swap Shop
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 8   # scenario (12, 1), (12, 2), (12, 3), (12, 4), (12, 5), (12, 6), (12, 7), (12, 8), (12, 9), (13, 0), (13, 1), (13, 2), (13, 3), (13, 4), (13, 5), (13, 6), (13, 7), (13, 8), (13, 9), (14, 0)
+    # eos: $SCENARIO_TALK_BIT_FLAG[30] = 1; (EoS's talked-to flags: the free roam's NPCs keep none: nothing on the GBA)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Meh-heh-heh. Now that the\nexpedition is over, I'm back in business."
+    MSG_NPC who=TALK_A text=" Back to doing swaps! My\nfavorite thing! Meh-heh-heh."
+    TEXTBOX_CLEAR
+    # eos: message_Menu(MENU_SWAP_SHOP) / MENU_SWAP_SHOP2 (the Swap Shop, the Swap Cauldron):
+    # Red has no Exclusive Items to swap: the shop's greeting only
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Meh-heh-heh. Welcome to the\nCroagunk Swap Shop."   # EoS message_Menu(MENU_SWAP_SHOP)'s greeting (text_e 945): Red has no Swap Shop
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 9   # scenario (14, 1), (14, 2), (14, 3), (14, 4), (14, 5), (14, 6), (14, 7), (14, 8), (14, 9), (15, 0), (15, 1), (15, 2), (15, 3)
+    # eos: $SCENARIO_TALK_BIT_FLAG[31] = 1; (EoS's talked-to flags: the free roam's NPCs keep none: nothing on the GBA)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Meh-heh-heh. Put my swapping\nto good use, you two..."
+    MSG_NPC who=TALK_A text=" Like for catching Grovyle.\nMeh-heh-heh."
+    TEXTBOX_CLEAR
+    # eos: message_Menu(MENU_SWAP_SHOP) / MENU_SWAP_SHOP2 (the Swap Shop, the Swap Cauldron):
+    # Red has no Exclusive Items to swap: the shop's greeting only
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Meh-heh-heh. Welcome to the\nCroagunk Swap Shop."   # EoS message_Menu(MENU_SWAP_SHOP)'s greeting (text_e 945): Red has no Swap Shop
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 10   # scenario (15, 4), (15, 5), (15, 6), (15, 7), (15, 8), (15, 9), (16, 0), (16, 1), (16, 2), (16, 3), (16, 4), (16, 5), (16, 6), (16, 7), (16, 8), (16, 9)
+    # eos: $SCENARIO_TALK_BIT_FLAG[32] = 1; (EoS's talked-to flags: the free roam's NPCs keep none: nothing on the GBA)
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Meh-heh-heh. You go on. Do your\ngood work."
+    MSG_NPC who=TALK_A text=" Do it for those like me who just\nstay home. Meh-heh-heh."
+    TEXTBOX_CLEAR
+    # eos: message_Menu(MENU_SWAP_SHOP) / MENU_SWAP_SHOP2 (the Swap Shop, the Swap Cauldron):
+    # Red has no Exclusive Items to swap: the shop's greeting only
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Meh-heh-heh. Welcome to the\nCroagunk Swap Shop."   # EoS message_Menu(MENU_SWAP_SHOP)'s greeting (text_e 945): Red has no Swap Shop
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
 end
 
 actors g1_s1_lives
@@ -615,6 +695,10 @@ end
 objects g1_s1_objs
     object kind=15 w=5 h=1 x=4.5 y=32.5 script2=g1_sign_enter24   # EoS G01P04A enter24
     object kind=15 w=5 h=1 x=76.5 y=32.5 script2=g1_sign_enter25   # EoS G01P04A enter25
+    # Croagunk stands on his cauldron's ledge, which the hero cannot step onto: EoS talks
+    # to him from below it; the GBA's talk reaches the next tile only, so an invisible
+    # object on the ledge's front takes the talk (as the shop counters)
+    object kind=15 w=2 h=1 x=28.5 y=29.5 script2=g1_talk_enter05   # NPC_GUREGGURU's ledge
 end
 
 actors g1_s2_lives
@@ -1083,20 +1167,10 @@ end
 script g2_sign_enter11   # EoS G01P03A enter11
     DEBUGINFO line=1084
     WAIT 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 0
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 1
-    JUMP_SCRIPT END_TALK
+    # EoS opens the board from (4, 4) on (its enter11 / enter12: every scenario of the
+    # demo after Bidoof's outlaw pick); before, the partner's hint
+    JUMPIF_SCENE_LT SCENARIO_MAIN 4 4 0
+    JUMP_LABEL 1
   LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3)
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -1110,7 +1184,7 @@ script g2_sign_enter11   # EoS G01P03A enter11
     MSG_NPC who=PARTNER text=" If we're ready to go do the job,\nwe have to tell Bidoof by the Outlaw\nNotice Board."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 1   # scenario (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 1   # scenario (4, 4) on
     SPECIAL_TEXT SPECIAL_TEXT_JOB_BOARD 0 0   # EoS message_Menu(MENU_JOB_BOARD)
     JUMP_SCRIPT END_TALK
 end
@@ -1118,20 +1192,10 @@ end
 script g2_sign_enter12   # EoS G01P03A enter12
     DEBUGINFO line=1119
     WAIT 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 0 0
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 1 0
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 2 0
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 3 0
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 4 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 0 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 5 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 6 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 7 1
-    JUMPIF_SCENE_EQ SCENARIO_MAIN 5 8 1
-    JUMP_SCRIPT END_TALK
+    # EoS opens the board from (4, 4) on (its enter11 / enter12: every scenario of the
+    # demo after Bidoof's outlaw pick); before, the partner's hint
+    JUMPIF_SCENE_LT SCENARIO_MAIN 4 4 0
+    JUMP_LABEL 1
   LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3)
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -1142,7 +1206,7 @@ script g2_sign_enter12   # EoS G01P03A enter12
     MSG_NPC who=PARTNER text=" We should ask Bidoof first."
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
-  LABEL 1   # scenario (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (5, 5), (5, 6), (5, 7), (5, 8)
+  LABEL 1   # scenario (4, 4) on
     SPECIAL_TEXT SPECIAL_TEXT_OUTLAW_BOARD 0 0   # EoS message_Menu(MENU_OUTLAW_BOARD)
     JUMP_SCRIPT END_TALK
 end
@@ -4284,7 +4348,7 @@ actors g12_s10_lives
     actor kind=4 facing=EAST x=4 y=22.5 script=ch3_partner
 end
 
-script g12_ev_enter04 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS G01P07A enter04
+script g12_ev_enter04 control=GETOUT_NORMAL type=SCRIPT_TYPE_07   # EoS G01P07A enter04
     DEBUGINFO line=4288
     WAIT 1
     UPDATE_VARINT CALC_SET GROUND_ENTER_LINK 2   # Continue: the crew room, at the bed
@@ -4339,6 +4403,7 @@ script g12_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the crew roo
     JUMP_LABEL 2
   LABEL 1
     SELECT_LIVES group=-1 sector=11
+    SELECT_EVENTS -1 10   # the beds (entry 1's sector): woken on the bed, step off and back on to save
     JUMP_LABEL 2
   LABEL 2
     SELECT_EVENTS -1 0   # the exits

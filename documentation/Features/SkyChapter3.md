@@ -46,6 +46,16 @@ later (4, x) to free roam on `GROUND_ENTER`'s map (the fainted morning's is
 the crew room); the demo end's save (`SKY_CH3_FLAG_DONE`) to the demo end.
 Debug boot: `make DEBUG_BOOT_EVENT=SKY_CH3_START` (scenario (4, 0), the card).
 
+The bed (EoS G01P07A enter04, `g12_ev_enter04`) is there from both of the
+crew room's entries: walking in from the corridor (entry 1) and waking on it
+(entry 2: the mornings, Continue from a bed save). Its event is
+`SCRIPT_TYPE_07` (GroundEvent flag 0x20: fires when the hero steps into it,
+as EoS's); `SCRIPT_TYPE_02` (Red's exits: 0x60) also fires on every step
+taken inside it, so a hero woken on the bed was asked at his first step.
+Woken on it, the prompt comes once he steps off and back on (an event added
+under a lives counts as entered: `GroundEvent_Add` ->
+`GroundLives_CancelBlank_2`). Check: `ch4_bed_save`.
+
 Not played: m03a1101 and m03d0813 (the peak's "It's impossible to go any
 farther.": the GBA's peak is a dungeon floor that ends at Drowzee),
 m03d0312 and m03d0412 (no coroutine on this path runs them).
@@ -75,7 +85,11 @@ take any detours..." lines).
   [`src/data/locale/felicity_bank_usa.h`](../../src/data/locale/felicity_bank_usa.h));
   Red's rules (EoS's speech still says half the money is lost).
 - **Croagunk's Swap Shop** and Electivire (not there in EoS's chapter 3):
-  Croagunk only talks (Red has no swap shop).
+  Croagunk only talks (Red has no swap shop): EoS enter05's lines for every
+  scenario up to the demo's end (its thresholds as `JUMPIF_SCENE_LT`), then
+  the shop's greeting. He stands on his cauldron's ledge, which the hero
+  cannot step onto, two tiles from the nearest spot: an invisible object on
+  the ledge's front takes the talk (as the shop counters).
 - The beach cave, the dojo (Marowak's) and Sharpedo Bluff's entrance say
   they are not in this demo; the mess hall's free roam (G01P06A) uses
   g01p06b's map.
@@ -86,6 +100,12 @@ take any detours..." lines).
   closes the board, as in EoS (Red's Pelipper menu joining the two is not
   shown). Jobs are only for the demo's dungeons (Beach Cave, Drenched Bluff,
   Mt. Bristle), rolled when a board opens. Check: `ch3_job_boards`.
+  The boards open at every scenario from (4, 4) on (EoS's enter11 / enter12),
+  not only up to chapter 4's (5, 8).
+  The boards' paper is drawn with BG palette 13, which the field menu's rank
+  badge also loads (`LoadTeamRankBadge`, `src/code_801D014.c`): the sky build
+  keeps the map's bank 13 while the menu is up and puts it back when it
+  closes (the boards showed the badge's colours after the menu).
   A job on a floor past Red's tables for that slot (Drenched Bluff B4F-B6F)
   draws only Plain Seeds, so "draw the extra rewards until they differ"
   (`src/code_803C1B4.c`) could loop for ever: the board froze and the

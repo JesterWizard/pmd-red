@@ -1887,9 +1887,10 @@ def ch4(run):
     of the crew room: EVENT_M04_01 (Loudred, the gate's flashback, the tunnel,
     the sentry post), the sentry-duty mini-game (A every 60 frames: some
     answers right, some wrong, some out of time), Chatot's results, the night,
-    the next morning (5, 5) in the crew room. Posts "ch4_first_map",
-    "ch4_morning_free", "ch4_morning_continued", "ch4_sentry_start",
-    "ch4_day5_free"; "ch3_stuck" when a stretch runs out of frames."""
+    the next morning (5, 5) in the crew room; off the bed and back on (its save
+    prompt, "Don't save"). Posts "ch4_first_map", "ch4_morning_free",
+    "ch4_morning_continued", "ch4_sentry_start", "ch4_day5_free", "ch4_bed_off",
+    "ch4_bed_on"; "ch3_stuck" when a stretch runs out of frames."""
     d = D(run)
     game = run.game
     not_free = lambda f: not game.ground_free(f)  # noqa: E731
@@ -1907,3 +1908,20 @@ def ch4(run):
                              free_frames=None, limit=40000)
     d.post("ch4_day5_free")
     yield from d.idle(60)
+    # woken on the bed (entry 2): its save (EoS G01P07A enter04) is not asked at every step
+    # on it, but on stepping off and back on (DEC-138); "Don't save"
+    asked = lambda f: "save your adventure" in (f.text or "")  # noqa: E731
+    seen = False
+    for _ in range(50):
+        yield from d.hold("LEFT", 1)
+        seen = seen or asked(d.f)
+    d.post("ch4_bed_off", (game.hero_tile(d.f), seen))
+    for _ in range(80):
+        yield from d.hold("RIGHT", 1)
+        if asked(d.f):
+            break
+    yield from d.idle(40)
+    d.post("ch4_bed_on", (game.hero_tile(d.f), asked(d.f)))
+    yield from d.press("DOWN", 4, 20)
+    yield from d.press("A", 4, 60)
+    yield from d.idle(30)
