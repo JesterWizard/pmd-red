@@ -9,7 +9,8 @@ hero dreams of Grovyle. After m11a0707 the scenario is (13, 0): our chapter 10b
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
 --chapter 10` (every M11 scene ported; m11d0512 is a flashback EoS plays in a
-later chapter: the debug menu's Scenes plays it; the townsfolk's um11 talks
+later chapter: the debug menu's Scenes plays it, in EoS's warm flashback tint
+`SKY_VISION_TINT_WARM`, once drawn black; the townsfolk's um11 talks
 are in the free roam).
 
 ## What plays (EoS)

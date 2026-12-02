@@ -6071,7 +6071,7 @@ script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=208 y=148   # EoS camera_SetMyself<performer 0>
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback)
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     AWAIT_CUE_COND 64 1   # -> GROUDON: batch 1
@@ -6116,7 +6116,7 @@ script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 3
     FADE_OUT wait=TRUE frames=30
   LABEL 4
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     RET
   LABEL 5
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)

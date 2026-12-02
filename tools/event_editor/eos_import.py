@@ -2416,53 +2416,42 @@ class Translator:
         self.screen = "white_all"
 
     def c_screen_FlushOut(self, s, a, me, rows, nxt):
-        # screen_FlushOut(wait, ?, frames, r, g, b)
+        # screen_FlushOut(wait, ?, kind, r, g, b)
         w, f = ival(a[0]), ival(a[2])
         col = ", ".join(f"0x{ival(x):02X}" for x in a[3:6])
-        if self.chapter5 and all(ival(x) == 0 for x in a[3:6]):
-            # chapter 5's visions (m05d0314, m05a0302, m05d0614, m05d0615, m05a0704): EoS tints
-            # the scene blue-violet (melonDS), as chapter 3's visions: SKY_VISION_TINT
-            if self.screen == "black":
+        if all(ival(x) == 0 for x in a[3:6]):
+            # EoS tints the map and the sprites, the text windows as they are (melonDS,
+            # against the levels' own colours). The kind picks the tint, whatever the
+            # chapter: 8, a memory or flashback (m02d0112, m03d0312, m03d0812 sector 0,
+            # m09d0212, m13d0712, m14d0812, ...), warm (R, G x3/4, B x1/2); 6, a
+            # dimensional scream's vision (m03d0812 sector 1, m05d0314 sector 1),
+            # violet, and m15b0904's vision of Crystal Lake blue (R x1/2, G x9/16).
+            if f == 8:
+                tint = "SKY_VISION_TINT_WARM"
+            elif self.chapter_n in (13, 14) and not self.name.startswith("m05"):
+                tint = "SKY_VISION_TINT_BLUE"
+            else:
+                tint = "TRUE"
+            if self.chapter5 and self.screen == "black":
                 # after the scream (c00a0701 leaves the screen white): clear the white under
                 # the black first, as chapter 3's m03d0313
                 rows.append("FADE_OUT wait=TRUE frames=0")
                 rows.append("FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)")
-            rows.append(f"SKY_VISION_TINT on=TRUE   # EoS {s.src}")
-            self.vision_tint = True
-            return
-        if self.chapter_n in (13, 14) and all(ival(x) == 0 for x in a[3:6]):
-            # chapters 11 and 12 (melonDS, against the levels' own colours): screen_FlushOut(.., 8,
-            # 0, 0, 0) warms the scene (m13d0712, m14d0122, m14d0812: the desert and the lake
-            # orange), (.., 6, ..) turns m15b0904's vision of Crystal Lake deep blue; m05d0334
-            # (chapter 5's vision again) as chapter 5's own. The text windows stay as they are.
-            tint = ("TRUE" if self.name.startswith("m05")
-                    else "SKY_VISION_TINT_WARM" if f == 8 else "SKY_VISION_TINT_BLUE")
             rows.append(f"SKY_VISION_TINT on={tint}   # EoS {s.src}")
             self.vision_tint = True
-            if self.screen.startswith("white"):
+            if self.chapter_n in (13, 14) and self.screen.startswith("white"):
                 # a sector-1 vision right after the scream (c00a0701 leaves every palette
                 # white, the text windows' too): the fade in clears them all
                 self.screen = "white_all"
             return
-        if (self.chapter4 or self.chapter6) and all(ival(x) == 0 for x in a[3:6]):
-            # chapter 4's flashback (m02d0112, m04a0103 at the gate), chapter 6's
-            # (m01d0712 in the Beach Cave pit): EoS's scene stays lit
-            # (melonDS), the flush only frames the memory
-            rows.append(f"# eos: {s.src} (the flashback: EoS's scene stays lit)")
-            self.flush_skipped = True
-            return
         rows.append(f"FLASH_TO wait={'TRUE' if w else 'FALSE'} kind=PALUTIL_KIND_05 frames={f} color=RGB_U32({col})")
 
     def c_screen_FlushIn(self, s, a, me, rows, nxt):
-        if ((getattr(self, "vision_tint", False) or self.chapter_n in (13, 14))
-                and all(ival(x) == 0 for x in a[3:6])):
-            # (chapters 11 and 12: also a FlushIn met before its FlushOut in the text, as
-            # m15b0904's sector-1 end, above the sector-1 start)
+        if all(ival(x) == 0 for x in a[3:6]):
+            # the tint's end (also a FlushIn met before its FlushOut in the text, as
+            # m15b0904's sector-1 end above the sector-1 start, m05a0606's)
             rows.append(f"SKY_VISION_TINT on=FALSE   # EoS {s.src}")
             self.vision_tint = False
-            return
-        if getattr(self, "flush_skipped", False):
-            rows.append(f"# eos: {s.src} (the flashback's end)")
             return
         w, f = ival(a[0]), ival(a[2])
         col = ", ".join(f"0x{ival(x):02X}" for x in a[3:6])

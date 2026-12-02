@@ -188,6 +188,35 @@ def ch5_flood(t):
                                "the flood's OBJs", every=4))
 
 
+@check("ch5cave", "The flood (m05d0616) is in front of the fleeing team (lower OAM indices than the actors: "
+                  "AddSpriteOnTop), as EoS's foam covers them")
+def ch5_flood_in_front(t):
+    import struct
+
+    while True:
+        f = yield
+        if f is None:
+            break
+        if f.n % 4 or t.game.map_id(f) is None or t.game.map_name(f) != "MAP_SKY_WATERFALL_CAVE_DEPTHS":
+            continue
+        d = f.read(0x07000000, 1024)
+        flood, actors = [], []
+        for i in range(128):
+            a0, _a1, a2 = struct.unpack_from("<HHH", d, i * 8)
+            if (a0 & 0xFF) == 160 or (a0 >> 8) & 3 == 2:
+                continue
+            tile, pal = a2 & 0x3FF, a2 >> 12
+            if 0x380 <= tile < 0x3F0 and pal == 14:
+                flood.append(i)
+            elif tile < 22 * 16:   # the ground sprites' VRAM slots (sub_80A62F0): the actors
+                actors.append(i)
+        if len(flood) < 4 or not actors:
+            continue
+        expect(max(flood) < min(actors), f"frame {f.n}: a flood OBJ (OAM {max(flood)}) behind an actor (OAM {min(actors)})")
+        return f"{len(flood)} flood OBJs before {len(actors)} actor OBJs at frame {f.n}"
+    fail("no frame on MAP_SKY_WATERFALL_CAVE_DEPTHS with the flood and the actors")
+
+
 @check("ch5cave", "The Hot Spring's bathers (m05a0603): EoS's water effect (EFFECT_STUCK_IN_YELLOW_WATER*) and a water "
                   "patch over each body (OBJ tile 0x3E8, palette 14); no shadows (ResetOutputAttribute(256))")
 def ch5_bathers(t):

@@ -254,7 +254,7 @@
  * (FALSE); text windows untouched. */
 #define SKY_VISION_TINT(on)             SPECIAL_PROCESS(0x7C, on)
 #define SKY_VISION_TINT_VIOLET          1   /* chapters 3 and 5 (D03P41A) */
-#define SKY_VISION_TINT_WARM            2   /* m14d0812: R, G x3/4, B x1/2 */
+#define SKY_VISION_TINT_WARM            2   /* every screen_FlushOut(.., 8, 0, 0, 0): R, G x3/4, B x1/2 */
 #define SKY_VISION_TINT_BLUE            3   /* m15b0904's vision: R x1/2, G x9/16, B */
 /* Chapter 5's flood (src/sky_flood.c, EoS SpecialActing(7)): the band's crest
  * `top` px down the screen, rushing in from the right; 0 stops it. No wait. */

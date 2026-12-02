@@ -3133,7 +3133,7 @@ script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=220 y=136   # EoS camera_SetMyself<performer 0>
     # eos: back_SetWeather(9); (the background's weather: no GBA counterpart)
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback)
     FADE_IN wait=TRUE frames=30
     FADE2_IN wait=TRUE frames=0
     WAIT 30
@@ -3160,7 +3160,7 @@ script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_NPC who=-1 text="{CENTER_ALIGN}But at that point,\n{CENTER_ALIGN}I suspected nothing..."
     TEXTBOX_CLEAR
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     FADE2_IN wait=TRUE frames=0

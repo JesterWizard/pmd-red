@@ -556,7 +556,10 @@ in the repository root the Makefile does all of this itself, at build time.)
 - **The dimensional scream (c00a0701 / c00a1701)**: `src/sky_scream.c`
   (`SKY_SCREAM 1` / `2`), its sprites drawn by `tools/make_sky_scream_fx.py`
   to match melonDS captures of EoS's effects 621 / 635 frame by frame; the
-  vision's violet is `SKY_VISION_TINT` (EoS `screen_FlushOut`). Checks:
+  vision's violet is `SKY_VISION_TINT` (EoS `screen_FlushOut(.., 6, 0, 0,
+  0)`); the vision told again (m03d0812 sector 0, group 49: `.., 8, ..`) is
+  EoS's warm flashback tint, `SKY_VISION_TINT_WARM` (melonDS: G x0.72, B x0.47
+  against D03P41A's own colours; it was a fade to black). Checks:
   `ch3_kecleon`, `ch3_vision`, `ch3_scream_pictures`.
 
 ### How it was checked
@@ -736,7 +739,7 @@ Bidoof, Bibarel and Bidoof's brother and sister (p15p01a, m03a1002 layer 10).
 | v03p07a | main screen, m03a1306 | map `MAP_SKY_TIME_GEAR_LAKE` | the Time Gear objects; palette animation |
 | v03p08a | main screen, m03a1307 | map `MAP_SKY_TIME_GEAR_VOLCANO` | the Time Gear objects; palette animation |
 | v03p09a | main screen, m03a1308 | map `MAP_SKY_TIME_FLOW` (cropped) | palette animation (with EoS's layer effect, above) |
-| v03p11a | main screen, m03a1310 / 1312 | map `MAP_SKY_GROVYLE_RUN` | Grovyle runs; `back_SetBackScrollSpeed(-12, 0)` scrolls the background; rain |
+| v03p11a | main screen, m03a1310 / 1312 | map `MAP_SKY_GROVYLE_RUN` | Grovyle runs; `back_SetBackScrollSpeed(-12, 0)` scrolls the background; rain, in front of Grovyle as EoS's (`AddSpriteOnTop`) |
 | v03p12a | main screen, m03a1314 | map `MAP_SKY_GROVYLE_CLOSEUP` | the camera cuts between the two halves (marks m0-m6 at x 21 and 60) with white flashes |
 
 v03p06b and v03p13a are not used by chapter 3. The CGs are cropped at

@@ -10074,7 +10074,7 @@ script g37_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 7
   LABEL 0
   LABEL 1
-    SKY_VISION_TINT on=TRUE   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
     FADE_IN wait=TRUE frames=15
     SET_PLACE_MODE 4
     WAIT 30
@@ -12458,7 +12458,7 @@ script g49_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     JUMP_LABEL 0
   LABEL 0
   LABEL 1
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback)
     FADE_IN wait=TRUE frames=15
     SET_PLACE_MODE 4
     WAIT 30
@@ -12475,17 +12475,17 @@ script g49_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 3
     FADE_OUT wait=TRUE frames=15
   LABEL 4
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     RET
   LABEL 5
     FANFARE_PLAY2 SE_SKY_VISION_CUT   # EoS se_Play(5139)
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=5 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=5 color=RGB_U32(0xFF, 0xFF, 0xFF)   # EoS screen_WhiteOut(1, 5);
     JUMP_LABEL 4
   LABEL 6
     JUMP_LABEL 8
   LABEL 7
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=6 color=RGB_U32(0x00, 0x00, 0x00)
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=5 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    SKY_VISION_TINT on=TRUE   # EoS screen_FlushOut(1, 0, 6, 0, 0, 0);
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=5 color=RGB_U32(0xFF, 0xFF, 0xFF)   # EoS screen_FadeIn(1, 5);
     WAIT 30
     JUMP_LABEL 2
   LABEL 8

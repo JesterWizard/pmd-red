@@ -1002,7 +1002,7 @@ script g4_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_BEACH_CAVE_PIT_CH6
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=116 y=112   # EoS camera_SetMyself<performer 0>
-    # eos: screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback: EoS's scene stays lit)
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback)
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
@@ -1023,7 +1023,7 @@ script g4_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     ALERT_CUE 64   # -> PARTNER
     AWAIT_CUE 71   # <- ZUBAT done
     FADE_OUT wait=TRUE frames=30
-    # eos: screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     RET
 end
 

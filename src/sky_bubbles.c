@@ -270,8 +270,11 @@ void SkyBubbles_SetBrightness(s32 brightness)
 }
 
 /* The rain: the screen tiled with the three sheets, scrolling down-right.
- * OBJ priority 1, over the cutaways' art too. */
-static void DrawRain(void)
+ * On a ground map, in front of the actors by OAM order (AddSpriteOnTop):
+ * EoS's rain falls over them (melonDS, m03a1310: its streaks cross
+ * Grovyle). In a cutaway, behind what the cutaway added first (the cliff's
+ * bolt), as AddSprite's bucket 0 puts it. */
+static void DrawRain(bool8 onTop)
 {
     s32 c, r, ox, oy;
 
@@ -323,20 +326,26 @@ static void DrawRain(void)
             SpriteSetX(&sprite, x & 0x1FF);
             SpriteSetY(&sprite, y & 0xFF);
             SpriteSetTileNum(&sprite, BUBBLE_TILE_NUM + ((c + r) % RAIN_SHEETS) * RAIN_SHEET_TILES);
-            AddSprite(&sprite, 0, NULL, NULL);
+            if (onTop)
+                AddSpriteOnTop(&sprite);
+            else
+                AddSprite(&sprite, 0, NULL, NULL);
         }
     }
 }
 
 /* Bubbles use OBJ priority 2: behind the text boxes and portraits (BG0/BG1,
  * priorities 0/1), in front of the map (BG2/BG3, priorities 2/3). EoS shows
- * its text on the other screen. */
-static void DrawBubbles(void)
+ * its text on the other screen. By OAM order they stay behind the actors:
+ * EoS sorts its Krabby bubbles in among the actors by depth (melonDS OAM in
+ * m01a0203: bubbles on both sides of the partner's entry), neither all in
+ * front nor all behind, and the beach's actors seldom meet them. */
+static void DrawBubbles(bool8 onTop)
 {
     s32 i;
 
     if (sBubbleMode == SKY_BUBBLES_RAIN) {
-        DrawRain();
+        DrawRain(onTop);
         return;
     }
     CpuCopy((void *)(OBJ_VRAM0 + BUBBLE_TILE_NUM * 32), sBubbleTiles, BUBBLE_CELLS * 4 * 32);
@@ -396,7 +405,7 @@ void SkyBubbles_Draw(void)
     if (sBubbleMode == 0)
         return;
     LoadBubblePalette(TRUE, 31);
-    DrawBubbles();
+    DrawBubbles(TRUE);
 }
 
 /* Cutaway frames: the palette follows SkyBubbles_SetBrightness. */
@@ -404,7 +413,7 @@ void SkyBubbles_DrawCutaway(void)
 {
     if (sBubbleMode == 0)
         return;
-    DrawBubbles();
+    DrawBubbles(FALSE);
 }
 
 #endif /* SKY_STORY */

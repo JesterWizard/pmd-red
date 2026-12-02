@@ -253,6 +253,24 @@ def ch3_after_scenes(t):
     return (yield from maps_in_order(t, table, lambda f: t.events.get("next_morning_free") == f.n))
 
 
+@check("bristle", "The vision told again (m03d0812 sector 0, after Azurill is saved): the peak in EoS's warm "
+                  "flashback tint (SKY_VISION_TINT_WARM, screen_FlushOut(.., 8, ..)), not black; off by m03a1203")
+def ch3_vision_retold(t):
+    yield from t.wait_event("left_peak")
+    f = yield from t.wait(lambda f: on_map(t, f, "MAP_SKY_MT_BRISTLE_PEAK") and dialogue_ready(t.game, f)
+                          and "difficult" in (f.text or ""), "Drowzee's line in the vision told again")
+    tint = f.u8(t.syms["sSkyVisionTint"])
+    fb = np.array(f.fb)[:96].astype(int)
+    mean, red_blue = float(fb[..., :3].mean()), float(fb[..., 0].mean() - fb[..., 2].mean())
+    t.snap(f, "vision_retold")
+    f = yield from t.wait(lambda f: on_map(t, f, "MAP_SKY_GUILD_B1F_CH3"), "m03a1203 (guild B1F)")
+    after = f.u8(t.syms["sSkyVisionTint"])
+    expect(tint == 2, f"tint {tint} at Drowzee's line (2: SKY_VISION_TINT_WARM)")
+    expect(mean > 40, f"mean brightness {mean:.0f} at Drowzee's line (a black screen?)")
+    expect(after == 0, f"tint {after} left on in m03a1203")
+    return f"tint {tint}, mean {mean:.0f}, red - blue {red_blue:.0f}; off afterwards"
+
+
 @check("bristle", "The storm (m03a1302, SKY_BACK_EFFECT 3 / 1): the crew room's palettes flash, then are restored")
 def ch3_lightning(t):
     yield from t.wait_event("left_peak")
