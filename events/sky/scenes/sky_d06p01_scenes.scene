@@ -1403,11 +1403,14 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     SELECT_MAP SKY_BASE_CAMP   # EoS: the scene goes on on the map as it is
-    # eos: PLAYER is not on the map here: SELECT_ANIMATION 2
-    # eos: ATTENDANT1 is not on the map here: SELECT_ANIMATION 2
-    # eos: PLAYER is not on the map here: ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
-    # eos: ATTENDANT1 is not on the map here: ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
-    # eos: WaitExecuteLives(ATTENDANT1): nothing to wait for
+    SELECT_ENTITIES group=-1 sector=1   # the hero and the partner (EoS: the free roam's actors)
+    SKY_TEAM_POS mode=3   # where the player left them (g69_way_on kept their places)
+    FADE_IN wait=TRUE frames=0
+    SET_PLACE_MODE 4
+    # EoS SetAnimation(2) on both: their scripts' SELECT_ANIMATION 2
+    AWAIT_CUE_COND 72 0   # -> PLAYER: Turn2DirectionLives to the partner
+    AWAIT_CUE_COND 73 0   # -> PARTNER: Turn2DirectionLives to the hero
+    WAIT 10   # EoS WaitExecuteLives(ACTOR_ATTENDANT1); (the turns' 10 frames)
     PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
     ASK2 flag=FALSE default=-1 who=PARTNER text=" Are you ready, {NAME_0}?"
     CHOICE label=0 text="Yes"
@@ -1428,6 +1431,7 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=30
     FADE2_OUT wait=TRUE frames=0
     WAIT 10
+    CANCEL_ENTITIES -1 1   # the free roam's team leaves: the scene's own actors take their places
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     FADE_IN wait=TRUE frames=0   # (the map as it was)
     SET_PLACE_MODE 4
@@ -1523,7 +1527,10 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=30
     FADE2_OUT wait=TRUE frames=0
     WAIT 10
-    # (EoS supervision_Acting again: already acting)
+    CANCEL_ENTITIES -1 1   # the free roam's team leaves: the scene's own actors take their places
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    FADE_IN wait=TRUE frames=0   # (the map as it was)
+    SET_PLACE_MODE 4
     WAIT 1
     SKY_CAMERA_SET x=184 y=232   # EoS camera_SetMyself<performer 0>
     AWAIT_CUE_COND 64 8   # -> PLAYER: batch 8
@@ -1664,6 +1671,31 @@ objects g2_s0_objs
     object kind=SKY_OBJ_CAMP_SPARKLE w=2 h=1 x=34.5 y=12.5 script=g2_s0_obj0_d08p11a1   # EoS D08P11A1_23
 end
 
+script g2_s1_player   # the hero where the player left him (EoS: the free roam's actor)
+    DEBUGINFO line=1675
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 72
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER   # EoS Turn2DirectionLives<actor ACTOR_PLAYER>(4, 10, ACTOR_ATTENDANT1)
+    HALT
+end
+
+script g2_s1_partner   # the partner where the player left them (EoS: the free roam's actor)
+    DEBUGINFO line=1684
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 73
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER   # EoS Turn2DirectionLives<actor ACTOR_ATTENDANT1>(4, 10, ACTOR_PLAYER)
+    HALT
+end
+
+# The hero and the partner as the camp's free roam left them (SKY_TEAM_POS mode=3
+# puts them there): EoS asks "Are you ready?" on the map as it is.
+actors g2_s1_lives
+    actor kind=0 facing=WEST x=39.5 y=38.5 script=g2_s1_player
+    actor kind=34 facing=EAST x=35.5 y=38.5 script=g2_s1_partner
+end
+
 # ------------------------------------------------------------------------
 # group 3: EoS m09a0501 (D08P11A)
 # ------------------------------------------------------------------------
@@ -1675,14 +1707,14 @@ script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     SELECT_MAP SKY_BASE_CAMP   # EoS: the scene goes on on the map as it is
-    SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
+    SELECT_ENTITIES group=-1 sector=1   # the hero and the partner (EoS: the free roam's actors)
+    SKY_TEAM_POS mode=3   # where the player left them (g69_way_on kept their places)
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
-    # eos: SetAnimation<actor ACTOR_PLAYER>(2); (already standing: the free roam's pose)
-    # eos: SetAnimation<actor ACTOR_ATTENDANT1>(2); (already standing: the free roam's pose)
-    # eos: Turn2DirectionLives<actor ACTOR_PLAYER>(4, 10, ACTOR_ATTENDANT1); (the camp's team is not in this scene)
-    # eos: Turn2DirectionLives<actor ACTOR_ATTENDANT1>(4, 10, ACTOR_PLAYER); (the camp's team is not in this scene)
-    # eos: WaitExecuteLives(ACTOR_ATTENDANT1); (the camp's team is not in this scene)
+    # EoS SetAnimation(2) on both: their scripts' SELECT_ANIMATION 2
+    AWAIT_CUE_COND 72 0   # -> PLAYER: Turn2DirectionLives to the partner
+    AWAIT_CUE_COND 73 0   # -> PARTNER: Turn2DirectionLives to the hero
+    WAIT 10   # EoS WaitExecuteLives(ACTOR_ATTENDANT1); (the turns' 10 frames)
     PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
     ASK2 flag=FALSE default=-1 who=PARTNER text=" Are you ready, {NAME_0}?"
     CHOICE label=0 text="Yes"
@@ -1742,6 +1774,31 @@ script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
   LABEL 6
     RET
+end
+
+script g3_s1_player   # the hero where the player left him (EoS: the free roam's actor)
+    DEBUGINFO line=1780
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 72
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER   # EoS Turn2DirectionLives<actor ACTOR_PLAYER>(4, 10, ACTOR_ATTENDANT1)
+    HALT
+end
+
+script g3_s1_partner   # the partner where the player left them (EoS: the free roam's actor)
+    DEBUGINFO line=1789
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 73
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER   # EoS Turn2DirectionLives<actor ACTOR_ATTENDANT1>(4, 10, ACTOR_PLAYER)
+    HALT
+end
+
+# The hero and the partner as the camp's free roam left them (SKY_TEAM_POS mode=3
+# puts them there): EoS asks "Are you ready?" on the map as it is.
+actors g3_s1_lives
+    actor kind=0 facing=WEST x=39.5 y=38.5 script=g3_s1_player
+    actor kind=34 facing=EAST x=35.5 y=38.5 script=g3_s1_partner
 end
 
 # ------------------------------------------------------------------------
@@ -2586,6 +2643,9 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_FOGBOUND_LAKE_VIEW   # EoS LEVEL_S04P01A: a black screen
     SKY_SHOW_MAP FALSE
+    # (the dizzy spell ended on white: EoS's back_SetGround puts its black
+    # level under it; the white ends at once, as gs181 group 33's)
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     FADE_IN wait=TRUE frames=5
     SET_PLACE_MODE 4
     WAIT 10
@@ -2693,6 +2753,9 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_FOGBOUND_LAKE_VIEW   # EoS LEVEL_S04P01A: a black screen
     SKY_SHOW_MAP FALSE
+    # (the dizzy spell ended on white: EoS's back_SetGround puts its black
+    # level under it; the white ends at once, as gs181 group 33's)
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     FADE_IN wait=TRUE frames=5
     SET_PLACE_MODE 4
     WAIT 10
@@ -2836,7 +2899,7 @@ script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_BASE_CAMP
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=184 y=152   # EoS camera_SetMyself<performer 0>
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=TRUE   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback)
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     FADE2_IN wait=TRUE frames=0
@@ -2873,7 +2936,7 @@ script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=30
     FADE2_OUT wait=TRUE frames=0
     # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     FADE2_IN wait=TRUE frames=0   # the text layer back for the next scene
     RET
 end
@@ -4390,10 +4453,12 @@ end
 
 sectors g2
     sector actors=g2_s0_lives objects=g2_s0_objs station=2
+    sector actors=g2_s1_lives
 end
 
 sectors g3
     sector station=3
+    sector actors=g3_s1_lives
 end
 
 sectors g4
