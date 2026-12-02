@@ -193,10 +193,12 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 14, 0x131, "appletreep" },
     /* Chapter 8 (documentation/Features/SkyChapter8.md): the base camp's
      * sparkle (GROUND/d08p11a1.wan) and the rune stone beyond Foggy Forest
-     * (p03p01a1.wan; p03p02a2.wan, the same stone at rest, on its palette). */
+     * (p03p01a1.wan, 120 tiles; p03p02a2.wan, the same stone at rest, 104
+     * tiles, on its palette): VRAM in 16-tile units, so a smaller size let
+     * the next sprite's tiles (Corphish's) overwrite the statue's face. */
     { 1, 0x132, "campsparklep" },
-    { 3, 0x133, "runestonep" },
-    { 1, 0x133, "runestonestillp" },
+    { 8, 0x133, "runestonep" },
+    { 7, 0x133, "runestonestillp" },
     /* Sharpedo Bluff's greenery over the cave (GROUND/h01p99d1.wan), on its own
      * EoS palette (Red's shared ones turn its leaves orange). */
     { 3, 0x134, "sharpedoboulderp" },

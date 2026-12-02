@@ -68,6 +68,10 @@ A second clear of Forest Path goes back to the camp, as EoS.
   ornament's one palette keeps by folding every row's colours into 15) and
   `SKY_OBJ_RUNE_STONE_STILL` (92, p03p02a2, on the stone's palette): ornaments
   (`convert_eos_wan_to_ax.py ornament`), extend palettes 0x132 / 0x133.
+  Their `gGroundObjectKinds` sizes (VRAM in 16-tile units) are 8 and 7: the
+  stone's biggest pose takes 120 tiles and the still one 104, and the old
+  sizes (3 and 1) let the next sprite's tiles (m09a0605's Corphish) overwrite
+  the statue's face.
 - **CG**: the rune inscription (EoS V09P01A, `RUNE_INSCRIPTION`, id 23;
   `tools/make_sky_cutaways.py`) at 160 tiles: it shows over the streamed
   P03P01A (3179 tiles), where 240 tiles did not fit the heap.
