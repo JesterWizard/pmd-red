@@ -86,7 +86,11 @@ its chapter 20, after the demo's end: the debug menu's Scenes plays it).
 - **Objects**: `tools/add_sky_ornament.py` (new: every table an EoS object
   needs, in one step): the lake's lights (v10p01c1-3, one palette: Red has two
   extra object palettes on screen, and three made the geysers' scene stop on a
-  fatal error), the water over the Time Gear (v10p03c1), Team Skull's gas
+  fatal error), the water over the Time Gear (v10p03c1: its right half is
+  its left half mirrored, pieces with no image of their own that
+  `convert_eos_wan_to_ax.py` now reads from the WAN's tile numbers; before,
+  they all drew one piece and the Volbeat and Illumise scene showed a bare
+  block of the map, DEC-165), Team Skull's gas
   (g01p03a2) and Steam Cave's small steam vents (d09p11a2, d09p11a3). EoS's
   big vent and steam burst (d09p11a1, d57p41a1) are left out: beside the way
   in's 2700 streamed tiles either one broke the free roam's map.

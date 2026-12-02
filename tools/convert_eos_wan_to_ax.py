@@ -1195,6 +1195,31 @@ def pixels_to_tiles(pix, w, h) -> bytes:
     return bytes(out)
 
 
+def wan_raw_frames(raw: bytes, count: int):
+    """Each meta-frame's pieces as (image index, EoS tile number), read from the
+    SIR0 WAN itself: skytemple's rust reader gives a piece with no image of its
+    own (image -1: it draws tiles an earlier piece loaded, e.g. the mirrored
+    half of v10p03c1) the last image's bytes, not the tiles it points at."""
+    import struct
+    try:
+        u32 = lambda o: struct.unpack_from("<I", raw, o)[0]
+        table = u32(u32(u32(4)))
+        frames = []
+        for fid in range(count):
+            p = u32(table + 4 * fid)
+            out = []
+            while True:
+                img, _unk, _a0, a1, a2 = struct.unpack_from("<hHHHH", raw, p)
+                out.append((img, a2 & 0x3FF))
+                p += 10
+                if a1 & 0x800:   # the frame's last piece
+                    break
+            frames.append(out)
+        return frames
+    except struct.error:
+        return []
+
+
 def object_wan_model(raw: bytes):
     """Object/prop WAN (GROUND/*.wan, not a character sprite) -> Model.
 
@@ -1209,6 +1234,7 @@ def object_wan_model(raw: bytes):
     counts = [0] * 16
     frag_sprite = {}
     pose_of_frame = {}
+    raw_frames = wan_raw_frames(raw, len(wan.frames))
 
     def sprite_for(frag):
         key = (frag.fragment_bytes_index, frag.resolution.x, frag.resolution.y)
@@ -1227,14 +1253,30 @@ def object_wan_model(raw: bytes):
         pieces = []
         loaded = {}
         cursor = 0
-        for frag in wan.frames[fid].fragments:
+        blocks = {}   # EoS tile number (128-byte blocks) of a loaded image -> its GBA tile
+        refs = raw_frames[fid] if fid < len(raw_frames) else []
+        for k, frag in enumerate(wan.frames[fid].fragments):
             if frag.pal_idx != 0:
                 print(f"warning: frame {fid} uses palette row {frag.pal_idx}", file=sys.stderr)
-            sid = sprite_for(frag)
             w, h = frag.resolution.x // 8, frag.resolution.y // 8
+            img, block = refs[k] if k < len(refs) else (0, None)
+            if img < 0 and block is not None and blocks:
+                # an EoS piece with no image of its own draws the tiles at its
+                # tile number (a mirrored half); skytemple's reader names the
+                # last image instead
+                base = max((b for b in blocks if b <= block), default=min(blocks))
+                pieces.append(Piece(-1, frag.offset_x, frag.offset_y, w, h,
+                                    bool(frag.flip.flip_h), bool(frag.flip.flip_v),
+                                    blocks[base] + (block - base) * 4))
+                continue
+            sid = sprite_for(frag)
             if sid in loaded:
                 spr, tile = -1, loaded[sid]
+                if block is not None:
+                    blocks.setdefault(block, tile)
             else:
+                if block is not None:
+                    blocks[block] = cursor
                 spr, tile = sid, cursor
                 loaded[sid] = cursor
                 cursor += w * h
