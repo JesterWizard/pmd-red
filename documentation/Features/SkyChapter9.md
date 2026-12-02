@@ -110,7 +110,9 @@ python3 tools/event_editor/ch9/camps.py EOS.nds
 - Nobody else is there (EoS's um1000 shows no one at (11, x)).
 - The way on (EoS enter01): `SKY_STEAM_CAVE_WAY_ON_EVENT` / `SKY_REST_STOP_WAY_ON_EVENT`.
 - The Kangaskhan Rock (D09P11A enter06: "Check Storage" / "Save") and the
-  rest stop's (D10P21A enter02: "Save"); Continue comes back beside it.
+  rest stop's (D10P21A enter02: "Save"); Continue comes back beside it. Both
+  are drawn (`SKY_OBJ_KANGASKHAN_ROCK`, [SkyChapter8.md](SkyChapter8.md));
+  before, the talk spot was there but no rock (DEC-161, DEC-163).
 
 ## Differences from EoS
 

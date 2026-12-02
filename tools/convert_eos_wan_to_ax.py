@@ -337,6 +337,13 @@ class EosRom:
         return [f for f in self.rom.filenames["GROUND"].files if f.lower().endswith(".wan")]
 
     def raw_wan(self, path: str) -> bytes:
+        # "md:N": monster.md entry N's sprite in MONSTER/monster.bin, as an object
+        # (EoS's OBJECT001 / OBJECT002 actors, the Kangaskhan Rock, are md 554)
+        if path.lower().startswith("md:"):
+            raw = bytes(self._pack("monster")[self.md.entries[int(path[3:])].sprite_index])
+            if raw[:5] in (b"PKDPX", b"AT4PX") or raw[:4] in (b"AT4P", b"AT3P"):
+                raw = bytes(self.FileType.COMMON_AT.deserialize(raw).decompress())
+            return raw
         return bytes(self.rom.getFileByName(path))
 
 

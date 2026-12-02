@@ -107,7 +107,13 @@ python3 tools/event_editor/ch8/camp.py EOS.nds
   layer) and Wigglytuff (um0902); from (10, 2) Chatot by the path (um0904).
 - The way on (um09's trigger): `SKY_BASE_CAMP_WAY_ON_EVENT`.
 - The Kangaskhan Rock (enter05): "Check Storage" / "Save" (Continue comes back
-  to the camp).
+  to the camp). It is drawn: `SKY_OBJ_KANGASKHAN_ROCK` (116), EoS's
+  monster.md 554 sprite (the camps' actor OBJECT001 / OBJECT002) as an
+  object on Red's overworld palette 5, solid and talked to as Red's kind 15
+  (`tools/add_sky_ornament.py EOS.nds md:554 kangaskhanrock
+  SKY_OBJ_KANGASKHAN_ROCK --red-palette`). Every camp's rock uses it (chapters
+  7-12); it stands on EoS's talk spot (the NULL object), about a tile above
+  EoS's actor.
 
 ## Debug boots
 

@@ -244,6 +244,8 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 3, 0x002, "crystalview3p" },
     /* Crystal Cave, a view: m15a0602 (EoS GROUND/v15p01a4.wan) */
     { 18, 0x00A, "crystalview4p" },
+    /* the camps' Kangaskhan Rock (EoS monster.md 554: actors OBJECT001 / OBJECT002) */
+    { 1, 0x005, "kangaskhanrockp" },
 #endif
     { -1, 0x000, NULL }
 };

@@ -66,4 +66,5 @@
 #include "data/ornament/crystalview2.h"
 #include "data/ornament/crystalview3.h"
 #include "data/ornament/crystalview4.h"
+#include "data/ornament/kangaskhanrock.h"
 #endif

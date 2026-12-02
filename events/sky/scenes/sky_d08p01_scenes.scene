@@ -8291,7 +8291,7 @@ script g33_hint   # the partner's talk (EoS S00P01A partner2: case 38, CORO_EVEN
 end
 
 objects g33_s1_objs
-    object kind=15 w=2 h=1 x=27 y=38 script2=g33_rock   # EoS D16P31A OBJECT001 (enter08: the rock)
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=27 y=38 script2=g33_rock   # EoS D16P31A OBJECT001 (enter08: the rock)
     object kind=15 w=3 h=2 x=28.5 y=30 script2=g33_touch1   # EoS layer 0's NULL object (enter01)
     object kind=15 w=3 h=2 x=37.5 y=20 script2=g33_touch2   # EoS layer 0's NULL object (enter02)
     object kind=15 w=3 h=2 x=46.5 y=30 script2=g33_touch3   # EoS layer 0's NULL object (enter03)

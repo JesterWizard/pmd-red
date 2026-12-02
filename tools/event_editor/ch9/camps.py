@@ -68,7 +68,7 @@ def build(talk, c):
             f"    {{ {tw}, {th}, 0, 0, {{ {tx}, {ty}, 0, 0 }}, &s_gs181_g{g}_way_on_sref }},", "};", "```", ""]
     rx, ry = c["rock"]
     out += [f"objects g{g}_s1_objs",
-            f"    object kind=15 w=2 h=1 x={rx} y={ry} script2=g{g}_rock   # EoS {lv} {c['rock_src']} (the rock)"]
+            f"    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x={rx} y={ry} script2=g{g}_rock   # EoS {lv} {c['rock_src']} (the rock)"]
     for kind, x, y in c["objects"]:
         out.append(f"    object kind={kind} w=2 h=1 x={x} y={y}   # EoS {lv} enter.sse layer 0")
     out += ["end", ""]
