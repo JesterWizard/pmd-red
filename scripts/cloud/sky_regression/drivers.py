@@ -984,6 +984,35 @@ def town(run):
         if text.strip() and text != seen[-1]:
             seen.append(text)
     d.post("town_shop", " | ".join(seen))
+    for _ in range(6):
+        yield from d.idle(60)
+        yield from d.press("B", 4, 30)
+    yield from ch3_settle(d)
+    # the square, the crossroads, the guild's entrance, 1F, B1F: Chimecho (65, 29.5)
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_through(d, 70, None)
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_through(d, 85, None)
+    yield from ch3_through(d, 27, 0)
+    yield from ch3_through(d, 30, 15)
+    yield from ch3_through(d, 25.5, 18)
+    yield from ch3_goto(d, None, 34.5)   # below the Assembly's counter
+    yield from ch3_goto(d, 65, None)
+    yield from d.hold("UP", 40)                          # up to the counter
+    yield from d.press("A", 4, 30)
+    seen = []
+    for _ in range(14):
+        text = game.textbox_text(d.f)
+        if text.strip() and (not seen or text != seen[-1]):
+            seen.append(text)
+        if "Assembly!" in text:
+            break
+        yield from d.press("A", 4, 40)
+    d.post("town_chimecho", (game.map_name(d.f), " | ".join(seen), game.lives_positions(d.f)[:2]))
+    # Members: the friend list
+    yield from d.idle(60)
+    yield from d.press("A", 4, 90)
+    d.post("town_assembly_list")
     yield from d.idle(30)
 
 

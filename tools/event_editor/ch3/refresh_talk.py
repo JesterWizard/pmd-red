@@ -109,6 +109,49 @@ def late_npcs(lines):
     return n
 
 
+def assembly_counters(lines):
+    """Chimecho stands behind the Assembly's counter on guild B1F (EoS talks across it,
+    the GBA's talk reaches the next tile only): each B1F sector that has her there gets
+    an invisible object on the counter with her talk script (DEC-166). Returns how
+    many sectors changed."""
+    g, (cx, cy), (dy, w, h) = 2, ("65", "29.5"), (2, 3, 3)
+    n = 0
+    s, e = block(lines, f"sectors g{g}")
+    todo = []
+    for sec in range(s + 1, e):
+        m = re.match(rf"    sector actors=(g{g}_s(\d+)_lives)( objects=\S+)?$", lines[sec])
+        if not m:
+            continue
+        a = block(lines, f"actors {m.group(1)}")
+        for ln in lines[a[0]:a[1]]:
+            t = re.search(rf"kind=SKY_LIVES_CHIMECHO .*x={cx} y={cy} .*script2=(\S+)", ln)
+            if t:
+                todo.append((m.group(2), t.group(1)))
+    for num, talk in todo:
+        name = f"g{g}_s{num}_objs"
+        objs = [f"objects {name}",
+                f"    object kind=15 w={w} h={h} x={cx} y={float(cy) + dy:g} script2={talk}   # Chimecho's counter: the Assembly",
+                "end"]
+        hit = block(lines, objs[0])
+        if hit is None:
+            s, e = block(lines, f"sectors g{g}")
+            at = next(i for i in range(s, e) if lines[i] == f"    sector actors=g{g}_s{num}_lives")
+            lines[at] += f" objects={name}"
+            lines[s:s] = objs + [""]
+            n += 1
+        elif lines[hit[0]:hit[1] + 1] != objs:
+            lines[hit[0]:hit[1] + 1] = objs
+            n += 1
+    # the station selects these sectors' lives only: their objects too
+    s, e = block(lines, f"script g{g}_s0_station ")
+    for num, _talk in todo:
+        for i in range(s, e):
+            if lines[i].startswith(f"    SELECT_LIVES group=-1 sector={num} "):
+                lines[i] = lines[i].replace("SELECT_LIVES", "SELECT_ENTITIES", 1)
+                n += 1
+    return n
+
+
 def main() -> int:
     rom = E.Rom(sys.argv[1])
     talk = F.Talk(rom)
@@ -131,6 +174,7 @@ def main() -> int:
             lines[start:end + 1] = new
             changed += 1
     changed += late_npcs(lines)
+    changed += assembly_counters(lines)
     SCENE.write_text("\n".join(lines))
     if talk.todo:
         print("TODO in talk scripts:\n  " + "\n  ".join(talk.todo), file=sys.stderr)

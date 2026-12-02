@@ -2419,58 +2419,58 @@ script g2_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     SELECT_LIVES group=-1 sector=13   # ch4: who is there
     JUMP_LABEL 4
   LABEL 8
-    SELECT_LIVES group=-1 sector=14   # ch5: who is there
+    SELECT_ENTITIES group=-1 sector=14   # ch5: who is there
     JUMP_LABEL 4
   LABEL 9
-    SELECT_LIVES group=-1 sector=15   # ch6b: who is there
+    SELECT_ENTITIES group=-1 sector=15   # ch6b: who is there
     JUMP_LABEL 4
   LABEL 10
-    SELECT_LIVES group=-1 sector=16   # ch6c: who is there
+    SELECT_ENTITIES group=-1 sector=16   # ch6c: who is there
     JUMP_LABEL 4
   LABEL 11
-    SELECT_LIVES group=-1 sector=17   # ch6b: who is there
+    SELECT_ENTITIES group=-1 sector=17   # ch6b: who is there
     JUMP_LABEL 4
   LABEL 12
-    SELECT_LIVES group=-1 sector=18   # ch7: who is there
+    SELECT_ENTITIES group=-1 sector=18   # ch7: who is there
     JUMP_LABEL 4
   LABEL 13
-    SELECT_LIVES group=-1 sector=19   # ch6b_a: who is there
+    SELECT_ENTITIES group=-1 sector=19   # ch6b_a: who is there
     JUMP_LABEL 4
   LABEL 14
-    SELECT_LIVES group=-1 sector=20   # ch10a: who is there
+    SELECT_ENTITIES group=-1 sector=20   # ch10a: who is there
     JUMP_LABEL 4
   LABEL 15
-    SELECT_LIVES group=-1 sector=21   # ch10b: who is there
+    SELECT_ENTITIES group=-1 sector=21   # ch10b: who is there
     JUMP_LABEL 4
   LABEL 16
-    SELECT_LIVES group=-1 sector=22   # ch10c: who is there
+    SELECT_ENTITIES group=-1 sector=22   # ch10c: who is there
     JUMP_LABEL 4
   LABEL 17
-    SELECT_LIVES group=-1 sector=23   # ch10b_a: who is there
+    SELECT_ENTITIES group=-1 sector=23   # ch10b_a: who is there
     JUMP_LABEL 4
   LABEL 18
-    SELECT_LIVES group=-1 sector=24   # ch10b_b: who is there
+    SELECT_ENTITIES group=-1 sector=24   # ch10b_b: who is there
     JUMP_LABEL 4
   LABEL 19
-    SELECT_LIVES group=-1 sector=25   # ch11a: who is there
+    SELECT_ENTITIES group=-1 sector=25   # ch11a: who is there
     JUMP_LABEL 4
   LABEL 20
-    SELECT_LIVES group=-1 sector=26   # ch11b: who is there
+    SELECT_ENTITIES group=-1 sector=26   # ch11b: who is there
     JUMP_LABEL 4
   LABEL 21
-    SELECT_LIVES group=-1 sector=27   # ch11c: who is there
+    SELECT_ENTITIES group=-1 sector=27   # ch11c: who is there
     JUMP_LABEL 4
   LABEL 22
-    SELECT_LIVES group=-1 sector=28   # ch11d: who is there
+    SELECT_ENTITIES group=-1 sector=28   # ch11d: who is there
     JUMP_LABEL 4
   LABEL 23
-    SELECT_LIVES group=-1 sector=29   # ch12a: who is there
+    SELECT_ENTITIES group=-1 sector=29   # ch12a: who is there
     JUMP_LABEL 4
   LABEL 24
-    SELECT_LIVES group=-1 sector=30   # ch12b: who is there
+    SELECT_ENTITIES group=-1 sector=30   # ch12b: who is there
     JUMP_LABEL 4
   LABEL 25
-    SELECT_LIVES group=-1 sector=31   # ch12c: who is there
+    SELECT_ENTITIES group=-1 sector=31   # ch12c: who is there
     JUMP_LABEL 4
   LABEL 4
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -59160,6 +59160,78 @@ sectors g1
     sector actors=g1_s34_lives
 end
 
+objects g2_s14_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um0502   # Chimecho's counter: the Assembly
+end
+
+objects g2_s15_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um0602   # Chimecho's counter: the Assembly
+end
+
+objects g2_s16_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um0610   # Chimecho's counter: the Assembly
+end
+
+objects g2_s17_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um0705   # Chimecho's counter: the Assembly
+end
+
+objects g2_s18_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um0801   # Chimecho's counter: the Assembly
+end
+
+objects g2_s19_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um0701   # Chimecho's counter: the Assembly
+end
+
+objects g2_s20_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um1101   # Chimecho's counter: the Assembly
+end
+
+objects g2_s21_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um1107   # Chimecho's counter: the Assembly
+end
+
+objects g2_s22_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um1112   # Chimecho's counter: the Assembly
+end
+
+objects g2_s23_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um1203   # Chimecho's counter: the Assembly
+end
+
+objects g2_s24_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um1208   # Chimecho's counter: the Assembly
+end
+
+objects g2_s25_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um1303   # Chimecho's counter: the Assembly
+end
+
+objects g2_s26_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um1306   # Chimecho's counter: the Assembly
+end
+
+objects g2_s27_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um1308   # Chimecho's counter: the Assembly
+end
+
+objects g2_s28_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um1401   # Chimecho's counter: the Assembly
+end
+
+objects g2_s29_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um1407   # Chimecho's counter: the Assembly
+end
+
+objects g2_s30_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um1501   # Chimecho's counter: the Assembly
+end
+
+objects g2_s31_objs
+    object kind=15 w=3 h=3 x=65 y=31.5 script2=g2_talk_um1509   # Chimecho's counter: the Assembly
+end
+
 sectors g2
     sector events=g2_s0_evts station=2
     sector objects=g2_s1_objs
@@ -59175,24 +59247,24 @@ sectors g2
     sector actors=g2_s11_lives
     sector actors=g2_s12_lives
     sector actors=g2_s13_lives
-    sector actors=g2_s14_lives
-    sector actors=g2_s15_lives
-    sector actors=g2_s16_lives
-    sector actors=g2_s17_lives
-    sector actors=g2_s18_lives
-    sector actors=g2_s19_lives
-    sector actors=g2_s20_lives
-    sector actors=g2_s21_lives
-    sector actors=g2_s22_lives
-    sector actors=g2_s23_lives
-    sector actors=g2_s24_lives
-    sector actors=g2_s25_lives
-    sector actors=g2_s26_lives
-    sector actors=g2_s27_lives
-    sector actors=g2_s28_lives
-    sector actors=g2_s29_lives
-    sector actors=g2_s30_lives
-    sector actors=g2_s31_lives
+    sector actors=g2_s14_lives objects=g2_s14_objs
+    sector actors=g2_s15_lives objects=g2_s15_objs
+    sector actors=g2_s16_lives objects=g2_s16_objs
+    sector actors=g2_s17_lives objects=g2_s17_objs
+    sector actors=g2_s18_lives objects=g2_s18_objs
+    sector actors=g2_s19_lives objects=g2_s19_objs
+    sector actors=g2_s20_lives objects=g2_s20_objs
+    sector actors=g2_s21_lives objects=g2_s21_objs
+    sector actors=g2_s22_lives objects=g2_s22_objs
+    sector actors=g2_s23_lives objects=g2_s23_objs
+    sector actors=g2_s24_lives objects=g2_s24_objs
+    sector actors=g2_s25_lives objects=g2_s25_objs
+    sector actors=g2_s26_lives objects=g2_s26_objs
+    sector actors=g2_s27_lives objects=g2_s27_objs
+    sector actors=g2_s28_lives objects=g2_s28_objs
+    sector actors=g2_s29_lives objects=g2_s29_objs
+    sector actors=g2_s30_lives objects=g2_s30_objs
+    sector actors=g2_s31_lives objects=g2_s31_objs
 end
 
 sectors g3

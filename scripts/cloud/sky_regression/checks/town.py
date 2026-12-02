@@ -34,3 +34,15 @@ def town_ch10b(t):
     shop = (got["town_shop"] or "").replace("\n", " ")
     expect("Welcome" in shop, f"A at the green brother showed {shop!r}")
     return f"square {sq[2]}; west {west[2]}; shop {shop[-60:]!r}"
+
+
+@check("town7", "(7, 2): Chimecho on guild B1F opens the Assembly (EoS MENU_TEAM_ASSEMBLY, from (6, 1); "
+                "DEC-166), and Members shows the friend list")
+def town_assembly(t):
+    f = yield from t.wait_event("town_assembly_list")
+    where, text, at = t.run.data.get("town_chimecho") or (None, "", None)
+    text = text.replace("\n", " ")
+    expect((where or "").startswith("MAP_SKY_GUILD_B1F"), f"Chimecho's talk on {where} at {at}")
+    expect("Assembly!" in text, f"Chimecho said {text!r} (hero at {at})")
+    t.snap(f, "members")
+    return f"{where}: {text[-60:]!r}"
