@@ -93,6 +93,40 @@ static bool8 SkyMenuScrollToCursor(MenuStruct *menu)
     return sSkyScrollTop != top;
 }
 
+/* A scrolling menu shows the dialogue's "more" arrow (OBJ tiles 0x3F0-0x3F1,
+ * 16x8) under its last row while entries are hidden below, and the same arrow
+ * flipped over its first row while entries are hidden above. */
+static void SkyShowScrollArrows(MenuInputStruct *menuInput)
+{
+    struct SpriteOAM sp = {0};
+    Window *window;
+    s32 x;
+
+    if (sSkyScrollMenu == NULL || &sSkyScrollMenu->input != menuInput)
+        return;
+    window = &gWindows[menuInput->windowId];
+    x = window->x * 8 + window->width * 4 - 8;
+
+    SpriteSetObjMode(&sp, 0);
+    SpriteSetShape(&sp, 1);
+    SpriteSetSize(&sp, 0);
+    SpriteSetTileNum(&sp, 0x3F0);
+    SpriteSetPriority(&sp, 0);
+    SpriteSetPalNum(&sp, 15);
+    if (sSkyScrollTop > 0) {
+        SpriteSetVFlip(&sp, 1);
+        SpriteSetX(&sp, x);
+        SpriteSetY(&sp, window->y * 8 - 6);
+        AddSprite(&sp, 0xFF, NULL, NULL);
+    }
+    if (sSkyScrollTop + sSkyScrollShown < menuInput->currPageEntries) {
+        SpriteSetVFlip(&sp, 0);
+        SpriteSetX(&sp, x);
+        SpriteSetY(&sp, window->y * 8 + GetMenuEntryYCoord(menuInput, sSkyScrollShown) - 2);
+        AddSprite(&sp, 0xFF, NULL, NULL);
+    }
+}
+
 void SkyMenuSetScroll(MenuStruct *menu, s32 shown)
 {
     sSkyScrollMenu = NULL;
@@ -423,6 +457,11 @@ void sub_8012EBC(MenuStruct *menu)
     Window *window;
 
     if (menu->unk4D) {
+#ifdef SKY_STORY
+        /* a scrolled list draws other entries on the same rows: clear first */
+        if (menu == sSkyScrollMenu)
+            CallPrepareTextbox_8008C54(menu->index);
+#endif
         sub_80073B8(menu->index);
         index = menu->index;
         window = &gWindows[index];
@@ -668,6 +707,9 @@ void AddMenuCursorSprite_(MenuInputStruct *menuInput, u8 *a1)
     ShowLeftRightArrows(menuInput);
     if (menuInput->unk14.x != 0)
         ShowDarkerArrow(&menuInput->unk14);
+#ifdef SKY_STORY
+    SkyShowScrollArrows(menuInput);
+#endif
 
     menuInput->unk24++;
 
