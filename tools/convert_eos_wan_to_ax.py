@@ -49,7 +49,7 @@ Usage:
     tools/convert_eos_wan_to_ax.py render-ax <name> OUT.png [--palette N]
     tools/convert_eos_wan_to_ax.py list-ground EOS.nds OUTDIR [filter]
     tools/convert_eos_wan_to_ax.py ornament EOS.nds GROUND/<file>.wan <name> [--palette N | --own-palette |
-                                   --share-palette ORNAMENT] [--rest-first] [--check OUTDIR]
+                                   --share-palette ORNAMENT] [--palette-rows] [--rest-first] [--check OUTDIR]
     tools/convert_eos_wan_to_ax.py render-wan EOS.nds <eos_md_id|dexN> OUT.png
 
 `ornament` writes src/data/ornament/<name>.h + graphics/ornament/<Name>/sprite_N.png
@@ -1188,12 +1188,58 @@ def pixels_to_tiles(pix, w, h) -> bytes:
     return bytes(out)
 
 
-def object_wan_model(raw: bytes):
+def wan_row_palette(wan):
+    """One 16-colour palette for a WAN whose pieces use several palette rows.
+
+    EoS draws some object pieces with another row of the WAN's palette (the
+    Groudon statue, p03p01a1: its red eye on row 4, its flash on rows 1-3); a
+    GBA ornament has one 16-colour palette. Every (row, index) colour the
+    frames use is a candidate weighted by its pixel count, folded to 15 as
+    merge_palettes does. Returns (palette, {(row, index): new index}).
+    """
+    m = wan.model
+    pal = [tuple(c[:3]) for c in m.palette.palette]
+    used = {}
+    seen = set()
+    for fr in wan.frames:
+        for frag in fr.fragments:
+            key = (frag.fragment_bytes_index, frag.resolution.x, frag.resolution.y, frag.pal_idx)
+            if key in seen:
+                continue
+            seen.add(key)
+            fb = m.fragment_bytes_store.fragment_bytes[frag.fragment_bytes_index]
+            for v in fb.decode_fragment(frag.resolution):
+                if v & 0xF:
+                    k = (frag.pal_idx, v & 0xF)
+                    used[k] = used.get(k, 0) + 1
+    by_colour = {}
+    for (row, i), n in used.items():
+        c = pal[row * 16 + i]
+        # row 0 is the object at rest, on screen far longer than the other rows' frames
+        by_colour[c] = by_colour.get(c, 0) + n * (4 if row == 0 else 1)
+    if len(by_colour) > 15:
+        # merge_palettes reads 16-entry palettes (index 0 transparent)
+        items = list(by_colour.items())
+        chunks = [items[k:k + 15] for k in range(0, len(items), 15)]
+        merged = merge_palettes([([pal[0]] + [c for c, _ in ch] + [(0, 0, 0)] * (15 - len(ch)),
+                                  [0] + [n for _, n in ch] + [0] * (15 - len(ch))) for ch in chunks])
+    else:
+        merged = [pal[0]] + sorted(by_colour, key=lambda c: rgb_to_lab(c)[0]) + [(0, 0, 0)] * (15 - len(by_colour))
+    mp = {}
+    for (row, i) in used:
+        c = pal[row * 16 + i]
+        mp[(row, i)] = min(range(1, 16), key=lambda j: colour_dist(c, merged[j]))
+    return merged, mp
+
+
+def object_wan_model(raw: bytes, palette_rows: bool = False):
     """Object/prop WAN (GROUND/*.wan, not a character sprite) -> Model.
 
     Uses skytemple's rust reader, which understands every WAN type. Returns the
     model in EoS colour indices with the EoS palette, the anim groups and the
-    pixel count per colour index.
+    pixel count per colour index. `palette_rows`: pieces drawn with another
+    palette row keep their colours (wan_row_palette: the model's palette is
+    then that merged one, the indices its own).
     """
     from skytemple_files.graphics.wan_wat.model import Wan
     wan = Wan(raw)
@@ -1202,12 +1248,16 @@ def object_wan_model(raw: bytes):
     counts = [0] * 16
     frag_sprite = {}
     pose_of_frame = {}
+    row_pal, row_map = wan_row_palette(wan) if palette_rows else (None, None)
 
     def sprite_for(frag):
-        key = (frag.fragment_bytes_index, frag.resolution.x, frag.resolution.y)
+        row = frag.pal_idx if palette_rows else 0
+        key = (frag.fragment_bytes_index, frag.resolution.x, frag.resolution.y, row)
         if key not in frag_sprite:
             fb = m.fragment_bytes_store.fragment_bytes[frag.fragment_bytes_index]
             pix = fb.decode_fragment(frag.resolution)
+            if palette_rows:
+                pix = [row_map[(row, v & 0xF)] if v & 0xF else 0 for v in pix]
             for v in pix:
                 counts[v & 0xF] += 1
             frag_sprite[key] = len(model.sprites)
@@ -1221,8 +1271,9 @@ def object_wan_model(raw: bytes):
         loaded = {}
         cursor = 0
         for frag in wan.frames[fid].fragments:
-            if frag.pal_idx != 0:
-                print(f"warning: frame {fid} uses palette row {frag.pal_idx}", file=sys.stderr)
+            if frag.pal_idx != 0 and not palette_rows:
+                print(f"warning: frame {fid} uses palette row {frag.pal_idx} (--palette-rows keeps its colours)",
+                      file=sys.stderr)
             sid = sprite_for(frag)
             w, h = frag.resolution.x // 8, frag.resolution.y // 8
             if sid in loaded:
@@ -1250,6 +1301,9 @@ def object_wan_model(raw: bytes):
             seqs.append([Frame(f.duration, f.flag, pose_for(f.frame_id), f.offset_x, f.offset_y,
                                f.shadow_offset_x, f.shadow_offset_y) for f in anim.frames])
         groups.append((g, seqs))
+    if palette_rows:
+        model.palette = list(row_pal)
+        return model, groups, counts
     pal = [bytes(c) for c in m.palette.palette]
     model.palette = [tuple(c[:3]) for c in pal[:16]] + [(0, 0, 0)] * max(0, 16 - len(pal))
     return model, groups, counts
@@ -1327,7 +1381,9 @@ def cmd_list_ground(a):
 
 def cmd_ornament(a):
     rom = EosRom(a.rom)
-    model, groups, counts = object_wan_model(rom.raw_wan(a.wan))
+    if a.palette_rows and not a.own_palette:
+        raise SystemExit("--palette-rows needs --own-palette")
+    model, groups, counts = object_wan_model(rom.raw_wan(a.wan), a.palette_rows)
     kept = [g for g, seqs in groups if seqs]
     model.anims = ornament_groups(groups, a.rest_first)
     src_pal = model.palette
@@ -1387,7 +1443,7 @@ def cmd_ornament(a):
           f"tiles {size['tiles_raw']} B uncompressed, ~{(size['tiles_raw'] + size['tables']) / 1024:.1f} KB")
     if a.check:
         out = Path(a.check)
-        ref, groups2, _ = object_wan_model(rom.raw_wan(a.wan))
+        ref, groups2, _ = object_wan_model(rom.raw_wan(a.wan), a.palette_rows)
         ref.anims = ornament_groups(groups2, a.rest_first)
         shown = list(range(len(ref.anims)))
         render_sheet(ref, shown, out / f"{a.name}_eos.png", cell=64, title=a.wan)
@@ -1482,6 +1538,9 @@ def main(argv=None):
                    help="own palette (graphics/ornament/pal/<name>.pal) of 15 colours that fits this "
                         "object and another one (GROUND/xxx.wan), which then uses --share-palette <name>")
     p.add_argument("--check", metavar="OUTDIR", help="also write EoS/AX comparison sheets here")
+    p.add_argument("--palette-rows", action="store_true",
+                   help="with --own-palette: pieces EoS draws with another row of the WAN's palette keep "
+                        "their colours (one merged 15-colour palette; the Groudon statue's red eye)")
     p.add_argument("--rest-first", action="store_true",
                    help="sequence 0 = the first frame held (the object rests until direction 1 plays)")
     common(p)
