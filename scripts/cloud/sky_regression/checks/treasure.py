@@ -39,6 +39,9 @@ def treasure(t):
     expect("Day Care welcomes" in all_care, f"Chansey's boxes {care}")
     expect("hatched" in all_care, f"no hatching at Chansey: {care}")
     expect("Accept Pichu into the team?" in all_care, f"no recruit prompt: {care}")
+    accept = [x for x in care if "Accept Pichu" in x]
+    expect(not any(x.lstrip().startswith("Chansey") for x in accept),
+           f"the recruit prompt is narration (no speaker name): {accept}")
     expect("joined the team" in all_care, f"the Pichu did not join: {care}")
     expect("Appraisal" in all_appr and "150" in all_appr, f"Xatu's welcome and fee: {appr}")
     expect("Your Gorgeous Box?" in all_appr, f"no confirm for the box: {appr}")

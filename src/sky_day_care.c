@@ -253,8 +253,9 @@ static void SetDayCareState(s32 state)
             AddDayCareMenuItem(&n, gCommonYes[0], DC_YES);
             AddDayCareMenuItem(&n, gCommonNo[0], DC_NO);
             EndDayCareMenu(n);
+            /* narration, as EoS's: no speaker name (STR_FORMAT_FLAG_SPEAKER_NAME left off) */
             CreateMenuDialogueBoxAndPortrait(sDayCareAccept, 0, DC_YES, sDayCare->menuItems, sDayCare->menuRestrict,
-                4, 0, NULL, 0xC);
+                4, 0, NULL, STR_FORMAT_FLAG_DIALOGUE_SOUND);
             break;
         case DC_JOINED:
             PlaySound(0xce);
