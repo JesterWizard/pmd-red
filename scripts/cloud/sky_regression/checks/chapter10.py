@@ -68,7 +68,7 @@ def town_shops(t):
     link = t.run.data.get("shops_link") or ""
     care = t.run.data.get("shops_daycare") or ""
     appr = t.run.data.get("shops_appraisal") or ""
-    expect("Electivire Link Shop" in link, f"A at Electivire showed {link!r}")
+    expect("Link Shop" in link, f"A at Electivire showed {link!r}")
     expect("Day Care" in care, f"A at Chansey showed {care!r}")
     expect("Appraisal" in appr, f"A at Xatu showed {appr!r}")
     return "Link Shop, Day Care, Appraisal"

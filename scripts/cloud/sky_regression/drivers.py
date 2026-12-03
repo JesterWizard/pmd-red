@@ -1063,15 +1063,22 @@ def town_shops(run):
     DEBUG_BOOT_SCENARIO=12,5): from the crossroads west into the square; A facing up at
     Electivire (the Link Shop) and at Chansey (the Day Care); the square's west exit to
     the west side; A at Xatu (the Appraisal). Posts "shops_square", "shops_link",
-    "shops_daycare", "shops_west", "shops_appraisal" (the first box's text of each)."""
+    "shops_daycare", "shops_west", "shops_appraisal" (each one's boxes up to its service's line)."""
     d = D(run)
     game = run.game
 
-    def talk(name):
+    def talk(name, want):
         yield from d.hold("UP", 3)
         yield from d.press("A", 4, 30)
         f = yield from d.mash_until(lambda f: bool(f.text) or d.n > 40000)
-        d.post(name, f.text)
+        seen = [f.text]
+        for _ in range(8):                        # on through EoS's chat (A) to the service's own line
+            if want in seen[-1]:
+                break
+            yield from d.press("A", 4, 40)
+            if d.f.text and d.f.text != seen[-1]:
+                seen.append(d.f.text)
+        d.post(name, " | ".join(seen))
         for _ in range(30):                       # out of the boxes and menus (no stray B in free roam)
             if game.ground_free(d.f) and not d.f.text:
                 break
@@ -1089,12 +1096,12 @@ def town_shops(run):
     yield from ch3_goto(d, None, 26.5)
     yield from ch3_goto(d, 23, None)                   # Electivire's stall
     yield from ch3_goto(d, None, 21.5)
-    yield from talk("shops_link")
+    yield from talk("shops_link", "Link Shop")
     yield from ch3_goto(d, None, 26.5)
     yield from ch3_goto(d, 42, None)                   # the way down past the fences
     yield from ch3_goto(d, None, 46.5)
     yield from ch3_goto(d, 34, None)                   # Chansey's door
-    yield from talk("shops_daycare")
+    yield from talk("shops_daycare", "Day Care")
     yield from ch3_goto(d, None, 46.5)
     yield from ch3_goto(d, 42, None)
     yield from ch3_goto(d, None, 26.5)
@@ -1105,7 +1112,7 @@ def town_shops(run):
     yield from ch3_goto(d, 42, None)                   # the way down (collision x 39-44)
     yield from ch3_goto(d, None, 46.5)
     yield from ch3_goto(d, 30, None)                   # below Xatu's ledge
-    yield from talk("shops_appraisal")
+    yield from talk("shops_appraisal", "Appraisal")
     yield from d.idle(60)
 
 
@@ -1118,7 +1125,7 @@ def town(run):
     game = run.game
     in_town = lambda name: lambda f: (game.map_name(f) or "").startswith(name)  # noqa: E731
     species = lambda: sorted({s for _, s, _ in game.lives_positions(d.f)})  # noqa: E731
-    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
     yield from ch3_settle(d)
     yield from ch3_goto(d, None, 24.5)
     yield from ch3_walk(d, "LEFT", 600, in_town("MAP_SKY_TREASURE_TOWN_SQUARE"))
@@ -1157,6 +1164,16 @@ def town(run):
     yield from ch3_through(d, 70, None)
     yield from ch3_goto(d, None, 26.5)
     yield from ch3_through(d, 85, None)
+    if game.map_name(d.f) != "MAP_SKY_SPINDA_CAFE" and game.scenario(d.f) == (7, 2):
+        # (7, 2) into the crossroads: EoS EVENT_S30_02 (the café opens), then free roam in the café
+        yield from ch3_story(d, lambda f: game.map_name(f) == "MAP_SKY_SPINDA_CAFE" and game.ground_free(f)
+                             and not f.text, limit=12000)
+    if game.map_name(d.f) == "MAP_SKY_SPINDA_CAFE":        # back up the café's stairs (as cafe())
+        yield from ch3_settle(d)
+        yield from ch3_goto(d, 29, None)
+        yield from ch3_goto(d, None, 24.5)
+        yield from ch3_goto(d, 43, None)
+        yield from ch3_through(d, None, 46)
     yield from ch3_through(d, 27, 0)
     yield from ch3_through(d, 30, 15)
     yield from ch3_through(d, 25.5, 18)
@@ -1189,7 +1206,7 @@ def beachcave(run):
     d = D(run)
     game = run.game
     on = lambda name: lambda f: game.map_name(f) == name  # noqa: E731
-    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
     yield from ch3_settle(d)
     yield from ch3_goto(d, 27, None)
     yield from ch3_walk(d, "DOWN", 900, on("MAP_SKY_BEACH_PATH"))
@@ -1226,7 +1243,7 @@ def bluffbush(run):
     d = D(run)
     game = run.game
     in_town = lambda name: lambda f: (game.map_name(f) or "").startswith(name)  # noqa: E731
-    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
     yield from ch3_settle(d)
     yield from ch3_goto(d, None, 24.5)
     yield from ch3_walk(d, "LEFT", 600, in_town("MAP_SKY_TREASURE_TOWN_SQUARE"))

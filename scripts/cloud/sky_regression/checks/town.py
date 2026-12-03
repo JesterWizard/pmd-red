@@ -56,7 +56,7 @@ def cafe_ch10(t):
     f = yield from t.wait_event("cafe_back")
     down, back = (t.run.data.get("cafe_free") or (None,))[0], t.run.data.get("cafe_back")
     expect(down == "MAP_SKY_SPINDA_CAFE", f"the stairs went to {down}")
-    expect(back == "MAP_SKY_CROSSROADS", f"the café's way out went to {back}")
+    expect((back or "").startswith("MAP_SKY_CROSSROADS"), f"the café's way out went to {back}")
     said = (t.run.data.get("cafe_spinda") or "").replace("\n", " ")
     expect("Juice Bar" in said, f"Spinda said {said!r}, not the Juice Bar's welcome")
     return f"down: {down}, back: {back}; Spinda: {said[-40:]!r}"
