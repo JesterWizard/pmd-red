@@ -160,7 +160,7 @@ come right after it (after a `LABEL` it is skipped).
 | Juice Bar | [`src/spinda_cafe.c`](../../src/spinda_cafe.c), [`include/spinda_cafe.h`](../../include/spinda_cafe.h) |
 | Good-feeling table | [`src/data/spinda_juice_effects.h`](../../src/data/spinda_juice_effects.h) |
 | Recycle Shop | [`src/recycle_shop.c`](../../src/recycle_shop.c), offers / tickets / pools in [`src/data/recycle_shop.h`](../../src/data/recycle_shop.h) |
-| Spinda's dance | Juice Bar talk + Spinda's behaviour script in the café station files (cues 40 / 41); `SPECIAL_TEXT_SPINDA_JUICE_SERVE` resumes the order after the dance |
+| Spinda's dance | Juice Bar talk + Spinda's behaviour script in the café station files (cues 40 / 41); `SPECIAL_TEXT_SPINDA_JUICE_SERVE` resumes the order after the dance and shows the menu again. Each of the two Juice Bar texts returns -1 when the player leaves; its `COND_EQUAL(-1, …)` must come right after the `SPECIAL_TEXT` (a result is only matched by the COND commands directly after it, not after a `LABEL`), or leaving loops back into the dance |
 | Team tables | Café lives kinds 10–13; member selection `GetTeamSlotMembers` in [`src/ground_lives.c`](../../src/ground_lives.c) |
 | New items | [`include/constants/item.h`](../../include/constants/item.h), [`data/item/`](../../data/item/), Wonder Gummi in [`src/items.c`](../../src/items.c) (`GetBestGummiIndexForTypes`) and [`src/dungeon_item_action.c`](../../src/dungeon_item_action.c) |
 | Strings | [`src/data/locale/spinda_cafe_usa.h`](../../src/data/locale/spinda_cafe_usa.h) |

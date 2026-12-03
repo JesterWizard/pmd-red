@@ -60,12 +60,16 @@ static const struct ScriptCommand s_gs229_g1_s0_lives0_dlg2[] = {
     SELECT_ANIMATION(2),
     UPDATE_NAME(UPDATE_NAME_ACTOR_SELF, 0x0, 0x0),
     WAIT(1),
+    /* A SPECIAL_TEXT's result is matched only by the COND_* commands right
+     * after it (ResolveJump stops at any other command, a LABEL included),
+     * so each COND_EQUAL(-1) ("left") follows its SPECIAL_TEXT directly. */
     SPECIAL_TEXT(SPECIAL_TEXT_SPINDA_JUICE_BAR, 0, 0),
-  LABEL(0), /* = 0x00 */
     COND_EQUAL(-1, /* to label */ 1),
+  LABEL(0), /* = 0x00 */
     ALERT_CUE(CAFE_CUE_SPINDA_DANCE),
     AWAIT_CUE(CAFE_CUE_SPINDA_DANCE_DONE),
     SPECIAL_TEXT(SPECIAL_TEXT_SPINDA_JUICE_SERVE, 0, 0),
+    COND_EQUAL(-1, /* to label */ 1),
     JUMP_LABEL(0),
   LABEL(1), /* = 0x01 */
     JUMP_SCRIPT(END_TALK),

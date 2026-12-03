@@ -2181,7 +2181,7 @@ path is printed. The script exits 1 when a check fails. It builds the tools
 (`make -C scripts/cloud`), then:
 
 1. `vanilla_sha1`: `rm -f pmd_red.elf pmd_red.gba && make STORY=vanilla` must
-   give sha1 `27b588f5...`, then the sky build is restored.
+   give sha1 `28ecda6b...`, then the sky build is restored.
 2. It builds the test ROMs with the hooks below and copies each ROM and its ELF
    to `build/sky_tests/roms/`. The plain build goes last, so `pmd_red.gba` is
    the normal ROM again afterwards. Build logs are in `build/sky_tests/logs/`.

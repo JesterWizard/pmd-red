@@ -7,7 +7,7 @@ import sys
 
 from harness import check, expect, fail
 
-VANILLA_SHA1 = "27b588f57f1d435b11c806d6120c03fcf18e7b65"
+VANILLA_SHA1 = "28ecda6b569af9594b25ce966a63fab1e062de34"
 
 
 def make(root, log, *args):
@@ -19,7 +19,7 @@ def make(root, log, *args):
         fail(f"make {' '.join(args)} failed (log {log}):\n      " + "\n      ".join(tail))
 
 
-@check("vanilla", "STORY=vanilla stays byte-identical (sha1 27b588f5...), then the sky build is restored",
+@check("vanilla", "STORY=vanilla stays byte-identical (sha1 28ecda6b...), then the sky build is restored",
        stage="first")
 def vanilla_sha1(t):
     root, logs = t.env["root"], t.env["logs"]
