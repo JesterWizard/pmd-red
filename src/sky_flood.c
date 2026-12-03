@@ -12,7 +12,9 @@
  * graphics/custom/sky_flood/flood.png): the water 64x64, the edge 32x64, the
  * crest 64x16. The band is OBJs: the crest row, then the water to the bottom,
  * the edge in front; OBJ priority 2 (behind the text box, BG0/BG1), in front
- * of the actors (sprite list 0).
+ * of the actors by OAM order (AddSpriteOnTop; EoS's foam covers the fleeing
+ * team, melonDS m05d0616, where the flood is a BG layer over the OBJs; with
+ * AddSprite's bucket 0 every actor was drawn over the water).
  *
  * Scripts: SKY_FLOOD(top) starts it, its crest top `top` px down the screen
  * (EoS's 55 on a 192-px screen, 39 here: the GBA's view is 16 px lower);
@@ -106,7 +108,7 @@ static void Add(u16 tile, s32 shape, s32 size, s32 x, s32 y)
     SpriteSetTileNum(&sprite, FLOOD_TILE_NUM + tile);
     SpriteSetX(&sprite, x & 0x1FF);
     SpriteSetY(&sprite, y & 0xFF);
-    AddSprite(&sprite, 0, NULL, NULL);
+    AddSpriteOnTop(&sprite);
 }
 
 /* Every ground frame (src/ground_main.c). */
@@ -121,9 +123,6 @@ void SkyFlood_Draw(void)
         sFloodX -= FLOOD_SPEED;
     edge = sFloodX >> 8;
     water = edge + FLOOD_EDGE_W / 2;   /* the water starts under the foam */
-    /* the leading edge (32x64: shape 2 tall, size 3), down to the bottom */
-    for (y = sFloodTop; y < DISPLAY_HEIGHT; y += 64)
-        Add(FLOOD_EDGE_TILE, 2, 3, edge, y);
     /* the crest (64x16: shape 1 wide, size 2) and the water (64x64): EoS's
      * band slides in as one picture, its streaks with it */
     for (x = water; x < DISPLAY_WIDTH; x += 64) {
@@ -131,6 +130,10 @@ void SkyFlood_Draw(void)
         for (y = sFloodTop + 16; y < DISPLAY_HEIGHT; y += 64)
             Add(FLOOD_WATER_TILE, 0, 3, x, y);
     }
+    /* the leading edge (32x64: shape 2 tall, size 3), down to the bottom;
+     * added last, so in front of the water (AddSpriteOnTop) */
+    for (y = sFloodTop; y < DISPLAY_HEIGHT; y += 64)
+        Add(FLOOD_EDGE_TILE, 2, 3, edge, y);
 }
 
 #endif /* SKY_STORY */

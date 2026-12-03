@@ -39,6 +39,18 @@ and _06_09.
    | `MAP_SKY_WATERFALL_VISION_2` | V05P02A | the vision's leaves (grey) |
    | `MAP_SKY_HOT_SPRING_SKY` | V05P03A | the sky over the Hot Spring |
 
+   The waterfall (D04P11A, streamed: 2471 tiles) animates as EoS's: its
+   BPA (749 tiles, 3 frames of 6 ground frames; 847 tiles with the flips
+   baked) has frames 1-2 in `data/map_bg_anim/ED0411A1.bpa`, which the
+   streamer re-uploads where the view shows them ([SkyDemake.md](SkyDemake.md#eos-maps),
+   tile animation on streamed maps); each frame is pixel-identical to
+   EoS's (`--compare --frame N`). Check `ch5_waterfall_animates` (and
+   `ch11_waterfall_animates` for chapter 11's `MAP_SKY_WATERFALL_CH11`).
+   The chapter card (`tools/make_sky_chapter_cards.py`) is still one
+   picture of frame 0: EoS's `back_SetBanner2(LEVEL_D04P11A, ...)` shows
+   the level itself, presumably with its BPA running (not checked in
+   melonDS).
+
    Not maps: S04P01A (a black screen) and S02P01A (the scream's red
    backdrop) are drawn as in chapter 3 (src/sky_scream.c); V02P06A (the night
    sky) is EoS's top screen, left out as in chapters 1-4; S01P01A is EoS's
@@ -146,22 +158,31 @@ and _06_09.
      and the arrow are EoS's pixels (`tools/make_sky_world_map_marks.py`,
      `graphics/custom/sky_world_map/marks.png`).
    - **The visions** (m05d0314, m05a0302, m05d0614, m05d0615, m05a0704): EoS's
-     black `screen_FlushOut` tints the scene blue-violet, as chapter 3's
-     visions: `SKY_VISION_TINT` (on at the flush, off at `screen_FlushIn`);
+     black `screen_FlushOut(.., 6, ..)` tints the scene blue-violet, as chapter 3's
+     visions: `SKY_VISION_TINT` (on at the flush, off at `screen_FlushIn`); the
+     replays and memories (`.., 8, ..`: m05d0314 / m05d0614 sector 0, m05a0606,
+     m05d0312, m05d0335, m05d0612, the night's m03d0312 / m03d0412) are EoS's
+     warm flashback tint, `SKY_VISION_TINT_WARM` (melonDS, m03d0312);
      after the scream the vision clears its white first.
    - **The flood** (m05d0615's vision and m05d0616, `supervision_SpecialActing(7)`,
      3 ends it; `src/sky_flood.c`, `SKY_FLOOD`): a band of water, its foam
      crest 55 px down EoS's screen (39 on the GBA), rushes in from the right
      at 2.3 px a frame with a wall of foam in front and streaks every 64 px;
      the pictures are cut from EoS's frames (`tools/make_sky_flood_fx.py`,
-     `graphics/custom/sky_flood/flood.png`).
+     `graphics/custom/sky_flood/flood.png`). It goes in front of the actors
+     (`AddSpriteOnTop`): EoS's foam covers the fleeing team (melonDS).
    - **The Hot Spring's bathers** (m05a0603, m05a0606): EoS's own water
      effects 625-629 (`EFFECT_STUCK_IN_YELLOW_WATER*`, the rings;
      `tools/make_sky_eos_effects.py`, `SKY_EFFECT_STUCK_IN_YELLOW_WATER*`) at
      the feet, a patch of the spring's colour over each body below its
      waterline (by depth; `src/sky_actor_effect.c`), and no shadow: EoS's
      `ResetOutputAttribute(256)` is Red's actor flag 0x1000000
-     (`CLEAR_OBJ_FLAGS`).
+     (`CLEAR_OBJ_FLAGS`). The patch and the rings go in front of the actors
+     with `AddSpriteOnTop` (`src/sprite.c`: the ground loop draws its effects
+     after `sub_8005180` flattened the sprite buckets, where `AddSprite`'s
+     bucket 0 put them behind every actor, so the bodies showed through), the
+     patch first and the rings over it, at the actors' OBJ priority 2 so the
+     text box covers them.
    - Kecleon in m03d0312: the SSA places `NPC_TEST001` for the
      `NPC_KAKUREON1` the script names (`ENT_STAND_INS`).
 
@@ -172,7 +193,10 @@ and _06_09.
    level-1 panel: `--crop-chunks 0 0 21 14`), `MAP_SKY_THAT_SHAPE`
    (S02P01A), and the guild's and Treasure Town's maps under gs184 map ids
    (`MAP_SKY_*_CH5`). Objects: `SKY_OBJ_SPLASH` (86, d04p11a1), `SKY_OBJ_LEAF`
-   (87, v05p02a1), `SKY_OBJ_GEYSER` (88, v05p03a1, 252 tiles). Scene SEs
+   (87, v05p02a1), `SKY_OBJ_GEYSER` (88, v05p03a1, 160 tiles; its pieces with
+   image -1 draw an earlier piece's VRAM block, which `convert_eos_wan_to_ax.py`
+   reads from the raw meta-frames, `wan_raw_frames`: skytemple's reader hands
+   them the previous piece's image, which cut gaps into the spout). Scene SEs
    555-563 (`SE_SKY_FLASH_LIGHT` .. `SE_SKY_WATERFALL_DASH`,
    `tools/eos_music/sky_red_se_map.py`).
 
@@ -216,17 +240,56 @@ hall, T01P03A. The demake:
   group 0 the hall's free roam, group 1 m00p0501 (translated by
   `eos_import.py`). Entries: 1 from the square, 3 the first visit, 4 after
   it; the square's entry 8 is outside the Dojo's door.
+- The first visit is marked in GBA bit 15 (`SKY_DOJO_FLAG_SEEN`;
+  `eos_import.py` maps EoS's bit 12 there, `BIT_FLAGS`): the GBA's bit 12 is
+  `SKY_DEMO_FLAG_DONE`, so sharing it sent every Continue after the first
+  visit back to a chapter's start (at (15, 4), a bed save Continued replayed
+  chapter 12's card, the dimensional scream and the teams' cheer: DEC-186).
+  Check: `dojo_seen_flag`.
 - Marowak (enter07): "Welcome to Marowak Dojo" with Info / Cancel and
   EoS's Info lines. EoS leaves him silent at exactly (6, 0); the demake has
   him talk from (6, 0).
 - The up-right doorway (enter02, EoS `main_EnterTraining`): Red's maze list
   (`SPECIAL_TEXT_DOJO_LIST`, which in the sky build also stores the maze in
   `DUNGEON_ENTER`), then EoS's caution and Yes / No; Yes enters the maze
-  (`DUNGEON_ENTER_VAR`, Red's command 0x07 with -1). The mazes are Red's
-  (every course listed, `all_makuhita_dojo`). Out of a maze, won or lost,
-  `GETOUT_T00E01A` and EVENT_DIVIDE bring the team back to the doorway.
+  (`DUNGEON_ENTER_VAR`, Red's command 0x07 with -1). Red's 17 mazes are
+  listed (every course, `all_makuhita_dojo`), 5 floors each
+  (`gRuntimeConfig.pmd2_training_grounds`).
+- The mazes' floors are EoS's (DEC-150): EoS's ten mazes (dungeons 180-189,
+  `BALANCE/mappa_s.bin` floor list 0x35, 5 floors each) are
+  `src/data/sky_dojo_maze_floors.h` (`tools/make_sky_dungeon_floors.py ...
+  --floors 0x35:5k:5`, one call a maze), played under Red's maze of the same
+  type (`sDojoMazeOfRedMaze` in `src/sky_story.c`: Normal and Flying ->
+  Normal/Fly, Fire and Dark -> Dark/Fire, Water and Rock -> Rock/Water,
+  Electric and Steel -> Elec/Steel, Ice and Ground -> Ice/Ground, Fighting
+  and Psychic -> Fight/Psych, Poison and Bug -> Poison/Bug; Grass, Dragon,
+  Ghost). So: EoS's species (Normal/Fly: Doduo and Staravia) at levels 1,
+  10, 20, 25, 35, EoS's layouts and traps, and the floor items Oran Berries,
+  Poké and Escape Orbs (Red's mazes had no items). Red's maze tileset and
+  music stay (EoS's are not converted). The Final Maze and the Explorer Maze
+  are not there.
+- Out of a maze `GETOUT_T00E01A` and EVENT_DIVIDE bring the team back, and
+  group 2 plays m00p0901: with Marowak in front of the team, "Oh! You've
+  completed it! ..." when cleared (`STARTMODE_DUNGEON_WON`, EoS's
+  GROUND_START_MODE 8), "Ack! You couldn't get through... But one must try
+  and try again..." when fainted or escaped with an Escape Orb (EoS's 9-11);
+  then the hall's free roam where they stand (entry 4). Not ported: the
+  first time every maze is cleared (EoS bits 14-24: "You've cleared all the
+  training mazes!" and the Joy Seed; the GBA's scenario bit flag has no 11
+  bits left) and the Final Maze's lines.
 - T01P04A (the Final Maze's room, the hall's left doorway in EoS's
   post-game) is not converted.
+
+## Chimecho Assembly
+
+EoS opens the Assembly in chapter 5: Chimecho announces it on guild B1F at
+(5, 5)-(6, 0) (um0502's earlier branch), and from (6, 1) every station's
+Chimecho talk ends in `message_Menu(MENU_TEAM_ASSEMBLY)`. The demake's is
+`SPECIAL_TEXT_TEAM_ASSEMBLY` ([`src/sky_assembly.c`](../../src/sky_assembly.c)):
+Chimecho's EoS lines (text_e.str 1053, 1054, 1062-1064) around Red's friend
+list of every recruit (A: Red's party menu: Join Team, Standby, Make Leader,
+...). She stands behind her counter, so an invisible object on it takes the
+talk (`ch3/refresh_talk.py`). Check: `town_assembly` (`town7`, (7, 2)).
 
 ## The guild's boards
 
@@ -247,8 +310,23 @@ next dungeon, the one not open to jobs yet (`DUNGEON_REQUEST_LIST`); the
 names line up. The demake's "Where would you like to go?" lists use
 `{ICON_STORY_DUNGEON}`: Mt. Bristle at (4, 5)-(4, 6), Waterfall Cave from
 (6, 2). The other dungeons get `{JOB_MARK_<dungeon>}`, Red's envelope when
-the Job List has a job there and a blank otherwise
+the Job List has a job there and a blank otherwise, and the places without
+jobs (Waterfall Cave once cleared, the Hot Spring, Cancel) `{ICON_BLANK_MARK}`,
+a blank of the same width, so every name starts in the same column
 ([`src/custom_graphics.c`](../../src/custom_graphics.c), `GetSkyIconChar`).
+
+The list is in the order the places opened (Beach Cave first, the newest
+last, then Cancel); the story's next dungeon is marked `*` in its `CHOICE`
+(Red's menus' default item), so the cursor starts on it. The question is
+`{SKY_ONE_ROW_BOX}` (a box one text row high at the bottom of the screen,
+[`src/string_format.c`](../../src/string_format.c)), which leaves the menu
+above it 12 tile rows (8 places) instead of 9. A longer list is in pages
+of 8 (`SkyMenuSetScroll`, [`src/menu_input.c`](../../src/menu_input.c)):
+Left / Right turn the page (wrapping; the cursor keeps its row, or takes the
+page's last), Up / Down wrap on the page, and Red's page arrows on the
+frame's top right show the other pages (left unless on the first, right
+unless on the last). It opens on its cursor's page (the story dungeon's,
+near the end); the window is cleared before a page is drawn.
 
 ## Where the team stands after a scene
 
@@ -264,7 +342,8 @@ it was in EoS instead of jumping to a map entry.
 - `make DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_ENTER_EVENT`: the crossroads'
   "Waterfall Cave" the first time (EVENT_M05_03 into the dungeon).
 - `make DEBUG_BOOT_EVENT=SKY_WATERFALL_CAVE_DEBUG_EVENT`: straight into B1F.
-- `make DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT`: Marowak Dojo's first visit at (6, 2).
+- `make DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT`: Marowak Dojo's first visit at (6, 2);
+  the mazes are through the doorway up and right.
 - `make DEBUG_BOOT_EVENT=SKY_BOARDS_DEBUG_EVENT`: the guild's two boards, then
   the crossroads' list with its marks, over and over.
 
@@ -278,7 +357,10 @@ cleared result); `ch5` plays the card, the morning, Continue and the briefing
 to (6, 2); `ch5cave` plays EVENT_M05_03, the dungeon, EVENT_M05_06_09 with the
 save, the night and chapter 6's morning at (7, 0) (SkyChapter6.md), checking each scene's map in
 EoS's order, the world map's marks, the flood and the bathers (their OBJs in
-OAM); `dojo` plays the Dojo's first visit to the hall's free roam; `boards`
+OAM; `ch5_bathers_in_front`: the patches before the actors in OAM, at
+priority 2); `dojo` plays the Dojo's first visit to the hall's free roam, enters the
+Normal Maze (B1F: EoS's species and items), faints there (the leader's HP
+poked to 1) and checks Marowak's m00p0901 lines; `boards`
 takes a job from each board (look at it with the snaps below).
 
 Debugging: `SKY_REG_EVENTS=1` prints the drivers' steps as they happen;

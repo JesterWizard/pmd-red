@@ -46,7 +46,7 @@ bool8 CreateGulpinShop(u32 mode, s16 pokeSpecies, Move *moves)
     else
         sGulpinShopWork->monPortraitPtr = NULL;
 
-    faceFile = GetDialogueSpriteDataPtr(LINK_SHOP_KEEPER);
+    faceFile = GetDialogueSpriteDataPtr(LINK_SHOP_SPECIES);
     sGulpinShopWork->monPortrait.faceFile = faceFile;
     sGulpinShopWork->monPortrait.faceData = (PortraitGfx *) faceFile->data;
 

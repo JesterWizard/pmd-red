@@ -86,8 +86,9 @@ ROMS = {
     "jobreward": dict(vars=["DEBUG_BOOT_EVENT=SKY_JOB_REWARD_DEBUG_EVENT"], driver=drivers.story, frames=5000,
                       what="back from a job run with two jobs done (an outlaw, a rescue): the rewards at the guild's B1F, "
                            "then the day's end"),
-    "dojo": dict(vars=["DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT"], driver=drivers.dojo, frames=8000,
-                 what="Marowak Dojo's first visit at (6, 2): m00p0501, then the hall's free roam"),
+    "dojo": dict(vars=["DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT"], driver=drivers.dojo, frames=16000,
+                 what="Marowak Dojo's first visit at (6, 2): m00p0501, the hall's free roam, the Normal Maze's B1F "
+                      "(EoS's floor) and a faint: m00p0901"),
     "ch5": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH5_START"], driver=drivers.ch5, frames=30000,
                 what="chapter 5 from its card: the morning, Continue, EVENT_M05_01_02 (the vision, the world map) "
                      "to free roam at (6, 2)"),
@@ -138,6 +139,18 @@ ROMS = {
     "ch10town": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT", "DEBUG_BOOT_SCENARIO=12,3"],
                      driver=drivers.ch10town, frames=30000,
                      what="(12, 3): the square's west exit plays EVENT_M11_05 (Dusknoir in town) to B2F (12, 4)"),
+    "town7": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT", "DEBUG_BOOT_SCENARIO=7,2"],
+                  driver=drivers.town, frames=20000,
+                  what="Treasure Town at (7, 2) (chapter 6): the square, Kecleon Market, the green brother's shop"),
+    "town13": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT", "DEBUG_BOOT_SCENARIO=13,1"],
+                   driver=drivers.town, frames=20000,
+                   what="Treasure Town at (13, 1) (chapter 10b): Electivire, Chansey, Xatu, the Kecleon shop"),
+    "beachcave": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT", "DEBUG_BOOT_SCENARIO=7,2"],
+                      driver=drivers.beachcave, frames=15000,
+                      what="the beach at (7, 2): its cave mouth asks, Yes goes into Beach Cave"),
+    "bluffbush": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT", "DEBUG_BOOT_SCENARIO=7,2"],
+                      driver=drivers.bluffbush, frames=12000,
+                      what="Sharpedo Bluff at (7, 2): the greenery over the cave's mouth stops the team, A does nothing"),
     "shops": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT", "DEBUG_BOOT_SCENARIO=12,5"],
                   driver=drivers.town_shops, frames=20000,
                   what="(12, 5): Treasure Town's Electivire Link Shop, Chansey Day Care and Xatu Appraisal"),
@@ -160,17 +173,17 @@ ROMS = {
                      driver=drivers.ch11gate, frames=30000,
                      what="(14, 1): the gate's way into the guild plays EVENT_M13_03 (the plan) to B1F (14, 2)"),
     "ch11desert": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_START", "DEBUG_BOOT_SCENARIO=14,2"],
-                       driver=drivers.ch11desert, frames=30000,
+                       driver=drivers.ch11desert, frames=70000,
                        what="(14, 2): the crossroads' Northern Desert: EVENT_M13_04 into the dungeon (14, 4)"),
     "ch11end": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_START", "DEBUG_BOOT_SCENARIO=14,5"],
                     driver=drivers.ch11end, frames=40000,
                     what="Northern Desert cleared: EVENT_M13_07 to the morning (14, 5), EVENT_M13_09 to B2F "
                          "(14, 6)"),
     "ch11quick": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_START", "DEBUG_BOOT_SCENARIO=14,6"],
-                      driver=drivers.ch11quick, frames=40000,
+                      driver=drivers.ch11quick, frames=60000,
                       what="(14, 6): the crossroads' Quicksand Cave: EVENT_M14_01 into the dungeon (15, 1)"),
     "ch11rest": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_START", "DEBUG_BOOT_SCENARIO=15,2"],
-                     driver=drivers.ch11rest, frames=30000,
+                     driver=drivers.ch11rest, frames=50000,
                      what="Quicksand Pit's rest stop (15, 2): the way on (m14a0501) into Quicksand Pit"),
     "ch11lake": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_START", "DEBUG_BOOT_SCENARIO=15,3",
                            f"DEBUG_BOOT_SEED={WATERFALL_SEED}", f"DEBUG_BOOT_LEVEL={GROUDON_LEVEL}"],
@@ -180,6 +193,10 @@ ROMS = {
     "ch12cave": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH12_START", "DEBUG_BOOT_SCENARIO=15,4"],
                      driver=drivers.ch12cave, frames=30000,
                      what="(15, 4): the crossroads' Crystal Cave: EVENT_M15_01 into the dungeon (16, 1)"),
+    "ch12cave16": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH12_START", "DEBUG_BOOT_SCENARIO=16,0"],
+                       driver=drivers.ch12cave, frames=30000,
+                       what="(16, 0) (the day after (15, 4)'s address): the crossroads' Crystal Cave: "
+                            "EVENT_M15_01 into the dungeon (16, 1), not Crystal Crossing"),
     "ch12crystals": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH12_START", "DEBUG_BOOT_SCENARIO=16,2"],
                          driver=drivers.ch12crystals, frames=40000,
                          what="the crystal room (16, 2): the hint, the crystals to blue: EVENT_M15_06 into "
@@ -196,6 +213,9 @@ ROMS = {
     "ch9": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH9_START"], driver=drivers.ch9, frames=30000,
                  what="chapter 9 from (11, 0): the card, Steam Cave's way in, the way on, the guild at the lake, "
                       "into Steam Cave"),
+    "ch9cave": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH9_START", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
+                           f"DEBUG_BOOT_LEVEL={GROUDON_LEVEL}"], driver=drivers.ch9cave, frames=90000,
+                     what="chapter 9 into Steam Cave and through its floors (DEC-162)"),
     "ch9rest": dict(vars=["DEBUG_BOOT_EVENT=SKY_REST_STOP_DEBUG_EVENT"], driver=drivers.ch9rest, frames=12000,
                      what="Upper Steam Cave's rest stop at (11, 4): the free roam, the way on into Upper Steam Cave"),
     "ch9peak": dict(vars=["DEBUG_BOOT_EVENT=SKY_STEAM_CAVE_PEAK_DEBUG_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
@@ -205,6 +225,9 @@ ROMS = {
     "ch7horn": dict(vars=["DEBUG_BOOT_EVENT=SKY_HORN_CAMP_DEBUG_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
                           f"DEBUG_BOOT_LEVEL={APPLE_WOODS_LEVEL}"], driver=drivers.ch7horn, frames=90000,
                     what="Mt. Horn's camp at (9, 4): the way on, Mt. Horn 1F-14F, (10, 0): chapter 8's base camp"),
+    "cafe12": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT", "DEBUG_BOOT_SCENARIO=12,3"],
+                   driver=drivers.cafe, frames=12000,
+                   what="the crossroads at (12, 3) (chapter 10): Spinda's Café is open, Spinda talks"),
     "cafe": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT"], driver=drivers.cafe, frames=12000,
                  what="the crossroads at (8, 7): down to Spinda's Café, Spinda, back up; the list's Hot Spring"),
     "crossave": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT"], driver=drivers.crossave, frames=9000,
@@ -214,7 +237,7 @@ ROMS = {
     "ch3": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.ch3, frames=48000,
                 what="chapter 3 from its card: the morning, Continue, Treasure Town, the free roam's story "
                      "triggers (the shop, the visions), Bidoof, into Mt. Bristle"),
-    "ch4": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH4_START"], driver=drivers.ch4, frames=36000,
+    "ch4": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH4_START"], driver=drivers.ch4, frames=37000,
                 what="chapter 4 from its card: the morning, Continue, EVENT_M04_01 to the sentry post, "
                      "the sentry-duty mini-game, Chatot's results, the next morning (5, 5)"),
     "perfect": dict(vars=["DEBUG_BOOT_EVENT=SKY_SENTRY_DUTY_EVENT"], driver=drivers.sentry_perfect, frames=16000,
@@ -222,8 +245,9 @@ ROMS = {
                          "(confetti, the rewards)"),
     "sentry": dict(vars=["DEBUG_BOOT_EVENT=SKY_SENTRY_DUTY_EVENT"], driver=drivers.story, frames=9000,
                    what="the sentry-duty mini-game alone (Loudred's offer), mashed through"),
-    "scenes": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.debug_scenes, frames=40000,
-                   what="the debug menu's Scenes: from chapter 3's crew room to m02a0111, then to m03a1308; "
+    "scenes": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.debug_scenes, frames=70000,
+                   what="the debug menu's Scenes: from chapter 3's crew room to m02a0111, m06a0501, m08a1101, "
+                        "then m03a1308; "
                         "the story goes on from each"),
     "sky": dict(vars=[], driver=drivers.jukebox, frames=16000,
                 what="the normal sky ROM: boot, the Sky Jukebox"),

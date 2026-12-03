@@ -31,7 +31,7 @@ empty in EoS; the townsfolk's um13 / um14 talks are in the free roam).
 | EVENT_M13_07 | Northern Desert cleared | m13a0701 (D14P11A: the desert's end, (14, 5)), m13a0801 (the report), dinner, c00a0301 (the night), c00a0201 (the morning) |
 | EVENT_M13_09 | leaving the crew room at (14, 5) | m13a0901, m13d0712 (D14P11A: the vision), m13a0903 ((14, 6)); the free roam on B2F |
 | EVENT_M14_01 | the crossroads' "Quicksand Cave" at (14, 6) | m14a0101 (D14P11A: (15, 1)), m05d0334 (the waterfall's vision again), m14a0112, m14a0103 (D14P12A: the fall); into Quicksand Cave |
-| EVENT_M14_03 | the crossroads' "Quicksand Cave" at (15, 1) | m14a0301; into Quicksand Cave |
+| EVENT_M14_03 | the crossroads' "Quicksand Cave" at (15, 1) - (15, 3) | m14a0301; into Quicksand Cave |
 | EVENT_M14_02A | fainted in Quicksand Cave | m14a0201 (B1F), dinner, the morning |
 | (the rest stop) | Quicksand Cave cleared | D15P21A's free roam |
 | EVENT_M14_05 | the rest stop's way on | m14a0501 ("Yes": (15, 2) the first time; into Quicksand Pit) |
@@ -72,7 +72,14 @@ empty in EoS; the townsfolk's um13 / um14 talks are in the free roam).
 
   After it `SKY_CH11_GETOUT_EVENT` runs (its scriptID3 in src/code_80A26CC.c).
 - **Maps**: `MAP_SKY_NORTHERN_DESERT` (D13P11A), `MAP_SKY_QUICKSAND_CAVE_WAY_IN`
-  (D14P11A, its palette animation kept), `MAP_SKY_QUICKSAND_CAVE` (D14P12A),
+  (D14P11A, its palette animation kept), `MAP_SKY_QUICKSAND_CAVE` (D14P12A,
+  `--crop-chunks 5 1 13 12`: whole, its 2229 tiles were streamed and the
+  falling sand's BPA stood still; cropped to what m14a0103 shows, 772 tiles,
+  the BPA flows as EoS's, `ED1412A1.bpa`. m14a0103's camera and actors move by
+  (-120, -24) px, in `tools/event_editor/ch11/station.py`. Its upper layer is
+  the sand strands, which EoS draws over the team: this map alone keeps
+  actors behind the front layer, `GroundSprite_ActorsBehindFrontLayer` in
+  src/ground_sprite.c),
   `MAP_SKY_UNDERGROUND_LAKE` (D15P41A), `MAP_SKY_UNDERGROUND_LAKE_VIEW` /
   `_VIEW_2` (V14P03A / V14P04A: their upper layers alone, `--upper-only`:
   opaque everywhere, and both layers do not fit one view), `MAP_SKY_WORLD_MAP_4`;
@@ -116,13 +123,15 @@ empty in EoS; the townsfolk's um13 / um14 talks are in the free roam).
   `SKY_CH11_ARRIVAL_EVENT`; EVENT_DIVIDE_SECOND at (14, 0) plays it, any other
   (14, x) is the free roam. The gate's way into the guild runs
   `SKY_CH11_GUILD_EVENT` at (14, 1); the crossroads' list has Northern Desert
-  first from (14, 2) (Amp Plains is a plain run after chapter 10b); leaving
+  (its cursor) from (14, 2) (Amp Plains is a plain run after chapter 10b); leaving
   the crew room runs `SKY_CH10_ADDRESS_EVENT`, which sets (14, 3) at (14, 2),
   plays m13a0502 at (14, 4) and `SKY_CH11_VISION_EVENT` (no address) at
   (14, 5). A save from the old demo end at (14, 0) goes on with chapter 11;
   one from the end at (14, 6) goes on with the next morning.
 - **M14 flow**: `SKY_QUICKSAND_CAVE_ENTER_EVENT` (`EVENT_M01E04B_L006`, the
-  crossroads' list has Quicksand Cave first from (14, 6)),
+  crossroads' list has Quicksand Cave (its cursor) from (14, 6); by EoS's ranges:
+  EVENT_M14_01 at (14, 6) - (15, 0), EVENT_M14_03 at (15, 1) - (15, 3), a
+  plain run from (15, 4)),
   `SKY_QUICKSAND_WAY_ON_EVENT` (`_L007`, the rest stop's way on), and
   `SKY_CH11_GETOUT_EVENT` after each of the three dungeons (table above).
   The address at (15, 0)-(15, 3) is m14a0202 (no c00a0101). After Mesprit,
@@ -168,8 +177,25 @@ groups 32 and 33, gs189 group 29), played after the scene.
 ## Differences from EoS
 
 - EoS's clouds dissolve; the GBA fades between the two panels.
-- m14a0802 / m14a0803's screen effects as time stops
-  (`supervision_SpecialActing`) and m14a0103's slide heights are not drawn.
+- m14a0802 / m14a0803's time stop (`supervision_SpecialActing(17)` /
+  `(18)`, until `(3)`): EoS sweeps a jagged cyan-white lightning bolt, with
+  sparks, dotted rings and a glowing ball, across the picture at about 3 px a
+  frame (leftwards in m14a0802, rightwards in m14a0803), and the picture behind
+  the bolt is grey stone. The GBA draws the bolt (`SKY_TIME_STOP dir=1 / 2`,
+  then `dir=0`: src/sky_scream.c's modes 3 / 4, its pixels generated at run
+  time), but greys the *whole* picture as the bolt crosses
+  (palette_fade_util.c's `SKY_TINT_STONE` levels): V14P03A / V14P04A use 13 of
+  the 16 BG palettes, so there is no room for a grey copy on one side of the
+  bolt. The bolt is 16 px wide (EoS's swings wider). `ch11/station.py` puts the
+  commands in.
+- m14a0103's slide heights are not drawn.
+- V14P04A's first frame (m14a0803's `screen_FadeIn` of 0 frames) shows
+  garbled tiles in its top 64 lines for one frame (streamed tiles not yet
+  loaded); it did before the time stop too.
+
+The flashbacks' `screen_FlushOut(.., 8, 0, 0, 0)` (m13d0712, m14d0122 at the
+desert's end) warm the scene in EoS (melonDS: G x3/4, B x1/2):
+`SKY_VISION_TINT_WARM`; m05d0334 (chapter 5's vision again, kind 8) too. They were drawn black.
 
 Checked and the same as EoS (not differences): no save is forced on the
 night after Northern Desert (EVENT_M13_07's `$COMPULSORY_SAVE_POINT` 11
@@ -201,11 +227,16 @@ other Crystal lines (scenarios (15, 4) on).
 ([`checks/chapter11.py`](../../scripts/cloud/sky_regression/checks/chapter11.py)):
 `ch11gate` walks into the guild at (14, 1) (EVENT_M13_03 to B1F at (14, 2));
 `ch11desert` takes the crossroads' Northern Desert (EVENT_M13_04 into the
-dungeon at (14, 4)); `ch11end` plays EVENT_M13_07 to the morning at (14, 5)
+dungeon at (14, 4)) and clears it with the debug menu's R+B (`ch11_desert_rb`:
+EVENT_M13_07 to the morning at (14, 5), as a real clear); `ch11end` plays EVENT_M13_07 to the morning at (14, 5)
 and EVENT_M13_09 to B2F's free roam at (14, 6); `ch11quick` takes the
 crossroads' Quicksand Cave (EVENT_M14_01's four scenes into the dungeon at
-(15, 1)); `ch11rest` takes the rest stop's way on (m14a0501 to Quicksand Pit
-at (15, 2)); `ch11lake` plays EVENT_M14_06 into Underground Lake, beats
-Mesprit (`ch11_mesprit`) and plays EVENT_M14_08_09 to its save at (15, 3);
+(15, 1)), then clears it with the debug menu's R+B (`ch11_quicksand_rb`: out
+to the rest stop's free roam at (15, 1), as a real clear); `ch11rest` takes the rest stop's way on (m14a0501 to Quicksand Pit
+at (15, 2)) and clears it with R+B (`ch11_quicksand_pit_rb`: EVENT_M14_06 into
+Underground Lake at (15, 3)); `ch11lake` plays EVENT_M14_06 into Underground Lake, beats
+Mesprit (`ch11_mesprit`) and plays EVENT_M14_08_09 to its save at (15, 3)
+(`ch11_time_stop`: m14a0802's bolt leftwards, m14a0803's rightwards, each to
+full stone, off by the world map);
 Continued, chapter 12 (`ch12_morning`). `ch10b_clearing` now goes on through EVENT_M13_01 to the square's
 free roam at (14, 1).

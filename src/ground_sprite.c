@@ -102,9 +102,18 @@ void sub_80A62F0(void)
 /* Explorers of Sky draws its ground actors over both map layers (what covers
  * an actor is an object sprite): on the EoS maps the actors and their shadows
  * take BG2's priority, so the upper layer (ladders, shop counters, floor
- * patches) is behind them. Red's dual-layer maps (the café) keep priority 3. */
+ * patches) is behind them. Red's dual-layer maps (the café) keep priority 3.
+ * Quicksand Cave's way in (D14P12A) is the exception: its upper layer is the
+ * falling sand, which EoS draws over the team (m14a0103). */
 static bool8 GroundSprite_ActorsBehindFrontLayer(s16 map)
 {
+    /* EoS P03P01A / P03P02A: the waterfalls are its front layer, and m09a0701
+     * walks the team behind the right one (EoS's (66, 64), (68, 64)); the
+     * actors take priority 3, under the falls, as on Red's dual-layer maps.
+     * Actors with lives flag 0x80000 (EoS SetOutputAttribute) stay over it. */
+    if (map == MAP_SKY_FOGGY_FOREST_END || map == MAP_SKY_FOGGY_FOREST_END_CH9
+        || map == MAP_SKY_QUICKSAND_CAVE)
+        return TRUE;
     if (map >= MAP_SKY_STORM_SEA && map < MAP_COUNT)
         return FALSE;
     return sub_80A4D48(map);
@@ -830,6 +839,16 @@ void sub_80A7040(struct UnkGroundSpriteStruct *ptr, s32 a1_, s32 a2_, s32 a3)
         }
     }
     else {
+#ifdef SKY_STORY
+        /* EoS's SetEffect replaces the actor's running effect. Red only
+         * started the new one once the old had ended, so a looping effect
+         * (the laugh) dropped it and played on for good: Dusknoir's laugh
+         * in m11a0501 ("NONE" and "!" on one frame), Diglett's in m13a0101. */
+        if (ptr->unk5C != -1) {
+            sub_800DC14(ptr->unk5C);
+            ptr->unk5C = -1;
+        }
+#endif
         ptr->unk58 = a1;
         ptr->unk5A = a2;
         ptr->unk60 = a3;

@@ -477,6 +477,24 @@ void MonTryPickUpItem(Entity *entity)
         s32 newQuantity;
 
         if (gDungeon->unk644.hasInventory && !_entityInfo->isNotTeamMember) {
+#ifdef SKY_STORY
+            /* Only the bag's current capacity: the array holds INVENTORY_SIZE,
+             * but slots past GetBagCapacity() are not in the bag. Counting them
+             * found an "empty slot" in a full bag, AddItemToInventory refused,
+             * the item stayed and a partner tried again every turn (DEC-180);
+             * as in Red, a full bag leaves the held-item slot. */
+            s32 capacity = GetBagCapacity();
+
+            if (capacity > INVENTORY_SIZE)
+                capacity = INVENTORY_SIZE;
+            for (i = 0; i < capacity; i++) {
+                carriedItems[i] = &gTeamInventoryRef->teamItems[i];
+                inventoryIds[i] = i;
+            }
+            carriedItems[capacity] = &_entityInfo->heldItem;
+            inventoryIds[capacity] = -1;
+            nItems = capacity + 1;
+#else
             for (i = 0; i < INVENTORY_SIZE; i++) {
                 carriedItems[i] = &gTeamInventoryRef->teamItems[i];
                 inventoryIds[i] = i;
@@ -484,6 +502,7 @@ void MonTryPickUpItem(Entity *entity)
             carriedItems[INVENTORY_SIZE] = &_entityInfo->heldItem;
             inventoryIds[INVENTORY_SIZE] = -1;
             nItems = INVENTORY_SIZE + 1;
+#endif
         }
         else {
             carriedItems[0] = &_entityInfo->heldItem;

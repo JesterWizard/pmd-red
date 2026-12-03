@@ -85,3 +85,16 @@ def ch9_rest_stop(t):
     sc2, loc = t.run.data["rest_dungeon"]
     expect(loc[0] == UPPER_STEAM_CAVE, f"dungeon {loc} (expected {UPPER_STEAM_CAVE}: Frosty Grotto plays Upper Steam Cave)")
     return f"{where} at {sc} ({colours} colours); into Upper Steam Cave at {sc2}"
+
+
+@check("ch9cave", "Steam Cave is walked floor by floor to its end and the game goes on (DEC-162: no freeze "
+                   "after the first floor)")
+def ch9_cave(t):
+    yield from t.wait_event("ch9cave_after")
+    floors = sorted(int(k.rsplit("_", 1)[1]) for k in t.events if k.startswith("ch9cave_floor_"))
+    run = sorted((n, k) for k, n in t.events.items() if k.startswith("ch9cave"))
+    expect(not any(k.endswith("stuck") for k in t.events if k.startswith("ch9cave")), f"stuck on a floor: {run}")
+    expect(len(floors) >= 2, f"floors {floors}: {run}")
+    sc, where, dungeon = t.run.data["ch9cave_after"]
+    expect(not dungeon, f"still in a dungeon at {sc}")
+    return f"floors {floors}; then {where} at {sc}"

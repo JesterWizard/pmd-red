@@ -21,10 +21,9 @@ Spinda, Wynaut, Wobbuffet), um06 sectors 35 + 36 at (7, 3)-(7, 5), 5 at
 (7, 6), um07 sector 2 at (8, 1)-(8, 4), 65 at (8, 5)-(8, 6), 8 from (8, 7),
 um08 sector 2 at (9, 0)-(9, 1); the Hot Spring um06 sector 3 at (7, 0)-(7, 5),
 5 at (7, 6), um07 sector 10 at (8, 1)-(8, 2), 6 at (8, 3), 8 from (8, 4) (EoS
-um0700's choices), its bathers in the water (chapter 5's SKY_ACTOR_EFFECT). EoS's Juice Bar and Recycle Shop (their own menus) said
-they are not in the demo; the café's keepers' talk scripts were since edited
-in place (SpindaCafe.md, "Explorers of Sky demake": Red's Juice Bar and
-Recycle Shop, by scenario ranges). Running it again does nothing.
+um0700's choices), its bathers in the water (chapter 5's SKY_ACTOR_EFFECT). EoS's Juice Bar and Recycle Shop are Red's own
+(src/spinda_cafe.c, src/recycle_shop.c). Running it again does nothing; ch3/refresh_talk.py
+regenerates the talk scripts for every scenario.
 """
 import re
 import subprocess
@@ -83,17 +82,41 @@ def num(v):
     return int(v) if v == int(v) else v
 
 
+def juice_bar(lab):
+    """Red's Juice Bar (src/spinda_cafe.c) in place of EoS's: its menu, then each order
+    (result 0) served (SPECIAL_TEXT_SPINDA_JUICE_SERVE, its menu again) until the team
+    leaves. Only result 0 loops: a loop on "not -1" (Red's café station) never ends here."""
+    return (f"    SPECIAL_TEXT SPECIAL_TEXT_SPINDA_JUICE_BAR 0 0   # EoS CORO_EVENT_S30_07: Red's Juice Bar\n"
+            f"  LABEL {lab}\n"
+            f"    COND_EQUAL 0 {lab + 1}\n"
+            f"    JUMP_SCRIPT END_TALK\n"
+            f"  LABEL {lab + 1}\n"
+            f"    SPECIAL_TEXT SPECIAL_TEXT_SPINDA_JUICE_SERVE 0 0\n"
+            f"    JUMP_LABEL {lab}")
+
+
+RECYCLE = "    SPECIAL_TEXT SPECIAL_TEXT_RECYCLE_SHOP 0 0   # EoS's Recycle Shop (CORO_EVENT_S30_04-06, Project P): Red's"
+
+
 def talk_script(talk, name, level, src, npc):
     lines = talk.script(name, level, src, npc)
     text = "\n".join(lines)
+    labs = iter(range(980, 1000, 2))   # above the draft's labels (900..): renumbered below
     for coro, shop in SHOPS.items():
-        text = re.sub(rf"    # TODO eos: supervision_ExecuteCommon\({coro}\);",
-                      f'    MSG_INSTANT text="{{CENTER_ALIGN}}{shop} is not in this demo."   # EoS {coro} (its menus)', text)
+        if shop == "Spinda's Juice Bar":
+            text = re.sub(rf"    # TODO eos: supervision_ExecuteCommon\({coro}\);", lambda _m: juice_bar(next(labs)), text)
+        else:
+            text = re.sub(rf"    # TODO eos: supervision_ExecuteCommon\({coro}\);", RECYCLE.format(coro), text)
     # EoS's Project P branch (its SUB30_* flags: which of the Recycle Shop's
-    # coroutines runs): the shop's line
+    # coroutines runs): the shop
     text = re.sub(r"    JUMPIF_ARRAY SUB30_TREASURE_DISCOVER .*?\n(  LABEL (\d+)\n)(?=    JUMP_SCRIPT END_TALK)",
-                  '    MSG_INSTANT text="{CENTER_ALIGN}The Recycle Shop is not in this demo."   # EoS Project P / the Recycle Shop\n',
-                  text, flags=re.S)
+                  RECYCLE.format("Project P") + "\n", text, flags=re.S)
+    # the same coroutine twice in a row (EoS: one per flag branch): once
+    out = []
+    for ln in text.split("\n"):
+        if not (out and ln == out[-1] and ln.startswith("    SPECIAL_TEXT SPECIAL_TEXT_RECYCLE_SHOP")):
+            out.append(ln)
+    text = "\n".join(out)
     return S.renumber(text)
 
 

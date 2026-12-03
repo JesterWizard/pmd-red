@@ -114,7 +114,9 @@ MAPS = [
          what="the guild's B2F (EoS G01P04A, station UM03)",
          links={0: ((60.5, 31.5, "WEST"), (60.5, 34)), 1: ((40.5, 24.5, "SOUTH"), (40.5, 21.5)),
                 2: ((73, 35.5, "WEST"), (77, 35.5)), 3: ((52.5, 27.5, "SOUTH"), (52.5, 24.5)),
-                4: ((8, 35.5, "EAST"), (4, 35.5))},
+                4: ((8, 35.5, "EAST"), (4, 35.5)),
+                5: ((42, 28.5, "SOUTH"), (38, 28.5)),    # where m11a0201 leaves them (EoS m22, m23)
+                6: ((59.5, 30.5, "NORTH"), (55.5, 30.5))},  # where m11a0502 leaves them
          exits=[(39, 11, 3, 2, "to SKY_GUILD_B1F_CH3 2"), (0, 31, 2, 7, "to SKY_GUILD_MESS_HALL_CH3 1"),
                 (50, 21, 5, 2, "to SKY_GUILD_WIGGLYTUFF_CH3 1"), (79, 31, 2, 7, "to SKY_GUILD_CREW_ROOM_CH3 1")],
          signs=[(4.5, 32.5, 5, 1, "G01P04A", "enter24"), (76.5, 32.5, 5, 1, "G01P04A", "enter25")],
@@ -220,9 +222,12 @@ MAPS = [
          links={1: ((8, 22.5, "EAST"), (4, 22.5)), 2: ((25.5, 23, "SOUTH"), (19.5, 23))},
          exits=[(0, 19, 2, 7, "crew_exit")],
          signs=[(7.5, 21.5, 5, 1, "G01P07A", "enter07")],
-         # EoS enter.sse layer 5: stepping onto the beds saves (enter04); not when the morning
-         # starts on them (entry 2)
-         link_events={1: [(24, 21, 3, 3, "G01P07A", "enter04")]}),
+         # EoS enter.sse layer 5: stepping onto the beds saves (enter04), from either entry: a
+         # morning that starts on the bed (entry 2) saves once the hero steps off and back on
+         # (an event added under a lives counts as already entered: GroundEvent_Add ->
+         # GroundLives_CancelBlank_2; a SCRIPT_TYPE_07 event fires on stepping in only), as in EoS
+         link_events={1: [(24, 21, 3, 3, "G01P07A", "enter04")]},
+         shared_events={2: 1}),
 ]
 # Treasure Town's townsfolk at (4, 1)-(4, 4) (EoS T01P01A / T01P02A UM03 sector 10)
 FOLK = {
@@ -242,10 +247,20 @@ TOWN2_EXTRA = [("NPC_RURIRI", 47, 17.5, "WEST", None), ("NPC_SURIIPU", 43, 18.5,
 
 # shopkeepers who stand inside their building's doorway, which the map's front layer
 # (EoS's upper layer) draws over: drawn over it (EoS shows them)
-FRONT = {"NPC_GARUURA"}
+FRONT = {"NPC_GARUURA", "NPC_EREKIBURU"}
 
 # shopkeepers behind a counter: (rows down to the counter's front, its width in tiles)
-COUNTERS = {"NPC_KAKUREON1": (2, 2), "NPC_KAKUREON2": (2, 2), "NPC_GARUURA": (2, 2), "NPC_YOMAWARU": (2, 2)}
+COUNTERS = {"NPC_KAKUREON1": (2, 2), "NPC_KAKUREON2": (2, 2), "NPC_GARUURA": (2, 2), "NPC_YOMAWARU": (2, 2),
+            "NPC_EREKIBURU": (2, 2)}
+
+# enter.sse layer 99's shopkeepers that EoS's enter00 destroys before a scenario
+# (`def N for actor X`: `if scn($SCENARIO_MAIN) >= [a, b]` ... else Destroy()):
+# (group, sector, (a, b), EoS actor, x, y, facing, talk source). Shown from (a, b)
+# by the map's enter script; tools/event_editor/ch3/refresh_talk.py puts them in
+# gs181 (DEC-147, DEC-168). Marowak (def 3, (6, 0)) is not on layer 99: the dojo.
+LATE_NPCS = [(8, 36, (8, 0), "NPC_EREKIBURU", 22.5, 20.5, "SOUTH", ("T01P01A", "enter06")),
+             (8, 37, (12, 0), "NPC_RAKKII", 34, 44.5, "SOUTH", ("T01P01A", "enter07")),
+             (9, 31, (12, 0), "NPC_NEITYIO", 30, 43.5, "SOUTH", ("T01P02A", "enter09"))]
 
 # the scripts the exits run that are not a plain map change
 SPECIAL_EXITS = {
@@ -368,6 +383,17 @@ def ends_flow(stmts):
                             or (stmts[-1].kind == "call" and stmts[-1].name == "JumpCommon"))
 
 
+# EoS's service menus Red has no system for: the talk before them plays, then a notice
+NOT_IN_DEMO = {"MENU_SWAP_SHOP": "Croagunk's Swap Shop", "MENU_DAY_CARE": "Chansey Day Care",
+               "MENU_APPRAISAL": "Xatu Appraisal"}
+# ... except these, which end with the menu's own greeting instead (EoS text_e.str): Red has no
+# Exclusive Items to swap, so Croagunk greets and the talk ends
+MENU_GREETING = {"MENU_SWAP_SHOP": [
+    "# eos: message_Menu(MENU_SWAP_SHOP) / MENU_SWAP_SHOP2: Red has no Exclusive Items to swap: the shop's greeting only",
+    "PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL",
+    'MSG_NPC who=TALK_A text=" Meh-heh-heh. Welcome to the\\nCroagunk Swap Shop."   # EoS MENU_SWAP_SHOP\'s greeting (text_e 945)',
+    "TEXTBOX_CLEAR"]}
+
 # the free roam's talk: one script binds the names it speaks with in slots 7-9 (no two
 # talk scripts run at once)
 TALK_SLOTS = ["TALK_A", "TALK_B", "TALK_C"]
@@ -419,7 +445,10 @@ class Talk:
             for k, (_, scs) in enumerate(groups):
                 for a, b in scs:
                     out.append(f"    JUMPIF_SCENE_EQ SCENARIO_MAIN {a} {b} {900 + k}")
-            out.append("    JUMP_SCRIPT END_TALK")
+            # a scenario SCN does not list (a chapter added later, a debug skip): the
+            # latest one's branch, so a shopkeeper still opens the shop (DEC-149)
+            last = next(k for k, (_, scs) in enumerate(groups) if SCN[-1] in scs)
+            out.append(f"    JUMP_LABEL {900 + last}   # another scenario: the latest one's")
         for k, (body, scs) in enumerate(groups):
             if len(groups) > 1:
                 out.append(f"  LABEL {900 + k}   # scenario {', '.join(f'({a}, {b})' for a, b in scs)}")
@@ -436,6 +465,7 @@ class Talk:
         if me is not None:
             me.spawned = True
         keep = []
+        notice = None
         for s in body:
             if s.kind == "call" and s.name in DROP_CALLS and (s.target is None or not me or
                                                              E.re.sub(r"^ACTOR_", "", str(s.target[1])) != me.eos):
@@ -446,9 +476,18 @@ class Talk:
                 break         # CORO_END_TALK: the script ends with JUMP_SCRIPT END_TALK
             if s.kind == "ctrl" and s.name in ("end", "hold", "return"):
                 break
+            notice = next((k for k in NOT_IN_DEMO if f"message_Menu({k})" in s.src), None)
+            if notice:
+                break          # a service Red has no system for: its talk, then a notice
             keep.append(s)
         rows = []
         tr.block(keep, me, rows)
+        if notice in MENU_GREETING:
+            # the speaker is the talking NPC itself (its EoS name: bound to TALK_A below)
+            rows += ["TEXTBOX_CLEAR"] + [r.replace("who=TALK_A", f"who={me.npc}") if me is not None else r
+                                         for r in MENU_GREETING[notice]]
+        elif notice:
+            rows += ["TEXTBOX_CLEAR", f'MSG_INSTANT text="{{CENTER_ALIGN}}{NOT_IN_DEMO[notice]} is not in this demo."']
         lines = []
         names = {}
         for r in rows:
@@ -465,6 +504,10 @@ class Talk:
             if r.startswith("EXECUTE_FUNCTION"):
                 lines.append("    HALT   # the event takes over")
                 break
+        # message_SetFaceOnly's speaker comes as NPC_<name>+SKY_SPEAKER_FACE_ONLY: the bare
+        # name, as every other who= here (Spinda's "Hopes and dreams..." is his own face)
+        lines = [re.sub(r"\bwho=NPC_([A-Z]\w*)\+SKY_SPEAKER_FACE_ONLY", r"who=\1+SKY_SPEAKER_FACE_ONLY", ln)
+                 for ln in lines]
         # names: the speaker itself is TALK_A, the hero and the partner keep theirs, others B, C
         out = []
         own = me.npc if me is not None else None
@@ -485,6 +528,8 @@ class Talk:
                 bind.append(f"    UPDATE_NAME kind=ACTOR_TYPE who={n} id={'0x21' if n == 'PLAYER' else '0x22'}")
         for ln in lines:
             ln = re.sub(r"\bwho=([A-Z]\w*)", lambda m: f"who={slot.get(m.group(1), m.group(1))}", ln)
+            # an expression is C as it stands (the bare name alone gets NPC_ added)
+            ln = re.sub(r"\bwho=(TALK_[ABC])\+", r"who=NPC_\1+", ln)
             ln = re.sub(r"@([A-Z]\w*)@", lambda m: "@" + slot.get(m.group(1), m.group(1)) + "@", ln)
             out.append(ln)
         return bind + out + ["    JUMP_SCRIPT END_TALK"]
@@ -607,7 +652,10 @@ def build(rom) -> str:
             evs = m.get("link_events", {}).get(link, [])
             if evs:
                 for x, y, w, h, lv, sc in evs:
-                    out += [ln.replace(f"script g{g}_ev_{sc}   #", f"script g{g}_ev_{sc} control=GETOUT_NORMAL type=SCRIPT_TYPE_02   #")
+                    # SCRIPT_TYPE_07: an event the hero steps into (GroundEvent flag 0x20), as EoS's;
+                    # SCRIPT_TYPE_02's 0x40 also fires on every step taken inside it (an exit's
+                    # bump), so a hero standing on it would be asked at every step
+                    out += [ln.replace(f"script g{g}_ev_{sc}   #", f"script g{g}_ev_{sc} control=GETOUT_NORMAL type=SCRIPT_TYPE_07   #")
                             for ln in talk.script(f"g{g}_ev_{sc}", lv, sc, None)] + [""]
                 out.append("```c")
                 out.append(f"/* EoS {m['level']} enter.sse: the events at entry {link} */")
@@ -656,6 +704,8 @@ def build(rom) -> str:
             st += [f"  LABEL {100 + link}", f"    SELECT_LIVES group=-1 sector={sec}"]
             if m["_linkev"].get(link):
                 st.append(f"    SELECT_EVENTS g=-1 s={sec}")
+            elif m.get("shared_events", {}).get(link):   # another entry's events (its sector)
+                st.append(f"    SELECT_EVENTS g=-1 s={linksec[m['shared_events'][link]]}")
             st.append("    JUMP_LABEL 2")
         st += ["  LABEL 2", "    SELECT_EVENTS g=-1 s=0   # the exits"]
         if m["bgm"]:
@@ -764,10 +814,10 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     # event plays EoS's EVENT_M05_03 / _05 and enters it (sky_ch5_events.h).
     JUMPIF_SCENE_LT SCENARIO_MAIN 6 2 5
     ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=6 text="{ICON_STORY_DUNGEON}Waterfall Cave"
-    CHOICE label=1 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=3 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
     CHOICE label=4 text="{JOB_MARK_TINY_WOODS}Beach Cave"
+    CHOICE label=3 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=1 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
+    CHOICE label=6 text="{ICON_STORY_DUNGEON}Waterfall Cave"
     CHOICE label=2 text="Cancel"
     JUMP_LABEL 2
   LABEL 6
@@ -777,16 +827,16 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     # (4, 5) / (4, 6): Mt. Bristle is the story's next dungeon (EoS's "!" mark)
     JUMPIF_SCENE_LT SCENARIO_MAIN 4 7 7
     ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=1 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=3 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
     CHOICE label=4 text="{JOB_MARK_TINY_WOODS}Beach Cave"
+    CHOICE label=3 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=1 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
     CHOICE label=2 text="Cancel"
     JUMP_LABEL 2
   LABEL 7
     ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Where would you like to go?"
-    CHOICE label=1 text="{ICON_STORY_DUNGEON}Mt. Bristle"
-    CHOICE label=3 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
     CHOICE label=4 text="{JOB_MARK_TINY_WOODS}Beach Cave"
+    CHOICE label=3 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=1 text="{ICON_STORY_DUNGEON}Mt. Bristle"
     CHOICE label=2 text="Cancel"
     JUMP_LABEL 2
   LABEL 1
@@ -818,9 +868,46 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     JUMP_SCRIPT END_TALK
 end
 
-script g7_beach_cave control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS D01P11A enter02: Beach Cave
+script g7_beach_cave control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS D01P11A enter02: Beach Cave (DEC-170)
     DEBUGINFO
-    MSG_INSTANT text="{CENTER_ALIGN}The Beach Cave is not in this demo."
+    JUMPIF_SCENE_LT SCENARIO_MAIN 4 5 0   # EoS: before (4, 5) the partner says no
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 9 1 1   # the expedition's preparations
+    JUMPIF_SCENE_EQ SCENARIO_MAIN 14 1 2   # getting ready for Grovyle
+    TEXTBOX_CLEAR
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Would you like to go to the Beach Cave?"
+    CHOICE label=3 text="Yes"
+    CHOICE label=4 text="No"
+  LABEL 4
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 3
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 60
+    NEXT_DUNGEON frames=30 dungeon=TINY_WOODS   # EoS main_EnterAdventure(1) (Beach Cave: Red's Tiny Woods, as the crossroads' list)
+    HALT
+  LABEL 0
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" We can't take any detours."
+    MSG_NPC who=PARTNER text=" We have the guild's work to\\ndo now."
+    MSG_NPC who=PARTNER text=" Bidoof's waiting at the guild.\\nWe have to hurry!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 1
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" If we're late now, they'll leave\\nus behind on the expedition!"
+    MSG_NPC who=PARTNER text=" When we're ready for the\\nexpedition, we have to go back to the guild."
+    MSG_NPC who=PARTNER text=" We have to let Chatot know\\nwe're ready!"
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 2
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" No, we can't, {NAME_0}."
+    MSG_NPC who=PARTNER text=" Aren't we supposed to get ready\\nfor capturing Grovyle first?"
+    MSG_NPC who=PARTNER text=" We'll go back to the guild as\\nsoon as we're ready."
+    TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
 

@@ -103,16 +103,13 @@ script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     BGM_STOP
     SKY_CHAPTER_CARD 12   # EoS chapter card "The Only Option" (back_SetBanner2(LEVEL_V03P09A, 0, 156, 140, 12,)
     SELECT_MAP SKY_GUILD_B2F_CH12   # the chapter card shows at this map load
-    # eos: back_SetEffect(5, 0); (with back_SetBackEffect(2): SKY_BACK_EFFECT 2 blends the layers)
-    # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
-    FADE_IN wait=TRUE frames=45
-    SET_PLACE_MODE 4
-    FADE2_IN wait=TRUE frames=0
-    WAIT 160
-    FADE_OUT wait=TRUE frames=45
-    FADE2_OUT wait=TRUE frames=0
-    # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
-    WAIT 15
+    # eos: back_SetEffect(5, 0); (the chapter card's)
+    # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE); (the chapter card's)
+    # eos: screen_FadeInAll(1, 45); (the chapter card's)
+    # eos: Wait(160); (the chapter card's)
+    # eos: screen_FadeOutAll(1, 45); (the chapter card's)
+    # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER); (the chapter card's)
+    # eos: Wait(15); (the chapter card's)
     SELECT_MAP SKY_GUILD_B2F_CH12
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
@@ -120,7 +117,7 @@ script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_LIVES group=-1 sector=3   # EoS supervision_Acting(3)
     SKY_CAMERA_SET x=304 y=180   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=30
-    FADE2_IN wait=TRUE frames=0   # the text layer (screen_FadeOutAll faded it)
+    SET_PLACE_MODE 4
     BGM_SWITCH SKY_WIGGLYTUFFS_GUILD_REMIX
     WAIT 30
     UPDATE_NAME kind=ACTOR_TYPE who=MAGNEZONE id=SKY_LIVES_MAGNEZONE   # slot 9 is shared (more than 10 names)
@@ -658,7 +655,7 @@ script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=4 color=RGB_U32(0x80, 0x60, 0x40)
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=4 color=RGB_U32(0x80, 0x60, 0x40)
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=4 color=RGB_U32(0x80, 0x60, 0x40)
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0);
     WAIT 30
     PORTRAIT place=KEEP who=PLAYER emotion=PAINED
     MSG_QUIET who=PLAYER text="(Here it comes...)"
@@ -668,7 +665,7 @@ script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=4 color=RGB_U32(0x80, 0x60, 0x40)
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=4 color=RGB_U32(0x80, 0x60, 0x40)
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=4 color=RGB_U32(0x80, 0x60, 0x40)
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0);
     WAIT 30
     MSG_QUIET who=PLAYER text="(The dizziness is starting...)"
     TEXTBOX_CLEAR
@@ -677,7 +674,7 @@ script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g1_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=680
+    DEBUGINFO line=677
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -724,7 +721,7 @@ script g1_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g1_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=727
+    DEBUGINFO line=724
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -767,7 +764,7 @@ script g1_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g1_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
-    DEBUGINFO line=770
+    DEBUGINFO line=767
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -814,7 +811,7 @@ script g1_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
 end
 
 script g1_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
-    DEBUGINFO line=817
+    DEBUGINFO line=814
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -878,7 +875,7 @@ script g1_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
 end
 
 script g1_s1_chimecho   # EoS actor NPC_CHIRIIN, layer 1
-    DEBUGINFO line=881
+    DEBUGINFO line=878
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHIMECHO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -917,7 +914,7 @@ script g1_s1_chimecho   # EoS actor NPC_CHIRIIN, layer 1
 end
 
 script g1_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
-    DEBUGINFO line=920
+    DEBUGINFO line=917
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CORPHISH id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -962,7 +959,7 @@ script g1_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
 end
 
 script g1_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
-    DEBUGINFO line=965
+    DEBUGINFO line=962
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SUNFLORA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1003,7 +1000,7 @@ script g1_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
 end
 
 script g1_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
-    DEBUGINFO line=1006
+    DEBUGINFO line=1003
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 78
@@ -1034,7 +1031,7 @@ script g1_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
 end
 
 script g1_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
-    DEBUGINFO line=1037
+    DEBUGINFO line=1034
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DUGTRIO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1077,7 +1074,7 @@ script g1_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
 end
 
 script g1_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
-    DEBUGINFO line=1080
+    DEBUGINFO line=1077
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 90
@@ -1114,7 +1111,7 @@ script g1_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
 end
 
 script g1_s1_dusknoir   # EoS actor NPC_YONOWAARU, layer 1
-    DEBUGINFO line=1117
+    DEBUGINFO line=1114
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DUSKNOIR id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1160,7 +1157,7 @@ script g1_s1_dusknoir   # EoS actor NPC_YONOWAARU, layer 1
 end
 
 script g1_s2_wigglytuff   # EoS actor NPC_PUKURIN, layer 2
-    DEBUGINFO line=1163
+    DEBUGINFO line=1160
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 94
@@ -1171,7 +1168,7 @@ script g1_s2_wigglytuff   # EoS actor NPC_PUKURIN, layer 2
 end
 
 script g1_s2_chatot   # EoS actor NPC_PERAPPU, layer 2
-    DEBUGINFO line=1174
+    DEBUGINFO line=1171
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1222,7 +1219,7 @@ script g1_s2_chatot   # EoS actor NPC_PERAPPU, layer 2
 end
 
 script g1_s3_magnezone   # EoS actor NPC_JIBAKOIRU, layer 3
-    DEBUGINFO line=1225
+    DEBUGINFO line=1222
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=MAGNEZONE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1234,7 +1231,7 @@ script g1_s3_magnezone   # EoS actor NPC_JIBAKOIRU, layer 3
 end
 
 script g1_s3_magnemite   # EoS actor NPC_KOIRU, layer 3
-    DEBUGINFO line=1237
+    DEBUGINFO line=1234
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -1246,7 +1243,7 @@ script g1_s3_magnemite   # EoS actor NPC_KOIRU, layer 3
 end
 
 script g1_s3_magnemite2   # EoS actor NPC_KOIRU2, layer 3
-    DEBUGINFO line=1249
+    DEBUGINFO line=1246
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -1290,7 +1287,7 @@ end
 # ------------------------------------------------------------------------
 
 script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=1293
+    DEBUGINFO line=1290
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=GROVYLE id=SKY_LIVES_GROVYLE   # the text names it
@@ -1328,13 +1325,13 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 5
     FANFARE_PLAY2 SE_SKY_VISION_CUT   # EoS se_Play(5139)
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=5 color=RGB_U32(0xFF, 0xFF, 0xFF)
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0);
     JUMP_LABEL 4
   LABEL 6
     JUMP_LABEL 8
   LABEL 7
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=6 color=RGB_U32(0x00, 0x00, 0x00)
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=5 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    SKY_VISION_TINT on=SKY_VISION_TINT_BLUE   # EoS screen_FlushOut(1, 0, 6, 0, 0, 0);
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=5 color=RGB_U32(0xFF, 0xFF, 0xFF)
     WAIT 30
     JUMP_LABEL 2
   LABEL 8
@@ -1342,7 +1339,7 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g2_s0_azelf   # EoS actor NPC_AGUNOMU, layer 0
-    DEBUGINFO line=1345
+    DEBUGINFO line=1342
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=AZELF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1353,7 +1350,7 @@ script g2_s0_azelf   # EoS actor NPC_AGUNOMU, layer 0
 end
 
 script g2_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
-    DEBUGINFO line=1356
+    DEBUGINFO line=1353
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=GROVYLE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1378,7 +1375,7 @@ end
 # ------------------------------------------------------------------------
 
 script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=1381
+    DEBUGINFO line=1378
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=SUNFLORA id=SKY_LIVES_SUNFLORA   # the text names it
@@ -1620,7 +1617,7 @@ script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g3_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=1623
+    DEBUGINFO line=1620
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1675,7 +1672,7 @@ script g3_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g3_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=1678
+    DEBUGINFO line=1675
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1695,7 +1692,7 @@ script g3_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g3_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
-    DEBUGINFO line=1698
+    DEBUGINFO line=1695
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1724,7 +1721,7 @@ script g3_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
 end
 
 script g3_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
-    DEBUGINFO line=1727
+    DEBUGINFO line=1724
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1745,7 +1742,7 @@ script g3_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
 end
 
 script g3_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
-    DEBUGINFO line=1748
+    DEBUGINFO line=1745
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1770,7 +1767,7 @@ script g3_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
 end
 
 script g3_s1_chimecho   # EoS actor NPC_CHIRIIN, layer 1
-    DEBUGINFO line=1773
+    DEBUGINFO line=1770
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHIMECHO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1793,7 +1790,7 @@ script g3_s1_chimecho   # EoS actor NPC_CHIRIIN, layer 1
 end
 
 script g3_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
-    DEBUGINFO line=1796
+    DEBUGINFO line=1793
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CORPHISH id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1818,7 +1815,7 @@ script g3_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
 end
 
 script g3_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
-    DEBUGINFO line=1821
+    DEBUGINFO line=1818
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SUNFLORA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1846,7 +1843,7 @@ script g3_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
 end
 
 script g3_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
-    DEBUGINFO line=1849
+    DEBUGINFO line=1846
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 84
@@ -1864,7 +1861,7 @@ script g3_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
 end
 
 script g3_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
-    DEBUGINFO line=1867
+    DEBUGINFO line=1864
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DUGTRIO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1887,7 +1884,7 @@ script g3_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
 end
 
 script g3_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
-    DEBUGINFO line=1890
+    DEBUGINFO line=1887
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 76
@@ -1909,7 +1906,7 @@ script g3_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
 end
 
 script g3_s1_dusknoir   # EoS actor NPC_YONOWAARU, layer 1
-    DEBUGINFO line=1912
+    DEBUGINFO line=1909
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DUSKNOIR id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1929,7 +1926,7 @@ script g3_s1_dusknoir   # EoS actor NPC_YONOWAARU, layer 1
 end
 
 script g3_s2_wigglytuff   # EoS actor NPC_PUKURIN, layer 2
-    DEBUGINFO line=1932
+    DEBUGINFO line=1929
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
@@ -1962,7 +1959,7 @@ end
 # ------------------------------------------------------------------------
 
 script g4_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=1965
+    DEBUGINFO line=1962
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=MESPRIT id=SKY_LIVES_MESPRIT   # the text names it
@@ -1970,7 +1967,7 @@ script g4_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=184 y=168   # EoS camera_SetMyself<performer 0>
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
@@ -1980,26 +1977,26 @@ script g4_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_NPC who=MESPRIT text=" I know that the Time Gear from\nFogbound Lake was stolen!"
     TEXTBOX_CLEAR
     FADE_OUT wait=TRUE frames=30
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0);
     RET
 end
 
 script g4_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=1988
+    DEBUGINFO line=1985
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g4_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=1995
+    DEBUGINFO line=1992
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g4_s0_mesprit   # EoS actor NPC_EMURITTO, layer 0
-    DEBUGINFO line=2002
+    DEBUGINFO line=1999
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=MESPRIT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2017,7 +2014,7 @@ end
 # ------------------------------------------------------------------------
 
 script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2020
+    DEBUGINFO line=2017
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=WIGGLYTUFF id=SKY_LIVES_WIGGLYTUFF   # the text names it
@@ -2493,7 +2490,7 @@ script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g5_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=2496
+    DEBUGINFO line=2493
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2527,7 +2524,7 @@ script g5_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g5_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=2530
+    DEBUGINFO line=2527
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2570,7 +2567,7 @@ script g5_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g5_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
-    DEBUGINFO line=2573
+    DEBUGINFO line=2570
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2640,7 +2637,7 @@ script g5_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
 end
 
 script g5_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
-    DEBUGINFO line=2643
+    DEBUGINFO line=2640
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2694,7 +2691,7 @@ script g5_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
 end
 
 script g5_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
-    DEBUGINFO line=2697
+    DEBUGINFO line=2694
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2742,7 +2739,7 @@ script g5_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
 end
 
 script g5_s1_chimecho   # EoS actor NPC_CHIRIIN, layer 1
-    DEBUGINFO line=2745
+    DEBUGINFO line=2742
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHIMECHO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2788,7 +2785,7 @@ script g5_s1_chimecho   # EoS actor NPC_CHIRIIN, layer 1
 end
 
 script g5_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
-    DEBUGINFO line=2791
+    DEBUGINFO line=2788
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CORPHISH id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2835,7 +2832,7 @@ script g5_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
 end
 
 script g5_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
-    DEBUGINFO line=2838
+    DEBUGINFO line=2835
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SUNFLORA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2887,7 +2884,7 @@ script g5_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
 end
 
 script g5_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
-    DEBUGINFO line=2890
+    DEBUGINFO line=2887
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 76
@@ -2930,7 +2927,7 @@ script g5_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
 end
 
 script g5_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
-    DEBUGINFO line=2933
+    DEBUGINFO line=2930
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DUGTRIO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2982,7 +2979,7 @@ script g5_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
 end
 
 script g5_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
-    DEBUGINFO line=2985
+    DEBUGINFO line=2982
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -3023,7 +3020,7 @@ script g5_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
 end
 
 script g5_s1_dusknoir   # EoS actor NPC_YONOWAARU, layer 1
-    DEBUGINFO line=3026
+    DEBUGINFO line=3023
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DUSKNOIR id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3048,7 +3045,7 @@ script g5_s1_dusknoir   # EoS actor NPC_YONOWAARU, layer 1
 end
 
 script g5_s2_wigglytuff   # EoS actor NPC_PUKURIN, layer 2
-    DEBUGINFO line=3051
+    DEBUGINFO line=3048
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=WIGGLYTUFF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3098,7 +3095,7 @@ end
 # ------------------------------------------------------------------------
 
 script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3101
+    DEBUGINFO line=3098
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -3142,7 +3139,7 @@ script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g6_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=3145
+    DEBUGINFO line=3142
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3157,7 +3154,7 @@ script g6_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g6_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=3160
+    DEBUGINFO line=3157
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3182,7 +3179,7 @@ end
 # ------------------------------------------------------------------------
 
 script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3185
+    DEBUGINFO line=3182
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -3234,7 +3231,7 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g7_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=3237
+    DEBUGINFO line=3234
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -3246,7 +3243,7 @@ script g7_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g7_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=3249
+    DEBUGINFO line=3246
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3260,7 +3257,7 @@ script g7_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g7_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
-    DEBUGINFO line=3263
+    DEBUGINFO line=3260
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3279,7 +3276,7 @@ end
 # ------------------------------------------------------------------------
 
 script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3282
+    DEBUGINFO line=3279
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -3317,7 +3314,7 @@ script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g8_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=3320
+    DEBUGINFO line=3317
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3332,7 +3329,7 @@ script g8_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g8_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=3335
+    DEBUGINFO line=3332
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3357,7 +3354,7 @@ end
 # ------------------------------------------------------------------------
 
 script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3360
+    DEBUGINFO line=3357
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -3443,7 +3440,7 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g9_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=3446
+    DEBUGINFO line=3443
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3463,7 +3460,7 @@ script g9_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g9_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=3466
+    DEBUGINFO line=3463
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3495,7 +3492,7 @@ script g9_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g9_s0_obj0_d16p31a4   # EoS object D16P31A4_43, layer 0
-    DEBUGINFO line=3498
+    DEBUGINFO line=3495
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
     SELECT_ANIMATION 3   # EoS SetAnimation(10)
@@ -3503,7 +3500,7 @@ script g9_s0_obj0_d16p31a4   # EoS object D16P31A4_43, layer 0
 end
 
 script g9_s0_obj1_d16p31a3   # EoS object D16P31A3_41, layer 0
-    DEBUGINFO line=3506
+    DEBUGINFO line=3503
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
     SELECT_ANIMATION 3   # EoS SetAnimation(10)
@@ -3511,7 +3508,7 @@ script g9_s0_obj1_d16p31a3   # EoS object D16P31A3_41, layer 0
 end
 
 script g9_s0_obj2_d16p31a6   # EoS object D16P31A6_51, layer 0
-    DEBUGINFO line=3514
+    DEBUGINFO line=3511
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
     SELECT_ANIMATION 3   # EoS SetAnimation(10)
@@ -3534,7 +3531,7 @@ end
 # ------------------------------------------------------------------------
 
 script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3537
+    DEBUGINFO line=3534
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -3558,7 +3555,7 @@ script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g10_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=3561
+    DEBUGINFO line=3558
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3566,14 +3563,14 @@ script g10_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g10_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=3569
+    DEBUGINFO line=3566
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g10_s0_obj0_d16p31a4   # EoS object D16P31A4_43, layer 0
-    DEBUGINFO line=3576
+    DEBUGINFO line=3573
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
     SELECT_ANIMATION 3   # EoS SetAnimation(10)
@@ -3581,7 +3578,7 @@ script g10_s0_obj0_d16p31a4   # EoS object D16P31A4_43, layer 0
 end
 
 script g10_s0_obj1_d16p31a3   # EoS object D16P31A3_41, layer 0
-    DEBUGINFO line=3584
+    DEBUGINFO line=3581
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
     SELECT_ANIMATION 3   # EoS SetAnimation(10)
@@ -3589,7 +3586,7 @@ script g10_s0_obj1_d16p31a3   # EoS object D16P31A3_41, layer 0
 end
 
 script g10_s0_obj2_d16p31a6   # EoS object D16P31A6_51, layer 0
-    DEBUGINFO line=3592
+    DEBUGINFO line=3589
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
     SELECT_ANIMATION 3   # EoS SetAnimation(10)
@@ -3612,7 +3609,7 @@ end
 # ------------------------------------------------------------------------
 
 script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3615
+    DEBUGINFO line=3612
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -3745,7 +3742,7 @@ script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=4 color=RGB_U32(0x80, 0x60, 0x40)
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=4 color=RGB_U32(0x80, 0x60, 0x40)
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=4 color=RGB_U32(0x80, 0x60, 0x40)
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0);
     WAIT 30
     PORTRAIT place=KEEP who=PLAYER emotion=PAINED
     # eos: message_FacePositionOffset(2, 1); (the face stays at its place on the GBA)
@@ -3756,7 +3753,7 @@ script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=4 color=RGB_U32(0x80, 0x60, 0x40)
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=4 color=RGB_U32(0x80, 0x60, 0x40)
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=4 color=RGB_U32(0x80, 0x60, 0x40)
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0);
     WAIT 30
     MSG_QUIET who=PLAYER text="(It's starting...again...)"
     MSG_QUIET who=PLAYER text="(A Dimensional Scream...)"
@@ -3766,7 +3763,7 @@ script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g11_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=3769
+    DEBUGINFO line=3766
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3808,7 +3805,7 @@ script g11_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g11_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=3811
+    DEBUGINFO line=3808
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3834,7 +3831,7 @@ script g11_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g11_s0_obj0_d16p31a8   # EoS object D16P31A8_55, layer 0
-    DEBUGINFO line=3837
+    DEBUGINFO line=3834
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 70
     SELECT_ANIMATION 3   # EoS SetAnimation(9)
@@ -3852,7 +3849,7 @@ script g11_s0_obj0_d16p31a8   # EoS object D16P31A8_55, layer 0
 end
 
 script g11_s1_obj0_d16p31a3   # EoS object D16P31A3_41, layer 1
-    DEBUGINFO line=3855
+    DEBUGINFO line=3852
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
     SELECT_ANIMATION 3   # EoS SetAnimation(10)
@@ -3865,7 +3862,7 @@ script g11_s1_obj0_d16p31a3   # EoS object D16P31A3_41, layer 1
 end
 
 script g11_s2_obj0_d16p31a5   # EoS object D16P31A5_47, layer 2
-    DEBUGINFO line=3868
+    DEBUGINFO line=3865
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 76
     SELECT_ANIMATION 3   # EoS SetAnimation(17)
@@ -3875,7 +3872,7 @@ script g11_s2_obj0_d16p31a5   # EoS object D16P31A5_47, layer 2
 end
 
 script g11_s3_obj0_d16p31a4   # EoS object D16P31A4_43, layer 3
-    DEBUGINFO line=3878
+    DEBUGINFO line=3875
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
     SELECT_ANIMATION 3   # EoS SetAnimation(10)
@@ -3888,7 +3885,7 @@ script g11_s3_obj0_d16p31a4   # EoS object D16P31A4_43, layer 3
 end
 
 script g11_s4_obj0_d16p31a7   # EoS object D16P31A7_52, layer 4
-    DEBUGINFO line=3891
+    DEBUGINFO line=3888
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 78
     SELECT_ANIMATION 3   # EoS SetAnimation(17)
@@ -3898,7 +3895,7 @@ script g11_s4_obj0_d16p31a7   # EoS object D16P31A7_52, layer 4
 end
 
 script g11_s5_obj0_d16p31a6   # EoS object D16P31A6_51, layer 5
-    DEBUGINFO line=3901
+    DEBUGINFO line=3898
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
     SELECT_ANIMATION 3   # EoS SetAnimation(10)
@@ -3911,7 +3908,7 @@ script g11_s5_obj0_d16p31a6   # EoS object D16P31A6_51, layer 5
 end
 
 script g11_s6_obj0_d16p31a2   # EoS object D16P31A2_39, layer 6
-    DEBUGINFO line=3914
+    DEBUGINFO line=3911
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 80
     SELECT_ANIMATION 3   # EoS SetAnimation(17)
@@ -3926,7 +3923,7 @@ script g11_s6_obj0_d16p31a2   # EoS object D16P31A2_39, layer 6
 end
 
 script g11_s7_obj0_d16p31a4   # EoS object D16P31A4_45, layer 7
-    DEBUGINFO line=3929
+    DEBUGINFO line=3926
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 82
     SELECT_ANIMATION 3   # EoS SetAnimation(17)
@@ -3977,7 +3974,7 @@ end
 # ------------------------------------------------------------------------
 
 script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3980
+    DEBUGINFO line=3977
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_CRYSTAL_CAVE_DEPTHS   # EoS: the scene goes on on the map as it is
@@ -4006,14 +4003,14 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g12_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=4009
+    DEBUGINFO line=4006
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g12_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=4016
+    DEBUGINFO line=4013
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
@@ -4029,7 +4026,7 @@ end
 # ------------------------------------------------------------------------
 
 script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=4032
+    DEBUGINFO line=4029
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -4143,7 +4140,7 @@ script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g13_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=4146
+    DEBUGINFO line=4143
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4181,7 +4178,7 @@ script g13_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g13_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=4184
+    DEBUGINFO line=4181
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4207,7 +4204,7 @@ end
 # ------------------------------------------------------------------------
 
 script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=4210
+    DEBUGINFO line=4207
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -4315,7 +4312,7 @@ script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g14_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=4318
+    DEBUGINFO line=4315
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4323,7 +4320,7 @@ script g14_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g14_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=4326
+    DEBUGINFO line=4323
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4344,7 +4341,7 @@ end
 # ------------------------------------------------------------------------
 
 script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=4347
+    DEBUGINFO line=4344
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -4418,7 +4415,7 @@ script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g15_s1_obj0_d16p31a8   # EoS object D16P31A8_55, layer 1
-    DEBUGINFO line=4421
+    DEBUGINFO line=4418
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
     SELECT_ANIMATION 3   # EoS SetAnimation(9)
@@ -4428,7 +4425,7 @@ script g15_s1_obj0_d16p31a8   # EoS object D16P31A8_55, layer 1
 end
 
 script g15_s1_obj1_d16p31a8   # EoS object D16P31A8_55, layer 1
-    DEBUGINFO line=4431
+    DEBUGINFO line=4428
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
     SELECT_ANIMATION 3   # EoS SetAnimation(9)
@@ -4438,7 +4435,7 @@ script g15_s1_obj1_d16p31a8   # EoS object D16P31A8_55, layer 1
 end
 
 script g15_s1_obj2_d16p31a8   # EoS object D16P31A8_55, layer 1
-    DEBUGINFO line=4441
+    DEBUGINFO line=4438
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
     SELECT_ANIMATION 3   # EoS SetAnimation(9)
@@ -4448,7 +4445,7 @@ script g15_s1_obj2_d16p31a8   # EoS object D16P31A8_55, layer 1
 end
 
 script g15_s1_obj3_d16p31a2   # EoS object D16P31A2_37, layer 1
-    DEBUGINFO line=4451
+    DEBUGINFO line=4448
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
     SELECT_ANIMATION 3   # EoS SetAnimation(10)
@@ -4462,7 +4459,7 @@ script g15_s1_obj3_d16p31a2   # EoS object D16P31A2_37, layer 1
 end
 
 script g15_s1_obj4_d16p31a2   # EoS object D16P31A2_37, layer 1
-    DEBUGINFO line=4465
+    DEBUGINFO line=4462
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
     SELECT_ANIMATION 3   # EoS SetAnimation(10)
@@ -4476,7 +4473,7 @@ script g15_s1_obj4_d16p31a2   # EoS object D16P31A2_37, layer 1
 end
 
 script g15_s1_obj5_d16p31a2   # EoS object D16P31A2_37, layer 1
-    DEBUGINFO line=4479
+    DEBUGINFO line=4476
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
     SELECT_ANIMATION 3   # EoS SetAnimation(10)
@@ -4492,7 +4489,7 @@ script g15_s1_obj5_d16p31a2   # EoS object D16P31A2_37, layer 1
 end
 
 script g15_s2_obj0_d16p31a9   # EoS object D16P31A9_58, layer 2
-    DEBUGINFO line=4495
+    DEBUGINFO line=4492
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(4): drawn over the map's front layer
@@ -4523,7 +4520,7 @@ end
 
 # ------------------------------------------------------------------------
 script g15_s9_player   # EoS actor PLAYER (on the free roam's map in EoS)
-    DEBUGINFO line=4526
+    DEBUGINFO line=4523
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4539,7 +4536,7 @@ script g15_s9_player   # EoS actor PLAYER (on the free roam's map in EoS)
 end
 
 script g15_s9_partner   # EoS actor ATTENDANT1 (on the free roam's map in EoS)
-    DEBUGINFO line=4542
+    DEBUGINFO line=4539
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4564,7 +4561,7 @@ end
 # ------------------------------------------------------------------------
 
 script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=4567
+    DEBUGINFO line=4564
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     BGM_STOP
@@ -4607,13 +4604,13 @@ script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g16_s0_obj0_v15p01a4   # EoS object V15P01A4_264, layer 0
-    DEBUGINFO line=4610
+    DEBUGINFO line=4607
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g16_s0_obj1_v15p01a1   # EoS object V15P01A1_240, layer 0
-    DEBUGINFO line=4616
+    DEBUGINFO line=4613
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A1_240)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -4643,7 +4640,7 @@ script g16_s0_obj1_v15p01a1   # EoS object V15P01A1_240, layer 0
 end
 
 script g16_s0_obj2_v15p01a3   # EoS object V15P01A3_252, layer 0
-    DEBUGINFO line=4646
+    DEBUGINFO line=4643
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A3_252)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -4673,7 +4670,7 @@ script g16_s0_obj2_v15p01a3   # EoS object V15P01A3_252, layer 0
 end
 
 script g16_s0_obj3_v15p01a1   # EoS object V15P01A1_241, layer 0
-    DEBUGINFO line=4676
+    DEBUGINFO line=4673
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A1_241)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -4703,7 +4700,7 @@ script g16_s0_obj3_v15p01a1   # EoS object V15P01A1_241, layer 0
 end
 
 script g16_s0_obj4_v15p01a3   # EoS object V15P01A3_253, layer 0
-    DEBUGINFO line=4706
+    DEBUGINFO line=4703
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A3_253)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -4733,7 +4730,7 @@ script g16_s0_obj4_v15p01a3   # EoS object V15P01A3_253, layer 0
 end
 
 script g16_s0_obj5_v15p01a1   # EoS object V15P01A1_242, layer 0
-    DEBUGINFO line=4736
+    DEBUGINFO line=4733
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A1_242)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -4763,7 +4760,7 @@ script g16_s0_obj5_v15p01a1   # EoS object V15P01A1_242, layer 0
 end
 
 script g16_s0_obj6_v15p01a3   # EoS object V15P01A3_254, layer 0
-    DEBUGINFO line=4766
+    DEBUGINFO line=4763
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A3_254)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -4793,7 +4790,7 @@ script g16_s0_obj6_v15p01a3   # EoS object V15P01A3_254, layer 0
 end
 
 script g16_s1_obj0_v15p01a2   # EoS object V15P01A2_246, layer 1
-    DEBUGINFO line=4796
+    DEBUGINFO line=4793
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A2_246)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -4821,7 +4818,7 @@ script g16_s1_obj0_v15p01a2   # EoS object V15P01A2_246, layer 1
 end
 
 script g16_s1_obj1_v15p01a3   # EoS object V15P01A3_255, layer 1
-    DEBUGINFO line=4824
+    DEBUGINFO line=4821
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A3_255)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -4849,7 +4846,7 @@ script g16_s1_obj1_v15p01a3   # EoS object V15P01A3_255, layer 1
 end
 
 script g16_s1_obj2_v15p01a2   # EoS object V15P01A2_247, layer 1
-    DEBUGINFO line=4852
+    DEBUGINFO line=4849
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A2_247)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -4877,7 +4874,7 @@ script g16_s1_obj2_v15p01a2   # EoS object V15P01A2_247, layer 1
 end
 
 script g16_s1_obj3_v15p01a3   # EoS object V15P01A3_256, layer 1
-    DEBUGINFO line=4880
+    DEBUGINFO line=4877
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A3_256)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -4905,7 +4902,7 @@ script g16_s1_obj3_v15p01a3   # EoS object V15P01A3_256, layer 1
 end
 
 script g16_s1_obj4_v15p01a2   # EoS object V15P01A2_248, layer 1
-    DEBUGINFO line=4908
+    DEBUGINFO line=4905
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A2_248)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -4933,7 +4930,7 @@ script g16_s1_obj4_v15p01a2   # EoS object V15P01A2_248, layer 1
 end
 
 script g16_s1_obj5_v15p01a3   # EoS object V15P01A3_257, layer 1
-    DEBUGINFO line=4936
+    DEBUGINFO line=4933
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A3_257)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -4961,7 +4958,7 @@ script g16_s1_obj5_v15p01a3   # EoS object V15P01A3_257, layer 1
 end
 
 script g16_s2_obj0_v15p01a1   # EoS object V15P01A1_243, layer 2
-    DEBUGINFO line=4964
+    DEBUGINFO line=4961
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A1_243)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -4981,7 +4978,7 @@ script g16_s2_obj0_v15p01a1   # EoS object V15P01A1_243, layer 2
 end
 
 script g16_s2_obj1_v15p01a3   # EoS object V15P01A3_258, layer 2
-    DEBUGINFO line=4984
+    DEBUGINFO line=4981
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A3_258)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -5001,7 +4998,7 @@ script g16_s2_obj1_v15p01a3   # EoS object V15P01A3_258, layer 2
 end
 
 script g16_s2_obj2_v15p01a1   # EoS object V15P01A1_244, layer 2
-    DEBUGINFO line=5004
+    DEBUGINFO line=5001
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A1_244)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -5021,7 +5018,7 @@ script g16_s2_obj2_v15p01a1   # EoS object V15P01A1_244, layer 2
 end
 
 script g16_s2_obj3_v15p01a3   # EoS object V15P01A3_259, layer 2
-    DEBUGINFO line=5024
+    DEBUGINFO line=5021
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A3_259)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -5041,7 +5038,7 @@ script g16_s2_obj3_v15p01a3   # EoS object V15P01A3_259, layer 2
 end
 
 script g16_s2_obj4_v15p01a2   # EoS object V15P01A2_249, layer 2
-    DEBUGINFO line=5044
+    DEBUGINFO line=5041
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A2_249)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -5061,7 +5058,7 @@ script g16_s2_obj4_v15p01a2   # EoS object V15P01A2_249, layer 2
 end
 
 script g16_s2_obj5_v15p01a3   # EoS object V15P01A3_261, layer 2
-    DEBUGINFO line=5064
+    DEBUGINFO line=5061
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A3_261)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -5081,7 +5078,7 @@ script g16_s2_obj5_v15p01a3   # EoS object V15P01A3_261, layer 2
 end
 
 script g16_s2_obj6_v15p01a2   # EoS object V15P01A2_250, layer 2
-    DEBUGINFO line=5084
+    DEBUGINFO line=5081
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A2_250)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -5101,7 +5098,7 @@ script g16_s2_obj6_v15p01a2   # EoS object V15P01A2_250, layer 2
 end
 
 script g16_s2_obj7_v15p01a3   # EoS object V15P01A3_262, layer 2
-    DEBUGINFO line=5104
+    DEBUGINFO line=5101
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V15P01A3_262)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -5155,7 +5152,7 @@ end
 # ------------------------------------------------------------------------
 
 script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5158
+    DEBUGINFO line=5155
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -5227,7 +5224,7 @@ script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g17_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=5230
+    DEBUGINFO line=5227
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5251,7 +5248,7 @@ script g17_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g17_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=5254
+    DEBUGINFO line=5251
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5287,7 +5284,7 @@ end
 # ------------------------------------------------------------------------
 
 script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5290
+    DEBUGINFO line=5287
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -5370,7 +5367,7 @@ script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g18_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=5373
+    DEBUGINFO line=5370
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5383,7 +5380,7 @@ script g18_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g18_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=5386
+    DEBUGINFO line=5383
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5397,7 +5394,7 @@ script g18_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g18_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
-    DEBUGINFO line=5400
+    DEBUGINFO line=5397
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHIMECHO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5413,7 +5410,7 @@ script g18_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
 end
 
 script g18_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
-    DEBUGINFO line=5416
+    DEBUGINFO line=5413
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5426,7 +5423,7 @@ script g18_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
 end
 
 script g18_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
-    DEBUGINFO line=5429
+    DEBUGINFO line=5426
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5439,7 +5436,7 @@ script g18_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
 end
 
 script g18_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
-    DEBUGINFO line=5442
+    DEBUGINFO line=5439
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 80
@@ -5447,7 +5444,7 @@ script g18_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
 end
 
 script g18_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
-    DEBUGINFO line=5450
+    DEBUGINFO line=5447
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -5457,7 +5454,7 @@ script g18_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
 end
 
 script g18_s1_chatot   # EoS actor NPC_PERAPPU, layer 1
-    DEBUGINFO line=5460
+    DEBUGINFO line=5457
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 82
@@ -5465,7 +5462,7 @@ script g18_s1_chatot   # EoS actor NPC_PERAPPU, layer 1
 end
 
 script g18_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
-    DEBUGINFO line=5468
+    DEBUGINFO line=5465
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 70
@@ -5475,7 +5472,7 @@ script g18_s1_diglett   # EoS actor NPC_DIGUDA, layer 1
 end
 
 script g18_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
-    DEBUGINFO line=5478
+    DEBUGINFO line=5475
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -5485,7 +5482,7 @@ script g18_s1_dugtrio   # EoS actor NPC_DAGUTORIO, layer 1
 end
 
 script g18_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
-    DEBUGINFO line=5488
+    DEBUGINFO line=5485
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 84
@@ -5514,7 +5511,7 @@ end
 # ------------------------------------------------------------------------
 
 script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5517
+    DEBUGINFO line=5514
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -5549,7 +5546,7 @@ script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g19_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=5552
+    DEBUGINFO line=5549
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5563,7 +5560,7 @@ script g19_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g19_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=5566
+    DEBUGINFO line=5563
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5588,7 +5585,7 @@ end
 # ------------------------------------------------------------------------
 
 script g20_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5591
+    DEBUGINFO line=5588
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -5650,7 +5647,7 @@ script g20_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g20_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=5653
+    DEBUGINFO line=5650
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5671,7 +5668,7 @@ script g20_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g20_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=5674
+    DEBUGINFO line=5671
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5710,7 +5707,7 @@ end
 # ------------------------------------------------------------------------
 
 script g21_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5713
+    DEBUGINFO line=5710
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -5759,7 +5756,7 @@ end
 # ------------------------------------------------------------------------
 
 script g22_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5762
+    DEBUGINFO line=5759
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -5800,7 +5797,7 @@ script g22_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g22_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=5803
+    DEBUGINFO line=5800
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5815,7 +5812,7 @@ script g22_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g22_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=5818
+    DEBUGINFO line=5815
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5839,7 +5836,7 @@ end
 # ------------------------------------------------------------------------
 
 script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5842
+    DEBUGINFO line=5839
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=GROVYLE id=SKY_LIVES_GROVYLE   # the text names it
@@ -5877,13 +5874,13 @@ script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 5
     FANFARE_PLAY2 SE_SKY_VISION_CUT   # EoS se_Play(5139)
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=5 color=RGB_U32(0xFF, 0xFF, 0xFF)
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0);
     JUMP_LABEL 4
   LABEL 6
     JUMP_LABEL 8
   LABEL 7
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=6 color=RGB_U32(0x00, 0x00, 0x00)
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=5 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    SKY_VISION_TINT on=SKY_VISION_TINT_BLUE   # EoS screen_FlushOut(1, 0, 6, 0, 0, 0);
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=5 color=RGB_U32(0xFF, 0xFF, 0xFF)
     WAIT 30
     JUMP_LABEL 2
   LABEL 8
@@ -5891,7 +5888,7 @@ script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g23_s0_azelf   # EoS actor NPC_AGUNOMU, layer 0
-    DEBUGINFO line=5894
+    DEBUGINFO line=5891
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=AZELF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5902,7 +5899,7 @@ script g23_s0_azelf   # EoS actor NPC_AGUNOMU, layer 0
 end
 
 script g23_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
-    DEBUGINFO line=5905
+    DEBUGINFO line=5902
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=GROVYLE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5927,7 +5924,7 @@ end
 # ------------------------------------------------------------------------
 
 script g24_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5930
+    DEBUGINFO line=5927
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -5966,7 +5963,7 @@ script g24_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g24_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=5969
+    DEBUGINFO line=5966
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5981,7 +5978,7 @@ script g24_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g24_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=5984
+    DEBUGINFO line=5981
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6003,7 +6000,7 @@ end
 # ------------------------------------------------------------------------
 
 script g25_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6006
+    DEBUGINFO line=6003
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=GROVYLE id=SKY_LIVES_GROVYLE   # the text names it
@@ -6065,7 +6062,7 @@ script g25_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g25_s0_azelf   # EoS actor NPC_AGUNOMU, layer 0
-    DEBUGINFO line=6068
+    DEBUGINFO line=6065
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=AZELF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6083,7 +6080,7 @@ script g25_s0_azelf   # EoS actor NPC_AGUNOMU, layer 0
 end
 
 script g25_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
-    DEBUGINFO line=6086
+    DEBUGINFO line=6083
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=GROVYLE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6109,7 +6106,7 @@ end
 # ------------------------------------------------------------------------
 
 script g26_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6112
+    DEBUGINFO line=6109
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -6141,7 +6138,7 @@ script g26_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g26_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=6144
+    DEBUGINFO line=6141
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -6152,7 +6149,7 @@ script g26_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g26_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=6155
+    DEBUGINFO line=6152
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6175,7 +6172,7 @@ end
 # ------------------------------------------------------------------------
 
 script g27_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6178
+    DEBUGINFO line=6175
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SKY_AMBIENCE song=SKY_EARTHQUAKE3 frames=30
@@ -6204,7 +6201,7 @@ end
 # ------------------------------------------------------------------------
 
 script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6207
+    DEBUGINFO line=6204
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -6287,7 +6284,7 @@ script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g28_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=6290
+    DEBUGINFO line=6287
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 70
@@ -6299,7 +6296,7 @@ script g28_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g28_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=6302
+    DEBUGINFO line=6299
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6314,7 +6311,7 @@ script g28_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g28_s0_azelf   # EoS actor NPC_AGUNOMU, layer 0
-    DEBUGINFO line=6317
+    DEBUGINFO line=6314
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=AZELF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6328,7 +6325,7 @@ script g28_s0_azelf   # EoS actor NPC_AGUNOMU, layer 0
 end
 
 script g28_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
-    DEBUGINFO line=6331
+    DEBUGINFO line=6328
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=GROVYLE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6358,7 +6355,7 @@ end
 # ------------------------------------------------------------------------
 
 script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6361
+    DEBUGINFO line=6358
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=SUNFLORA id=SKY_LIVES_SUNFLORA   # the text names it
@@ -6670,7 +6667,7 @@ script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g29_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=6673
+    DEBUGINFO line=6670
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6684,7 +6681,7 @@ script g29_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g29_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=6687
+    DEBUGINFO line=6684
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6759,7 +6756,7 @@ script g29_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g29_s0_azelf   # EoS actor NPC_AGUNOMU, layer 0
-    DEBUGINFO line=6762
+    DEBUGINFO line=6759
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -6768,7 +6765,7 @@ script g29_s0_azelf   # EoS actor NPC_AGUNOMU, layer 0
 end
 
 script g29_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
-    DEBUGINFO line=6771
+    DEBUGINFO line=6768
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=GROVYLE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6807,7 +6804,7 @@ script g29_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
 end
 
 script g29_s1_dusknoir   # EoS actor NPC_YONOWAARU, layer 1
-    DEBUGINFO line=6810
+    DEBUGINFO line=6807
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DUSKNOIR id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6838,7 +6835,7 @@ script g29_s1_dusknoir   # EoS actor NPC_YONOWAARU, layer 1
 end
 
 script g29_s2_corphish   # EoS actor NPC_HEIGANI, layer 2
-    DEBUGINFO line=6841
+    DEBUGINFO line=6838
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CORPHISH id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6858,7 +6855,7 @@ script g29_s2_corphish   # EoS actor NPC_HEIGANI, layer 2
 end
 
 script g29_s2_sunflora   # EoS actor NPC_KIMAWARI, layer 2
-    DEBUGINFO line=6861
+    DEBUGINFO line=6858
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SUNFLORA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6876,7 +6873,7 @@ script g29_s2_sunflora   # EoS actor NPC_KIMAWARI, layer 2
 end
 
 script g29_s2_loudred   # EoS actor NPC_DOGOOMU, layer 2
-    DEBUGINFO line=6879
+    DEBUGINFO line=6876
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6890,7 +6887,7 @@ script g29_s2_loudred   # EoS actor NPC_DOGOOMU, layer 2
 end
 
 script g29_s2_bidoof   # EoS actor NPC_BIPPA, layer 2
-    DEBUGINFO line=6893
+    DEBUGINFO line=6890
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6905,7 +6902,7 @@ script g29_s2_bidoof   # EoS actor NPC_BIPPA, layer 2
 end
 
 script g29_s2_dugtrio   # EoS actor NPC_DAGUTORIO, layer 2
-    DEBUGINFO line=6908
+    DEBUGINFO line=6905
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DUGTRIO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6942,7 +6939,7 @@ end
 # ------------------------------------------------------------------------
 
 script g30_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6945
+    DEBUGINFO line=6942
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=SUNFLORA id=SKY_LIVES_SUNFLORA   # the text names it
@@ -7158,7 +7155,7 @@ script g30_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g30_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=7161
+    DEBUGINFO line=7158
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7200,7 +7197,7 @@ script g30_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g30_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=7203
+    DEBUGINFO line=7200
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7275,7 +7272,7 @@ script g30_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g30_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
-    DEBUGINFO line=7278
+    DEBUGINFO line=7275
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHIMECHO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7302,7 +7299,7 @@ script g30_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
 end
 
 script g30_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
-    DEBUGINFO line=7305
+    DEBUGINFO line=7302
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7316,7 +7313,7 @@ script g30_s1_loudred   # EoS actor NPC_DOGOOMU, layer 1
 end
 
 script g30_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
-    DEBUGINFO line=7319
+    DEBUGINFO line=7316
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SUNFLORA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7335,7 +7332,7 @@ script g30_s1_sunflora   # EoS actor NPC_KIMAWARI, layer 1
 end
 
 script g30_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
-    DEBUGINFO line=7338
+    DEBUGINFO line=7335
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BIDOOF id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7355,7 +7352,7 @@ script g30_s1_bidoof   # EoS actor NPC_BIPPA, layer 1
 end
 
 script g30_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
-    DEBUGINFO line=7358
+    DEBUGINFO line=7355
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CORPHISH id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7372,7 +7369,7 @@ script g30_s1_corphish   # EoS actor NPC_HEIGANI, layer 1
 end
 
 script g30_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
-    DEBUGINFO line=7375
+    DEBUGINFO line=7372
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 80
@@ -7383,7 +7380,7 @@ script g30_s1_croagunk   # EoS actor NPC_GUREGGURU, layer 1
 end
 
 script g30_s2_diglett   # EoS actor NPC_DIGUDA, layer 2
-    DEBUGINFO line=7386
+    DEBUGINFO line=7383
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 78
@@ -7399,7 +7396,7 @@ script g30_s2_diglett   # EoS actor NPC_DIGUDA, layer 2
 end
 
 script g30_s3_dugtrio   # EoS actor NPC_DAGUTORIO, layer 3
-    DEBUGINFO line=7402
+    DEBUGINFO line=7399
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 82
@@ -7441,7 +7438,7 @@ end
 # ------------------------------------------------------------------------
 
 script g31_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=7444
+    DEBUGINFO line=7441
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=SUNFLORA id=SKY_LIVES_SUNFLORA   # the text names it
@@ -7604,7 +7601,7 @@ script g31_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g31_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=7607
+    DEBUGINFO line=7604
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -7621,7 +7618,7 @@ script g31_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g31_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=7624
+    DEBUGINFO line=7621
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7642,7 +7639,7 @@ script g31_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g31_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
-    DEBUGINFO line=7645
+    DEBUGINFO line=7642
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 70
@@ -7655,7 +7652,7 @@ script g31_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
 end
 
 script g31_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
-    DEBUGINFO line=7658
+    DEBUGINFO line=7655
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHATOT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7672,7 +7669,7 @@ script g31_s0_chatot   # EoS actor NPC_PERAPPU, layer 0
 end
 
 script g31_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
-    DEBUGINFO line=7675
+    DEBUGINFO line=7672
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=LOUDRED id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7689,7 +7686,7 @@ script g31_s0_loudred   # EoS actor NPC_DOGOOMU, layer 0
 end
 
 script g31_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
-    DEBUGINFO line=7692
+    DEBUGINFO line=7689
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 82
@@ -7704,7 +7701,7 @@ script g31_s0_bidoof   # EoS actor NPC_BIPPA, layer 0
 end
 
 script g31_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
-    DEBUGINFO line=7707
+    DEBUGINFO line=7704
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 84
@@ -7717,7 +7714,7 @@ script g31_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
 end
 
 script g31_s0_corphish   # EoS actor NPC_HEIGANI, layer 0
-    DEBUGINFO line=7720
+    DEBUGINFO line=7717
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CORPHISH id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7742,7 +7739,7 @@ script g31_s0_corphish   # EoS actor NPC_HEIGANI, layer 0
 end
 
 script g31_s0_sunflora   # EoS actor NPC_KIMAWARI, layer 0
-    DEBUGINFO line=7745
+    DEBUGINFO line=7742
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SUNFLORA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7763,7 +7760,7 @@ script g31_s0_sunflora   # EoS actor NPC_KIMAWARI, layer 0
 end
 
 script g31_s0_diglett   # EoS actor NPC_DIGUDA, layer 0
-    DEBUGINFO line=7766
+    DEBUGINFO line=7763
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DIGLETT id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7784,7 +7781,7 @@ script g31_s0_diglett   # EoS actor NPC_DIGUDA, layer 0
 end
 
 script g31_s0_dugtrio   # EoS actor NPC_DAGUTORIO, layer 0
-    DEBUGINFO line=7787
+    DEBUGINFO line=7784
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DUGTRIO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7809,7 +7806,7 @@ script g31_s0_dugtrio   # EoS actor NPC_DAGUTORIO, layer 0
 end
 
 script g31_s0_croagunk   # EoS actor NPC_GUREGGURU, layer 0
-    DEBUGINFO line=7812
+    DEBUGINFO line=7809
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 78
@@ -7822,7 +7819,7 @@ script g31_s0_croagunk   # EoS actor NPC_GUREGGURU, layer 0
 end
 
 script g31_s0_azelf   # EoS actor NPC_AGUNOMU, layer 0
-    DEBUGINFO line=7825
+    DEBUGINFO line=7822
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 72
@@ -7861,7 +7858,7 @@ end
 # ------------------------------------------------------------------------
 
 script g32_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   # EoS's top screen at group 29's end: the world map (tools/event_editor/world_map_tail.py)
-    DEBUGINFO line=7864
+    DEBUGINFO line=7861
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_WORLD_MAP_4
@@ -7902,7 +7899,7 @@ end
 # ------------------------------------------------------------------------
 
 script g33_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the crystal room (EoS D16P31A enter00)
-    DEBUGINFO line=7905
+    DEBUGINFO line=7902
     SELECT_MAP SKY_CRYSTAL_CAVE_DEPTHS
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     SELECT_OBJECTS group=-1 sector=1   # the Kangaskhan rock
@@ -8001,7 +7998,7 @@ script g33_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the crystal 
 end
 
 script g33_rock   # EoS D16P31A enter08
-    DEBUGINFO line=8004
+    DEBUGINFO line=8001
     WAIT 1
     FANFARE_PLAY2 302   # EoS se_Play(16130)
     ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}What would you like to do?"
@@ -8043,7 +8040,7 @@ script g33_rock   # EoS D16P31A enter08
 end
 
 script g33_crystal1   # crystal 1 at rest; leaves when touched
-    DEBUGINFO line=8046
+    DEBUGINFO line=8043
     SELECT_ANIMATION 3   # its colour, held (Red's default, 0x800, loops the appearing)
     AWAIT_CUE 20
     SELECT_ANIMATION 4   # EoS SetAnimation(18): to white, once
@@ -8052,7 +8049,7 @@ script g33_crystal1   # crystal 1 at rest; leaves when touched
 end
 
 script g33_crystal1_appear   # crystal 1's new colour (EoS SetAnimation(17), WaitAnimation)
-    DEBUGINFO line=8055
+    DEBUGINFO line=8052
     SELECT_ANIMATION 3   # EoS SetAnimation(17): from white, once, held
     STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
     AWAIT_CUE 20
@@ -8062,7 +8059,7 @@ script g33_crystal1_appear   # crystal 1's new colour (EoS SetAnimation(17), Wai
 end
 
 script g33_crystal2   # crystal 2 at rest; leaves when touched
-    DEBUGINFO line=8065
+    DEBUGINFO line=8062
     SELECT_ANIMATION 3   # its colour, held (Red's default, 0x800, loops the appearing)
     AWAIT_CUE 21
     SELECT_ANIMATION 4   # EoS SetAnimation(18): to white, once
@@ -8071,7 +8068,7 @@ script g33_crystal2   # crystal 2 at rest; leaves when touched
 end
 
 script g33_crystal2_appear   # crystal 2's new colour (EoS SetAnimation(17), WaitAnimation)
-    DEBUGINFO line=8074
+    DEBUGINFO line=8071
     SELECT_ANIMATION 3   # EoS SetAnimation(17): from white, once, held
     STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
     AWAIT_CUE 21
@@ -8081,7 +8078,7 @@ script g33_crystal2_appear   # crystal 2's new colour (EoS SetAnimation(17), Wai
 end
 
 script g33_crystal3   # crystal 3 at rest; leaves when touched
-    DEBUGINFO line=8084
+    DEBUGINFO line=8081
     SELECT_ANIMATION 3   # its colour, held (Red's default, 0x800, loops the appearing)
     AWAIT_CUE 22
     SELECT_ANIMATION 4   # EoS SetAnimation(18): to white, once
@@ -8090,7 +8087,7 @@ script g33_crystal3   # crystal 3 at rest; leaves when touched
 end
 
 script g33_crystal3_appear   # crystal 3's new colour (EoS SetAnimation(17), WaitAnimation)
-    DEBUGINFO line=8093
+    DEBUGINFO line=8090
     SELECT_ANIMATION 3   # EoS SetAnimation(17): from white, once, held
     STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
     AWAIT_CUE 22
@@ -8100,7 +8097,7 @@ script g33_crystal3_appear   # crystal 3's new colour (EoS SetAnimation(17), Wai
 end
 
 script g33_glow   # the glow over the touched crystal (EoS D16P31A8_55: SetAnimation(17), WaitAnimation)
-    DEBUGINFO line=8103
+    DEBUGINFO line=8100
     CLEAR_OBJ_FLAGS INTERACT_MASK
     SELECT_ANIMATION 3   # EoS SetAnimation(17): once
     STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
@@ -8108,7 +8105,7 @@ script g33_glow   # the glow over the touched crystal (EoS D16P31A8_55: SetAnima
 end
 
 script g33_touch1   # crystal 1 touched (EoS D16P31A enter01)
-    DEBUGINFO line=8111
+    DEBUGINFO line=8108
     FANFARE_PLAY2 SE_SKY_CRYSTAL_CHANGE   # EoS se_Play(7175)
     SELECT_OBJECTS group=-1 sector=31   # EoS SetPositionMark / SetAnimation(17) of D16P31A8_55
     ALERT_CUE 20   # the old colour goes to white and leaves (EoS SetAnimation(18), WaitAnimation, supervision_RemoveCommon)
@@ -8162,7 +8159,7 @@ script g33_touch1   # crystal 1 touched (EoS D16P31A enter01)
 end
 
 script g33_touch2   # crystal 2 touched (EoS D16P31A enter02)
-    DEBUGINFO line=8165
+    DEBUGINFO line=8162
     FANFARE_PLAY2 SE_SKY_CRYSTAL_CHANGE   # EoS se_Play(7175)
     SELECT_OBJECTS group=-1 sector=32   # EoS SetPositionMark / SetAnimation(17) of D16P31A8_55
     ALERT_CUE 21   # the old colour goes to white and leaves (EoS SetAnimation(18), WaitAnimation, supervision_RemoveCommon)
@@ -8216,7 +8213,7 @@ script g33_touch2   # crystal 2 touched (EoS D16P31A enter02)
 end
 
 script g33_touch3   # crystal 3 touched (EoS D16P31A enter03)
-    DEBUGINFO line=8219
+    DEBUGINFO line=8216
     FANFARE_PLAY2 SE_SKY_CRYSTAL_CHANGE   # EoS se_Play(7175)
     SELECT_OBJECTS group=-1 sector=33   # EoS SetPositionMark / SetAnimation(17) of D16P31A8_55
     ALERT_CUE 22   # the old colour goes to white and leaves (EoS SetAnimation(18), WaitAnimation, supervision_RemoveCommon)
@@ -8270,14 +8267,14 @@ script g33_touch3   # crystal 3 touched (EoS D16P31A enter03)
 end
 
 script g33_hero   # as gs181's ch3_hero
-    DEBUGINFO line=8273
+    DEBUGINFO line=8270
     SELECT_ANIMATION 2
     CALL_SCRIPT WAIT_START_FUNC
     RET
 end
 
 script g33_partner   # as gs181's ch3_partner
-    DEBUGINFO line=8280
+    DEBUGINFO line=8277
     SELECT_ANIMATION 2
     SET_OBJ_FLAGS 0x80   # a talk target (Red's following partner is none): EoS's partner talk
     CALL_SCRIPT WAIT_START_FUNC
@@ -8285,13 +8282,13 @@ script g33_partner   # as gs181's ch3_partner
 end
 
 script g33_hint   # the partner's talk (EoS S00P01A partner2: case 38, CORO_EVENT_M15_05)
-    DEBUGINFO line=8288
+    DEBUGINFO line=8285
     EXECUTE_FUNCTION SKY_CRYSTAL_HINT_EVENT   # m15a0501, then this room again
     HALT
 end
 
 objects g33_s1_objs
-    object kind=15 w=2 h=1 x=27 y=38 script2=g33_rock   # EoS D16P31A OBJECT001 (enter08: the rock)
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=27 y=38 script2=g33_rock   # EoS D16P31A OBJECT001 (enter08: the rock)
     object kind=15 w=3 h=2 x=28.5 y=30 script2=g33_touch1   # EoS layer 0's NULL object (enter01)
     object kind=15 w=3 h=2 x=37.5 y=20 script2=g33_touch2   # EoS layer 0's NULL object (enter02)
     object kind=15 w=3 h=2 x=46.5 y=30 script2=g33_touch3   # EoS layer 0's NULL object (enter03)

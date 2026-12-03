@@ -233,8 +233,9 @@ static void TimeGear_Update(void)
 /* The Hot Spring's bathers (SKY_EFFECT_STUCK_IN_YELLOW_WATER*): EoS draws each
  * one's lower half under the water. Here a patch of the spring's water colour
  * (24x16, flat on top, rounded below) covers the actor's body below its
- * waterline (px from the actor's position, its feet): OBJ priority 1, in front of the actor (2), and added after the
- * effect's rings (priority 1 too), so behind them. Waterlines
+ * waterline (px from the actor's position, its feet): in front of the actor
+ * and behind the effect's rings by OAM order (AddSpriteOnTop: the patch, then
+ * the rings), OBJ priority 2 like the actors, so under the text box. Waterlines
  * (px from the actor's centre, by depth); the patch's tiles (0x3E8-0x3ED) and
  * colour (OBJ bank 14, colour 1: the spring's water, kept and put back). */
 #define WATER_TILE_NUM 0x3E8   /* in the flood's range (never both); not 0x3F0: the text box's arrow */
@@ -280,11 +281,11 @@ static void AddPatchPiece(u16 tile, s32 x, s32 y, s32 shape, s32 size)
     SpriteSetShape(&sprite, shape);
     SpriteSetSize(&sprite, size);
     SpriteSetPalNum(&sprite, WATER_OBJ_PAL);
-    SpriteSetPriority(&sprite, 1);  /* the rings': behind them (added after), in front of the actors (2) */
+    SpriteSetPriority(&sprite, 2);  /* the actors': under the text box */
     SpriteSetTileNum(&sprite, WATER_TILE_NUM + tile);
     SpriteSetX(&sprite, x & 0x1FF);
     SpriteSetY(&sprite, y & 0xFF);
-    AddSprite(&sprite, 0, NULL, NULL);
+    AddSpriteOnTop(&sprite);   /* in front of the actor's body, behind the rings (added after) */
 }
 
 /* the patch, centred on x, its top at y */
@@ -360,6 +361,15 @@ static void DrawEffects(void)
         frame = &sSkyEffFrames[anim->firstFrame + e->frame];
         ax = pos.x / 256 - cam.x;
         ay = pos.y / 256 - cam.y - e->dy;
+        /* the water first: AddSpriteOnTop puts a later sprite in front, so
+         * the patch hides the body and the rings go over the patch */
+        if (WaterLine(e->effect) > -100) {
+            if (!sWaterThisFrame) {
+                CpuCopy32(sWaterPatchTiles, (void *)(OBJ_VRAM0 + WATER_TILE_NUM * 32), sizeof(sWaterPatchTiles));
+                sWaterThisFrame = TRUE;
+            }
+            AddWaterPatch(ax, pos.y / 256 - cam.y + WaterLine(e->effect));
+        }
         for (k = 0; k < frame->numPieces; k++) {
             const struct SkyEffPiece *p = &sSkyEffPieces[frame->firstPiece + k];
             s32 sx = ax + p->x;
@@ -376,22 +386,16 @@ static void DrawEffects(void)
             SpriteSetSize(&sprite, p->size);
             SpriteSetMatrixNum(&sprite, (p->flips & 1) << 3 | (p->flips & 2) << 3);
             SpriteSetPalNum(&sprite, EFF_OBJ_PAL);
-            /* over the actors (the map's upper layer is BG2: priority 2) */
-            SpriteSetPriority(&sprite, 1);
+            /* in front of the actors by OAM order (AddSpriteOnTop); priority
+             * 2, the actors': over the map's layers (BG2 ties go to OBJs),
+             * under the text box (priority 1 drew the rings over it) */
+            SpriteSetPriority(&sprite, 2);
             SpriteSetTileNum(&sprite, EFF_TILE_NUM + p->tile);
             SpriteSetX(&sprite, sx & 0x1FF);
             SpriteSetY(&sprite, sy & 0xFF);
-            AddSprite(&sprite, 0, NULL, NULL);
+            AddSpriteOnTop(&sprite);
         }
 
-        /* after the rings: a sprite added later gets a higher OAM index, behind them */
-        if (WaterLine(e->effect) > -100) {
-            if (!sWaterThisFrame) {
-                CpuCopy32(sWaterPatchTiles, (void *)(OBJ_VRAM0 + WATER_TILE_NUM * 32), sizeof(sWaterPatchTiles));
-                sWaterThisFrame = TRUE;
-            }
-            AddWaterPatch(ax, pos.y / 256 - cam.y + WaterLine(e->effect));
-        }
 
         if (++e->timer >= frame->duration) {
             e->timer = 0;

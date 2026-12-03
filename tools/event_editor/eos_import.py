@@ -158,6 +158,7 @@ ACTORS = {
     "NPC_RAKURAI8": ("ELECTRIKE8", "SKY_LIVES_ELECTRIKE8"),
     "NPC_EMURITTO": ("MESPRIT", "SKY_LIVES_MESPRIT"),
     "NPC_AGUNOMU": ("AZELF", "SKY_LIVES_AZELF"),
+    # Treasure Town's Chansey Day Care and Xatu Appraisal (T01P01A / T01P02A layer 99, from (12, 0))
     "NPC_RAKKII": ("CHANSEY", "SKY_LIVES_CHANSEY"),
     "NPC_NEITYIO": ("XATU", "SKY_LIVES_XATU"),
 }
@@ -451,7 +452,11 @@ SHOP_MENUS = {"MENU_KECLEON_SHOP": "SPECIAL_TEXT_GREEN_KECLEON_SHOP",
               # Spinda's Café: the hack's Juice Bar and Recycle Shop (src/spinda_cafe.c, src/recycle_shop.c)
               "MENU_RECYCLE_SHOP": "SPECIAL_TEXT_RECYCLE_SHOP",
               # chapter 7's camps (D06P11A / D07P11A enter05: "Check Storage"): Red's storage list
-              "MENU_STORAGE": "SPECIAL_TEXT_STORAGE"}
+              "MENU_STORAGE": "SPECIAL_TEXT_STORAGE",
+              # Electivire Link Shop (T01P01A, from (8, 0)): Red's Gulpin Link Shop as his
+              "MENU_LINK_SHOP": "SPECIAL_TEXT_LINK_SHOP",
+              # Chimecho Assembly (guild B1F, from (6, 1)): src/sky_assembly.c
+              "MENU_TEAM_ASSEMBLY": "SPECIAL_TEXT_TEAM_ASSEMBLY"}
 # EoS's story coroutines a free-roam script starts -> the event scripts that play them
 # (src/data/ground/sky/sky_ch3_events.h, names in include/sky_story.h)
 CH3_EVENTS = {"CORO_EVENT_M03_01B": "SKY_CH3_TOWN_EVENT", "CORO_EVENT_M03_02": "SKY_CH3_DETOUR_EVENT",
@@ -594,12 +599,17 @@ COROS = {
 VARS = {"CARRY_GOLD": "GOLD", "BANK_GOLD": "BANK_GOLD", "SCENARIO_MAIN_BIT_FLAG": "SKY_SCENARIO_MAIN_BIT_FLAG",
         # chapter 12's crystals (include/sky_story.h: Red's EVENT_ORNAMENT_01 .. 03)
         "CRYSTAL_COLOR_01": "SKY_CRYSTAL_COLOR_1", "CRYSTAL_COLOR_02": "SKY_CRYSTAL_COLOR_2",
-        "CRYSTAL_COLOR_03": "SKY_CRYSTAL_COLOR_3"}
+        "CRYSTAL_COLOR_03": "SKY_CRYSTAL_COLOR_3",
+        # the story's bag level (include/sky_story.h: Red's EVENT_ORNAMENT_04; src/items.c GetBagCapacity)
+        "SCENARIO_BALANCE_FLAG": "SKY_SCENARIO_BALANCE_FLAG"}
+# EoS $SCENARIO_MAIN_BIT_FLAG bits that sit elsewhere on the GBA (include/sky_story.h): bit 12
+# (Marowak Dojo's first visit seen) is the GBA's SKY_DEMO_FLAG_DONE
+BIT_FLAGS = {12: "SKY_DOJO_FLAG_SEEN"}
 # EoS variables with nothing to do on the GBA: setting them does nothing
 VARS_DROPPED = {"PERFORMANCE_PROGRESS_LIST": "unlocks EoS menus", "COMPULSORY_SAVE_POINT": "EoS's bed save point",
                 # chapter 3
                 "REQUEST_CLEAR_COUNT": "EoS's count of jobs done (its job list)",
-                "SCENARIO_BALANCE_FLAG": "EoS's dungeon-balance stage", "SPECIAL_EPISODE_OPEN": "special episodes",
+                "SPECIAL_EPISODE_OPEN": "special episodes",
                 "SCENARIO_TALK_BIT_FLAG": "EoS's talked-to flags: the free roam's NPCs keep none"}
 # EoS variables the GBA can't ask: a switch on one takes this case
 VARS_FIXED = {"CONFIG_COLOR_KIND": (0, "the quiz's colour, which Red's quiz does not ask")}
@@ -1194,7 +1204,12 @@ class Translator:
     def stmt(self, s, me, rows, nxt):
         k = s.kind
         if self.banner and me is None:
-            if k == "call" and s.name in ("screen_FadeIn", "screen_FadeOut", "Wait"):
+            if k == "call" and (s.name in ("screen_FadeIn", "screen_FadeOut", "screen_FadeInAll", "screen_FadeOutAll",
+                                           "Wait", "back_SetEffect")
+                                or (s.name == "CallCommon" and "CORO_FADE_OUT_ALL_" in s.src)):
+                # m14a0901 fades the card in and out with screen_FadeInAll / FadeOutAll: the card
+                # is shown by the map load (SKY_CHAPTER_CARD), whose fades are its own; fading
+                # the screen in here would show the map before its camera is set (top-left)
                 rows.append(f"# eos: {s.src} (the chapter card's)")
                 return
             self.banner = False
@@ -1294,8 +1309,12 @@ class Translator:
         if c[0] == "bin" and c[1] == "==" and c[2][0] == "var" and ival(c[3]) is not None:
             return [f"JUMPIF_EQUAL {self.var(c[2][1])} {ival(c[3])} {label}"]
         if c[0] == "index" and c[1][0] == "var" and ival(c[2]) is not None:
-            return [f"JUMPIF_ARRAY {self.var(c[1][1])} {ival(c[2])} {label}"]
+            return [f"JUMPIF_ARRAY {self.var(c[1][1])} {self.bit(c[1][1], ival(c[2]))} {label}"]
         return None
+
+    def bit(self, v, i):
+        """The GBA index of element i of EoS array v (BIT_FLAGS)."""
+        return BIT_FLAGS.get(i, i) if v.lstrip("$") == "SCENARIO_MAIN_BIT_FLAG" else i
 
     def var(self, v):
         n = v.lstrip("$")
@@ -1593,7 +1612,7 @@ class Translator:
                 self.translated += 1
                 return
             if lhs[0] == "index" and lhs[1][0] == "var" and ival(lhs[2]) is not None and op == "CALC_SET":
-                rows.append(f"SET_ARRAYVAL {self.var(lhs[1][1])} {ival(lhs[2])} {val}   # EoS {s.src}")
+                rows.append(f"SET_ARRAYVAL {self.var(lhs[1][1])} {self.bit(lhs[1][1], ival(lhs[2]))} {val}   # EoS {s.src}")
                 self.translated += 1
                 return
         self.todo_row(s, rows, "script variable")
@@ -2411,36 +2430,42 @@ class Translator:
         self.screen = "white_all"
 
     def c_screen_FlushOut(self, s, a, me, rows, nxt):
-        # screen_FlushOut(wait, ?, frames, r, g, b)
+        # screen_FlushOut(wait, ?, kind, r, g, b)
         w, f = ival(a[0]), ival(a[2])
         col = ", ".join(f"0x{ival(x):02X}" for x in a[3:6])
-        if self.chapter5 and all(ival(x) == 0 for x in a[3:6]):
-            # chapter 5's visions (m05d0314, m05a0302, m05d0614, m05d0615, m05a0704): EoS tints
-            # the scene blue-violet (melonDS), as chapter 3's visions: SKY_VISION_TINT
-            if self.screen == "black":
+        if all(ival(x) == 0 for x in a[3:6]):
+            # EoS tints the map and the sprites, the text windows as they are (melonDS,
+            # against the levels' own colours). The kind picks the tint, whatever the
+            # chapter: 8, a memory or flashback (m02d0112, m03d0312, m03d0812 sector 0,
+            # m09d0212, m13d0712, m14d0812, ...), warm (R, G x3/4, B x1/2); 6, a
+            # dimensional scream's vision (m03d0812 sector 1, m05d0314 sector 1),
+            # violet, and m15b0904's vision of Crystal Lake blue (R x1/2, G x9/16).
+            if f == 8:
+                tint = "SKY_VISION_TINT_WARM"
+            elif self.chapter_n in (13, 14) and not self.name.startswith("m05"):
+                tint = "SKY_VISION_TINT_BLUE"
+            else:
+                tint = "TRUE"
+            if self.chapter5 and self.screen == "black":
                 # after the scream (c00a0701 leaves the screen white): clear the white under
                 # the black first, as chapter 3's m03d0313
                 rows.append("FADE_OUT wait=TRUE frames=0")
                 rows.append("FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)")
-            rows.append(f"SKY_VISION_TINT on=TRUE   # EoS {s.src}")
+            rows.append(f"SKY_VISION_TINT on={tint}   # EoS {s.src}")
             self.vision_tint = True
-            return
-        if (self.chapter4 or self.chapter6) and all(ival(x) == 0 for x in a[3:6]):
-            # chapter 4's flashback (m02d0112, m04a0103 at the gate), chapter 6's
-            # (m01d0712 in the Beach Cave pit): EoS's scene stays lit
-            # (melonDS), the flush only frames the memory
-            rows.append(f"# eos: {s.src} (the flashback: EoS's scene stays lit)")
-            self.flush_skipped = True
+            if self.chapter_n in (13, 14) and self.screen.startswith("white"):
+                # a sector-1 vision right after the scream (c00a0701 leaves every palette
+                # white, the text windows' too): the fade in clears them all
+                self.screen = "white_all"
             return
         rows.append(f"FLASH_TO wait={'TRUE' if w else 'FALSE'} kind=PALUTIL_KIND_05 frames={f} color=RGB_U32({col})")
 
     def c_screen_FlushIn(self, s, a, me, rows, nxt):
-        if getattr(self, "vision_tint", False) and all(ival(x) == 0 for x in a[3:6]):
+        if all(ival(x) == 0 for x in a[3:6]):
+            # the tint's end (also a FlushIn met before its FlushOut in the text, as
+            # m15b0904's sector-1 end above the sector-1 start, m05a0606's)
             rows.append(f"SKY_VISION_TINT on=FALSE   # EoS {s.src}")
             self.vision_tint = False
-            return
-        if getattr(self, "flush_skipped", False):
-            rows.append(f"# eos: {s.src} (the flashback's end)")
             return
         w, f = ival(a[0]), ival(a[2])
         col = ", ".join(f"0x{ival(x):02X}" for x in a[3:6])

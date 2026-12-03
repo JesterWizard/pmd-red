@@ -6071,7 +6071,7 @@ script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=208 y=148   # EoS camera_SetMyself<performer 0>
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=8 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback)
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     AWAIT_CUE_COND 64 1   # -> GROUDON: batch 1
@@ -6116,7 +6116,7 @@ script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
   LABEL 3
     FADE_OUT wait=TRUE frames=30
   LABEL 4
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=1 color=RGB_U32(0x00, 0x00, 0x00)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0); (the flashback's end)
     RET
   LABEL 5
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
@@ -6228,7 +6228,7 @@ script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   # EoS's top sc
     # eos: back2_SetMode(0); (the top screen)
     FADE_OUT wait=TRUE frames=15   # EoS screen2_FadeOut(1, 15): the world map goes
     # eos: switch ( message_Menu(MENU_DUNGEON_TEAM_RETURNS_FROM_MAP) ) (EoS's team set-up before a dungeon: Red's own runs)
-    # eos: $SCENARIO_BALANCE_FLAG = 3; (EoS's dungeon-balance stage: nothing on the GBA)
+    UPDATE_VARINT CALC_SET SKY_SCENARIO_BALANCE_FLAG 3   # EoS $SCENARIO_BALANCE_FLAG = 3; (the bag level: GetBagCapacity)
     # eos: $SPECIAL_EPISODE_OPEN[1] = 1; (special episodes: nothing on the GBA)
     SCENARIO_CALC SCENARIO_MAIN 12 0   # EoS scenario numbers
     WAIT 60
@@ -6236,8 +6236,11 @@ script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   # EoS's top sc
     MSG_NPC who=-1 text="{CENTER_ALIGN}The Exploration Team Federation\n{CENTER_ALIGN}has sent a message..."   # EoS message_Explanation
     TEXTBOX_CLEAR
     FANFARE_PLAY 200   # EoS me_Play(1)
-    # eos: the Treasure Bag grows and the Special Episode "Igglybuff the Prodigy" is
-    # unlocked (LEVEL_P17P01A): neither is in the demo (Red's bag keeps its size)
+    MSG_NPC who=-1 text="{CENTER_ALIGN}{NAME_0}'s team was rewarded!\n{CENTER_ALIGN}Its Treasure Bag is now bigger!"   # EoS message_Explanation (SKY_SCENARIO_BALANCE_FLAG 3 above: 40 items)
+    MSG_NPC who=-1 text="{CENTER_ALIGN}You can now carry more\n{CENTER_ALIGN}items than you could before!"   # EoS message_Explanation
+    TEXTBOX_CLEAR
+    # eos: "Wait... There's one more message.": the Special Episode "Igglybuff the
+    # Prodigy" is unlocked (LEVEL_P17P01A): not in the demo (no special episodes)
     FADE_OUT wait=TRUE frames=30
     WAIT 60
     ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Would you like to save your adventure?"

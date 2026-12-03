@@ -21,6 +21,15 @@
 
 const u32 gDefaultMenuTextColors[3] = { COLOR_WHITE_2, COLOR_RED, COLOR_RED };
 
+#ifdef SKY_STORY
+/* A menu showing only sSkyScrollShown of its entries, from sSkyScrollTop, in
+ * pages turned with Left/Right (SkyMenuSetScroll: the crossroads' destinations
+ * above the one-row box). menuIndex stays the entry's own index. */
+static EWRAM_INIT MenuStruct *sSkyScrollMenu = NULL;
+static EWRAM_INIT s32 sSkyScrollShown = 0;
+static EWRAM_INIT s32 sSkyScrollTop = 0;
+#endif
+
 const WindowHeader UnkData_80D47C4 = {0x01, 0x00, 0x10, 0x00};
 
 const WindowTemplate gUnknown_80D47C8[MAX_WINDOWS] = {
@@ -60,6 +69,124 @@ static bool8 sub_8013DD0(unkStructFor8013AA0 *);
 static void MenuScrollLeft(MenuInputStruct *menuInput);
 static void MenuScrollRight(MenuInputStruct *menuInput);
 static s32 GetCurrMenuIndex(MenuInputStruct *menuInput);
+#ifdef SKY_STORY
+static void SetEntryHeight(MenuInputStruct *menuInput, s32 height);
+
+static s32 SkyMenuTop(const MenuInputStruct *menuInput)
+{
+    if (sSkyScrollMenu != NULL && &sSkyScrollMenu->input == menuInput)
+        return sSkyScrollTop;
+    return 0;
+}
+
+/* The paged menu's page starts at the cursor's page: TRUE if it changed */
+static bool8 SkyMenuScrollToCursor(MenuStruct *menu)
+{
+    s32 top = sSkyScrollTop;
+
+    if (menu != sSkyScrollMenu)
+        return FALSE;
+    sSkyScrollTop = (menu->input.menuIndex / sSkyScrollShown) * sSkyScrollShown;
+    return sSkyScrollTop != top;
+}
+
+/* Entries on the page starting at top */
+static s32 SkyMenuPageLen(const MenuStruct *menu, s32 top)
+{
+    s32 len = menu->input.currPageEntries - top;
+
+    return len < sSkyScrollShown ? len : sSkyScrollShown;
+}
+
+/* Up/Down: the cursor wraps on its page. Left/Right: the previous/next page
+ * (wrapping), on the same row or the new page's last. TRUE if handled. */
+static bool8 SkyPagedMenuKey(MenuStruct *menu, s32 key)
+{
+    s32 prev = menu->input.menuIndex;
+    s32 pages, page, row, len;
+
+    if (menu != sSkyScrollMenu)
+        return FALSE;
+    pages = (menu->input.currPageEntries + sSkyScrollShown - 1) / sSkyScrollShown;
+    page = sSkyScrollTop / sSkyScrollShown;
+    row = prev - sSkyScrollTop;
+    len = SkyMenuPageLen(menu, sSkyScrollTop);
+
+    switch (key) {
+        case INPUT_DPAD_DOWN:
+            row = (row + 1 < len) ? row + 1 : 0;
+            break;
+        case INPUT_DPAD_UP:
+            row = (row > 0) ? row - 1 : len - 1;
+            break;
+        case INPUT_DPAD_LEFT:
+        case INPUT_DPAD_RIGHT:
+            if (pages < 2)
+                return TRUE;
+            page = (key == INPUT_DPAD_RIGHT) ? (page + 1) % pages : (page + pages - 1) % pages;
+            len = SkyMenuPageLen(menu, page * sSkyScrollShown);
+            if (row >= len)
+                row = len - 1;
+            break;
+        default:
+            return FALSE;
+    }
+    menu->input.menuIndex = page * sSkyScrollShown + row;
+    menu->input.unk24 = 0;
+    if (menu->input.menuIndex != prev)
+        PlayMenuSoundEffect(MENU_SFX_NAVIGATE);
+    if (SkyMenuScrollToCursor(menu))
+        menu->unk4D = TRUE;
+    return TRUE;
+}
+
+/* A paged menu shows Red's page arrows (OBJ tiles 0x3F2 / 0x3F3) on its
+ * frame's top right while it has other pages: left unless on the first page,
+ * right unless on the last. */
+static void SkyShowScrollArrows(MenuInputStruct *menuInput)
+{
+    struct SpriteOAM sp = {0};
+    Window *window;
+    s32 x, y;
+
+    if (sSkyScrollMenu == NULL || &sSkyScrollMenu->input != menuInput)
+        return;
+    window = &gWindows[menuInput->windowId];
+    x = window->x * 8 + window->width * 8 - 14;
+    y = window->y * 8 - 4;
+
+    SpriteSetObjMode(&sp, 0);
+    SpriteSetShape(&sp, 0);
+    SpriteSetSize(&sp, 0);
+    SpriteSetPriority(&sp, 0);
+    SpriteSetPalNum(&sp, 15);
+    if (sSkyScrollTop > 0) {
+        SpriteSetTileNum(&sp, 0x3F2);
+        SpriteSetX(&sp, x - 10);
+        SpriteSetY(&sp, y);
+        AddSprite(&sp, 0xFF, NULL, NULL);
+    }
+    if (sSkyScrollTop + sSkyScrollShown < menuInput->currPageEntries) {
+        SpriteSetTileNum(&sp, 0x3F3);
+        SpriteSetX(&sp, x);
+        SpriteSetY(&sp, y);
+        AddSprite(&sp, 0xFF, NULL, NULL);
+    }
+}
+
+void SkyMenuSetScroll(MenuStruct *menu, s32 shown)
+{
+    sSkyScrollMenu = NULL;
+    if (shown < 1 || menu->input.currPageEntries <= shown)
+        return;
+    sSkyScrollMenu = menu;
+    sSkyScrollShown = shown;
+    sSkyScrollTop = 0;
+    SkyMenuScrollToCursor(menu);
+    SetEntryHeight(&menu->input, DEFAULT_MENU_ENTRY_HEIGHT);
+    menu->unk4D = TRUE;
+}
+#endif
 
 void sub_8012A18(s32 unused)
 {
@@ -266,6 +393,10 @@ void sub_8012D60(MenuStruct *menu, const MenuItem *menuItems, const u32 *colorAr
     menuIndex = -1;
     iVar1 = 0;
     menu->index = index;
+#ifdef SKY_STORY
+    if (sSkyScrollMenu == menu)
+        sSkyScrollMenu = NULL;
+#endif
     menu->menuItems = menuItems;
     menu->menuTextColorArray = colorArray;
 
@@ -373,6 +504,11 @@ void sub_8012EBC(MenuStruct *menu)
     Window *window;
 
     if (menu->unk4D) {
+#ifdef SKY_STORY
+        /* a scrolled list draws other entries on the same rows: clear first */
+        if (menu == sSkyScrollMenu)
+            CallPrepareTextbox_8008C54(menu->index);
+#endif
         sub_80073B8(menu->index);
         index = menu->index;
         window = &gWindows[index];
@@ -405,8 +541,19 @@ void sub_8012EBC(MenuStruct *menu)
                     color = colorArray[0]; // Use the default white
 
                 sprintfStatic(buffer,_("{COLOR}%c%s"), color, textPtr);
-                y = GetMenuEntryYCoord(&menu->input, counter);
-                PrintFormattedStringOnWindow(8, y, buffer, menu->index, 0);
+#ifdef SKY_STORY
+                if (menu == sSkyScrollMenu) {
+                    if (counter >= sSkyScrollTop && counter < sSkyScrollTop + sSkyScrollShown) {
+                        y = GetMenuEntryYCoord(&menu->input, counter - sSkyScrollTop);
+                        PrintFormattedStringOnWindow(8, y, buffer, menu->index, 0);
+                    }
+                }
+                else
+#endif
+                {
+                    y = GetMenuEntryYCoord(&menu->input, counter);
+                    PrintFormattedStringOnWindow(8, y, buffer, menu->index, 0);
+                }
                 menuItemsPtr++;
                 counter++;
             } while (menuItemsPtr->text != NULL);
@@ -435,15 +582,31 @@ bool8 sub_8012FD8(MenuStruct *menu)
     if (menu->unk4C) {
         switch (GetKeyPress(&menu->input)) {
             case INPUT_DPAD_DOWN:
+#ifdef SKY_STORY
+                if (SkyPagedMenuKey(menu, INPUT_DPAD_DOWN))
+                    break;
+#endif
                 MoveMenuCursorDown(&menu->input);
                 if (prevMenuIndex != menu->input.menuIndex)
                     PlayMenuSoundEffect(MENU_SFX_NAVIGATE);
                 break;
             case INPUT_DPAD_UP:
+#ifdef SKY_STORY
+                if (SkyPagedMenuKey(menu, INPUT_DPAD_UP))
+                    break;
+#endif
                 MoveMenuCursorUp(&menu->input);
                 if (prevMenuIndex != menu->input.menuIndex)
                     PlayMenuSoundEffect(MENU_SFX_NAVIGATE);
                 break;
+#ifdef SKY_STORY
+            case INPUT_DPAD_LEFT:
+                SkyPagedMenuKey(menu, INPUT_DPAD_LEFT);
+                break;
+            case INPUT_DPAD_RIGHT:
+                SkyPagedMenuKey(menu, INPUT_DPAD_RIGHT);
+                break;
+#endif
             case INPUT_A_BUTTON:
                 index = GetCurrMenuIndex(&menu->input);
                 item = &menu->menuItems[index];
@@ -599,6 +762,9 @@ void AddMenuCursorSprite_(MenuInputStruct *menuInput, u8 *a1)
     ShowLeftRightArrows(menuInput);
     if (menuInput->unk14.x != 0)
         ShowDarkerArrow(&menuInput->unk14);
+#ifdef SKY_STORY
+    SkyShowScrollArrows(menuInput);
+#endif
 
     menuInput->unk24++;
 
@@ -693,7 +859,11 @@ void UpdateMenuCursorSpriteCoords(MenuInputStruct *menuInput)
 {
     Window *window = &gWindows[menuInput->windowId];
     menuInput->cursorArrowPos.x = window->x * 8 + menuInput->unk4;
+#ifdef SKY_STORY
+    menuInput->cursorArrowPos.y = window->y * 8 + GetMenuEntryYCoord(menuInput, menuInput->menuIndex - SkyMenuTop(menuInput));
+#else
     menuInput->cursorArrowPos.y = window->y * 8 + GetMenuEntryYCoord(menuInput, menuInput->menuIndex);
+#endif
 }
 
 void MoveMenuCursorDown(MenuInputStruct *menuInput)

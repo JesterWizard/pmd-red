@@ -179,6 +179,18 @@ def ident(name: str) -> str:
     return "".join(p.capitalize() for p in name.lower().split("_"))
 
 
+def flash_sequence(cfg: Cfg, table: list) -> list:
+    """cg=SKY_FLASH (m12a1201) shows SKY_FLASH, SKY_FLASH1, SKY_FLASH2, ... in
+    turn when there are more (the Pelipper flying off), the scene's `frames`
+    shared out among them: the defines for it."""
+    pics = sorted(((int(m.group(1) or 0), i) for n, i, _ in table
+                   for m in [re.fullmatch(r"SKY_FLASH(\d*)", n)] if m))
+    if len(pics) < 2:
+        return []
+    return [f"#define SKY_CG_FLASH_SEQ {', '.join(str(i) for _, i in pics)}",
+            f"#define SKY_CG_FLASH_SEQ_LEN {len(pics)}"]
+
+
 def header(cfg: Cfg, gen: Path) -> str:
     table = cgs(cfg)
     fade = _int(cfg, "stills", "fade_frames", 32, 32, 32 * 16)
@@ -196,6 +208,7 @@ def header(cfg: Cfg, gen: Path) -> str:
          f"#define SKY_CG_FADE_FRAMES_PER_STEP {fade // 32}",
          f"#define SKY_CG_SKIP_AFTER {skip}",
          f"#define SKY_CG_SEA_FRAMES {sea}",
+         *flash_sequence(cfg, table),
          "#define SKY_CG_PAN_DOWN 0", "#define SKY_CG_PAN_UP 1", "#define SKY_CG_PAN_NONE 2",
          f"#define SKY_CG_PANS_AS_SHIPPED {int(shipped)}"]
     for n, pair in PANS.items():

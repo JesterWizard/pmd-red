@@ -30,6 +30,7 @@
 #include "runtime.h"
 #include "spinda_cafe.h"
 #ifdef SKY_STORY
+#include "sky_assembly.h"
 #include "sky_story.h"
 #endif
 #include "ground_map.h"
@@ -1368,6 +1369,16 @@ static const unkStruct_3001B64_unk418 gRecycleShopHandlers =
     .unkC = RecycleShopCallback,
 };
 
+#ifdef SKY_STORY
+static const unkStruct_3001B64_unk418 gSkyAssemblyHandlers =
+{
+    .unk0 = 1,
+    .unk4 = NULL,
+    .unk8 = DestroySkyAssembly,
+    .unkC = SkyAssemblyCallback,
+};
+#endif
+
 static const unkStruct_3001B64_unk418 gCustomDebugMenuHandlers =
 {
     .unk0 = 1,
@@ -2114,6 +2125,16 @@ static bool8 sub_809B648(void)
             sTextbox->unk430 = -1;
             return 0;
         }
+#ifdef SKY_STORY
+        case SPECIAL_TEXT_TEAM_ASSEMBLY:
+            ResetTextbox();
+            if (CreateSkyAssembly()) {
+                sTextbox->unk418 = &gSkyAssemblyHandlers;
+                return 1;
+            }
+            sTextbox->unk430 = -1;
+            return 0;
+#endif
         case SPECIAL_TEXT_CUSTOM_DEBUG_MENU:
             CreateCustomDebugMenu();
             sTextbox->unk418 = &gCustomDebugMenuHandlers;

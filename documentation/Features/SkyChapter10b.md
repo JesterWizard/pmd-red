@@ -12,7 +12,8 @@ scenario is (14, 0), where EoS's chapter 11 begins: our chapter 11
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
 --chapter 10b` (every M12 scene ported; m12d1112, m12d1212, m12d1214 and
 m12d1215 are flashbacks EoS plays in later chapters: the debug menu's Scenes
-plays them).
+plays them, in EoS's warm flashback tint `SKY_VISION_TINT_WARM`, once drawn
+black).
 
 ## What plays (EoS)
 
@@ -76,7 +77,7 @@ plays them).
   Its touches: m12a0501 hands over to `SKY_CH10B_TOWN_EVENT` where EoS calls
   EVENT_M12_06 (the moves of the rest stop's team, who are not in these
   scenes, are comments); m12a1201's top-screen picture is the cutaway
-  `SKY_FLASH` (v12p01a), its eight top-screen objects left out; Dusknoir's
+  `SKY_FLASH` (v12p01a) with its eight Pelipper (v12p01a1-8) flying off; Dusknoir's
   emotes without their `WAIT_EFFECT` (as chapter 10's); an actor's
   WaitAnimation after an EoS animation Red has none of (73) is a comment too
   (it waited for the idle loop to end: m12a1201 stalled there); EoS's calls
@@ -89,12 +90,17 @@ plays them).
   MAIN15_BLOCK (0x1C0C) as slots 592-595; music: the Sky Jukebox's "Amp
   Plains", "Far Amp Plains" and the story songs "Ocean3" and "Static Noise"
   (85, 86: chapter 9's).
-- **Cutaway**: `SKY_FLASH` (24), EoS's V12P01A (`tools/make_sky_cutaways.py`).
+- **Cutaway**: `SKY_FLASH` (24), EoS's V12P01A (`tools/make_sky_cutaways.py`),
+  shown with `SKY_FLASH1` .. `7` (27-33) in turn, the scene's 189 frames
+  shared out: `add_pelippers` draws m12a1201's eight Pelipper objects at
+  their m12a1201.ssa places, each moved along its Move2PositionOffset
+  (speed 0.5 / 0.33 / 0.2 a frame) for 1/8 .. 7/8 of EoS's 129 frames
+  (DEC-175). Each picture keeps to 240 tiles (over the streamed beach).
 - **Flow**: [`src/data/ground/sky/sky_ch10b_events.h`](../../src/data/ground/sky/sky_ch10b_events.h)
   in Red's `EVENT_M01E10A_L003` .. `_L008`. Chapter 10's day end at (12, 4)
   now goes on with the morning (13, 0); leaving the crew room runs
   `SKY_CH10_ADDRESS_EVENT`, which plays EVENT_M12_01 at (13, 0) and m12a0302
-  at (13, 2)-(13, 4). The crossroads' list has "Amp Plains" first from (13, 1)
+  at (13, 2)-(13, 4). The crossroads' list has "Amp Plains" (its cursor) from (13, 1)
   (`SKY_AMP_PLAINS_ENTER_EVENT`). EVENT_DIVIDE_SECOND at (13, x): after
   m12a1001's save (`SKY_CH10B_FLAG_SAVED`, EoS's bit 8) Continue plays
   `SKY_CH10B_AFTER_SAVE_EVENT` (Treasure Town, the beach), any other (13, x)

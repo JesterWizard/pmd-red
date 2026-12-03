@@ -552,6 +552,7 @@ extern const SiroArchive gAxBulbasaursky;
 extern const SiroArchive gAxCharmandersky;
 extern const SiroArchive gAxSquirtlesky;
 extern const SiroArchive gAxPikachusky;
+extern const SiroArchive gAxGroudonsky;
 extern const SiroArchive gAxMeowthsky;
 extern const SiroArchive gAxEeveesky;
 extern const SiroArchive gAxChikoritasky;

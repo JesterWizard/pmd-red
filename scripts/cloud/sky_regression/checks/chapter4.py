@@ -85,6 +85,17 @@ def ch4_day5(t):
     return "(5, 5), the crew room"
 
 
+@check("ch4", "Woken on the crew room's bed, the hero steps off without the save prompt, and stepping "
+              "back onto the bed asks to save (EoS G01P07A enter04)")
+def ch4_bed_save(t):
+    yield from t.wait_event("ch4_bed_on")
+    (off_at, asked_off), (on_at, asked_on) = t.run.data["ch4_bed_off"], t.run.data["ch4_bed_on"]
+    expect(not asked_off, f"asked to save while stepping off the bed (at {off_at})")
+    expect(off_at[0] < 22, f"the hero did not get off the bed: {off_at}")
+    expect(asked_on, f"no save prompt back on the bed (at {on_at})")
+    return f"off at {off_at}, asked back on at {on_at}"
+
+
 @check("sentry", "Loudred's sentry duty (SKY_SENTRY_DUTY_EVENT): the mini-game's screen (the grate band, "
                  "the panels, the message box), six rounds, then the results scene (c00a1701)")
 def sentry_game(t):

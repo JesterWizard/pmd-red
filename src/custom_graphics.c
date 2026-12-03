@@ -738,6 +738,7 @@ const unkChar *GetPowerStarChar(s32 chr)
  *                               bank 0: 3 black, 6 yellow, 7 white, 8/10 greys)
  *   SKY_MARK_JOB_CHR + dungeon  Red's {ENVELOPE_CLOSED} when the Job List has a
  *                               job there, else a blank of the same width
+ *   SKY_MARK_BLANK_CHR          a blank of the same width (the other names)
  */
 #define SKY_MARK_WIDTH 12    /* the icon and a 2-3 px gap, as EoS's list */
 
@@ -882,6 +883,8 @@ const unkChar *GetSkyIconChar(s32 chr)
         return &sSkyStoryMark;
     if (chr >= SKY_MARK_JOB_CHR && chr < SKY_MARK_JOB_CHR + SKY_MARK_JOB_COUNT)
         return SkyHasJobIn(chr - SKY_MARK_JOB_CHR) ? &sSkyJobMark : &sSkyBlankMark;
+    if (chr == SKY_MARK_BLANK_CHR)
+        return &sSkyBlankMark;
     if (chr >= SKY_ICON_LIST_CHR && chr <= SKY_ICON_RIGHT_CHR)
         return &sSkyButtonIcons[chr - SKY_ICON_LIST_CHR];
     return NULL;

@@ -520,4 +520,7 @@
 #ifndef SKY_DROP_ax_shaymin
 #include "data/ax/shaymin.h"
 #endif
+#ifndef SKY_DROP_ax_groudonsky
+#include "data/ax/groudonsky.h"
+#endif
 #endif

@@ -104,8 +104,15 @@ opening (Shaymin flying over the land, then thirteen more scenes to the end of
 EoS title (EoS's English logo, blinking "Press START", fading in from white
 as the song ends). The top
 menu has EoS's options and background and plays the EoS top-menu theme; the quiz uses EoS's intro wording and "Welcome to the World
-of Pokémon". The starter list adds Turtwig, Chimchar, Piplup, Munchlax and
-Riolu (with Vulpix, Meowth, Phanpy). Then:
+of Pokémon". The hero and partner choices are Explorers of Sky's own (overlay 13's
+lists, read from the EoS ROM): heroes Bulbasaur, Charmander, Squirtle,
+Pikachu, Chikorita, Cyndaquil, Totodile, Treecko, Torchic, Mudkip, Turtwig,
+Chimchar, Piplup, Eevee, Shinx, Riolu, Phanpy, Vulpix and Skitty; partners
+the same plus Meowth and Munchlax (still none of the hero's types). Red's
+Psyduck, Machop and Cubone are not offered (EoS has no full portrait set for
+them: Psyduck's "Determined" face is a smile), and the quiz's natures give
+EoS's species (`gStarters` in `src/data/personality_test1.h`; Red's quiz has
+no Quiet, Rash or Bold, but every EoS hero is still reachable). Then:
 
 | # | EoS script | Map (converted EoS level) | Scene |
 |---|---|---|---|
@@ -154,6 +161,18 @@ the end of the vanilla `gGroundObjectTypes` table, so
 prop, no flags) from `sSkyGroundObjectTypes`. m01a0104 (group 6, sector 0 of
 `events/sky/scenes/sky_d01p01_scenes.scene`) places them at EoS's positions; they are drawn over the
 map like other sprites, and Koffing passes in front of the left one as in EoS.
+
+`tools/add_sky_ornament.py` does every step of a new object at once. It also
+takes `md:N` for monster.md entry N's sprite (an EoS actor drawn as an
+object, such as the camps' Kangaskhan Rock, `md:554`) and `--red-palette [N]`
+to map it onto one of Red's overworld palettes instead of an extra object
+palette. The object converter reads each piece's tile number from the WAN
+itself: a piece with no image of its own (a mirrored half) draws the tiles it
+points at, which skytemple's reader does not give (Fogbound Lake's water,
+v10p03c1). Objects converted before that and with such pieces were
+reconverted: crystalway (d16p31a9: the lightning's mirrored arms were
+missing), dinner (g01p06b1: the side plates showed pink berries instead of
+EoS's green and yellow) and geyser (v05p03a1).
 
 Losing in Beach Cave plays m01a0301 on the beach ("Ouch! We didn't do too
 well...") and goes straight back in; the re-fight uses m01a0501's text.
@@ -699,12 +718,35 @@ tools/convert_eos_ground_map.py EOS.nds v03p09a EV0309A --crop-chunks 1 2 11 8  
 - Both EoS layers become the RT dual-layer map (EoS upper layer → RT layer 0,
   in front of sprites). On maps that fit VRAM, palette animations and up to
   two animated BPAs are kept (`--no-palette-animation` leaves the palette
-  animation out); streamed maps bake BPA frame 0.
+  animation out); streamed maps animate their BPAs as below.
 - Maps over the VRAM tile budget (1024 dual-layer, 896 single-layer) are
   streamed by `src/ground_bg_tile_stream.c`, which has no tile-flip bits, so
   the converter bakes flipped tiles for those. In the sky build a streamed map
   can have up to 4096 tiles (the source-to-slot table comes from the heap
   while it streams), and one screen of it must fit the 1023 VRAM slots.
+- **Tile animation on streamed maps** (the waterfalls of D04P11A and
+  P03P01A / P03P02A): each animated BPA tile, once per flip a chunk uses,
+  gets a pool id of its own after the static tiles (frame 0 in the BPC, so
+  the render hashes stay frame 0's); its other frames go to
+  `data/map_bg_anim/<STEM>1.bpa` in the streamer's layout (a *stream BPA*:
+  u16 0, u16 groups, then per group the first id, tiles, frames, the offset
+  of frames 1.. and up to 8 durations), named as the map's first BPA in
+  `gMapFilesTable`. `ground_bg.c` hands it to the streamer
+  (`GroundBgTileStream_SetAnim`) instead of RT's BPA slots; the streamer
+  ticks each group once a ground frame (each frame shows for EoS's
+  duration), uploads an animated id in its current frame, and when the
+  frame changes, the next flush (`DoScheduledMemCopies`, before the
+  tilemaps) re-copies the ids the latest remap shows and drops the other
+  cached ones from VRAM (ARM code in IWRAM: about 35k cycles for
+  D04P11A's ~450 visible waterfall tiles, inside VBlank). `--compare
+  --frame N` checks frame N against skytemple's render (both waterfalls:
+  identical for frames 0-2); `--no-stream-anim` writes frame 0 only.
+  Drenched Bluff's end (D02P31A), the mess hall (G01P06B) and Treasure
+  Town's square (T01P01A, its river) are streamed maps that still bake
+  frame 0 (not converted again). Checks: `ch5_waterfall_animates`, `ch8_waterfalls_animate`,
+  `ch9_waterfalls_animate`, `ch11_waterfall_animates`
+  (`checks/stream_anim.py`: the visible animated tiles in VRAM are their
+  current frame's, every frame comes round, no dropped frames).
 - Collision comes from the EoS BMA.
 - New BPCs stay uncompressed in ROM (streamed like the café's);
   `compress_ground_assets.py` skips `E*.bpc`.
@@ -2038,6 +2080,27 @@ The sky build reads species, moves, learnsets and level data from these tables
 (`LoadMonsterParameters`, `LoadWazaParameters`, `GetLvlUpEntry`); Red's
 entries in them match the retail data except the alphabetical order.
 
+### The Treasure Bag's size
+
+EoS's bag grows with the story, not the rank: arm9's `BAG_CAPACITY_TABLE`
+(16, 24, 32, 40, 40, 40, 48, 48 items) indexed by `$SCENARIO_BALANCE_FLAG`,
+which m03a1314 sets to 1 (after Drowzee), m08a0301 to 2 and m10a1213 to 3,
+each after the Federation's "enlarged / bigger Treasure Bag" message. The sky
+build keeps the flag in `SKY_SCENARIO_BALANCE_FLAG` (Red's unused saved
+`EVENT_ORNAMENT_04`, [`include/sky_story.h`](../../include/sky_story.h)), and
+`GetBagCapacity` / `GetBagPageCount` ([`src/items.c`](../../src/items.c)) read
+EoS's table when `pmd2_rank_rewards` is on (the default; off, Red's 20). The
+rank no longer changes the bag (no rank-up bag message). EWRAM and the save
+already hold `INVENTORY_SIZE` (48) slots, so nothing in the layout changes; a
+debug boot past chapter 3 starts with level 0 (16 items) unless its scene
+sets the flag. The `ch3_next_morning` check reads the level after m03a1314
+and after Continue.
+
+Kangaskhan storage keeps every thrown item (Geo Pebble, Gravelerock, Iron
+Thorn, ...) as one row with its count, as EoS's storage does
+(`IsStorageStackItem`; Red's compact storage's toolbox rule of one row per
+unit for everything but Stick and Gravelerock is vanilla only).
+
 ### Save format (sky build)
 
 Old saves need a new game. Following the save-layout checklist
@@ -2141,6 +2204,11 @@ path is printed. The script exits 1 when a check fails. It builds the tools
 | `opening` | plain (plays `sky`'s build) | START at 600 (the health warning), then nothing: the whole opening to the title; START there | ~7700 |
 | `skip` | plain (plays `sky`'s build) | START at 600, then START 60 frames into Bidoof's scene, then START at the title | ~4500 |
 | `items` | `bluff`'s + `DEBUG_EOS_ITEMS=1` | as `bluff` to B2F; the EoS items' self-test runs at each floor's start ([EosItems.md](EosItems.md)) | ~5300 |
+| `town7` | `DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT DEBUG_BOOT_SCENARIO=7,2` | `drivers.town`: the crossroads, the square, Kecleon Market (A at the green brother until the shop's welcome, B out), the guild's B1F: A at Chimecho's counter, A (Members) | ~6800 |
+| `town13` | the same at `13,1` | as `town7` (the square's Electivire and Chansey, Kecleon Market's Xatu) | ~3600 |
+| `cafe12` | the same at `12,3` | `drivers.cafe` at (12, 3): Spinda's Juice Bar (B out) | ~4000 |
+| `beachcave` | the same at `7,2` | the crossroads south to the beach path, west to the beach, along the shore and up into the cave's mouth; A (Yes) into Beach Cave | ~3700 |
+| `bluffbush` | the same at `7,2` | through town to Sharpedo Bluff, up into the greenery, A at it and at its blocking box | ~4100 |
 
 Runs are deterministic (`build/tools/mgba_rpc`, a clean boot with no save;
 its `reset` keeps the save data the game wrote, for the Continue checks).
@@ -2320,8 +2388,10 @@ e.profdump("build/idle.prof")
 In free roam, **Start** opens the debug menu (runtime option `debug_menu`, on
 by default in `configs/runtime.c`). Its first entry, **Scenes**, lists every
 Explorers of Sky scene the demo plays, in story order, by EoS script name
-and what happens (`3 m03a1308 the flow of time`), with entries for the
-dungeons (Drenched Bluff, Mt. Bristle, the peak's Drowzee fight).
+and what happens (`3 m03a1308 the flow of time`), chapters 1-12 (6b and
+10b under 6 and 10), with entries for the dungeons and camps (Drenched Bluff,
+Mt. Bristle, the peak's Drowzee fight, Waterfall Cave, Apple Woods, Craggy
+Coast's and Mt. Horn's camps, Foggy Forest, Upper Steam Cave's rest stop).
 
 - **A** plays the scene; the story then goes on from there as it would (the
   next scenes, free roam, the next dungeon). **R** shows its details: the
@@ -2335,14 +2405,23 @@ dungeons (Drenched Bluff, Mt. Bristle, the peak's Drowzee fight).
   and runs the rest of its event list from that scene. The scenario is the
   list's entry scenario carried through the scenario changes of the scenes
   before it; a chapter's first scene goes through `EVENT_DIVIDE` (the
-  chapter card). New scenes added to an event list appear by themselves.
+  chapter card). The set-up rows right before a scene (where the free roam
+  after it starts, `SET_RESCUE_CONQUERED`, the dungeons it opens) go with it.
+  A list that branches on the scenario (chapter 6's and 6b's mornings,
+  chapter 7's dungeons: `JUMP_IN` in the script) has a script for each of its
+  scenes that jumps into the whole list at that scene (label 250), with the
+  branch's scenario from `SCENARIO_AT`; elsewhere a scene after a jump back is
+  left out. New scenes added to an event list appear by themselves; a new
+  event list (a chapter) is a `LISTS` row, its station's scene file a
+  `SCENES` / `STATION_FILE` entry.
 - `src/sky_debug_scene.c` queues the choice; the ground loop starts it once
   the menu has closed, as the spare event `SKY_DEBUG_SCENE_EVENT`
   (`EVENT_M01E03A_L008`), whose script `GetFunctionScript` takes from the
   list. The team, items and story flags stay as they are (only the scenario
   is set), so a scene that checks other flags plays the branch they select.
 - Check: `debug_scene_jumps` (test ROM `scenes`): from chapter 3's crew room
-  to m02a0111, then to m03a1308, the story going on from each.
+  to m02a0111, m06a0501, m08a1101 (chapters 6 and 7), then m03a1308, the
+  story going on from each.
 
 ### Debug boot hooks
 

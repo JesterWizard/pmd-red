@@ -71,7 +71,7 @@ def build(talk, c):
             f"    {{ {tw}, {th}, 0, 0, {{ {tx}, {ty}, 0, 0 }}, &s_gs181_g{g}_way_on_sref }},", "};", "```", ""]
     rx, ry = c["rock"]
     out += [f"objects g{g}_s1_objs",
-            f"    object kind=15 w=2 h=1 x={rx} y={ry} script2=g{g}_rock   # EoS {c['level']} enter05 (OBJECT001)", "end", ""]
+            f"    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x={rx} y={ry} script2=g{g}_rock   # EoS {c['level']} enter05 (OBJECT001)", "end", ""]
     sectors[0] = f"    sector events=g{g}_s0_evts station={g}"
     sectors[1] = f"    sector objects=g{g}_s1_objs"
     for k, (_, (x, y, f), src) in enumerate(c["bidoof"]):

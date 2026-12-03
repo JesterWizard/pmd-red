@@ -457,14 +457,51 @@ def boards(run):
 
 def dojo(run):
     """Marowak Dojo (DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT): mash through
-    m00p0501 to the hall's free roam. Posts "dojo_free" with the map name."""
+    m00p0501 to the hall's free roam. Posts "dojo_free" with the map name.
+    Then the mazes' doorway: the list's first maze (Normal Maze), Yes;
+    "dojo_maze" on B1F; the leader's HP poked to 1 and A pressed until he
+    faints; "dojo_back" with Marowak's lines (m00p0901) on the way back to
+    the hall's free roam."""
+    import struct
     d = D(run)
     game = run.game
     f = yield from d.mash_until(lambda f: game.ground_free(f) and game.map_name(f) == "MAP_SKY_MAROWAK_DOJO"
                                 and f.n > 1500)
     run.data["dojo_free"] = game.map_name(f)
     d.post("dojo_free")
-    yield from d.idle(60)
+    yield from d.idle(30)
+    yield from ch3_goto(d, 37, None)
+    for _ in range(300):   # up into enter02 (35, 15): the maze list
+        yield from d.step("UP")
+        if d.f.text:
+            break
+    for _ in range(12):    # the first maze, the caution's Yes
+        yield from d.press("A", 4, 40)
+        if game.in_dungeon(d.f):
+            break
+    for _ in range(2000):
+        yield from d.step()
+        if game.in_dungeon(d.f):
+            break
+    yield from d.idle(400)
+    d.post("dojo_maze", game.dungeon_location(d.f))
+    base = d.f.u32(run.syms["gDungeon"])
+    info = d.f.u32(d.f.u32(base + game._dungeon_offsets(d.f)[0]) + 0x70)
+    run.emu.write(info + 0xE, struct.pack("<h", 1))   # EntityInfo.HP
+    for k in range(6000):
+        yield from d.step("A" if k % 8 == 0 else 0)
+        if not game.in_dungeon(d.f) and game.map_name(d.f) == "MAP_SKY_MAROWAK_DOJO":
+            break
+    lines = []
+    for k in range(80):
+        yield from d.idle(20)
+        if d.f.text and d.f.text not in lines:
+            lines.append(d.f.text)
+        if game.ground_free(d.f) and k > 5:
+            break
+        yield from d.press("A", 4, 4)
+    d.post("dojo_back", lines)
+    yield from d.idle(30)
 
 
 def ch5(run):
@@ -558,7 +595,7 @@ def ch6b(run):
     EVENT_M07_01_02 (dinner with Team Skull, the night, the morning and its
     save); reset and Continue (the crew room); out of the crew room:
     EVENT_M07_03 (the address, Chatot's errand) to the guild's gate at (8, 1);
-    down to the crossroads and east: "Apple Woods" (the list's first entry),
+    down to the crossroads and east: "Apple Woods" (the list's cursor starts on it),
     EVENT_M07_04 into the dungeon at (8, 2). Posts "ch6b_first_map",
     "ch6b_morning_free", "ch6b_morning_continued", "ch6b_address_start",
     "ch6b_gate_free", "ch6b_cross", "ch6b_dungeon"."""
@@ -624,10 +661,10 @@ def ch6b_cleared(run):
 
 def cafe(run):
     """The free roam's new places (DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT, the
-    crossroads at (8, 7)): down the stairs at (16, 28) into Spinda's Café, talk
-    to Spinda (A facing up at her counter: the Juice Bar), back up; then the crossroads' list
-    (east exit): the Hot Spring. Posts "cross_free", "cafe_free", "cafe_talk",
-    "cafe_back", "spring_free" (each with the map), "cafe_juice" (the text)."""
+    crossroads at (8, 4)): down the stairs at (16, 28) into Spinda's Café, talk
+    to Spinda (A facing up at his counter: the Juice Bar, B out to "Come again"), back up; then the crossroads' list
+    (east exit): the Hot Spring. Posts "cross_free", "cafe_free", "cafe_spinda" (his first box), "cafe_talk",
+    "cafe_back", "spring_free" (each with the map), "cafe_juice" (the Juice Bar's text)."""
     d = D(run)
     game = run.game
     not_free = lambda f: not game.ground_free(f)  # noqa: E731
@@ -640,28 +677,37 @@ def cafe(run):
     yield from ch3_through(d, 18, None)                  # east to the boulder's door (16, 28)
     yield from ch3_settle(d)
     d.post("cafe_free", (game.map_name(d.f), game.hero_tile(d.f)))
-    yield from ch3_goto(d, None, 22.5)                   # in front of the counters
-    yield from ch3_goto(d, 32, None)                     # Spinda's (the Juice Bar)
-    yield from d.hold("UP", 3)
-    yield from d.press("A", 4, 30)
+    yield from ch3_goto(d, None, 23.5)                   # below Spinda's counter
+    yield from ch3_goto(d, 32, None)
+    yield from d.hold("UP", 30)
+    yield from d.press("UP+A", 4, 60)
+    said = ""
+    for _ in range(30):
+        said = game.textbox_text(d.f)
+        if said.strip():
+            break
+        yield from d.idle(10)
+    d.post("cafe_spinda", said)
     f = yield from d.mash_until(lambda f: "Juice Bar" in (f.text or "") or d.n > 20000)
     d.post("cafe_juice", f.text)
-    for _ in range(12):                                  # out of the menus, to "Come again"
+    for _ in range(12):                                  # B out of the Juice Bar, to "Come again"
         if "Come again" in (d.f.text or ""):
             break
         yield from d.press("B", 4, 30)
     # no stray B in free roam: a B tap there opens the ground menu
     yield from ch3_story(d, lambda f: game.ground_free(f) and not f.text, limit=3000)
     d.post("cafe_talk", game.map_name(d.f))
+    yield from ch3_goto(d, 29, None)                     # round the partner (beside the hero)
+    yield from ch3_goto(d, None, 24.5)
     yield from ch3_goto(d, 43, None)
     yield from ch3_through(d, None, 46)
     yield from ch3_settle(d)
     d.post("cafe_back", game.map_name(d.f))
     yield from ch3_goto(d, None, 24.5)
     yield from ch3_walk(d, "RIGHT", 400, not_free)
-    # the list: Apple Woods, Waterfall Cave, Hot Spring, ...
+    # the list (oldest first): Beach Cave, Drenched Bluff, Mt. Bristle, Waterfall Cave, Hot Spring, ...
     yield from d.idle(30)
-    for k in ("DOWN", "DOWN", "A"):
+    for k in ("DOWN", "DOWN", "DOWN", "DOWN", "A"):
         yield from d.press(k, 4, 30)
     yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_HOT_SPRING_CH3" and game.ground_free(f))
     yield from ch3_settle(d)
@@ -711,14 +757,30 @@ def ch7(run):
     yield from d.idle(120)
 
 
-def _camp_way_on(d, x, y, second=False):
+def _screen_stats(f):
+    """(colours on an 8-pixel grid, mean brightness) of a frame: a picture or a
+    plain black / white screen."""
+    fb = np.asarray(f.fb)
+    return len({tuple(p) for row in fb[::8, ::8] for p in row}), round(float(fb.mean()), 1)
+
+
+def _camp_way_on(d, x, y, second=False, ask=None):
     """In a camp's free roam: walk to (x, y) (the way on's trigger) and take the
     partner's first answers (A) until the dungeon; second: "Which way should we
-    go?" takes the second way (Side Path, Rock Path)."""
+    go?" takes the second way (Side Path, Rock Path). ask: post this name with
+    the screen (_screen_stats, the hero's and the partner's places) once the
+    first question waits."""
     game = d.run.game
     yield from ch3_settle(d)
     yield from ch3_goto(d, x, None, stop=lambda f: not game.ground_free(f))
     yield from ch3_goto(d, None, y, stop=lambda f: not game.ground_free(f))
+    if ask:
+        for _ in range(3000):
+            f = yield from d.step(0)
+            if game.print_state(f) in PRINT_WAITING and "ready" in (f.text or ""):
+                break
+        yield from d.idle(20)
+        d.post(ask, (_screen_stats(d.f), d.f.text, game.lives_positions(d.f)[:2]))
     if second:
         # A on each box and the first question ("Are you ready?": "All set!"), not on this one
         for _ in range(3000):
@@ -838,7 +900,7 @@ def ch8(run):
     # around Chatot: down, across to the camp's path, then up to the way on
     yield from ch3_goto(d, None, 51.5)
     yield from ch3_goto(d, 38, None)
-    yield from _camp_way_on(d, 38, 37)
+    yield from _camp_way_on(d, 38, 37, ask="ch8_way_on_ask")
     d.post("ch8_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from d.idle(60)
 
@@ -853,7 +915,32 @@ def ch8forest(run):
     yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
     yield from _walk_run(d, "forest_")
     d.post("forest_left")
-    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING and "adventure has been saved" in (f.text or ""))
+    # on the way: the screens of m09d0612 ("That's it!", after the dizzy spell's
+    # white), m09d0212 (the flashback at the camp) and m09a0605's statue (its eye
+    # glows red: EoS's palette row 4, the most red pixels after the stone goes in)
+    seen, first, red = set(), {}, [0, None]
+
+    def watch(f):
+        text = f.text or ""
+        # (the text as the game holds it: "'" and "," come as ~27 / ~2c)
+        for key, name in (("s it!", "ch8_vision_text"), ("Huh? What is this", "ch8_stone_flashback")):
+            # the line's screen once it has been up a moment (the box drawn, any fade done)
+            if key in text and name not in seen:
+                first.setdefault(name, f.n)
+                if f.n - first[name] >= 20:
+                    seen.add(name)
+                    d.post(name, (_screen_stats(f), np.asarray(f.fb).copy()))
+        if "stone chest" in text:
+            seen.add("stone")
+        if "stone" in seen and game.map_name(f) == "MAP_SKY_FOGGY_FOREST_END":
+            fb = np.asarray(f.fb).astype(int)
+            n = int(((fb[..., 0] >= 224) & (fb[..., 1] < 64) & (fb[..., 2] < 64)).sum())
+            if n > red[0]:
+                red[0], red[1] = n, fb.astype(np.uint8)
+        return game.print_state(f) in PRINT_WAITING and "adventure has been saved" in text
+
+    yield from d.mash_until(watch)
+    d.post("ch8_eye_red", tuple(red))
     d.post("ch8_saved", game.scenario(d.f))
     yield from d.reset_and_continue("ch8_saved_continued",
                                     lambda f: game.map_name(f) == "MAP_SKY_FOGGY_FOREST_END")
@@ -878,6 +965,20 @@ def ch9(run):
     d.post("ch9_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from d.idle(60)
 
+
+def ch9cave(run):
+    """Chapter 9 as `ch9`, then Steam Cave floor by floor (as `bluff`) to its end
+    (DEC-162: the floors after the first). Posts "ch9cave_floor_<n>",
+    "ch9cave_stairs_<n>", then "ch9cave_after" (scenario, map) once out."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_STEAM_CAVE_CH3" and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from _camp_way_on(d, 32, 25)
+    yield from _walk_run(d, "ch9cave_")
+    yield from d.mash_until(lambda f: game.ground_free(f) or game.in_dungeon(f))
+    d.post("ch9cave_after", (game.scenario(d.f), game.map_name(d.f), game.in_dungeon(d.f)))
+    yield from d.idle(60)
 
 
 def ch9rest(run):
@@ -1008,6 +1109,156 @@ def town_shops(run):
     yield from d.idle(60)
 
 
+def town(run):
+    """Treasure Town's free roam at any scenario (DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT
+    DEBUG_BOOT_SCENARIO=a,b): from the crossroads west into the square, west again
+    to Kecleon Market, A at the green brother. Posts "town_square" and "town_west"
+    ((scenario, map, the ground actors' species)), "town_shop" (the first box's text)."""
+    d = D(run)
+    game = run.game
+    in_town = lambda name: lambda f: (game.map_name(f) or "").startswith(name)  # noqa: E731
+    species = lambda: sorted({s for _, s, _ in game.lives_positions(d.f)})  # noqa: E731
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_walk(d, "LEFT", 600, in_town("MAP_SKY_TREASURE_TOWN_SQUARE"))
+    yield from ch3_settle(d)
+    d.post("town_square", (game.scenario(d.f), game.map_name(d.f), species()))
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_through(d, -2, None)
+    d.post("town_west", (game.scenario(d.f), game.map_name(d.f), species()))
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_goto(d, 41.5, None)
+    yield from ch3_goto(d, None, 21.5)
+    yield from d.hold("UP", 3)
+    yield from d.press("A", 4, 30)
+    text = ""
+    for _ in range(90):
+        text = game.textbox_text(d.f)
+        if text.strip():
+            break
+        yield from d.idle(10)
+    # on through the brother's lines (A) until the shop's own greeting
+    seen = [text]
+    for _ in range(12):
+        if "Welcome" in text:
+            break
+        yield from d.press("A", 4, 40)
+        text = game.textbox_text(d.f)
+        if text.strip() and text != seen[-1]:
+            seen.append(text)
+    d.post("town_shop", " | ".join(seen))
+    for _ in range(6):
+        yield from d.idle(60)
+        yield from d.press("B", 4, 30)
+    yield from ch3_settle(d)
+    # the square, the crossroads, the guild's entrance, 1F, B1F: Chimecho (65, 29.5)
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_through(d, 70, None)
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_through(d, 85, None)
+    yield from ch3_through(d, 27, 0)
+    yield from ch3_through(d, 30, 15)
+    yield from ch3_through(d, 25.5, 18)
+    yield from ch3_goto(d, None, 34.5)   # below the Assembly's counter
+    yield from ch3_goto(d, 65, None)
+    yield from d.hold("UP", 40)                          # up to the counter
+    yield from d.press("A", 4, 30)
+    seen = []
+    for _ in range(14):
+        text = game.textbox_text(d.f)
+        if text.strip() and (not seen or text != seen[-1]):
+            seen.append(text)
+        if "Assembly!" in text:
+            break
+        yield from d.press("A", 4, 40)
+    d.post("town_chimecho", (game.map_name(d.f), " | ".join(seen), game.lives_positions(d.f)[:2]))
+    # Members: the friend list
+    yield from d.idle(60)
+    yield from d.press("A", 4, 90)
+    d.post("town_assembly_list")
+    yield from d.idle(30)
+
+
+def beachcave(run):
+    """The beach's cave mouth (EoS D01P11A enter02) at any scenario (DEBUG_BOOT_EVENT=
+    SKY_FREE_ROAM_DEBUG_EVENT DEBUG_BOOT_SCENARIO=a,b): from the crossroads south to
+    the beach path, west to the beach, west into the mouth; A (Yes) into Beach Cave.
+    Posts "beach_free" (the map), "beach_cave_ask" (the box at the mouth),
+    "beach_cave_entered" (in a dungeon)."""
+    d = D(run)
+    game = run.game
+    on = lambda name: lambda f: game.map_name(f) == name  # noqa: E731
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, 27, None)
+    yield from ch3_walk(d, "DOWN", 900, on("MAP_SKY_BEACH_PATH"))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 30)
+    yield from ch3_walk(d, "LEFT", 900, lambda f: (game.map_name(f) or "").startswith("MAP_SKY_BEACH_DAY"))
+    yield from ch3_settle(d)
+    d.post("beach_free", game.map_name(d.f))
+    yield from ch3_goto(d, 9, None)                      # along the shore (rocks above)
+    yield from ch3_walk(d, "UP", 600, lambda f: not game.ground_free(f))
+    text = ""
+    for _ in range(60):
+        text = game.textbox_text(d.f)
+        if text.strip():
+            break
+        yield from d.idle(10)
+    d.post("beach_cave_ask", text)
+    d.post("beach_cave_at", game.hero_tile(d.f))
+    for _ in range(30):
+        if game.in_dungeon(d.f):
+            break
+        yield from d.press("A", 4, 40)
+    yield from ch3_story(d, lambda f: game.in_dungeon(f), limit=3000)
+    d.post("beach_cave_entered", game.in_dungeon(d.f))
+    yield from d.idle(30)
+
+
+def bluffbush(run):
+    """Sharpedo Bluff's greenery over the cave's mouth (EoS H01P99A layer 10) at any
+    scenario (DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT): from the crossroads through
+    town to the bluff, up into the greenery from below, then A at it. Posts
+    "bush_free" (the map), "bush_walk" (the hero's tile after walking up into it),
+    "bush_a" (the box A brought up, '' for none; and whether free roam went on)."""
+    d = D(run)
+    game = run.game
+    in_town = lambda name: lambda f: (game.map_name(f) or "").startswith(name)  # noqa: E731
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_walk(d, "LEFT", 600, in_town("MAP_SKY_TREASURE_TOWN_SQUARE"))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_through(d, -2, None)
+    yield from ch3_through(d, -2, None)
+    d.post("bush_free", game.map_name(d.f))
+    yield from ch3_goto(d, 35.5, None)
+    yield from ch3_walk(d, "UP", 120, lambda f: False)
+    d.post("bush_walk", game.hero_tile(d.f))
+    yield from d.press("A", 4, 60)
+    text = ""
+    for _ in range(20):
+        text = game.textbox_text(d.f)
+        if text.strip():
+            break
+        yield from d.idle(6)
+    yield from d.idle(60)
+    # its blocking box on the right (EoS's NULL object): A there too
+    yield from d.hold("RIGHT", 40)
+    yield from d.press("A", 4, 60)
+    for _ in range(20):
+        if game.textbox_text(d.f).strip():
+            text += " | " + game.textbox_text(d.f)
+            break
+        yield from d.idle(6)
+    yield from d.idle(60)
+    d.post("bush_a", (text, game.ground_free(d.f)))
+    yield from d.idle(30)
+
+
 def ch10dusk(run):
     """(12, 4)'s end (DEBUG_BOOT_EVENT=SKY_CH10_DAY_END_EVENT DEBUG_BOOT_SCENARIO=12,4):
     EVENT_M11_06_07 (dinner with Dusknoir, the night, the dream: (13, 0)), then
@@ -1023,7 +1274,7 @@ def ch10b(run):
     """Chapter 10b from its morning (DEBUG_BOOT_EVENT=SKY_CH10B_START, (13, 0)): out of
     the crew room: EVENT_M12_01 (the address, m12a0101; the gate, m12a0102: (13, 1)) to
     the gate's free roam; down to the crossroads and east: "Amp Plains" (the list's
-    first entry), EVENT_M12_02 (m12a0201) into Amp Plains at (13, 2). Posts
+    cursor starts on it), EVENT_M12_02 (m12a0201) into Amp Plains at (13, 2). Posts
     "ch10b_crew", "ch10b_gate", "ch10b_cross", "ch10b_dungeon"."""
     d = D(run)
     game = run.game
@@ -1104,7 +1355,7 @@ def ch11gate(run):
 
 def ch11desert(run):
     """(14, 2) at the crossroads (DEBUG_BOOT_EVENT=SKY_CH11_START
-    DEBUG_BOOT_SCENARIO=14,2): east, "Northern Desert" (the list's first entry):
+    DEBUG_BOOT_SCENARIO=14,2): east, "Northern Desert" (the list's cursor starts on it):
     EVENT_M13_04 (m13a0401) into the dungeon at (14, 4). Posts "ch11_cross",
     "ch11_dungeon"."""
     d = D(run)
@@ -1119,6 +1370,20 @@ def ch11desert(run):
     yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
     d.post("ch11_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from d.idle(120)
+    # the debug menu's R+B clear: on as a real clear (EVENT_M13_07: m13a0701 at the
+    # desert's end, the report, dinner, the night, the morning)
+    yield from d.press("R+B", 4, 30)
+    maps = []
+    run.data["ch11_desert_rb_maps"] = maps
+
+    def to_morning(f):
+        m = None if game.in_dungeon(f) else game.map_name(f)
+        if m and m.startswith("MAP_SKY") and (not maps or maps[-1] != m):
+            maps.append(m)
+        return bool(maps) and game.ground_free(f)
+    yield from ch3_story(d, to_morning, free_frames=None, limit=40000)
+    d.post("ch11_desert_rb", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
 
 
 def ch11end(run):
@@ -1139,9 +1404,11 @@ def ch11end(run):
 
 def ch11quick(run):
     """(14, 6) at the crossroads (DEBUG_BOOT_EVENT=SKY_CH11_START
-    DEBUG_BOOT_SCENARIO=14,6): east, "Quicksand Cave" (the list's first entry):
+    DEBUG_BOOT_SCENARIO=14,6): east, "Quicksand Cave" (the list's cursor starts on it):
     EVENT_M14_01 (m14a0101, (15, 1); m05d0334; m14a0112; m14a0103) into Quicksand
-    Cave. Posts "ch11_quick_cross", "ch11_quick_dungeon"."""
+    Cave; then the debug menu's R+B clear (runtime option rb_complete_dungeon):
+    out to the rest stop's free roam, as a real clear. Posts "ch11_quick_cross",
+    "ch11_quick_dungeon", "ch11_quick_rb" (the scenario and the map)."""
     d = D(run)
     game = run.game
     not_free = lambda f: not game.ground_free(f)  # noqa: E731
@@ -1154,6 +1421,13 @@ def ch11quick(run):
     yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
     d.post("ch11_quick_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from d.idle(120)
+    yield from d.press("R+B", 4, 30)
+    # the first free roam out of the dungeon (the rest stop; the day's end
+    # would be the crew room)
+    yield from ch3_story(d, lambda f: not game.in_dungeon(f) and game.ground_free(f)
+                         and (game.map_name(f) or "").startswith("MAP_SKY"), free_frames=None, limit=20000)
+    d.post("ch11_quick_rb", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
 
 
 def ch11rest(run):
@@ -1168,6 +1442,19 @@ def ch11rest(run):
                               len({tuple(p) for row in d.f.fb[::8, ::8] for p in row})))
     yield from _camp_way_on(d, 26, 13)   # left of the rock (29.5, 29), then up
     d.post("ch11_rest_dungeon", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(60)
+    # the debug menu's R+B clear: on as a real clear (EVENT_M14_06: m14a0601 into Underground Lake)
+    yield from d.press("R+B", 4, 30)
+    maps = []
+    run.data["ch11_rest_rb_maps"] = maps
+
+    def out_and_in(f):
+        m = None if game.in_dungeon(f) else game.map_name(f)
+        if m and m.startswith("MAP_SKY") and (not maps or maps[-1] != m):
+            maps.append(m)
+        return bool(maps) and game.in_dungeon(f) and game.input_waits(f) > 0
+    yield from ch3_story(d, out_and_in, free_frames=None, limit=20000)
+    d.post("ch11_rest_rb", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from d.idle(60)
 
 
@@ -1195,7 +1482,7 @@ def ch11lake(run):
 
 def ch12cave(run):
     """(15, 4) at the crossroads (DEBUG_BOOT_EVENT=SKY_CH12_START
-    DEBUG_BOOT_SCENARIO=15,4): east, "Crystal Cave" (the list's first entry):
+    DEBUG_BOOT_SCENARIO=15,4): east, "Crystal Cave" (the list's cursor starts on it):
     EVENT_M15_01 (m15a0101, (16, 1)) into Crystal Cave. Posts "ch12_cave_dungeon"."""
     d = D(run)
     game = run.game
@@ -1742,7 +2029,7 @@ def ch3(run):
         yield from d.press("A", 4, 26)
         if not game.ground_free(d.f) and game.print_state(d.f) not in (4, 7, 8, 9):
             break
-    yield from ch3_story(d, lambda f: game.in_dungeon(f), limit=20000)
+    yield from ch3_story(d, lambda f: game.in_dungeon(f))
     d.post("bristle_entered")
     yield from d.idle(600)
 
@@ -1869,6 +2156,10 @@ def opening_skip(run):
 # The debug menu's Scenes (src/sky_debug_scene.c): (EoS script, the scene's
 # map, the next scene's map: the story goes on from there)
 SCENE_JUMPS = [("m02a0111", "MAP_SKY_GUILD_CREW_ROOM", "MAP_SKY_GUILD_CREW_ROOM_NIGHT"),
+               # chapters 6 and 7: scenes in lists that branch on the scenario (the
+               # script jumps into the list at the scene)
+               ("m06a0501", "MAP_SKY_GUILD_B2F_CH6", "MAP_SKY_GUILD_B2F_CH3"),
+               ("m08a1101", "MAP_SKY_MT_HORN", "MAP_SKY_MT_HORN_CH3"),
                ("m03a1308", "MAP_SKY_TIME_FLOW", "MAP_SKY_STORM_CLOUDS")]
 
 
@@ -1950,9 +2241,10 @@ def ch4(run):
     of the crew room: EVENT_M04_01 (Loudred, the gate's flashback, the tunnel,
     the sentry post), the sentry-duty mini-game (A every 60 frames: some
     answers right, some wrong, some out of time), Chatot's results, the night,
-    the next morning (5, 5) in the crew room. Posts "ch4_first_map",
-    "ch4_morning_free", "ch4_morning_continued", "ch4_sentry_start",
-    "ch4_day5_free"; "ch3_stuck" when a stretch runs out of frames."""
+    the next morning (5, 5) in the crew room; off the bed and back on (its save
+    prompt, "Don't save"). Posts "ch4_first_map", "ch4_morning_free",
+    "ch4_morning_continued", "ch4_sentry_start", "ch4_day5_free", "ch4_bed_off",
+    "ch4_bed_on"; "ch3_stuck" when a stretch runs out of frames."""
     d = D(run)
     game = run.game
     not_free = lambda f: not game.ground_free(f)  # noqa: E731
@@ -1970,3 +2262,20 @@ def ch4(run):
                              free_frames=None, limit=40000)
     d.post("ch4_day5_free")
     yield from d.idle(60)
+    # woken on the bed (entry 2): its save (EoS G01P07A enter04) is not asked at every step
+    # on it, but on stepping off and back on (DEC-138); "Don't save"
+    asked = lambda f: "save your adventure" in (f.text or "")  # noqa: E731
+    seen = False
+    for _ in range(50):
+        yield from d.hold("LEFT", 1)
+        seen = seen or asked(d.f)
+    d.post("ch4_bed_off", (game.hero_tile(d.f), seen))
+    for _ in range(80):
+        yield from d.hold("RIGHT", 1)
+        if asked(d.f):
+            break
+    yield from d.idle(40)
+    d.post("ch4_bed_on", (game.hero_tile(d.f), asked(d.f)))
+    yield from d.press("DOWN", 4, 20)
+    yield from d.press("A", 4, 60)
+    yield from d.idle(30)

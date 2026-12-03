@@ -9,7 +9,8 @@ hero dreams of Grovyle. After m11a0707 the scenario is (13, 0): our chapter 10b
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
 --chapter 10` (every M11 scene ported; m11d0512 is a flashback EoS plays in a
-later chapter: the debug menu's Scenes plays it; the townsfolk's um11 talks
+later chapter: the debug menu's Scenes plays it, in EoS's warm flashback tint
+`SKY_VISION_TINT_WARM`, once drawn black; the townsfolk's um11 talks
 are in the free roam).
 
 ## What plays (EoS)
@@ -73,6 +74,16 @@ python3 tools/event_editor/ch10/free_roam_splice.py EOS.nds
   (2 / 4 / 5) and Sharpedo Bluff (2 / 5) as sectors of their own.
 - The square's west exit and Sharpedo Bluff's way back run
   `SKY_CH10_TOWN_EVENT` at (12, 3) (EoS T01P01A enter02, H01P99A enter01).
+- The free roam on B2F after m11a0201 and after m11a0502 starts where the
+  scene left the hero and partner (EoS goes on from the scene's places):
+  links 5 ((42, 28.5) / (38, 28.5), facing south) and 6 ((59.5, 30.5) /
+  (55.5, 30.5), facing north) of B2F's station (gs181 group 1,
+  sectors 35 and 36). Before, both went back to B2F's entry (DEC-167).
+- An emote set while another plays replaces it (EoS SetEffect;
+  `sub_80A7040`, src/ground_sprite.c, sky build only): Red started the new
+  one only after the old had ended, so a looping one (the laugh) never
+  stopped when "NONE" and "!" came on one frame: Dusknoir's in m11a0501
+  (DEC-173), Diglett's in m13a0101 (DEC-176).
 
 ## Debug boots
 

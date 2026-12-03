@@ -5,8 +5,10 @@
 #include "sky_sprite_keep.h" /* the sprites the story cannot show (tools/sky_sprite_keep.py) */
 #endif
 
+#ifndef SKY_STORY /* the sky build uses gAxGroudonsky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_groudon
 #include "data/ax/groudon.h"
+#endif
 #endif
 #ifndef SKY_DROP_ax_rayquaza
 #include "data/ax/rayquaza.h"

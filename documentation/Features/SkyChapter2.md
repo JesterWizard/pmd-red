@@ -532,7 +532,20 @@ every piece's 10-bit OAM y decodes to -37..18 (Dugtrio's and Diglett's dirt
 is drawn below the origin, with bit 9 set).
 
 EoS walks Diglett and Dugtrio underground (a dirt mound), as Red does; their
-standing pose (`SetAnimation(2)`) is the head out of the ground. Chatot's
+standing pose (`SetAnimation(2)`) is the head out of the ground.
+`SetAnimation(2)` (and the pose an actor returns to after a walk) is chosen by
+species, as Red's engine does (`sub_80A9750` in
+[`src/ground_lives.c`](../../src/ground_lives.c)): most species hold their
+first walk frame (0x300: Chatot, Wigglytuff, Loudred stand still), fliers and
+floaters loop their idle (0x807: Zubat flaps, Koffing, Magnemite, Chimecho,
+Ledyba, Murkrow, Shuppet, Duskull float), and Diglett, Dugtrio, Azurill,
+Poochyena, Treecko, Zangoose, Volbeat and Illumise hold their idle's first
+frame (0x307). Gen 4 species, which Red's switch lacks, loop their idle when
+they float (Magnezone, Dusknoir, Uxie, Mesprit, Azelf, as their Red relatives
+Magneton, Duskull, Mew and Celebi do); the rest hold still. (The sky build
+used to hold every EoS actor on its first walk frame, which buried Diglett
+and Dugtrio in their mound and froze Zubat and Koffing.) Checks
+`thieves_idle_loop` and `diglett_head_out`. Chatot's
 yellow wings come out pale: Red's palette 5 (the converter's choice, as
 before) has no yellow.
 
@@ -594,7 +607,12 @@ EoS's `SetAnimation` ids show EoS's cutscene poses (table above):
 EoS's ground set has 22 groups past the dungeon 13 (13-34) for its starters.
 Psyduck, Machop and Cubone are not EoS starters: their EoS ground set is Red's
 28 groups, frame for frame (checked: every group's masks and timing are
-Red's), so Red's sprites already have them.
+Red's), so Red's sprites already have them. Their groups past 12 are not
+the starters' poses, though: their group 15 is Red's beaten pose, seen from
+behind, where the starters eat. Red id 32 (EoS 64, eating at dinner) plays
+their idle loop (4) instead (`src/ground_lives.c`; DEC-144: a Psyduck
+partner had its back to the table). Vulpix's eating frames show its tails
+raised as it bends to the bowl: that is EoS's own group 15.
 
 Red species are converted with
 

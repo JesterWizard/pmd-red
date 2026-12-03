@@ -76,10 +76,11 @@
 #define SKY_OBJ_CRYSTAL_VIEW_2   113 /* EoS GROUND/v15p01a2.wan: Crystal Cave, a view: m15a0602 */
 #define SKY_OBJ_CRYSTAL_VIEW_3   114 /* EoS GROUND/v15p01a3.wan: Crystal Cave, a view: m15a0602 */
 #define SKY_OBJ_CRYSTAL_VIEW_4   115 /* EoS GROUND/v15p01a4.wan: Crystal Cave, a view: m15a0602 */
-#define SKY_OBJ_S14P01A1         116 /* EoS GROUND/s14p01a1.wan: Spinda's Project P slide show (EoS s30a0303), picture 1 */
-#define SKY_OBJ_S14P01A2         117 /* EoS GROUND/s14p01a2.wan: Spinda's Project P slide show (EoS s30a0303), picture 2 */
-#define SKY_OBJ_S14P01A3         118 /* EoS GROUND/s14p01a3.wan: Spinda's Project P slide show (EoS s30a0303), picture 3 */
-#define SKY_OBJ_S14P01A4         119 /* EoS GROUND/s14p01a4.wan: Spinda's Project P slide show (EoS s30a0303), picture 4 */
+#define SKY_OBJ_KANGASKHAN_ROCK  116 /* EoS monster.md 554 (actors OBJECT001 / OBJECT002): the camps' Kangaskhan Rock */
+#define SKY_OBJ_S14P01A1         117 /* EoS GROUND/s14p01a1.wan: Spinda's Project P slide show (EoS s30a0303), picture 1 */
+#define SKY_OBJ_S14P01A2         118 /* EoS GROUND/s14p01a2.wan: Spinda's Project P slide show (EoS s30a0303), picture 2 */
+#define SKY_OBJ_S14P01A3         119 /* EoS GROUND/s14p01a3.wan: Spinda's Project P slide show (EoS s30a0303), picture 3 */
+#define SKY_OBJ_S14P01A4         120 /* EoS GROUND/s14p01a4.wan: Spinda's Project P slide show (EoS s30a0303), picture 4 */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -192,8 +193,8 @@
 #define SKY_LIVES_MESPRIT         234 /* NPC_EMURITTO */
 /* Chapter 12 (documentation/Features/SkyChapter12.md): Azelf */
 #define SKY_LIVES_AZELF           235 /* NPC_AGUNOMU */
-/* Treasure Town from EoS's scenario (12, 0) (SkyDemake.md, "Treasure Town's
- * services"): Chansey (Day Care) and Xatu (Appraisal), Red's own sprites */
+/* Treasure Town's shopkeepers that EoS places from (12, 0) (enter00's layer 99:
+ * Chansey Day Care in the square, Xatu Appraisal on the west side) */
 #define SKY_LIVES_CHANSEY         236 /* NPC_RAKKII */
 #define SKY_LIVES_XATU            237 /* NPC_NEITYIO */
 #define SKY_LIVES_KIND_COUNT 91
@@ -1067,6 +1068,12 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CRYSTAL_COLOR_1              EVENT_ORNAMENT_01
 #define SKY_CRYSTAL_COLOR_2              EVENT_ORNAMENT_02
 #define SKY_CRYSTAL_COLOR_3              EVENT_ORNAMENT_03
+/* EoS's $SCENARIO_BALANCE_FLAG: the story's bag level (m03a1314 sets 1 after
+ * Drowzee, m08a0301 2, m10a1213 3). The bag holds EoS's BAG_CAPACITY_TABLE
+ * (arm9: 16, 24, 32, 40, 40, 40, 48, 48) items for it (GetBagCapacity,
+ * src/items.c). Red's EVENT_ORNAMENT_04 (s8, kept in the save), which the sky
+ * build has no other use for (no save-layout change). */
+#define SKY_SCENARIO_BALANCE_FLAG        EVENT_ORNAMENT_04
 /* Chapter 11: bit 8 (EoS's) at (15, 3): m14a0804's compulsory save was made;
  * Continue goes on with chapter 12's card (SKY_CH12_MORNING_EVENT). Chapter 12:
  * bit 8 at (16, x): m15b1001's save; Continue goes on with SKY_CH12_AFTER_SAVE_EVENT. */
@@ -1120,6 +1127,11 @@ void SkyBoards_NewDay(void);
  * Continue shows the demo end. (A save made at chapter 3's old demo end has
  * bit 10 at (4, 7): Continue goes on with the next morning.) */
 #define SKY_DEMO_FLAG_DONE         12
+/* Bit 15: Marowak Dojo's first visit (m00p0501) was seen: EoS's
+ * $SCENARIO_MAIN_BIT_FLAG[12], whose GBA bit 12 is SKY_DEMO_FLAG_DONE (sharing it
+ * sent every Continue after the first visit back to a chapter's start:
+ * src/ground_main.c, DEC-186). */
+#define SKY_DOJO_FLAG_SEEN         15
 /* Bit 13: Chatot's assignment for the day is due (EoS's $SCENARIO_MAIN_BIT_FLAG[10],
  * whose GBA bit 10 is SKY_CH3_FLAG_DONE): set by chapter 3's end and by each day
  * of jobs that ends without moving the story on (EoS EVENT_M03_10_13,

@@ -4380,7 +4380,7 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
             SkyScream_Start((s16)r2);
             return 0;
         case 0x7C:
-            SkyPaletteFade_SetVisionTint(r2 != 0);
+            SkyPaletteFade_SetVisionTint((u8)r2);
             return 0;
         case 0x7D:
             /* SKY_ACTOR_EFFECT: only from a ground live's own script */

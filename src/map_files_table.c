@@ -1799,7 +1799,7 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bplFileName = "ED0411A",
         .bpcFileName = "ED0411Ac",
         .bmaFileName = "ED0411Am",
-        .bpaFileNames = {NULL, NULL, NULL, NULL},
+        .bpaFileNames = {"ED0411A1", NULL, NULL, NULL},
     },
     [MAP_FILE_ID_SKY_WATERFALL_CAVE] = {
         /* d04p12a: the cave behind the waterfall */
@@ -1911,7 +1911,7 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bplFileName = "EP0301A",
         .bpcFileName = "EP0301Ac",
         .bmaFileName = "EP0301Am",
-        .bpaFileNames = {NULL, NULL, NULL, NULL},
+        .bpaFileNames = {"EP0301A1", NULL, NULL, NULL},
     },
     [MAP_FILE_ID_SKY_FOGBOUND_LAKE_VIEW] = {
         /* v09p04a: Fogbound Lake from afar */
@@ -2024,7 +2024,7 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bplFileName = "ED1412A",
         .bpcFileName = "ED1412Ac",
         .bmaFileName = "ED1412Am",
-        .bpaFileNames = {NULL, NULL, NULL, NULL},
+        .bpaFileNames = {"ED1412A1", NULL, NULL, NULL},
     },
     [MAP_FILE_ID_SKY_UNDERGROUND_LAKE] = {
         /* d15p41a: Underground Lake (Mesprit) */

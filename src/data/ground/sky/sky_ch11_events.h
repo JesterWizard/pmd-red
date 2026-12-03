@@ -178,13 +178,15 @@ static const struct ScriptCommand s_script_SKY_CH11_VISION[] = {
 /* The crossroads' "Quicksand Cave" (EoS ENTER_SCENARIO_DUNGEON, "Would you like
  * to go to Quicksand Cave?"): at (14, 6) EoS EVENT_M14_01 (m14a0101: (15, 1);
  * m05d0334, the waterfall's vision again; m14a0112; m14a0103: the quicksand,
- * into Quicksand Cave), at (15, 1) EVENT_M14_03 (m14a0301); later a plain run. */
+ * into Quicksand Cave), from (15, 1) EVENT_M14_03 (m14a0301; EoS's ranges); from (15, 4) a plain run. */
 static const struct ScriptCommand s_script_SKY_QUICKSAND_CAVE_ENTER[] = {
     DEBUGINFO_O(13006),
     SET_PLACE_MODE(1),
     BGM_FADEOUT(60),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 14, 6, /* to label */ 1),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 15, 1, /* to label */ 2),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 15, 3, /* to label */ 3),   /* from (15, 4) not the story dungeon */
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 15, 0, /* to label */ 2),   /* EoS: >= (15, 1) */
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 14, 5, /* to label */ 1),   /* EoS: >= (14, 6) */
+  LABEL(3),
     CMD_UNK_AF(RESCUE_DUNGEON_SKY_TOWER, TRUE),
     NEXT_DUNGEON(30, SCRIPT_DUNGEON_SKY_TOWER_SUMMIT),
     HALT,

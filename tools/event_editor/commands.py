@@ -150,6 +150,8 @@ _C = [
      "Moves the gas cloud's source by (dx, dy) pixels at half a pixel a frame (EoS speed 0.5)."),
     ("SKY_WORLD_MARK", [("what", "int"), ("x", "int"), ("y", "int")], "Screen",
      "The world map's marks: 1 the mark, 2 the arrow at map pixel (x, y); 3 the arrow off; 0 all off."),
+    ("SKY_TIME_STOP", [("dir", "int")], "Screen",
+     "The Time Gear taken: a lightning bolt sweeps the screen (1 leftwards, 2 rightwards) and the picture greys behind it (EoS SpecialActing(17/18)); 0 stops it."),
     ("SKY_VISION_TINT", [("on", "bool")], "Screen", "A scream's vision: the map and sprites tinted violet (EoS screen_FlushOut), or not."),
     ("SKY_MAP_PAL_RESTART", [], "Screen", "Restart the map's palette animations."),
     ("SKY_SAVE_GAME", [], "Scene", "Ask to save (the demo's end)."),

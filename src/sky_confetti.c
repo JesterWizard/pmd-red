@@ -189,7 +189,10 @@ void SkyConfetti_Draw(void)
         SpriteSetTileNum(&sprite, CONFETTI_TILE_NUM + p->shape);
         SpriteSetX(&sprite, sx & 0x1FF);
         SpriteSetY(&sprite, sy & 0xFF);
-        AddSprite(&sprite, 0, NULL, NULL);
+        /* in front of the actors by OAM order: EoS's SetEffect effects are
+         * drawn over its actors (as the Hot Spring's rings, Skuntank's gas);
+         * AddSprite's bucket 0 put the paper behind the whole crew */
+        AddSpriteOnTop(&sprite);
     }
     if (!any)
         Stop();

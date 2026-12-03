@@ -184,20 +184,22 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 2, 0x12C, "crumblingrockp" },
     /* Chapter 5 (documentation/Features/SkyChapter5.md): the splash at the
      * waterfall (GROUND/d04p11a1.wan, 64 tiles), the vision's leaf
-     * (v05p02a1.wan) and the Hot Spring's geyser (v05p03a1.wan, 252 tiles),
+     * (v05p02a1.wan) and the Hot Spring's geyser (v05p03a1.wan, 160 tiles),
      * each on its own EoS palette. */
     { 4, 0x12E, "splashp" },
     { 1, 0x12F, "leafp" },
-    { 16, 0x130, "geyserp" },
+    { 10, 0x130, "geyserp" },
     /* Chapter 6b (documentation/Features/SkyChapter6b.md): the Perfect Apple
      * tree's crown (GROUND/d05p31a1.wan, 224 tiles), on its own EoS palette. */
     { 14, 0x131, "appletreep" },
     /* Chapter 8 (documentation/Features/SkyChapter8.md): the base camp's
      * sparkle (GROUND/d08p11a1.wan) and the rune stone beyond Foggy Forest
-     * (p03p01a1.wan; p03p02a2.wan, the same stone at rest, on its palette). */
+     * (p03p01a1.wan, 120 tiles; p03p02a2.wan, the same stone at rest, 104
+     * tiles, on its palette): VRAM in 16-tile units, so a smaller size let
+     * the next sprite's tiles (Corphish's) overwrite the statue's face. */
     { 1, 0x132, "campsparklep" },
-    { 3, 0x133, "runestonep" },
-    { 1, 0x133, "runestonestillp" },
+    { 8, 0x133, "runestonep" },
+    { 7, 0x133, "runestonestillp" },
     /* Sharpedo Bluff's greenery over the cave (GROUND/h01p99d1.wan), on its own
      * EoS palette (Red's shared ones turn its leaves orange). */
     { 3, 0x134, "sharpedoboulderp" },
@@ -208,7 +210,7 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     /* Fogbound Lake: a light (EoS GROUND/v10p01c3.wan) */
     { 1, 0x135, "lakelight3p" },
     /* Fogbound Lake: the water over the Time Gear (m10a1209) (EoS GROUND/v10p03c1.wan) */
-    { 11, 0x136, "lakewaterp" },
+    { 9, 0x136, "lakewaterp" },
     /* Team Skull's gas (m10a0301) (EoS GROUND/g01p03a2.wan) */
     { 6, 0x137, "skullgasp" },
     /* Steam Cave: a steam vent (EoS GROUND/d09p11a2.wan) */
@@ -245,6 +247,8 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 3, 0x002, "crystalview3p" },
     /* Crystal Cave, a view: m15a0602 (EoS GROUND/v15p01a4.wan) */
     { 18, 0x00A, "crystalview4p" },
+    /* the camps' Kangaskhan Rock (EoS monster.md 554: actors OBJECT001 / OBJECT002) */
+    { 1, 0x005, "kangaskhanrockp" },
     /* Spinda's Project P slide show (EoS s30a0303), picture 1 (EoS GROUND/s14p01a1.wan) */
     { 15, 0x13D, "projp1p" },
     /* Spinda's Project P slide show (EoS s30a0303), picture 2 (EoS GROUND/s14p01a2.wan) */

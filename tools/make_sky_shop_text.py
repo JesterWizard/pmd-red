@@ -64,6 +64,33 @@ SELL_PROMPTS = {7, 8}
 
 LR_BUTTONS = "{L_BUTTON}/{R_BUTTON}"
 
+# Electivire Link Shop (EoS T01P01A enter06, from (8, 0)): Red's Gulpin Link Shop
+# (src/gulpin_shop*.c) as Electivire's, his lines EoS's 1016-1039. Red's DLG_NN ->
+# EoS ids (several joined into one box run); None keeps Red's line (03: nothing to
+# link, 04: not linked, so no delink: EoS's menu greys these out instead).
+LINK = {0: [1016], 1: [1016], 2: [1028], 5: [1029], 6: [1018], 7: [1039], 8: [1017], 9: [1021],
+        10: [1022], 11: [1026], 12: [1024], 13: [1027], 14: [1025], 15: [1020], 16: [1019],
+        17: [1032], 18: [1030], 19: [1033], 20: [1031], 21: [1034], 22: [1035], 23: [1036, 1037],
+        24: [1038]}
+LINK_COST = "150 {POKE}"      # Red's price (gulpin_shop_801FB50.c); EoS's [gold_left:0]
+
+
+def convert_link(text: str, sid: int) -> str:
+    """EoS's Link Shop markup to Red's Gulpin shop's: {POKEMON_0} the move remembered,
+    {POKEMON_1} the move forgotten, {POKEMON_5} the Pokémon."""
+    remember = "{COLOR CYAN}{POKEMON_0}{RESET}"
+    forget = "{COLOR GREEN}{POKEMON_1}{RESET}"
+    text = text.replace("[move:1]", remember)
+    text = text.replace("[move:]", remember if sid == 1022 else forget)
+    text = text.replace("[name:]", "{COLOR CYAN_M}{POKEMON_5}{RESET}")
+    text = re.sub(r"\[se_play:0\]", "", text)
+    text = text.replace("[CS:G][gold_left:0][CR][M:S0]", LINK_COST)
+    text = re.sub(r"\[CS:M\](.*?)\[CR\]", r"{COLOR CYAN}\1{RESET}", text)
+    for eos, red in (("[M:B6]", "{L_BUTTON}"), ("[M:B2]", "{A_BUTTON}"), ("[M:B7]", "{R_BUTTON}"),
+                     ("[M:B8]", "{DPAD}")):
+        text = text.replace(eos, red)
+    return convert(text, None)
+
 
 def load_strings(rom_path: str) -> list[str]:
     import ndspy.rom
@@ -131,6 +158,9 @@ def main() -> int:
         for i, sid in enumerate(ids):
             hint = "cut" if i in BUY_PROMPTS else ("lr" if i in SELL_PROMPTS else None)
             out.append(c_macro(f"{prefix}{i:02d}", convert(strings[sid], hint)))
+    for i, sids in LINK.items():
+        out.append(c_macro(f"GULP_AWAKE_DLG_{i:02d}",
+                           "{EXTRA_MSG}".join(convert_link(strings[sid], sid) for sid in sids)))
     out.append("#endif /* SKY_STORY */\n")
     Path(args.out).write_text("\n".join(out), encoding="utf-8")
     print(f"wrote {args.out}")

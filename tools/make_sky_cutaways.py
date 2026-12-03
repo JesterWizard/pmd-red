@@ -51,8 +51,45 @@ TILE_BUDGET = {"outlaw_board": BOARD_TILES, "outlaw_board_flipped": BOARD_TILES,
                "rune_inscription": 160,
                # over the streamed beach (D01P11A, 1651 tiles)
                "sky_flash": 240,
+               **{f"sky_flash{i}": 240 for i in range(1, 8)},
                # over the guild's B1F, as the board pictures
                "grovyle_picture": BOARD_TILES}
+
+# m12a1201's flash: EoS shows V12P01A's top screen 129 frames (the camera's
+# three 3-frame hops, then 120 frames) while its eight Pelipper objects
+# (GROUND/v12p01a1..8.wan, m12a1201.ssa's layer 1) fly off with
+# Move2PositionOffset; the GBA shows the flight as this many pictures in turn
+# (src/sky_cutaways.c, SKY_CG_FLASH_SEQ).
+SKY_FLASH_PICTURES = 8
+SKY_FLASH_EOS_FRAMES = 129
+# (object, tile x, tile y, speed, direction): m12a1201.ssa's layer 1 and the
+# script's Move2PositionOffset(speed, dx, dy) lines
+PELIPPERS = [(1, 10, 21, 0.5, (-1, -1)), (2, 28.5, 21.5, 0.5, (-1, 1)),
+             (3, 7.5, 8, 0.3281, (1, -1)), (4, 9, 16.5, 0.3281, (0, -1)),
+             (5, 25, 12.5, 0.3281, (-1, 1)), (6, 16.5, 17.5, 0.1992, (-1, -1)),
+             (7, 12, 13.5, 0.1992, (1, -1)), (8, 16.5, 8.5, 0.1992, (1, 1))]
+
+
+def add_pelippers(rom, im, x0, y0, picture):
+    """Draw m12a1201's eight Pelipper over the flash's crop (x0, y0) as they
+    are `picture` / SKY_FLASH_PICTURES of the way through EoS's 129 frames
+    (speed: pixels a frame along the direction)."""
+    import math
+    sys.path.insert(0, str(ROOT / "tools"))
+    import convert_eos_wan_to_ax as wan
+    t = SKY_FLASH_EOS_FRAMES * picture / SKY_FLASH_PICTURES
+    layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    for n, tx, ty, speed, (dx, dy) in PELIPPERS:
+        model, groups, _ = wan.object_wan_model(rom.getFileByName(f"GROUND/v12p01a{n}.wan"))
+        frame = groups[0][1][0][0]
+        d = speed * t / math.hypot(dx, dy)
+        x = tx * 8 + dx * d - x0
+        y = ty * 8 + dy * d - y0
+        wan.render_pose(model, frame.pose, layer, round(x), round(y))
+    out = im.convert("RGBA")
+    out.alpha_composite(layer)
+    return out.convert("RGB")
+
 
 # (name, EoS level, centre x, centre y in pixels) — centres follow the EoS
 # camera marks (camera2_SetPositionMark) or the picture's middle.
@@ -82,8 +119,12 @@ CUTAWAYS = [
     ("drowzee_poster", "v03p04a", 19.5 * 8, 16.5 * 8),  # m03a0506
     # chapter 8: the footprint runes at Foggy Forest's end (m09a0601 camera2 m14)
     ("rune_inscription", "v09p01a", 20 * 8, 15.5 * 8),
-    # chapter 10b: the sky the hero remembers on the beach (m12a1201: its first frame's middle)
+    # chapter 10b: the sky the hero remembers on the beach (m12a1201: its first frame's middle),
+    # with its eight Pelipper flying off (add_pelippers): sky_flash, sky_flash1..7 in turn
     ("sky_flash", "v12p01a", 156, 120),
+] + [
+    (f"sky_flash{i}", "v12p01a", 156, 120) for i in range(1, SKY_FLASH_PICTURES)
+] + [
     # chapter 11: Grovyle's picture at the guild's meeting (m13a0101 camera2 m16)
     ("grovyle_picture", "v13p01a", 19.5 * 8, 17.5 * 8),
     # chapter 11's M14 part: the underground lake at Quicksand Pit's depths (m14a0601 camera2 m4)
@@ -189,13 +230,18 @@ def main() -> int:
     walk(rom.filenames)
     OUT.mkdir(parents=True, exist_ok=True)
     cache = {}
+    only = set(sys.argv[2:])   # optional: just these pictures
     for slug, level, cx, cy in CUTAWAYS:
+        if only and slug not in only:
+            continue
         if level not in cache:
             cache[level] = render(rom, files, level)
         src = cache[level]
         x0 = int(min(max(cx - 120, 0), src.width - 240))
         y0 = int(min(max(cy - 80, 0), src.height - 160))
         im = src.crop((x0, y0, x0 + 240, y0 + 160))
+        if slug.startswith("sky_flash"):
+            im = add_pelippers(rom, im, x0, y0, int(slug[9:] or 0))
         if slug.startswith("sunset_sea"):
             # EoS stacks the sunset sky (top screen) over the sea (bottom
             # screen): keep the horizon from the sky and the waves below it.

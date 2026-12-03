@@ -89,7 +89,15 @@ BACKGROUNDS = {1: ("v01p02a", 0.44, (120, 96)), 2: ("g01p07c", 0.44, (148, 168))
                9: ("v09p04a", 0.44, (156, 140)),  # m10a0101: back_SetBanner2(LEVEL_V09P04A, 0, 156, 140, 9)
                10: ("v02p02a", 0.44, (156, 140)),  # m11a0101: back_SetBanner2(LEVEL_V02P02A, 0, 156, 140, 10)
                11: ("v03p12a", 0.44, (168, 128)),  # m13a0101: back_SetBanner2(LEVEL_V03P12A, 0, 168, 128, 11)
-               12: ("v03p09a", 0.44, (156, 140))}  # m14a0901: back_SetBanner2(LEVEL_V03P09A, 0, 156, 140, 12)
+               12: ("v03p09a", 0.44, (156, 140), 0)}  # m14a0901: back_SetBanner2(LEVEL_V03P09A, 0, 156, 140, 12)
+# An entry's 4th value: draw only that BMA layer of the level. V03P09A's
+# layer 0 is the Time Gear in its green glow, layer 1 a grey swirl over it
+# (blended in later by m14a0901's back_SetEffect); EoS's chapter 12 card
+# shows layer 0 alone (melonDS). The other cards show both layers, as EoS's
+# (melonDS captures of cards 4-11 against these renders: the chest, the tree,
+# the tablet and Grovyle are their levels' layer 1); cards 1-3's levels have
+# one layer. back_SetBanner2's second argument is 0 on every card, so it does
+# not pick the layer.
 LINE_GAP = 22  # a two-line title's second line, under the first
 
 
@@ -102,7 +110,7 @@ def top(img: Image.Image) -> int:
     return 0
 
 
-def render_level(rom, name: str) -> Image.Image:
+def render_level(rom, name: str, layer: int | None = None) -> Image.Image:
     from PIL import Image as _I
     orig = _I.Image.putpalette
     def pp(self, data, rawmode="RGB"):
@@ -113,6 +121,8 @@ def render_level(rom, name: str) -> Image.Image:
     bma = FileType.BMA.deserialize(rom.getFileByName(f"MAP_BG/{name}.bma"))
     bpc = FileType.BPC.deserialize(rom.getFileByName(f"MAP_BG/{name}.bpc"))
     bpl = FileType.BPL.deserialize(rom.getFileByName(f"MAP_BG/{name}.bpl"))
+    if layer is not None:
+        return bma.to_pil_single_layer(bpc, bpl.palettes, [None] * 8, layer).convert("RGB")
     try:
         img = bma.to_pil(bpc, bpl, [None] * 8, False, False)
     except AssertionError:
@@ -137,8 +147,8 @@ def main() -> int:
             # EoS back_SetBanner2(level, 0, x, y, ...): the level's picture
             # around (x, y), darkened (measured: x0.44 on chapter 1's
             # Sharpedo Bluff); the GBA's 240x160 view has the same centre.
-            level, k, (cx, cy) = BACKGROUNDS[n]
-            bg = render_level(rom, level).crop((cx - 120, cy - 80, cx + 120, cy + 80))
+            level, k, (cx, cy), *layer = BACKGROUNDS[n]
+            bg = render_level(rom, level, *layer).crop((cx - 120, cy - 80, cx + 120, cy + 80))
             bg = bg.point(lambda v: int(v * k + 0.5))
             card.alpha_composite(bg.convert("RGBA"), (0, 0))
             # text tops as in EoS (DS lines 38 / 89), moved up with the crop

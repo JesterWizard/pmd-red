@@ -7,6 +7,8 @@ the `ch6sentry` ROM starts at the third morning (SKY_CH6_SENTRY_START) and
 plays EVENT_M06_04 (the sentry duty), the day's end, the morning at (7, 5) and
 EVENT_M06_05 (Team Skull joins the guild) to free roam at (7, 6)."""
 
+from types import SimpleNamespace
+
 import numpy as np
 from PIL import Image
 
@@ -70,7 +72,7 @@ def ch6_b1f(t):
 @check("ch6", "Skuntank's gas (EoS effect 639, src/sky_gas.c) billows over B1F in m06a0203")
 def ch6_gas(t):
     yield from t.wait_event("ch6_b1f_start")
-    best = (0, 0)
+    best, shot = (0, 0), None
     while True:
         f = yield from t.next("the gas")
         if t.events.get("ch6_b1f_free") is not None:
@@ -81,7 +83,10 @@ def ch6_gas(t):
         near = np.zeros(len(px), bool)
         for c in GAS:
             near |= np.abs(px - c).max(axis=1) <= 8
-        best = max(best, (int(near.sum()), f.n))
+        if (int(near.sum()), f.n) > best:
+            best, shot = (int(near.sum()), f.n), SimpleNamespace(fb=f.fb.copy(), n=f.n)
+    if shot is not None:
+        t.snap(shot, "gas")   # the cloud at its thickest
     expect(best[0] >= 150, f"at most {best[0]} gas-coloured pixels on B1F")
     return f"{best[0]} gas-coloured pixels at frame {best[1]}"
 

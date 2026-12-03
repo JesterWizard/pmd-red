@@ -9,7 +9,9 @@ m10a1213 EoS's chapter 10 begins (scenario (12, 0)): our chapter 10
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
 --chapter 9` (every M10 scene ported; m10d0952 is a flashback EoS plays in
-its chapter 20, after the demo's end: the debug menu's Scenes plays it).
+its chapter 20, after the demo's end: the debug menu's Scenes plays it, in
+EoS's warm flashback tint, `SKY_VISION_TINT_WARM`: its `screen_FlushOut(..,
+8, 0, 0, 0)` was drawn black).
 
 ## What plays (EoS)
 
@@ -70,17 +72,27 @@ its chapter 20, after the demo's end: the debug menu's Scenes plays it).
 
   Its touches: m10a0201 / m10a0601 hand over to the event scripts
   (`SKY_CH9_LAKESHORE_EVENT`, `SKY_CH9_VISION_EVENT`) where EoS calls
-  EVENT_M10_03 / _07; m10a1213's Treasure Bag reward and the Special
-  Episode's unlock (Igglybuff the Prodigy) are left out (Red's bag keeps its
-  size; the demo has no Special Episodes); EoS's effects with no GBA
+  EVENT_M10_03 / _07; m10a1213's Special Episode unlock (Igglybuff the
+  Prodigy) is left out (the demo has no Special Episodes); its Treasure Bag
+  reward stays (the bag holds 40 items from then on); EoS's effects with no GBA
   counterpart are comments.
 - **Actors**: Groudon, Uxie, and Fogbound Lake's four Volbeat and four
   Illumise (a kind each, as `SKY_LIVES_MAGNEMITE2`: Red keeps one ground actor
   a kind): `SKY_LIVES_GROUDON` .. `SKY_LIVES_ILLUMISE4` (213-222).
+  Groudon is `gAxGroudonsky` (Red's sprite with EoS's ground groups 13-18,
+  `convert ... dex383 groudonsky --colours-from groudon --keep-red
+  --ground-groups all --max-tiles 0 --ground-max-tiles 64`): the illusion's
+  flicker (group 15, BEATEN, m10a1206 / m10a1208), its roar (14), its blast
+  (16) and m11a0705's looping flicker (18). Red's 13 groups made those fall
+  back to its attack (DEC-164, DEC-174).
 - **Objects**: `tools/add_sky_ornament.py` (new: every table an EoS object
   needs, in one step): the lake's lights (v10p01c1-3, one palette: Red has two
   extra object palettes on screen, and three made the geysers' scene stop on a
-  fatal error), the water over the Time Gear (v10p03c1), Team Skull's gas
+  fatal error), the water over the Time Gear (v10p03c1: its right half is
+  its left half mirrored, pieces with no image of their own that
+  `convert_eos_wan_to_ax.py` now reads from the WAN's tile numbers; before,
+  they all drew one piece and the Volbeat and Illumise scene showed a bare
+  block of the map, DEC-165), Team Skull's gas
   (g01p03a2) and Steam Cave's small steam vents (d09p11a2, d09p11a3). EoS's
   big vent and steam burst (d09p11a1, d57p41a1) are left out: beside the way
   in's 2700 streamed tiles either one broke the free roam's map.
@@ -110,14 +122,16 @@ python3 tools/event_editor/ch9/camps.py EOS.nds
 - Nobody else is there (EoS's um1000 shows no one at (11, x)).
 - The way on (EoS enter01): `SKY_STEAM_CAVE_WAY_ON_EVENT` / `SKY_REST_STOP_WAY_ON_EVENT`.
 - The Kangaskhan Rock (D09P11A enter06: "Check Storage" / "Save") and the
-  rest stop's (D10P21A enter02: "Save"); Continue comes back beside it.
+  rest stop's (D10P21A enter02: "Save"); Continue comes back beside it. Both
+  are drawn (`SKY_OBJ_KANGASKHAN_ROCK`, [SkyChapter8.md](SkyChapter8.md));
+  before, the talk spot was there but no rock (DEC-161, DEC-163).
 
 ## Differences from EoS
 
 - m10a1213's world map (the clouds lift from Fogbound Lake: EoS's level 1 to
   2, gs189 group 29, [SkyChapter11.md](SkyChapter11.md), "The world map's
   levels") fades between the two panels where EoS's clouds dissolve.
-- The Treasure Bag reward and the Special Episode's unlock are left out.
+- The Special Episode's unlock is left out.
 - Two of Steam Cave's steam objects are left out (above).
 
 ## Debug boots
@@ -127,6 +141,10 @@ python3 tools/event_editor/ch9/camps.py EOS.nds
 - `make DEBUG_BOOT_EVENT=SKY_STEAM_CAVE_PEAK_DEBUG_EVENT`: EVENT_M10_09 and the Groudon fight.
 
 ## Tests
+
+`ch9cave` walks Steam Cave floor by floor (level 45, seed 7) to the rest stop
+(DEC-162: no freeze after the first floor; not reproduced in the debug boot,
+at level 20 with seeds 1-3, or with a faint on 1F).
 
 `scripts/cloud/sky_regression.sh --rom ch9 --rom ch9peak`
 ([`checks/chapter9.py`](../../scripts/cloud/sky_regression/checks/chapter9.py)):

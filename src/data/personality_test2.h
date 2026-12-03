@@ -1,3 +1,58 @@
+#ifdef SKY_STORY
+/* Explorers of Sky's partner choices (overlay 13's partner list, read from
+ * the EoS ROM with skytemple-files: PERSONALITY_TEST_STARTERS), in its order.
+ * Red-only partners (Psyduck, Machop, Cubone) are not offered: EoS has no
+ * full portrait set for them (e.g. Psyduck's "Determined" face is a smile). */
+const s16 gPartners[NUM_PARTNERS] =
+{
+    MONSTER_BULBASAUR,
+    MONSTER_CHARMANDER,
+    MONSTER_SQUIRTLE,
+    MONSTER_PIKACHU,
+    MONSTER_CHIKORITA,
+    MONSTER_CYNDAQUIL,
+    MONSTER_TOTODILE,
+    MONSTER_TREECKO,
+    MONSTER_TORCHIC,
+    MONSTER_MUDKIP,
+    MONSTER_TURTWIG,
+    MONSTER_CHIMCHAR,
+    MONSTER_PIPLUP,
+    MONSTER_EEVEE,
+    MONSTER_SHINX,
+    MONSTER_RIOLU,
+    MONSTER_PHANPY,
+    MONSTER_VULPIX,
+    MONSTER_SKITTY,
+    MONSTER_MEOWTH,
+    MONSTER_MUNCHLAX,
+};
+
+/* Explorers of Sky's hero choices: every species the EoS quiz can give
+ * (overlay 13's hero list; Meowth and Munchlax are partners only). */
+const s16 gStarterSelectionList[NUM_STARTERS] =
+{
+    MONSTER_BULBASAUR,
+    MONSTER_CHARMANDER,
+    MONSTER_SQUIRTLE,
+    MONSTER_PIKACHU,
+    MONSTER_CHIKORITA,
+    MONSTER_CYNDAQUIL,
+    MONSTER_TOTODILE,
+    MONSTER_TREECKO,
+    MONSTER_TORCHIC,
+    MONSTER_MUDKIP,
+    MONSTER_TURTWIG,
+    MONSTER_CHIMCHAR,
+    MONSTER_PIPLUP,
+    MONSTER_EEVEE,
+    MONSTER_SHINX,
+    MONSTER_RIOLU,
+    MONSTER_PHANPY,
+    MONSTER_VULPIX,
+    MONSTER_SKITTY,
+};
+#else
 const s16 gPartners[NUM_PARTNERS] =
 {
     MONSTER_CHARMANDER,
@@ -32,6 +87,8 @@ const s16 gStarterSelectionList[NUM_STARTERS] =
     MONSTER_MUDKIP,
     MONSTER_SKITTY,
 };
+
+#endif
 
 /* Explorers casting extras for pmd2_casting_starters (Meowth already in vanilla list). */
 const s16 gPmd2CastingStarters[NUM_PMD2_CASTING_STARTERS] =

@@ -43,7 +43,8 @@ A second clear of Forest Path goes back to the camp, as EoS.
   After either `SKY_CH8_GETOUT_EVENT` runs (their scriptID3 in src/code_80A26CC.c).
 - **Maps**: `MAP_SKY_BASE_CAMP` (D08P11A), `MAP_SKY_FOGGY_FOREST_END`
   (P03P01A; P03P02A has the same background), `MAP_SKY_FOGBOUND_LAKE_VIEW`
-  (V09P04A), pixel-identical to EoS; the camp in the free roam is
+  (V09P04A), pixel-identical to EoS (P03P01A in each of its BPA's three
+  frames, `--compare --frame N`); the camp in the free roam is
   `MAP_SKY_BASE_CAMP_CH3` (gs181). Station: gs188 (Red's Mt. Thunder
   entrance slot), [`events/sky/scenes/sky_d06p01_scenes.scene`](../../events/sky/scenes/sky_d06p01_scenes.scene):
 
@@ -59,12 +60,33 @@ A second clear of Forest Path goes back to the camp, as EoS.
   is left out (it would wait on the idle loop for ever); m09a0701's actors and
   objects leave when it ends (CANCEL_ENTITIES), as EoS's acting does; groups
   16 and 17 are the flashbacks m09d0112 (the base camp: "I know this place!")
-  and m09d0652 (the rune stone opens), EoS's flashback tint as
-  `SKY_VISION_TINT`.
+  and m09d0652 (the rune stone opens), EoS's warm flashback tint as
+  `SKY_VISION_TINT_WARM` (as m09d0212).
 - **Objects**: `SKY_OBJ_CAMP_SPARKLE` (90, d08p11a1), `SKY_OBJ_RUNE_STONE`
-  (91, p03p01a1: 0 at rest, EoS 18 its flash, 19 open) and
+  (91, p03p01a1: 0 at rest, EoS 18 its flash, 19 open; converted with
+  `--own-palette --palette-rows`: EoS draws the statue's glowing red eye with
+  its WAN palette's row 4 and the statue's flash with rows 1-3, which the
+  ornament's one palette keeps by folding every row's colours into 15) and
   `SKY_OBJ_RUNE_STONE_STILL` (92, p03p02a2, on the stone's palette): ornaments
   (`convert_eos_wan_to_ax.py ornament`), extend palettes 0x132 / 0x133.
+  Their `gGroundObjectKinds` sizes (VRAM in 16-tile units) are 8 and 7: the
+  stone's biggest pose takes 120 tiles and the still one 104, and the old
+  sizes (3 and 1) let the next sprite's tiles (m09a0605's Corphish) overwrite
+  the statue's face.
+- **Waterfalls**: P03P01A's BPA (590 tiles, 3 frames of 10 ground frames)
+  animates as in EoS although the map streams (3289 tiles): its 958
+  animated tiles (one per flip used) have frames 1-2 in
+  `data/map_bg_anim/EP0301A1.bpa`, re-uploaded where the view shows them
+  ([SkyDemake.md](SkyDemake.md#eos-maps), tile animation on streamed maps;
+  checks `ch8_waterfalls_animate`, `ch9_waterfalls_animate`). Before, the
+  falls stood still on frame 0.
+- **Layers**: P03P01A / P03P02A's waterfalls are its front layer, and EoS's
+  m09a0701 ends with the team walking behind the right one ((66, 64),
+  (68, 64)); EoS lifts its objects over that layer with `SetOutputAttribute`
+  (lives / object flag `0x80000`). So on `MAP_SKY_FOGGY_FOREST_END` (and
+  `_CH9`) the actors take priority 3, under the front layer, as on Red's
+  dual-layer maps (`GroundSprite_ActorsBehindFrontLayer` in
+  `src/ground_sprite.c`); the other EoS maps keep them over both layers.
 - **CG**: the rune inscription (EoS V09P01A, `RUNE_INSCRIPTION`, id 23;
   `tools/make_sky_cutaways.py`) at 160 tiles: it shows over the streamed
   P03P01A (3179 tiles), where 240 tiles did not fit the heap.
@@ -105,9 +127,20 @@ python3 tools/event_editor/ch8/camp.py EOS.nds
 
 - EoS's um0900: at (10, 1) Chatot (um0901, drawn over the tent's front
   layer) and Wigglytuff (um0902); from (10, 2) Chatot by the path (um0904).
-- The way on (um09's trigger): `SKY_BASE_CAMP_WAY_ON_EVENT`.
+- The way on (um09's trigger): `SKY_BASE_CAMP_WAY_ON_EVENT`. EoS asks "Are
+  you ready?" (m09a0201 / m09a0501) on the map as it is: the trigger keeps the
+  hero's and the partner's places (`SKY_TEAM_POS mode=1`), and gs188 groups 2
+  and 3 put them there (their sector 1, `SKY_TEAM_POS mode=3`) before the
+  question; either answer's scene then takes over with its own actors
+  (`CANCEL_ENTITIES`, `supervision_Acting(0)`).
 - The Kangaskhan Rock (enter05): "Check Storage" / "Save" (Continue comes back
-  to the camp).
+  to the camp). It is drawn: `SKY_OBJ_KANGASKHAN_ROCK` (116), EoS's
+  monster.md 554 sprite (the camps' actor OBJECT001 / OBJECT002) as an
+  object on Red's overworld palette 5, solid and talked to as Red's kind 15
+  (`tools/add_sky_ornament.py EOS.nds md:554 kangaskhanrock
+  SKY_OBJ_KANGASKHAN_ROCK --red-palette`). Every camp's rock uses it (chapters
+  7-12); it stands on EoS's talk spot (the NULL object), about a tile above
+  EoS's actor.
 
 ## Debug boots
 
@@ -119,9 +152,14 @@ python3 tools/event_editor/ch8/camp.py EOS.nds
 
 `scripts/cloud/sky_regression.sh --rom ch8 --rom ch8forest --rom ch8path`
 ([`checks/chapter8.py`](../../scripts/cloud/sky_regression/checks/chapter8.py)):
-`ch8` plays the arrival, Chatot's talk and the way on into Foggy Forest;
+`ch8` plays the arrival, Chatot's talk and the way on into Foggy Forest
+(the question on the lit camp, not on black);
 `ch8forest` walks Foggy Forest and plays EVENT_M09_06_07 in EoS's order to its
-save, Continue, m09a0701 and chapter 9's arrival at (11, 0); `ch8path` takes Forest
+save (m09d0612's lines on black after the dizzy spell's white, m09d0212's
+flashback on the tinted camp, the statue's red eye in m09a0605, the
+waterfalls animating: `ch8_waterfalls_animate` in
+[`checks/stream_anim.py`](../../scripts/cloud/sky_regression/checks/stream_anim.py)), then its
+Continue, m09a0701 and chapter 9's arrival at (11, 0); `ch8path` takes Forest
 Path from the camp, its first clear (10, 3), and saves at the camp's rock.
 The dungeon walker (drivers.py `_walk_run`) now also gets past a recruit's
 nickname keyboard.

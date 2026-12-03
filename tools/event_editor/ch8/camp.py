@@ -47,7 +47,9 @@ ROCK = (49, 44.5)
 def build(talk):
     out, sectors, done = [], {}, set()
     out += [f"script g{G}_way_on control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS {LEVEL} um0903 / um0905: the way on",
-            "    DEBUGINFO", "    EXECUTE_FUNCTION SKY_BASE_CAMP_WAY_ON_EVENT   # as the story's triggers: the event changes the map under this script",
+            "    DEBUGINFO",
+            "    SKY_TEAM_POS mode=1   # m09a0201 / m09a0501 ask on the map as it is: the team where the player left them",
+            "    EXECUTE_FUNCTION SKY_BASE_CAMP_WAY_ON_EVENT   # as the story's triggers: the event changes the map under this script",
             "    HALT", "end", ""]
     out += [C8.rock_script(talk, G, LEVEL), ""]
     for _, rows in SETS:
@@ -61,7 +63,7 @@ def build(talk):
             f"    {{ {tw}, {th}, 0, 0, {{ {tx}, {ty}, 0, 0 }}, &s_gs181_g{G}_way_on_sref }},", "};", "```", ""]
     rx, ry = ROCK
     out += [f"objects g{G}_s1_objs",
-            f"    object kind=15 w=2 h=1 x={rx} y={ry} script2=g{G}_rock   # EoS {LEVEL} enter05 (OBJECT001)", "end", ""]
+            f"    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x={rx} y={ry} script2=g{G}_rock   # EoS {LEVEL} enter05 (OBJECT001)", "end", ""]
     sectors[0] = f"    sector events=g{G}_s0_evts station={G}"
     sectors[1] = f"    sector objects=g{G}_s1_objs"
     for k, (_, rows) in enumerate(SETS):

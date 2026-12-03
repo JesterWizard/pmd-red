@@ -98,6 +98,50 @@ def dojo_first_visit(t):
     return f"free roam on {t.run.data['dojo_free']}"
 
 
+@check("dojo", "Marowak Dojo's first visit is marked seen in its own flag (SKY_DOJO_FLAG_SEEN, bit 15), "
+               "not in bit 12 (SKY_DEMO_FLAG_DONE: Continue would replay a chapter's start)")
+def dojo_seen_flag(t):
+    f = yield from t.wait_event("dojo_free")
+    seen, done = (t.game.array_bit(f, "EVENT_T01P01", i) for i in (15, 12))
+    expect(seen == 1, "bit 15 (the first visit seen) is not set")
+    expect(done == 0, "bit 12 (the demo done) is set: Continue goes back to a chapter's start")
+    return "bit 15 set, bit 12 clear"
+
+
+@check("dojo", "The Normal Maze's B1F is EoS's Normal/Fly Maze (mappa_s.bin 0x35): its species at level 1, "
+               "only Oran Berries, Poké and Escape Orbs on the floor")
+def dojo_maze_floor(t):
+    import re
+    from game import load_defines
+    f = yield from t.wait_event("dojo_maze")
+    loc = t.run.data["dojo_maze"]
+    expect(loc == (75, 1), f"dungeon/floor {loc}, expected the Normal Maze's (75) B1F")
+    mons = load_defines("include/constants/monster.h", "MONSTER_")
+    mons.update(load_defines("include/constants/sky_gen4.h", "MONSTER_"))
+    body = re.search(r"sNormalFlyMazeSpawns1\[\] = \{(.*?)\};",
+                     (ROOT / "src/data/sky_dojo_maze_floors.h").read_text(), re.S).group(1)
+    spawns = {mons[m] for m, _lv, w in re.findall(r"\{ (MONSTER_\w+), (\d+), (\d+) \}", body) if w != "0"}
+    wild = t.game.pokemon(f)
+    for m in wild:
+        if m["species"] not in spawns or m["level"] != 1:
+            fail(f"species {m['species']} L{m['level']}: not in EoS's B1F list {sorted(spawns)} at L1")
+    items = load_defines("include/constants/item.h", "ITEM_")
+    allowed = {items["ITEM_ORAN_BERRY"], items["ITEM_POKE"], items["ITEM_ESCAPE_ORB"]}
+    have = t.game.floor_items(f)
+    expect(have and set(have) <= allowed, f"floor items {have}")
+    expect(wild, "no wild Pokémon")
+    return f"{len(wild)} wild Pokémon from EoS's list, items {sorted(have)}"
+
+
+@check("dojo", "Fainted in a maze: back in the hall, Marowak's \"You couldn't get through...\" (EoS m00p0901)")
+def dojo_maze_lost(t):
+    yield from t.wait_event("dojo_back")
+    lines = t.run.data["dojo_back"]
+    expect(any("You couldn~27t get through" in s for s in lines), f"Marowak's lines {lines[:3]}")
+    expect(any("We~27ll all try harder" in s for s in lines), "the last line is missing")
+    return f"{len(lines)} lines"
+
+
 def _oam(f):
     """[(tile, palette)] of the shown OBJs (OBJ-window and hidden entries left out)."""
     import struct
@@ -144,6 +188,35 @@ def ch5_flood(t):
                                "the flood's OBJs", every=4))
 
 
+@check("ch5cave", "The flood (m05d0616) is in front of the fleeing team (lower OAM indices than the actors: "
+                  "AddSpriteOnTop), as EoS's foam covers them")
+def ch5_flood_in_front(t):
+    import struct
+
+    while True:
+        f = yield
+        if f is None:
+            break
+        if f.n % 4 or t.game.map_id(f) is None or t.game.map_name(f) != "MAP_SKY_WATERFALL_CAVE_DEPTHS":
+            continue
+        d = f.read(0x07000000, 1024)
+        flood, actors = [], []
+        for i in range(128):
+            a0, _a1, a2 = struct.unpack_from("<HHH", d, i * 8)
+            if (a0 & 0xFF) == 160 or (a0 >> 8) & 3 == 2:
+                continue
+            tile, pal = a2 & 0x3FF, a2 >> 12
+            if 0x380 <= tile < 0x3F0 and pal == 14:
+                flood.append(i)
+            elif tile < 22 * 16:   # the ground sprites' VRAM slots (sub_80A62F0): the actors
+                actors.append(i)
+        if len(flood) < 4 or not actors:
+            continue
+        expect(max(flood) < min(actors), f"frame {f.n}: a flood OBJ (OAM {max(flood)}) behind an actor (OAM {min(actors)})")
+        return f"{len(flood)} flood OBJs before {len(actors)} actor OBJs at frame {f.n}"
+    fail("no frame on MAP_SKY_WATERFALL_CAVE_DEPTHS with the flood and the actors")
+
+
 @check("ch5cave", "The Hot Spring's bathers (m05a0603): EoS's water effect (EFFECT_STUCK_IN_YELLOW_WATER*) and a water "
                   "patch over each body (OBJ tile 0x3E8, palette 14); no shadows (ResetOutputAttribute(256))")
 def ch5_bathers(t):
@@ -152,6 +225,39 @@ def ch5_bathers(t):
         shadows = sum(1 for tl, _ in o if 0x1F0 <= tl < 0x1F7)
         return patches if patches >= 5 and shadows <= 1 else 0
     return (yield from _on_map(t, "MAP_SKY_HOT_SPRING", test, "bathers' patches (and at most one shadow)"))
+
+
+@check("ch5cave", "The Hot Spring's bathers (m05a0603): the water patches and EoS's rings are in front of the "
+                  "actors (lower OAM indices: AddSpriteOnTop) at OBJ priority 2, under the text box")
+def ch5_bathers_in_front(t):
+    import struct
+
+    seen = 0
+    while True:
+        f = yield
+        if f is None:
+            break
+        if f.n % 10 or t.game.map_id(f) is None or t.game.map_name(f) != "MAP_SKY_HOT_SPRING":
+            continue
+        d = f.read(0x07000000, 1024)
+        patches, actors = [], []
+        for i in range(128):
+            a0, _a1, a2 = struct.unpack_from("<HHH", d, i * 8)
+            if (a0 & 0xFF) == 160 or (a0 >> 8) & 3 == 2:
+                continue
+            tile, prio, pal = a2 & 0x3FF, (a2 >> 10) & 3, a2 >> 12
+            if tile == 0x3E8 and pal == 14:
+                patches.append((i, prio))
+            elif tile < 22 * 16:   # the ground sprites' VRAM slots (sub_80A62F0): the actors
+                actors.append(i)
+        if len(patches) < 5 or not actors:
+            continue
+        seen += 1
+        expect(max(i for i, _ in patches) < min(actors),
+               f"frame {f.n}: a patch (OAM {max(i for i, _ in patches)}) behind an actor (OAM {min(actors)})")
+        expect(all(p == 2 for _, p in patches), f"frame {f.n}: patch priorities {sorted({p for _, p in patches})}")
+        return f"{len(patches)} patch OBJs before {len(actors)} actor OBJs at frame {f.n}, priority 2"
+    fail(f"no frame on MAP_SKY_HOT_SPRING with the patches and the actors ({seen} sampled)")
 
 
 # Debugging (not a regression check): SKY_CH5_SNAPS=1 ... -k snaps writes a
