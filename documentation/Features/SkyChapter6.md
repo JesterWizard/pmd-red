@@ -98,6 +98,8 @@ python3 tools/event_editor/ch6/free_roam_splice.py
 - Spinda's Café (um06 sectors 35 + 36 from (7, 3), 5 at (7, 6)) and the Hot
   Spring (um06 sector 3, 5 at (7, 6)): SkyChapter6b.md, "Free roam"
   (`tools/event_editor/ch6b/cafe_spring.py`).
+- The café's opening (EoS s30a0201-0202) plays at (7, 2) from a crossroads exit
+  and sets (7, 3): SkyDemake.md, "Spinda's Café and Treasure Town's services".
 
 Left out: EoS's empty um0600 stubs.
 

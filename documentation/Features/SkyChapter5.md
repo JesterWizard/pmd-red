@@ -197,6 +197,12 @@ and _06_09.
    python3 tools/event_editor/ch5/free_roam_splice.py
    ```
 
+## Spinda's dream (EoS s30a0101)
+
+At (6, 2) and (6, 3) a crossroads exit plays s30a0101 (Spinda at the
+crossroads) and sets (6, 4); from then on the crossroads shows the café's
+stairs. See SkyDemake.md, "Spinda's Café and Treasure Town's services".
+
 ## Marowak Dojo
 
 EoS opens Marowak Dojo at (6, 0): the square's door (T01P01A enter03) reads

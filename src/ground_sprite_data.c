@@ -65,6 +65,7 @@ const char *const gUnknown_81178F4[] = {
     "ampsparksc", /* 58: 0x13A */
     "ampgearc", /* 59: 0x13B */
     "guildletterc", /* 60: 0x13C */
+    "projp1c", /* 61: 0x13D */
 #endif
     NULL
 };
@@ -244,6 +245,14 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 3, 0x002, "crystalview3p" },
     /* Crystal Cave, a view: m15a0602 (EoS GROUND/v15p01a4.wan) */
     { 18, 0x00A, "crystalview4p" },
+    /* Spinda's Project P slide show (EoS s30a0303), picture 1 (EoS GROUND/s14p01a1.wan) */
+    { 15, 0x13D, "projp1p" },
+    /* Spinda's Project P slide show (EoS s30a0303), picture 2 (EoS GROUND/s14p01a2.wan) */
+    { 15, 0x13D, "projp2p" },
+    /* Spinda's Project P slide show (EoS s30a0303), picture 3 (EoS GROUND/s14p01a3.wan) */
+    { 15, 0x13D, "projp3p" },
+    /* Spinda's Project P slide show (EoS s30a0303), picture 4 (EoS GROUND/s14p01a4.wan) */
+    { 1, 0x13D, "projp4p" },
 #endif
     { -1, 0x000, NULL }
 };

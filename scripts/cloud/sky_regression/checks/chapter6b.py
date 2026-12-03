@@ -7,6 +7,7 @@ crossroads' Apple Woods (EVENT_M07_04) into the dungeon at (8, 2); the
 morning and EVENT_M07_13 to (8, 4)."""
 
 from harness import check, expect
+from drivers import CROSSROADS
 
 from .chapter2 import maps_in_order
 
@@ -90,14 +91,16 @@ def ch6b_save_continue(t):
     return f"Continue: {where}"
 
 
-@check("cafe", "The crossroads' stairs at (8, 4) go down to Spinda's Café (EoS P01P04A) and back up; the "
+@check("cafe", "The crossroads' stairs at (8, 7) go down to Spinda's Café (EoS P01P04A), Spinda's counter opens the Juice Bar, and back up; the "
                "crossroads' list takes the team to the Hot Spring")
 def cafe_spring(t):
     yield from t.wait_event("spring_free")
     got = {k: t.run.data.get(k) for k in ("cafe_free", "cafe_talk", "cafe_back", "spring_free")}
     got["cafe_free"] = got["cafe_free"][0]
+    juice = t.run.data.get("cafe_juice") or ""
+    expect("Juice Bar" in juice, f"A at Spinda's counter showed {juice!r}, not the Juice Bar")
     expect(got["cafe_free"] == "MAP_SKY_SPINDA_CAFE", f"the stairs went to {got['cafe_free']}")
-    expect(got["cafe_back"] == "MAP_SKY_CROSSROADS", f"the café's way out went to {got['cafe_back']}")
+    expect(got["cafe_back"] in CROSSROADS, f"the café's way out went to {got['cafe_back']}")
     expect(got["spring_free"] == "MAP_SKY_HOT_SPRING_CH3", f"the list went to {got['spring_free']}")
     return ", ".join(f"{k}: {v}" for k, v in got.items())
 
@@ -108,8 +111,8 @@ def crossroads_save(t):
     yield from t.wait_event("cross_continued_at")
     asked, saved = t.run.data.get("cross_asked"), t.run.data.get("cross_saved")
     expect("save your adventure" in (asked or ""), f"A at the watering hole showed {asked!r}")
-    expect(saved == "MAP_SKY_CROSSROADS", f"saved on {saved}")
+    expect(saved in CROSSROADS, f"saved on {saved}")
     where, at = t.run.data.get("cross_continued"), t.run.data.get("cross_continued_at")
-    expect(where == "MAP_SKY_CROSSROADS", f"Continue went to {where}")
+    expect(where in CROSSROADS, f"Continue went to {where}")
     expect(at == (36.0, 21.5), f"Continue put the hero at {at}, not by the watering hole (36, 21.5)")
     return f"saved; Continue: {where} at {at}"

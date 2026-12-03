@@ -66,4 +66,8 @@
 #include "data/ornament/crystalview2.h"
 #include "data/ornament/crystalview3.h"
 #include "data/ornament/crystalview4.h"
+#include "data/ornament/projp1.h"
+#include "data/ornament/projp2.h"
+#include "data/ornament/projp3.h"
+#include "data/ornament/projp4.h"
 #endif

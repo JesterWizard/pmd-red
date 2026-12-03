@@ -2080,6 +2080,7 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L002[] = { /* 0x8125270
 #include "sky/sky_ch10b_events.h"
 #include "sky/sky_ch11_events.h"
 #include "sky/sky_ch12_events.h"
+#include "sky/sky_cafe_events.h"
 
 static const struct ScriptCommand s_script_EVENT_M01E01A_L003[] = {
     DEBUGINFO_O(1881),
@@ -6122,8 +6123,14 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M02E02C_L001] =           { EVENT_M02E02C_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02C_L001"),           s_script_EVENT_M02E02C_L001           },
     [EVENT_M02E02D_L001] =           { EVENT_M02E02D_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02D_L001"),           s_script_EVENT_M02E02D_L001           },
 #endif
+#ifdef SKY_STORY
+    /* Explorers of Sky: Spinda's Café's story (include/sky_story.h, src/data/ground/sky/sky_cafe_events.h) */
+    [EVENT_M02E02E_L001] =           { EVENT_M02E02E_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02E_L001"),           s_script_SKY_CAFE_STORY               },
+#else
 #line 5538
     [EVENT_M02E02E_L001] =           { EVENT_M02E02E_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02E_L001"),           s_script_EVENT_M02E02E_L001           },
+#endif
+#line 5539
     [EVENT_M02E02F_L001] =           { EVENT_M02E02F_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02F_L001"),           s_script_EVENT_M02E02F_L001           },
     [EVENT_M02E02G_L001] =           { EVENT_M02E02G_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02G_L001"),           s_script_EVENT_M02E02G_L001           },
     [EVENT_M02E02H_L001] =           { EVENT_M02E02H_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02H_L001"),           s_script_EVENT_M02E02H_L001           },

@@ -20,6 +20,11 @@ BOOT = {600: "START", 900: "A", 1200: "A", 1500: "A", 1800: "A"}
 MASH_FROM, MASH_EVERY, HOLD = 2100, 60, 6
 
 
+# The crossroads: EoS P01P01A, or from (6, 4) P01P03A with Spinda's Café's
+# stairs (gs181's g5 station selects MAP_SKY_CROSSROADS_OPEN; same station).
+CROSSROADS = ("MAP_SKY_CROSSROADS", "MAP_SKY_CROSSROADS_OPEN")
+
+
 def story_keys(n):
     for s in range(HOLD):
         m = n - s
@@ -619,14 +624,14 @@ def ch6b_cleared(run):
 
 def cafe(run):
     """The free roam's new places (DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT, the
-    crossroads at (8, 4)): down the stairs at (16, 28) into Spinda's Café, talk
-    to Spinda (A facing up at the counter), back up; then the crossroads' list
+    crossroads at (8, 7)): down the stairs at (16, 28) into Spinda's Café, talk
+    to Spinda (A facing up at her counter: the Juice Bar), back up; then the crossroads' list
     (east exit): the Hot Spring. Posts "cross_free", "cafe_free", "cafe_talk",
-    "cafe_back", "spring_free" (each with the map)."""
+    "cafe_back", "spring_free" (each with the map), "cafe_juice" (the text)."""
     d = D(run)
     game = run.game
     not_free = lambda f: not game.ground_free(f)  # noqa: E731
-    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
     yield from ch3_settle(d)
     d.post("cross_free", game.map_name(d.f))
     yield from ch3_goto(d, None, 24.5)                   # down the road, past the signpost
@@ -635,11 +640,18 @@ def cafe(run):
     yield from ch3_through(d, 18, None)                  # east to the boulder's door (16, 28)
     yield from ch3_settle(d)
     d.post("cafe_free", (game.map_name(d.f), game.hero_tile(d.f)))
-    yield from ch3_goto(d, None, 20)
-    yield from ch3_goto(d, 31, None)
-    yield from d.hold("UP", 30)
-    yield from d.press("UP+A", 4, 60)
-    yield from ch3_story(d, lambda f: game.ground_free(f), free_frames=30, limit=3000)
+    yield from ch3_goto(d, None, 22.5)                   # in front of the counters
+    yield from ch3_goto(d, 32, None)                     # Spinda's (the Juice Bar)
+    yield from d.hold("UP", 3)
+    yield from d.press("A", 4, 30)
+    f = yield from d.mash_until(lambda f: "Juice Bar" in (f.text or "") or d.n > 20000)
+    d.post("cafe_juice", f.text)
+    for _ in range(12):                                  # out of the menus, to "Come again"
+        if "Come again" in (d.f.text or ""):
+            break
+        yield from d.press("B", 4, 30)
+    # no stray B in free roam: a B tap there opens the ground menu
+    yield from ch3_story(d, lambda f: game.ground_free(f) and not f.text, limit=3000)
     d.post("cafe_talk", game.map_name(d.f))
     yield from ch3_goto(d, 43, None)
     yield from ch3_through(d, None, 46)
@@ -930,7 +942,7 @@ def ch10town(run):
     Dusknoir, (12, 4); m11a0502) to the free roam on B2F. Posts "ch10_square", "ch10_town"."""
     d = D(run)
     game = run.game
-    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
     yield from ch3_settle(d)
     yield from ch3_goto(d, None, 24.5)
     yield from ch3_walk(d, "LEFT", 600, lambda f: game.map_name(f) == "MAP_SKY_TREASURE_TOWN_SQUARE" and not game.ground_free(f))
@@ -942,6 +954,57 @@ def ch10town(run):
     yield from ch3_walk(d, "LEFT", 900, lambda f: not game.ground_free(f))
     yield from _story_to(d, "MAP_SKY_GUILD_B2F_CH3")
     d.post("ch10_town", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
+def town_shops(run):
+    """Treasure Town's services from EoS's (12, 0) (DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT
+    DEBUG_BOOT_SCENARIO=12,5): from the crossroads west into the square; A facing up at
+    Electivire (the Link Shop) and at Chansey (the Day Care); the square's west exit to
+    the west side; A at Xatu (the Appraisal). Posts "shops_square", "shops_link",
+    "shops_daycare", "shops_west", "shops_appraisal" (the first box's text of each)."""
+    d = D(run)
+    game = run.game
+
+    def talk(name):
+        yield from d.hold("UP", 3)
+        yield from d.press("A", 4, 30)
+        f = yield from d.mash_until(lambda f: bool(f.text) or d.n > 40000)
+        d.post(name, f.text)
+        for _ in range(30):                       # out of the boxes and menus (no stray B in free roam)
+            if game.ground_free(d.f) and not d.f.text:
+                break
+            yield from d.press("B", 4, 30)
+        yield from ch3_story(d, lambda f: game.ground_free(f) and not f.text, limit=3000)
+
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_walk(d, "LEFT", 600, lambda f: game.map_name(f) == "MAP_SKY_TREASURE_TOWN_SQUARE" and not game.ground_free(f))
+    yield from ch3_story(d, lambda f: game.map_name(f) == "MAP_SKY_TREASURE_TOWN_SQUARE" and game.ground_free(f),
+                         free_frames=None, limit=4000)
+    yield from ch3_settle(d)
+    d.post("shops_square", (game.scenario(d.f), game.map_name(d.f), game.hero_tile(d.f)))
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_goto(d, 23, None)                   # Electivire's stall
+    yield from ch3_goto(d, None, 21.5)
+    yield from talk("shops_link")
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_goto(d, 42, None)                   # the way down past the fences
+    yield from ch3_goto(d, None, 46.5)
+    yield from ch3_goto(d, 34, None)                   # Chansey's door
+    yield from talk("shops_daycare")
+    yield from ch3_goto(d, None, 46.5)
+    yield from ch3_goto(d, 42, None)
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_walk(d, "LEFT", 900, lambda f: game.map_name(f) == "MAP_SKY_TREASURE_TOWN_WEST")
+    yield from ch3_settle(d)
+    d.post("shops_west", (game.map_name(d.f), game.hero_tile(d.f)))
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_goto(d, 42, None)                   # the way down (collision x 39-44)
+    yield from ch3_goto(d, None, 46.5)
+    yield from ch3_goto(d, 30, None)                   # below Xatu's ledge
+    yield from talk("shops_appraisal")
     yield from d.idle(60)
 
 
@@ -1047,7 +1110,7 @@ def ch11desert(run):
     d = D(run)
     game = run.game
     not_free = lambda f: not game.ground_free(f)  # noqa: E731
-    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
     yield from ch3_settle(d)
     d.post("ch11_cross", (game.scenario(d.f), game.map_name(d.f)))
     yield from ch3_goto(d, None, 24.5)
@@ -1082,7 +1145,7 @@ def ch11quick(run):
     d = D(run)
     game = run.game
     not_free = lambda f: not game.ground_free(f)  # noqa: E731
-    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
     yield from ch3_settle(d)
     d.post("ch11_quick_cross", (game.scenario(d.f), game.map_name(d.f)))
     yield from ch3_goto(d, None, 24.5)
@@ -1137,7 +1200,7 @@ def ch12cave(run):
     d = D(run)
     game = run.game
     not_free = lambda f: not game.ground_free(f)  # noqa: E731
-    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
     yield from ch3_settle(d)
     yield from ch3_goto(d, None, 24.5)
     yield from ch3_walk(d, "RIGHT", 400, not_free)
@@ -1246,7 +1309,7 @@ def crossave(run):
     map) and "cross_continued_at" (the hero's tile)."""
     d = D(run)
     game = run.game
-    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
     yield from ch3_settle(d)
     d.post("cross_free", game.hero_tile(d.f))
     yield from ch3_goto(d, None, 24.5)                   # down the road, past the signpost (as `cafe`)
@@ -1260,7 +1323,7 @@ def crossave(run):
     d.post("cross_saved", game.map_name(d.f))
     yield from d.idle(60)
     yield from d.reset_and_continue("cross_continued",
-                                    lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS" and game.ground_free(f))
+                                    lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
     yield from ch3_settle(d)
     d.post("cross_continued_at", game.hero_tile(d.f))
     yield from d.idle(30)

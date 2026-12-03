@@ -6,6 +6,14 @@
 #include "structs/str_moves.h"
 #include "structs/str_text.h"
 
+/* The Link Shop's keeper: Gulpin, or Electivire in the sky demake (EoS's
+ * Electivire Link Shop; its lines in data/locale/gulpin_shop_usa.h). */
+#ifdef SKY_STORY
+#define LINK_SHOP_KEEPER MONSTER_ELECTIVIRE
+#else
+#define LINK_SHOP_KEEPER MONSTER_GULPIN
+#endif
+
 // size: 0x18C
 typedef struct GulpinShopWork
 {

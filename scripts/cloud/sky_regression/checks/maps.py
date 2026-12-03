@@ -99,6 +99,9 @@ RENDER_SHA1 = {
     "MAP_SKY_APPLE_WOODS": "21dfb8aa8dc85c253f4cdd78493cc545bd3ddf9e",  # EoS D05P11A, pixel-identical to EoS (--compare)
     "MAP_SKY_APPLE_WOODS_DEPTHS": "470efc27ec74a48830351dffb21d77f2e89fca02",  # EoS D05P31A, pixel-identical to EoS (--compare)
     "MAP_SKY_SPINDA_CAFE": "71513e7a87d49938f2621eb2f19148fb9f54696f",  # EoS P01P04A, pixel-identical to EoS (--compare)
+    "MAP_SKY_SPINDA_CAFE_EV": "71513e7a87d49938f2621eb2f19148fb9f54696f",  # MAP_SKY_SPINDA_CAFE's files, gs194 script (the café's story)
+    "MAP_SKY_CROSSROADS_CAFE": "033dd2d461d4f39ecbe24547d43f375b15237018",  # EP0103A: the crossroads with the café's stairs (EoS P01P03A art), gs194 script
+    "MAP_SKY_CROSSROADS_OPEN": "033dd2d461d4f39ecbe24547d43f375b15237018",  # EP0103A, gs181 script (from (6, 4))
     "MAP_SKY_HOT_SPRING_CH3": "89b4fb58e0b0b148e4407a99c4bafc93aaf3556b",  # MAP_SKY_HOT_SPRING's files, gs181 script
     "MAP_SKY_GUILD_B1F_CH6B": "1ad9c2bad3bf2edd2c14d505526de3c3c05f4329",  # MAP_SKY_GUILD_B1F's files, gs186 script
     "MAP_SKY_GUILD_B2F_CH6B": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs186 script
@@ -165,7 +168,7 @@ RENDER_SHA1 = {
     "MAP_SKY_QUICKSAND_CAVE_WAY_IN": "fc2e60b70a50a3ae3725c54b26715e09366c760d",  # EoS D14P11A (ED1411A), its palette animation kept
     "MAP_SKY_GUILD_B1F_CH11": "1ad9c2bad3bf2edd2c14d505526de3c3c05f4329",  # MAP_SKY_GUILD_B1F's files, gs192 script
     "MAP_SKY_TREASURE_TOWN_SQUARE_CH11": "fa5d27ae13a7c5874652021403e0fe7b63997839",  # MAP_SKY_TREASURE_TOWN_SQUARE's files, gs192 script
-    "MAP_SKY_CROSSROADS_CH11": "da304da2ab7aa2612d5dd7cbc57ab576a87dec26",  # MAP_SKY_CROSSROADS's files, gs192 script
+    "MAP_SKY_CROSSROADS_CH11": "033dd2d461d4f39ecbe24547d43f375b15237018",  # MAP_SKY_CROSSROADS_OPEN's files, gs192 script
     "MAP_SKY_WORLD_MAP_CH11": "6c4591e801207dd8aad810c6e2534d531ba78044",  # MAP_SKY_WORLD_MAP's files, gs192 script
     "MAP_SKY_GUILD_B2F_CH11": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs192 script
     "MAP_SKY_WORLD_MAP_2": "e833440befc62b2b1a0612d53dbf134a834b7397",  # EoS S01P01A's level-2 panel (--crop-chunks 21 0 21 14)

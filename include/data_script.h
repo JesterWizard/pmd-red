@@ -204,6 +204,8 @@
 #define SKY_DEMO_TO_TITLE               SPECIAL_PROCESS(0x63, 0)
 /* Hide (0) or show (1) the ground map and its sprites; text boxes stay. */
 #define SKY_SHOW_MAP(on)                SPECIAL_PROCESS(0x64, on)
+/* SKY_SHOW_MAP(SKY_MAP_ONLY_HIDDEN): hide the map but not the sprites */
+#define SKY_MAP_ONLY_HIDDEN             2
 /* Move the fixed camera dy pixels at spd/256 pixels a frame (no wait). */
 #define SKY_CAMERA_MOVE(dy, spd)        SPECIAL_PROCESS_EX(0x65, dy, spd)
 /* Put the fixed camera's view (top-left) at map pixel (x, y) at once. */

@@ -180,7 +180,7 @@ The commands with friendly fields (the editor lists every other command of
 | `SKY_CAMERA_SET` | `x= y=` | Put the camera's top-left corner at map pixel x, y. |
 | `SKY_CAMERA_MOVE` | `dy= speed=` | Move the camera dy pixels down (speed 256 = 1 pixel a frame). |
 | `SKY_CAMERA_MOVE_X` | `dx= speed=` | Move the camera dx pixels right (speed 256 = 1 pixel a frame). |
-| `SKY_SHOW_MAP` | `on=` | Hide (FALSE) or show (TRUE) the map and its actors; text boxes stay. |
+| `SKY_SHOW_MAP` | `on=` | Hide (FALSE) or show (TRUE) the map and its actors; text boxes stay. `SKY_MAP_ONLY_HIDDEN`: the map only, the sprites stay (a level that is only objects on black). |
 | `SKY_BUBBLES` | `mode=` | Krabby bubbles or rain over the scene (OFF stops them). |
 | `SKY_STORM_BOLT` |  | The stormy sea's lightning, once. |
 | `SKY_MAP_PAL_RESTART` |  | Restart the map's palette animations. |

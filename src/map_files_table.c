@@ -2131,5 +2131,12 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EW0005Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_CROSSROADS_OPEN] = {
+        /* p01p03a: the crossroads with Spinda's Café open (its stairs and sign) */
+        .bplFileName = "EP0103A",
+        .bpcFileName = "EP0103Ac",
+        .bmaFileName = "EP0103Am",
+        .bpaFileNames = {"EP0103A1", NULL, NULL, NULL},
+    },
 #endif
 };

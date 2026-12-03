@@ -140,11 +140,11 @@ static const struct ScriptCommand s_script_SKY_CH6B_START[] = {
 };
 
 /* make DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT: the crossroads' free roam at
- * (8, 4) (Spinda's Café's stairs, the list's Hot Spring). */
+ * (8, 7), after the café's story and its party (Spinda's Café's stairs, the list's Hot Spring). */
 static const struct ScriptCommand s_script_SKY_FREE_ROAM_DEBUG[] = {
     DEBUGINFO_O(7008),
 #ifndef DEBUG_BOOT_SCENARIO   /* (make DEBUG_BOOT_SCENARIO=M,S: that scenario's free roam) */
-    SCENARIO_CALC(SCENARIO_MAIN,  8,  4),
+    SCENARIO_CALC(SCENARIO_MAIN,  8,  7),
 #endif
     SKY_CH3_FREE_ROAM(MAP_SKY_CROSSROADS, 1),
 };

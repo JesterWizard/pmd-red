@@ -106,8 +106,10 @@ python3 tools/event_editor/ch6b/later_days.py EOS.nds
 - Spinda's Café (EoS P01P04A, `MAP_SKY_SPINDA_CAFE`): down the crossroads'
   stairs from (7, 3) ("The door is still closed" before); Spinda, Wynaut and
   Wobbuffet, the townsfolk of um06 sectors 35 + 36 / 5, um07 sectors 2, 65,
-  8 by the day, um08 sector 2 at (9, 0)-(9, 1). The Juice Bar and Recycle
-  Shop say they are not in the demo. New actors for it: Mr. Mime, Octillery,
+  8 by the day, um08 sector 2 at (9, 0)-(9, 1). From (7, 2) A at Spinda's
+  counter opens the Juice Bar, at Wynaut's the Recycle Shop; the café's
+  story scenes (s30a01-03) are in SkyDemake.md, "Spinda's Café and Treasure
+  Town's services". New actors for it: Mr. Mime, Octillery,
   Pachirisu, Heracross, Zigzagoon (`SKY_LIVES` 208-212, EoS's sprites and
   faces).
 - The Hot Spring (EoS P02P01A, `MAP_SKY_HOT_SPRING_CH3`): the crossroads'
@@ -131,6 +133,6 @@ EVENT_M07_03 to the gate, the walk to the crossroads and its list into the
 dungeon; `ch6b_cleared` walks the dungeon, plays EVENT_M07_07_12 with Continue
 from m07a0701's save, and EVENT_M07_13 to (8, 4). `cafe`
 ([`checks/chapter6b.py`](../../scripts/cloud/sky_regression/checks/chapter6b.py),
-`make DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT`: the crossroads at (8, 4))
-goes down to Spinda's Café, talks to Spinda, comes back up and takes the
-list's Hot Spring.
+`make DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT`: the crossroads at (8, 7))
+goes down to Spinda's Café, opens the Juice Bar at Spinda's counter, comes
+back up and takes the list's Hot Spring.

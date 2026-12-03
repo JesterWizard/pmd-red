@@ -383,6 +383,7 @@ enum GroundMapID
     MAP_SKY_CRYSTAL_LAKE_PATH_3,  /* EoS D17P33A: the way to Crystal Lake (m15b0907) */
     MAP_SKY_CRYSTAL_LAKE_PATH_4,  /* EoS D17P34A: the way to Crystal Lake (m15b0904) */
     MAP_SKY_CRYSTAL_LAKE,  /* EoS D17P45A: Crystal Lake (m15b0909) */
+    MAP_SKY_CROSSROADS_OPEN,  /* EoS P01P03A: the crossroads with Spinda's Café open (its stairs and sign) */
     MAP_SKY_CRYSTAL_CAVE_VIEW,  /* EoS V15P01A: Crystal Cave, a view (m15a0602) */
     MAP_SKY_CRYSTAL_LAKE_VIEW,  /* EoS V15P02A: Crystal Lake, a view (m15b0902) */
     MAP_SKY_WORLD_MAP_5,  /* EoS S01P01A: the world map, EoS's level 5 (Crystal Crossing's clouds gone) */
@@ -425,6 +426,10 @@ enum GroundMapID
     MAP_SKY_STEAM_CAVE_CH3,
     MAP_SKY_UPPER_STEAM_CAVE_CH3,
     MAP_SKY_BASE_CAMP_CH3,
+    /* Spinda's Café's story (EoS S30, gs194): the open crossroads and the
+     * café under ids of their own */
+    MAP_SKY_CROSSROADS_CAFE,
+    MAP_SKY_SPINDA_CAFE_EV,
 #endif
     MAP_COUNT,
 };

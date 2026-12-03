@@ -262,7 +262,8 @@ tools/convert_eos_wan_to_ax.py convert EOS.nds 383 kecleonsky --palette 3 --grou
 - Red's own sprites of the species marked `--max-tiles 0` have frames of 20 to
   32 tiles, so the EoS frames are not cropped (as chapter 2's Dugtrio).
   Magnezone keeps the Gen 4 batch's cropping (20 frames).
-- **Not converted**: the town's Electivire, Chansey and Xatu (T01P01A and
+- **Not in chapter 3** (added later, see SkyDemake.md "Spinda's Café and
+  Treasure Town's services"): the town's Electivire, Chansey and Xatu (T01P01A and
   T01P02A `enter.sse`, layer 99) destroy themselves before scenario 8 / 12
   (chapter 3 is scenario 4; checked again in `enter00.ssb`: `def 4 for actor
   ACTOR_NPC_EREKIBURU` runs `Destroy()` below [8, 0], and m03a0107 says

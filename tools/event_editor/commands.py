@@ -128,7 +128,7 @@ _C = [
     ("SKY_CAMERA_SET", [("x", "int"), ("y", "int")], "Screen", "Put the camera's top-left corner at map pixel x, y."),
     ("SKY_CAMERA_MOVE", [("dy", "int"), ("speed", "int")], "Screen", "Move the camera dy pixels down (speed 256 = 1 pixel a frame)."),
     ("SKY_CAMERA_MOVE_X", [("dx", "int"), ("speed", "int")], "Screen", "Move the camera dx pixels right (speed 256 = 1 pixel a frame)."),
-    ("SKY_SHOW_MAP", [("on", "bool")], "Screen", "Hide (FALSE) or show (TRUE) the map and its actors; text boxes stay."),
+    ("SKY_SHOW_MAP", [("on", "bool")], "Screen", "Hide (FALSE) or show (TRUE) the map and its actors; text boxes stay. SKY_MAP_ONLY_HIDDEN: hide the map, keep the sprites."),
     ("SKY_BUBBLES", [("mode", "bubbles")], "Screen", "Krabby bubbles or rain over the scene (OFF stops them)."),
     ("SKY_AMBIENCE", [("song", "music"), ("frames", "frames")], "Sound", "An ambience under the music (the waves), faded in over frames."),
     ("SKY_AMBIENCE_FADEOUT", [("frames", "frames")], "Sound", "Fade the ambience out (0: stop at once)."),

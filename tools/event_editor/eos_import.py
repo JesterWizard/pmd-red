@@ -158,6 +158,8 @@ ACTORS = {
     "NPC_RAKURAI8": ("ELECTRIKE8", "SKY_LIVES_ELECTRIKE8"),
     "NPC_EMURITTO": ("MESPRIT", "SKY_LIVES_MESPRIT"),
     "NPC_AGUNOMU": ("AZELF", "SKY_LIVES_AZELF"),
+    "NPC_RAKKII": ("CHANSEY", "SKY_LIVES_CHANSEY"),
+    "NPC_NEITYIO": ("XATU", "SKY_LIVES_XATU"),
 }
 
 # EoS object (SSA object name) -> object kind
@@ -207,6 +209,10 @@ OBJECTS = {
     "v15p01a2": "SKY_OBJ_CRYSTAL_VIEW_2",
     "v15p01a3": "SKY_OBJ_CRYSTAL_VIEW_3",
     "v15p01a4": "SKY_OBJ_CRYSTAL_VIEW_4",
+    "s14p01a1": "SKY_OBJ_S14P01A1",
+    "s14p01a2": "SKY_OBJ_S14P01A2",
+    "s14p01a3": "SKY_OBJ_S14P01A3",
+    "s14p01a4": "SKY_OBJ_S14P01A4",
 }
 
 # script actor -> the SSA actor standing in for it (m03d0312 places NPC_TEST001 for Kecleon)
@@ -336,9 +342,15 @@ LEVELS.update({"D16P11A": "SKY_CRYSTAL_CAVE", "D16P31A": "SKY_CRYSTAL_CAVE_DEPTH
                "V15P03A": "SKY_CRYSTAL_LAKE_VIEW_2"})
 LEVELS_CH12 = {"G01P04A": "SKY_GUILD_B2F_CH12", "G01P03A": "SKY_GUILD_B1F_CH12",
                "G01P07A": "SKY_GUILD_CREW_ROOM_CH12", "D15P41A": "SKY_UNDERGROUND_LAKE_CH12"}
-LEVELS_CHAPTER = {10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11, 14: LEVELS_CH12}
+# Spinda's Café's story (EoS's S30 scripts, EVENT_S30_01 .. _03; SpindaCafe.md, "Explorers of
+# Sky demake"): its scenes are on gs194 (Red's Lapis Cave end slot), "chapter" 30 (EoS's
+# sub-scenario number), the crossroads and the café under gs194 ids of their own
+CAFE_CHAPTER = 30
+LEVELS_CAFE = {"P01P01A": "SKY_CROSSROADS_CAFE", "P01P03A": "SKY_CROSSROADS_CAFE", "P01P04A": "SKY_SPINDA_CAFE_EV"}
+LEVELS_CHAPTER = {10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11, 14: LEVELS_CH12,
+                  CAFE_CHAPTER: LEVELS_CAFE}
 BLACK_MAPS = {10: "SKY_UPPER_STEAM_CAVE", 11: "SKY_GUILD_B2F_CH10", 12: "SKY_FAR_AMP_PLAINS",
-              13: "SKY_QUICKSAND_CAVE_WAY_IN", 14: "SKY_CRYSTAL_LAKE_PATH"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
+              13: "SKY_QUICKSAND_CAVE_WAY_IN", 14: "SKY_CRYSTAL_LAKE_PATH", CAFE_CHAPTER: "SKY_SPINDA_CAFE_EV"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
 LEVELS_CH6B = {"G01P03A": "SKY_GUILD_B1F_CH6B", "G01P04A": "SKY_GUILD_B2F_CH6B",
               "G01P07A": "SKY_GUILD_CREW_ROOM_CH6B", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH6B",
               "G01P06B": "SKY_GUILD_MESS_HALL_CH6B", "G01P05C": "SKY_GUILD_WIGGLYTUFF_NIGHT_CH6B"}
@@ -434,6 +446,10 @@ SHOP_MENUS = {"MENU_KECLEON_SHOP": "SPECIAL_TEXT_GREEN_KECLEON_SHOP",
               "MENU_KECLEON_WARES": "SPECIAL_TEXT_PURPLE_KECLEON_SHOP",
               "MENU_DUSKULL_BANK": "SPECIAL_TEXT_BANK",
               "MENU_KANGASKHAN_STORAGE": "SPECIAL_TEXT_STORAGE_WITH_DIALOG",
+              # Electivire Link Shop: Red's link shop as Electivire's (src/gulpin_shop_801FB50.c)
+              "MENU_LINK_SHOP": "SPECIAL_TEXT_LINK_SHOP",
+              # Spinda's Café: the hack's Juice Bar and Recycle Shop (src/spinda_cafe.c, src/recycle_shop.c)
+              "MENU_RECYCLE_SHOP": "SPECIAL_TEXT_RECYCLE_SHOP",
               # chapter 7's camps (D06P11A / D07P11A enter05: "Check Storage"): Red's storage list
               "MENU_STORAGE": "SPECIAL_TEXT_STORAGE"}
 # EoS's story coroutines a free-roam script starts -> the event scripts that play them
@@ -860,7 +876,7 @@ class Translator:
         self.chapter6b = self.chapter_n == 7
         self.chapter7 = self.chapter_n == 8
         self.chapter8 = self.chapter_n == 9
-        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)
+        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, CAFE_CHAPTER)
         self.chapter2 = self.name.startswith(("m02", "c00")) and not self.chapter3
         self.main_cg = None        # [CG, frames, rows, index]: a main-screen level shown as a CG
         self.banner = False        # back_SetBanner2's fade in / wait / fade out follow
@@ -2472,6 +2488,13 @@ class Translator:
             rows.append(None)      # the SKY_CUTAWAY, once its frames are known (screen_FadeOut)
             self.main_cg = [MAIN_CGS[lv], 0, rows, len(rows) - 1]
             return
+        if lv == "S14P01A" and self.chapter_n == CAFE_CHAPTER:
+            # Project P's slides (s30a0303): a level with no picture, its objects
+            # (SKY_OBJ_S14P01A*) on black: the café's map hidden, the sprites shown
+            rows += [f"SELECT_MAP {BLACK_MAPS[CAFE_CHAPTER]}   # EoS LEVEL_S14P01A: no picture, the slides (objects) on black",
+                     "SKY_SHOW_MAP SKY_MAP_ONLY_HIDDEN"]
+            self.hidden_map = True
+            return
         if lv == "S04P01A":     # EoS's black level (voices in the dark): chapter 1's storm map, hidden
             black = ("SKY_GUILD_B1F" if self.chapter2 else "SKY_GUILD_DUSK_CH4" if self.chapter4
                      else "SKY_WATERFALL" if self.chapter5
@@ -3781,6 +3804,36 @@ def chapter12_station(rom, out: Path) -> int:
     return 0
 
 
+# Spinda's Café's story in play order: EVENT_S30_01 (the crossroads at (6, 3): the sign),
+# EVENT_S30_02 (at (7, 2): Wynaut and Wobbuffet, the café), EVENT_S30_03 (at (8, 4): Project P)
+CAFE_FIRST_GROUP = 1
+CAFE_STATION = [
+    ("P01P01A", "s30a0101", 0),
+    ("P01P01A", "s30a0201", 0), ("P01P04A", "s30a0202", 0),
+    ("P01P01A", "s30a0301", 0), ("P01P04A", "s30a0302", 0), ("S14P01A", "s30a0303", 0),
+    ("P01P04A", "s30a0304", 0),
+]
+
+
+def cafe_station(rom, out: Path) -> int:
+    """Spinda's Café's story (EoS S30) as one draft of gs194's scene file."""
+    if rom is None:
+        raise SystemExit("--cafe-station needs the EoS ROM")
+    sf = SceneFile("D08P02", rom, prefix="s_gs194_", debug_file="src/data/ground/sky/ground_data_d08p02_station.h",
+                   first_group=CAFE_FIRST_GROUP, chapter=CAFE_CHAPTER)
+    load_items(rom, sf)
+    for level, name, sector in CAFE_STATION:
+        sf.add(*rom.load(f"SCRIPT/{level}/{name}"), sector=sector)
+    out.write_text(sf.text(["Explorers of Sky's Spinda's Café story (EoS's S30 scripts) on its station gs194",
+                            "(SpindaCafe.md, \"Explorers of Sky demake\"), in play order. Draft: translated by",
+                            "tools/event_editor/eos_import.py --cafe-station; group 0 is a placeholder."]))
+    st = sf.stats()
+    print(f"{out}: {len(sf.groups)} groups, {st['translated']} commands translated, {st['todo']} TODO")
+    for n in sf.notes:
+        print(f"note: {n}", file=sys.stderr)
+    return 0
+
+
 def chapter11_station(rom, out: Path) -> int:
     """All of chapter 11 as one draft of gs192's scene file (groups CHAPTER11_FIRST_GROUP.., in play order)."""
     if rom is None:
@@ -3936,10 +3989,14 @@ def main(argv=None) -> int:
                     help="all of chapter 11 in play order as one draft of gs192's scene file (CHAPTER11_STATION)")
     ap.add_argument("--chapter10b-station", metavar="FILE",
                     help="all of chapter 10b in play order as one draft of gs191's scene file (CHAPTER10B_STATION)")
+    ap.add_argument("--cafe-station", metavar="FILE",
+                    help="Spinda's Café's story (EoS S30) as one draft of gs194's scene file (CAFE_STATION)")
     ap.add_argument("--chapter6b-station", metavar="FILE",
                     help="all of chapter 6b in play order as one draft of gs186's scene file (CHAPTER6B_STATION)")
     args = ap.parse_args(argv)
     rom = Rom(args.rom) if args.rom else None
+    if args.cafe_station:
+        return cafe_station(rom, Path(args.cafe_station))
     if args.chapter4_station:
         return chapter4_station(rom, Path(args.chapter4_station))
     if args.chapter5_station:

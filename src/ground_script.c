@@ -4299,9 +4299,11 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
             SkyStory_DemoToTitle();
             return 0;
         case 0x64:
-            /* BG0/BG1 (windows) stay; BG2/BG3 (map) and OBJ (sprites) toggle. */
-            SetBGOBJEnableFlags(r2 ? 0 : 0x1C);
-            sSkyMapHidden = !r2;
+            /* BG0/BG1 (windows) stay; BG2/BG3 (map) and OBJ (sprites) toggle.
+             * SKY_MAP_ONLY_HIDDEN (2): the map only, the sprites stay (EoS's
+             * levels with no picture, objects on black: s30a0303's slides). */
+            SetBGOBJEnableFlags(r2 == SKY_MAP_ONLY_HIDDEN ? 0x0C : r2 ? 0 : 0x1C);
+            sSkyMapHidden = (r2 != TRUE);
             return 0;
         case 0x65:
             SkyCamera_MoveBy(0, (s16)r2, r3);

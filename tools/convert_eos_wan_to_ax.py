@@ -1202,12 +1202,37 @@ def object_wan_model(raw: bytes):
     counts = [0] * 16
     frag_sprite = {}
     pose_of_frame = {}
+    pal = [bytes(c) for c in m.palette.palette]
+    rows_pal = [[tuple(c[:3]) for c in pal[r * 16:r * 16 + 16]] for r in range(len(pal) // 16)]
+    # Fragments on more than one EoS palette row (s14p01a1-3, Project P's
+    # slides): the rows' used colours fold into one 15-colour palette
+    # (merge_palettes) and each fragment's pixels are remapped by its row.
+    used_rows = sorted({f.pal_idx for fr in wan.frames for f in fr.fragments})
+    row_map = None
+    if len(used_rows) > 1 and all(r < len(rows_pal) for r in used_rows):
+        row_counts = {r: [0] * 16 for r in used_rows}
+        seen = set()
+        for fr in wan.frames:
+            for frag in fr.fragments:
+                key = (frag.fragment_bytes_index, frag.resolution.x, frag.resolution.y, frag.pal_idx)
+                if key in seen:
+                    continue
+                seen.add(key)
+                fb = m.fragment_bytes_store.fragment_bytes[frag.fragment_bytes_index]
+                for v in fb.decode_fragment(frag.resolution):
+                    row_counts[frag.pal_idx][v & 0xF] += 1
+        merged = merge_palettes([(rows_pal[r], row_counts[r]) for r in used_rows])
+        row_map = {r: best_mapping(rows_pal[r], row_counts[r], merged)[1] for r in used_rows}
+        rows_pal = [merged]
 
     def sprite_for(frag):
-        key = (frag.fragment_bytes_index, frag.resolution.x, frag.resolution.y)
+        row = frag.pal_idx if row_map else 0
+        key = (frag.fragment_bytes_index, frag.resolution.x, frag.resolution.y, row)
         if key not in frag_sprite:
             fb = m.fragment_bytes_store.fragment_bytes[frag.fragment_bytes_index]
             pix = fb.decode_fragment(frag.resolution)
+            if row_map:
+                pix = [row_map[row][v & 0xF] for v in pix]
             for v in pix:
                 counts[v & 0xF] += 1
             frag_sprite[key] = len(model.sprites)
@@ -1221,7 +1246,7 @@ def object_wan_model(raw: bytes):
         loaded = {}
         cursor = 0
         for frag in wan.frames[fid].fragments:
-            if frag.pal_idx != 0:
+            if frag.pal_idx != 0 and not row_map:
                 print(f"warning: frame {fid} uses palette row {frag.pal_idx}", file=sys.stderr)
             sid = sprite_for(frag)
             w, h = frag.resolution.x // 8, frag.resolution.y // 8
@@ -1250,8 +1275,7 @@ def object_wan_model(raw: bytes):
             seqs.append([Frame(f.duration, f.flag, pose_for(f.frame_id), f.offset_x, f.offset_y,
                                f.shadow_offset_x, f.shadow_offset_y) for f in anim.frames])
         groups.append((g, seqs))
-    pal = [bytes(c) for c in m.palette.palette]
-    model.palette = [tuple(c[:3]) for c in pal[:16]] + [(0, 0, 0)] * max(0, 16 - len(pal))
+    model.palette = list(rows_pal[0]) + [(0, 0, 0)] * max(0, 16 - len(rows_pal[0]))
     return model, groups, counts
 
 
@@ -1337,15 +1361,15 @@ def cmd_ornament(a):
     if a.merge_palette:
         # One extend palette for two objects that show together while the other
         # extend slot is taken (Treasure Town's totem poles 3 and 4 beside pole 2).
-        other, _, other_counts = object_wan_model(rom.raw_wan(a.merge_palette))
-        merged = merge_palettes([(src_pal, counts), (other.palette, other_counts)])
+        others = [object_wan_model(rom.raw_wan(w)) for w in a.merge_palette]
+        merged = merge_palettes([(src_pal, counts)] + [(o.palette, oc) for o, _, oc in others])
         err, mp = best_mapping(src_pal, counts, merged)
-        oerr, _ = best_mapping(other.palette, other_counts, merged)
+        oerrs = [best_mapping(o.palette, oc, merged)[0] / (sum(oc[1:]) or 1) for o, _, oc in others]
         model.sprites = [remap_4bpp(s_, mp) for s_ in model.sprites]
         src_pal = merged
         a.own_palette = True
-        print(f"merged palette with {a.merge_palette}: err {err / (sum(counts[1:]) or 1):.1f} here, "
-              f"{oerr / (sum(other_counts[1:]) or 1):.1f} there")
+        print(f"merged palette with {', '.join(a.merge_palette)}: err {err / (sum(counts[1:]) or 1):.1f} here, "
+              f"{', '.join(f'{e:.1f}' for e in oerrs)} there")
     if a.own_palette:
         pidx = None
         pal_path = ROOT / "graphics" / "ornament" / "pal" / f"{a.name}.pal"
@@ -1356,7 +1380,7 @@ def cmd_ornament(a):
         model.palette = snapped
         note = f"EoS {a.wan} -> ornament with its own palette graphics/ornament/pal/{a.name}.pal"
         if a.merge_palette:
-            note += f" (shared with {a.merge_palette})"
+            note += f" (shared with {', '.join(a.merge_palette)})"
         pal_num = 0
     elif a.share_palette:
         # Another ornament's extend palette (graphics/ornament/pal/<name>.pal), for an
@@ -1478,9 +1502,10 @@ def main(argv=None):
                    help="keep the EoS colours in graphics/ornament/pal/<name>.pal (needs an extend palette slot)")
     p.add_argument("--share-palette", metavar="ORNAMENT",
                    help="map onto another ornament's own palette (graphics/ornament/pal/<ORNAMENT>.pal)")
-    p.add_argument("--merge-palette", metavar="WAN",
+    p.add_argument("--merge-palette", metavar="WAN", action="append",
                    help="own palette (graphics/ornament/pal/<name>.pal) of 15 colours that fits this "
-                        "object and another one (GROUND/xxx.wan), which then uses --share-palette <name>")
+                        "object and another one (GROUND/xxx.wan; repeatable), which then uses "
+                        "--share-palette <name>")
     p.add_argument("--check", metavar="OUTDIR", help="also write EoS/AX comparison sheets here")
     p.add_argument("--rest-first", action="store_true",
                    help="sequence 0 = the first frame held (the object rests until direction 1 plays)")

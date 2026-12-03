@@ -7,6 +7,7 @@
 - [Introduction](#introduction)
 - [Behavior](#behavior)
 - [New Items](#new-items)
+- [Explorers of Sky demake](#explorers-of-sky-demake)
 - [Code Locations](#code-locations)
 - [Limitations](#limitations)
 
@@ -133,6 +134,17 @@ The items are never in dungeon spawn tables or mail-job rewards. They are listed
 Adding more items: append to [`data/item/item_data.json`](../../data/item/item_data.json), `item_names.s`, `item_descriptions.s`, `include/constants/item.h`, `src/effect_data.c`, the `tools/dungeonjson` item map, and the RescueEditor name/sprite/palette arrays. Spawn sets re-encode automatically: `dungeon_item.mk` depends on the `dungeonjson` tool, and the decoders clamp at the end of the array.
 
 ---
+
+## Explorers of Sky demake
+
+The sky build (`STORY=sky`) has EoS's café under the crossroads
+(`MAP_SKY_SPINDA_CAFE`, EoS P01P04A). Its story scenes, and when the Juice Bar
+and the Recycle Shop open, are in
+[SkyDemake.md](SkyDemake.md#spindas-café-and-treasure-towns-services). The
+shops are this page's menus. The keepers stand behind counters, so A at a
+counter runs the talk on the hero and the other actors' scripts are paused:
+Spinda does not dance there. Each `SPECIAL_TEXT` result's `COND_EQUAL` must
+come right after it (after a `LABEL` it is skipped).
 
 ## Code Locations
 

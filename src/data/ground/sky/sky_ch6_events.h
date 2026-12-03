@@ -50,6 +50,7 @@ static const struct ScriptCommand s_script_SKY_CH6_ADDRESS[] = {
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, 0),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 7, 0, /* to label */ 1),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 7, 2, /* to label */ 2),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 7, 3, /* to label */ 2),   /* (the café opened: sky_cafe_events.h) */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 7, 5, /* to label */ 5),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH4, 2, 0),            /* c00a0101: the morning address (gs182) */
   LABEL(9),

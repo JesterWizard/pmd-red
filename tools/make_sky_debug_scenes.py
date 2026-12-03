@@ -43,6 +43,7 @@ CH10 = "src/data/ground/sky/sky_ch10_events.h"
 CH10B = "src/data/ground/sky/sky_ch10b_events.h"
 CH11 = "src/data/ground/sky/sky_ch11_events.h"
 CH12 = "src/data/ground/sky/sky_ch12_events.h"
+CAFE = "src/data/ground/sky/sky_cafe_events.h"
 SCENES = {
     "d01p01": "events/sky/scenes/sky_d01p01_scenes.scene",   # gs178, chapter 1
     "d01p02": "events/sky/scenes/sky_d01p02_scenes.scene",   # gs179, Beach Cave's pit
@@ -56,10 +57,11 @@ SCENES = {
     "d07p01": "events/sky/scenes/sky_d07p01_scenes.scene",   # gs191, chapter 10b
     "d07p02": "events/sky/scenes/sky_d07p02_scenes.scene",   # gs192, chapter 11
     "d08p01": "events/sky/scenes/sky_d08p01_scenes.scene",   # gs193, chapter 12
+    "d08p02": "events/sky/scenes/sky_d08p02_scenes.scene",   # gs194, Spinda's Café's story
 }
 STATION_FILE = {"gs178": "d01p01", "gs179": "d01p02", "gs180": "d02p01", "gs181": "d02p02",
                 "gs182": "d03p01", "gs184": "d04p01", "gs188": "d06p01", "gs189": "d06p02", "gs190": "d06p03",
-                "gs191": "d07p01", "gs192": "d07p02", "gs193": "d08p01"}
+                "gs191": "d07p01", "gs192": "d07p02", "gs193": "d08p01", "gs194": "d08p02"}
 # chapter 1's scene names (its scene file lists them in a header table)
 CH1_NAMES = {
     ("d01p01", 4): ("m01a0101", "Storm at sea"), ("d01p01", 5): ("m01a0103", "Washed ashore"),
@@ -101,12 +103,17 @@ NAMES = {
     "m11a0303": "the gate at night", "m11a0401": "Dusknoir in town?", "m11a0501": "Dusknoir",
     "m11a0502": "the guild's welcome", "m11a0601": "dinner with Dusknoir", "m11a0702": "the night",
     "m11a0703": "time's flow", "m11a0704": "the hero's doubts", "m11a0705": "Groudon, remembered",
-    "m11a0706": "Uxie, remembered", "m11a0707": "the dream: Grovyle", "m11d0512": "Dusknoir, remembered", "m10a1211": "the Time Gear's glow", "m10a1212": "time restored", "m10d0952": "Groudon's heart, remembered",
+    "m11a0706": "Uxie, remembered", "m11a0707": "the dream: Grovyle", "s30a0101": "Spinda's plan", "s30a0201": "the café opens", "s30a0202": "the café",
+    "s30a0301": "the grand opening", "s30a0304": "after Project P", "m11d0512": "Dusknoir, remembered", "m10a1211": "the Time Gear's glow", "m10a1212": "time restored", "m10d0952": "Groudon's heart, remembered",
 }
 # scenes that start at another scenario than the one carried to them
 # ((list, group): scenario): the faint path's first night back (m02a0601-0603)
 SCENARIO_AT = {("SKY_DRENCHED_BLUFF_FAINTED", 21): (3, 4), ("SKY_DRENCHED_BLUFF_FAINTED", 22): (3, 4),
-               ("SKY_DRENCHED_BLUFF_FAINTED", 23): (3, 4)}
+               ("SKY_DRENCHED_BLUFF_FAINTED", 23): (3, 4),
+               # Spinda's Café's story: one event, three of EoS's coroutines (S30_01 .. _03)
+               ("SKY_CAFE_STORY", 2): (7, 2), ("SKY_CAFE_STORY", 4): (8, 4)}
+# scenes listed under another chapter than their list's ((list, group): chapter)
+CHAPTER_AT = {("SKY_CAFE_STORY", g): 6 for g in range(2, 8)}
 
 # (chapter, title, source file, script array, entry scenario or None (carried
 # from the list before), default scene file, first scene through EVENT_DIVIDE)
@@ -135,6 +142,7 @@ LISTS = [
     (5, "Waterfall Cave cleared", CH5, "SKY_WATERFALL_CAVE_CLEARED", (6, 5), "d04p01", False),
     (5, "The night", CH5, "SKY_CH5_NIGHT", (6, 6), "d04p01", False),
     (5, "Fainted in Waterfall Cave", CH5, "SKY_WATERFALL_CAVE_FAINTED", (6, 5), "d04p01", False),
+    (5, "Spinda's Café", CAFE, "SKY_CAFE_STORY", (6, 2), "d08p02", False),
     (8, "The base camp", CH8, "SKY_CH8_ARRIVAL", (10, 0), "d06p01", True),
     (8, "Foggy Forest cleared", CH8, "SKY_FOGGY_FOREST_CLEARED", (10, 2), "d06p01", False),
     (8, "After the save", CH8, "SKY_CH8_AFTER_SAVE", (10, 2), "d06p01", False),
@@ -300,7 +308,7 @@ def main() -> int:
                 entries.append((chapter, f"{eos} {desc}", f"Chapter {chapter} from its start: {title}",
                                 (entry[0], 0) if entry else (chapter + 1, 0), None, "EVENT_DIVIDE"))
             else:
-                entries.append((chapter, f"{eos} {desc}", title, at, tail, None))
+                entries.append((CHAPTER_AT.get((name, group), chapter), f"{eos} {desc}", title, at, tail, None))
             first = False
             for c in calcs:   # the scene's own scenario changes, for the next one
                 scenario = c

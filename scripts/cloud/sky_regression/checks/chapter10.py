@@ -59,3 +59,16 @@ def ch10_dusk(t):
     sc, where = t.run.data["ch10_next_morning"]
     expect(sc == (13, 0), f"scenario {sc}")
     return f"{r}; {where} at (13, 0)"
+
+
+@check("shops", "From EoS's (12, 0) Treasure Town has its services: Electivire's Link Shop (Red's Link Shop menus), "
+                "Chansey Day Care and Xatu Appraisal (their no-Egg / nothing-to-appraise lines)")
+def town_shops(t):
+    yield from t.wait_event("shops_appraisal")
+    link = t.run.data.get("shops_link") or ""
+    care = t.run.data.get("shops_daycare") or ""
+    appr = t.run.data.get("shops_appraisal") or ""
+    expect("Electivire Link Shop" in link, f"A at Electivire showed {link!r}")
+    expect("Day Care" in care, f"A at Chansey showed {care!r}")
+    expect("Appraisal" in appr, f"A at Xatu showed {appr!r}")
+    return "Link Shop, Day Care, Appraisal"

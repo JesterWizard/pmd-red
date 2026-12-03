@@ -118,12 +118,11 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
     /* EoS's scenario-8 cases: (8, 6) with a cleared job -> (8, 7); (8, 7) two
      * days -> (8, 8) ($SCENARIO_MAIN_BIT_FLAG[11]); (8, 8) with a cleared job
      * -> (8, 9); (8, 9) -> (9, 0) and EVENT_DIVIDE: EoS's chapter 8
-     * (sky_ch7_events.h). (8, 4) and (8, 5), which EoS steps elsewhere, go on to (8, 6). */
+     * (sky_ch7_events.h). (8, 4) and (8, 5) stay, as in EoS: the crossroads
+     * steps them (Spinda's Café's story, sky_cafe_events.h; gs181's exits). */
     /* chapter 10 (sky_ch10_events.h): (12, 1) EoS EVENT_M11_03, (12, 4) EVENT_M11_06_07 */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 1, /* to label */ 25),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 4, /* to label */ 25),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 4, /* to label */ 16),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 5, /* to label */ 16),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 6, /* to label */ 17),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 7, /* to label */ 18),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 8, /* to label */ 19),
@@ -132,9 +131,6 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
     JUMP_LABEL(21),
   LABEL(25),
     JUMP_SCRIPT(SKY_CH10_DAY_END_EVENT),
-  LABEL(16),
-    SCENARIO_CALC(SCENARIO_MAIN, 8, 6),
-    JUMP_LABEL(21),
   LABEL(17),   /* LABEL_SET_M07_CLEAR00_END */
     JUMPIF(JUDGE_LT, CLEAR_COUNT, 1, /* to label */ 21),
     SCENARIO_CALC(SCENARIO_MAIN, 8, 7),

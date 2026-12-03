@@ -1691,7 +1691,11 @@ static bool8 sub_809B648(void)
             }
           }
           case SPECIAL_TEXT_LINK_SHOP: {
+#ifdef SKY_STORY
+            u32 mode = 0; /* Electivire's shop: Red's asleep-square mode is Gulpin's */
+#else
             u32 mode = CheckQuest(QUEST_SQUARE_ASLEEP) ? 1 : 0;
+#endif
             ResetTextbox();
             if (sub_801FB50(mode)) {
                 sTextbox->unk418 = &gUnknown_8116208;

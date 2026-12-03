@@ -46,12 +46,17 @@ def main():
     ap.add_argument("kind", help="SKY_OBJ_* constant")
     ap.add_argument("--what", required=True, help="a few words: what it is (comments)")
     ap.add_argument("--share-palette", metavar="ORNAMENT", help="use that ornament's own palette")
+    ap.add_argument("--merge-palette", metavar="WAN", action="append",
+                    help="an own palette that also fits this EoS object (repeatable); "
+                         "the others then use --share-palette NAME")
     a = ap.parse_args()
     name, kind = a.name.lower(), a.kind
     cap = name.capitalize()
     eos = Path(a.wan).stem.lower()
     conv = [sys.executable, str(ROOT / "tools/convert_eos_wan_to_ax.py"), "ornament", a.rom, a.wan, name]
     conv += ["--share-palette", a.share_palette] if a.share_palette else ["--own-palette"]
+    for w in a.merge_palette or []:
+        conv += ["--merge-palette", w]
     out = subprocess.run(conv, check=True, capture_output=True, text=True, cwd=ROOT).stdout
     m = re.search(r"max (\d+) tiles", out)
     tiles = int(m.group(1)) if m else 16

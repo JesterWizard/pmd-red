@@ -2097,6 +2097,32 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Crystal Lake"),
     },
+    [MAP_SKY_CROSSROADS_CAFE] = {
+        /* MAP_SKY_CROSSROADS_OPEN's files; a map id of its own so that SELECT_MAP
+         * selects Spinda's Café's story station (gs194) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CROSSROADS_OPEN,
+        .unk6 = -1,
+        .text = _("Crossroads"),
+    },
+    [MAP_SKY_SPINDA_CAFE_EV] = {
+        /* MAP_SKY_SPINDA_CAFE's files; a map id of its own so that SELECT_MAP
+         * selects Spinda's Café's story station (gs194) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SPINDA_CAFE,
+        .unk6 = -1,
+        .text = _("Spinda's Café"),
+    },
+    [MAP_SKY_CROSSROADS_OPEN] = {
+        /* EoS P01P03A: the crossroads with Spinda's Café open (its stairs and sign); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CROSSROADS_OPEN,
+        .unk6 = -1,
+        .text = _("Crossroads"),
+    },
     [MAP_SKY_CRYSTAL_CAVE_VIEW] = {
         /* EoS V15P01A: Crystal Cave, a view (m15a0602); unk0 6: dual BG layers */
         .unk0 = 6,
@@ -2925,11 +2951,11 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .text = _("Treasure Town"),
     },
     [MAP_SKY_CROSSROADS_CH11] = {
-        /* MAP_SKY_CROSSROADS's files; a map id of its own so that SELECT_MAP
+        /* MAP_SKY_CROSSROADS_OPEN's files (the café open); a map id of its own so that SELECT_MAP
          * selects chapter 11's station (gs192) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
-        .mapFileTableId = MAP_FILE_ID_SKY_CROSSROADS,
+        .mapFileTableId = MAP_FILE_ID_SKY_CROSSROADS_OPEN,
         .unk6 = -1,
         .text = _("Crossroads"),
     },

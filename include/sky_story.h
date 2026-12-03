@@ -76,6 +76,10 @@
 #define SKY_OBJ_CRYSTAL_VIEW_2   113 /* EoS GROUND/v15p01a2.wan: Crystal Cave, a view: m15a0602 */
 #define SKY_OBJ_CRYSTAL_VIEW_3   114 /* EoS GROUND/v15p01a3.wan: Crystal Cave, a view: m15a0602 */
 #define SKY_OBJ_CRYSTAL_VIEW_4   115 /* EoS GROUND/v15p01a4.wan: Crystal Cave, a view: m15a0602 */
+#define SKY_OBJ_S14P01A1         116 /* EoS GROUND/s14p01a1.wan: Spinda's Project P slide show (EoS s30a0303), picture 1 */
+#define SKY_OBJ_S14P01A2         117 /* EoS GROUND/s14p01a2.wan: Spinda's Project P slide show (EoS s30a0303), picture 2 */
+#define SKY_OBJ_S14P01A3         118 /* EoS GROUND/s14p01a3.wan: Spinda's Project P slide show (EoS s30a0303), picture 3 */
+#define SKY_OBJ_S14P01A4         119 /* EoS GROUND/s14p01a4.wan: Spinda's Project P slide show (EoS s30a0303), picture 4 */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -188,7 +192,11 @@
 #define SKY_LIVES_MESPRIT         234 /* NPC_EMURITTO */
 /* Chapter 12 (documentation/Features/SkyChapter12.md): Azelf */
 #define SKY_LIVES_AZELF           235 /* NPC_AGUNOMU */
-#define SKY_LIVES_KIND_COUNT 89
+/* Treasure Town from EoS's scenario (12, 0) (SkyDemake.md, "Treasure Town's
+ * services"): Chansey (Day Care) and Xatu (Appraisal), Red's own sprites */
+#define SKY_LIVES_CHANSEY         236 /* NPC_RAKKII */
+#define SKY_LIVES_XATU            237 /* NPC_NEITYIO */
+#define SKY_LIVES_KIND_COUNT 91
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -886,7 +894,7 @@ void GroundMap_SkyBackEffect(s32 effect);
 /* SKY_CH6B_RETURN_EVENT: EVENT_M07_07_12 after m07a0701's save (Continue goes
  * on there: SKY_CH6B_FLAG_RETURN). */
 #define SKY_CH6B_RETURN_EVENT             EVENT_M01E07B_L001
-/* make DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT: the crossroads at (8, 4). */
+/* make DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT: the crossroads at (8, 7). */
 #define SKY_FREE_ROAM_DEBUG_EVENT        EVENT_M01E07B_L002
 
 /* Chapter 7 (EoS's M08 scripts, "The Guild's Big Expedition":
@@ -1048,6 +1056,11 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH12_AFTER_SAVE_EVENT        EVENT_M02E02B_L001
 #define SKY_CH12_START                   EVENT_M02E02C_L001
 #define SKY_CRYSTAL_HINT_EVENT           EVENT_M02E02D_L001
+/* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
+ * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
+ * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending
+ * slot EVENT_M02E02E_L001 (never reached in the sky build). */
+#define SKY_CAFE_STORY_EVENT             EVENT_M02E02E_L001
 /* EoS's $CRYSTAL_COLOR_01 .. 03 (Crystal Cave's three crystals: 0 red, 1 green,
  * 2 purple, 3 orange, 4 yellow, 5 blue): Red's EVENT_ORNAMENT_01 .. 03, which the
  * sky build has no use for (no save-layout change). */

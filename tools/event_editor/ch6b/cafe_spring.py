@@ -21,8 +21,10 @@ Spinda, Wynaut, Wobbuffet), um06 sectors 35 + 36 at (7, 3)-(7, 5), 5 at
 (7, 6), um07 sector 2 at (8, 1)-(8, 4), 65 at (8, 5)-(8, 6), 8 from (8, 7),
 um08 sector 2 at (9, 0)-(9, 1); the Hot Spring um06 sector 3 at (7, 0)-(7, 5),
 5 at (7, 6), um07 sector 10 at (8, 1)-(8, 2), 6 at (8, 3), 8 from (8, 4) (EoS
-um0700's choices), its bathers in the water (chapter 5's SKY_ACTOR_EFFECT). EoS's Juice Bar and Recycle Shop (their own menus) say
-they are not in the demo. Running it again does nothing.
+um0700's choices), its bathers in the water (chapter 5's SKY_ACTOR_EFFECT). EoS's Juice Bar and Recycle Shop (their own menus) said
+they are not in the demo; the café's keepers' talk scripts were since edited
+in place (SpindaCafe.md, "Explorers of Sky demake": Red's Juice Bar and
+Recycle Shop, by scenario ranges). Running it again does nothing.
 """
 import re
 import subprocess
