@@ -458,7 +458,7 @@ static void BuildRecLotteryMenu(void)
 
         if (count == 0)
             continue;
-        sprintfStatic(sRecWork->menuLabels[tier], sRecTicketCountFmt,
+        sprintf(sRecWork->menuLabels[tier], sRecTicketCountFmt,
                       gItemParametersData[sTicketTiers[tier].itemId].name, count);
         AddMenuItem(&n, sRecWork->menuLabels[tier], REC_TIER_BASE + tier, FALSE);
     }

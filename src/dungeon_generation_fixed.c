@@ -45,11 +45,12 @@ static void SpawnSpeciesAtPos(s16 species_, s32 x, s32 y, u32 monsterBehav_, u32
 {
     struct MonSpawnInfo unkStruct;
     s32 species;
+    u8 monsterBehav;
 #ifdef SKY_STORY
     species_ = SkyStory_RemapFixedRoomSpecies(species_);
 #endif
     species = SpeciesId(species_);
-    u8 monsterBehav = monsterBehav_;
+    monsterBehav = monsterBehav_;
 
     if (species_ == MONSTER_DECOY) {
         unkStruct.species = MONSTER_POLIWAG;

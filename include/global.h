@@ -74,6 +74,15 @@ static inline bool8 AreStringsDifferent(const u8 *str1, const u8 *str2)
 #endif
 #endif
 
+// agbcc (the retail-matching build's compiler) predates C11's _Static_assert:
+// the same check as an extern array of size -1 when it fails (no storage, so
+// no bytes change).
+#if !defined(__STDC_VERSION__) || __STDC_VERSION__ < 201112L
+#define STATIC_ASSERT_CAT_(a, b) a##b
+#define STATIC_ASSERT_CAT(a, b) STATIC_ASSERT_CAT_(a, b)
+#define _Static_assert(cond, msg) extern char STATIC_ASSERT_CAT(gStaticAssert_, __LINE__)[(cond) ? 1 : -1]
+#endif
+
 #ifdef MODERN
 #define UBFIX
 #define NONMATCHING
