@@ -6462,7 +6462,7 @@ script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_NPC who=PARTNER text=" ..................! (WAAAAAAAAAH!)"
     AWAIT_CUE_COND 66 0   # -> GROVYLE (waits until it is ready)
     WAIT 15
-    FANFARE_PLAY2 SE_SKY_THUNDER   # EoS se_Play(7690)
+    FANFARE_PLAY2 SE_SKY_THUNDER_2   # EoS se_Play(7690)
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=5 color=RGB_U32(0xFF, 0xFF, 0xFF)
     WAIT 15
     TEXTBOX_CLEAR
@@ -6557,7 +6557,7 @@ script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=DUSKNOIR id=SKY_LIVES_DUSKNOIR   # slot 9 is shared (more than 10 names)
     MSG_NPC who=DUSKNOIR text=" But can you win?{WAIT_PRESS} Against ME?"
     TEXTBOX_CLEAR
-    FANFARE_PLAY2 SE_SKY_THUNDER   # EoS se_Play(7690)
+    FANFARE_PLAY2 SE_SKY_THUNDER_2   # EoS se_Play(7690)
     AWAIT_CUE_COND 66 0   # -> GROVYLE (waits until it is ready)
     AWAIT_CUE_COND 72 0   # -> DUSKNOIR (waits until it is ready)
     WAIT 15
@@ -7493,7 +7493,7 @@ script g31_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_NPC who=PARTNER text=" Well, Grovyle escaped..."
     MSG_NPC who=PARTNER text=" I think he went after the thief."
     TEXTBOX_CLEAR
-    FANFARE_PLAY2 SE_SKY_SIREN   # EoS se_Play(7182)
+    FANFARE_PLAY2 SE_SKY_SIREN_LOOP   # EoS se_Play(7182)
     AWAIT_CUE_COND 86 0   # -> LOUDRED (waits until it is ready)
     AWAIT_CUE_COND 64 0   # -> CHATOT (waits until it is ready)
     AWAIT_CUE_COND 68 0   # -> PARTNER (waits until it is ready)

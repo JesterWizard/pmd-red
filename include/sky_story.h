@@ -537,9 +537,9 @@ extern u8 gSkyBossExp;
 #define SE_SKY_PSYCHIC                        323 /* SE_NUM_EVENT_MAIN15_NENRIKI (0x1C0A) */
 #define SE_SKY_STANCE                         324 /* SE_NUM_EVENT_MAIN15_KAMAE (0x1C0B) */
 #define SE_SKY_WARP                           325 /* SE_NUM_EVENT_MAIN15_WARP (0x1C0D) */
-#define SE_SKY_SIREN                          326 /* SE_NUM_EVENT_MAIN15_SIREN_L (0x1C0E): loops */
+#define SE_SKY_SIREN_LOOP                     326 /* SE_NUM_EVENT_MAIN15_SIREN_L (0x1C0E): loops */
 #define SE_SKY_CLUNK                          327 /* SE_NUM_EVENT_MAIN15_GAKON (0x1C1D) */
-#define SE_SKY_THUNDER                        328 /* SE_NUM_EVENT_MAIN25_THUNDER_01 (0x1E0A) */
+#define SE_SKY_THUNDER_2                      328 /* SE_NUM_EVENT_MAIN25_THUNDER_01 (0x1E0A) */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
