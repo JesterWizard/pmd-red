@@ -1127,6 +1127,9 @@ void SkyBoards_NewDay(void);
  * Continue shows the demo end. (A save made at chapter 3's old demo end has
  * bit 10 at (4, 7): Continue goes on with the next morning.) */
 #define SKY_DEMO_FLAG_DONE         12
+/* Bit 9: past the demo's end, the free roam has begun (after "no new events
+ * will occur until an update"): Continue goes straight back to it. */
+#define SKY_DEMO_FLAG_ROAM         9
 /* Bit 15: Marowak Dojo's first visit (m00p0501) was seen: EoS's
  * $SCENARIO_MAIN_BIT_FLAG[12], whose GBA bit 12 is SKY_DEMO_FLAG_DONE (sharing it
  * sent every Continue after the first visit back to a chapter's start:

@@ -20,6 +20,7 @@ under `events/sky/`, with a local editor: see [EventEditor.md](../EventEditor.md
 - [Gen 4 Pokémon and moves](#gen-4-pokémon-and-moves)
 - [Spinda's Café and Treasure Town's services](#spindas-café-and-treasure-towns-services)
 - [EoS items](EosItems.md): X-Eye Seed .. Foe-Seal Orb (ids 245-259)
+- [Treasure boxes and Eggs](SkyTreasure.md): ids 260-271, Xatu Appraisal, Chansey Day Care
 - [Testing](#testing)
 - [Code Locations](#code-locations)
 - [Limitations](#limitations)
@@ -73,13 +74,16 @@ chapter 12, "The Only Option" (the rest of M14 and EoS's M15 scripts: Crystal
 Cave and its crystals, Crystal Crossing, Azelf, Grovyle at Crystal Lake:
 [SkyChapter12.md](SkyChapter12.md)). At scenario (17, 0), after the guild
 brings the team home, where EoS's chapter 13 card would show, it asks whether to save, shows "The demo
-ends here. Look forward to updates!" and returns to the title screen.
-Continuing a finished save shows the same ending again; a save made earlier
+ends here. Look forward to updates!", then "You may continue to play the
+game normally, but no new events will occur until an update is released."
+and leaves the team in free roam at the crossroads (bit 9 of
+`SKY_SCENARIO_MAIN_BIT_FLAG`, `SKY_DEMO_FLAG_ROAM`, marks the note as shown:
+Continue from a later save goes straight to the free roam). A save made earlier
 (chapter 1's end, chapter 2's good night, the morning after fainting in
 Drenched Bluff, chapters 3's and 4's mornings and the crew room's bed) goes
 on from there (`s_script_SKY_DEMO_END` in
 [`src/data/ground/sky/sky_ch2_events.h`](../../src/data/ground/sky/sky_ch2_events.h),
-`SKY_SAVE_GAME` / `SKY_DEMO_TO_TITLE` in [`src/sky_story.c`](../../src/sky_story.c),
+`SKY_SAVE_GAME` in [`src/sky_story.c`](../../src/sky_story.c),
 the Continue check in [`src/ground_main.c`](../../src/ground_main.c)).
 
 Red's story after chapter 1 is not in the sky build: only the ground maps the
@@ -1619,7 +1623,7 @@ with one. EoS's Revive Team, Awaiting Rescue, Friend Rescue and Wonder Mail S
 are not there: Red's friend rescue and Wonder Mail are left out of the sky
 build (see [Red-only systems left out](#red-only-systems-left-out)), and with
 them no SOS or A-OK mail can exist. **Other** opens a second window: Adventure Log, Achievements (if
-on), Trade Items, Delete Save Data, Sky Jukebox, Exit. The descriptions are EoS's, with the
+on), Trade Items, Delete Save Data, Sky Jukebox, CG Gallery, Exit. The descriptions are EoS's, with the
 DS-only parts (wireless, Nintendo WFC) replaced by the GBA's link cable.
 
 ![EoS title card and top menu](images/sky_title_menu.png)
@@ -1977,6 +1981,21 @@ land on 999 and stayed silent).
 
 ![Sky Jukebox](images/sky_jukebox.png)
 
+### CG Gallery
+
+[`src/sky_cg_gallery.c`](../../src/sky_cg_gallery.c) (top menu > Other > CG
+Gallery) lists the story's CGs, every `[cg]` of
+[`events/sky/cutaways.cfg`](../../events/sky/cutaways.cfg) in the file's
+order, by its `gallery =` name (without one: its title less the `(...)`
+part; `tools/event_editor/cutaways.py` writes the list into
+`sky_cg_config.h`). A shows the CG full screen where the top menu's
+background is (both are 8bpp BG3 art), Left/Right or L/R turn to the
+previous / next CG, A or B goes back to the list (the CG stays behind it),
+and B leaves: the menu's own background comes back
+(`MainLoops_SkyReloadTitleBg`, [`src/main_loops.c`](../../src/main_loops.c)).
+All CGs are listed, seen or not. The storm cliff and the connected pans are
+sequences, not stills, and are not in the list.
+
 ---
 
 ## Gen 4 Pokémon and moves
@@ -2158,8 +2177,8 @@ several palette rows.
 | From | Who | Where | Service |
 |---|---|---|---|
 | (8, 0) | Electivire (`NPC_EREKIBURU`) | square (23, 20.5), counter (23, 22.5) | Red's Link Shop with EoS's Electivire lines (`LINK_SHOP_KEEPER`, `gulpin_shop_usa.h`; always the awake mode) |
-| (12, 0) | Chansey (`NPC_RAKKII`, `SKY_LIVES_CHANSEY`) | square (34, 44.5) | Day Care: EoS's no-Egg welcome (Red has no Eggs) |
-| (12, 0) | Xatu (`NPC_NEITYIO`, `SKY_LIVES_XATU`) | west side (30, 43.5), ledge (30, 45.5) | Appraisal: EoS's nothing-to-appraise lines (Red has no treasure boxes) |
+| (12, 0) | Chansey (`NPC_RAKKII`, `SKY_LIVES_CHANSEY`) | square (34, 44.5) | Chansey Day Care: the Egg a job paid hatches there ([SkyTreasure.md](SkyTreasure.md)) |
+| (12, 0) | Xatu (`NPC_NEITYIO`, `SKY_LIVES_XATU`) | west side (30, 43.5), ledge (30, 45.5) | Xatu Appraisal: opens a treasure box for 150 Poké ([SkyTreasure.md](SkyTreasure.md)) |
 
 Checks: `cafe_spring` (the Juice Bar), `town_shops` (ROM `shops`, (12, 5)).
 
@@ -2201,6 +2220,10 @@ path is printed. The script exits 1 when a check fails. It builds the tools
 | `ch3` | `DEBUG_BOOT_EVENT=SKY_CH3_START` | chapter 3 from its card (`ch3_story`: A 20 frames into each box and menu, the save prompts: Save; A every 60 frames out of free roam; free roam = no map script, no box, the hero's flags 0x1D); after the morning's save reset, Continue; walks by the hero's tile (`gGroundLives`): out of the crew room, up off B2F's address spot, the square's east edge, west to the Kecleon brothers (A, then B out of the shop), back into the square, the crossroads, the guild's entrance, 1F, B1F; A on Bidoof (Yes) into Mt. Bristle | ~39200 |
 | `ch2` | `DEBUG_BOOT_EVENT=SKY_CH2_START DEBUG_BOOT_SEED=7` | chapter 2 from its card: A 20 frames into each box, A every 60 frames when none is up (the save prompts: Save); the team's name (START, A, Up, A); free roam: Up off the address's spot; after the good night's save, reset and Continue; in Drenched Bluff (the level-1 team) A every 40 frames until it faints; the faint path to the morning's save, reset and Continue, back into the bluff | ~44400 |
 | `sky` | plain | the smoke test; Other > Sky Jukebox, then A on every track for 50 frames (Down per row, Right per page) | ~14700 |
+| `gallery` | plain (plays `sky`'s build) | Other > CG Gallery: A (the first CG), Right (the second), B, B back to the top menu | ~3000 |
+| `treasure` | `DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT DEBUG_BOOT_SCENARIO=12,5 DEBUG_SKY_TREASURE=1` | `drivers.treasure`: Chansey (the Egg hatches, Yes), then Xatu (a Gorgeous Box appraised) | ≤ 30000 |
+| `jobtreasure` | `DEBUG_BOOT_EVENT=SKY_JOB_REWARD_DEBUG_EVENT DEBUG_SKY_TREASURE=2` | as `jobreward` (the story presses), the two jobs paying a Sinister Box and an Egg | ≤ 5000 |
+| `town17` | `DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT DEBUG_BOOT_SCENARIO=17,0` | `drivers.town` past the demo's end: the square, Kecleon Market, the shop | ≤ 20000 |
 | `opening` | plain (plays `sky`'s build) | START at 600 (the health warning), then nothing: the whole opening to the title; START there | ~7700 |
 | `skip` | plain (plays `sky`'s build) | START at 600, then START 60 frames into Bidoof's scene, then START at the title | ~4500 |
 | `items` | `bluff`'s + `DEBUG_EOS_ITEMS=1` | as `bluff` to B2F; the EoS items' self-test runs at each floor's start ([EosItems.md](EosItems.md)) | ~5300 |
@@ -2328,6 +2351,10 @@ spots or colour counts in a region. No check compares whole-screen hashes.
 | `jukebox_no_stop_bgm` | sky | no track in `src/data/sky_jukebox_data.h` is song 999 (STOP_BGM) |
 | `jukebox_tracks_play` | sky | each of the 141 tracks: the BGM player plays the track's song and the audio peak is ≥ 256 (track 68 "Dialga's Fight to the Finish!" included) |
 | `jukebox_window_top` | sky | the list window's top frame highlight is at y ≥ 3, with the fill under it |
+| `cg_gallery` | gallery | the CG Gallery opens from Other; A shows CG 0 (a picture: > 40 colours), Right CG 1, B the list over it, B closes it and the top menu's background is back (the right edge as before) |
+| `treasure` | treasure | Chansey hatches the Egg (EoS's text_e.str 913-920) and the Pichu joins; Xatu opens the Gorgeous Box (982-994), the item takes its bag slot, money 1000 - 150 |
+| `job_treasure` | jobtreasure | the rewards pay a Sinister Box (271 in the bag) and an Egg (`SKY_EGG_SPECIES` Pichu, 3 days) |
+| `town_after_demo` | town17 | free roam at (17, 0), past the demo's end: the square's and Kecleon Market's shopkeepers are there and the Kecleon shop opens |
 | `opening_scenes_in_order` | opening | `gSkyOpeningScene` goes 1 (Shaymin), 2–15 (the GBA scenes; the logo scene is two), then the title, each scene on screen ≥ 60 frames |
 | `opening_song_unbroken` | opening | every 30 frames of the opening: the BGM player plays the theme (67), its clock moves, rms ≥ 200; it still plays when the title comes |
 | `opening_title_start` | opening | START at the title leaves it; the top menu's CG is up (≥ 64 colours) |

@@ -95,6 +95,21 @@ def cgs(cfg: Cfg) -> list:
     return out
 
 
+def gallery(cfg: Cfg) -> list:
+    """[(gallery name, id)] for the CG Gallery (top menu > Other, src/sky_cg_gallery.c), in the file's order."""
+    out = []
+    for n, i, _ in cgs(cfg):
+        sec = f"cg {n}"
+        name = cfg.get(sec, "gallery") or re.sub(r"\s*\(.*\)\s*$", "", cfg.get(sec, "title") or n)
+        if len(name) > 28:
+            raise CfgError(cfg.path, cfg.line_of(sec, "gallery") or cfg.line_of(sec),
+                           f"the gallery name {name!r} is longer than 28 letters (set a shorter gallery =)")
+        if '"' in name or "\\" in name:
+            raise CfgError(cfg.path, cfg.line_of(sec, "gallery") or cfg.line_of(sec), "a gallery name has no \" or \\")
+        out.append((name, i))
+    return out
+
+
 def next_id(cfg: Cfg) -> int:
     """The id for a new CG: one no CG has had (above every built-in and every id in the file)."""
     ids = [BUILTIN_COUNT - 1] + [int(v) for n in cfg.names("cg") for v in [cfg.get(f"cg {n}", "id", "0")] if v.isdigit()]
@@ -233,6 +248,12 @@ def header(cfg: Cfg, gen: Path) -> str:
         L.append(f"    [{idx}] = {{ s{ident(n)}Gfx, s{ident(n)}Pal }},")
     L.append("};")
     L.append("#endif")
+    gal = gallery(cfg)
+    L += ["", "/* the CG Gallery's list, for src/sky_cg_gallery.c */", "#ifdef SKY_CG_GALLERY",
+          f"#define SKY_CG_GALLERY_COUNT {len(gal)}",
+          "static const struct SkyCgGalleryEntry sSkyCgGallery[SKY_CG_GALLERY_COUNT] = {"]
+    L += [f'    {{ _("{name}"), {i} }},' for name, i in gal]
+    L += ["};", "#endif"]
     return "\n".join(L) + "\n"
 
 

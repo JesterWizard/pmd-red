@@ -20,6 +20,9 @@ CROSSABLE_TERRAIN_LIQUID = 1
 EOS_ITEMS = ["X-Eye Seed", "Pure Seed", "Violent Seed", "Dropeye Seed", "Reviser Seed", "Slip Seed", "Via Seed",
              "Dough Seed", "Mix Elixir", "Oren Berry", "Spurn Orb", "All-Mach Orb", "Foe-Fear Orb", "All-Hit Orb",
              "Foe-Seal Orb"]
+# 260-271: EoS's treasure boxes (documentation/Features/SkyTreasure.md)
+EOS_BOXES = [f"{k} Box" for k in ("Gorgeous", "Heavy", "Shiny", "Nifty", "Dainty", "Glittery", "Pretty", "Deluxe",
+                                   "Light", "Cute", "Hard", "Sinister")]
 
 
 def results(t, f):
@@ -63,15 +66,15 @@ def items_dough(t):
     return f"the Dough Seed's {r['doughPiles']} Poké piles on B2F ({r['floorPoke']} in all)"
 
 
-@check("tools", "The sky build's item table has EoS's 15 items at ids 245-259, with their names")
+@check("tools", "The sky build's item table has EoS's 15 items at ids 245-259 and its 12 treasure boxes at 260-271, with their names")
 def items_table(t):
     inc = (ROOT / "data/item/item_data_sky.inc").read_text()
     names = (ROOT / "data/item/item_names_sky.s").read_text()
     labels = re.findall(r"^\.4byte (ItemName\w+)", inc, re.M)
     strings = dict(re.findall(r"^(ItemName\w+):\n\.string \"([^\"\\]+)", names, re.M))
     got = [strings.get(l) for l in labels]
-    expect(got == EOS_ITEMS, f"item_data_sky.inc names {got}")
+    expect(got == EOS_ITEMS + EOS_BOXES, f"item_data_sky.inc names {got}")
     consts = (ROOT / "include/constants/item.h").read_text()
-    ids = [int(m) for m in re.findall(r"#define ITEM_(?:X_EYE_SEED|FOE_SEAL_ORB) (\d+)", consts)]
-    expect(ids == [245, 259], f"ITEM_X_EYE_SEED / ITEM_FOE_SEAL_ORB {ids}")
+    ids = [int(m) for m in re.findall(r"#define ITEM_(?:X_EYE_SEED|FOE_SEAL_ORB|GORGEOUS_BOX|SINISTER_BOX) (\d+)", consts)]
+    expect(ids == [245, 259, 260, 271], f"ITEM_X_EYE_SEED / FOE_SEAL_ORB / GORGEOUS_BOX / SINISTER_BOX {ids}")
     return f"{len(got)} items: {got[0]} .. {got[-1]}"

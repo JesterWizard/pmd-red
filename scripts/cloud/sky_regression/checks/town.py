@@ -36,6 +36,18 @@ def town_ch10b(t):
     return f"square {sq[2]}; west {west[2]}; shop {shop[-60:]!r}"
 
 
+@check("town17", "(17, 0), the free roam past the demo's end: Treasure Town's square and Kecleon Market keep "
+                 "their shopkeepers and the Kecleon shop opens")
+def town_after_demo(t):
+    got = yield from _town(t)
+    sq, west = got["town_square"], got["town_west"]
+    expect(sq and ELECTIVIRE in sq[2] and CHANSEY in sq[2], f"the square: {sq}")
+    expect(west and XATU in west[2], f"Kecleon Market: {west}")
+    shop = (got["town_shop"] or "").replace("\n", " ")
+    expect("Welcome" in shop, f"A at the green brother showed {shop!r}")
+    return f"square {sq[2]}; west {west[2]}; shop {shop[-60:]!r}"
+
+
 @check("town7", "(7, 2): Chimecho on guild B1F opens the Assembly (EoS MENU_TEAM_ASSEMBLY, from (6, 1); "
                 "DEC-166), and Members shows the friend list")
 def town_assembly(t):

@@ -60,3 +60,52 @@ ItemDescriptionAllHitOrb:
 ItemDescriptionFoeSealOrb:
 .string "A wondrous orb that {color CYAN}immobilizes{reset} all the{NEW_LINE}enemies in the same room. It can be used{NEW_LINE}once.\n\0"
 .align 2,0
+
+
+.global ItemDescriptionGorgeousBox
+ItemDescriptionGorgeousBox:
+.string "A box that's beautiful beyond measure.{NEW_LINE}It likely contains something but won't{NEW_LINE}give up its secrets easily. Take it to{NEW_LINE}{color GREEN}Xatu{reset} in Treasure Town for appraisal.\n\0"
+
+.global ItemDescriptionHeavyBox
+ItemDescriptionHeavyBox:
+.string "A box that's unbelievably heavy.{NEW_LINE}It likely contains something but won't{NEW_LINE}give up its secrets easily. Take it to{NEW_LINE}{color GREEN}Xatu{reset} in Treasure Town for appraisal.\n\0"
+
+.global ItemDescriptionShinyBox
+ItemDescriptionShinyBox:
+.string "A box that sparkles and shines.{NEW_LINE}It likely contains something but won't{NEW_LINE}give up its secrets easily. Take it to{NEW_LINE}{color GREEN}Xatu{reset} in Treasure Town for appraisal.\n\0"
+
+.global ItemDescriptionNiftyBox
+ItemDescriptionNiftyBox:
+.string "A box that is completely impressive.{NEW_LINE}It likely contains something but won't{NEW_LINE}give up its secrets easily. Take it to{NEW_LINE}{color GREEN}Xatu{reset} in Treasure Town for appraisal.\n\0"
+
+.global ItemDescriptionDaintyBox
+ItemDescriptionDaintyBox:
+.string "A box that is dainty and fashionable.{NEW_LINE}It likely contains something but won't{NEW_LINE}give up its secrets easily. Take it to{NEW_LINE}{color GREEN}Xatu{reset} in Treasure Town for appraisal.\n\0"
+
+.global ItemDescriptionGlitteryBox
+ItemDescriptionGlitteryBox:
+.string "A box that glitters with dazzling light.{NEW_LINE}It likely contains something but won't{NEW_LINE}give up its secrets easily. Take it to{NEW_LINE}{color GREEN}Xatu{reset} in Treasure Town for appraisal.\n\0"
+
+.global ItemDescriptionPrettyBox
+ItemDescriptionPrettyBox:
+.string "A box that is startlingly pretty.{NEW_LINE}It likely contains something but won't{NEW_LINE}give up its secrets easily. Take it to{NEW_LINE}{color GREEN}Xatu{reset} in Treasure Town for appraisal.\n\0"
+
+.global ItemDescriptionDeluxeBox
+ItemDescriptionDeluxeBox:
+.string "A box that is extravagant and opulent.{NEW_LINE}It likely contains something but won't{NEW_LINE}give up its secrets easily. Take it to{NEW_LINE}{color GREEN}Xatu{reset} in Treasure Town for appraisal.\n\0"
+
+.global ItemDescriptionLightBox
+ItemDescriptionLightBox:
+.string "A box that is surprisingly slight.{NEW_LINE}It likely contains something but won't{NEW_LINE}give up its secrets easily. Take it to{NEW_LINE}{color GREEN}Xatu{reset} in Treasure Town for appraisal.\n\0"
+
+.global ItemDescriptionCuteBox
+ItemDescriptionCuteBox:
+.string "A box that is amazingly adorable.{NEW_LINE}It likely contains something but won't{NEW_LINE}give up its secrets easily. Take it to{NEW_LINE}{color GREEN}Xatu{reset} in Treasure Town for appraisal.\n\0"
+
+.global ItemDescriptionHardBox
+ItemDescriptionHardBox:
+.string "A box that is impenetrably hard.{NEW_LINE}It likely contains something but won't{NEW_LINE}give up its secrets easily. Take it to{NEW_LINE}{color GREEN}Xatu{reset} in Treasure Town for appraisal.\n\0"
+
+.global ItemDescriptionSinisterBox
+ItemDescriptionSinisterBox:
+.string "A box that is suspiciously sinister.{NEW_LINE}It likely contains something but won't{NEW_LINE}give up its secrets easily. Take it to{NEW_LINE}{color GREEN}Xatu{reset} in Treasure Town for appraisal.\n\0"

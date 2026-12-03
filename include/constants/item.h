@@ -304,9 +304,25 @@
 #define ITEM_ALL_HIT_ORB 258
 #define ITEM_FOE_SEAL_ORB 259
 #define ITEM_FIRST_EOS ITEM_X_EYE_SEED
+/* Explorers of Sky's treasure boxes (one per EoS kind; Xatu appraises them, src/sky_appraisal.c). */
+#define ITEM_GORGEOUS_BOX 260
+#define ITEM_HEAVY_BOX 261
+#define ITEM_SHINY_BOX 262
+#define ITEM_NIFTY_BOX 263
+#define ITEM_DAINTY_BOX 264
+#define ITEM_GLITTERY_BOX 265
+#define ITEM_PRETTY_BOX 266
+#define ITEM_DELUXE_BOX 267
+#define ITEM_LIGHT_BOX 268
+#define ITEM_CUTE_BOX 269
+#define ITEM_HARD_BOX 270
+#define ITEM_SINISTER_BOX 271
+#define ITEM_FIRST_BOX ITEM_GORGEOUS_BOX
+#define ITEM_LAST_BOX ITEM_SINISTER_BOX
+#define NUM_SKY_BOXES (ITEM_LAST_BOX - ITEM_FIRST_BOX + 1)
 
 #ifdef SKY_STORY
-#define NUMBER_OF_ITEM_IDS (ITEM_FOE_SEAL_ORB + 1)
+#define NUMBER_OF_ITEM_IDS (ITEM_SINISTER_BOX + 1)
 #else
 #define NUMBER_OF_ITEM_IDS (ITEM_WONDER_GUMMI + 1)
 #endif

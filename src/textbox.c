@@ -31,6 +31,9 @@
 #include "spinda_cafe.h"
 #ifdef SKY_STORY
 #include "sky_assembly.h"
+#ifdef SKY_STORY
+#include "sky_treasure.h"
+#endif
 #include "sky_story.h"
 #endif
 #include "ground_map.h"
@@ -1377,6 +1380,22 @@ static const unkStruct_3001B64_unk418 gSkyAssemblyHandlers =
     .unk8 = DestroySkyAssembly,
     .unkC = SkyAssemblyCallback,
 };
+
+static const unkStruct_3001B64_unk418 gSkyAppraisalHandlers =
+{
+    .unk0 = 1,
+    .unk4 = NULL,
+    .unk8 = DestroySkyAppraisal,
+    .unkC = SkyAppraisalCallback,
+};
+
+static const unkStruct_3001B64_unk418 gSkyDayCareHandlers =
+{
+    .unk0 = 1,
+    .unk4 = NULL,
+    .unk8 = DestroySkyDayCare,
+    .unkC = SkyDayCareCallback,
+};
 #endif
 
 static const unkStruct_3001B64_unk418 gCustomDebugMenuHandlers =
@@ -2130,6 +2149,22 @@ static bool8 sub_809B648(void)
             ResetTextbox();
             if (CreateSkyAssembly()) {
                 sTextbox->unk418 = &gSkyAssemblyHandlers;
+                return 1;
+            }
+            sTextbox->unk430 = -1;
+            return 0;
+        case SPECIAL_TEXT_SKY_APPRAISAL:
+            ResetTextbox();
+            if (CreateSkyAppraisal()) {
+                sTextbox->unk418 = &gSkyAppraisalHandlers;
+                return 1;
+            }
+            sTextbox->unk430 = -1;
+            return 0;
+        case SPECIAL_TEXT_SKY_DAY_CARE:
+            ResetTextbox();
+            if (CreateSkyDayCare()) {
+                sTextbox->unk418 = &gSkyDayCareHandlers;
                 return 1;
             }
             sTextbox->unk430 = -1;

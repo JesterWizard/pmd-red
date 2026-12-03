@@ -24,6 +24,10 @@ and stays byte-identical (the regression suite's `vanilla_sha1`).
 
 EoS's Foe-Hold Orb is Red's Petrify Orb (EoS renamed it).
 
+Ids 260-271 are EoS's twelve treasure boxes (Gorgeous, Heavy, Shiny, Nifty,
+Dainty, Glittery, Pretty, Deluxe, Light, Cute, Hard, Sinister Box): jobs pay
+them and Xatu Appraisal opens them. See [SkyTreasure.md](SkyTreasure.md).
+
 They appear where EoS puts them: the EoS floors' item lists
 (`tools/make_sky_dungeon_floors.py`, `src/data/sky_*_floors.h`) carry them
 with EoS's weights, including EoS's guaranteed Oren Berry on Drenched Bluff
@@ -53,7 +57,8 @@ bit array (`itemsEverGot`, a bit per id below 256) leaves ids 256 and up out.
 ## Where things are
 
 - Ids and counts: `include/constants/item.h` (`ITEM_X_EYE_SEED` ..
-  `ITEM_FOE_SEAL_ORB`; `NUMBER_OF_ITEM_IDS` is 260 in the sky build).
+  `ITEM_FOE_SEAL_ORB`, then `ITEM_GORGEOUS_BOX` .. `ITEM_SINISTER_BOX`;
+  `NUMBER_OF_ITEM_IDS` is 272 in the sky build).
 - Data: `data/item/item_data_sky.inc`, `item_names_sky.s`,
   `item_descriptions_sky.s`, appended to Red's tables by `data/system_sbin.s`
   in the sky build; their thrown/eaten effect ids are in `src/effect_data.c`.

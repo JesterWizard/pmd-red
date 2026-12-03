@@ -25,6 +25,9 @@
 #include "runtime.h"
 #ifdef SKY_STORY
 #include "sky_story.h"
+#ifdef SKY_STORY
+#include "sky_treasure.h"
+#endif
 #endif
 
 /* The sky build generates jobs again for EoS's Job Bulletin Board and Outlaw
@@ -176,6 +179,11 @@ bool8 ValidateWonderMail(WonderMail *data)
         if(data->missionType == WONDER_MAIL_MISSION_TYPE_FIND_ITEM && xxx_bit_lut_lookup_8091E50(data->dungeonSeed.location.id, data->targetItem) == 0)
             return FALSE;
 
+#ifdef SKY_STORY
+        /* EoS's treasure boxes and Eggs (src/sky_treasure.c): itemReward is a box kind or an Egg index */
+        if (data->rewardType == SKY_REWARD_TYPE_BOX || data->rewardType == SKY_REWARD_TYPE_EGG)
+            return SkyTreasure_IsValidMailReward(data->rewardType, data->itemReward);
+#endif
         if(data->rewardType == BLANK_4 || data->rewardType == END_REWARDS || data->rewardType > END_REWARDS)
             return FALSE;
 
@@ -531,6 +539,13 @@ void SkyJobs_DebugDone(void)
     mail->rewardType = jobs[i].rewardType;
     mail->itemReward = jobs[i].item;
   }
+#if defined(DEBUG_SKY_TREASURE) && DEBUG_SKY_TREASURE == 2
+  /* (make DEBUG_SKY_TREASURE=2, the "jobtreasure" ROM): a Sinister Box and an Egg instead */
+  gUnknown_203B490->jobSlots[0].rewardType = SKY_REWARD_TYPE_BOX;
+  gUnknown_203B490->jobSlots[0].itemReward = ITEM_SINISTER_BOX - ITEM_FIRST_BOX;
+  gUnknown_203B490->jobSlots[1].rewardType = SKY_REWARD_TYPE_EGG;
+  gUnknown_203B490->jobSlots[1].itemReward = 0;
+#endif
 }
 #endif
 
@@ -1014,6 +1029,12 @@ void SortPelipperJobs(void)
     }
 }
 
+#ifdef SKY_STORY
+#define SKY_ROLL_TREASURE_REWARD(mail) SkyTreasure_RollJobReward(mail)
+#else
+#define SKY_ROLL_TREASURE_REWARD(mail)
+#endif
+
 void GeneratePelipperJobs(void)
 {
   s32 range;
@@ -1097,18 +1118,21 @@ void GeneratePelipperJobs(void)
                                     WONDER_MAIL_MISSION_TYPE_RESCUE_CLIENT))
         break;
       gUnknown_203B490->pelipperBoardJobs[index].rewardType = RandRange(MONEY, BLANK_4);
+      SKY_ROLL_TREASURE_REWARD(&gUnknown_203B490->pelipperBoardJobs[index]);
     }
     for (filled = 0; filled < outlawQuota && index <= range; filled++, index++) {
       if (!GenerateMailJobInfoForced(&gUnknown_203B490->pelipperBoardJobs[index],
                                     WONDER_MAIL_MISSION_TYPE_OUTLAW_HUNT))
         break;
       gUnknown_203B490->pelipperBoardJobs[index].rewardType = RandRange(MONEY, BLANK_4);
+      SKY_ROLL_TREASURE_REWARD(&gUnknown_203B490->pelipperBoardJobs[index]);
     }
   }
   else {
     for (; index <= range; index++) {
       if (!GenerateMailJobInfo(&gUnknown_203B490->pelipperBoardJobs[index])) break;
       gUnknown_203B490->pelipperBoardJobs[index].rewardType = RandRange(MONEY, BLANK_4);
+      SKY_ROLL_TREASURE_REWARD(&gUnknown_203B490->pelipperBoardJobs[index]);
     }
   }
   EndMailJobGeneration();

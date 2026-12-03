@@ -69,6 +69,15 @@ static EWRAM_DATA s32 sTitleBrightness = 0; // NDS=210FAC0
 // TODO: I think there's a 2nd s32 here for the bottom screen TitleBrightness.
 
 static EWRAM_INIT OpenedFile *sTitlePaletteFile = NULL;
+#ifdef SKY_STORY
+/* The title background on show, so the CG Gallery can put it back
+ * (MainLoops_SkyReloadTitleBg). */
+static EWRAM_DATA s8 sSkyTitleBgIndex = 0;
+static EWRAM_DATA bool8 sSkyTitleBgKeep = FALSE;
+#define SKY_KEEP_TITLE_BG(rnd) do { if (sSkyTitleBgKeep) rnd = sSkyTitleBgIndex; sSkyTitleBgIndex = rnd; } while (0)
+#else
+#define SKY_KEEP_TITLE_BG(rnd) do { } while (0)
+#endif
 static EWRAM_INIT u32 sMainLoopsUnk = MAINLOOPS_UNK_0;
 static EWRAM_INIT TeamBasicInfo sTeamBasicInfo_203B040 = {
     .unk0 = 0,
@@ -434,6 +443,7 @@ static void LoadTitleScreen(void)
         u16 *tilemap;
 
         rnd = RandInt(CUSTOM_TITLE_BG_COUNT);
+        SKY_KEEP_TITLE_BG(rnd);
         sTitlePaletteFile = OpenFileAndGetFileDataPtr(sCustomPal[rnd], &gCustomTitleBgArchive);
         bgFile = OpenFileAndGetFileDataPtr(sCustomBG[rnd], &gCustomTitleBgArchive);
 
@@ -483,6 +493,7 @@ static void LoadTitleScreen(void)
 
         SetTitleBg8bpp(FALSE);
         rnd = RandInt(3);
+        SKY_KEEP_TITLE_BG(rnd);
         sTitlePaletteFile = OpenFileAndGetFileDataPtr(sVanillaPal[rnd], &gTitleMenuFileArchive);
         bgFile = OpenFileAndGetFileDataPtr(sVanillaBG[rnd], &gTitleMenuFileArchive);
         DecompressATFile(&stru->tilemap, 0, bgFile);
@@ -502,6 +513,29 @@ static void LoadTitleScreen(void)
         MemoryFree(stru);
     }
 }
+
+#ifdef SKY_STORY
+/* The CG Gallery (src/sky_cg_gallery.c) shows its CGs where the title
+ * background is: this puts the same background back, its palette black (the
+ * caller fades it in with MainLoops_SkyTitlePalette). */
+void MainLoops_SkyReloadTitleBg(void)
+{
+    s32 i;
+
+    if (sTitlePaletteFile != NULL)
+        CloseFile(sTitlePaletteFile);
+    sSkyTitleBgKeep = TRUE;
+    LoadTitleScreen();
+    sSkyTitleBgKeep = FALSE;
+    for (i = 0; i < 240; i++)
+        SetBGPaletteBufferColorRGB(i, &((RGB_Struct*)sTitlePaletteFile->data)[i], 0, NULL);
+}
+
+const RGB_Struct *MainLoops_SkyTitlePalette(void)
+{
+    return (const RGB_Struct *)sTitlePaletteFile->data;
+}
+#endif
 
 #include "data/main_loops.h"
 

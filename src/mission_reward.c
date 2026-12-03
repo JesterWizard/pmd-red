@@ -12,6 +12,9 @@
 #include "runtime.h"
 #include "string_format.h"
 #include "text_1.h"
+#ifdef SKY_STORY
+#include "sky_treasure.h"
+#endif
 
 enum MR_State
 {
@@ -28,6 +31,9 @@ enum MR_State
     MR_STATE_RANK_BAG_UPGRADE,
     MR_STATE_RANK_STORAGE_UPGRADE,
     MR_STATE_REWARD_EXIT,
+#ifdef SKY_STORY
+    MR_STATE_SKY_EGG_REWARD,
+#endif
 };
 
 // Size: 0x84
@@ -136,6 +142,26 @@ ALIGNED(4) static const u8 sSkyClientItemMsg[] = _(
 ALIGNED(4) static const u8 sSkyMagnezoneItemMsg[] = _(
         " ZZZT! Take this item as your\n"
         "reward! ZZZT!");
+
+/* text_e.str 657 and 625: an Egg, which goes to Chansey Day Care (src/sky_treasure.c) */
+ALIGNED(4) static const u8 sSkyClientEggMsg[] = _(
+        " As your reward,\n"
+        "please take this Egg!");
+
+ALIGNED(4) static const u8 sSkyEggReceivedMsg[] = _(
+        "{CENTER_ALIGN}{COLOR YELLOW_N}{POKEMON_0}{RESET}'s team\n"
+        "{CENTER_ALIGN}received an Egg!{EXTRA_MSG}"
+        "{CENTER_ALIGN}The Egg will be cared for\n"
+        "{CENTER_ALIGN}by {COLOR YELLOW_N}Chansey{RESET} Day Care.\n"
+        "{CENTER_ALIGN}Check on it every so often.");
+
+/* (Chansey already looks after an Egg: a box takes its place) */
+ALIGNED(4) static const u8 sSkyEggFullMsg[] = _(
+        "{CENTER_ALIGN}{COLOR YELLOW_N}Chansey{RESET} Day Care is already\n"
+        "{CENTER_ALIGN}caring for an Egg, so the reward\n"
+        "{CENTER_ALIGN}became a treasure box instead.");
+
+#define MR_REWARD_ITEM(i) SkyTreasure_RewardItem(sMRWork->rewards, (i))
 
 ALIGNED(4) static const u8 sSkyRankPtsMsg[] = _(
         "{CENTER_ALIGN}Team {COLOR CYAN_G}$t{RESET} earned\n"
@@ -335,7 +361,22 @@ static void MR_InitStateDialogue(void)
             break;
         }
         case MR_STATE_PREP_ITEM_REWARD: {
+#ifdef SKY_STORY
+            ItemId itemID = MR_REWARD_ITEM(0);
+
+            if (sMRWork->rewards->rewardType == SKY_MISSION_REWARD_EGG) {
+                if (sMRWork->displayClientDialogueSprite) {
+                    CreateDialogueBoxAndPortrait(sSkyClientEggMsg, 0, &sMRWork->monPortrait, 0x10d);
+                    sMRWork->nextState = MR_STATE_SKY_EGG_REWARD;
+                }
+                else {
+                    MR_SetState(MR_STATE_SKY_EGG_REWARD);
+                }
+                break;
+            }
+#else
             u8 itemID = sMRWork->rewards->itemRewards[0];
+#endif
 
             if (itemID != ITEM_NOTHING) {
                 if (sMRWork->rewards->moneyReward == 0) {
@@ -377,6 +418,17 @@ static void MR_InitStateDialogue(void)
             break;
         }
         case MR_STATE_GIVE_ITEM_REWARD: {
+#ifdef SKY_STORY
+            if (MR_REWARD_ITEM(sMRWork->itemRewardIndex) == ITEM_NOTHING) {
+                MR_SetState(MR_STATE_NEXT_ITEM);
+            }
+            else if (sMRWork->itemRewardIndex == 0 && sMRWork->rewards->moneyReward == 0) {
+                sub_801B60C(0, MR_REWARD_ITEM(0), sMRWork->rewards->quantity);
+            }
+            else {
+                sub_801B60C(1, MR_REWARD_ITEM(sMRWork->itemRewardIndex), sMRWork->rewards->quantity);
+            }
+#else
             if (sMRWork->rewards->itemRewards[sMRWork->itemRewardIndex] == ITEM_NOTHING) {
                 MR_SetState(MR_STATE_NEXT_ITEM);
             }
@@ -386,8 +438,26 @@ static void MR_InitStateDialogue(void)
             else {
                 sub_801B60C(1, sMRWork->rewards->itemRewards[sMRWork->itemRewardIndex], sMRWork->rewards->quantity);
             }
+#endif
             break;
         }
+#ifdef SKY_STORY
+        case MR_STATE_SKY_EGG_REWARD: {
+            PlaySound(0x137);
+            if (SkyTreasure_ReceiveEgg(sMRWork->rewards->itemRewards[0])) {
+                CreateDialogueBoxAndPortrait(sSkyEggReceivedMsg, 0, 0, 0x101);
+                sMRWork->nextState = MR_STATE_TEAM_PNTS_REWARD;
+            }
+            else {
+                /* the box of the Egg's kind number, given by the usual item step */
+                sMRWork->rewards->rewardType = SKY_MISSION_REWARD_BOX;
+                sMRWork->rewards->itemRewards[0] %= NUM_SKY_BOXES;
+                CreateDialogueBoxAndPortrait(sSkyEggFullMsg, 0, 0, 0x101);
+                sMRWork->nextState = MR_STATE_GIVE_ITEM_REWARD;
+            }
+            break;
+        }
+#endif
         case MR_STATE_NEXT_ITEM: {
             sMRWork->itemRewardIndex++;
 

@@ -85,12 +85,15 @@ static const struct ScriptCommand s_script_SKY_CH2_START[] = {
     JUMP_SCRIPT(EVENT_DIVIDE),
 };
 
-/* The demo end, after chapter 3's last scene (m03a1314; EoS sets its
- * $SCENARIO_MAIN_BIT_FLAG[10] and goes on with chapter 4): save,
- * "the demo ends here", back to the title. Also run on Continue from a save
- * made here (src/ground_main.c). */
+/* The demo end, after chapter 12's last scene (m15b1201, (17, 0)): save,
+ * "the demo ends here", then the free roam goes on from the crossroads
+ * (SKY_DEMO_FLAG_ROAM; no story event past the demo's end runs). Continue
+ * from a finished save runs it again (src/ground_main.c): from a save made at
+ * its save prompt, the message again; from one made later (SKY_DEMO_FLAG_ROAM),
+ * straight to the free roam. */
 static const struct ScriptCommand s_script_SKY_DEMO_END[] = {
     DEBUGINFO_O(1889),
+    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_ROAM, /* to label */ 0),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 1), /* the demo done: Continue comes back here */
     SET_PLACE_MODE(1),
     BGM_STOP,
@@ -100,9 +103,17 @@ static const struct ScriptCommand s_script_SKY_DEMO_END[] = {
     SKY_SAVE_PROMPT(1),
     WAIT(20),
     MSG_INSTANT(_("{CENTER_ALIGN}The demo ends here.\n{CENTER_ALIGN}Look forward to updates!")),
+    MSG_INSTANT(_("{CENTER_ALIGN}You may continue to play the game\n"
+                  "{CENTER_ALIGN}normally, but no new events will occur\n"
+                  "{CENTER_ALIGN}until an update is released.")),
     TEXTBOX_CLEAR,
     WAIT(30),
-    SKY_DEMO_TO_TITLE,
+    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_ROAM, 1),
+  LABEL(0),   /* past the demo's end: the free roam from the crossroads (EoS's chapter 13 would start with the next morning) */
+    UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_CROSSROADS),
+    UPDATE_VARINT(CALC_SET, GROUND_GETOUT, MAP_SKY_CROSSROADS),
+    UPDATE_VARINT(CALC_SET, GROUND_ENTER_LINK, 1),
+    EXECUTE_MAP_VAR(GROUND_ENTER),
     HALT,
 };
 

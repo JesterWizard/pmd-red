@@ -1116,6 +1116,61 @@ def town_shops(run):
     yield from d.idle(60)
 
 
+def treasure(run):
+    """EoS's treasure box and Egg (make DEBUG_SKY_TREASURE=1 DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT
+    DEBUG_BOOT_SCENARIO=12,5: a Gorgeous Box, 1000 Poké and an Egg due to hatch,
+    src/sky_treasure.c). The route of town_shops: at Chansey, Check Egg (A) on through the
+    hatching to "Accept ... into the team?" Yes; at Xatu, Appraise, the bag's box, Yes, on
+    through the reveal. Posts "treasure_daycare" and "treasure_appraisal" (the boxes seen)."""
+    d = D(run)
+    game = run.game
+
+    def talk(name, stop, presses=40):
+        yield from d.hold("UP", 3)
+        yield from d.press("A", 4, 30)
+        yield from d.mash_until(lambda f: bool(f.text) or d.n > 60000)
+        seen = [d.f.text]
+        for _ in range(presses):                  # A on through every box and menu (each menu's first choice)
+            if stop in seen[-1]:
+                break
+            yield from d.press("A", 4, 40)
+            for _ in range(20):
+                if d.f.text and d.f.text != seen[-1]:
+                    seen.append(d.f.text)
+                    break
+                yield from d.idle(4)
+        d.post(name, seen)
+        for _ in range(40):                       # out of the boxes and menus
+            if game.ground_free(d.f) and not d.f.text:
+                break
+            yield from d.press("B", 4, 30)
+        yield from ch3_story(d, lambda f: game.ground_free(f) and not f.text, limit=3000)
+
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_walk(d, "LEFT", 600, lambda f: game.map_name(f) == "MAP_SKY_TREASURE_TOWN_SQUARE" and not game.ground_free(f))
+    yield from ch3_story(d, lambda f: game.map_name(f) == "MAP_SKY_TREASURE_TOWN_SQUARE" and game.ground_free(f),
+                         free_frames=None, limit=4000)
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_goto(d, 42, None)
+    yield from ch3_goto(d, None, 46.5)
+    yield from ch3_goto(d, 34, None)                   # Chansey's door
+    yield from talk("treasure_daycare", "anything else")
+    yield from ch3_goto(d, None, 46.5)
+    yield from ch3_goto(d, 42, None)
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_walk(d, "LEFT", 900, lambda f: game.map_name(f) == "MAP_SKY_TREASURE_TOWN_WEST")
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_goto(d, 42, None)
+    yield from ch3_goto(d, None, 46.5)
+    yield from ch3_goto(d, 30, None)                   # below Xatu's ledge
+    yield from talk("treasure_appraisal", "What more")
+    yield from d.idle(60)
+
+
 def town(run):
     """Treasure Town's free roam at any scenario (DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT
     DEBUG_BOOT_SCENARIO=a,b): from the crossroads west into the square, west again
@@ -1566,8 +1621,9 @@ def ch12lake(run):
     DEBUG_BOOT_SCENARIO=16,3): EVENT_M15_09 (m15b0901 .. m15b0909: to Crystal
     Lake, Azelf, Grovyle) into Crystal Lake; the fight (as `_walk_run`); EVENT_M15_10_12
     (m15b1001, the world map) to its save; reset and Continue: the crew room
-    (m15b1101), B2F (m15b1201: (17, 0)), the demo's end. Posts "ch12_lake",
-    "ch12_lake_left", "ch12_saved", "ch12_continued", "ch12_demo_end"."""
+    (m15b1101), B2F (m15b1201: (17, 0)), the demo's end and its note, then the free roam at
+    the crossroads. Posts "ch12_lake", "ch12_lake_left", "ch12_saved", "ch12_continued",
+    "ch12_demo_end", "ch12_demo_note", "ch12_after_demo"."""
     d = D(run)
     game = run.game
     yield from d.mash_until(lambda f: game.in_dungeon(f) and game.dungeon_location(f)[1] >= 1
@@ -1581,6 +1637,10 @@ def ch12lake(run):
     yield from d.reset_and_continue("ch12_continued", lambda f: game.map_name(f) == "MAP_SKY_GUILD_CREW_ROOM_CH12")
     yield from d.mash_until(lambda f: "demo ends here" in (f.text or ""))
     d.post("ch12_demo_end", game.scenario(d.f))
+    yield from d.mash_until(lambda f: "no new events" in (f.text or ""))
+    d.post("ch12_demo_note", d.f.text)
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
+    d.post("ch12_after_demo", (game.scenario(d.f), game.map_name(d.f)))
     yield from d.idle(60)
 
 
@@ -2094,6 +2154,56 @@ def jukebox(run):
             yield from d.press("DOWN", 4, 8)
         yield from d.press("RIGHT", 4, 10)
     d.post("jukebox_done", out)
+    yield from d.idle(1)
+
+
+def cg_gallery(run):
+    """Top menu > Other > CG Gallery (src/sky_cg_gallery.c): the list, A (the
+    first CG), RIGHT (the second), B (the list), B (out to the top menu).
+    Posts gallery_menu (the Other window, before), gallery_open, gallery_view0,
+    gallery_view1, gallery_list, gallery_closed; run.data has the frames
+    (fb arrays) and sGallery->shown at each view."""
+    d = D(run)
+    nav = dict(BOOT)
+    nav.update({2100: "START", 2550: "DOWN", 2600: "A"})
+
+    def keys(n):
+        for s in range(HOLD):
+            if n - s in nav:
+                return keymask(nav[n - s])
+        return 0
+    gal = run.syms["sGallery"]
+    while d.n < 2690:
+        yield from d.step(keys(d.n + 1))
+    d.post("gallery_menu", d.f.fb.copy())
+    # the Other window (no save): Adventure Log, Sky Jukebox, CG Gallery, Exit
+    yield from d.press("DOWN", 4, 30)
+    yield from d.press("DOWN", 4, 30)
+    yield from d.press("A", 4, 1)
+    for _ in range(200):
+        yield from d.step(0)
+        if 0x02000000 <= d.f.u32(gal) < 0x02040000:
+            break
+    else:
+        d.post("gallery_missing")
+        yield from d.idle(1)
+        return
+    yield from d.idle(30)
+    d.post("gallery_open", d.f.fb.copy())
+    shown = lambda: d.f.s8(d.f.u32(gal) + 2)   # sGallery->shown (struct SkyCgGallery's third byte)
+    yield from d.press("A", 4, 40)
+    d.post("gallery_view0", (shown(), d.f.fb.copy()))
+    yield from d.press("RIGHT", 4, 40)
+    d.post("gallery_view1", (shown(), d.f.fb.copy()))
+    yield from d.press("B", 4, 30)
+    d.post("gallery_list", d.f.fb.copy())
+    yield from d.press("B", 4, 1)
+    for _ in range(120):
+        yield from d.step(0)
+        if d.f.u32(gal) == 0:
+            break
+    yield from d.idle(40)
+    d.post("gallery_closed", (d.f.u32(gal), d.f.fb.copy()))
     yield from d.idle(1)
 
 

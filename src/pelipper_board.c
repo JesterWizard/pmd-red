@@ -21,6 +21,9 @@
 #include "wonder_mail_802C4C8.h"
 #include "wonder_mail_802C860.h"
 #include "constants/wonder_mail.h"
+#ifdef SKY_STORY
+#include "sky_treasure.h"
+#endif
 
 EWRAM_INIT struct unkStruct_203B308 *gPelipperBoard = {NULL};
 static EWRAM_INIT u8 sPelipperBoardMode = {PELIPPER_BOARD_MODE_ALL};
@@ -111,6 +114,7 @@ static EWRAM_INIT bool8 sSkyBoardsStale = TRUE;
 void SkyBoards_NewDay(void)
 {
     sSkyBoardsStale = TRUE;
+    SkyTreasure_NewDay();   /* Chansey's Egg: a day closer to hatching */
 }
 #endif
 

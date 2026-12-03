@@ -15,6 +15,7 @@
 #include "text_3.h"
 #include "sky_story.h"
 #include "sky_jukebox.h"
+#include "sky_cg_gallery.h"
 
 static EWRAM_INIT MainMenu2Work *sUnknown_203B34C = {NULL};
 static EWRAM_INIT u32 sUnknown_203B350 = {-1};
@@ -38,14 +39,14 @@ static EWRAM_DATA WindowTemplate sMainMenuWindowExtra = {0};
  * or Continue / Other (EoS's Revive Team, Awaiting Rescue, Friend Rescue and
  * Wonder Mail S have no counterpart: Red's rescue and Wonder Mail are not in
  * the sky build); "Other" opens a second window (Adventure Log, Achievements,
- * Trade Items, Delete Save Data, Sky Jukebox, Exit). Descriptions are EoS's,
+ * Trade Items, Delete Save Data, Sky Jukebox, CG Gallery, Exit). Descriptions are EoS's,
  * with the DS-only parts (wireless, Nintendo WFC) changed to the GBA's.
  */
 #define MENU_SKY_OTHER 60
 #define MENU_SKY_EXIT  61
 #define SKY_MENU_STATE_OTHER 14
 
-static EWRAM_DATA MenuItem sSkyOtherItems[8] = {0};
+static EWRAM_DATA MenuItem sSkyOtherItems[10] = {0};
 static EWRAM_DATA WindowTemplate sSkyOtherWindow = {0};
 
 static const MenuItem sSkyDescNewGame[] = {
@@ -64,6 +65,8 @@ static const MenuItem sSkyDescDeleteSave[] = {
     {_("This will delete your saved game data."), 0xFFDE}, {_("{COLOR RED}Caution{RESET}: This will delete it permanently!"), 0xFFDE}, {NULL, 0xFFDD} };
 static const MenuItem sSkyDescJukebox[] = {
     {_("Listen to music from \"Explorers of Sky.\""), 0xFFDE}, {_("  "), 0xFFDE}, {NULL, 0xFFDD} };
+static const MenuItem sSkyDescCgGallery[] = {
+    {_("Look at the pictures from the story."), 0xFFDE}, {_("  "), 0xFFDE}, {NULL, 0xFFDD} };
 static const MenuItem sSkyDescExit[] = {
     {_("Return to the Top Menu."), 0xFFDE}, {_("  "), 0xFFDE}, {NULL, 0xFFDD} };
 
@@ -131,6 +134,8 @@ static void SkyOpenOtherMenu(void)
     }
     sSkyOtherItems[n].text = _("Sky Jukebox");
     sSkyOtherItems[n++].menuAction = MENU_SKY_JUKEBOX;
+    sSkyOtherItems[n].text = _("CG Gallery");
+    sSkyOtherItems[n++].menuAction = MENU_SKY_CG_GALLERY;
     sSkyOtherItems[n].text = _("Exit");
     sSkyOtherItems[n++].menuAction = MENU_SKY_EXIT;
     sSkyOtherItems[n].text = NULL;
@@ -172,6 +177,7 @@ static bool8 SkySetMenuText(s32 menuIndex)
         case MENU_TRADE_ITEMS: desc = sSkyDescTradeItems; break;
         case MENU_DELETE_SAVE_PROMPT: desc = sSkyDescDeleteSave; break;
         case MENU_SKY_JUKEBOX: desc = sSkyDescJukebox; break;
+        case MENU_SKY_CG_GALLERY: desc = sSkyDescCgGallery; break;
         case MENU_SKY_EXIT: desc = sSkyDescExit; break;
     }
     if (desc != NULL)

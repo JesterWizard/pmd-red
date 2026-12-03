@@ -308,6 +308,8 @@ enum SpecialTextKind
     SPECIAL_TEXT_SPINDA_JUICE_SERVE, // after Spinda's dance (see café station script)
     SPECIAL_TEXT_JOB_BOARD, // EoS's Job Bulletin Board: the usual jobs, straight to the list
     SPECIAL_TEXT_TEAM_ASSEMBLY, // EoS's Chimecho Assembly (sky build: src/sky_assembly.c)
+    SPECIAL_TEXT_SKY_APPRAISAL, // EoS's Xatu Appraisal (sky build: src/sky_appraisal.c)
+    SPECIAL_TEXT_SKY_DAY_CARE, // EoS's Chansey Day Care (sky build: src/sky_day_care.c)
 };
 
 #endif // GUARD_CONSTANTS_SCRIPT_CMD_H

@@ -175,6 +175,9 @@ endif
 ifneq ($(DEBUG_EOS_ITEMS),)
 CPPFLAGS += -DDEBUG_EOS_ITEMS=$(DEBUG_EOS_ITEMS)
 endif
+ifneq ($(DEBUG_SKY_TREASURE),)
+CPPFLAGS += -DDEBUG_SKY_TREASURE=$(DEBUG_SKY_TREASURE)
+endif
 ifneq ($(DEBUG_BOOT_SCENARIO),)
 CPPFLAGS += -DDEBUG_BOOT_SCENARIO=$(DEBUG_BOOT_SCENARIO)
 endif
@@ -223,9 +226,10 @@ C_SRCS_IN := $(wildcard $(C_SUBDIR)/*.c $(C_SUBDIR)/*/*.c $(C_SUBDIR)/*/*/*.c)
 C_SOURCES := $(foreach src,$(C_SRCS_IN),$(if $(findstring .inc.c,$(src)),,$(src)))
 # Sky-only C files added after the vanilla ROM was pinned: even an empty object
 # moves the vanilla link, so the other builds leave them out.
-SKY_ONLY_C_SOURCES := $(C_SUBDIR)/sky_storm.c $(C_SUBDIR)/sky_flood.c $(C_SUBDIR)/sky_world_map.c $(C_SUBDIR)/sky_confetti.c $(C_SUBDIR)/sky_gas.c $(C_SUBDIR)/sky_debug_scene.c $(C_SUBDIR)/sky_scream.c $(C_SUBDIR)/sky_actor_effect.c $(C_SUBDIR)/sky_dungeon_talk.c $(C_SUBDIR)/sky_opening.c $(C_SUBDIR)/sky_boss_wipe.c \
+SKY_ONLY_C_SOURCES := $(C_SUBDIR)/sky_cg_gallery.c $(C_SUBDIR)/sky_storm.c $(C_SUBDIR)/sky_flood.c $(C_SUBDIR)/sky_world_map.c $(C_SUBDIR)/sky_confetti.c $(C_SUBDIR)/sky_gas.c $(C_SUBDIR)/sky_debug_scene.c $(C_SUBDIR)/sky_scream.c $(C_SUBDIR)/sky_actor_effect.c $(C_SUBDIR)/sky_dungeon_talk.c $(C_SUBDIR)/sky_opening.c $(C_SUBDIR)/sky_boss_wipe.c \
 	$(C_SUBDIR)/dungeon_cutscene_mt_bristle.c $(C_SUBDIR)/sky_sentry_duty.c $(C_SUBDIR)/dungeon_cutscene_steam_cave.c $(C_SUBDIR)/dungeon_cutscene_amp_clearing.c $(C_SUBDIR)/dungeon_cutscene_underground_lake.c $(C_SUBDIR)/dungeon_cutscene_crystal_lake.c \
-	$(C_SUBDIR)/sky_eos_items.c $(C_SUBDIR)/sky_assembly.c
+	$(C_SUBDIR)/sky_eos_items.c $(C_SUBDIR)/sky_assembly.c \
+	$(C_SUBDIR)/sky_treasure.c $(C_SUBDIR)/sky_appraisal.c $(C_SUBDIR)/sky_day_care.c
 ifneq ($(GROUND_STORY_DIR),sky)
   C_SOURCES := $(filter-out $(SKY_ONLY_C_SOURCES),$(C_SOURCES))
 endif
@@ -314,7 +318,7 @@ GROUND_STORY_STAMP := $(BUILD_DIR)/.ground_story_$(GROUND_STORY_DIR)
 # Songs and asm (song table, sky-only seq_*/sky_bgm_* songs) test SKY_STORY too.
 SKY_STORY_OBJECTS := $(C_OBJECTS) $(SONG_OBJS) $(ASM_OBJECTS)
 $(if $(wildcard $(GROUND_STORY_STAMP)),,$(shell mkdir -p $(BUILD_DIR) && rm -f $(BUILD_DIR)/.ground_story_* && touch $(GROUND_STORY_STAMP)))
-DEBUG_BOOT_STAMP := $(BUILD_DIR)/.debug_boot_$(if $(DEBUG_BOOT_MAP),$(DEBUG_BOOT_MAP),none)_$(if $(DEBUG_BOOT_EVENT),$(DEBUG_BOOT_EVENT),none)_$(if $(DEBUG_BOOT_FLOOR),$(DEBUG_BOOT_FLOOR),none)_$(DEBUG_BOOT_STARTER)_$(DEBUG_BOOT_PARTNER)$(if $(DEBUG_BOOT_SEED),_seed$(DEBUG_BOOT_SEED))$(if $(DEBUG_BOOT_LEVEL),_lv$(DEBUG_BOOT_LEVEL))$(if $(DEBUG_BOOT_SCENARIO),_scn$(subst $(comma),_,$(DEBUG_BOOT_SCENARIO)))$(if $(DEBUG_EOS_ITEMS),_eositems)
+DEBUG_BOOT_STAMP := $(BUILD_DIR)/.debug_boot_$(if $(DEBUG_BOOT_MAP),$(DEBUG_BOOT_MAP),none)_$(if $(DEBUG_BOOT_EVENT),$(DEBUG_BOOT_EVENT),none)_$(if $(DEBUG_BOOT_FLOOR),$(DEBUG_BOOT_FLOOR),none)_$(DEBUG_BOOT_STARTER)_$(DEBUG_BOOT_PARTNER)$(if $(DEBUG_BOOT_SEED),_seed$(DEBUG_BOOT_SEED))$(if $(DEBUG_BOOT_LEVEL),_lv$(DEBUG_BOOT_LEVEL))$(if $(DEBUG_BOOT_SCENARIO),_scn$(subst $(comma),_,$(DEBUG_BOOT_SCENARIO)))$(if $(DEBUG_EOS_ITEMS),_eositems)$(if $(DEBUG_SKY_TREASURE),_treasure$(DEBUG_SKY_TREASURE))
 # GNU make skips a missing prerequisite that has a recipe when the target already
 # exists (the .SECONDARY: above), so the rule below would never run after a flip.
 # Create a missing stamp at parse time instead; the new mtime forces main_loops.o.
@@ -408,7 +412,7 @@ $(GROUND_STORY_STAMP):
 	@echo "Ground story pack: $(GROUND_STORY_DIR) (custom_story=$(CUSTOM_STORY_FLAG))"
 
 # Rebuild main_loops when the DEBUG_BOOT_MAP test hook flips
-$(C_BUILDDIR)/main_loops.o $(C_BUILDDIR)/ground_main.o $(C_BUILDDIR)/ground_script.o $(C_BUILDDIR)/run_dungeon.o $(C_BUILDDIR)/ground_event_data.o $(C_BUILDDIR)/sky_eos_items.o: $(DEBUG_BOOT_STAMP)
+$(C_BUILDDIR)/main_loops.o $(C_BUILDDIR)/ground_main.o $(C_BUILDDIR)/ground_script.o $(C_BUILDDIR)/run_dungeon.o $(C_BUILDDIR)/ground_event_data.o $(C_BUILDDIR)/sky_eos_items.o $(C_BUILDDIR)/sky_treasure.o $(C_BUILDDIR)/code_80958E8.o: $(DEBUG_BOOT_STAMP)
 $(DEBUG_BOOT_STAMP):
 	@mkdir -p $(BUILD_DIR)
 	@rm -f $(BUILD_DIR)/.debug_boot_*
@@ -611,7 +615,7 @@ $(SKY_GEN_DIR)/%.h: events/sky/scenes/%.scene $(EVENT_EDITOR_PY) events/sky/cuta
 $(SKY_GEN_DIR)/sky_cg_config.h: events/sky/cutaways.cfg $(EVENT_EDITOR_PY) $(wildcard graphics/custom/sky_cutaways/*.png)
 	@mkdir -p $(dir $@)
 	python3 tools/event_editor/cutaways.py header $@
-$(C_BUILDDIR)/sky_cutaways.o $(C_BUILDDIR)/sky_cutaways_data.o: $(SKY_GEN_DIR)/sky_cg_config.h
+$(C_BUILDDIR)/sky_cutaways.o $(C_BUILDDIR)/sky_cutaways_data.o $(C_BUILDDIR)/sky_cg_gallery.o: $(SKY_GEN_DIR)/sky_cg_config.h
 # The debug menu's Scenes (src/sky_debug_scene.c): a script for each EoS scene,
 # from the story's event lists and the scene files.
 SKY_DEBUG_SCENE_INPUTS := tools/make_sky_debug_scenes.py src/data/ground/ground_event_data.h \

@@ -7,7 +7,10 @@ the guild splits up; the team crosses Crystal Cave, solves the riddle of its
 three crystals, crosses Crystal Crossing and reaches Crystal Lake, where
 Grovyle has beaten Azelf. Grovyle fights the team, takes the Time Gear, and
 the guild carries the team home. The demo ends at (17, 0), after m15b1201
-(EoS's chapter 13 card next).
+(EoS's chapter 13 card next): the save prompt, "The demo ends here.", the
+note "You may continue to play the game normally, but no new events will
+occur until an update is released.", then free roam at the crossroads
+(`SKY_DEMO_FLAG_ROAM`; Continue afterwards goes straight to the free roam).
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
 --chapter 12` (every M15 script ported or in the free roam, 333/333 lines;
@@ -158,7 +161,8 @@ at (15, 4); `ch12cave` takes the crossroads' Crystal Cave, `ch12cave16` the
 same at (16, 0) (the day after the address); `ch12crystals` plays
 the hint and solves the crystals (4, 2 and 5 touches) into Crystal Crossing;
 `ch12lake` plays EVENT_M15_09, the Grovyle fight, the save and, Continued, the
-guild to the demo's end at (17, 0).
+guild to the demo's end at (17, 0), its note and the free roam after it
+(`ch12_after_demo`); `town17` plays the town in that free roam.
 
 Checked against EoS with `scripts/cloud/compare/side_by_side.py`
 (EVENT_M15_09, m15b0901 .. m15b1001): the same scripts in the same order, the

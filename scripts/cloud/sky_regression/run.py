@@ -86,6 +86,9 @@ ROMS = {
     "jobreward": dict(vars=["DEBUG_BOOT_EVENT=SKY_JOB_REWARD_DEBUG_EVENT"], driver=drivers.story, frames=5000,
                       what="back from a job run with two jobs done (an outlaw, a rescue): the rewards at the guild's B1F, "
                            "then the day's end"),
+    "jobtreasure": dict(vars=["DEBUG_BOOT_EVENT=SKY_JOB_REWARD_DEBUG_EVENT", "DEBUG_SKY_TREASURE=2"],
+                        driver=drivers.story, frames=5000,
+                        what="the jobreward run with a Sinister Box and an Egg as the two jobs' rewards"),
     "dojo": dict(vars=["DEBUG_BOOT_EVENT=SKY_DOJO_DEBUG_EVENT"], driver=drivers.dojo, frames=16000,
                  what="Marowak Dojo's first visit at (6, 2): m00p0501, the hall's free roam, the Normal Maze's B1F "
                       "(EoS's floor) and a faint: m00p0901"),
@@ -145,12 +148,18 @@ ROMS = {
     "town13": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT", "DEBUG_BOOT_SCENARIO=13,1"],
                    driver=drivers.town, frames=20000,
                    what="Treasure Town at (13, 1) (chapter 10b): Electivire, Chansey, Xatu, the Kecleon shop"),
+    "town17": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT", "DEBUG_BOOT_SCENARIO=17,0"],
+                   driver=drivers.town, frames=20000,
+                   what="Treasure Town at (17, 0), past the demo's end: the free roam's square, Kecleon Market, the shop"),
     "beachcave": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT", "DEBUG_BOOT_SCENARIO=7,2"],
                       driver=drivers.beachcave, frames=15000,
                       what="the beach at (7, 2): its cave mouth asks, Yes goes into Beach Cave"),
     "bluffbush": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT", "DEBUG_BOOT_SCENARIO=7,2"],
                       driver=drivers.bluffbush, frames=12000,
                       what="Sharpedo Bluff at (7, 2): the greenery over the cave's mouth stops the team, A does nothing"),
+    "treasure": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT", "DEBUG_BOOT_SCENARIO=12,5", "DEBUG_SKY_TREASURE=1"],
+                     driver=drivers.treasure, frames=30000,
+                     what="(12, 5) with a Gorgeous Box and an Egg due to hatch: Chansey hatches it, Xatu opens the box"),
     "shops": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT", "DEBUG_BOOT_SCENARIO=12,5"],
                   driver=drivers.town_shops, frames=20000,
                   what="(12, 5): Treasure Town's Electivire Link Shop, Chansey Day Care and Xatu Appraisal"),
@@ -254,6 +263,8 @@ ROMS = {
     # more runs of the plain ROM (`rom`: they play that test ROM's build)
     "opening": dict(vars=[], rom="sky", driver=drivers.opening, frames=8400,
                     what="the plain ROM: EoS's whole opening, the title, START"),
+    "gallery": dict(vars=[], rom="sky", driver=drivers.cg_gallery, frames=4000,
+                    what="the plain ROM: top menu > Other > CG Gallery, two CGs, back out"),
     "skip": dict(vars=[], rom="sky", driver=drivers.opening_skip, frames=5000,
                  what="the plain ROM: START in the middle of the opening"),
 }

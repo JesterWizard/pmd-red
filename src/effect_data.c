@@ -5504,6 +5504,19 @@ static const unkStruct_80CE37C gUnknown_80CE37C[NUMBER_OF_ITEM_IDS] = {
     [ITEM_FOE_FEAR_ORB   ] = { .unk0 = 412, .unk2 =   8 },
     [ITEM_ALL_HIT_ORB    ] = { .unk0 = 412, .unk2 =   8 },
     [ITEM_FOE_SEAL_ORB   ] = { .unk0 = 412, .unk2 =   8 },
+    /* EoS's treasure boxes: as the Link Box */
+    [ITEM_GORGEOUS_BOX] = { .unk0 =  21, .unk2 =   8 },
+    [ITEM_HEAVY_BOX] = { .unk0 =  21, .unk2 =   8 },
+    [ITEM_SHINY_BOX] = { .unk0 =  21, .unk2 =   8 },
+    [ITEM_NIFTY_BOX] = { .unk0 =  21, .unk2 =   8 },
+    [ITEM_DAINTY_BOX] = { .unk0 =  21, .unk2 =   8 },
+    [ITEM_GLITTERY_BOX] = { .unk0 =  21, .unk2 =   8 },
+    [ITEM_PRETTY_BOX] = { .unk0 =  21, .unk2 =   8 },
+    [ITEM_DELUXE_BOX] = { .unk0 =  21, .unk2 =   8 },
+    [ITEM_LIGHT_BOX] = { .unk0 =  21, .unk2 =   8 },
+    [ITEM_CUTE_BOX] = { .unk0 =  21, .unk2 =   8 },
+    [ITEM_HARD_BOX] = { .unk0 =  21, .unk2 =   8 },
+    [ITEM_SINISTER_BOX] = { .unk0 =  21, .unk2 =   8 },
 #endif
 };
 

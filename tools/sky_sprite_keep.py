@@ -18,6 +18,7 @@ spawn lists and actors bring their sprites back:
     src/ground_lives.c sStarterMons,
       src/data/personality_test2.h                the hero and partner choices
     src/sky_dungeon_talk.c                         dungeon talk
+    src/sky_treasure.c                             the Day Care Egg's Pokémon
     src/data/ground/sky/sky_ch*_events.h,
       events/sky/scenes/*.scene                    story events and scenes
     KEEP_ALWAYS below                              Decoy (items, and the placeholder), Statue, Kecleon
@@ -39,6 +40,7 @@ def sources():
     """(path, text to scan) for every keep source."""
     out = [(p, None) for p in sorted((ROOT / "src/data").glob("sky_*floors.h"))]
     out += [(ROOT / "src/sky_story.c", None), (ROOT / "src/sky_dungeon_talk.c", None),
+            (ROOT / "src/sky_treasure.c", None),
             (ROOT / "src/data/personality_test2.h", None)]
     out += [(p, None) for p in sorted((ROOT / "src/data/ground/sky").glob("sky_ch*_events.h"))]
     out += [(p, None) for p in sorted((ROOT / "events/sky/scenes").glob("*.scene"))]

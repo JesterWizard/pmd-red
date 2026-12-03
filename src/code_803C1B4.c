@@ -5,6 +5,9 @@
 #include "dungeon_info.h"
 #include "event_flag.h"
 #include "pokemon.h"
+#ifdef SKY_STORY
+#include "sky_treasure.h"
+#endif
 
 extern u8 *gMissionRankText[];
 extern s32 gUnknown_80E80A0[];
@@ -122,6 +125,17 @@ void sub_803C21C(WonderMail *param_1, MissionRewards *rewards)
             rewards->rewardType = 4;
             rewards->friendAreaReward = param_1->friendAreaReward;
             break;
+#ifdef SKY_STORY
+        /* EoS's treasure boxes and Eggs (src/sky_treasure.c): the box kind or the Egg's index */
+        case SKY_REWARD_TYPE_BOX:
+            rewards->rewardType = SKY_MISSION_REWARD_BOX;
+            rewards->itemRewards[0] = param_1->itemReward;
+            break;
+        case SKY_REWARD_TYPE_EGG:
+            rewards->rewardType = SKY_MISSION_REWARD_EGG;
+            rewards->itemRewards[0] = param_1->itemReward;
+            break;
+#endif
         default:
             rewards->rewardType = 5;
             break;

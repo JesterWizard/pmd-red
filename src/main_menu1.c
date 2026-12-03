@@ -5,6 +5,7 @@
 #include "adventure_log_menu.h"
 #include "achievements_menu.h"
 #include "sky_jukebox.h"
+#include "sky_cg_gallery.h"
 #include "code_8099360.h"
 #include "debug_menu1.h"
 #include "ds_menus.h"
@@ -131,6 +132,9 @@ void SetUpMenu(void)
         case MENU_SKY_JUKEBOX:
             CreateSkyJukeboxMenu();
             break;
+        case MENU_SKY_CG_GALLERY:
+            CreateSkyCgGalleryMenu();
+            break;
 #endif
         case 0x29:
         case 0x2A:
@@ -216,6 +220,9 @@ s32 UpdateMenu(void)
         case MENU_SKY_JUKEBOX:
             nextMenu = UpdateSkyJukeboxMenu();
             break;
+        case MENU_SKY_CG_GALLERY:
+            nextMenu = UpdateSkyCgGalleryMenu();
+            break;
 #endif
         case 0x24:
         case 0x25:
@@ -294,6 +301,9 @@ void CleanUpMenu(void)
 #ifdef SKY_STORY
         case MENU_SKY_JUKEBOX:
             CleanSkyJukeboxMenu();
+            break;
+        case MENU_SKY_CG_GALLERY:
+            CleanSkyCgGalleryMenu();
             break;
 #endif
         case 0x24:

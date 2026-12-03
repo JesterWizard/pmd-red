@@ -354,6 +354,7 @@ delete its `.at4px` and `.pal` so the build converts it again.
 [cg TREASURE_BAG]
 id = 15                 # the next number no CG has had
 title = The treasure bag
+gallery = The Treasure Bag   # its name in the CG Gallery (optional, up to 28 letters)
 picture = graphics/custom/sky_cutaways/treasure_bag.png
 ```
 
@@ -361,6 +362,8 @@ then `SKY_CUTAWAY cg=TREASURE_BAG frames=120` in a scene. A CG's `id` is its
 number in the game and never changes: built-in CGs keep theirs (2 and 3 were
 the storm cliff's), a removed CG leaves its number unused, a new one takes
 the next number. SUNSET_SEA0..7 (the glittering sea) cannot be removed.
+Every CG is in the top menu's CG Gallery (Other > CG Gallery), in this file's
+order, by its `gallery` name (without one: its title less any `(...)`).
 
 **Fades and the sea**: `[stills] fade_frames` (32, 64, 96...: each fade in
 and out) and `skip_after`; `[sequence SUNSET_SEA_ANIM] frames_per_picture`.

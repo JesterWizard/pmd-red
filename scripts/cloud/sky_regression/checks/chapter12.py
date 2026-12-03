@@ -93,3 +93,14 @@ def ch12_grovyle(t):
     sc = t.run.data["ch12_demo_end"]
     expect(sc == (17, 0), f"scenario {sc}")
     return f"{r}; saved; {r2}; the demo's end at {sc}"
+
+
+@check("ch12lake", "After the demo's end: its note (\"You may continue to play the game normally, but no new events "
+                   "will occur until an update is released\"), then the free roam at the crossroads at (17, 0)")
+def ch12_after_demo(t):
+    yield from t.wait_event("ch12_after_demo")
+    note = (t.run.data.get("ch12_demo_note") or "").replace("\n", " ")
+    expect("continue to play the game" in note and "until an update is released" in note, f"the note {note!r}")
+    sc, where = t.run.data["ch12_after_demo"]
+    expect(sc == (17, 0), f"scenario {sc} in the free roam")
+    return f"the note, then the free roam on {where} at {sc}"

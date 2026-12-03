@@ -45,6 +45,9 @@
 #include "text_util.h"
 #include "textbox.h"
 #include "unk_ds_only_feature.h"
+#ifdef SKY_STORY
+#include "sky_treasure.h"
+#endif
 
 enum Unk_20398A8_Kind
 {
@@ -214,11 +217,16 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                 ScenarioCalc(SCENARIO_MAIN, DEBUG_BOOT_SCENARIO);
 #endif
 #endif
+#if defined(SKY_STORY) && defined(DEBUG_SKY_TREASURE) && DEBUG_SKY_TREASURE == 1
+                /* (make DEBUG_SKY_TREASURE=1): a box, Xatu's fee and a hatching Egg */
+                SkyTreasure_DebugSetup();
+#endif
                 break;
 #if defined(SKY_STORY) && !defined(DEBUG_BOOT_MAP)
             case STARTMODE_CONTINUE_GAME:
                 /* The demo ends at (17, 0), at EoS's chapter 12's end (m15b1201): a finished save
-                 * (SKY_DEMO_FLAG_DONE) goes back to the demo-end message. A
+                 * (SKY_DEMO_FLAG_DONE) goes back to the demo-end message, or (SKY_DEMO_FLAG_ROAM,
+                 * a save made after it) straight to the free roam that follows it. A
                  * save made at chapter 3's old demo end ($SCENARIO_MAIN_BIT_FLAG[10]
                  * at (4, 7)) goes on with the next morning. Other saves go on
                  * through EVENT_DIVIDE: chapter 2's start or its morning;

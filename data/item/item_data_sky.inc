@@ -240,3 +240,197 @@
 .byte 0
 .byte ITEM_ACTION_TYPE_ORBS
 .byte 0
+
+/* Explorers of Sky's treasure boxes: Xatu appraises them (src/sky_appraisal.c) */
+
+.4byte ItemNameGorgeousBox
+.4byte 8000
+.4byte 200
+.byte CATEGORY_OTHER
+.byte 10
+.2byte 0
+.4byte ItemDescriptionGorgeousBox
+.byte 0, 0, 0
+.byte 0
+.2byte 0
+.byte 236
+.byte 0, 0
+.byte 6
+.byte ITEM_ACTION_TYPE_MISC
+.byte 0
+
+.4byte ItemNameHeavyBox
+.4byte 8000
+.4byte 200
+.byte CATEGORY_OTHER
+.byte 10
+.2byte 0
+.4byte ItemDescriptionHeavyBox
+.byte 0, 0, 0
+.byte 0
+.2byte 0
+.byte 236
+.byte 0, 0
+.byte 0
+.byte ITEM_ACTION_TYPE_MISC
+.byte 0
+
+.4byte ItemNameShinyBox
+.4byte 8000
+.4byte 200
+.byte CATEGORY_OTHER
+.byte 10
+.2byte 0
+.4byte ItemDescriptionShinyBox
+.byte 0, 0, 0
+.byte 0
+.2byte 0
+.byte 236
+.byte 0, 0
+.byte 3
+.byte ITEM_ACTION_TYPE_MISC
+.byte 0
+
+.4byte ItemNameNiftyBox
+.4byte 8000
+.4byte 200
+.byte CATEGORY_OTHER
+.byte 10
+.2byte 0
+.4byte ItemDescriptionNiftyBox
+.byte 0, 0, 0
+.byte 0
+.2byte 0
+.byte 236
+.byte 0, 0
+.byte 4
+.byte ITEM_ACTION_TYPE_MISC
+.byte 0
+
+.4byte ItemNameDaintyBox
+.4byte 8000
+.4byte 200
+.byte CATEGORY_OTHER
+.byte 10
+.2byte 0
+.4byte ItemDescriptionDaintyBox
+.byte 0, 0, 0
+.byte 0
+.2byte 0
+.byte 236
+.byte 0, 0
+.byte 9
+.byte ITEM_ACTION_TYPE_MISC
+.byte 0
+
+.4byte ItemNameGlitteryBox
+.4byte 8000
+.4byte 200
+.byte CATEGORY_OTHER
+.byte 10
+.2byte 0
+.4byte ItemDescriptionGlitteryBox
+.byte 0, 0, 0
+.byte 0
+.2byte 0
+.byte 236
+.byte 0, 0
+.byte 10
+.byte ITEM_ACTION_TYPE_MISC
+.byte 0
+
+.4byte ItemNamePrettyBox
+.4byte 8000
+.4byte 200
+.byte CATEGORY_OTHER
+.byte 10
+.2byte 0
+.4byte ItemDescriptionPrettyBox
+.byte 0, 0, 0
+.byte 0
+.2byte 0
+.byte 236
+.byte 0, 0
+.byte 11
+.byte ITEM_ACTION_TYPE_MISC
+.byte 0
+
+.4byte ItemNameDeluxeBox
+.4byte 8000
+.4byte 200
+.byte CATEGORY_OTHER
+.byte 10
+.2byte 0
+.4byte ItemDescriptionDeluxeBox
+.byte 0, 0, 0
+.byte 0
+.2byte 0
+.byte 236
+.byte 0, 0
+.byte 5
+.byte ITEM_ACTION_TYPE_MISC
+.byte 0
+
+.4byte ItemNameLightBox
+.4byte 8000
+.4byte 200
+.byte CATEGORY_OTHER
+.byte 10
+.2byte 0
+.4byte ItemDescriptionLightBox
+.byte 0, 0, 0
+.byte 0
+.2byte 0
+.byte 236
+.byte 0, 0
+.byte 1
+.byte ITEM_ACTION_TYPE_MISC
+.byte 0
+
+.4byte ItemNameCuteBox
+.4byte 8000
+.4byte 200
+.byte CATEGORY_OTHER
+.byte 10
+.2byte 0
+.4byte ItemDescriptionCuteBox
+.byte 0, 0, 0
+.byte 0
+.2byte 0
+.byte 236
+.byte 0, 0
+.byte 7
+.byte ITEM_ACTION_TYPE_MISC
+.byte 0
+
+.4byte ItemNameHardBox
+.4byte 8000
+.4byte 200
+.byte CATEGORY_OTHER
+.byte 10
+.2byte 0
+.4byte ItemDescriptionHardBox
+.byte 0, 0, 0
+.byte 0
+.2byte 0
+.byte 236
+.byte 0, 0
+.byte 2
+.byte ITEM_ACTION_TYPE_MISC
+.byte 0
+
+.4byte ItemNameSinisterBox
+.4byte 8000
+.4byte 200
+.byte CATEGORY_OTHER
+.byte 10
+.2byte 0
+.4byte ItemDescriptionSinisterBox
+.byte 0, 0, 0
+.byte 0
+.2byte 0
+.byte 236
+.byte 0, 0
+.byte 8
+.byte ITEM_ACTION_TYPE_MISC
+.byte 0

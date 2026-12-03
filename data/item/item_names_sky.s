@@ -74,3 +74,64 @@ ItemNameAllHitOrb:
 ItemNameFoeSealOrb:
 .string "Foe-Seal Orb\0"
 .align 2,0
+
+
+.global ItemNameGorgeousBox
+ItemNameGorgeousBox:
+.string "Gorgeous Box\0"
+.align 2,0
+
+.global ItemNameHeavyBox
+ItemNameHeavyBox:
+.string "Heavy Box\0"
+.align 2,0
+
+.global ItemNameShinyBox
+ItemNameShinyBox:
+.string "Shiny Box\0"
+.align 2,0
+
+.global ItemNameNiftyBox
+ItemNameNiftyBox:
+.string "Nifty Box\0"
+.align 2,0
+
+.global ItemNameDaintyBox
+ItemNameDaintyBox:
+.string "Dainty Box\0"
+.align 2,0
+
+.global ItemNameGlitteryBox
+ItemNameGlitteryBox:
+.string "Glittery Box\0"
+.align 2,0
+
+.global ItemNamePrettyBox
+ItemNamePrettyBox:
+.string "Pretty Box\0"
+.align 2,0
+
+.global ItemNameDeluxeBox
+ItemNameDeluxeBox:
+.string "Deluxe Box\0"
+.align 2,0
+
+.global ItemNameLightBox
+ItemNameLightBox:
+.string "Light Box\0"
+.align 2,0
+
+.global ItemNameCuteBox
+ItemNameCuteBox:
+.string "Cute Box\0"
+.align 2,0
+
+.global ItemNameHardBox
+ItemNameHardBox:
+.string "Hard Box\0"
+.align 2,0
+
+.global ItemNameSinisterBox
+ItemNameSinisterBox:
+.string "Sinister Box\0"
+.align 2,0
