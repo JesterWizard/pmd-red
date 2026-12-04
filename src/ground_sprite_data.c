@@ -66,6 +66,7 @@ const char *const gUnknown_81178F4[] = {
     "ampgearc", /* 59: 0x13B */
     "guildletterc", /* 60: 0x13C */
     "projp1c", /* 61: 0x13D */
+    "cafestairsc", /* 62: 0x13E */
 #endif
     NULL
 };
@@ -257,6 +258,9 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 15, 0x13D, "projp3p" },
     /* Spinda's Project P slide show (EoS s30a0303), picture 4 (EoS GROUND/s14p01a4.wan) */
     { 1, 0x13D, "projp4p" },
+    /* the crossroads' Assembly Post sign in front of the watering hole
+     * (EoS P01P01A layer 7, GROUND/p01p01a1.wan; the "cafestairs" ornament) */
+    { 2, 0x13E, "cafestairsp" },
 #endif
     { -1, 0x000, NULL }
 };

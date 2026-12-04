@@ -1725,8 +1725,8 @@ def crossave(run):
     yield from ch3_settle(d)
     d.post("cross_free", game.hero_tile(d.f))
     yield from ch3_goto(d, None, 24.5)                   # down the road, past the signpost (as `cafe`)
-    yield from ch3_goto(d, 37.5, None)
-    yield from ch3_goto(d, None, 19.5)                   # up to the watering hole's edge
+    yield from ch3_goto(d, 37.0, None)
+    yield from ch3_goto(d, None, 19.5)                   # up to the watering hole's edge (left of the sign)
     yield from d.hold("UP", 30)                          # (the water stops the team)
     yield from d.press("A", 4, 60)
     f = yield from d.mash_until(lambda f: "save your adventure" in (f.text or "") or d.n > 20000)
@@ -1738,6 +1738,34 @@ def crossave(run):
                                     lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
     yield from ch3_settle(d)
     d.post("cross_continued_at", game.hero_tile(d.f))
+    yield from d.idle(30)
+    # The Assembly Post beside it (EoS P01P01A enter27): solid, and A at it rings
+    yield from ch3_goto(d, 39.5, None)
+    p0 = game.hero_tile(d.f)
+    yield from d.hold("UP", 40)
+    p1 = game.hero_tile(d.f)
+    d.post("post_bump", (p0, p1))
+    yield from d.press("A", 4, 60)
+    f = yield from d.mash_until(lambda f: "Assembly Post" in (f.text or "") or d.n > 20000)
+    d.post("post_notice", f.text)
+    f = yield from d.mash_until(lambda f: "Ring the bell" in (f.text or "") or d.n > 20000)
+    d.post("post_question", f.text)
+    yield from d.press("A", 4, 60)          # Yes
+    f = yield from d.mash_until(lambda f: "Did you call me" in (f.text or "") or d.n > 20000)
+    d.post("post_chimecho", (f.text, game.lives_positions(d.f)))
+    f = yield from d.mash_until(lambda f: "Chimecho Assembly" in (f.text or "") or d.n > 20000)
+    d.post("post_assembly", f.text)
+    d.post("post_assembly_lives", game.lives_positions(d.f))
+    for _ in range(8):          # the menu's bye, then back to the map
+        yield from d.press("B", 4, 30)
+    for _ in range(30):         # the second fade out and in
+        yield from d.idle(10)
+        if game.ground_free(d.f) and not (game.textbox_text(d.f) or ""):
+            break
+    d.post("post_free", game.ground_free(d.f))
+    d.post("post_free_lives", game.lives_positions(d.f))
+    d.post("post_camera", game.camera_view(d.f))
+    d.post("post_back", game.hero_tile(d.f))
     yield from d.idle(30)
 
 

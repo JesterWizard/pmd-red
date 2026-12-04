@@ -15,6 +15,8 @@
 #include "data/ornament/titleop2.h"
 #ifdef SKY_STORY
 #include "data/ornament/relicfragment.h"
+/* EoS P01P01A layer 7: the Assembly Post's sign in front of the watering hole. */
+#include "data/ornament/cafestairs.h"
 #include "data/ornament/totempole1.h"
 #include "data/ornament/totempole2.h"
 /* Chapter 2's objects (documentation/Features/SkyChapter2.md). */

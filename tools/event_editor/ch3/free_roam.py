@@ -160,6 +160,8 @@ MAPS = [
          exits=[(22, 2, 10, 2, "to SKY_GUILD_ENTRANCE_DAY 2"), (5, 54, 45, 3, "to SKY_BEACH_PATH 2"),
                 (0, 18, 3, 10, "to SKY_TREASURE_TOWN_SQUARE 1"), (51, 17, 3, 14, "exploration")],
          signs=[(17.5, 18.5, 5, 1, "P01P01A", "enter24"), (21.5, 28.5, 3, 1, "P01P01A", "enter41")],
+         # EoS enter.sse layer 7's Assembly Post sign (SKY_OBJ_ASSEMBLY_SIGN,
+         # solid, enter27) is added by hand in scene sector 20 from (6, 3).
          sets={FAIL: dict(npcs=[("NPC_HEIGANI", 32, 20.5, "SOUTH", ("P01P01A", "um0301"))])}),
     dict(group=6, name="path", map="SKY_BEACH_PATH", level="P01P02A", bgm="SKY_TREASURE_TOWN",
          what="the path down to the beach (EoS P01P02A)",

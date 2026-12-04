@@ -3309,4 +3309,21 @@ bool8 GroundLives_SkyTeamPos(s32 mode, PixelPos *heroOut)
         *heroOut = sSkyTeamPos[0];
     return sSkyTeamSaved;
 }
+
+void GroundLives_SkySetTeamPos(s32 who, s32 x, s32 y, s32 dir)
+{
+    s32 id = SkyTeamLive(who);
+    PixelPos pos;
+
+    if (id < 0)
+        return;
+    pos.x = x;
+    pos.y = y;
+    CallbackLivesSetHitboxPos(&gGroundLives->array[id], &pos);
+    CallbackLivesSetDirection(&gGroundLives->array[id], dir);
+    /* The partner follows the leader's trail (sub_80AB5D4); point it at the
+     * hero's new place, or it keeps walking the trail from before the move. */
+    if (who != 0)
+        sub_80AB5A4();
+}
 #endif

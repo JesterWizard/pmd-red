@@ -97,6 +97,8 @@ const File gOrnamentFiles[ORNAMENT_FILES_COUNT] = {
     { "appletreec", &gAppletreePal, },
     { "appletreep", &gAxAppletree, },
     { "boardbackp", &gAxBoardback, },
+    { "cafestairsc", &gCafestairsPal, },
+    { "cafestairsp", &gAxCafestairs, },
     { "campsparklec", &gCampsparklePal, },
     { "campsparklep", &gAxCampsparkle, },
     { "crumblingrockc", &gCrumblingrockPal, },

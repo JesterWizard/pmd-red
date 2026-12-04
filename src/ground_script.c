@@ -4408,6 +4408,17 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
         case 0x85:
             SkyJobs_DebugDone();
             return 0;
+        case 0x86: {
+            /* SKY_SET_LIVES_POS(who, x, y, dir): EoS SetPositionMark<actor>.
+             * r2: who | dir << 8; r3: x*2 | (y*2) << 16 (half-tiles). */
+            s32 who = (s16)r2 & 0xFF;
+            s32 dir = ((s16)r2 >> 8) & 0xFF;
+            s32 hx = (s32)r3 & 0xFFFF;
+            s32 hy = ((s32)r3 >> 16) & 0xFFFF;
+
+            GroundLives_SkySetTeamPos(who, hx * 4 * 256, hy * 4 * 256, dir);
+            return 0;
+        }
         case 0x81: {
             PixelPos hero;
 

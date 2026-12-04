@@ -480,7 +480,8 @@ says it flipped), not from a rule: by EoS's table values (18 and 20 are
   `t01p01a6` is placed only by D41P41A's s22p1401 (a special episode) and
   `v01p05b1` by no script (skytemple cannot read its WAN either): neither is
   in chapter 3. `p01p01a1` (the crossroads, P01P01A layer 7) shows from
-  scenario [6, 3]; `g01p09a1` is on G01P09A, which chapter 3 does not visit.
+  scenario [6, 3] and is placed from then (`SKY_OBJ_ASSEMBLY_SIGN`, the
+  scene's sector 20); `g01p09a1` is on G01P09A, which chapter 3 does not visit.
   The `NULL` objects are trigger boxes (the town's signs: T01P01A (14, 22)
   "← Kangaskhan Storage / Kecleon Market" (enter19), (74, 22) "Crossroads →"
   (enter20); T01P02A (13, 22) and (51, 22)).
@@ -702,7 +703,7 @@ layers 1-5 are the player's entry points, 21+ and 41+ the special episodes'
 | p01p01a | save | `NULL_6` | (37, 15) | 3x3 | the watering hole across from Spinda's Café: "Would you like to save your adventure?" (enter42, layer 11, always on); Continue comes back beside it (layer 25, `GROUND_ENTER_LINK` 6) |
 | h01p99a | object | `h01p99d1_111` | (35, 19) | 2x1 | greenery over the cave's mouth (layer 10), with two blocking boxes beside it; there until the team moves in, in EoS's chapter 21: `SKY_OBJ_SHARPEDO_BOULDER` (93, own palette 0x134) |
 | p01p01a | sign | `NULL_6` | (18, 19) | 5x1 | "↑ Wigglytuff's Guild, ← Treasure Town, Exploration →, ↓ Beach" (enter24) |
-| p01p01a | object | `p01p01a1_122` | (39, 20) | 2x1 | Chimecho's Assembly sign (layers 7, 8, 13: later chapters); a `NULL_6` there runs enter27, "Assembly Post, ring bell" |
+| p01p01a | object | `p01p01a1_122` | (39, 20) | 2x1 | the Assembly Post's sign in front of the watering hole (layers 7, 8, 13: later chapters); a `NULL_6` there runs enter27, "Assembly Post, ring bell". The demake places the sign from scenario (6, 3) as `SKY_OBJ_ASSEMBLY_SIGN` (scene sector 20; the ornament was generated as `cafestairs`), solid; A at it shows enter27's notice and question, plays se_Play(5123) with the WAN's 59-frame ring, and opens the Assembly (`SPECIAL_TEXT_TEAM_ASSEMBLY`, EoS m00p1001). The scene fades out to move the hero and partner to the post, Chimecho names both in her line, and after the menu fades out and back in with Chimecho gone, the camera back on the player, and free roam resumed at the post |
 | p01p01a | sign | `NULL_6` | (22, 29) | 3x1 | Spinda's Café "Opening Soon!" (layer 10, enter41) |
 | p01p01a | NPC | `UNIT_NPC1`-`4` | (48, 21), (44, 22), (45, 28), (34, 20) | scripts 20-23 | passers-by (layer 6, later chapters) |
 | g01p01a | object | `t01p01a1_174`, `t01p01a3_176` | (18, 23), (42, 23) | 2x1 | the guild's totem poles (`SKY_OBJ_TOTEM_POLE_1` / `_2`) |
