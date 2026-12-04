@@ -2224,7 +2224,7 @@ path is printed. The script exits 1 when a check fails. It builds the tools
 For the inner loop use `scripts/cloud/preflight.sh`,
 `scripts/cloud/sky_regression.sh --changed` and `scripts/cloud/sky_repro.py`
 (see `documentation/cloud_sessions.md`, "Fast loop"). `--changed` maps the
-diff to the runs it can affect; the full matrix is the pre-push/CI gate.
+diff to the runs it can affect; the full matrix is the pre-push gate.
 
 | ROM | Build | Driver (`drivers.py`) | Frames |
 |---|---|---|---|

@@ -48,12 +48,10 @@ scripts/cloud/sky_repro.py ...             # boot/poke/press/PNG, like mgba_shot
   FRAME:KEYS[:DUR]`, `--shot FRAME`. The Others > Mission objectives recipe
   (job slot, `gDungeon` missionKind, B/Down/A presses) is
   `mission_objectives_job` in `checks/jobs.py`.
-- The full 70-run suite is the pre-push gate:
-  `.github/workflows/sky-regression.yml` runs it (without `vanilla_sha1`, which
-  compares a toolchain-specific sha) on every pull request. Locally, run
-  `scripts/cloud/sky_regression.sh` before pushing. `dungeon_message_log` and
-  `ch7_depart` are marked `xfail` with the HEAD reproduction; they are known
-  branch failures, not regressions.
+- The full 70-run suite is the pre-push gate: run
+  `scripts/cloud/sky_regression.sh` before pushing/merging (there is no CI job
+  for it). `dungeon_message_log` and `ch7_depart` are marked `xfail` with the
+  HEAD reproduction; they are known branch failures, not regressions.
 - Triage first: search for the screen's own string (e.g. `grep -rn 'Just go!'
   src`) and reproduce the reported state with a poke/savestate before reading
   the upstream game. Upstream comparisons are expensive; timebox them to a few

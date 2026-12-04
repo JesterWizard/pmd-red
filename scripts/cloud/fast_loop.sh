@@ -4,7 +4,7 @@
 # affect. Use --full for the pre-push matrix.
 #
 #   scripts/cloud/fast_loop.sh          # changed-only (seconds to a couple of minutes)
-#   scripts/cloud/fast_loop.sh --full   # full suite (CI gate)
+#   scripts/cloud/fast_loop.sh --full   # full suite (pre-push gate)
 #
 # See documentation/cloud_sessions.md, "Fast loop".
 set -euo pipefail

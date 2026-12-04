@@ -25,8 +25,7 @@ Then:
   press, PNG) or a focused regression check. Do not read upstream sources
   until the local repro is clear; timebox upstream research to minutes.
 - **Fast check**: `scripts/cloud/sky_regression.sh --changed`.
-- **Before pushing**: `scripts/cloud/sky_regression.sh` (full). CI runs the
-  same suite on pull requests (`.github/workflows/sky-regression.yml`).
+- **Before pushing / merging**: `scripts/cloud/sky_regression.sh` (full).
 
 See [documentation/cloud_sessions.md](documentation/cloud_sessions.md),
 section **Fast loop**, for the recipe and artifact paths.
@@ -103,7 +102,7 @@ The suite plays test ROMs headless with mGBA and checks game state, pixels and
 audio. It is the contract that fixes stay fixed.
 
 ```bash
-scripts/cloud/sky_regression.sh              # full matrix (~10-15 min, CI)
+scripts/cloud/sky_regression.sh              # full matrix (~10-15 min; run before merging)
 scripts/cloud/sky_regression.sh --changed    # only affected runs (inner loop)
 scripts/cloud/sky_regression.sh --no-build -k mission_objectives
 scripts/cloud/sky_regression.sh --list
