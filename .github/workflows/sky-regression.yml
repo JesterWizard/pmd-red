@@ -13,8 +13,6 @@ jobs:
   suite:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    env:
-      PMD_RED_ARTIFACTS: ${{ runner.temp }}/pmd-red
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -42,6 +40,8 @@ jobs:
         # vanilla_sha1 is a toolchain-specific byte comparison; the runner's
         # gcc-arm does not reproduce the development machine's sha, so it is
         # checked locally (preflight/full suite) instead of gating CI.
+        env:
+          PMD_RED_ARTIFACTS: ${{ runner.temp }}/pmd-red
         run: scripts/cloud/sky_regression.sh --no-vanilla -j"$(nproc)"
 
       - name: Upload failure frames
