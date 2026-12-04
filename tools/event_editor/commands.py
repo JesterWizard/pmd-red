@@ -116,6 +116,7 @@ _C = [
     ("CAMERA_SHAKE", [("mode", "shake"), ("amp", "int"), ("period", "int")], "Screen", "Shake the screen (mode OFF stops it)."),
     ("CAMERA_INIT_PAN", [], "Screen", "The camera follows this actor."),
     ("CAMERA_END_PAN", [], "Screen", "The camera stops following."),
+    ("CAMERA_FOCUS_PLAYER", [], "Screen", "Put the camera back on the player at once and follow it."),
     # Music and sound
     ("BGM_STOP", [], "Sound", "Stop the music."),
     ("BGM_SWITCH", [("song", "music")], "Sound", "Play a song."),
@@ -140,6 +141,8 @@ _C = [
      "In an actor's script: loop EoS's effect over this actor (its attach point dy pixels above the actor's centre); NONE stops it. EoS SetEffect<actor>(EFFECT_..., 3)."),
     ("SKY_TEAM_POS", [("mode", "int")], "Actors",
      "The hero and the partner where the player left them: 1 keep their places, 2 put them back, 3 put them back and centre the view on the hero."),
+    ("SKY_SET_LIVES_POS", [("who", "int"), ("x", "expr"), ("y", "expr"), ("dir", "direction")], "Actors",
+     "Put the hero (who 0) or the partner (who 1) at tile (x, y) facing dir (EoS SetPositionMark<actor>)."),
     ("SKY_FLOOD", [("top", "int")], "Screen",
      "Chapter 5's flood: a band of water rushing in from the right, its crest top px down the screen (EoS SpecialActing(7)); 0 stops it."),
     ("SKY_CONFETTI", [("x", "int"), ("y", "int")], "Screen",

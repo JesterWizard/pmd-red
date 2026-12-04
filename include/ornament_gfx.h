@@ -9,6 +9,8 @@
 extern const RGB_Struct gFlag00Pal[];
 #ifdef SKY_STORY
 extern const SiroArchive gAxRelicfragment;
+extern const SiroArchive gAxCafestairs;
+extern const RGB_Struct gCafestairsPal[];
 extern const SiroArchive gAxTotempole1;
 extern const RGB_Struct gTotempole1Pal[];
 extern const SiroArchive gAxTotempole2;

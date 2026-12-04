@@ -9,7 +9,13 @@ morning and EVENT_M07_13 to (8, 4)."""
 from harness import check, expect
 from drivers import CROSSROADS
 
+import re
+
+import numpy as np
+
 from .chapter2 import maps_in_order
+
+ASSEMBLY_SIGN = 121   # SKY_OBJ_ASSEMBLY_SIGN (include/sky_story.h)
 
 EVENING_MAPS = [("m07a0101", "MAP_SKY_GUILD_MESS_HALL_CH6B"), ("c00a0301", "MAP_SKY_GUILD_CREW_ROOM_NIGHT"),
                 ("m07a0201", "MAP_SKY_GUILD_CREW_ROOM_CH6B")]
@@ -103,6 +109,88 @@ def cafe_spring(t):
     expect(got["cafe_back"] in CROSSROADS, f"the café's way out went to {got['cafe_back']}")
     expect(got["spring_free"] == "MAP_SKY_HOT_SPRING_CH3", f"the list went to {got['spring_free']}")
     return ", ".join(f"{k}: {v}" for k, v in got.items())
+
+
+@check("crossave", "The Assembly Post's sign stands in front of the crossroads' watering hole "
+                   "(EoS P01P01A enter.sse layer 7, from scenario (6, 3))")
+def crossroads_sign(t):
+    def at_watering_hole(f):
+        if t.game.map_name(f) not in CROSSROADS or not t.game.ground_free(f):
+            return False
+        p = t.game.hero_tile(f)
+        return p is not None and p[0] >= 37 and p[1] <= 21
+
+    f = yield from t.wait(at_watering_hole, "the watering hole")
+    for _ in range(30):          # the camera catches up and the scene's fades finish
+        f = yield from t.next("the watering hole to settle")
+    kinds = t.game.ground_object_kinds(f)
+    t.snap(f, "wateringhole")
+    expect(ASSEMBLY_SIGN in kinds, f"object kinds {kinds}; no Assembly Post sign ({ASSEMBLY_SIGN})")
+    return f"object kind {ASSEMBLY_SIGN} beside the save point"
+
+
+@check("crossave", "The Assembly Post is solid, and A at it reads the sign, rings the bell and opens Chimecho's "
+                   "Assembly (EoS P01P01A enter27, m00p1001)")
+def crossroads_assembly(t):
+    f = yield from t.wait(lambda f: t.events.get("post_notice") == f.n, "the Assembly Post's notice")
+    t.snap(f, "assemblypost")
+    yield from t.wait(lambda f: t.events.get("post_question") == f.n, "the Assembly Post's question")
+    f = yield from t.wait(lambda f: not (f.text or "") or t.events.get("post_assembly") == f.n,
+                          "the question to close")
+    rest = f.fb.copy()
+    sign_region = (slice(50, 85), slice(108, 140))
+    animated = False
+    for _ in range(80):
+        f = yield from t.next("the bell's ring animation")
+        diff = np.abs(f.fb[sign_region].astype(np.int16) - rest[sign_region].astype(np.int16)).max(axis=2)
+        if (diff > 24).sum() > 30:
+            t.snap(f, "bellring")
+            animated = True
+            break
+        if t.events.get("post_assembly") == f.n:
+            break
+    expect(animated, "the bell did not animate (the sign's pixels did not change)")
+    f = yield from t.wait(lambda f: t.events.get("post_chimecho") == f.n, "Chimecho's line")
+    t.snap(f, "chimecho")
+    chimecho_text, chimecho_lives = t.run.data.get("post_chimecho") or ("", [])
+    norm = " ".join((chimecho_text or "").replace("~2c", ",").split())
+    named = re.search(r"Did you call me, (.+?) and (.+?)\?$", norm)
+    expect(named and "NAME_" not in norm, f"Chimecho's line did not name the party: {chimecho_text!r}")
+    expect(any(k == 157 for k, _, _ in chimecho_lives),
+           f"Chimecho was not at the post for her line: {chimecho_lives}")
+    hero = chimecho_lives[0][2] if chimecho_lives else None
+    partner = next((p for k, _, p in chimecho_lives if k in (6, 7, 8)), None)
+    expect(hero and partner and partner[0] < hero[0] and abs(partner[1] - hero[1]) < 1.5
+           and hero[0] - partner[0] < 4,
+           f"the partner did not move to the post with the hero: hero {hero}, partner {partner}")
+    yield from t.wait(lambda f: t.events.get("post_assembly") == f.n, "the Assembly to open")
+    p0, p1 = t.run.data.get("post_bump", (None, None))
+    notice = t.run.data.get("post_notice")
+    question = t.run.data.get("post_question")
+    assembly = t.run.data.get("post_assembly")
+    menu_lives = t.run.data.get("post_assembly_lives") or []
+    expect(any(k == 157 for k, _, _ in menu_lives),
+           f"Chimecho disappeared when the Assembly opened: {menu_lives}")
+    expect(p0 is not None and p1 is not None and p1[1] >= 20.4 and p1[1] < p0[1],
+           f"the sign is not solid: the hero went from {p0} to {p1} walking up into it")
+    expect("Assembly Post" in (notice or ""), f"the sign showed {notice!r}")
+    expect("Ring the bell" in (question or ""), f"the question showed {question!r}")
+    expect("Chimecho Assembly" in (assembly or ""), f"the bell did not open the Assembly: {assembly!r}")
+    f = yield from t.wait(lambda f: t.events.get("post_back") == f.n, "the party back at the post")
+    t.snap(f, "assemblyback")
+    back = t.run.data.get("post_back")
+    expect(t.run.data.get("post_free"), "the player is still frozen after leaving the Assembly")
+    free_lives = t.run.data.get("post_free_lives") or []
+    expect(not any(k == 157 for k, _, _ in free_lives),
+           f"Chimecho did not leave the post after the Assembly: {free_lives}")
+    expect(back is not None and abs(back[0] - 28.5) < 0.6 and abs(back[1] - 20.5) < 0.6,
+           f"the party did not stay at the post after the Assembly: {back}")
+    cam = t.run.data.get("post_camera")
+    want = (back[0] * 8 - 120, back[1] * 8 - 80) if back else (None, None)
+    expect(cam is not None and abs(cam[0] - want[0]) <= 12 and abs(cam[1] - want[1]) <= 12,
+           f"the camera did not centre back on the player: camera {cam}, expected near {want}")
+    return f"solid at {p1}; named {named.group(1)!r}/{named.group(2)!r}; {notice!r}; {question!r}; " \
+           f"the Assembly; back at {back}"
 
 
 @check("crossave", "The crossroads' watering hole across from Spinda's Café (EoS P01P01A enter42) saves; "

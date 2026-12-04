@@ -266,6 +266,10 @@
  * actors of this map), 3 put them back and centre the view on the hero
  * (EoS camera_SetMyPosition<PLAYER>). */
 #define SKY_TEAM_POS(mode)              SPECIAL_PROCESS(0x81, mode)
+/* Put the hero (who 0) or the partner (who 1) at tile (x, y) (halves allowed,
+ * e.g. 28.5), facing dir (DIRECTION_*): EoS SetPositionMark<actor>. */
+#define SKY_SET_LIVES_POS(who, x, y, dir) SPECIAL_PROCESS_EX(0x86, (who) | ((dir) << 8), \
+    ((int)((x) * 2)) | (((int)((y) * 2)) << 16))
 /* EoS's world map marks (src/sky_world_map.c): 1 the mark, 2 the arrow at map
  * pixel (x, y) of MAP_SKY_WORLD_MAP; 3 the arrow off; 0 all off. */
 #define SKY_WORLD_MARK(what, x, y)      SPECIAL_PROCESS_EX(0x80, what, (x) | ((y) << 16))

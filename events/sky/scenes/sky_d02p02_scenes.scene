@@ -2878,6 +2878,53 @@ objects g5_s1_objs
     object kind=15 w=3 h=3 x=38.5 y=17 script2=g5_save_enter42   # EoS P01P01A enter42 (layer 11, its 3x3 box from (37, 15)): the watering hole, a save point
 end
 
+script g5_assembly_post   # EoS P01P01A enter27: the Assembly Post in front of the watering hole
+    DEBUGINFO
+    WAIT 1
+    MSG_INSTANT text="{CENTER_ALIGN}- Assembly Post -\n{CENTER_ALIGN}For service, please ring bell!\n{CENTER_ALIGN}            -Chimecho"
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Ring the bell and\n{CENTER_ALIGN}summon Chimecho?"
+    CHOICE label=0 text="Yes"
+    CHOICE label=1 text="No"
+  LABEL 0
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_DINNER_BELL   # EoS se_Play(5123)
+    SELECT_ANIMATION 2   # the bell swings (WAN group 0, sequence 1, loop)
+    WAIT 60   # its 59 frames at 60 fps
+    SELECT_ANIMATION 1   # back to rest
+    FADE_OUT wait=TRUE frames=30   # EoS m00p1001: screen_FadeOut(1, 30)
+    SKY_SET_LIVES_POS who=0 x=28.5 y=20.5 dir=NORTH   # EoS SetPositionMark<PLAYER>
+    SKY_SET_LIVES_POS who=1 x=25.5 y=20.5 dir=NORTH   # EoS SetPositionMark<ATTENDANT1>
+    SELECT_LIVES group=-1 sector=21   # EoS m00p1001 layer 0: Chimecho at the post
+    SKY_CAMERA_SET x=100 y=68   # EoS camera_SetMyself<performer 0> at (27, 18)
+    WAIT 1
+    FADE_IN wait=TRUE frames=30
+    UPDATE_NAME kind=ACTOR_TYPE who=CHIMECHO id=SKY_LIVES_CHIMECHO
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    PORTRAIT place=LEFT_BOTTOM_2 who=CHIMECHO emotion=NORMAL
+    MSG_NPC who=CHIMECHO text=" Did you call me, {NAME_0}\nand {NAME_1}?"
+    TEXTBOX_CLEAR
+    SPECIAL_TEXT SPECIAL_TEXT_TEAM_ASSEMBLY 0 0   # EoS message_Menu(MENU_TEAM_ASSEMBLY)
+    FADE_OUT wait=TRUE frames=30   # fade out again when Chimecho leaves
+    CANCEL_LIVES -1 21   # Chimecho leaves; the party stays at the post (EoS's link 30)
+    CAMERA_FOCUS_PLAYER   # centre the view back on the player and follow again
+    WAIT 1
+    FADE_IN wait=TRUE frames=30
+    JUMP_SCRIPT END_TALK   # give the player control back
+  LABEL 1
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+objects g5_s20_objs   # EoS P01P01A enter.sse layer 7, shown from scenario (6, 3)
+    object kind=SKY_OBJ_ASSEMBLY_SIGN w=2 h=1 x=39 y=19.5 script2=g5_assembly_post   # the Assembly Post's sign in front of the watering hole
+    object kind=15 w=2 h=1 x=39 y=18.5   # EoS P01P01A layer 7's second NULL_6 (39, 18): the sign's top is solid too
+end
+
+actors g5_s21_lives   # EoS m00p1001 layer 0: Chimecho at the post
+    actor kind=SKY_LIVES_CHIMECHO facing=SOUTH x=27 y=16.5 script=ch3_stand
+end
+
 
 script g5_talk_um0301   # EoS P01P01A um0301 (NPC_HEIGANI)
     DEBUGINFO line=1976
@@ -2992,6 +3039,9 @@ script g5_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the crossroad
   LABEL 91
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     SELECT_ENTITIES group=-1 sector=1   # signs, objects, shopkeepers
+    JUMPIF_SCENE_LT SCENARIO_MAIN 6 3 92
+    SELECT_OBJECTS group=-1 sector=20   # EoS enter.sse layer 7, from (6, 3): the Assembly Post's sign in front of the watering hole
+  LABEL 92
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 5 0   # fail
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 6 0   # fail
     JUMPIF_SCENE_EQ SCENARIO_MAIN 4 7 1   # after (chapter 4)
@@ -64904,6 +64954,8 @@ sectors g5
     sector actors=g5_s17_lives
     sector actors=g5_s18_lives
     sector actors=g5_s19_lives
+    sector objects=g5_s20_objs
+    sector actors=g5_s21_lives
 end
 
 sectors g6

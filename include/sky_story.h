@@ -81,6 +81,11 @@
 #define SKY_OBJ_S14P01A2         118 /* EoS GROUND/s14p01a2.wan: Spinda's Project P slide show (EoS s30a0303), picture 2 */
 #define SKY_OBJ_S14P01A3         119 /* EoS GROUND/s14p01a3.wan: Spinda's Project P slide show (EoS s30a0303), picture 3 */
 #define SKY_OBJ_S14P01A4         120 /* EoS GROUND/s14p01a4.wan: Spinda's Project P slide show (EoS s30a0303), picture 4 */
+/* EoS P01P01A enter.sse layer 7 (GROUND/p01p01a1.wan): the Assembly Post's
+ * sign in front of the crossroads' watering hole, shown from scenario (6, 3)
+ * (documentation/Features/SkyChapter3.md). Its asset was generated as the
+ * "cafestairs" ornament before it was known what the object was. */
+#define SKY_OBJ_ASSEMBLY_SIGN    121
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -714,6 +719,9 @@ struct ConfettiPiece
  * places and facings, 2 puts them back (and returns the hero's in heroOut). */
 struct PixelPos;
 bool8 GroundLives_SkyTeamPos(s32 mode, struct PixelPos *heroOut);
+/* SKY_SET_LIVES_POS (src/ground_lives.c): put the hero (who 0) or the partner
+ * (who 1) at map pixel (x, y), facing dir (EoS SetPositionMark<actor>). */
+void GroundLives_SkySetTeamPos(s32 who, s32 x, s32 y, s32 dir);
 /* src/ground_map.c: restart the map's palette animations (SKY_MAP_PAL_RESTART). */
 void GroundMap_SkyRestartPaletteAnims(void);
 /* src/ground_map.c: EoS back_SetBackEffect(n) (SKY_BACK_EFFECT): 3 plays the
