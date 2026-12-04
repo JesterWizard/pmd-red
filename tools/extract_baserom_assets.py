@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # the repository root (this file lives in tools/)
 ROM_PATH = ROOT / "baserom.gba"
 INCBIN_RE = re.compile(
     r'^(?P<indent>\s*)\.incbin\s+"baserom\.gba",\s*'

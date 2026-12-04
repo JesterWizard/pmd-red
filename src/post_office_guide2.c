@@ -100,9 +100,9 @@ static void DisplayMissionObjectives(void)
 
     switch (sUnknown_203B330->dungeonMissionKind) {
 #ifndef SKY_STORY
-        /* Sky build: no rescue mail and no jobs (Red's friend rescue and the
-         * Pelipper board are not in it): never out on a rescue, and a job
-         * dungeon has no jobs to list. */
+        /* Sky build: no rescue mail (Red's friend rescue is not in it), so it is
+         * never out on a rescue. Jobs do exist there (EoS's guild boards), so
+         * their objectives are listed below like Red's. */
         case DUNGEON_MISSION_OUTONRESCUE: {
             unkStruct_203B480 *mail;
             u8 buffer[100];
@@ -121,9 +121,6 @@ static void DisplayMissionObjectives(void)
         }
 #endif
         case DUNGEON_MISSION_ACCEPTEDJOB_RELATED: {
-#ifdef SKY_STORY
-            PrintStringOnWindow(10, 16, sJustGo, sUnknown_203B330->unk10, 0);
-#else
             if (CountJobsinDungeon(sUnknown_203B330->dungeonIndex) == 0)
                 PrintStringOnWindow(10, 16, sJustGo, sUnknown_203B330->unk10, 0);
             else {
@@ -175,7 +172,6 @@ static void DisplayMissionObjectives(void)
                     }
                 }
             }
-#endif
             break;
         }
         case DUNGEON_MISSION_UNK3:

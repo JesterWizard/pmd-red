@@ -491,7 +491,7 @@ EoS's faces for the new Red species (`SKY_RED_SPECIES` in
 [`tools/make_sky_gen4_portraits.py`](../../tools/make_sky_gen4_portraits.py),
 `graphics/portraits_sky/<species>/`): Red's 13 emotions and the extra ones
 (Dizzy 13, Sigh 16 and now **Stunned** 17, a word in `EXTRA_EMOTIONS` and in
-`SKY_EXTRA_EMOTIONS` of `convert_custom_portraits.py`, for Chatot).
+`SKY_EXTRA_EMOTIONS` of `tools/convert_custom_portraits.py`, for Chatot).
 
 | Species | EoS faces exported | Chapter 3 uses |
 |---|---|---|
@@ -520,7 +520,7 @@ Faces only one species needs (`SKY_RED_EXTRA_FACES` in
   brother: the shop shows his Normal face where Red's shows one.
 - **Wigglytuff's Special2** (EoS `FACE_SPECIAL2`, emotion 18) is
   `EMOTION_SPECIAL2`: `Special2.png`, `SKY_EXTRA_EMOTIONS` in
-  `convert_custom_portraits.py` and the importer's `FACES`. Chapter 3's free
+  `tools/convert_custom_portraits.py` and the importer's `FACES`. Chapter 3's free
   roam keeps only um0301's scenario-4 branch, which does not use it.
 
 These two faces and the shop lines are not in the repository: generate them

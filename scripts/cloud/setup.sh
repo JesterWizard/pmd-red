@@ -102,6 +102,9 @@ for p in "${APT_PKGS[@]}"; do
 done
 
 if (( ${#missing_pkgs[@]} )); then
+  if [[ -n "$SUDO" ]] && ! $SUDO -n true 2>/dev/null; then
+    die "apt packages are missing (${missing_pkgs[*]}) and sudo needs a password. Run scripts/cloud/preflight.sh (it builds the headless emulator from third_party/ without apt), or install the packages as root."
+  fi
   log "apt: installing ${missing_pkgs[*]}"
   $SUDO apt-get update -qq
   $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends "${missing_pkgs[@]}"

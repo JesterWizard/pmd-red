@@ -14,6 +14,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from concurrent.futures import ProcessPoolExecutor
 
@@ -21,12 +22,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import drivers  # noqa: E402
+import boot  # noqa: E402
 import checks  # noqa: E402,F401  (registers the checks)
 from harness import (ERROR, FAIL, PASS, REGISTRY, SKIP, XFAIL, XPASS, Result, Run,  # noqa: E402
                      run_task)
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 OUT = os.path.join(ROOT, "build", "sky_tests")
+# Screenshots never live in the repository's build/: keep them with the other
+# run artifacts (override with PMD_RED_ARTIFACTS).
+ARTIFACTS = os.environ.get("PMD_RED_ARTIFACTS", os.path.join(tempfile.gettempdir(), "pmd-red"))
+SHOTS = os.path.join(ARTIFACTS, "sky_tests", "shots")
 TOOL = os.path.join(ROOT, "build", "tools", "mgba_rpc")
 
 # Every dungeon floor of the perf ROM comes from this seed, so Beach Cave B1F
@@ -55,8 +61,16 @@ ROCK_PATH_SEED = 11   # seed 7's Rock Path B5F stops the stairs walker
 # Test ROMs: make variables, the input driver and how many frames to play.
 # "sky" (the plain build) is built last so pmd_red.gba is the normal ROM again.
 ROMS = {
+    # One runtime debug-boot ROM serves every DEBUG_BOOT_* run below: the
+    # harness writes the event / floor / seed / level / scenario into
+    # gDebugBootConfig (include/debug_boot.h) before New Game. Runs that
+    # change code (DEBUG_SKY_TREASURE / DEBUG_EOS_ITEMS) get their own build.
+    "debugboot": dict(vars=["DEBUG_BOOT_RUNTIME=1"], driver=drivers.story, frames=1,
+                      what="the runtime debug boot (every DEBUG_BOOT_* run plays this ROM)"),
     "divide": dict(vars=["DEBUG_BOOT_EVENT=EVENT_DIVIDE"], driver=drivers.divide, frames=23000,
                    what="chapter 1 from the storm to Beach Cave B1F"),
+    "objectives": dict(vars=["DEBUG_BOOT_EVENT=EVENT_DIVIDE"], driver=drivers.objectives,
+                       frames=21000, what="Beach Cave B1F: the Others menu's Mission objectives with a job accepted"),
     "pit": dict(vars=["DEBUG_BOOT_EVENT=EVENT_DIVIDE", "DEBUG_BOOT_FLOOR=5"], driver=drivers.pit,
                 frames=21000, what="chapter 1, then Beach Cave Pit (B5F) and the boss fight"),
     "perf": dict(vars=["DEBUG_BOOT_EVENT=EVENT_DIVIDE", f"DEBUG_BOOT_SEED={PERF_SEED}"], driver=drivers.perf,
@@ -166,7 +180,8 @@ ROMS = {
     "ch10dusk": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH10_DAY_END_EVENT", "DEBUG_BOOT_SCENARIO=12,4"],
                      driver=drivers.ch10dusk, frames=30000,
                      what="(12, 4)'s end: EVENT_M11_06_07 (dinner with Dusknoir, the dream) to (13, 0)'s morning"),
-    "ch10b": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH10B_START"], driver=drivers.ch10b, frames=40000,
+    "ch10b": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH10B_START", "DEBUG_BOOT_SCENARIO=13,0"],
+                  driver=drivers.ch10b, frames=40000,
                  what="chapter 10b from (13, 0): the address, the gate (13, 1), the crossroads' Amp Plains: "
                       "EVENT_M12_02 into the dungeon (13, 2)"),
     "ch10b_rest": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH10B_START", "DEBUG_BOOT_SCENARIO=13,2"],
@@ -270,9 +285,22 @@ ROMS = {
 }
 
 
+def own_build(name):
+    """Whether this run needs a test ROM of its own (rather than debugboot)."""
+    spec = ROMS[name]
+    if "rom" in spec:
+        return False
+    if name in ("debugboot", "sky"):
+        return True
+    return any(var.startswith(("DEBUG_SKY_TREASURE=", "DEBUG_EOS_ITEMS=")) for var in spec["vars"])
+
+
 def rom_file(name):
-    """The test ROM a run plays (runs of the plain ROM share its build)."""
-    return ROMS[name].get("rom", name)
+    """The test ROM a run plays (plain builds and debugboot are shared)."""
+    spec = ROMS[name]
+    if "rom" in spec:
+        return spec["rom"]
+    return name if own_build(name) else "debugboot"
 
 COLOURS = {PASS: "32", XPASS: "32", FAIL: "31", ERROR: "31", XFAIL: "33", SKIP: "90"}
 
@@ -281,11 +309,65 @@ def paint(status, use):
     return f"\033[{COLOURS[status]}m{status:<5}\033[0m" if use else f"{status:<5}"
 
 
+# `--changed`: which runs a changed file can affect. A path that matches no
+# rule runs everything (safe); documentation changes run nothing.
+CHANGE_RULES = [
+    (("src/post_office_guide2.c",), {"objectives"}),
+    (("src/dungeon_menu_others.c", "src/dungeon_main.c", "include/ui_style.h",
+      "src/text_2.c", "src/text_3.c"),
+     {"objectives", "divide"}),
+    (("src/code_80958E8.c", "src/pelipper_board.c", "src/pokemon_mail", "src/wonder_mail",
+      "src/mailbox.c", "src/mission_reward.c", "src/thank_you", "src/code_803B344.c",
+      "src/code_803C1B4.c", "include/structs/str_wonder_mail.h", "include/code_80958E8.h",
+      "include/constants/mailbox.h", "include/constants/wonder_mail.h"),
+     {"objectives", "divide", "jobreward", "jobtreasure", "boards", "treasure"}),
+    (("src/dungeon_", "src/run_dungeon.c", "include/structs/str_dungeon.h"),
+     {"divide", "pit", "perf", "objectives"}),
+    (("scripts/cloud/sky_regression/checks/jobs.py", "scripts/cloud/sky_regression/checks/dungeon.py"),
+     {"objectives", "jobreward", "divide"}),
+]
+
+
+def changed_paths():
+    out = subprocess.run(["git", "diff", "--name-only", "HEAD"], cwd=ROOT,
+                         capture_output=True, text=True).stdout
+    untracked = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"], cwd=ROOT,
+                               capture_output=True, text=True).stdout
+    ignore = ("build/", "baserom.", ".commandcode/", "documentation/")
+    return [p for p in (out + untracked).splitlines()
+            if p and not p.startswith(ignore) and not p.endswith((".md", ".txt"))]
+
+
+def changed_checks(sel):
+    paths = changed_paths()
+    if not paths:
+        print("  only documentation or generated files changed")
+        return []
+    runs, unmatched = set(), []
+    for path in paths:
+        hit = next((rs for prefixes, rs in CHANGE_RULES
+                    if any(path == s or path.startswith(s) or s in path for s in prefixes)), None)
+        if hit is None:
+            unmatched.append(path)
+        else:
+            runs |= hit
+    if unmatched:
+        print("  no rule for " + ", ".join(unmatched[:4]) + ("..." if len(unmatched) > 4 else "")
+              + ": running every check")
+        return sel
+    return [c for c in sel if c.rom in runs]
+
+
 def build_rom(name, logs, jobs):
     log = os.path.join(logs, f"make_{name}.log")
+    args = list(ROMS[name]["vars"])
+    if name not in ("sky", "debugboot") and "DEBUG_BOOT_RUNTIME=1" not in args:
+        # A code-changing run (treasure / items): its own build, still with
+        # the runtime debug boot for the event.
+        args.append("DEBUG_BOOT_RUNTIME=1")
     t0 = time.time()
     with open(log, "w") as fh:
-        rc = subprocess.run(["make", f"-j{jobs}", *ROMS[name]["vars"]], cwd=ROOT,
+        rc = subprocess.run(["make", f"-j{jobs}", *args], cwd=ROOT,
                             stdout=fh, stderr=subprocess.STDOUT).returncode
     if rc:
         print(f"  make {name}: FAILED (log {log})")
@@ -294,7 +376,7 @@ def build_rom(name, logs, jobs):
     d = os.path.join(OUT, "roms")
     shutil.copy(os.path.join(ROOT, "pmd_red.gba"), os.path.join(d, f"{name}.gba"))
     shutil.copy(os.path.join(ROOT, "pmd_red.elf"), os.path.join(d, f"{name}.elf"))
-    print(f"  {name:<7} {' '.join(ROMS[name]['vars']) or '(plain build)'}  {time.time() - t0:.0f}s")
+    print(f"  {name:<12} {' '.join(args) or '(plain build)'}  {time.time() - t0:.0f}s")
     return True
 
 
@@ -303,8 +385,10 @@ def play(name, check_names):
     cs = [c for c in REGISTRY if c.name in check_names]
     spec = ROMS[name]
     rom = rom_file(name)
+    boot_cfg = None if rom == "sky" else boot.parse(spec["vars"])
     run = Run(name, os.path.join(OUT, "roms", f"{rom}.gba"), os.path.join(OUT, "roms", f"{rom}.elf"),
-              spec["driver"], spec["frames"], cs, os.path.join(OUT, "shots"), TOOL)
+              spec["driver"], spec["frames"], cs, SHOTS, TOOL, boot_cfg,
+              states_dir=os.path.join(OUT, "states"))
     t0 = time.time()
     res = run.execute()
     return name, [(r.check.name, r.status, r.msg, r.artifacts) for r in res], run.frame, time.time() - t0
@@ -314,6 +398,8 @@ def main():
     ap = argparse.ArgumentParser(description="Sky demake regression suite (headless).")
     ap.add_argument("-k", action="append", default=[], metavar="TEXT",
                     help="only checks whose name contains TEXT (repeatable)")
+    ap.add_argument("--changed", action="store_true",
+                    help="only checks a changed file can affect (see CHANGE_RULES)")
     ap.add_argument("--rom", action="append", default=[], choices=list(ROMS) + ["vanilla", "tools"],
                     help="only checks on this test ROM (repeatable)")
     ap.add_argument("--no-build", action="store_true",
@@ -321,14 +407,17 @@ def main():
     ap.add_argument("--no-vanilla", action="store_true",
                     help="skip the STORY=vanilla sha1 check (saves about a minute)")
     ap.add_argument("--list", action="store_true", help="list the checks and exit")
-    ap.add_argument("-j", "--jobs", type=int, default=min(4, os.cpu_count() or 1),
-                    help="emulator runs in parallel (default: up to 4)")
+    ap.add_argument("-j", "--jobs", type=int, default=min(8, os.cpu_count() or 1),
+                    help="emulator runs in parallel (default: up to 8)")
     args = ap.parse_args()
     colour = sys.stdout.isatty()
 
     sel = [c for c in REGISTRY
            if (not args.k or any(k in c.name for k in args.k))
            and (not args.rom or c.rom in args.rom)]
+    if args.changed:
+        sel = changed_checks(sel)
+        print(f"== changed: {len(sel)} check(s)")
     if args.list:
         for c in REGISTRY:
             mark = f"  [xfail: {c.xfail}]" if c.xfail else ""
@@ -336,15 +425,15 @@ def main():
         return 0
     if not sel:
         print("no checks selected")
-        return 2
+        return 0 if args.changed else 2
 
     t_start = time.time()
     os.makedirs(os.path.join(OUT, "roms"), exist_ok=True)
     logs = os.path.join(OUT, "logs")
     os.makedirs(logs, exist_ok=True)
-    shots = os.path.join(OUT, "shots")
+    shots = SHOTS
     shutil.rmtree(shots, ignore_errors=True)
-    env = dict(root=ROOT, out=OUT, logs=logs,
+    env = dict(root=ROOT, out=OUT, logs=logs, shots=SHOTS,
                roms={n: os.path.join(OUT, "roms", f"{rom_file(n)}.gba") for n in ROMS})
     results = {}
 
@@ -408,7 +497,8 @@ def main():
         print(f"{paint(r.status, colour)} {c.name:<28} [{c.rom}] {c.desc}")
         print(f"      {r.msg}")
         for a in r.artifacts:
-            print(f"      picture: {os.path.relpath(a, ROOT)}")
+            shown = os.path.relpath(a, ROOT) if a.startswith(ROOT + os.sep) else a
+            print(f"      picture: {shown}")
     took = time.time() - t_start
     order = [PASS, XPASS, XFAIL, FAIL, ERROR, SKIP]
     summary = ", ".join(f"{counts[s]} {s.lower()}" for s in order if s in counts)

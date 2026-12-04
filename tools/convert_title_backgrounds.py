@@ -22,7 +22,7 @@ from pathlib import Path
 
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # the repository root (this file lives in tools/)
 SRC_DIR = ROOT / "graphics" / "title_screen_backgrounds"
 
 # Index 0 = transparent; 1–239 = art. Continue icons use OBJ palette (256+)

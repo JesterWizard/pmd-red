@@ -1,4 +1,8 @@
 #!/bin/bash
+# Disassemble the same region of baserom.gba and pmd_red.gba and diff it.
+# Usage: tools/asmdiff.sh ADDRESS LENGTH   (from the repo root, or anywhere)
+
+cd "$(dirname "$0")/.." || exit 1
 
 if [[ -n "$DEVKITARM" ]]; then
     OBJDUMP_BIN="$DEVKITARM/bin/arm-none-eabi-objdump"

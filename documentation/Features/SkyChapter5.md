@@ -365,6 +365,6 @@ takes a job from each board (look at it with the snaps below).
 
 Debugging: `SKY_REG_EVENTS=1` prints the drivers' steps as they happen;
 `SKY_CH5_SNAPS=1 ... --rom ch5cave -k snaps` writes a frame of each new map
-to `build/sky_tests/shots/` (`SKY_CH5_SNAP_MAPS=MAP_A,MAP_B`: one a second on
+to `$PMD_RED_ARTIFACTS/sky_tests/shots/` (`SKY_CH5_SNAP_MAPS=MAP_A,MAP_B`: one a second on
 those maps; `SKY_OAM_DUMP=FRAME` writes that frame's OAM, the patch tiles and
-OBJ palette 14 to `build/oam_FRAME.bin`).
+OBJ palette 14 to `$PMD_RED_ARTIFACTS/oam_FRAME.bin`).

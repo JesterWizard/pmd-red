@@ -723,7 +723,7 @@ sky build (`SKY_STORY`):
   EoS's numbers ([`src/textbox.c`](../../src/textbox.c),
   [`src/pokemon.c`](../../src/pokemon.c)).
 - A custom portrait with such a face is a `PortraitGfxSky` (20 slots, the same
-  layout; `convert_custom_portraits.py` writes it only for species that have
+  layout; `tools/convert_custom_portraits.py` writes it only for species that have
   one), and its bit in `gCustomPortraitMasks`, now a `u32`
   (`CustomPortraitMask`), says so.
 - A species without the face (Psyduck, Machop, Cubone, most townsfolk) shows

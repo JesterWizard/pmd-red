@@ -10,7 +10,7 @@ from pathlib import Path
 import argparse
 import subprocess
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # the repository root (this file lives in tools/)
 AX_MON_DIR = ROOT / "graphics" / "ax" / "mon"
 GBAGFX = ROOT / "tools" / "gbagfx" / "gbagfx"
 GROUND_LZ_MAGIC = b"GMLZ"

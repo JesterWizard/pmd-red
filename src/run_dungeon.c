@@ -25,6 +25,7 @@
 #include "dungeon_info.h"
 #include "dungeon_entity_movement.h"
 #include "dungeon_config.h"
+#include "debug_boot.h"
 #include "dungeon_engine.h"
 #include "dungeon_generation.h"
 #include "dungeon_items.h"
@@ -189,9 +190,11 @@ void RunDungeon_Async(DungeonSetupStruct *setupPtr)
         else {
             gDungeon->unk644.dungeonLocation = setupPtr->info.sub0.unk0;
         }
-#ifdef DEBUG_BOOT_FLOOR
-        /* Test hook (make DEBUG_BOOT_FLOOR=n): start every run on floor n. */
-        gDungeon->unk644.dungeonLocation.floor = DEBUG_BOOT_FLOOR;
+#if defined(DEBUG_BOOT_FLOOR) || defined(DEBUG_BOOT_RUNTIME)
+        /* Test hook (make DEBUG_BOOT_FLOOR=n, or the runtime build's floor):
+         * start every run on floor n. */
+        if (DEBUG_BOOT_GET_FLOOR() != 0)
+            gDungeon->unk644.dungeonLocation.floor = DEBUG_BOOT_GET_FLOOR();
 #endif
 
         gDungeon->unk644.unk30 = 0;
@@ -263,10 +266,12 @@ void RunDungeon_Async(DungeonSetupStruct *setupPtr)
         gDungeon->unk0 = 0;
         if (!r6) {
             gDungeon->unk644.unk3C = GenerateDungeonRNGSeed();
-#ifdef DEBUG_BOOT_SEED
-            /* Test hook (make DEBUG_BOOT_SEED=n): every floor is generated
-             * from this seed, so a test ROM always gets the same layout. */
-            gDungeon->unk644.unk3C = DEBUG_BOOT_SEED;
+#if defined(DEBUG_BOOT_SEED) || defined(DEBUG_BOOT_RUNTIME)
+            /* Test hook (make DEBUG_BOOT_SEED=n, or the runtime build's seed):
+             * every floor is generated from this seed, so a test ROM always
+             * gets the same layout. */
+            if (DEBUG_BOOT_GET_SEED() != 0)
+                gDungeon->unk644.unk3C = DEBUG_BOOT_GET_SEED();
 #endif
             gDungeon->unk644.unk24 = 10;
             InitDungeonRNG(gDungeon->unk644.unk3C);

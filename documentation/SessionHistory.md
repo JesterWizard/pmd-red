@@ -176,7 +176,7 @@ old script loop.
 
 ## 2026-08-04 — Custom title-screen backgrounds
 
-Docs: [`documentation/Features/CustomTitleBackgrounds.md`](documentation/Features/CustomTitleBackgrounds.md).
+Docs: [`documentation/Features/CustomTitleBackgrounds.md`](Features/CustomTitleBackgrounds.md).
 
 ### What changed
 - Source art: `graphics/title_screen_backgrounds/title_01.png` … `title_06.png`
@@ -201,7 +201,7 @@ Docs: [`documentation/Features/CustomTitleBackgrounds.md`](documentation/Feature
 
 ## 2026-08-04 — Custom title BGs → 8bpp
 
-Docs: [`documentation/Features/CustomTitleBackgrounds.md`](documentation/Features/CustomTitleBackgrounds.md).
+Docs: [`documentation/Features/CustomTitleBackgrounds.md`](Features/CustomTitleBackgrounds.md).
 
 ### What changed
 - Converter emits **8bpp** tiles + up to **239** art colors (index 0 reserved).
@@ -355,7 +355,7 @@ scroll / rect / ShowWindows hooks.
 
 ## 2026-10-26 — Chapter title cards
 
-Docs: [`documentation/Features/ChapterTitles.md`](documentation/Features/ChapterTitles.md).
+Docs: [`documentation/Features/ChapterTitles.md`](Features/ChapterTitles.md).
 
 ### What changed
 - Main story split into 10 chapters following the game's own episodes
@@ -386,14 +386,14 @@ Set `.chapter_titles = FALSE`, or drop `src/chapter_titles.c` and the hooks in
 
 ## 2026-10-26 — Spinda's Café: Recycle Shop, tickets, Spinda's dance, team tables
 
-Docs: [`documentation/Features/SpindaCafe.md`](documentation/Features/SpindaCafe.md).
+Docs: [`documentation/Features/SpindaCafe.md`](Features/SpindaCafe.md).
 
 ### What changed
 - New items 240–244: Prize / Silver / Gold / Prism Ticket and Wonder Gummi
   (`NUMBER_OF_ITEM_IDS` 245). Wonder Gummi picks the best gummi type for the
   eater (`GetBestGummiIndexForTypes`). The new IDs are in `gInvalidItemIDs`
   and skipped by mail jobs (`ITEM_FIRST_CUSTOM`). `tools/dungeonjson` knows them,
-  and `dungeon_item.mk` now rebuilds spawn sets when the tool changes. The
+  and `make/dungeon_item.mk` now rebuilds spawn sets when the tool changes. The
   spawn-set decoders clamp at the end of the array.
 - Recycle Shop rewritten Sky-style: Trade (18 unlockable offers), Get Ticket
   (4/6/8/10 items, rank-gated), Lottery (three cards, loss/win/big-win pools),
@@ -420,7 +420,7 @@ Revert the branch. Removing the items requires dropping IDs 240–244 from
 
 ## 2026-10-26 — Postgame boss recruit toggle
 
-Docs: [`documentation/Features/BossRecruit.md`](documentation/Features/BossRecruit.md).
+Docs: [`documentation/Features/BossRecruit.md`](Features/BossRecruit.md).
 
 ### What changed
 - Runtime toggle `boss_recruit` (default off): after `QUEST_CAN_CHANGE_LEADER`,
@@ -442,7 +442,7 @@ call sites.
 
 ## 2026-10-26 — UI styles: Explorers of Sky windows
 
-Docs: [`documentation/Features/UiStyles.md`](documentation/Features/UiStyles.md).
+Docs: [`documentation/Features/UiStyles.md`](Features/UiStyles.md).
 
 ### What changed
 - Runtime field `ui_style` (`UI_STYLE_RED` default, `UI_STYLE_SKY`): Sky
@@ -474,7 +474,7 @@ Set `.ui_style = UI_STYLE_RED`, or drop `src/ui_style.c` and its hooks.
 
 ## 2026-10-26 — Custom portraits: special NPC slots (Lombre fix)
 
-Docs: [`documentation/Features/CustomPortraits.md`](documentation/Features/CustomPortraits.md#special-npc-slots).
+Docs: [`documentation/Features/CustomPortraits.md`](Features/CustomPortraits.md#special-npc-slots).
 
 ### What changed
 - Cutscene portraits for the purple Kecleon (lives 0x47), Lombre (0x4D) and
@@ -492,7 +492,7 @@ Restore the post-open `switch (portraitPtr->unk0)` in `ScriptSetPortraitInfo`.
 
 ## 2026-10-27 — Cloud build/screenshot workflow and fresh-clone fixes
 
-Docs: [`documentation/cloud_sessions.md`](documentation/cloud_sessions.md).
+Docs: [`documentation/cloud_sessions.md`](cloud_sessions.md).
 
 ### What changed
 - Cloud bootstrap: `.claude/settings.json` registers `.claude/hooks/session-start.sh`
@@ -536,9 +536,9 @@ Docs: [`documentation/cloud_sessions.md`](documentation/cloud_sessions.md).
 
 ## 2026-10-28 — Spinda's Café: collision, layering, talk zones, streamer lag
 
-Docs: [`documentation/Features/SpindaCafe.md`](documentation/Features/SpindaCafe.md),
-[`documentation/gba_techniques/DynamicTileLoading.md`](documentation/gba_techniques/DynamicTileLoading.md),
-[`documentation/cloud_sessions.md`](documentation/cloud_sessions.md).
+Docs: [`documentation/Features/SpindaCafe.md`](Features/SpindaCafe.md),
+[`documentation/gba_techniques/DynamicTileLoading.md`](gba_techniques/DynamicTileLoading.md),
+[`documentation/cloud_sessions.md`](cloud_sessions.md).
 
 ### What changed
 - **Collision:** `tools/convert_ground_map_png.py` builds rows 0–37 from the
@@ -601,8 +601,8 @@ Docs: [`documentation/Features/SpindaCafe.md`](documentation/Features/SpindaCafe
 
 ## 2026-10-28 — ROM size: AT4PX intro/title art, ground file aliases
 
-Docs: [`documentation/rom_size_report.md`](documentation/rom_size_report.md),
-[`documentation/rom_asset_sizes.md`](documentation/rom_asset_sizes.md).
+Docs: [`documentation/rom_size_report.md`](rom_size_report.md),
+[`documentation/rom_asset_sizes.md`](rom_asset_sizes.md).
 
 ### What changed
 - **Intro/title art as AT4PX (`ba432f97c`):** `convert_friend_area_backgrounds.py`

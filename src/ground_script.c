@@ -18,6 +18,7 @@
 #include "code_80A26CC.h"
 #include "debug.h"
 #include "dungeon_info.h"
+#include "debug_boot.h"
 #include "event_flag.h"
 #include "exclusive_pokemon.h"
 #include "friend_area.h"
@@ -2194,18 +2195,20 @@ static s32 ExecuteScriptCommand(Action *action)
             }
             case CMD_BYTE_3D: {
                 s32 i;
-#ifdef DEBUG_BOOT_EVENT
+#if defined(DEBUG_BOOT_EVENT) || defined(DEBUG_BOOT_RUNTIME)
                 /* Test hook: no naming screen, so scripted runs don't stall;
                  * a nameless Pokémon takes its species name. */
-                if ((s16)curCmd.arg1 != -1) {
-                    Pokemon *mon = sub_80A8D54((s16) curCmd.arg1);
-                    if (mon != NULL && mon->name[0] == '\0') {
-                        const char *sp = GetMonSpecies(mon->speciesNum);
-                        for (i = 0; i < POKEMON_NAME_LENGTH && sp[i] != '\0'; i++)
-                            mon->name[i] = sp[i];
+                if (DEBUG_BOOT_IS_ON()) {
+                    if ((s16)curCmd.arg1 != -1) {
+                        Pokemon *mon = sub_80A8D54((s16) curCmd.arg1);
+                        if (mon != NULL && mon->name[0] == '\0') {
+                            const char *sp = GetMonSpecies(mon->speciesNum);
+                            for (i = 0; i < POKEMON_NAME_LENGTH && sp[i] != '\0'; i++)
+                                mon->name[i] = sp[i];
+                        }
                     }
+                    break;
                 }
-                break;
 #endif
                 if ((s16)curCmd.arg1 != -1) {
                     Pokemon *mon = sub_80A8D54((s16) curCmd.arg1);

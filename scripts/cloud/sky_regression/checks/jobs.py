@@ -6,12 +6,22 @@ Bidoof, Poké and an Oran Berry) at (4, 7), and plays the day's end: the
 rewards at the guild's B1F, then dinner."""
 
 import re
+import struct
 
 from harness import check, expect, fail
+from probes import count_color
 
 MONEY_OFF = 0x2D0         # TeamInventory.teamMoney (include/structs/str_items.h)
 JOB_SLOTS_OFF = 0xF0      # unkStruct_203B490.jobSlots (include/code_80958E8.h)
 MAIL_SIZE = 0x14          # WonderMail
+# unkDungeon644: dungeonLocation at 0x644, missionKind 0x34 into it
+# (include/structs/str_dungeon.h).
+DUNGEON_644_OFF = 0x644
+MISSION_KIND_OFF = DUNGEON_644_OFF + 0x34
+MISSION_ACCEPTEDJOB_RELATED = 2
+MAIL_TYPE_TAKEN_JOB = 6
+MISSION_RESCUE_CLIENT = 0
+MONSTER_STARLY, MONSTER_SHELLOS = 433, 459   # include/constants/sky_gen4.h
 
 # (what, text it must contain), in order: EoS MESSAGE/text_e.str 619, 649,
 # 622, 672, then 610, 647, 622 and the item
@@ -29,6 +39,40 @@ LINES = [
 
 def plain(text):
     return re.sub(r"#C.|#R|#c\{..\}|#r|#\+", "", text)
+
+
+@check("objectives", "Mission objectives in a dungeon lists an accepted job (its floor and target, the name in "
+                     "yellow), not just \"Just go!\"")
+def mission_objectives_job(t):
+    f = yield from t.wait_event("dungeon_control")
+    gd = f.u32(t.syms["gDungeon"])
+    dungeon = f.u8(gd + DUNGEON_644_OFF)
+    # A job taken from EoS's Job Bulletin Board, and the job run that entering
+    # its dungeon makes (DUNGEON_MISSION_ACCEPTEDJOB_RELATED, as in Red).
+    mail = bytearray(MAIL_SIZE)
+    mail[0] = MAIL_TYPE_TAKEN_JOB
+    mail[1] = MISSION_RESCUE_CLIENT
+    mail[4] = dungeon                         # dungeonSeed.location.id
+    mail[5] = 3                               # dungeonSeed.location.floor
+    struct.pack_into("<h", mail, 0xC, MONSTER_STARLY)    # clientSpecies
+    struct.pack_into("<h", mail, 0xE, MONSTER_SHELLOS)   # targetSpecies
+    jobs = f.u32(t.syms["gUnknown_203B490"]) + JOB_SLOTS_OFF
+    t.run.emu.write(jobs, bytes(mail))
+    t.run.emu.write(gd + MISSION_KIND_OFF, bytes([MISSION_ACCEPTEDJOB_RELATED]))
+
+    f = yield from t.wait_event("objectives_shown")
+    t.snap(f, "objectives")
+    t.run.emu.write(gd + MISSION_KIND_OFF, b"\x00")   # the story dungeon again
+
+    # The window at (2,2): its job line at y 32-45, where the format is
+    # "  3F  Rescue {COLOR YELLOW}Shellos{RESET}"; "Just go!" is white only.
+    row = f.region(24, 32, 170, 46)
+    yellow = count_color(row, (255, 255, 0))
+    white = count_color(row, (255, 255, 255))
+    expect(yellow > 20, f"the job line has {yellow} yellow pixels ({white} white): the accepted job's name is "
+                        "missing (\"Just go!\")")
+    expect(white > 20, f"the job line has {white} white pixels: no floor or mission text")
+    return f"the job line: {white} white pixels (3F, Rescue), {yellow} yellow (Shellos)"
 
 
 @check("jobreward", "Back from a job run with two jobs done: EoS's rewards at the guild's B1F in order (Officer "

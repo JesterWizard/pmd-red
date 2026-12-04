@@ -3,7 +3,7 @@
 Measured size report for the ROM size pass that ran on 2026-10-28, from master
 `c334a10fd` to `188fe7e3e`. Background and the full timeline are in
 [`rom_asset_sizes.md`](rom_asset_sizes.md). Session entries are in
-`SESSION_HISTORY.md`.
+`SessionHistory.md`.
 
 ## Summary
 
@@ -42,8 +42,8 @@ The custom art was linked as **AT4PN**, an uncompressed container.
 | Friend-area intro art (57 files, `graphics/custom/backgrounds/*.png`, also used by chapter title cards) | 2,422,607 | 1,685,039 | −737,568 |
 | Title-screen art (6 files, `graphics/title_screen_backgrounds/*.png`) | 251,434 | 145,242 | −106,192 |
 
-- The converters `convert_friend_area_backgrounds.py` and
-  `convert_title_backgrounds.py` now write **AT4PX** (PX compression, via
+- The converters `tools/convert_friend_area_backgrounds.py` and
+  `tools/convert_title_backgrounds.py` now write **AT4PX** (PX compression, via
   skytemple-files). The retail decompressor `DecompressAT` already handles
   AT4PX, so no new decoder was added.
 - The loaders used to size their buffer from header bytes 5..6. For AT4PX,
@@ -87,7 +87,7 @@ The custom art was linked as **AT4PN**, an uncompressed container.
 
 By then the sky story had grown the ROM to 28,571,229 bytes (85.1% of 32 MiB,
 4,983,203 bytes free). Data the game loads a piece at a time is now one BIOS
-LZ77 blob per piece (`tools/lz_chunks.py`, rules in `graphics.mk`, packs built
+LZ77 blob per piece (`tools/lz_chunks.py`, rules in `make/graphics.mk`, packs built
 from the committed `.tiles` / `.4bpp`):
 
 | Data | Piece | Before | After | Loaded by |

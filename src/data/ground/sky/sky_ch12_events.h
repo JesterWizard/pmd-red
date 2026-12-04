@@ -186,7 +186,7 @@ static const struct ScriptCommand s_script_SKY_CH12_AFTER_SAVE[] = {
  * (EVENT_M15_10_12). */
 static const struct ScriptCommand s_script_SKY_CH12_START[] = {
     DEBUGINFO_O(14006),
-#ifdef DEBUG_BOOT_SCENARIO
+#if defined(DEBUG_BOOT_SCENARIO) || defined(DEBUG_BOOT_RUNTIME)
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 15, 4, /* to label */ 1),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 16, 0, /* to label */ 1),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 16, 1, /* to label */ 2),

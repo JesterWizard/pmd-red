@@ -62,7 +62,7 @@ The text system normally paints map column 0 with tiles `0x279` / `0x27A` (an 8p
 
 ### Converter model
 
-`convert_title_backgrounds.py`:
+`tools/convert_title_backgrounds.py`:
 
 | Constraint | Value | Notes |
 |------------|------:|-------|
@@ -84,10 +84,10 @@ The text system normally paints map column 0 with tiles `0x279` / `0x27A` (an 8p
 3. Optional manual convert:
 
 ```bash
-python3 convert_title_backgrounds.py
+python3 tools/convert_title_backgrounds.py
 # or force all:
 rm -f graphics/title_screen_backgrounds/*.at4pn graphics/title_screen_backgrounds/*.pal
-python3 convert_title_backgrounds.py
+python3 tools/convert_title_backgrounds.py
 ```
 
 4. To add a **7th** background: extend `CUSTOM_TITLE_BG_COUNT`, add `INCBIN` + `ctitleN` / `ctitleNp` entries in `src/custom_title_backgrounds.c` (names must stay sorted for `OpenFile` binary search), and update `LoadTitleScreen` name tables.
@@ -115,7 +115,7 @@ Set `.custom_title_backgrounds = FALSE` in `configs/runtime.c`. No need to delet
 | BG registers | `UpdateBGControlRegisters` in `src/reg_control.c` | SB 6–8 + BG3 SB 31 / CHARBASE1 / 256-color |
 | Tilemap DMA | `DoScheduledMemCopies` / `CopyBgTilemaps0And1` in `src/graphics_memory.c` | Copies to bases 6–8 / 31 when flag set |
 | Left gutter | `sub_8009388` / `sub_8009408` in `src/text_3.c` | Transparent column 0 while title 8bpp |
-| Converter | `convert_title_backgrounds.py` | PNG → AT4PN + `.pal` |
+| Converter | `tools/convert_title_backgrounds.py` | PNG → AT4PN + `.pal` |
 | Build hook | `title-bg-convert` / `TITLE_BG_STAMP` in `Makefile` | Order-only dep for archive object |
 
 ---
