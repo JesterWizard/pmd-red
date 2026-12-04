@@ -3,7 +3,8 @@
 #
 # Usage: scripts/cloud/screenshot.sh [OUT_DIR] [-- extra mgba_shot args]
 #
-#   OUT_DIR  output directory, relative to the repo root (default build/screenshots)
+#   OUT_DIR  output directory (default: $PMD_RED_ARTIFACTS/screenshots, i.e.
+#            /tmp/pmd-red/screenshots; the repo's build/ holds no screenshots)
 #   extra    arguments passed to mgba_shot after the ROM and output prefix.
 #            Without them the default run is:
 #              --frames 1800 --every 300 --press 600:START --press 900:A
@@ -19,13 +20,15 @@ usage() {
 	cat <<'EOF'
 usage: scripts/cloud/screenshot.sh [OUT_DIR] [-- extra mgba_shot args]
 
-  OUT_DIR  output directory relative to the repo root (default: build/screenshots)
+  OUT_DIR  output directory (default: $PMD_RED_ARTIFACTS/screenshots, i.e.
+           /tmp/pmd-red/screenshots)
   extra    passed to build/tools/mgba_shot after ROM and OUT_PREFIX; see
            `build/tools/mgba_shot --help` once the tool is built.
 EOF
 }
 
-OUT_DIR="build/screenshots"
+ARTIFACTS="${PMD_RED_ARTIFACTS:-${TMPDIR:-/tmp}/pmd-red}"
+OUT_DIR="$ARTIFACTS/screenshots"
 if [[ $# -gt 0 ]]; then
 	case "$1" in
 	-h | --help)

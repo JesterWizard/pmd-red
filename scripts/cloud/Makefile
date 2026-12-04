@@ -4,15 +4,16 @@
 #
 # Not included by the root Makefile: run `make -C scripts/cloud` explicitly.
 #
-#   all (default)  mgba_shot, mgba_rpc against the system libmgba
-#                  (libmgba-dev: headers in /usr/include/mgba) and libpng-dev
-#   vendored       mgba_shot_vendored, mgba_rpc_vendored against the static
-#                  libmgba built from third_party/mgba
+#   all (default)  mgba_shot, mgba_rpc: against the system libmgba when its
+#                  headers are installed (libmgba-dev), otherwise against the
+#                  static libmgba built from third_party/mgba
+#   vendored       mgba_shot_vendored, mgba_rpc_vendored (always vendored)
 #   melonds        melonds_rpc against the melonDS core built from
 #                  third_party/melonDS
 #
 # `vendored` and `melonds` need the libraries built first:
-# scripts/cloud/build_emulators.sh does both steps.
+# scripts/cloud/build_emulators.sh does both steps. scripts/cloud/preflight.sh
+# builds exactly what is missing without sudo.
 
 TOOL_DIR := ../../build/tools
 EMU_DIR := ../../build/emu
@@ -25,6 +26,16 @@ MELONDS := $(TOOL_DIR)/melonds_rpc
 
 MGBA_PREFIX := $(EMU_DIR)/mgba-install
 MGBA_LIB := $(MGBA_PREFIX)/lib/libmgba.a
+# Use the system libmgba when it is installed, else the vendored static one.
+# The vendored library contains the GL renderer, so its objects want libGL.
+MGBA_SYSTEM := $(wildcard /usr/include/mgba/core/core.h)
+ifeq ($(MGBA_SYSTEM),)
+MGBA_CFLAGS := -I$(MGBA_PREFIX)/include
+MGBA_LIBS := $(MGBA_LIB) -lGL -lGLESv2
+else
+MGBA_CFLAGS :=
+MGBA_LIBS := -lmgba
+endif
 MELONDS_SRC := ../../third_party/melonDS/src
 MELONDS_BUILD := $(EMU_DIR)/melonDS/src
 MELONDS_LIBS := $(MELONDS_BUILD)/libcore.a $(MELONDS_BUILD)/teakra/src/libteakra.a
@@ -42,17 +53,17 @@ vendored: $(VTOOL) $(VRPC)
 
 melonds: $(MELONDS)
 
-$(TOOL): mgba_shot.c Makefile | $(TOOL_DIR)
-	cc -std=c11 -Wall -Wextra -O2 mgba_shot.c -o $@ -lmgba -lpng
+$(TOOL): mgba_shot.c Makefile $(if $(MGBA_SYSTEM),,$(MGBA_LIB)) | $(TOOL_DIR)
+	cc -std=c11 -Wall -Wextra -O2 $(MGBA_CFLAGS) mgba_shot.c -o $@ $(MGBA_LIBS) -lpng -lm -lpthread
 
-$(RPC): mgba_rpc.c Makefile | $(TOOL_DIR)
-	cc -std=c11 -Wall -Wextra -O2 mgba_rpc.c -o $@ -lmgba
+$(RPC): mgba_rpc.c Makefile $(if $(MGBA_SYSTEM),,$(MGBA_LIB)) | $(TOOL_DIR)
+	cc -std=c11 -Wall -Wextra -O2 $(MGBA_CFLAGS) mgba_rpc.c -o $@ $(MGBA_LIBS) -lm -lpthread
 
 $(VTOOL): mgba_shot.c Makefile $(MGBA_LIB) | $(TOOL_DIR)
-	cc -std=c11 -Wall -Wextra -O2 -I$(MGBA_PREFIX)/include mgba_shot.c -o $@ $(MGBA_LIB) -lpng -lm -lpthread
+	cc -std=c11 -Wall -Wextra -O2 -I$(MGBA_PREFIX)/include mgba_shot.c -o $@ $(MGBA_LIB) -lpng -lm -lpthread -lGL -lGLESv2
 
 $(VRPC): mgba_rpc.c Makefile $(MGBA_LIB) | $(TOOL_DIR)
-	cc -std=c11 -Wall -Wextra -O2 -I$(MGBA_PREFIX)/include mgba_rpc.c -o $@ $(MGBA_LIB) -lm -lpthread
+	cc -std=c11 -Wall -Wextra -O2 -I$(MGBA_PREFIX)/include mgba_rpc.c -o $@ $(MGBA_LIB) -lm -lpthread -lGL -lGLESv2
 
 $(MELONDS): melonds_rpc.cpp Makefile $(MELONDS_LIBS) | $(TOOL_DIR)
 	c++ -std=c++17 -Wall -O2 $(MELONDS_DEFS) -I$(MELONDS_SRC) -I$(MELONDS_BUILD) melonds_rpc.cpp -o $@ $(MELONDS_LIBS) -lpng -lpthread

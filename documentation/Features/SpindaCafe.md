@@ -131,7 +131,7 @@ Five items use the free IDs 240–244 (`NUMBER_OF_ITEM_IDS` is now 245):
 
 The items are never in dungeon spawn tables or mail-job rewards. They are listed in `gInvalidItemIDs`, and the mail-job loop stops at `ITEM_FIRST_CUSTOM`.
 
-Adding more items: append to [`data/item/item_data.json`](../../data/item/item_data.json), `item_names.s`, `item_descriptions.s`, `include/constants/item.h`, `src/effect_data.c`, the `tools/dungeonjson` item map, and the RescueEditor name/sprite/palette arrays. Spawn sets re-encode automatically: `dungeon_item.mk` depends on the `dungeonjson` tool, and the decoders clamp at the end of the array.
+Adding more items: append to [`data/item/item_data.json`](../../data/item/item_data.json), `item_names.s`, `item_descriptions.s`, `include/constants/item.h`, `src/effect_data.c`, the `tools/dungeonjson` item map, and the RescueEditor name/sprite/palette arrays. Spawn sets re-encode automatically: `make/dungeon_item.mk` depends on the `dungeonjson` tool, and the decoders clamp at the end of the array.
 
 ---
 
@@ -168,7 +168,7 @@ come right after it (after a `LABEL` it is skipped).
 
 ### Map art workflow (BMA is LZ)
 
-The café BMA is read from the committed `data/map_bg_lz/T01P08m.bma.lz` (GMLZ). The BPC `data/map_bg/T01P08c.bpc` stays raw for streaming. Both are referenced in [`src/ground_map_files_10.c`](../../src/ground_map_files_10.c). Regenerating only the raw map is a trap: a new BPC paired with an old BMA garbled the room. The Makefile now has a `ground_lz.stamp` rule. It re-runs `compress_ground_assets.py` whenever a `data/map_bg/*` file (or the script) is newer than the stamp, so the committed `.lz` copies cannot go stale.
+The café BMA is read from the committed `data/map_bg_lz/T01P08m.bma.lz` (GMLZ). The BPC `data/map_bg/T01P08c.bpc` stays raw for streaming. Both are referenced in [`src/ground_map_files_10.c`](../../src/ground_map_files_10.c). Regenerating only the raw map is a trap: a new BPC paired with an old BMA garbled the room. The Makefile now has a `ground_lz.stamp` rule. It re-runs `tools/compress_ground_assets.py` whenever a `data/map_bg/*` file (or the script) is newer than the stamp, so the committed `.lz` copies cannot go stale.
 
 1. Edit `graphics/custom/spinda_cafe.png` or `tools/convert_ground_map_png.py`.
 2. `python3 tools/convert_ground_map_png.py graphics/custom/spinda_cafe.png`

@@ -7,7 +7,7 @@ Retail baseline is a fixed **32.00 MiB** GBA image (`baserom.gba`). The default
 Current modern image: **23,657,497 bytes** (22.56 MiB; **9,896.9 KB / 9,665.0 KiB
 ≈ 9.44 MiB** under 32 MiB, the ROM is 70.5% of retail). Measured figures and
 the 2026-10-28 pass: [`rom_size_report.md`](rom_size_report.md). Reversals:
-`SESSION_HISTORY.md`.
+`SessionHistory.md`.
 
 Percentages below are of the **32 MiB** retail image unless noted.
 
@@ -62,13 +62,13 @@ Largest bucket. Three separate reductions:
 
 | Sub-bucket | Before | After | Saved | Method |
 | --- | ---: | ---: | ---: | --- |
-| AX **tiles** (`.4bpp`) | ~7.67 MiB raw / ~8.04 MiB linked | **~4.93 MiB** LZ | **~2.73 MiB** | `compress_ax_tiles.py` / `make ax-compress` — `GMLZ` + BIOS LZ77; `LZ77UnCompVram` on blit |
-| AX **pose/anim tables** (dedupe) | **~9.77 MiB** | **~6.39 MiB** | **~3.38 MiB** | `dedupe_ax_tables.py` / `make ax-dedupe` |
+| AX **tiles** (`.4bpp`) | ~7.67 MiB raw / ~8.04 MiB linked | **~4.93 MiB** LZ | **~2.73 MiB** | `tools/compress_ax_tiles.py` / `make ax-compress` — `GMLZ` + BIOS LZ77; `LZ77UnCompVram` on blit |
+| AX **pose/anim tables** (dedupe) | **~9.77 MiB** | **~6.39 MiB** | **~3.38 MiB** | `tools/dedupe_ax_tables.py` / `make ax-dedupe` |
 | → pose bodies | 2.06 MiB | 0.81 MiB | 1.25 MiB | Within-species identical `ax_pose` arrays aliased |
 | → anim frames (deduped) | 5.03 MiB | 2.89 MiB | 2.14 MiB | Within-file aliases + cross-species pool |
 | → positions | 1.43 MiB | 1.43 MiB | — | Untouched |
 | → ptr tables / sprite meta | ~1.25 MiB | ~1.25 MiB | — | Untouched |
-| AX **anim LZ** (after dedupe) | **~2.89 MiB** | **~1.69 MiB** | **~1.20 MiB** | `compress_ax_anims.py` / `make ax-anim-compress` |
+| AX **anim LZ** (after dedupe) | **~2.89 MiB** | **~1.69 MiB** | **~1.20 MiB** | `tools/compress_ax_anims.py` / `make ax-anim-compress` |
 
 Anim LZ details: sequences ≤256 B that shrink under LZ ship as `GMLZ` blobs
 under `graphics/ax/anim_lz/`. `AxResInit` decompresses into a **heap-backed
@@ -86,7 +86,7 @@ optional SpriteCollab portraits outside this bucket (`custom_portraits_*`).
 
 | Sub-bucket | Before | After | Method |
 | --- | ---: | ---: | --- |
-| BPC + BMA | ~4.02 MiB | **~2.59 MiB** | `compress_ground_assets.py` / `make ground-compress` (`GMLZ`); runtime in `ground_assets.c` |
+| BPC + BMA | ~4.02 MiB | **~2.59 MiB** | `tools/compress_ground_assets.py` / `make ground-compress` (`GMLZ`); runtime in `ground_assets.c` |
 | BPL + BPA | ~0.64 MiB | ~0.64 MiB | **Still raw** — stay memory-mapped; heap decompress hung boot |
 
 Matching build keeps raw `data/map_bg/` so `make compare` can still match.

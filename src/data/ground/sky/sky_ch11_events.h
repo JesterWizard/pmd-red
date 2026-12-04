@@ -218,7 +218,7 @@ static const struct ScriptCommand s_script_SKY_QUICKSAND_WAY_ON[] = {
  * Mesprit). */
 static const struct ScriptCommand s_script_SKY_CH11_START[] = {
     DEBUGINFO_O(13005),
-#ifdef DEBUG_BOOT_SCENARIO
+#if defined(DEBUG_BOOT_SCENARIO) || defined(DEBUG_BOOT_RUNTIME)
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 15, 3, /* to label */ 4),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 15, 2, /* to label */ 3),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 14, 5, /* to label */ 2),

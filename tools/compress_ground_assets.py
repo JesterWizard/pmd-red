@@ -6,7 +6,7 @@ import argparse
 import subprocess
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # the repository root (this file lives in tools/)
 RAW_DIR = ROOT / "data" / "map_bg"
 COMPRESSED_DIR = ROOT / "data" / "map_bg_lz"
 GBAGFX = ROOT / "tools" / "gbagfx" / "gbagfx"

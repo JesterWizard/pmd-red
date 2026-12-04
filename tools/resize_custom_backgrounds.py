@@ -15,7 +15,7 @@ from pathlib import Path
 
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # the repository root (this file lives in tools/)
 SRC_DIR = ROOT / "graphics" / "custom" / "backgrounds"
 TARGET_WIDTH = 240
 TARGET_HEIGHT = 160

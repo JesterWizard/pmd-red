@@ -15,20 +15,29 @@
 ## Commands
 
 ```bash
+scripts/cloud/preflight.sh      # tools + ROM, <1 s warm, no sudo (do this first)
 make -j$(nproc)                 # build pmd_red.gba (modern hack build)
 make MODERN=0 compare           # retail-matching gate (needs agbcc, see below)
 scripts/cloud/setup.sh          # toolchain, baserom.gba, mgba_shot (--agbcc, --build)
 scripts/cloud/smoke_test.sh     # headless boot check (prints SMOKE TEST PASSED)
-scripts/cloud/screenshot.sh     # screenshots into build/screenshots/
-scripts/cloud/sky_regression.sh # sky demake regression suite (PASS/FAIL per check, ~4 min)
+scripts/cloud/screenshot.sh     # PNGs -> $PMD_RED_ARTIFACTS/screenshots (default /tmp/pmd-red)
+scripts/cloud/sky_regression.sh # full sky regression suite (about 10-20 min; CI gate)
 scripts/cloud/build_emulators.sh # mGBA + melonDS from third_party/ -> build/tools/melonds_rpc, melonds_shot
 scripts/cloud/compare/side_by_side.py -o DIR   # EoS vs GBA: report.txt + contact sheets
 tools/event_editor/chapter_status.py EOS.nds --chapter N   # static: what of EoS chapter N is ported (--scripts NN: its mNN set)
 ```
 
-- Run the sky regression suite after any sky change. `--no-vanilla` skips the
-  vanilla sha1 rebuild; `--no-build -k NAME` reruns checks on the built test
-  ROMs; `--list` lists them. Adding a check: SkyDemake.md, "Testing".
+- Fast loop after a sky change: `scripts/cloud/fast_loop.sh` (preflight +
+  `--changed`) or `scripts/cloud/preflight.sh` then
+  `scripts/cloud/sky_regression.sh --changed`; use `scripts/cloud/sky_repro.py`
+  for a boot/poke/PNG repro. Test ROMs share one runtime debug boot
+  (`DEBUG_BOOT_RUNTIME=1`) and focused runs keep savestates, so this is a
+  seconds-to-minutes loop. Run the **full** suite before pushing
+  (`scripts/cloud/fast_loop.sh --full` or `sky_regression.sh`); CI
+  (`.github/workflows/sky-regression.yml`) runs it on pull requests too.
+  `--no-vanilla` skips the toolchain-specific vanilla sha1; `--no-build -k
+  NAME` reruns checks on the built ROMs; `--list` lists them. Adding a check:
+  SkyDemake.md, "Testing".
 
 - In cloud sessions `setup.sh` runs automatically from a SessionStart hook.
   The hook does not build the ROM.

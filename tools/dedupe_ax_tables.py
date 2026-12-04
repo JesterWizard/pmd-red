@@ -17,7 +17,7 @@ import argparse
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # the repository root (this file lives in tools/)
 AX_DIR = ROOT / "src" / "data" / "ax"
 SHARED_C = ROOT / "src" / "data" / "ax_shared_anims.c"
 SHARED_H = ROOT / "include" / "ax_shared_anims.h"

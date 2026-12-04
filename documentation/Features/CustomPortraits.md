@@ -91,7 +91,7 @@ Emotions a species has in neither pack still show no portrait, as in vanilla.
 ### Refresh from SpriteCollab
 
 ```bash
-python3 convert_custom_portraits.py --fetch --force-fetch --convert --generate
+python3 tools/convert_custom_portraits.py --fetch --force-fetch --convert --generate
 ```
 
 ### Convert / regenerate only (Makefile does this)
@@ -99,7 +99,7 @@ python3 convert_custom_portraits.py --fetch --force-fetch --convert --generate
 Requires `skytemple-files` (`pip install skytemple-files`) for AT4PX encoding.
 
 ```bash
-python3 convert_custom_portraits.py --convert --generate
+python3 tools/convert_custom_portraits.py --convert --generate
 # or: make custom-portraits-convert
 ```
 
@@ -116,7 +116,7 @@ python3 convert_custom_portraits.py --convert --generate
 | Piece | Path |
 |-------|------|
 | Runtime toggle | `configs/runtime.c` → `custom_portraits` |
-| Converter | `convert_custom_portraits.py` |
+| Converter | `tools/convert_custom_portraits.py` |
 | Archive helpers | `src/custom_portraits.c`, `include/custom_portraits.h` |
 | Generated data | `src/custom_portraits_data.c` |
 | Load hooks | `src/pokemon.c` (`GetDialogueSpriteDataPtr`, `GetDialogueSpriteDataPtrForEmotion`, etc.) — emotion loaders fall back to vanilla `kao` if custom open/gfx fails (rescue thank-you, dungeon talk, …) |

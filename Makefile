@@ -46,6 +46,10 @@ DEBUG_BOOT_SEED ?=
 DEBUG_BOOT_LEVEL ?=
 # Test hook: make DEBUG_BOOT_EVENT=... DEBUG_BOOT_SCENARIO=12,4 → SCENARIO_MAIN is (12, 4) when the event starts.
 DEBUG_BOOT_SCENARIO ?=
+# Test hook: make DEBUG_BOOT_RUNTIME=1 → the debug boot's event, floor, seed,
+# level and scenario come from gDebugBootConfig, which the test harness writes
+# into EWRAM before New Game. One ROM serves every DEBUG_BOOT_* run.
+DEBUG_BOOT_RUNTIME ?=
 comma := ,
 
 PREFIX := arm-none-eabi-
@@ -181,6 +185,9 @@ endif
 ifneq ($(DEBUG_BOOT_SCENARIO),)
 CPPFLAGS += -DDEBUG_BOOT_SCENARIO=$(DEBUG_BOOT_SCENARIO)
 endif
+ifneq ($(DEBUG_BOOT_RUNTIME),)
+CPPFLAGS += -DDEBUG_BOOT_RUNTIME=1
+endif
 
 #### Files ####
 # Always emit pmd_red.gba. Matching (agbcc) and modern objects stay separated.
@@ -229,7 +236,8 @@ C_SOURCES := $(foreach src,$(C_SRCS_IN),$(if $(findstring .inc.c,$(src)),,$(src)
 SKY_ONLY_C_SOURCES := $(C_SUBDIR)/sky_cg_gallery.c $(C_SUBDIR)/sky_storm.c $(C_SUBDIR)/sky_flood.c $(C_SUBDIR)/sky_world_map.c $(C_SUBDIR)/sky_confetti.c $(C_SUBDIR)/sky_gas.c $(C_SUBDIR)/sky_debug_scene.c $(C_SUBDIR)/sky_scream.c $(C_SUBDIR)/sky_actor_effect.c $(C_SUBDIR)/sky_dungeon_talk.c $(C_SUBDIR)/sky_opening.c $(C_SUBDIR)/sky_boss_wipe.c \
 	$(C_SUBDIR)/dungeon_cutscene_mt_bristle.c $(C_SUBDIR)/sky_sentry_duty.c $(C_SUBDIR)/dungeon_cutscene_steam_cave.c $(C_SUBDIR)/dungeon_cutscene_amp_clearing.c $(C_SUBDIR)/dungeon_cutscene_underground_lake.c $(C_SUBDIR)/dungeon_cutscene_crystal_lake.c \
 	$(C_SUBDIR)/sky_eos_items.c $(C_SUBDIR)/sky_assembly.c \
-	$(C_SUBDIR)/sky_treasure.c $(C_SUBDIR)/sky_appraisal.c $(C_SUBDIR)/sky_day_care.c
+	$(C_SUBDIR)/sky_treasure.c $(C_SUBDIR)/sky_appraisal.c $(C_SUBDIR)/sky_day_care.c \
+	$(C_SUBDIR)/debug_boot.c
 ifneq ($(GROUND_STORY_DIR),sky)
   C_SOURCES := $(filter-out $(SKY_ONLY_C_SOURCES),$(C_SOURCES))
 endif
@@ -284,7 +292,7 @@ endif
 
 # Dead retail padding blobs with no code references. Kept on disk / in the
 # matching linker script so MODERN=0 can still reproduce the baserom layout.
-# See SESSION_HISTORY.md to restore them in the default (modern) build.
+# See documentation/SessionHistory.md to restore them in the default (modern) build.
 UNUSED_UNK_ASM := \
 	data/unk_96BD7AC.s \
 	data/unk_98589A4.s \
@@ -318,7 +326,7 @@ GROUND_STORY_STAMP := $(BUILD_DIR)/.ground_story_$(GROUND_STORY_DIR)
 # Songs and asm (song table, sky-only seq_*/sky_bgm_* songs) test SKY_STORY too.
 SKY_STORY_OBJECTS := $(C_OBJECTS) $(SONG_OBJS) $(ASM_OBJECTS)
 $(if $(wildcard $(GROUND_STORY_STAMP)),,$(shell mkdir -p $(BUILD_DIR) && rm -f $(BUILD_DIR)/.ground_story_* && touch $(GROUND_STORY_STAMP)))
-DEBUG_BOOT_STAMP := $(BUILD_DIR)/.debug_boot_$(if $(DEBUG_BOOT_MAP),$(DEBUG_BOOT_MAP),none)_$(if $(DEBUG_BOOT_EVENT),$(DEBUG_BOOT_EVENT),none)_$(if $(DEBUG_BOOT_FLOOR),$(DEBUG_BOOT_FLOOR),none)_$(DEBUG_BOOT_STARTER)_$(DEBUG_BOOT_PARTNER)$(if $(DEBUG_BOOT_SEED),_seed$(DEBUG_BOOT_SEED))$(if $(DEBUG_BOOT_LEVEL),_lv$(DEBUG_BOOT_LEVEL))$(if $(DEBUG_BOOT_SCENARIO),_scn$(subst $(comma),_,$(DEBUG_BOOT_SCENARIO)))$(if $(DEBUG_EOS_ITEMS),_eositems)$(if $(DEBUG_SKY_TREASURE),_treasure$(DEBUG_SKY_TREASURE))
+DEBUG_BOOT_STAMP := $(BUILD_DIR)/.debug_boot_$(if $(DEBUG_BOOT_MAP),$(DEBUG_BOOT_MAP),none)_$(if $(DEBUG_BOOT_EVENT),$(DEBUG_BOOT_EVENT),none)_$(if $(DEBUG_BOOT_FLOOR),$(DEBUG_BOOT_FLOOR),none)_$(DEBUG_BOOT_STARTER)_$(DEBUG_BOOT_PARTNER)$(if $(DEBUG_BOOT_SEED),_seed$(DEBUG_BOOT_SEED))$(if $(DEBUG_BOOT_LEVEL),_lv$(DEBUG_BOOT_LEVEL))$(if $(DEBUG_BOOT_SCENARIO),_scn$(subst $(comma),_,$(DEBUG_BOOT_SCENARIO)))$(if $(DEBUG_EOS_ITEMS),_eositems)$(if $(DEBUG_SKY_TREASURE),_treasure$(DEBUG_SKY_TREASURE))$(if $(DEBUG_BOOT_RUNTIME),_runtime)
 # GNU make skips a missing prerequisite that has a recipe when the target already
 # exists (the .SECONDARY: above), so the rule below would never run after a flip.
 # Create a missing stamp at parse time instead; the new mtime forces main_loops.o.
@@ -373,7 +381,7 @@ infoshell = $(foreach line, $(shell $1 | sed "s/ /__SPACE__/g"), $(info $(subst 
 # Use a separate minimal makefile for speed
 # Since we don't need to reload most of this makefile
 ifeq (,$(filter clean,$(MAKECMDGOALS)))
-$(call infoshell, $(MAKE) -f make_tools.mk)
+$(call infoshell, $(MAKE) -f make/make_tools.mk)
 endif
 
 .PRECIOUS: %.1bpp %.4bpp %.8bpp %.gbapal %.lz %.rl %.pcm %.bin
@@ -391,9 +399,9 @@ $(GROUND_MAP_OBJECTS): $(GROUND_MAP_COMPRESSED_ASSETS)
 # Re-run the ground compressor when a raw map asset is newer than the stamp
 # (data/map_bg_lz/*.lz are committed; the script only rewrites stale ones).
 GROUND_LZ_STAMP := $(BUILD_DIR)/ground_lz.stamp
-$(GROUND_LZ_STAMP): $(GROUND_MAP_RAW_ASSETS) compress_ground_assets.py | tools/gbagfx
+$(GROUND_LZ_STAMP): $(GROUND_MAP_RAW_ASSETS) tools/compress_ground_assets.py | tools/gbagfx
 	@mkdir -p $(dir $@)
-	python3 compress_ground_assets.py
+	python3 tools/compress_ground_assets.py
 	@touch $@
 $(GROUND_MAP_OBJECTS): $(GROUND_LZ_STAMP)
 GROUND_ALIAS_STAMP := $(BUILD_DIR)/ground_aliases.stamp
@@ -412,7 +420,7 @@ $(GROUND_STORY_STAMP):
 	@echo "Ground story pack: $(GROUND_STORY_DIR) (custom_story=$(CUSTOM_STORY_FLAG))"
 
 # Rebuild main_loops when the DEBUG_BOOT_MAP test hook flips
-$(C_BUILDDIR)/main_loops.o $(C_BUILDDIR)/ground_main.o $(C_BUILDDIR)/ground_script.o $(C_BUILDDIR)/run_dungeon.o $(C_BUILDDIR)/ground_event_data.o $(C_BUILDDIR)/sky_eos_items.o $(C_BUILDDIR)/sky_treasure.o $(C_BUILDDIR)/code_80958E8.o: $(DEBUG_BOOT_STAMP)
+$(C_BUILDDIR)/main_loops.o $(C_BUILDDIR)/ground_main.o $(C_BUILDDIR)/ground_script.o $(C_BUILDDIR)/run_dungeon.o $(C_BUILDDIR)/ground_event_data.o $(C_BUILDDIR)/sky_eos_items.o $(C_BUILDDIR)/sky_treasure.o $(C_BUILDDIR)/code_80958E8.o $(C_BUILDDIR)/debug_boot.o: $(DEBUG_BOOT_STAMP)
 $(DEBUG_BOOT_STAMP):
 	@mkdir -p $(BUILD_DIR)
 	@rm -f $(BUILD_DIR)/.debug_boot_*
@@ -421,7 +429,7 @@ $(DEBUG_BOOT_STAMP):
 tools: $(TOOLDIRS)
 
 ground-compress: tools/gbagfx
-	python3 compress_ground_assets.py
+	python3 tools/compress_ground_assets.py
 
 # Lazy stamp: recipe always re-checks tiles (FORCE), but only refreshes the
 # stamp mtime when a .lz was rewritten. monster_gfx uses an order-only dep so
@@ -432,9 +440,9 @@ AX_TILES_STAMP := $(BUILD_DIR)/ax_tiles.stamp
 ax-compress: $(AX_TILES_STAMP)
 
 # Alias duplicate AX pose/anim arrays (within + cross-species shared anims).
-# Safe to re-run; no-op when already deduped. See SESSION_HISTORY.md.
+# Safe to re-run; no-op when already deduped. See documentation/SessionHistory.md.
 ax-dedupe:
-	python3 dedupe_ax_tables.py --shared-anims
+	python3 tools/dedupe_ax_tables.py --shared-anims
 
 FORCE: ;
 
@@ -443,7 +451,7 @@ AX_MON_4BPPS := $(patsubst %.png,%.4bpp,$(wildcard graphics/ax/mon/*/*.png))
 
 $(AX_TILES_STAMP): FORCE $(AX_MON_4BPPS)
 	@mkdir -p $(dir $@)
-	@python3 compress_ax_tiles.py --stamp $@ --quiet
+	@python3 tools/compress_ax_tiles.py --stamp $@ --quiet
 
 # Monster headers INCBIN compressed tiles; ensure they exist before assembling.
 MONSTER_GFX_OBJECTS := $(filter $(C_BUILDDIR)/monster_gfx%.o,$(C_OBJECTS))
@@ -456,7 +464,7 @@ ax-anim-compress: $(AX_ANIMS_STAMP)
 
 $(AX_ANIMS_STAMP): FORCE
 	@mkdir -p $(dir $@)
-	@python3 compress_ax_anims.py --stamp $@ --quiet
+	@python3 tools/compress_ax_anims.py --stamp $@ --quiet
 
 $(MONSTER_GFX_OBJECTS): | $(AX_ANIMS_STAMP)
 $(C_BUILDDIR)/data/ax_shared_anims.o: | $(AX_ANIMS_STAMP)
@@ -468,7 +476,7 @@ title-bg-convert: $(TITLE_BG_STAMP)
 
 $(TITLE_BG_STAMP): FORCE
 	@mkdir -p $(dir $@)
-	@python3 convert_title_backgrounds.py --stamp $@ --quiet
+	@python3 tools/convert_title_backgrounds.py --stamp $@ --quiet
 
 $(C_BUILDDIR)/custom_title_backgrounds.o: | $(TITLE_BG_STAMP)
 
@@ -479,7 +487,7 @@ friend-area-intro-convert: $(FRIEND_AREA_INTRO_STAMP)
 
 $(FRIEND_AREA_INTRO_STAMP): FORCE
 	@mkdir -p $(dir $@)
-	@python3 convert_friend_area_backgrounds.py --stamp $@ --quiet
+	@python3 tools/convert_friend_area_backgrounds.py --stamp $@ --quiet
 
 $(C_BUILDDIR)/friend_area_intros_data.o: | $(FRIEND_AREA_INTRO_STAMP)
 $(C_BUILDDIR)/friend_area_intros.o: | $(FRIEND_AREA_INTRO_STAMP)
@@ -513,22 +521,22 @@ endif
 
 $(CUSTOM_PORTRAIT_STAMP): FORCE $(SKY_EOS_ASSET_STAMP)
 	@mkdir -p $(dir $@)
-	@python3 convert_custom_portraits.py --stamp $@ --quiet
+	@python3 tools/convert_custom_portraits.py --stamp $@ --quiet
 
 $(C_BUILDDIR)/custom_portraits_data.o: | $(CUSTOM_PORTRAIT_STAMP)
 $(C_BUILDDIR)/custom_portraits.o: | $(CUSTOM_PORTRAIT_STAMP)
 
 syms: $(SYM)
 
-include dungeon_pokemon.mk
-include dungeon_floor.mk
-include dungeon_trap.mk
-include dungeon_item.mk
-include data_monster.mk
-include data_item.mk
-include data_move.mk
-include data_dungeon.mk
-include graphics.mk
+include make/dungeon_pokemon.mk
+include make/dungeon_floor.mk
+include make/dungeon_trap.mk
+include make/dungeon_item.mk
+include make/data_monster.mk
+include make/data_item.mk
+include make/data_move.mk
+include make/data_dungeon.mk
+include make/graphics.mk
 
 $(TOOLDIRS):
 	@$(MAKE) -C $@ CC=$(HOSTCC) CXX=$(HOSTCXX)

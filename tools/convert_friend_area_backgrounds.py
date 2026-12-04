@@ -20,7 +20,7 @@ from PIL import Image
 
 import convert_title_backgrounds as title
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # the repository root (this file lives in tools/)
 SRC_DIR = ROOT / "graphics" / "custom" / "backgrounds"
 GEN_C = ROOT / "src" / "friend_area_intros_data.c"
 

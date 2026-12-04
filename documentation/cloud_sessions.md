@@ -7,14 +7,57 @@ any fresh Ubuntu 24.04 or WSL machine): preparing the toolchain, building
 ## Quick start
 
 ```bash
+scripts/cloud/preflight.sh       # <1 s warm: tools + pmd_red.gba, no sudo
 make -j$(nproc)                  # build pmd_red.gba (first build takes several minutes)
 scripts/cloud/smoke_test.sh      # headless boot check: prints SMOKE TEST PASSED
-scripts/cloud/screenshot.sh      # PNGs of frames 300..1800 in build/screenshots/
+scripts/cloud/screenshot.sh      # PNGs of frames 300..1800 in /screenshots/
 ```
 
 In a cloud session the toolchain and `baserom.gba` are set up for you at session
 start (see [Cloud bootstrap](#cloud-bootstrap)). Locally, run
 `scripts/cloud/setup.sh` once first.
+
+## Fast loop
+
+A one-file fix should take a couple of minutes, not a suite run. The pieces:
+
+```bash
+scripts/cloud/preflight.sh                 # <1 s warm: tools + ROM, no sudo
+scripts/cloud/fast_loop.sh                 # preflight + --changed
+scripts/cloud/sky_regression.sh --changed  # only checks the diff can affect
+scripts/cloud/sky_repro.py ...             # boot/poke/press/PNG, like mgba_shot
+```
+
+- `preflight.sh` builds only what is missing. If `libmgba-dev` is absent it
+  builds the vendored mGBA from `third_party/` (no apt, no sudo); `setup.sh`
+  now fails fast instead of hanging on a passworded `sudo`.
+- The suite's test ROMs are **one runtime debug boot** (`DEBUG_BOOT_RUNTIME=1`,
+  `include/debug_boot.h`): the harness writes the event, floor, seed, level and
+  scenario into `gDebugBootConfig` before New Game. Only the ROMs that change
+  code (`DEBUG_EOS_ITEMS`, `DEBUG_SKY_TREASURE`) still get their own build, so
+  a run builds ~5 ROMs (about 2 minutes) instead of seventy (about 24).
+- Focused runs can keep a savestate. The `objectives` run loads
+  `build/sky_tests/states/<rom>-<hash>/beach_b1f.state` when it exists, so
+  rerunning `--no-build --rom objectives -k mission_objectives` starts in the
+  dungeon instead of replaying chapter 1 (249 frames, ~2 s, instead of 18,555
+  frames, ~27 s).
+- Runs play in parallel; the default is `min(8, nproc)` workers (`-j N` to
+  change it). The full suite is about 10-15 minutes on 8 cores.
+- `sky_repro.py` is the scriptable `mgba_shot`: `--boot-event`,
+  `--load-state`/`--save-state`, `--write SYM+OFF=HEX@FRAME`, `--press
+  FRAME:KEYS[:DUR]`, `--shot FRAME`. The Others > Mission objectives recipe
+  (job slot, `gDungeon` missionKind, B/Down/A presses) is
+  `mission_objectives_job` in `checks/jobs.py`.
+- The full 70-run suite is the pre-push gate:
+  `.github/workflows/sky-regression.yml` runs it (without `vanilla_sha1`, which
+  compares a toolchain-specific sha) on every pull request. Locally, run
+  `scripts/cloud/sky_regression.sh` before pushing. `dungeon_message_log` and
+  `ch7_depart` are marked `xfail` with the HEAD reproduction; they are known
+  branch failures, not regressions.
+- Triage first: search for the screen's own string (e.g. `grep -rn 'Just go!'
+  src`) and reproduce the reported state with a poke/savestate before reading
+  the upstream game. Upstream comparisons are expensive; timebox them to a few
+  minutes and only after the local repro is clear.
 
 ## Cloud bootstrap
 
@@ -79,13 +122,16 @@ changes.
 scripts/cloud/smoke_test.sh [--build] [--rom PATH] [--out DIR]
 ```
 
-- `--build` runs `make -j$(nproc)` first (log: `build/smoke/make.log`).
+- `--build` runs `make -j$(nproc)` first (log: `$PMD_RED_ARTIFACTS/smoke/make.log`).
 - `--rom PATH` tests a different ROM (default `pmd_red.gba`).
-- `--out DIR` sets the capture directory (default `build/smoke`).
+- `--out DIR` sets the capture directory (default `$PMD_RED_ARTIFACTS/smoke`).
+  `PMD_RED_ARTIFACTS` defaults to `/tmp/pmd-red`; nothing is written under the
+  repository's `build/`.
 
 The test boots the ROM headless for 1800 frames with this button script:
 `--press 600:START --press 900:A --press 1200:A --press 1500:A`. It takes a
-capture every 300 frames, written to `build/smoke/boot_fNNNNN.png`. Then it checks:
+capture every 300 frames, written to `$PMD_RED_ARTIFACTS/smoke/boot_fNNNNN.png`.
+Then it checks:
 
 1. There are exactly 6 captures.
 2. The final capture has at least 64 colors (the title menu is drawn).
@@ -102,8 +148,9 @@ final PNG.
 scripts/cloud/screenshot.sh [OUT_DIR] [-- mgba_shot args]
 ```
 
-`OUT_DIR` is relative to the repo root and defaults to `build/screenshots`. With
-no extra arguments, the default run takes captures at these frames:
+`OUT_DIR` defaults to `$PMD_RED_ARTIFACTS/screenshots` (`/tmp/pmd-red/screenshots`);
+pass a path to write elsewhere. With no extra arguments, the default run takes
+captures at these frames:
 
 | Frame | Screen |
 | --- | --- |
@@ -157,7 +204,7 @@ The EoS (US) ROM is not in the repository (`*.nds` is gitignored). Put your own
 dump at `baserom.nds` in the repository root (the build's `EOS_ROM` default).
 
 ```bash
-printf 'run 600 0\npng build/screenshots/eos.png\nquit\n' | build/tools/melonds_rpc baserom.nds
+printf 'run 600 0\npng /tmp/pmd-red/screenshots/eos.png\nquit\n' | build/tools/melonds_rpc baserom.nds
 ```
 
 ## Comparing with Explorers of Sky

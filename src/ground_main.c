@@ -18,6 +18,7 @@
 #include "code_80A26CC.h"
 #include "decompress_sir.h"
 #include "debug.h"
+#include "debug_boot.h"
 #include "event_flag.h"
 #include "friend_area_intros.h"
 #include "graphics_memory.h"
@@ -209,13 +210,19 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
             case STARTMODE_NEW_GAME:
                 sub_8098C58();
                 sUnknown_20398B4 = STARTMODE_CONTINUE_GAME;
-#ifdef DEBUG_BOOT_EVENT
-                /* Test hook (make DEBUG_BOOT_EVENT=...): run one event script. */
-                scriptID = DEBUG_BOOT_EVENT;
+#if defined(DEBUG_BOOT_EVENT) || defined(DEBUG_BOOT_RUNTIME)
+                /* Test hook (make DEBUG_BOOT_EVENT=..., or the runtime
+                 * DEBUG_BOOT_RUNTIME build): run one event script. */
+                if (DEBUG_BOOT_IS_ON()) {
+                    scriptID = DEBUG_BOOT_GET_EVENT();
 #ifdef DEBUG_BOOT_SCENARIO
-                /* (make DEBUG_BOOT_SCENARIO=M,S): at that scenario */
-                ScenarioCalc(SCENARIO_MAIN, DEBUG_BOOT_SCENARIO);
+                    /* (make DEBUG_BOOT_SCENARIO=M,S): at that scenario */
+                    ScenarioCalc(SCENARIO_MAIN, DEBUG_BOOT_SCENARIO);
+#elif defined(DEBUG_BOOT_RUNTIME)
+                    if (DEBUG_BOOT_GET_SCENARIO())
+                        ScenarioCalc(SCENARIO_MAIN, DEBUG_BOOT_GET_SCENARIO_MAJOR(), DEBUG_BOOT_GET_SCENARIO_NUM());
 #endif
+                }
 #endif
 #if defined(SKY_STORY) && defined(DEBUG_SKY_TREASURE) && DEBUG_SKY_TREASURE == 1
                 /* (make DEBUG_SKY_TREASURE=1): a box, Xatu's fee and a hatching Egg */

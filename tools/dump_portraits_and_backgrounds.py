@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # the repository root (this file lives in tools/)
 KAO_DIR = ROOT / "data" / "kao"
 OUT_PORTRAITS = ROOT / "graphics" / "portraits"
 OUT_BACKGROUNDS = ROOT / "graphics" / "backgrounds"

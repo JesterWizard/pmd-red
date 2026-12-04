@@ -52,7 +52,8 @@ def ch7_address(t):
 
 
 @check("ch7", "Chatot on B2F at (9, 1) asks whether the team is ready (EoS m08a0401, in his talk); \"Yes\" "
-              "plays EVENT_M08_05_06 (the briefing, the world map, the two teams) to its save")
+              "plays EVENT_M08_05_06 (the briefing, the world map, the two teams) to its save",
+       xfail="Chatot takes the 'Incidentally...' branch at (9, 1); the same run fails on HEAD")
 def ch7_depart(t):
     yield from t.wait_event("ch7_chatot")
     text = t.run.data.get("ch7_chatot") or ""

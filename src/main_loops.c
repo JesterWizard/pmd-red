@@ -23,6 +23,7 @@
 #include "decompress_at.h"
 #include "def_filearchives.h"
 #include "dungeon_info.h"
+#include "debug_boot.h"
 #include "event_flag.h"
 #include "exclusive_pokemon.h"
 #include "friend_area.h"
@@ -148,10 +149,11 @@ static void DebugBootMap_Setup(void)
 }
 #endif
 
-#if defined(DEBUG_BOOT_EVENT) && defined(DEBUG_BOOT_LEVEL)
-/* Test hook (make DEBUG_BOOT_EVENT=... DEBUG_BOOT_LEVEL=n): the team starts
- * at level n, with the level-up stat gains and moves of every level on the
- * way (as ApplyMaxLevelStatsToTeam, up to n). */
+#if defined(DEBUG_BOOT_RUNTIME) || (defined(DEBUG_BOOT_EVENT) && defined(DEBUG_BOOT_LEVEL))
+/* Test hook (make DEBUG_BOOT_EVENT=... DEBUG_BOOT_LEVEL=n, or the runtime
+ * DEBUG_BOOT_RUNTIME build's level): the team starts at level n, with the
+ * level-up stat gains and moves of every level on the way (as
+ * ApplyMaxLevelStatsToTeam, up to n). */
 static void DebugBootLevel_Apply(s32 target)
 {
     s32 monId;
@@ -356,13 +358,16 @@ void GameLoop_Async(void)
 #ifdef DEBUG_BOOT_MAP
                 DebugBootMap_Setup();
 #endif
-#ifdef DEBUG_BOOT_EVENT
-                /* Test hook: skip the quiz; ground_main runs DEBUG_BOOT_EVENT. */
-                sub_8001064();
-                ScenarioCalc(SCENARIO_MAIN, 2, 0);
-#ifdef DEBUG_BOOT_LEVEL
-                DebugBootLevel_Apply(DEBUG_BOOT_LEVEL);
+#if defined(DEBUG_BOOT_EVENT) || defined(DEBUG_BOOT_RUNTIME)
+                /* Test hook: skip the quiz; ground_main runs the debug event. */
+                if (DEBUG_BOOT_IS_ON()) {
+                    sub_8001064();
+                    ScenarioCalc(SCENARIO_MAIN, 2, 0);
+#if defined(DEBUG_BOOT_LEVEL) || defined(DEBUG_BOOT_RUNTIME)
+                    if (DEBUG_BOOT_GET_LEVEL() > 0)
+                        DebugBootLevel_Apply(DEBUG_BOOT_GET_LEVEL());
 #endif
+                }
 #endif
                 tmp3 = RunGameMode_Async(0);
                 break;

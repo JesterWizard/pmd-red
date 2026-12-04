@@ -114,6 +114,20 @@ class D:
         if value is not None:
             self.run.data[name] = value
 
+    def load_state(self, name):
+        """Resume from build/sky_tests/states/<rom>-<hash>/<name>.state when a
+        previous run of this exact ROM made one. Returns True when loaded."""
+        path = self.run.state_path(name)
+        if not os.path.exists(path):
+            return False
+        self.n = self.run.emu.load_savestate(path)
+        self.f = None
+        return True
+
+    def save_state(self, name):
+        path = self.run.state_path(name)
+        self.run.emu.save_state(path)
+
 
 def story(run):
     """Mash through the story (the after-Pit scenes)."""
@@ -145,6 +159,40 @@ def divide(run):
     yield from d.press("B", 4, 30)
     yield from d.wait_control()
     d.post("menu_closed")
+    yield from d.idle(40)
+    yield from d.mash()
+
+
+def objectives(run):
+    """Beach Cave B1F, then the Others menu's Mission objectives with a job the
+    check has taken (it writes the job and the job run's missionKind at
+    "dungeon_control"). The second run of the same ROM loads the B1F savestate.
+    Posts "dungeon_control", "main_menu", "others_menu", "objectives_shown" and
+    "objectives_closed"."""
+    d = D(run)
+    if d.load_state("beach_b1f"):
+        yield from d.step(0)           # so the event lands on a delivered frame
+    else:
+        yield from d.mash_until(lambda f: d.game.in_dungeon(f) and d.game.input_waits(f) > 0)
+        yield from d.wait_control()
+    d.post("dungeon_control")
+    d.save_state("beach_b1f")
+    yield from d.idle(60)              # the check takes the job
+
+    yield from d.press("B", 4, 36)     # the main menu
+    d.post("main_menu")
+    for _ in range(3):                 # Moves, Items, Team, Others
+        yield from d.press("DOWN", 4, 10)
+    yield from d.press("A", 4, 30)     # the Others list
+    d.post("others_menu")
+    for _ in range(2):                 # Options, Message log, Mission objectives
+        yield from d.press("DOWN", 4, 10)
+    yield from d.press("A", 4, 40)     # the objectives window
+    d.post("objectives_shown")
+    yield from d.press("B", 4, 20)
+    yield from d.press("B", 4, 20)
+    yield from d.press("B", 4, 20)
+    d.post("objectives_closed")
     yield from d.idle(40)
     yield from d.mash()
 

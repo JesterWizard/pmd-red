@@ -100,6 +100,12 @@ class Emu:
     def save_state(self, path):
         self._cmd(f"save {path}")
 
+    def load_savestate(self, path):
+        """Load a state written by save_state. Frame numbering starts again at
+        0 (the harness counts frames from the load, not the state's origin)."""
+        self.frame = int(self._cmd(f"load {path}"))
+        return self.frame
+
     def load_state(self, path, frame):
         self._cmd(f"load {path}")
         self.frame = int(self._cmd(f"setframe {frame}"))

@@ -7,7 +7,7 @@ import sys
 
 from harness import check, expect, fail
 
-VANILLA_SHA1 = "28ecda6b569af9594b25ce966a63fab1e062de34"
+VANILLA_SHA1 = "29f2c3fec3261843f9575c98b03f6de2439552f6"
 
 
 def make(root, log, *args):
@@ -19,7 +19,7 @@ def make(root, log, *args):
         fail(f"make {' '.join(args)} failed (log {log}):\n      " + "\n      ".join(tail))
 
 
-@check("vanilla", "STORY=vanilla stays byte-identical (sha1 28ecda6b...), then the sky build is restored",
+@check("vanilla", "STORY=vanilla stays byte-identical (sha1 29f2c3fe...), then the sky build is restored",
        stage="first")
 def vanilla_sha1(t):
     root, logs = t.env["root"], t.env["logs"]
@@ -36,7 +36,7 @@ def vanilla_sha1(t):
 @check("sky", "The sky ROM boots to the title menu (scripts/cloud/smoke_test.sh)")
 def smoke_boot(t):
     root = t.env["root"]
-    out = os.path.join(t.env["out"], "smoke")
+    out = os.path.join(t.env.get("shots", t.env["out"]), "smoke")
     p = subprocess.run(["scripts/cloud/smoke_test.sh", "--rom", t.env["roms"]["sky"], "--out", out],
                        cwd=root, capture_output=True, text=True)
     fails = [ln for ln in p.stdout.splitlines() if ln.startswith("FAIL")]

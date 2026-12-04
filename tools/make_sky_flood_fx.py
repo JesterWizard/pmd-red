@@ -17,7 +17,7 @@ across the whole screen, EDGE with its leading edge on screen. Cut from them:
                  transparent)
 
 One 8-px-wide column of 8x8 tiles in OBJ 1D order, 15 colours + transparent
-(index 0). The png is committed; the build converts it (graphics.mk).
+(index 0). The png is committed; the build converts it (make/graphics.mk).
 """
 from __future__ import annotations
 

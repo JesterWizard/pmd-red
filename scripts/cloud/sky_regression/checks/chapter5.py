@@ -314,9 +314,9 @@ if os.environ.get("SKY_EMOTE_SNAPS"):
                 box = (max(0, x - 24), max(0, y - 16), min(240, x + 40), min(160, y + 48))
                 if box[2] <= box[0] or box[3] <= box[1]:
                     continue
-                os.makedirs(os.path.join(str(ROOT), "build/sky_tests/shots"), exist_ok=True)
+                os.makedirs(t.out_dir, exist_ok=True)
                 Image.fromarray(f.fb).crop(box).resize(((box[2] - box[0]) * 4, (box[3] - box[1]) * 4), Image.NEAREST).save(
-                    os.path.join(str(ROOT), "build/sky_tests/shots", f"{t.run.name}_emotecrop_{name}_f{f.n}.png"))
+                    os.path.join(t.out_dir, f"{t.run.name}_emotecrop_{name}_f{f.n}.png"))
                 n += 1
                 break
 

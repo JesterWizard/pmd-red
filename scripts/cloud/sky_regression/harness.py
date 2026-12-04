@@ -27,6 +27,7 @@ and does not fail the suite; when it starts passing it is reported as XPASS
 """
 
 import inspect
+import hashlib
 import os
 import traceback
 from dataclasses import dataclass, field
@@ -35,6 +36,7 @@ from PIL import Image
 
 from emu import Emu, Frame
 from game import GameInfo, load_symbols
+import boot
 
 PASS, FAIL, XFAIL, XPASS, ERROR, SKIP = "PASS", "FAIL", "XFAIL", "XPASS", "ERROR", "SKIP"
 
@@ -164,14 +166,28 @@ def run_task(check, out_dir, env):
 class Run:
     """One emulator run of a test ROM, shared by every check on that ROM."""
 
-    def __init__(self, name, rom, elf, driver, max_frames, checks, out_dir, tool):
+    def __init__(self, name, rom, elf, driver, max_frames, checks, out_dir, tool, boot_cfg=None,
+                 states_dir=None):
         self.name, self.rom, self.elf = name, rom, elf
         self.driver_fn, self.max_frames = driver, max_frames
         self.checks, self.out_dir, self.tool = checks, out_dir, tool
+        self.states_dir = states_dir or os.path.join(os.path.dirname(out_dir), "states")
+        self.boot = boot_cfg
         self.events = {}
         self.data = {}
         self.frame = 0
         self.profile = False  # a driver sets this to measure CPU load (Frame.busy; slower)
+        self._state_dir = None
+
+    def state_path(self, name):
+        """build/sky_tests/states/<rom>-<sha1>/<name>.state: savestates are only
+        reused for the exact ROM build that made them."""
+        if self._state_dir is None:
+            digest = hashlib.sha1(open(self.rom, "rb").read()).hexdigest()[:12]
+            base = os.path.splitext(os.path.basename(self.rom))[0]
+            self._state_dir = os.path.join(self.states_dir, f"{base}-{digest}")
+            os.makedirs(self._state_dir, exist_ok=True)
+        return os.path.join(self._state_dir, f"{name}.state")
 
     def execute(self):
         results = []
@@ -200,6 +216,8 @@ class Run:
                     self.frame = self.emu.frame
                 else:
                     self.frame = self.emu.run(1, keys)
+                if self.boot is not None and self.frame == 500:
+                    boot.write(self.emu, self.syms, self.boot)
                 f = Frame(self.emu, self.syms, self.game, self.frame)
                 f.busy = busy
                 last = f

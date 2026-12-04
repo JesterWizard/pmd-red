@@ -38,7 +38,7 @@ except ImportError as e:
         f"({e})"
     ) from e
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # the repository root (this file lives in tools/)
 OUT_DIR = ROOT / "graphics" / "portraits"
 GEN_C = ROOT / "src" / "custom_portraits_data.c"
 MONSTER_H = ROOT / "include" / "constants" / "monster.h"
