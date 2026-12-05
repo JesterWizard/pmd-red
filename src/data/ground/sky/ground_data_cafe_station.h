@@ -131,10 +131,9 @@ static const struct ScriptCommand s_gs229_g1_s0_lives2_dlg2[] = {
 static const struct ScriptCommand s_gs229_g1_s0_team_dlg2[] = {
     DEBUGINFO_O(110),
     SELECT_ANIMATION(2),
-    UPDATE_NAME(UPDATE_NAME_ACTOR_SELF, 0x0, 0x0),
+    UPDATE_NAME(UPDATE_NAME_ACTOR_SELF, 0x9, 0x0),   /* the speaker slot below */
     WAIT(1),
-    PORTRAIT(PLACEMENT_LEFT_BOTTOM_2, 0x0000, 0x00000000),
-    PORTRAIT(PLACEMENT_LEFT_BOTTOM_2, 0x0001, 0x00000000),
+    PORTRAIT(PLACEMENT_LEFT_BOTTOM_2, 0x0009, 0x00000000),
     CJUMP_RANDOM(6),
     COND_EQUAL(0, /* to label */ 0),
     COND_EQUAL(1, /* to label */ 1),
@@ -142,22 +141,22 @@ static const struct ScriptCommand s_gs229_g1_s0_team_dlg2[] = {
     COND_EQUAL(3, /* to label */ 3),
     COND_EQUAL(4, /* to label */ 4),
   LABEL(5), /* = 0x05 */
-    MSG_NPC(1, _(" Taking a little break.\nJust call me when it's time to go!")),
+    MSG_NPC(9, _(" Taking a little break.\nJust call me when it's time to go!")),
     JUMP_LABEL(6),
   LABEL(0), /* = 0x00 */
-    MSG_NPC(1, _(" This café is so relaxing...\nI could stay here all day.")),
+    MSG_NPC(9, _(" This café is so relaxing...\nI could stay here all day.")),
     JUMP_LABEL(6),
   LABEL(1), /* = 0x01 */
-    MSG_NPC(1, _(" Spinda's juice is the best!\nWhat flavor should I try next?")),
+    MSG_NPC(9, _(" Spinda's juice is the best!\nWhat flavor should I try next?")),
     JUMP_LABEL(6),
   LABEL(2), /* = 0x02 */
-    MSG_NPC(1, _(" Let's do our best on the\nnext rescue! I'll be ready.")),
+    MSG_NPC(9, _(" Let's do our best on the\nnext rescue! I'll be ready.")),
     JUMP_LABEL(6),
   LABEL(3), /* = 0x03 */
-    MSG_NPC(1, _(" Did you see Wynaut's\nlottery? I want a Prism Ticket!")),
+    MSG_NPC(9, _(" Did you see Wynaut's\nlottery? I want a Prism Ticket!")),
     JUMP_LABEL(6),
   LABEL(4), /* = 0x04 */
-    MSG_NPC(1, _(" Spinda's dance is amazing.\nI wonder how it doesn't get dizzy!")),
+    MSG_NPC(9, _(" Spinda's dance is amazing.\nI wonder how it doesn't get dizzy!")),
   LABEL(6), /* = 0x06 */
     SELECT_ANIMATION(GROUND_ANIM_IDLE),
     JUMP_SCRIPT(END_TALK),
