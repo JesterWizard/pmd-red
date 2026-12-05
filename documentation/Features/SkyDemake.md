@@ -285,6 +285,10 @@ heights are trimmed to fit 160 px.
     whose letter sat 1 px under the PMD2 lowercase and lost its bottom row in
     a one-line box; the sky build draws Red's à..ÿ 1 px higher
     ([`src/text_2.c`](../../src/text_2.c)).
+  - The sheet's punctuation band sits one row below the letters' baseline;
+    [`tools/gen_pmd2_font.py`](../../tools/gen_pmd2_font.py) lifts the low
+    marks (comma, period, exclamation, question and the inverted pair) onto
+    it, while the high quote marks stay on the top row.
 - **Team**: the team name as the title ("????" before the team is named,
   as EoS shows in chapter 1; Red drops the title then), 15 tiles wide, no
   leader star, hearts at 81 px, and EoS's role window under the list: "Team
@@ -2164,8 +2168,8 @@ station gs194 on `MAP_SKY_SPINDA_CAFE_EV`; started from the crossroads' exits by
 As in EoS, the chapter 6 day end leaves (8, 4) and (8, 5) alone: the café's
 story is the way on. From (6, 4) the crossroads shows the café's stairs
 (`MAP_SKY_CROSSROADS_OPEN`, EoS's P01P03A art). From (7, 2) Spinda's counter
-opens Red's Juice Bar (no dance: a counter talk pauses the other actors'
-scripts) and Wynaut's counter the Recycle Shop.
+opens Red's Juice Bar with EoS's mixing dialogue and Spinda's dance (the
+counter talk cues Spinda's own actor), and Wynaut's counter the Recycle Shop.
 
 Project P's slides are 15 sprite VRAM units each (of 22), so each slide is
 removed when the next shows. `SKY_SHOW_MAP SKY_MAP_ONLY_HIDDEN` hides the map
@@ -2250,6 +2254,8 @@ diff to the runs it can affect; the full matrix is the pre-push gate.
 | `town7` | `DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT DEBUG_BOOT_SCENARIO=7,2` | `drivers.town`: the crossroads, the square, Kecleon Market (A at the green brother until the shop's welcome, B out), the guild's B1F: A at Chimecho's counter, A (Members) | ~6800 |
 | `town13` | the same at `13,1` | as `town7` (the square's Electivire and Chansey, Kecleon Market's Xatu) | ~3600 |
 | `cafe12` | the same at `12,3` | `drivers.cafe` at (12, 3): Spinda's Juice Bar (B out) | ~4000 |
+| `juice` | the same as `cafe` | `drivers.juice`: put four food items in the Toolbox, order a drink at Spinda's counter, and watch the EoS mixing dialogue and dance | ~3500 |
+| `storage` | the same as `cafe` | `drivers.storage`: Kangaskhan Storage, L+R select-all deposit, the page indicator and SELECT sort | ~4600 |
 | `beachcave` | the same at `7,2` | the crossroads south to the beach path, west to the beach, along the shore and up into the cave's mouth; A (Yes) into Beach Cave | ~3700 |
 | `bluffbush` | the same at `7,2` | through town to Sharpedo Bluff, up into the greenery, A at it and at its blocking box | ~4100 |
 

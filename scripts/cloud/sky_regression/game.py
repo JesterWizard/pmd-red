@@ -193,6 +193,39 @@ class GameInfo:
                         if struct.unpack_from("<h", raw, i * stride + kind_off)[0] != -1]
         return []
 
+    def bag_items(self, f):
+        """[(item id, quantity)] of the filled Treasure Bag slots."""
+        base = f.u32(self.syms["gTeamInventoryRef"])
+        if not 0x02000000 <= base < 0x03008000:
+            return []
+        out = []
+        for i in range(48):
+            flags, quantity, item_id = struct.unpack_from("<BBH", f.read(base + i * 4, 4))
+            if flags & 1:
+                out.append((item_id, quantity))
+        return out
+
+    def storage_items(self, f):
+        """{item id: quantity} of Kangaskhan Storage."""
+        base = f.u32(self.syms["gTeamInventoryRef"])
+        if not 0x02000000 <= base < 0x03008000:
+            return {}
+        return {i: c for i, c in enumerate(f.read(base + 0xC0, 480)) if c}
+
+    def storage_state(self, f):
+        """KangaskhanStorageWork.currState, or None outside the menu."""
+        base = f.u32(self.syms["gKangaskhanStorageWork"])
+        if not 0x02000000 <= base < 0x03008000:
+            return None
+        return f.u32(base + 4)
+
+    def juice_state(self, f):
+        """SpindaJuiceBarWork.currState, or None outside the Juice Bar."""
+        base = f.u32(self.syms["sJuiceWork"])
+        if not 0x02000000 <= base < 0x03008000:
+            return None
+        return f.u32(base)
+
     def ground_object_kinds(self, f):
         """Kinds of the ground objects in use (GroundObject: id at 4, kind at 6)."""
         return [struct.unpack_from("<h", e, 6)[0] for e in

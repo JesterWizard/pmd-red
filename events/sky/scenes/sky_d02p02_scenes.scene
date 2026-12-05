@@ -23841,6 +23841,43 @@ script g17_talk_enter05   # EoS P01P04A enter05 (NPC_SOONANSU)
     JUMP_SCRIPT END_TALK
 end
 
+script g17_spinda_dance   # the Juice Bar's mixing dance (EoS s30a0701)
+    DEBUGINFO
+    SELECT_ANIMATION 2
+  LABEL 0
+    AWAIT_CUE 40
+    WAIT 8
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SPINDA
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=JOYOUS
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    CALL_SCRIPT JUMP_HAPPY_FUNC
+    MSG_NPC who=TALK_A text=" Added the {MOVE_ITEM_0}..."
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_WOBBUFFET
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=HAPPY
+    MSG_NPC who=TALK_B text=" That's right!"
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SPINDA
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=SIGH
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    SELECT_ANIMATION 24   # EoS mixing group 15 (Shake)
+    WAIT 20
+    MSG_NPC who=TALK_A text=" Shake it this way..."
+    MSG_NPC who=TALK_A text=" Shake it that way..."
+    STOP_ANIMATION_ON_CURRENT_FRAME
+    SELECT_ANIMATION 25   # EoS mixing group 16 (Stir)
+    MSG_NPC who=TALK_A text=" And stir it all around..."
+    STOP_ANIMATION_ON_CURRENT_FRAME
+    SELECT_ANIMATION 26   # EoS mixing group 17 (Done)
+    PORTRAIT place=KEEP who=TALK_A emotion=JOYOUS
+    MSG_NPC who=TALK_A text=" And it's done!"
+    STOP_ANIMATION_ON_CURRENT_FRAME
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    CALL_SCRIPT JUMP_HAPPY_FUNC
+    WAIT 10
+    SELECT_ANIMATION 4
+    ALERT_CUE 41
+    JUMP_LABEL 0
+end
+
 script g17_talk_enter06   # EoS P01P04A enter06 (NPC_PATCHIIRU)
     DEBUGINFO
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SPINDA
@@ -23950,6 +23987,8 @@ script g17_talk_enter06   # EoS P01P04A enter06 (NPC_PATCHIIRU)
     SPECIAL_TEXT SPECIAL_TEXT_SPINDA_JUICE_BAR 0 0   # EoS CORO_EVENT_S30_07: Red's Juice Bar
     COND_EQUAL -1 5   # result -1: left (a result's COND must follow its SPECIAL_TEXT: after a LABEL it is skipped)
   LABEL 4
+    ALERT_CUE 40   # Spinda mixes the drink while this talk waits
+    AWAIT_CUE 41
     SPECIAL_TEXT SPECIAL_TEXT_SPINDA_JUICE_SERVE 0 0
     COND_EQUAL -1 5
     JUMP_LABEL 4
@@ -27926,6 +27965,8 @@ script g17_talk_um0727   # EoS P01P04A um0727 (NPC_PATCHIIRU)
     SPECIAL_TEXT SPECIAL_TEXT_SPINDA_JUICE_BAR 0 0   # EoS CORO_EVENT_S30_07: Red's Juice Bar
     COND_EQUAL -1 5   # result -1: left (a result's COND must follow its SPECIAL_TEXT: after a LABEL it is skipped)
   LABEL 4
+    ALERT_CUE 40   # Spinda mixes the drink while this talk waits
+    AWAIT_CUE 41
     SPECIAL_TEXT SPECIAL_TEXT_SPINDA_JUICE_SERVE 0 0
     COND_EQUAL -1 5
     JUMP_LABEL 4
@@ -29412,7 +29453,7 @@ static const struct GroundEventData s_gs181_g17_s0_evts[] = {
 actors g17_s1_lives
     actor kind=SKY_LIVES_WYNAUT facing=SOUTH x=54 y=18.5 script=ch3_stand script2=g17_talk_enter04   # EoS NPC_SOONANO
     actor kind=SKY_LIVES_WOBBUFFET facing=SOUTH x=57 y=18.5 script=ch3_stand script2=g17_talk_enter05   # EoS NPC_SOONANSU
-    actor kind=SKY_LIVES_SPINDA facing=SOUTH x=32 y=18.5 script=ch3_stand script2=g17_talk_enter06   # EoS NPC_PATCHIIRU
+    actor kind=SKY_LIVES_SPINDA facing=SOUTH x=32 y=18.5 script=g17_spinda_dance script2=g17_talk_enter06   # EoS NPC_PATCHIIRU
 end
 
 actors g17_s2_lives
@@ -29453,7 +29494,7 @@ actors g17_s5_lives
     actor kind=SKY_LIVES_LEDYBA facing=NORTH x=55 y=28.5 script=ch3_stand script2=g17_talk_um0718   # EoS NPC_REDIBA
     actor kind=SKY_LIVES_WYNAUT facing=SOUTH x=41 y=18.5 script=ch3_stand script2=g17_talk_um0725   # EoS NPC_SOONANO
     actor kind=SKY_LIVES_WOBBUFFET facing=SOUTH x=47 y=18.5 script=ch3_stand script2=g17_talk_um0726   # EoS NPC_SOONANSU
-    actor kind=SKY_LIVES_SPINDA facing=SOUTH x=44 y=21.5 script=ch3_stand script2=g17_talk_um0727   # EoS NPC_PATCHIIRU
+    actor kind=SKY_LIVES_SPINDA facing=SOUTH x=44 y=21.5 script=g17_spinda_dance script2=g17_talk_um0727   # EoS NPC_PATCHIIRU
 end
 
 actors g17_s6_lives

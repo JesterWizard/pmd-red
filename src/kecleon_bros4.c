@@ -88,6 +88,29 @@ u32 sub_801A6E8(bool8 param_1)
         return 0;
     }
 
+    /* Kangaskhan deposit: L+R selects the whole toolbox at once (EoS). */
+    if (gUnknown_203B224->unk0 == 3
+        && (((gRealInputs.pressed & L_BUTTON) && (gRealInputs.held & R_BUTTON))
+            || ((gRealInputs.pressed & R_BUTTON) && (gRealInputs.held & L_BUTTON)))) {
+        s32 index;
+        bool8 any = FALSE;
+
+        sub_801AE84();
+        for (index = 0; index < GetNumberOfFilledInventorySlots(); index++) {
+            if (sub_801ADA0(index)) {
+                gUnknown_203B224->unk4[index] = 1;
+                any = TRUE;
+            }
+        }
+        if (any) {
+            PlayMenuSoundEffect(MENU_SFX_TOGGLE);
+            sub_801A9E0();
+            return 1;
+        }
+        PlayMenuSoundEffect(MENU_SFX_FAIL);
+        return 0;
+    }
+
     switch (GetKeyPress(&gUnknown_203B224->unk54.m.input)) {
         case INPUT_B_BUTTON: {
             PlayMenuSoundEffect(MENU_SFX_BACK);

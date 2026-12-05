@@ -710,7 +710,7 @@ def ch6b_cleared(run):
 def cafe(run):
     """The free roam's new places (DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT, the
     crossroads at (8, 4)): down the stairs at (16, 28) into Spinda's Café, talk
-    to Spinda (A facing up at his counter: the Juice Bar, B out to "Come again"), back up; then the crossroads' list
+    to Spinda (A facing up at his counter: the Juice Bar, B out to "Have a great day"), back up; then the crossroads' list
     (east exit): the Hot Spring. Posts "cross_free", "cafe_free", "cafe_spinda" (his first box), "cafe_talk",
     "cafe_back", "spring_free" (each with the map), "cafe_juice" (the Juice Bar's text)."""
     d = D(run)
@@ -738,8 +738,8 @@ def cafe(run):
     d.post("cafe_spinda", said)
     f = yield from d.mash_until(lambda f: "Juice Bar" in (f.text or "") or d.n > 20000)
     d.post("cafe_juice", f.text)
-    for _ in range(12):                                  # B out of the Juice Bar, to "Come again"
-        if "Come again" in (d.f.text or ""):
+    for _ in range(12):                                  # B out of the Juice Bar, to "Have a great day"
+        if "Have a great day" in (d.f.text or ""):
             break
         yield from d.press("B", 4, 30)
     # no stray B in free roam: a B tap there opens the ground menu
@@ -1766,6 +1766,125 @@ def crossave(run):
     d.post("post_free_lives", game.lives_positions(d.f))
     d.post("post_camera", game.camera_view(d.f))
     d.post("post_back", game.hero_tile(d.f))
+    yield from d.idle(30)
+
+
+def storage(run):
+    """Kangaskhan Storage on Treasure Town's west side: L+R selects the whole
+    toolbox and deposits it, then Take shows the storage list and SELECT sorts
+    it. Posts storage_state steps and before/after inventories."""
+    d = D(run)
+    game = run.game
+    in_town = lambda name: lambda f: (game.map_name(f) or "").startswith(name)  # noqa: E731
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_walk(d, "LEFT", 600, in_town("MAP_SKY_TREASURE_TOWN_SQUARE"))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 26.5)
+    yield from ch3_through(d, -2, None)
+    yield from ch3_settle(d)
+    d.post("storage_map", game.map_name(d.f))
+    # Test shortcut: a few different item kinds in the toolbox (item id, quantity).
+    inv = d.f.u32(d.f.syms["gTeamInventoryRef"])
+    for slot, (item, quantity) in enumerate(((55, 1), (56, 1), (58, 1), (62, 1),
+                                             (63, 1), (66, 1), (67, 1), (69, 1),
+                                             (71, 1), (72, 1), (73, 1), (74, 1),
+                                             (75, 1), (76, 1), (1, 10), (7, 5))):
+        d.f.emu.write(inv + slot * 4, bytes((1, quantity, item & 0xFF, item >> 8)))
+    yield from ch3_goto(d, 22.5, None)                  # Kangaskhan (22.5, 20.5)
+    yield from ch3_goto(d, None, 21.5)
+    yield from d.hold("UP", 3)
+    yield from d.press("A", 4, 30)
+    d.post("storage_bag_before", game.bag_items(d.f))
+    for _ in range(40):                                  # welcome, then Store
+        yield from d.press("A", 4, 30)
+        if game.storage_state(d.f) in (13, 14):
+            break
+    d.post("storage_store_state", game.storage_state(d.f))
+    d.post("storage_store_list")
+    yield from d.press("L+R", 8, 30)                     # select the whole toolbox
+    yield from d.idle(30)
+    d.post("storage_selected")
+    yield from d.press("A", 4, 40)                       # deposit the selection
+    for _ in range(16):
+        st = game.storage_state(d.f)
+        if st in (19, 12, 14, 0, 1):
+            break
+        yield from d.press("A", 4, 40)
+    d.post("storage_after_deposit", game.storage_items(d.f))
+    d.post("storage_bag_after", game.bag_items(d.f))
+    for _ in range(20):                                  # back to the main menu
+        if game.storage_state(d.f) in (0, 1):
+            break
+        yield from d.press("B", 4, 30)
+    d.post("storage_main_state", game.storage_state(d.f))
+    yield from d.idle(60)
+    yield from d.press("DOWN", 8, 30)                    # Take
+    yield from d.idle(30)
+    yield from d.press("A", 8, 40)
+    for _ in range(20):
+        if game.storage_state(d.f) in (22, 23):
+            break
+        yield from d.press("A", 8, 40)
+    d.post("storage_take_state", game.storage_state(d.f))
+    d.post("storage_take_list")
+    yield from d.idle(40)
+    yield from d.press("RIGHT", 8, 30)                   # page 2 of the storage
+    yield from d.idle(40)
+    d.post("storage_page2")
+    yield from d.press("LEFT", 8, 30)
+    yield from d.idle(30)
+    yield from d.press("SELECT", 4, 30)                  # sort with SELECT
+    yield from d.idle(40)
+    d.post("storage_sorted")
+    yield from d.idle(30)
+
+
+def juice(run):
+    """Order a drink at Spinda's Juice Bar and watch the mixing dance."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
+    yield from ch3_settle(d)
+    inv = d.f.u32(d.f.syms["gTeamInventoryRef"])
+    for slot, item in enumerate((55, 82, 66, 58)):
+        d.f.emu.write(inv + slot * 4, bytes((1, 1, item & 0xFF, item >> 8)))
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_goto(d, 12.5, None)
+    yield from ch3_goto(d, None, 28.5)
+    yield from ch3_through(d, 18, None)
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 23.5)
+    yield from ch3_goto(d, 32, None)
+    yield from d.hold("UP", 30)
+    yield from d.press("UP+A", 4, 60)
+    seen = []
+    for _ in range(60):
+        text = game.textbox_text(d.f)
+        if text.strip() and text not in seen:
+            seen.append(text)
+        if game.juice_state(d.f) == 11:
+            break
+        yield from d.press("A", 4, 40)
+    d.post("juice_texts", " | ".join(seen))
+    d.post("juice_dance_start", game.juice_state(d.f))
+    for _ in range(120):
+        text = game.textbox_text(d.f)
+        if text.strip() and text not in seen:
+            seen.append(text)
+        if game.juice_state(d.f) == 12:
+            break
+        yield from d.press("A", 4, 30)
+    d.post("juice_dance_texts", " | ".join(seen))
+    d.post("juice_serve_state", game.juice_state(d.f))
+    yield from d.press("A", 4, 40)
+    for _ in range(20):
+        text = game.textbox_text(d.f)
+        if text.strip() and "Spinda" in text and "Ta-da" not in text:
+            d.post("juice_reaction", text)
+            break
+        yield from d.press("A", 4, 40)
     yield from d.idle(30)
 
 

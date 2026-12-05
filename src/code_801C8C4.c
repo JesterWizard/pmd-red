@@ -18,6 +18,8 @@ EWRAM_INIT static struct unkStruct_203B244 *sUnknown_203B244 = { NULL };
 EWRAM_INIT static u32 sUnknown_203B248 = {0};
 EWRAM_INIT static u16 sUnknown_203B24C = {0};
 EWRAM_INIT static u16 sUnknown_203B24E = {0};
+/* Storage take list: SELECT sorts it by the game's storage order (as EoS). */
+EWRAM_INIT static u8 sStorageSorted = {FALSE};
 
 #include "data/code_801C8C4.h"
 
@@ -98,6 +100,33 @@ u32 sub_801CA08(bool8 a0)
         case 4:
             PlayMenuSoundEffect(MENU_SFX_INFO);
             return 4;
+        case INPUT_SELECT_BUTTON: {
+            if (sUnknown_203B244->unk0 == 1) {
+                if (!sStorageSorted) {
+                    u32 keep = sUnknown_203B244->itemIDs[GET_CURRENT_MENU_ENTRY(sUnknown_203B244->unk4B4.m.input)];
+                    s32 entry;
+                    s32 total;
+
+                    sStorageSorted = TRUE;
+                    sub_801CF94();
+                    total = sub_801CE58();
+                    sUnknown_203B244->unk4B4.m.input.totalEntriesCount = total;
+                    MenuUpdatePagesData(&sUnknown_203B244->unk4B4.m.input);
+                    for (entry = 0; entry < total; entry++) {
+                        if (sUnknown_203B244->itemIDs[entry] == keep) {
+                            MoveMenuToEntryId(&sUnknown_203B244->unk4B4.m.input, entry);
+                            break;
+                        }
+                    }
+                    if (entry == total)
+                        MoveMenuToEntryId(&sUnknown_203B244->unk4B4.m.input, 0);
+                    sub_801CCD8();
+                }
+                PlayMenuSoundEffect(MENU_SFX_SORT);
+                return 1;
+            }
+            break;
+        }
         default:
     _0801CAF2:
             if (MenuCursorUpdate(&sUnknown_203B244->unk4B4.m.input, 1)) {
@@ -172,10 +201,14 @@ void sub_801CCD8(void)
     }
     else {
         PrintStringOnWindow(10, 0, sStorage, sUnknown_203B244->unk4B4.m.menuWinId, 0);
-        PrintNumOnWindow(sUnknown_203B244->unk4B4.header.width * 8 + 4, 0,
-                         sUnknown_203B244->unk4B4.m.input.currPage + 1, 2, 7,
-                         sUnknown_203B244->unk4B4.m.menuWinId);
     }
+
+    /* page indicator, also when the rank-rewards used/max title is shown */
+    sprintfStatic(buffer, sPageFmt,
+                  sUnknown_203B244->unk4B4.m.input.currPage + 1,
+                  sUnknown_203B244->unk4B4.m.input.pagesCount);
+    PrintStringOnWindow(sUnknown_203B244->unk4B4.m.menuWindow->width * 8 - 32, 0,
+                        buffer, sUnknown_203B244->unk4B4.m.menuWinId, 0);
 
     for (index = 0; index < sUnknown_203B244->unk4B4.m.input.currPageEntries; index++) {
         entry = (sUnknown_203B244->unk4B4.m.input.currPage * sUnknown_203B244->unk4B4.m.input.entriesPerPage) + index;
@@ -238,15 +271,20 @@ static u32 sub_801CE58(void)
         }
     }
 
-    for (itemIndex = 0; itemIndex < itemCount - 1; itemIndex++) {
-        for (itemR = itemIndex + 1; itemR < itemCount; itemR++) {
-            orderL = GetItemOrder(sUnknown_203B244->itemIDs[itemIndex]);
-            orderR = GetItemOrder(sUnknown_203B244->itemIDs[itemR]);
+    /* Storage keeps deposit order until SELECT sorts it (EoS); the item-id
+     * scan order stands in for that, then GetItemOrder is the sorted order.
+     * Other item pickers stay in the game's storage order. */
+    if (sUnknown_203B244->unk0 != 1 || sStorageSorted) {
+        for (itemIndex = 0; itemIndex < itemCount - 1; itemIndex++) {
+            for (itemR = itemIndex + 1; itemR < itemCount; itemR++) {
+                orderL = GetItemOrder(sUnknown_203B244->itemIDs[itemIndex]);
+                orderR = GetItemOrder(sUnknown_203B244->itemIDs[itemR]);
 
-            if (orderL > orderR) {
-                uVar1 = sUnknown_203B244->itemIDs[itemIndex];
-                sUnknown_203B244->itemIDs[itemIndex] = sUnknown_203B244->itemIDs[itemR];
-                sUnknown_203B244->itemIDs[itemR] = uVar1;
+                if (orderL > orderR) {
+                    uVar1 = sUnknown_203B244->itemIDs[itemIndex];
+                    sUnknown_203B244->itemIDs[itemIndex] = sUnknown_203B244->itemIDs[itemR];
+                    sUnknown_203B244->itemIDs[itemR] = uVar1;
+                }
             }
         }
     }

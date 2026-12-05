@@ -1,39 +1,36 @@
 #define SPINDA_WELCOME (_( \
-    " Welcome to Spinda's\n" \
-    "Juice Bar〜♪"))
+    " Welcome to the fresh and\n" \
+    "friendly Spinda's Juice Bar!"))
 
-#define SPINDA_HOW_MAY (_( \
-    " Want me to mix a drink\n" \
-    "from your Toolbox?"))
+#define SPINDA_HOW_MAY (_(" Can I get you anything else?"))
 
 #define SPINDA_INFO (_( \
-    " Bring me food-berries,\n" \
-    "seeds, apples, or gummis-and I'll blend a\n" \
-    "drink for one of your teammates!{EXTRA_MSG}" \
-    " Gummis always raise IQ and a\n" \
-    "stat. Sometimes I get a really good feeling-\n" \
-    "or even mix a miracle drink〜♪"))
+    " Give me an ingredient, and\n" \
+    "I will make a wonderful,\n" \
+    "delicious drink for you.{EXTRA_MSG}" \
+    " Any of your team members\n" \
+    "relaxing in the café can enjoy\n" \
+    "one too.{EXTRA_MSG}" \
+    " Please refresh yourself with a\n" \
+    "delicious drink and let the\n" \
+    "flower of conversation bloom."))
 
-#define SPINDA_BYE (_(" Come again〜♪"))
+#define SPINDA_BYE (_(" Have a great day."))
 
 #define SPINDA_NO_FOOD (_( \
-    " Hmm?{WAIT_PRESS}\n" \
-    "You don't have any food I can mix."))
+    " I'm sorry to say this, but in\n" \
+    "this café you must provide your\n" \
+    "own ingredients.{EXTRA_MSG}" \
+    " You don't appear to have any\n" \
+    "food items."))
 
-#define SPINDA_PICK_ITEM (_( \
-    " Which ingredient should\n" \
-    "I use?"))
+#define SPINDA_PICK_ITEM (_(" Which ingredient shall I use?"))
 
-#define SPINDA_NOT_FOOD (_( \
-    " I can't mix that〜♪{WAIT_PRESS}\n" \
-    "I need berries, seeds, apples, or gummis."))
+#define SPINDA_NOT_FOOD (_(" Please select another ingredient."))
 
-#define SPINDA_PICK_MON (_( \
-    " Who will drink it?"))
+#define SPINDA_PICK_MON (_(" Who will drink this?"))
 
-#define SPINDA_MIXING (_( \
-    " OK! Coming right up〜♪\n" \
-    "Watch me mix it!"))
+#define SPINDA_MIXING (_(" Added the {MOVE_ITEM_0}..."))
 
 #define SPINDA_SERVE (_( \
     " Ta-da! Here you go〜♪"))
@@ -45,13 +42,17 @@
     "came through〜♪"))
 
 #define SPINDA_REACT_GOOD (_( \
-    " Ooh, I had a good feeling\n" \
-    "about that one!"))
+    " I've got a good feeling about\n" \
+    "this drink!"))
 
 #define SPINDA_REACT_MIRACLE (_( \
     " WHOAAAAAAA! This is...\n" \
-    "THIS IS...!!{WAIT_PRESS}\n" \
-    "A miracle drink〜♪"))
+    "THIS IS...!!{WAIT_PRESS}{EXTRA_MSG}" \
+    " This drink is so wonderful, so\n" \
+    "amazing, that I couldn't have\n" \
+    "made it if I tried.{EXTRA_MSG}" \
+    " It is so incredible that it is\n" \
+    "a miracle!"))
 
 #define SPINDA_REACT_OK (_(" How is it?"))
 

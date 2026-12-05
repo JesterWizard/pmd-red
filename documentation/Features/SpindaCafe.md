@@ -37,12 +37,19 @@ Unlock: stairs + indoor staff after `QUEST_CAN_ACCESS_JOBS`.
 
 1. Mix Drink → pick a Toolbox food item (berries / seeds / vitamins / food / gummis).
 2. Pick a teammate currently on the active team.
-3. Item is consumed. Message flow:
-   - Spinda: "OK! Coming right up〜♪ Watch me mix it!" (Happy portrait).
-   - **Spinda's dance:** the textbox closes and Spinda hops, spins on the spot (spin animation + eight quick turns), tail-whips, turns back to face you and hops again.
+3. Item is consumed. Message flow (EoS s30a0701):
+   - Spinda: " Added the [item]..." (EoS Joyous face).
+   - Wobbuffet: " That's right!"
+   - **Spinda's dance:** Spinda says "Shake it this way...", "Shake it that way...",
+     "And stir it all around..." and "And it's done!" while EoS's own mixing
+     animations play (`SetAnimation` 24 / 25 / 26, the converted ground groups
+     15 / 16 / 17 from `MONSTER/m_ground.bin`). The shake/stir lines use EoS's
+     `FACE_SIGH`, and "And it's done!" returns to `FACE_JOYOUS`; Spinda then
+     turns back and hops.
    - Spinda: "Ta-da! Here you go〜♪"
    - **System:** `{NAME} drank the juice!`
-   - Spinda reacts (Happy / Joyous / Sad portraits; miracle has its own line).
+   - Spinda reacts with EoS's Joyous / Normal / Worried faces; the vanilla
+     Happy / Sad faces are not used. Miracle has its own line.
    - **System:** IQ / Attack / Defense / HP / level / Ginseng rises (amounts via `{VALUE_0}`).
    - **System:** If IQ rose past a skill threshold, each newly available IQ skill is announced (same as gummi feeding).
 4. Effects:
@@ -142,9 +149,9 @@ The sky build (`STORY=sky`) has EoS's café under the crossroads
 and the Recycle Shop open, are in
 [SkyDemake.md](SkyDemake.md#spindas-café-and-treasure-towns-services). The
 shops are this page's menus. The keepers stand behind counters, so A at a
-counter runs the talk on the hero and the other actors' scripts are paused:
-Spinda does not dance there. Each `SPECIAL_TEXT` result's `COND_EQUAL` must
-come right after it (after a `LABEL` it is skipped).
+counter runs the talk on the hero; the Juice Bar talk cues Spinda's own
+actor, so EoS's mixing dialogue and dance play there too. Each `SPECIAL_TEXT`
+result's `COND_EQUAL` must come right after it (after a `LABEL` it is skipped).
 
 ## Code Locations
 
@@ -160,7 +167,7 @@ come right after it (after a `LABEL` it is skipped).
 | Juice Bar | [`src/spinda_cafe.c`](../../src/spinda_cafe.c), [`include/spinda_cafe.h`](../../include/spinda_cafe.h) |
 | Good-feeling table | [`src/data/spinda_juice_effects.h`](../../src/data/spinda_juice_effects.h) |
 | Recycle Shop | [`src/recycle_shop.c`](../../src/recycle_shop.c), offers / tickets / pools in [`src/data/recycle_shop.h`](../../src/data/recycle_shop.h) |
-| Spinda's dance | Juice Bar talk + Spinda's behaviour script in the café station files (cues 40 / 41); `SPECIAL_TEXT_SPINDA_JUICE_SERVE` resumes the order after the dance and shows the menu again. Each of the two Juice Bar texts returns -1 when the player leaves; its `COND_EQUAL(-1, …)` must come right after the `SPECIAL_TEXT` (a result is only matched by the COND commands directly after it, not after a `LABEL`), or leaving loops back into the dance |
+| Spinda's dance | Juice Bar talk + Spinda's behaviour script in the café station files (cues 40 / 41); it plays EoS `SetAnimation` 24 / 25 / 26 (converted ground groups 15 / 16 / 17), and `SPECIAL_TEXT_SPINDA_JUICE_SERVE` resumes the order after the dance. Each of the two Juice Bar texts returns -1 when the player leaves; its `COND_EQUAL(-1, …)` must come right after the `SPECIAL_TEXT` (a result is only matched by the COND commands directly after it, not after a `LABEL`), or leaving loops back into the dance |
 | Team tables | Café lives kinds 10–13; member selection `GetTeamSlotMembers` in [`src/ground_lives.c`](../../src/ground_lives.c) |
 | New items | [`include/constants/item.h`](../../include/constants/item.h), [`data/item/`](../../data/item/), Wonder Gummi in [`src/items.c`](../../src/items.c) (`GetBestGummiIndexForTypes`) and [`src/dungeon_item_action.c`](../../src/dungeon_item_action.c) |
 | Strings | [`src/data/locale/spinda_cafe_usa.h`](../../src/data/locale/spinda_cafe_usa.h) |
@@ -193,4 +200,5 @@ The café BMA is read from the committed `data/map_bg_lz/T01P08m.bma.lz` (GMLZ).
 - Picked items are not marked in the Toolbox list during a ticket exchange. Picking the same slot twice is refused.
 - Stairs / NPC positions may need in-game tuning.
 - **Known, not fixed:** Wobbuffet's speaker name shows "Invalidity:" instead of "Wobbuffet:" (pre-existing).
-- **Known, not fixed:** Spinda's drink dialogue and dance are not yet matched to Explorers of Sky. This needs a reference script from the user.
+- Spinda's drink dialogue and dance follow EoS s30a0701 (`Shake it this way...`,
+  `And it's done!`) after the EoS welcome / pick / confirm lines.

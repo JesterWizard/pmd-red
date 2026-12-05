@@ -108,8 +108,8 @@ python3 tools/event_editor/ch6b/later_days.py EOS.nds
   Wobbuffet, the townsfolk of um06 sectors 35 + 36 / 5, um07 sectors 2, 65,
   8 by the day, um08 sector 2 at (9, 0)-(9, 1), and the later chapters'
   sets. Spinda runs Red's Juice Bar (`SPECIAL_TEXT_SPINDA_JUICE_BAR`; an
-  order is served at once, without Spinda's dance; B leaves) and Wynaut Red's Recycle
-  Shop, each talked to across their counter. Open from (7, 3) on, a debug
+  order plays EoS's mixing dialogue and Spinda's dance before it is served;
+  B leaves) and Wynaut Red's Recycle Shop, each talked to across their counter. Open from (7, 3) on, a debug
   skip to a later chapter included (DEC-171: the keepers' talk stopped at
   (9, 1) until `ch3/refresh_talk.py`). The café's
   story scenes (s30a01-03) are in SkyDemake.md, "Spinda's Café and Treasure
