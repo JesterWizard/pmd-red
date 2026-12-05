@@ -2832,12 +2832,21 @@ u8 GetRandomItemForValidDungeonLoc(DungeonLocation *dungeon, u32 setId)
 {
     s32 rand1 = RandInt(ITEM_SETS_RANDOM_CAP);
     s32 rand2 = RandInt(ITEM_SETS_RANDOM_CAP);
+#ifdef SKY_STORY
+    /* EoS's jobs may sit on floors past Red's per-dungeon tables (Drenched
+     * Bluff B4F-B6F in Thunderwave Cave's slot); their difficulty already
+     * fell back to 1, so draw from that set instead of paying a Plain Seed. */
+    if (dungeon->id < DUNGEON_OUT_ON_RESCUE)
+        return GetRandomItemForSet(setId, rand1, rand2);
+    return ITEM_ORAN_BERRY;
+#else
     if (dungeon->id < DUNGEON_OUT_ON_RESCUE && dungeon->floor < sDungeonFloorCount[dungeon->id]) {
         return GetRandomItemForSet(setId, rand1, rand2);
     }
     else {
         return ITEM_PLAIN_SEED;
     }
+#endif
 }
 
 bool8 IsNotValidDungeon(u8 dungeon)

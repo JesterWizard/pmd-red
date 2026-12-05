@@ -142,10 +142,11 @@ take any detours..." lines).
   the Poké coin glyph (which would have wanted bank 14 as well). The menu's
   bank 14 is saved and put back when the menu closes.
   A job on a floor past Red's tables for that slot (Drenched Bluff B4F-B6F)
-  draws only Plain Seeds, so "draw the extra rewards until they differ"
-  (`src/code_803C1B4.c`) could loop for ever: the board froze and the
-  softlock watchdog reset the game, depending on the roll. The sky build gives
-  up after 32 draws (`SKY_REWARD_RETRY_CAP`; the extra item may repeat).
+  now draws from the difficulty's item set (`GetRandomItemForValidDungeonLoc`,
+  `src/dungeon_info.c`); it no longer pays a Plain Seed. Invalid dungeon ids
+  get an Oran Berry. "Draw the extra rewards until they differ"
+  (`src/code_803C1B4.c`) still gives up after 32 draws
+  (`SKY_REWARD_RETRY_CAP`; the extra item may repeat).
 
 ### Sentry duty
 

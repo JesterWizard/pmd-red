@@ -51,10 +51,9 @@ u32 GetDungeonTeamRankPts(DungeonLocation *dungeon, u8 r1)
 
 #ifdef SKY_STORY
 /* The demo's jobs can be on floors past what Red's tables know (Drenched Bluff
- * B4F-B6F in Thunderwave Cave's slot): GetRandomItemForValidDungeonLoc then
- * returns the Plain Seed every time, and "draw until the extra items differ"
- * never ended (the job board froze until the softlock watchdog reset the
- * game). Give up after 32 draws: the extra item may repeat. */
+ * B4F-B6F in Thunderwave Cave's slot). They draw from the difficulty's set
+ * (src/dungeon_info.c); "draw until the extra items differ" still gives up
+ * after 32 draws, so the extra item may repeat. */
 static EWRAM_INIT s32 sSkyRewardTries = 0;
 #define SKY_REWARD_RETRY_CAP && (++sSkyRewardTries & 31) != 0
 #else
