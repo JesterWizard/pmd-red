@@ -72,6 +72,16 @@ Kecleon brothers, the square at (4, 2), Bidoof at (4, 3), the crossroads'
 exploration exit at (4, 5) / (4, 6) (before that the partner's "We can't
 take any detours..." lines).
 
+Link 0 is where the last scene left the hero and partner. A scene runs on its
+own chapter map id while free roam uses the chapter-3 id, and the map id change
+deletes the ground actors; `SKY_CH3_FREE_ROAM_KEEP` saves their places first
+(`SKY_TEAM_POS(1)`) and the map's link-0 station puts them back
+(`SKY_TEAM_POS(2)`). Without it they were re-added at the entry sector, so after
+m06a0203 and the other link-0 scenes they snapped back to the stairs. The free
+roam map is another id of the same map file, so SELECT_MAP keeps the picture on
+screen (as `CAMERA_MOVE_TO_PLAYER` asks) instead of reloading it: the hand-over
+no longer draws half-loaded background tiles for a few frames.
+
 - **Kecleon Market**: the green brother opens Red's Kecleon shop (buy, sell),
   the purple one Red's TM shop; Red's menus. Their lines are EoS's
   (text_e.str 830-853 and 854-877) when you generate them (below);

@@ -55,7 +55,7 @@ static const struct ScriptCommand s_script_SKY_CH6B_ADDRESS[] = {
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 2, /* to label */ 2),
   LABEL(9),
     CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN: camera_MoveDefault(1.5) */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),
+    SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_GUILD_B2F_CH3),
   LABEL(1),   /* EoS EVENT_M07_03 */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH6B, 4, 0),            /* m07a0301 (8, 1): the Perfect Apples */
     SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_ENTRANCE_DAY, 1),           /* EoS main_EnterGround(LEVEL_G01P01A) */

@@ -53,7 +53,7 @@ static const struct ScriptCommand s_script_SKY_CH12_MORNING[] = {
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH12, 5, 0),           /* m14a0905: the teams (15, 4) */
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
     CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),                /* EoS main_SetGround(LEVEL_G01P04A) */
+    SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_GUILD_B2F_CH3),                /* EoS main_SetGround(LEVEL_G01P04A) */
 };
 
 /* The crossroads' story dungeon (EoS ENTER_SCENARIO_DUNGEON, by ranges as

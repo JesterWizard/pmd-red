@@ -110,7 +110,7 @@ STATION_SETS = {AFTER: ("um03", 8), CH4: ("um04", 3), CH5: ("um05", 7),
                 CH12C: ("um15", {"G01P03A": 2, "G01P04A": 2, "G01P05A": 2, "P01P04A": 1, None: 5})}
 
 MAPS = [
-    dict(group=1, name="b2f", map="SKY_GUILD_B2F_CH3", level="G01P04A", bgm="SKY_WIGGLYTUFFS_GUILD",
+    dict(group=1, name="b2f", map="SKY_GUILD_B2F_CH3", level="G01P04A", bgm="SKY_WIGGLYTUFFS_GUILD", keep0=True,
          what="the guild's B2F (EoS G01P04A, station UM03)",
          links={0: ((60.5, 31.5, "WEST"), (60.5, 34)), 1: ((40.5, 24.5, "SOUTH"), (40.5, 21.5)),
                 2: ((73, 35.5, "WEST"), (77, 35.5)), 3: ((52.5, 27.5, "SOUTH"), (52.5, 24.5)),
@@ -128,7 +128,7 @@ MAPS = [
                                 ("NPC_PERAPPU", 57, 27.5, "SOUTH", ("G01P04A", "um0307"))]),
                FAIL: dict(npcs=[("NPC_DOGOOMU", 27, 38.5, "SOUTHWEST", ("G01P04A", "um0308")),
                                 ("NPC_PERAPPU", 57, 27.5, "SOUTH", ("G01P04A", "um0309"))])}),
-    dict(group=2, name="b1f", map="SKY_GUILD_B1F_CH3", level="G01P03A", bgm="SKY_WIGGLYTUFFS_GUILD",
+    dict(group=2, name="b1f", map="SKY_GUILD_B1F_CH3", level="G01P03A", bgm="SKY_WIGGLYTUFFS_GUILD", keep0=True,
          what="the guild's B1F (EoS G01P03A, station UM03): Bidoof waits by the Outlaw Notice Board",
          links={1: ((43, 23, "SOUTH"), (40, 23)), 2: ((43, 23, "SOUTH"), (40, 23))},
          exits=[(40, 14, 3, 2, "to SKY_GUILD_1F_CH3 2"), (44, 21, 4, 1, "to SKY_GUILD_B2F_CH3 1")],
@@ -148,7 +148,7 @@ MAPS = [
          links={1: ((25.5, 26.5, "NORTH"), (25.5, 29.5)), 2: ((28, 23.5, "SOUTH"), (23.5, 23.5))},
          exits=[(21, 31, 9, 2, "to SKY_GUILD_ENTRANCE_DAY 1"), (24, 20, 3, 2, "to SKY_GUILD_B1F_CH3 1")],
          signs=[(19.5, 24.5, 5, 1, "G01P02A", "enter07"), (33.5, 24.5, 5, 1, "G01P02A", "enter08")]),
-    dict(group=4, name="gate", map="SKY_GUILD_ENTRANCE_DAY", level="G01P01A", bgm="SKY_WIGGLYTUFFS_GUILD",
+    dict(group=4, name="gate", map="SKY_GUILD_ENTRANCE_DAY", level="G01P01A", bgm="SKY_WIGGLYTUFFS_GUILD", keep0=True,
          what="the guild's entrance by day (EoS G01P01A)",
          links={1: ((30, 22.5, "SOUTH"), (30, 19.5)), 2: ((30, 44.5, "NORTH"), (30, 47.5))},
          exits=[(27, 17, 6, 2, "to SKY_GUILD_1F_CH3 1"), (26, 49, 8, 2, "to SKY_CROSSROADS 1")],
@@ -698,10 +698,16 @@ def build(rom) -> str:
                 st.append("    JUMP_LABEL 1")
             st.append("  LABEL 1")
         st.append("    CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in")
+        if m.get("keep0"):
+            st.append("    COND_EQUAL 0 99   # where the last scene left them")
         for link, sec in linksec.items():
             st.append(f"    COND_EQUAL {link} {100 + link}")
         first = min(linksec)
         st.append(f"    JUMP_LABEL {100 + first}")
+        if m.get("keep0"):
+            st += ["  LABEL 99", f"    SELECT_LIVES group=-1 sector={linksec.get(0, linksec[first])}",
+                   "    SKY_TEAM_POS mode=2   # the scene's places (SKY_CH3_FREE_ROAM_KEEP)",
+                   "    JUMP_LABEL 2"]
         for link, sec in linksec.items():
             st += [f"  LABEL {100 + link}", f"    SELECT_LIVES group=-1 sector={sec}"]
             if m["_linkev"].get(link):

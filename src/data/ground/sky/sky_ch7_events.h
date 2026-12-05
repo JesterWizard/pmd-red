@@ -55,7 +55,7 @@ static const struct ScriptCommand s_script_SKY_CH7_ADDRESS[] = {
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, 0),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH7, 5, 0),            /* m08a0301 (9, 1) */
     CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),                /* EoS main_SetGround(LEVEL_G01P04A) */
+    SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_GUILD_B2F_CH3),                /* EoS main_SetGround(LEVEL_G01P04A) */
 };
 
 /* EoS EVENT_M08_05_06 (Chatot's "Yes" at (9, 1)), up to its save: the

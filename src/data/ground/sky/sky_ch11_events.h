@@ -172,7 +172,7 @@ static const struct ScriptCommand s_script_SKY_CH11_VISION[] = {
     SCENARIO_CALC(SCENARIO_MAIN, 14, 6),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
     CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),                /* EoS main_SetGround(LEVEL_G01P04A) */
+    SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_GUILD_B2F_CH3),                /* EoS main_SetGround(LEVEL_G01P04A) */
 };
 
 /* The crossroads' "Quicksand Cave" (EoS ENTER_SCENARIO_DUNGEON, "Would you like

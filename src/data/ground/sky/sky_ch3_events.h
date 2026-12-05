@@ -21,14 +21,20 @@
  */
 
 /* Free roam on a chapter-3 map (gs181's hub, group 0, runs the map's group):
- * the hero and the partner at entry `link` of the map (link 0: where the last
- * scene left them). */
-#define SKY_CH3_FREE_ROAM(map, link)                                     \
+ * the hero and the partner at entry `link` of the map. Link 0 is where the
+ * last scene left them: the scene's map id change deletes the actors, so use
+ * SKY_CH3_FREE_ROAM_KEEP, which saves their places first and the map's link-0
+ * station puts them back (SKY_TEAM_POS(2), src/ground_lives.c). */
+#define SKY_CH3_FREE_ROAM_LINK(map, link)                                \
     UPDATE_VARINT(CALC_SET, GROUND_ENTER, map),                          \
     UPDATE_VARINT(CALC_SET, GROUND_GETOUT, map),                         \
     UPDATE_VARINT(CALC_SET, GROUND_ENTER_LINK, link),                    \
     EXECUTE_MAP_VAR(GROUND_ENTER),                                       \
     HALT
+#define SKY_CH3_FREE_ROAM(map, link) SKY_CH3_FREE_ROAM_LINK(map, link)
+#define SKY_CH3_FREE_ROAM_KEEP(map)                                      \
+    SKY_TEAM_POS(1),                                                     \
+    SKY_CH3_FREE_ROAM_LINK(map, 0)
 
 /* EoS EVENT_HA_KI at (4, 0) (EVENT_DIVIDE after chapter 2's good night):
  * c00a0201, chapter 3's card, "The next morning...", Loudred, the save; then
@@ -78,7 +84,7 @@ static const struct ScriptCommand s_script_SKY_CH3_ADDRESS[] = {
     JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH4_FLAG_ASSIGNMENT, /* to label */ 3),
   LABEL(4),
     CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN: camera_MoveDefault(1.5) */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),
+    SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_GUILD_B2F_CH3),
   LABEL(2),
     JUMP_SCRIPT(SKY_CH4_SENTRY_EVENT),
   LABEL(5),

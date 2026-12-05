@@ -66,7 +66,7 @@ static const struct ScriptCommand s_script_SKY_CH10_ADDRESS[] = {
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH10B, 1, 0),           /* m12a0101 (13, 1): Amp Plains */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_ENTRANCE_DAY_CH10B, 2, 0),  /* m12a0102: the gate */
     CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_ENTRANCE_DAY, 0),           /* EoS main_SetGround(LEVEL_G01P01A) */
+    SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_GUILD_ENTRANCE_DAY),           /* EoS main_SetGround(LEVEL_G01P01A) */
   LABEL(4),   /* EoS EVENT_M12_03B */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH10B, 5, 0),           /* m12a0302 */
     JUMP_LABEL(9),
@@ -95,7 +95,7 @@ static const struct ScriptCommand s_script_SKY_CH10_ADDRESS[] = {
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH10, 5, 0),           /* m11a0401 (12, 3) */
   LABEL(9),
     CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),                /* EoS main_SetGround(LEVEL_G01P04A) */
+    SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_GUILD_B2F_CH3),                /* EoS main_SetGround(LEVEL_G01P04A) */
 };
 
 /* EoS EVENT_M11_05 (on the way to Treasure Town's west side at (12, 3): EoS
@@ -147,7 +147,7 @@ UNUSED static const struct ScriptCommand s_script_SKY_CH10_FLASHBACKS[] = {
     DEBUGINFO_O(11010),
     SET_PLACE_MODE(1),
     EXECUTE_SUBSTATION(MAP_SKY_TREASURE_TOWN_WEST_CH10, 15, 0), /* m11d0512 */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),
+    SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_GUILD_B2F_CH3),
 };
 
 /* make DEBUG_BOOT_EVENT=SKY_CH10_START: chapter 10 from its start ((12, 0),

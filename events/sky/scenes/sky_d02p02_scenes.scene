@@ -1679,7 +1679,7 @@ script g1_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     JUMP_LABEL 5
   LABEL 5
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
-    COND_EQUAL 0 6
+    COND_EQUAL 0 99   # where the last scene left them
     COND_EQUAL 1 7
     COND_EQUAL 2 8
     COND_EQUAL 3 9
@@ -1707,6 +1707,10 @@ script g1_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     JUMP_LABEL 11
   LABEL 10
     SELECT_LIVES group=-1 sector=14
+    JUMP_LABEL 11
+  LABEL 99
+    SELECT_LIVES group=-1 sector=10
+    SKY_TEAM_POS mode=2   # the scene's places (SKY_CH3_FREE_ROAM_KEEP)
     JUMP_LABEL 11
   LABEL 11
     SELECT_EVENTS -1 0   # the exits
@@ -2546,6 +2550,7 @@ script g2_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     JUMP_LABEL 4
   LABEL 4
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
+    COND_EQUAL 0 99   # where the last scene left them
     COND_EQUAL 1 5
     COND_EQUAL 2 6
     JUMP_LABEL 5
@@ -2554,6 +2559,10 @@ script g2_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     JUMP_LABEL 7
   LABEL 6
     SELECT_LIVES group=-1 sector=11
+    JUMP_LABEL 7
+  LABEL 99
+    SELECT_LIVES group=-1 sector=10
+    SKY_TEAM_POS mode=2   # the scene's places (SKY_CH3_FREE_ROAM_KEEP)
     JUMP_LABEL 7
   LABEL 7
     SELECT_EVENTS -1 0   # the exits
@@ -2707,6 +2716,7 @@ script g4_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's e
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     SELECT_ENTITIES group=-1 sector=1   # signs, objects, shopkeepers
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
+    COND_EQUAL 0 99   # where the last scene left them
     COND_EQUAL 1 0
     COND_EQUAL 2 1
     JUMP_LABEL 0
@@ -2715,6 +2725,10 @@ script g4_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's e
     JUMP_LABEL 2
   LABEL 1
     SELECT_LIVES group=-1 sector=11
+    JUMP_LABEL 2
+  LABEL 99
+    SELECT_LIVES group=-1 sector=10
+    SKY_TEAM_POS mode=2   # the scene's places (SKY_CH3_FREE_ROAM_KEEP)
     JUMP_LABEL 2
   LABEL 2
     SELECT_EVENTS -1 0   # the exits

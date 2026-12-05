@@ -42,7 +42,9 @@ void sub_80A5E70(void);
 void SkyGroundMap_KeepNext(bool8 keep);
 /* the map marked kept (-2: none) */
 s32 SkyGroundMap_KeptId(void);
-void SkyGroundMap_SelectKept(void);
+/* TRUE if mapId is another id of the kept map's file (free roam after a scene) */
+bool8 SkyGroundMap_KeptSameFile(s32 mapId);
+void SkyGroundMap_SelectKept(s32 mapId);
 #endif
 
 #endif // GUARD_GROUND_MAP_H

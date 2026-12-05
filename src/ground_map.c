@@ -37,10 +37,27 @@ s32 SkyGroundMap_KeptId(void)
     return gGroundMapAction->groundMapId;
 }
 
+/* The next SELECT_MAP is another id of the map file on screen (the scenes run
+ * on their own chapter map id, free roam on the chapter-3 one): keeping the
+ * picture also keeps its tiles from loading in view. */
+bool8 SkyGroundMap_KeptSameFile(s32 mapId)
+{
+    s32 keptId;
+
+    if (!sSkyKeepMap || gGroundMapAction == NULL || gGroundMapDungeon_3001B70 == NULL)
+        return FALSE;
+    keptId = gGroundMapAction->groundMapId;
+    if (keptId < 0 || mapId < 0)
+        return FALSE;
+    return gGroundMapConversionTable[keptId].mapFileTableId
+        == gGroundMapConversionTable[mapId].mapFileTableId;
+}
+
 /* SELECT_MAP of the kept map: GroundMap_Select's work but the picture's */
-void SkyGroundMap_SelectKept(void)
+void SkyGroundMap_SelectKept(s32 mapId)
 {
     sSkyKeepMap = FALSE;
+    gGroundMapAction->groundMapId = mapId;
     ClearScriptVarArray(NULL, MAP_LOCAL);
     ClearScriptVarArray(NULL, MAP_LOCAL_DOOR);
 }

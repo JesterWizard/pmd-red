@@ -55,7 +55,7 @@ static const struct ScriptCommand s_script_SKY_CH6_ADDRESS[] = {
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH4, 2, 0),            /* c00a0101: the morning address (gs182) */
   LABEL(9),
     CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN: camera_MoveDefault(1.5) */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),
+    SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_GUILD_B2F_CH3),
   LABEL(1),   /* EoS EVENT_M06_01 */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH6, 2, 0),            /* m06a0101 (7, 1): the expedition */
     JUMP_LABEL(9),
@@ -93,7 +93,7 @@ static const struct ScriptCommand s_script_SKY_CH6_B1F[] = {
     EXECUTE_SUBSTATION(MAP_SKY_BEACH_CAVE_PIT_CH6, 4, 0),       /* m01d0712: "Your victory was a fluke!" */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B1F_CH6, 5, 0),            /* m06a0203: Team Skull */
     CAMERA_MOVE_TO_PLAYER(384),
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B1F_CH3, 0),
+    SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_GUILD_B1F_CH3),
 };
 
 /* make DEBUG_BOOT_EVENT=SKY_CH6_START: chapter 6 from its start (scenario

@@ -1688,9 +1688,11 @@ static s32 ExecuteScriptCommand(Action *action)
                  * is shown keeps it. Reloading it in view drew half-loaded tiles
                  * for about 10 frames. Only then: other same-map selects (a menu
                  * closing over the map, a reload behind a fade) reload as before. */
-                if (curCmd.op == CMD_BYTE_08 && SkyGroundMap_KeptId() == gUnknown_2039A32
-                    && SkyPaletteFade_GetBrightness(0) != 0)
-                    SkyGroundMap_SelectKept();
+                if (curCmd.op == CMD_BYTE_08 && SkyPaletteFade_GetBrightness(0) != 0
+                    && (SkyGroundMap_KeptId() == gUnknown_2039A32
+                        || (GetScriptVarValue(NULL, GROUND_ENTER_LINK) == 0
+                            && SkyGroundMap_KeptSameFile(gUnknown_2039A32))))
+                    SkyGroundMap_SelectKept(gUnknown_2039A32);
                 else
 #endif
                 GroundMap_Select(gUnknown_2039A32);

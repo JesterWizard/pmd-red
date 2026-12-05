@@ -67,7 +67,7 @@ static const struct ScriptCommand s_script_SKY_CH5_BRIEFING[] = {
     JUMP_LABEL(0),
   LABEL(1),
     CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN: camera_MoveDefault(1.5) */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 0),
+    SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_GUILD_B2F_CH3),
 };
 
 /* The crossroads' "Waterfall Cave" from (6, 2) (EoS ENTER_SCENARIO_DUNGEON):
