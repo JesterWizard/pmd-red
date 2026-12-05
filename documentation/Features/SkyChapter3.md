@@ -135,10 +135,12 @@ take any detours..." lines).
   Mt. Bristle), rolled when a board opens. Check: `ch3_job_boards`.
   The boards open at every scenario from (4, 4) on (EoS's enter11 / enter12),
   not only up to chapter 4's (5, 8).
-  The boards' paper is drawn with BG palette 13, which the field menu's rank
-  badge also loads (`LoadTeamRankBadge`, `src/code_801D014.c`): the sky build
-  keeps the map's bank 13 while the menu is up and puts it back when it
-  closes (the boards showed the badge's colours after the menu).
+  The boards' paper is drawn with BG palette 13 (Treasure Town's water too).
+  The field menu's rank badge now loads BG palette 14 instead
+  (`LoadTeamRankBadge`, `src/code_801D014.c`), so it leaves every map bank
+  alone: the field menu shows no portrait, and its money line no longer draws
+  the Poké coin glyph (which would have wanted bank 14 as well). The menu's
+  bank 14 is saved and put back when the menu closes.
   A job on a floor past Red's tables for that slot (Drenched Bluff B4F-B6F)
   draws only Plain Seeds, so "draw the extra rewards until they differ"
   (`src/code_803C1B4.c`) could loop for ever: the board froze and the

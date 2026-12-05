@@ -42,9 +42,11 @@
 #define RANK_ICON_W 16
 #define RANK_ICON_H 16
 #define RANK_ICON_4BPP_LEN (RANK_ICON_W * RANK_ICON_H / 8)
-/* Bank 13 — town coin uses bank 14 (font 15 if portrait owns 14); dungeon
- * coin uses bank 12 slots 8–11. */
-#define RANK_ICON_PAL_BANK 13
+/* Bank 14 — the EoS ground maps use every bank below it (Treasure Town's
+ * water is bank 13), so the badge must not borrow a map bank. The field menu
+ * panel shows no portrait; its money line no longer uses the Poké coin glyph
+ * (which would want this bank too). */
+#define RANK_ICON_PAL_BANK 14
 #define RANK_ICON_PAL_INDEX (RANK_ICON_PAL_BANK * 16)
 
 // size: 0x8
@@ -57,10 +59,10 @@ struct TeamBadgeData
 static EWRAM_INIT struct unk_203B250 *sUnknown_203B250 = {NULL};
 static EWRAM_INIT u32 sUnknown_203B254 = {0};
 #ifdef SKY_STORY
-/* The EoS ground maps (the guild's boards on B1F, ...) draw with BG bank 13,
- * the rank badge's: the map's colours, kept while the menu is up */
-static EWRAM_DATA u16 sSkyMapBank13[16] = {0};
-static EWRAM_DATA bool8 sSkyMapBank13Saved = {0};
+/* Bank 14 before the badge took it (a portrait/coin palette); put back when
+ * the menu closes. */
+static EWRAM_DATA u16 sSkyMenuBank14[16] = {0};
+static EWRAM_DATA bool8 sSkyMenuBank14Saved = {0};
 #endif
 
 #include "data/code_801D014.h"
@@ -208,12 +210,12 @@ void sub_801D1E0(void)
         MemoryFree(sUnknown_203B250);
         sUnknown_203B250 = NULL;
 #ifdef SKY_STORY
-        if (sSkyMapBank13Saved) {
+        if (sSkyMenuBank14Saved) {
             s32 i;
 
             for (i = 0; i < 16; i++)
-                SetBGPaletteBufferColor(i + RANK_ICON_PAL_INDEX, &sSkyMapBank13[i]);
-            sSkyMapBank13Saved = FALSE;
+                SetBGPaletteBufferColor(i + RANK_ICON_PAL_INDEX, &sSkyMenuBank14[i]);
+            sSkyMenuBank14Saved = FALSE;
         }
 #endif
     }
@@ -717,11 +719,11 @@ static void LoadTeamRankBadge(u32 winID, u32 x, u32 y)
     pal = TMRKPAT_DATA->palette;
 
 #ifdef SKY_STORY
-    /* the map's bank 13, put back when the menu closes (sub_801D1E0) */
-    if (!sSkyMapBank13Saved) {
+    /* bank 14, put back when the menu closes (sub_801D1E0) */
+    if (!sSkyMenuBank14Saved) {
         for (i = 0; i < 16; i++)
-            sSkyMapBank13[i] = GetBGPaletteBufferColor(i + RANK_ICON_PAL_INDEX);
-        sSkyMapBank13Saved = TRUE;
+            sSkyMenuBank14[i] = GetBGPaletteBufferColor(i + RANK_ICON_PAL_INDEX);
+        sSkyMenuBank14Saved = TRUE;
     }
 #endif
     for (i = 0; i < 16; i++) {
