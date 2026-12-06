@@ -47,6 +47,31 @@ HAND = [
 ]
 
 
+def p02p01a_positions(s):
+    """P02P01A's SSA offsets are full half-tiles (x + xo/2, y + yo/2); the
+    translator's `tiles` rounds them, which put the Hot Spring's actors half a
+    tile up/left. Fix groups 20 (m05a0603) and 22 (m05a0606)."""
+    import re
+
+    def bump(ln):
+        if not ln.lstrip().startswith("actor "):
+            return ln
+        m = re.search(r"x=(\d+(?:\.5)?) y=(\d+(?:\.5)?)", ln)
+        if not m:
+            return ln
+        x, y = float(m.group(1)), float(m.group(2)) + 0.5
+        if abs(x - round(x)) > 0.1:
+            x += 0.5
+        def fmt(v):
+            return str(int(v)) if abs(v - round(v)) < 1e-9 else str(v)
+        return ln[:m.start()] + f"x={fmt(x)} y={fmt(y)}" + ln[m.end():]
+
+    for n in (20, 22):
+        a, b = group_span(s, n)
+        s = s[:a] + "\n".join(bump(ln) for ln in s[a:b].split("\n")) + s[b:]
+    return s
+
+
 def replace_once(s, old, new, what):
     if s.count(old) != 1:
         sys.exit(f"station.py: {what}: {s.count(old)} matches (want 1) for:\n{old}")
@@ -66,6 +91,7 @@ def main():
     for n, old, new in HAND:
         a, b = group_span(s, n)
         s = s[:a] + replace_once(s[a:b], old, new, f"group {n}") + s[b:]
+    s = p02p01a_positions(s)
     sys.path.insert(0, str(ROOT / "tools/event_editor"))
     import eos_import
     import scenes

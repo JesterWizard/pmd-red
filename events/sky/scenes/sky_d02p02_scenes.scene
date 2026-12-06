@@ -130,6 +130,7 @@ end
 script ch6b_bathe_stuck_in_yellow_water_deep2   # in the Hot Spring's water, as chapter 5's bathers (m05a0603)
     DEBUGINFO line=131
     SELECT_ANIMATION 4
+    CLEAR_OBJ_FLAGS 0x1000000   # EoS ResetOutputAttribute(256): no shadow
     SKY_ACTOR_EFFECT effect=STUCK_IN_YELLOW_WATER_DEEP2 dy=-8
     HALT
 end
@@ -137,6 +138,7 @@ end
 script ch6b_bathe_stuck_in_yellow_water_medium   # in the Hot Spring's water, as chapter 5's bathers (m05a0603)
     DEBUGINFO line=138
     SELECT_ANIMATION 4
+    CLEAR_OBJ_FLAGS 0x1000000   # EoS ResetOutputAttribute(256): no shadow
     SKY_ACTOR_EFFECT effect=STUCK_IN_YELLOW_WATER_MEDIUM dy=-8
     HALT
 end
@@ -144,6 +146,7 @@ end
 script ch6b_bathe_stuck_in_yellow_water_medium2   # in the Hot Spring's water, as chapter 5's bathers (m05a0603)
     DEBUGINFO line=145
     SELECT_ANIMATION 4
+    CLEAR_OBJ_FLAGS 0x1000000   # EoS ResetOutputAttribute(256): no shadow
     SKY_ACTOR_EFFECT effect=STUCK_IN_YELLOW_WATER_MEDIUM2 dy=-8
     HALT
 end
@@ -31433,39 +31436,39 @@ static const struct GroundEventData s_gs181_g18_s0_evts[] = {
 ```
 
 actors g18_s2_lives
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0601   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0602   # EoS NPC_OKORIZARU
-    actor kind=SKY_LIVES_VIGOROTH facing=SOUTHEAST x=26 y=24.5 script=ch6b_bathe_stuck_in_yellow_water_medium script2=g18_talk_um0603   # EoS NPC_YARUKIMONO
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um0604   # EoS NPC_KOOTASU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=27 script=ch6b_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0601   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=27 script=ch6b_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0602   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_VIGOROTH facing=SOUTHEAST x=26 y=25 script=ch6b_bathe_stuck_in_yellow_water_medium script2=g18_talk_um0603   # EoS NPC_YARUKIMONO
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=19 script=ch3_stand script2=g18_talk_um0604   # EoS NPC_KOOTASU
 end
 
 actors g18_s3_lives
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0605   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0606   # EoS NPC_OKORIZARU
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um0607   # EoS NPC_KOOTASU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=27 script=ch6b_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0605   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=27 script=ch6b_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0606   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=19 script=ch3_stand script2=g18_talk_um0607   # EoS NPC_KOOTASU
 end
 
 actors g18_s4_lives
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0701   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0702   # EoS NPC_OKORIZARU
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um0703   # EoS NPC_KOOTASU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=27 script=ch6b_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0701   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=27 script=ch6b_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0702   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=19 script=ch3_stand script2=g18_talk_um0703   # EoS NPC_KOOTASU
 end
 
 actors g18_s5_lives
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0704   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0705   # EoS NPC_OKORIZARU
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um0706   # EoS NPC_KOOTASU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=27 script=ch6b_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0704   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=27 script=ch6b_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0705   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=19 script=ch3_stand script2=g18_talk_um0706   # EoS NPC_KOOTASU
 end
 
 actors g18_s6_lives
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0707   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch6b_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0708   # EoS NPC_OKORIZARU
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um0709   # EoS NPC_KOOTASU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=27 script=ch6b_bathe_stuck_in_yellow_water_medium2 script2=g18_talk_um0707   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=27 script=ch6b_bathe_stuck_in_yellow_water_deep2 script2=g18_talk_um0708   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=19 script=ch3_stand script2=g18_talk_um0709   # EoS NPC_KOOTASU
 end
 
 actors g18_s10_lives
-    actor kind=0 facing=NORTH x=34 y=31 script=ch3_hero   # entry 1
-    actor kind=4 facing=NORTH x=30 y=31 script=ch3_partner
+    actor kind=0 facing=NORTH x=35 y=32 script=ch3_hero   # entry 1
+    actor kind=4 facing=NORTH x=31 y=32 script=ch3_partner
 end
 
 script g18_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the Hot Spring (EoS P02P01A)
@@ -38939,9 +38942,9 @@ script g18_talk_um1103   # EoS P02P01A um1103 (NPC_KOOTASU)
 end
 
 actors g18_s11_lives
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch3_stand script2=g18_talk_um1101   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch3_stand script2=g18_talk_um1102   # EoS NPC_OKORIZARU
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um1103   # EoS NPC_KOOTASU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=27 script=ch3_stand script2=g18_talk_um1101   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=27 script=ch3_stand script2=g18_talk_um1102   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=19 script=ch3_stand script2=g18_talk_um1103   # EoS NPC_KOOTASU
 end
 
 script g18_talk_um1104   # EoS P02P01A um1104 (NPC_MANKII)
@@ -39257,9 +39260,9 @@ script g18_talk_um1106   # EoS P02P01A um1106 (NPC_KOOTASU)
 end
 
 actors g18_s12_lives
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch3_stand script2=g18_talk_um1104   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch3_stand script2=g18_talk_um1105   # EoS NPC_OKORIZARU
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um1106   # EoS NPC_KOOTASU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=27 script=ch3_stand script2=g18_talk_um1104   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=27 script=ch3_stand script2=g18_talk_um1105   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=19 script=ch3_stand script2=g18_talk_um1106   # EoS NPC_KOOTASU
 end
 
 script g18_talk_um1107   # EoS P02P01A um1107 (NPC_MANKII)
@@ -39575,9 +39578,9 @@ script g18_talk_um1109   # EoS P02P01A um1109 (NPC_KOOTASU)
 end
 
 actors g18_s13_lives
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch3_stand script2=g18_talk_um1107   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch3_stand script2=g18_talk_um1108   # EoS NPC_OKORIZARU
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um1109   # EoS NPC_KOOTASU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=27 script=ch3_stand script2=g18_talk_um1107   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=27 script=ch3_stand script2=g18_talk_um1108   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=19 script=ch3_stand script2=g18_talk_um1109   # EoS NPC_KOOTASU
 end
 
 script g13_talk_um1101   # EoS H01P99A um1101 (NPC_DAGUTORIO)
@@ -44145,9 +44148,9 @@ script g18_talk_um1203   # EoS P02P01A um1203 (NPC_OKORIZARU)
 end
 
 actors g18_s14_lives
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um1201   # EoS NPC_KOOTASU
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch3_stand script2=g18_talk_um1202   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch3_stand script2=g18_talk_um1203   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=19 script=ch3_stand script2=g18_talk_um1201   # EoS NPC_KOOTASU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=27 script=ch3_stand script2=g18_talk_um1202   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=27 script=ch3_stand script2=g18_talk_um1203   # EoS NPC_OKORIZARU
 end
 
 script g18_talk_um1204   # EoS P02P01A um1204 (NPC_KOOTASU)
@@ -44463,9 +44466,9 @@ script g18_talk_um1206   # EoS P02P01A um1206 (NPC_OKORIZARU)
 end
 
 actors g18_s15_lives
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um1204   # EoS NPC_KOOTASU
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch3_stand script2=g18_talk_um1205   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch3_stand script2=g18_talk_um1206   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=19 script=ch3_stand script2=g18_talk_um1204   # EoS NPC_KOOTASU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=27 script=ch3_stand script2=g18_talk_um1205   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=27 script=ch3_stand script2=g18_talk_um1206   # EoS NPC_OKORIZARU
 end
 
 script g13_talk_um1201   # EoS H01P99A um1201 (NPC_DAGUTORIO)
@@ -51535,9 +51538,9 @@ script g18_talk_um1303   # EoS P02P01A um1303 (NPC_KOOTASU)
 end
 
 actors g18_s16_lives
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch3_stand script2=g18_talk_um1301   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch3_stand script2=g18_talk_um1302   # EoS NPC_OKORIZARU
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um1303   # EoS NPC_KOOTASU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=27 script=ch3_stand script2=g18_talk_um1301   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=27 script=ch3_stand script2=g18_talk_um1302   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=19 script=ch3_stand script2=g18_talk_um1303   # EoS NPC_KOOTASU
 end
 
 script g18_talk_um1304   # EoS P02P01A um1304 (NPC_MANKII)
@@ -51853,9 +51856,9 @@ script g18_talk_um1306   # EoS P02P01A um1306 (NPC_KOOTASU)
 end
 
 actors g18_s17_lives
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch3_stand script2=g18_talk_um1304   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch3_stand script2=g18_talk_um1305   # EoS NPC_OKORIZARU
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um1306   # EoS NPC_KOOTASU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=27 script=ch3_stand script2=g18_talk_um1304   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=27 script=ch3_stand script2=g18_talk_um1305   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=19 script=ch3_stand script2=g18_talk_um1306   # EoS NPC_KOOTASU
 end
 
 script g13_talk_um1301   # EoS H01P99A um1301 (NPC_DAGUTORIO)
@@ -55930,9 +55933,9 @@ script g18_talk_um1403   # EoS P02P01A um1403 (NPC_OKORIZARU)
 end
 
 actors g18_s18_lives
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um1401   # EoS NPC_KOOTASU
-    actor kind=SKY_LIVES_MANKEY facing=SOUTH x=32 y=25.5 script=ch3_stand script2=g18_talk_um1402   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=SOUTH x=32 y=29.5 script=ch3_stand script2=g18_talk_um1403   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=19 script=ch3_stand script2=g18_talk_um1401   # EoS NPC_KOOTASU
+    actor kind=SKY_LIVES_MANKEY facing=SOUTH x=32 y=26 script=ch3_stand script2=g18_talk_um1402   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=SOUTH x=32 y=30 script=ch3_stand script2=g18_talk_um1403   # EoS NPC_OKORIZARU
 end
 
 script g1_talk_um1404   # EoS G01P04A um1404 (NPC_PUKURIN)
@@ -64393,9 +64396,9 @@ script g18_talk_um1406   # EoS P02P01A um1406 (NPC_OKORIZARU)
 end
 
 actors g18_s19_lives
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um1404   # EoS NPC_KOOTASU
-    actor kind=SKY_LIVES_MANKEY facing=SOUTH x=32 y=25.5 script=ch3_stand script2=g18_talk_um1405   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=SOUTH x=32 y=29.5 script=ch3_stand script2=g18_talk_um1406   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=19 script=ch3_stand script2=g18_talk_um1404   # EoS NPC_KOOTASU
+    actor kind=SKY_LIVES_MANKEY facing=SOUTH x=32 y=26 script=ch3_stand script2=g18_talk_um1405   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=SOUTH x=32 y=30 script=ch3_stand script2=g18_talk_um1406   # EoS NPC_OKORIZARU
 end
 
 script g18_talk_um1501   # EoS P02P01A um1501 (NPC_KOOTASU)
@@ -64711,9 +64714,9 @@ script g18_talk_um1503   # EoS P02P01A um1503 (NPC_OKORIZARU)
 end
 
 actors g18_s20_lives
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=18.5 script=ch3_stand script2=g18_talk_um1501   # EoS NPC_KOOTASU
-    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=26.5 script=ch3_stand script2=g18_talk_um1502   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=26.5 script=ch3_stand script2=g18_talk_um1503   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=19 script=ch3_stand script2=g18_talk_um1501   # EoS NPC_KOOTASU
+    actor kind=SKY_LIVES_MANKEY facing=WEST x=39 y=27 script=ch3_stand script2=g18_talk_um1502   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=EAST x=34 y=27 script=ch3_stand script2=g18_talk_um1503   # EoS NPC_OKORIZARU
 end
 
 stations

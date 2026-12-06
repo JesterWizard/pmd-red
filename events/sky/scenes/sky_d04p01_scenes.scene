@@ -3489,14 +3489,14 @@ script g20_s0_torkoal   # EoS actor NPC_KOOTASU, layer 0
 end
 
 actors g20_s0_lives
-    actor kind=0 facing=EAST x=35 y=25.5 script=g20_s0_player   # EoS PLAYER
-    actor kind=34 facing=WEST x=30 y=25.5 script=g20_s0_partner   # EoS ATTENDANT1
-    actor kind=SKY_LIVES_TEDDIURSA facing=SOUTH x=27.5 y=21.5 script=g20_s0_teddiursa   # EoS NPC_HIMEGUMA
-    actor kind=SKY_LIVES_URSARING facing=NORTHWEST x=37.5 y=29.5 script=g20_s0_ursaring   # EoS NPC_RINGUMA
-    actor kind=SKY_LIVES_MANKEY facing=SOUTHWEST x=37.5 y=22.5 script=g20_s0_mankey   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=NORTHEAST x=25.5 y=28.5 script=g20_s0_primeape   # EoS NPC_OKORIZARU
-    actor kind=SKY_LIVES_VIGOROTH facing=NORTH x=32.5 y=30.5 script=g20_s0_vigoroth   # EoS NPC_YARUKIMONO
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTHWEST x=39.5 y=16.5 script=g20_s0_torkoal   # EoS NPC_KOOTASU
+    actor kind=0 facing=EAST x=35 y=26 script=g20_s0_player   # EoS PLAYER
+    actor kind=34 facing=WEST x=30 y=26 script=g20_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_TEDDIURSA facing=SOUTH x=28 y=22 script=g20_s0_teddiursa   # EoS NPC_HIMEGUMA
+    actor kind=SKY_LIVES_URSARING facing=NORTHWEST x=38 y=30 script=g20_s0_ursaring   # EoS NPC_RINGUMA
+    actor kind=SKY_LIVES_MANKEY facing=SOUTHWEST x=38 y=23 script=g20_s0_mankey   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=NORTHEAST x=26 y=29 script=g20_s0_primeape   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_VIGOROTH facing=NORTH x=33 y=31 script=g20_s0_vigoroth   # EoS NPC_YARUKIMONO
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTHWEST x=40 y=17 script=g20_s0_torkoal   # EoS NPC_KOOTASU
 end
 
 # ------------------------------------------------------------------------
@@ -3846,14 +3846,14 @@ script g22_s0_torkoal   # EoS actor NPC_KOOTASU, layer 0
 end
 
 actors g22_s0_lives
-    actor kind=0 facing=NORTH x=35 y=25.5 script=g22_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTH x=30 y=25.5 script=g22_s0_partner   # EoS ATTENDANT1
-    actor kind=SKY_LIVES_TEDDIURSA facing=NORTHEAST x=27.5 y=23.5 script=g22_s0_teddiursa   # EoS NPC_HIMEGUMA
-    actor kind=SKY_LIVES_URSARING facing=NORTHWEST x=37.5 y=29.5 script=g22_s0_ursaring   # EoS NPC_RINGUMA
-    actor kind=SKY_LIVES_MANKEY facing=NORTHWEST x=37.5 y=22.5 script=g22_s0_mankey   # EoS NPC_MANKII
-    actor kind=SKY_LIVES_PRIMEAPE facing=NORTHEAST x=25.5 y=28.5 script=g22_s0_primeape   # EoS NPC_OKORIZARU
-    actor kind=SKY_LIVES_VIGOROTH facing=NORTH x=32.5 y=30.5 script=g22_s0_vigoroth   # EoS NPC_YARUKIMONO
-    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=32.5 y=18.5 script=g22_s0_torkoal   # EoS NPC_KOOTASU
+    actor kind=0 facing=NORTH x=35 y=26 script=g22_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=30 y=26 script=g22_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_TEDDIURSA facing=NORTHEAST x=28 y=24 script=g22_s0_teddiursa   # EoS NPC_HIMEGUMA
+    actor kind=SKY_LIVES_URSARING facing=NORTHWEST x=38 y=30 script=g22_s0_ursaring   # EoS NPC_RINGUMA
+    actor kind=SKY_LIVES_MANKEY facing=NORTHWEST x=38 y=23 script=g22_s0_mankey   # EoS NPC_MANKII
+    actor kind=SKY_LIVES_PRIMEAPE facing=NORTHEAST x=26 y=29 script=g22_s0_primeape   # EoS NPC_OKORIZARU
+    actor kind=SKY_LIVES_VIGOROTH facing=NORTH x=33 y=31 script=g22_s0_vigoroth   # EoS NPC_YARUKIMONO
+    actor kind=SKY_LIVES_TORKOAL facing=SOUTH x=33 y=19 script=g22_s0_torkoal   # EoS NPC_KOOTASU
 end
 
 # ------------------------------------------------------------------------

@@ -171,6 +171,13 @@ and _06_09.
      the pictures are cut from EoS's frames (`tools/make_sky_flood_fx.py`,
      `graphics/custom/sky_flood/flood.png`). It goes in front of the actors
      (`AddSpriteOnTop`): EoS's foam covers the fleeing team (melonDS).
+   - **The Hot Spring's positions**: P02P01A's SSA uses full half-tile
+     offsets (`x + xo/2`, `y + yo/2`), not Red's rounded half-tile; m05a0603 /
+     m05a0606's actors (the team at (35, 26) / (30, 26), Torkoal at (40, 17) /
+     (33, 19)) and the free roam's um06/um07/um14 actors use them. The free
+     roam's hero entry is EoS enter.sse's (35, 32) and (31, 32). The old
+     rounding put every Hot Spring Pokémon half a tile up (the team in the
+     water, the bathers above their rings).
    - **The Hot Spring's bathers** (m05a0603, m05a0606): EoS's own water
      effects 625-629 (`EFFECT_STUCK_IN_YELLOW_WATER*`, the rings;
      `tools/make_sky_eos_effects.py`, `SKY_EFFECT_STUCK_IN_YELLOW_WATER*`) at
