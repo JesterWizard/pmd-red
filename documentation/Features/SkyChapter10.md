@@ -69,6 +69,10 @@ python3 tools/event_editor/ch3/free_roam.py EOS.nds
 python3 tools/event_editor/ch10/free_roam_splice.py EOS.nds
 ```
 
+- Red's fugitive arc marks `QUEST_SQUARE_ASLEEP` from scenario (11, 0) to
+  (13, 0), which is EoS's chapter 10: it put Kangaskhan, the Kecleon brothers
+  and the other shops into their sleepy dialogue. The sky build returns FALSE
+  for that quest (`src/event_flag.c`), as EoS's shops stay awake.
 - EoS's um11 sectors 2 ((12, 1)-(12, 2)), 4 ((12, 3)) and 5 (from (12, 4))
   in the guild and Treasure Town; Spinda's Café (sector 2), the Hot Spring
   (2 / 4 / 5) and Sharpedo Bluff (2 / 5) as sectors of their own.
