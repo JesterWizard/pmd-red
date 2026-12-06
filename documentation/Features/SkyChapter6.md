@@ -63,18 +63,13 @@ the next (7, 2) morning plays EVENT_M06_04.
   (`SE_SKY_SKUNTANK_GAS`, `tools/eos_music/sky_red_se_map.py`).
 - **Skuntank's gas**: EoS's effect 639 on the SSA's type-3 performer, which
   then drifts across the crowd (m06a0203: 136 px east; m06a0501: (96, 80)).
-  Its sprite is a WAN of a kind tools/make_sky_eos_effects.py does not read,
-  so [`src/sky_gas.c`](../../src/sky_gas.c) draws purple puffs (EoS's colour,
-  112/80/128, and a light and a dark shade) that billow out of a moving
-  source: `SKY_GAS x y` / `SKY_GAS_MOVE dx dy` (special 0x83 / 0x84; the
-  translator emits them). OBJ tiles 0x390-0x394, palette 14; the pieces and
-  the saved palette are the confetti's (src/sky_confetti.c: never on the
-  same map). The puffs go in front of the actors (`AddSpriteOnTop`,
-  `src/sprite.c`; with `AddSprite`'s bucket 0, after the ground loop's
-  `sub_8005180`, Skuntank and the crowd covered the cloud) at the actors'
-  OBJ priority 2, under the text box. EoS's own picture (effect 639, a
-  type-4 effect file, effect.bin 260, ten purple shades) is still not
-  decoded.
+  [`src/sky_gas.c`](../../src/sky_gas.c) draws EoS's own nine atlas frames
+  from effect.bin 260 (`tools/make_sky_eos_gas.py`, ten purple shades):
+  `SKY_GAS x y` / `SKY_GAS_MOVE dx dy` (special 0x83 / 0x84; the translator
+  emits them). OBJ tiles 0x1A0-0x3C0, palette 14; the saved palette is the
+  confetti's (src/sky_confetti.c: never on the same map). The cloud goes in
+  front of the actors (`AddSpriteOnTop`, `src/sprite.c`) at their OBJ
+  priority 2, under the text box.
 - **Card**: `tools/make_sky_chapter_cards.py` (chapter 6 over D05P31A, the
   view EoS's back_SetBanner2 centres on (276, 128)).
 - **Flashback**: m01d0712's `screen_FlushOut(.., 8, 0, 0, 0)` frames a memory
