@@ -286,6 +286,14 @@ u32 ReadSaveFromPak(u32 *a)
         }
         r4 += ACHIEVEMENTS_SAVE_SIZE;
         r1 = RestoreSpindaCafeData(r4, SPINDA_CAFE_SAVE_SIZE);
+#ifdef SKY_STORY
+        /* Saves from before the daily Offer hold only the first 4 bytes. */
+        if (playerSave->savedSpindaCafe == 4) {
+            gSpindaCafeData.offer = 0;
+            gSpindaCafeData.offerDay = 0;
+            r1 = 4;
+        }
+#endif
         /* Old saves lack this chunk (checksum 0); soft-accept rather than corrupt. */
         if (playerSave->savedSpindaCafe != 0 && r1 != playerSave->savedSpindaCafe) {
             saveStatus = 3;

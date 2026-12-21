@@ -254,6 +254,8 @@ ROMS = {
                    what="the crossroads at (12, 3) (chapter 10): Spinda's Café is open, Spinda talks"),
     "cafe": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT"], driver=drivers.cafe, frames=12000,
                  what="the crossroads at (8, 7): down to Spinda's Café, Spinda, back up; the list's Hot Spring"),
+    "recycle": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT"], driver=drivers.recycle, frames=20000,
+                    what="Spinda's Café's Recycle Shop: a trade, a ticket, redeeming it, the draw"),
     "crossave": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT"], driver=drivers.crossave, frames=9000,
                      what="the crossroads at (8, 7): the watering hole's save, reset, Continue back by it"),
     "juice": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT"], driver=drivers.juice, frames=12000,

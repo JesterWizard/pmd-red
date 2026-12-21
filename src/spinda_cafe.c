@@ -172,6 +172,10 @@ u32 SaveSpindaCafeData(u8 *buffer, u32 bufLen)
     WriteBits(&seri, &gSpindaCafeData.itemsRecycled, 16);
     WriteBits(&seri, &gSpindaCafeData.catalogTier, 8);
     WriteBits(&seri, &gSpindaCafeData.ticketType, 8);
+#ifdef SKY_STORY
+    WriteBits(&seri, &gSpindaCafeData.offer, 8);
+    WriteBits(&seri, &gSpindaCafeData.offerDay, 16);
+#endif
     FinishBitSerializer(&seri);
     return seri.count;
 }
@@ -185,6 +189,10 @@ u32 RestoreSpindaCafeData(u8 *buffer, u32 bufLen)
     ReadBits(&seri, &gSpindaCafeData.itemsRecycled, 16);
     ReadBits(&seri, &gSpindaCafeData.catalogTier, 8);
     ReadBits(&seri, &gSpindaCafeData.ticketType, 8);
+#ifdef SKY_STORY
+    ReadBits(&seri, &gSpindaCafeData.offer, 8);
+    ReadBits(&seri, &gSpindaCafeData.offerDay, 16);
+#endif
     FinishBitSerializer(&seri);
     if (gSpindaCafeData.catalogTier == 0)
         gSpindaCafeData.catalogTier = GetSpindaCafeCatalogTier();

@@ -2169,7 +2169,8 @@ As in EoS, the chapter 6 day end leaves (8, 4) and (8, 5) alone: the café's
 story is the way on. From (6, 4) the crossroads shows the café's stairs
 (`MAP_SKY_CROSSROADS_OPEN`, EoS's P01P03A art). From (7, 2) Spinda's counter
 opens Red's Juice Bar with EoS's mixing dialogue and Spinda's dance (the
-counter talk cues Spinda's own actor), and Wynaut's counter the Recycle Shop.
+counter talk cues Spinda's own actor), and Wynaut's counter the Recycle Shop
+(EoS's own: [SpindaCafe.md](SpindaCafe.md), "Recycle Shop, sky build"; `src/sky_recycle_shop.h`).
 
 Project P's slides are 15 sprite VRAM units each (of 22), so each slide is
 removed when the next shows. `SKY_SHOW_MAP SKY_MAP_ONLY_HIDDEN` hides the map

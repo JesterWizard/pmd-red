@@ -1,4 +1,7 @@
 #include "global.h"
+#ifdef SKY_STORY
+#include "sky_recycle_shop.h"
+#else
 #include "globaldata.h"
 #include "constants/colors.h"
 #include "constants/item.h"
@@ -817,3 +820,5 @@ static void HandleRecCardMenu(void)
         PlayFanfareSE(REC_WIN_JINGLE, 0x100);
     ShowReward(prize, REC_CARD_RESULT, REC_MAIN_PROMPT);
 }
+
+#endif /* SKY_STORY */

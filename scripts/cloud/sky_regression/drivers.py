@@ -2601,3 +2601,144 @@ def ch4(run):
     yield from d.press("DOWN", 4, 20)
     yield from d.press("A", 4, 60)
     yield from d.idle(30)
+
+
+def recycle(run):
+    """Spinda's Café's Recycle Shop: Apples (6 in the toolbox, 2 in storage) traded for an Oran Berry,
+    4 more picked for a Prize Ticket, redeemed on the spot: the draw, and out."""
+    import os
+    from PIL import Image
+    d = D(run)
+    game = run.game
+    out = os.environ.get("RECYCLE_SHOTS")
+    seen = []
+
+    def shot(name):
+        if out:
+            Image.fromarray(d.f.fb).resize((480, 320), 0).save(os.path.join(out, name + ".png"))
+
+    def text():
+        t = game.textbox_text(d.f) or ""
+        if t and (not seen or seen[-1] != t):
+            seen.append(t)
+        return t
+
+    def reach(want, name, keys="A", limit=30):
+        """Tap keys until a box holds want (each try after the text has printed)."""
+        for _ in range(limit):
+            yield from d.idle(50)
+            if want in text().replace("~27", "'").replace("~2c", ",").replace("\n", " "):
+                yield from d.idle(60)
+                shot(name)
+                d.post("recycle_" + name, text())
+                return
+            yield from d.press(keys, 4, 20)
+        shot(name + "_missed")
+        d.post("recycle_missed", name)
+
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
+    yield from ch3_settle(d)
+    inv = d.f.u32(d.f.syms["gTeamInventoryRef"])
+    for slot in range(6):                                # 82: Apple
+        d.f.emu.write(inv + slot * 4, bytes((1, 1, 82, 0)))
+    d.f.emu.write(inv + 0xC0 + 82, bytes((2,)))
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_goto(d, 12.5, None)
+    yield from ch3_goto(d, None, 28.5)
+    yield from ch3_through(d, 18, None)
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 23.5)
+    yield from ch3_goto(d, 54, None)                     # below Wynaut's side of the counter
+    yield from d.hold("UP", 30)
+    yield from d.press("UP+A", 4, 90)
+    yield from reach("why not?", "welcome")
+    yield from d.press("A", 4, 30)                       # Recycle
+    yield from reach("Select the item you want", "select")
+    yield from d.press("A", 4, 90)
+    shot("list")
+    yield from d.press("A", 4, 20)                       # the Oran Berry
+    yield from reach("You want this", "want")
+    yield from d.press("A", 4, 30)                       # Yes
+    yield from reach("Here's your", "thanks")
+    yield from reach("received", "received")
+    yield from reach("recycle anything else", "again")   # (a bonus ticket's boxes pass with A / Redeem)
+    yield from d.press("A", 4, 30)                       # Yes
+    yield from reach("Select the item you want", "select2")
+    yield from d.press("A", 4, 90)
+    yield from d.press("DOWN", 4, 30)
+    shot("list_ticket")
+    yield from d.press("A", 4, 20)                       # the Prize Ticket
+    yield from reach("You want this", "want_ticket")
+    yield from d.press("A", 4, 30)
+    yield from reach("select which items", "pick_ask")
+    yield from d.press("A", 4, 90)
+    shot("pick")
+    for _ in range(3):
+        yield from d.press("A", 4, 20)
+    yield from d.idle(30)
+    shot("picked3")
+    yield from d.press("A", 4, 40)                       # the fourth: confirm
+    yield from reach("Will you recycle these", "confirm")
+    yield from d.press("A", 4, 30)
+    yield from reach("redeem that", "redeem")
+    yield from d.press("A", 4, 30)                       # Redeem
+    yield from reach("color card", "cards")
+    yield from d.press("A", 4, 30)                       # Red
+    yield from reach("Right! Red!", "red")
+    yield from reach("received", "prize", limit=60)
+    yield from reach("anything else", "after_draw")
+    d.post("recycle_bag", game.bag_items(d.f))
+    d.post("recycle_storage", game.storage_items(d.f))
+    d.post("recycle_texts", " | ".join(seen))
+    for _ in range(12):
+        yield from d.press("B", 4, 60)
+        text()
+        if game.ground_free(d.f):
+            break
+    shot("left")
+    d.post("recycle_left", game.ground_free(d.f))
+
+    # A second visit: 100 trades done (every Offer unlocked, one drawn) and a Silver Ticket in the bag.
+    cafe = d.f.syms["gSpindaCafeData"]                   # u16 trades, u8, u8, u8 offer, u16 day at 6
+    d.f.emu.write(cafe, bytes((100, 0)))
+    d.f.emu.write(cafe + 6, bytes((0xFF, 0xFF)))
+    d.f.emu.write(inv + 47 * 4, bytes((1, 0, 241, 0)))
+    yield from d.idle(30)
+    yield from d.hold("UP", 10)
+    yield from d.press("A", 4, 90)
+    yield from reach("why not?", "welcome2")
+    yield from d.press("A", 4, 30)                       # Recycle
+    yield from reach("new Offer", "offer_news")
+    yield from d.press("A", 4, 30)                       # Offer
+    yield from reach("Select the item you want", "offer_select")
+    yield from d.press("A", 4, 90)
+    shot("offer_list")
+    for i in range(4):
+        yield from d.idle(7)
+        shot(f"offer_list{i}")
+    yield from d.press("B", 4, 30)
+    yield from reach("trade with?", "offer_back", keys="B")
+    yield from d.press("B", 4, 30)                       # out of the trade menu
+    yield from reach("anything else?", "main_again", keys="B")
+    yield from d.press("DOWN", 4, 20)                    # Prize Ticket
+    yield from d.press("A", 4, 30)
+    yield from reach("Big Treasure", "draw_ask")
+    yield from d.press("A", 4, 30)                       # Yes
+    yield from reach("Select which Ticket", "ticket_menu")
+    yield from d.press("A", 4, 30)                       # the Silver Ticket
+    yield from reach("Draw a Silver Ticket?", "draw_silver")
+    yield from d.press("A", 4, 30)
+    yield from reach("color card", "cards2")
+    yield from d.press("DOWN", 4, 20)
+    yield from d.press("A", 4, 30)                       # Blue
+    yield from reach("Right! Blue!", "blue")
+    yield from reach("received", "prize2", limit=60)
+    yield from reach("anything else", "after_draw2")
+    d.post("recycle_bag2", game.bag_items(d.f))
+    for _ in range(12):
+        yield from d.press("B", 4, 60)
+        text()
+        if game.ground_free(d.f):
+            break
+    d.post("recycle_end", game.ground_free(d.f))
+    yield from d.idle(30)

@@ -63,7 +63,34 @@ Unlock: stairs + indoor staff after `QUEST_CAN_ACCESS_JOBS`.
    - **Good feeling** (per-item chance; skipped for vitamins / Joy / Life / Sitrus / Doom / Hunger): ingredient-specific +IQ and/or +HP from [`src/data/spinda_juice_effects.h`](../../src/data/spinda_juice_effects.h). Gummis use 25% for +2 IQ.
    - **Miracle** (~1%; Hunger Seed allowed, other permanent boosters not): +2–5 to one of HP / Atk / Sp.Atk / Def / Sp.Def / IQ, on top of the base effect.
 
-### Recycle Shop (Wynaut / Wobbuffet)
+### Recycle Shop, sky build (`STORY=sky`)
+
+The sky build runs Explorers of Sky's shop itself (`src/sky_recycle_shop.h`), read out of the NA ROM: the menus and trades from overlay 20, the draw from `SCRIPT/P01P04A/s30a0601.ssb`, the trade table from `arm9.bin` (0x020988CC) and the prize tables from `TABLEDAT/item04.dat`..`item15.dat` (`src/data/sky_recycle_shop.h`).
+
+- **Menu:** Recycle / Prize Ticket / Info / Cancel.
+- **Recycle:** ten fixed item trades that unlock as trades add up (0, 2, 4, 8, 10, .. 20) and the four tickets (4 / 6 / 8 / 10 of any items; Silver and Gold at those ranks, Prism at Diamond). Each trade counts once. Items come from storage and the bag together: fixed costs are taken from storage first; for a ticket you pick the items (A adds one, B takes one back). Throwing items and tickets can't be picked.
+- **Offer:** from 22 trades on, one unlocked Offer at a time (Protein, Calcium, Iron, Zinc, Link Box, Life Seed, Curve Band, No-Aim Scope, Patsy Band, Joy Seed). It lasts two days, a day being one dungeon adventure; once traded it is sold out until the next day.
+- **Tickets:** a traded ticket can be redeemed at once or kept. **Prize Ticket** draws with one from the bag.
+- **Bonus:** 6–20 % of trades (per the table) come with a bonus ticket, redeemed then or thrown away.
+- **Draw:** Red / Blue / Yellow card (cosmetic), then loss, win, a fake big win (consolation prize) or a big win:
+
+| Ticket | Loss | Win | Fake big win | Big win |
+|---|---|---|---|---|
+| Prize | 51 % | 30 % | 15 % | 4 % |
+| Silver | 51 % | 40 % | 5 % | 4 % |
+| Gold | 41 % | 40 % | 10 % | 9 % |
+| Prism | 31 % | 45 % | 10 % | 14 % |
+
+Differences from the DS:
+
+- Prizes Red doesn't have are left out of the tables (the Gen 4 TMs, Nectar, IQ Booster, Miracle Chest, Vile and Vanish Seed, Foe-Hold Orb); the rest keep their weights.
+- Prism Tickets need Diamond Rank (EoS: Hyper, a rank Red doesn't have).
+- The Ludicolo and Bellossom big-win dance and the onlookers of the fake big win aren't staged; their lines and jingle are.
+- The requirement list shares the one screen with the item list.
+
+Saved: the trade count (`itemsRecycled`), the Offer and its day. Saves from before this hold no Offer. The check is `recycle_shop` (`sky_regression.sh --rom recycle`).
+
+### Recycle Shop (Wynaut / Wobbuffet), Red story
 
 Modelled on Explorers of Sky's shop, with Red's items. Menu: **Trade / Get Ticket / Lottery / Info / Cancel**.
 
