@@ -248,13 +248,13 @@ bool8 GroundBgTileStream_NeedsRebuild(GroundBg *groundBg)
  *   u16 0 (an RT BPA's tile count is never 0), u16 number of groups,
  *   per group: u16 first pool id, u16 tiles, u16 frames, u16 0,
  *              u32 offset of frames 1.. (frame-major, 32 bytes a tile),
- *              u32 duration (in ground frames) of each of up to 8 frames.
+ *              u32 duration (in ground frames) of each of up to 10 frames.
  * Uploads of those ids take the group's current frame; when a group's frame
  * changes, the next flush re-uploads its tiles the current view shows and
  * drops the cached ones it does not (they upload the right frame when they
  * come back). EoS shows each frame for its duration, as here. */
 #define STREAM_ANIM_MAX_GROUPS 2
-#define STREAM_ANIM_MAX_FRAMES 8
+#define STREAM_ANIM_MAX_FRAMES 10
 
 struct StreamAnimGroupFile
 {

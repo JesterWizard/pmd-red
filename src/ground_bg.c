@@ -8,6 +8,10 @@
 #include "file_system.h"
 #include "ground_assets.h"
 #include "ground_bg_tile_stream.h"
+#ifdef SKY_STORY
+#include "custom_graphics.h"
+#include "palette_owners.h"
+#endif
 #include "map_files_table.h"
 #include "code_8004AA0.h"
 #include "graphics_memory.h"
@@ -418,6 +422,10 @@ void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
         groundBg->unk471 = 0;
     }
     else {
+#ifdef SKY_STORY
+        gSkyMapUsesCoinBank = groundBg->unk52C.unk0 <= POKE_COIN_PAL_BANK_TOWN_PORTRAIT
+            && groundBg->unk52C.unk0 + min(bplHeader->numPalettes, groundBg->unk52C.unk2) > POKE_COIN_PAL_BANK_TOWN_PORTRAIT;
+#endif
         for (i = 0; i < bplHeader->numPalettes && i < groundBg->unk52C.unk2; i++) {
             sub_8003810(r5++, str2);
             sub_809971C(r5, (RGB_Array*)rgbPal, 15);

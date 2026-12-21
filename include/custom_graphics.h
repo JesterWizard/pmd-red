@@ -48,6 +48,9 @@ const unkChar *GetSkyIconChar(s32 chr);
 #endif
 
 /* Returns a replacement glyph for {POKE} when custom_graphics is on, else NULL. */
+#ifdef SKY_STORY
+extern bool8 gSkyMapUsesCoinBank; /* the ground map's palettes reach the coin's portrait bank */
+#endif
 const unkChar *GetCustomPokeCoinChar(s32 chr);
 
 /* Half-star glyph matching IQ STAR_BULLET palette (not gated on custom_graphics). */

@@ -16,7 +16,7 @@ from harness import check, expect, fail
 
 STREAM_VRAM = 0x06008000
 GROUP_SIZE = 20          # struct StreamAnimGroup
-GROUP_FILE_SIZE = 12 + 4 * 8
+GROUP_FILE_SIZE = 12 + 4 * 10
 WATCH_FRAMES = 600       # frames of the map to watch (several animation cycles)
 DROPPED_MAX = 0.05       # dropped frames / frames on the map, after its first LOAD_FRAMES
 LOAD_FRAMES = 60         # the map loading and the scene starting (they drop frames anyway)
@@ -131,3 +131,14 @@ def ch9_waterfalls_animate(t):
 @check("ch11quick", "The waterfall in chapter 11's vision (m05d0334, MAP_SKY_WATERFALL_CH11) animates")
 def ch11_waterfall_animates(t):
     return (yield from watch_map(t, {"MAP_SKY_WATERFALL_CH11"}, "the waterfall (chapter 11)", 120))
+
+
+@check("shops", "Treasure Town's square: the river and the waterfall move as EoS's BPA (they stood still on "
+                "its frame 0)")
+def town_river_animates(t):
+    return (yield from watch_map(t, {"MAP_SKY_TREASURE_TOWN_SQUARE"}, "Treasure Town's square", 200))
+
+
+@check("bluffbush", "Sharpedo Bluff: the sea's two tile animations run as EoS's")
+def bluff_sea_animates(t):
+    return (yield from watch_map(t, {"MAP_SKY_SHARPEDO_BLUFF"}, "Sharpedo Bluff", 200))

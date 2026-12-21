@@ -666,10 +666,13 @@ animated maps below). The regression check `sky_map_files` covers them.
   `back_SetEffect(5, 0)` and `back_SetBackEffect(2)`, presumably blending
   the two layers; the scenes piece should check that in EoS and blend BG2
   over BG3 (BLDCNT) to match.
-- **Dropped**: t01p01a's river and waterfall BPA (155 tiles x 4 frames):
-  with it the square needs 1210 tiles, past VRAM, and streamed maps have no
-  animated slots, so frame 0 is baked in (the river stands still on the
-  square; on t01p02a, in VRAM, it flows). Nothing else.
+- **Animated water on streamed maps**: t01p01a's river and waterfall BPA
+  (155 tiles x 4 frames) and h01p99a's sea (54 x 4 and 90 x 10) stream as
+  stream BPAs (`ET0101A1`, `EH0199A1`), as EoS animates them. Checks:
+  `town_river_animates`, `bluff_sea_animates`.
+- **BG bank 13**: a map with 14 palettes (the square) has water there, which
+  is also the bank of the Poké coin beside a portrait. On such a map that
+  coin is drawn in the font's colours instead (`gSkyMapUsesCoinBank`).
 - **Converter**: `--crop-chunks X Y W H` (new) keeps that rectangle of the
   EoS BMA (layers, collision) and pools only the tiles its chunks use.
 

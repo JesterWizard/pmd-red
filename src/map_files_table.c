@@ -1632,11 +1632,11 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
     /* chapter 3 (documentation/Features/SkyChapter3.md) */
     [MAP_FILE_ID_SKY_TREASURE_TOWN_SQUARE] = {
         /* t01p01a: the main square (east): Duskull Bank, Electivire,
-         * Chansey, the Dojo; streamed, its river BPA's frame 0 baked */
+         * Chansey, the Dojo; streamed, its river BPA too */
         .bplFileName = "ET0101A",
         .bpcFileName = "ET0101Ac",
         .bmaFileName = "ET0101Am",
-        .bpaFileNames = {NULL, NULL, NULL, NULL},
+        .bpaFileNames = {"ET0101A1", NULL, NULL, NULL},
     },
     [MAP_FILE_ID_SKY_TREASURE_TOWN_WEST] = {
         /* t01p02a: the west: Kecleon Market, Kangaskhan Storage, Xatu */
@@ -1758,12 +1758,12 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
     [MAP_FILE_ID_SKY_SHARPEDO_BLUFF] = {
-        /* h01p99a (streamed: BPA frame 0 baked; the BPL keeps the sea's
+        /* h01p99a (streamed: the sea's BPA tiles stream; the BPL keeps its
          * palette animation) */
         .bplFileName = "EH0199A",
         .bpcFileName = "EH0199Ac",
         .bmaFileName = "EH0199Am",
-        .bpaFileNames = {NULL, NULL, NULL, NULL},
+        .bpaFileNames = {"EH0199A1", NULL, NULL, NULL},
     },
     [MAP_FILE_ID_SKY_GUILD_CREW_HALL] = {
         /* g01p08a: the crew quarters' corridor */

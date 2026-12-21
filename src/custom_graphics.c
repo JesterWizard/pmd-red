@@ -70,6 +70,9 @@ static const RGB_Struct sPokeCoinTownPal[16] = {
 /* 16×16 from poke_coin.png — built by tools/convert_poke_coin.py (town slots). */
 static const u32 sPokeCoinTiles[32] = INCBIN_U32("graphics/custom/poke_coin.4bpp");
 
+#ifdef SKY_STORY
+EWRAM_DATA bool8 gSkyMapUsesCoinBank = FALSE; /* set by ground_bg.c */
+#endif
 static EWRAM_DATA u32 sPokeCoinBlitBuf[32] = {0};
 static EWRAM_DATA bool8 sTownPortraitOwnsBank14 = {FALSE};
 
@@ -283,6 +286,12 @@ static void RefreshActiveFontPalette(void)
 
 static u32 GetTownPokeCoinPalBank(void)
 {
+#ifdef SKY_STORY
+    /* A map with 14 palettes (Treasure Town) has its water on bank 13: the
+     * coin makes do with the font's colours. */
+    if (sTownPortraitOwnsBank14 && gSkyMapUsesCoinBank)
+        return FONT_BANK;
+#endif
     if (sTownPortraitOwnsBank14)
         return POKE_COIN_PAL_BANK_TOWN_PORTRAIT;
     return POKE_COIN_PAL_BANK_TOWN;
@@ -298,6 +307,8 @@ static void LoadTownPokeCoinPalette(void)
     if (!gRuntimeConfig.custom_graphics || gUnknown_203B40C)
         return;
 
+    if (GetTownPokeCoinPalBank() == FONT_BANK)
+        return;
     base = GetTownPokeCoinPalBank() * 16;
     for (i = 0; i < 16; i++)
         SetBGPaletteBufferColorArray(base + i, &sPokeCoinTownPal[i]);
@@ -583,7 +594,8 @@ const u32 *BuildPokeCoinBlit(const u32 *baseTiles, s32 ox, s32 oy,
     s32 y, x;
     u8 emptyPix = gUnknown_203B40C ? POKE_COIN_SLOT_TRANSPARENT : POKE_COIN_SLOT_WINDOW_FILL;
     bool8 keepBevel = FALSE;
-    bool8 fontRemap = keepBaseText;
+    bool8 fontRemap = keepBaseText
+                   || (!gUnknown_203B40C && GetTownPokeCoinPalBank() == FONT_BANK);
 
     if (!gRuntimeConfig.custom_graphics)
         return NULL;

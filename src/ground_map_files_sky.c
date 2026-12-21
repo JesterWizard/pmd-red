@@ -111,10 +111,12 @@ const u8 gFileEP1501Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1501Am.bma.lz"
 /* BPA tile animation */
 const u8 gFileEP1501A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EP1501A1.bpa");
 /* EoS t01p01a: the main square (east): Duskull Bank, Electivire,
- * Chansey, the Dojo; streamed, its river BPA's frame 0 baked */
+ * Chansey, the Dojo; streamed, its river BPA streamed too */
 const u8 gFileET0101A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ET0101A.bpl");
 const u8 gFileET0101Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ET0101Ac.bpc");
 const u8 gFileET0101Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ET0101Am.bma.lz");
+/* river and waterfall (stream BPA) */
+const u8 gFileET0101A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/ET0101A1.bpa");
 /* EoS t01p02a: the west: Kecleon Market, Kangaskhan Storage, Xatu */
 const u8 gFileET0102A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ET0102A.bpl");
 const u8 gFileET0102Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ET0102Ac.bpc");
@@ -185,6 +187,8 @@ const u8 gFileEV0208Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0208Am.bma.lz"
 const u8 gFileEH0199A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0199A.bpl");
 const u8 gFileEH0199Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0199Ac.bpc");
 const u8 gFileEH0199Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EH0199Am.bma.lz");
+/* the sea (stream BPA) */
+const u8 gFileEH0199A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EH0199A1.bpa");
 
 /* The crew quarters (g01p08a corridor, g01p09a Sunflora's room, g01p10a
  * Bidoof's room): converted from EoS, as Sharpedo Bluff. */

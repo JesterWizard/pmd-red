@@ -57,7 +57,7 @@ MAX_PALETTES = 14          # SubStruct_52C.unk2 for dual-layer ground maps
 VRAM_TILE_SLOTS = 1024     # SubStruct_52C.unk6
 STREAM_MAX_TILES = 4096    # GROUND_STREAM_MAX_SOURCE_TILES (sky build; 12-bit ids)
 STREAM_ANIM_MAX_GROUPS = 2  # src/ground_bg_tile_stream.c
-STREAM_ANIM_MAX_FRAMES = 8
+STREAM_ANIM_MAX_FRAMES = 10
 
 
 def flip_tile(tile: bytes, fx: bool, fy: bool) -> bytes:
