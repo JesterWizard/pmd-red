@@ -37,7 +37,11 @@ UNUSED static const WindowTemplate gUnknown_80DC364 = {
 static const WindowTemplate gUnknown_80DC37C = {
     0,
     3,
+#ifdef SKY_STORY
+    22, 1, /* above the side menu */
+#else
     22, 3,
+#endif
     6, 3,
     3, 0,
     NULL

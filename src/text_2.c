@@ -117,7 +117,14 @@ u32 DrawCharOnWindowInternal(Window *windows, s32 x, s32 y, u32 chr, u32 color, 
                     visTop = 0;
                 if (visBot > 15)
                     visBot = 15;
-                if (visBot - visTop >= 5) {
+                if (visBot - visTop >= 5
+#ifdef SKY_STORY
+                 /* EoS's 13 px lines: the block where it is holds the whole
+                  * coin, and the shift would cut its top off (line 3). */
+                 && (oyAlign + (y & 7) + POKE_COIN_ART_TOP + POKE_COIN_ART_HEIGHT > POKE_COIN_SIZE
+                     || !UiStyleIsSky())
+#endif
+                ) {
                     blitY += 8;
                     oy = newOy;
                 }

@@ -826,9 +826,9 @@ static void sub_8014A88(void)
     sDialogueBoxWinTemplates.id[2].pos.y = 14 - r2;
 #ifdef SKY_STORY
     if (sSkyTextbox) {
-        /* its bottom frame row sits above the dialogue box's top frame row
-         * (row 11), not on it */
-        sDialogueBoxWinTemplates.id[2].pos.y = 10 - r2;
+        /* its bottom frame row is row 11, which the dialogue box (from row
+         * 12) leaves free; higher, a tall menu runs into a money window */
+        sDialogueBoxWinTemplates.id[2].pos.y = 11 - r2;
         if (sSkyOneRowBox)
             sDialogueBoxWinTemplates.id[2].pos.y = SKY_ONE_ROW_BOX_Y - 2 - r2;
         if (sDialogueBoxWinTemplates.id[2].pos.y < 1)

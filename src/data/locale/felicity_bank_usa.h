@@ -177,7 +177,7 @@
 #undef FEL_AWAKE_HOW_MAY_I_SERVE__HAS_MONEY
 #define FEL_AWAKE_HOW_MAY_I_SERVE__HAS_MONEY (_( \
     " Your bank balance is\n" \
-    "{COLOR CYAN}{VALUE_0}{RESET} {POKE}. Now, how may I serve you?\n" \
+    "{COLOR CYAN}{VALUE_0}{RESET}{POKE}. Now, how may I serve you?\n" \
     "Hee-hee..."))
 #undef FEL_AWAKE_BYE__NO_MONEY
 #define FEL_AWAKE_BYE__NO_MONEY (_(" I look forward to your next\nvisit! Hee-hee!"))
@@ -196,7 +196,7 @@
     "more."))
 #undef FEL_AWAKE_DEPOSIT__RECEIPT
 #define FEL_AWAKE_DEPOSIT__RECEIPT (_( \
-    " {COLOR CYAN}{VALUE_0}{RESET} {POKE}! It will rest here\n" \
+    " {COLOR CYAN}{VALUE_0}{RESET}{POKE}! It will rest here\n" \
     "in peace. Forever, if you wish. Hee-hee!"))
 #undef FEL_AWAKE_WITHDRAW__HOW_MUCH
 #define FEL_AWAKE_WITHDRAW__HOW_MUCH (_(" How much will you withdraw?"))
@@ -210,7 +210,7 @@
     "carry any more money! {WAIT_PRESS}There's not even a\n" \
     "ghost of a chance! Hee-hee!"))
 #undef FEL_AWAKE_WITHDRAW__RECEIPT
-#define FEL_AWAKE_WITHDRAW__RECEIPT (_(" {COLOR CYAN}{VALUE_0}{RESET} {POKE}? OK, here it is!"))
+#define FEL_AWAKE_WITHDRAW__RECEIPT (_(" {COLOR CYAN}{VALUE_0}{RESET}{POKE}? OK, here it is!"))
 #undef FEL_AWAKE_HOW_IT_WORKS
 #define FEL_AWAKE_HOW_IT_WORKS (_( \
     " Did you know that if you fall in\n" \
