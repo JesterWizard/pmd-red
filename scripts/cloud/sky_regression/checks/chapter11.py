@@ -7,6 +7,7 @@ part: `ch11quick`, `ch11rest`, `ch11lake` (to chapter 11's save; Continue goes o
 with chapter 12: checks/chapter12.py).
 `ch10b_clearing` plays EVENT_M13_01 (the card, the news)."""
 
+import numpy as np
 from harness import check, expect
 
 from .chapter2 import maps_in_order
@@ -158,10 +159,12 @@ def ch11_mesprit(t):
 
 
 @check("ch11lake", "m14a0804's world map: the clouds dissolve (src/sky_world_map.c's OBJ window over BG2) to "
-                   "level 4 and the new edges form, the window off afterwards")
+                   "level 4 and the new edges form, the window off afterwards; no frame changes much at once (the panel swap "
+                   "leaves no blank or half-loaded frame)")
 def ch11_clouds_part(t):
     frames = {"MAP_SKY_WORLD_MAP_3": 0, "MAP_SKY_WORLD_MAP_4": 0}
     last = 0
+    before, jump = None, 0.0
     while True:
         f = yield
         if f is None or t.events.get("ch11_saved") == f.n:
@@ -170,9 +173,14 @@ def ch11_clouds_part(t):
         last = f.u8(t.syms["gSkyCloudWindow"])
         if name in frames and last:
             frames[name] += 1
+            now = np.asarray(f.fb, dtype=np.int16)[..., :3].copy()
+            if before is not None:
+                jump = max(jump, float((np.abs(now - before).max(axis=2) > 30).mean()))
+            before = now
     expect(min(frames.values()) >= 30, f"frames with the window on, by panel: {frames}")
     expect(last == 0, "the window was left on")
-    return f"window on for {frames}"
+    expect(jump < 0.1, f"{jump:.0%} of the screen changed between two frames")
+    return f"window on for {frames}; at most {jump:.1%} of the screen changed in a frame"
 
 
 @check("ch11lake", "m14a0802 / m14a0803 (Grovyle takes the Time Gear): EoS's time stop, the lightning bolt "

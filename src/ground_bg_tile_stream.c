@@ -7,6 +7,7 @@
 #include "gba/macro.h"
 #ifdef SKY_STORY
 #include "sky_story.h"
+#include "text_1.h"
 #endif
 
 #define STREAM_MAX_SOURCE_TILES GROUND_STREAM_MAX_SOURCE_TILES
@@ -119,6 +120,10 @@ static void BuildFreeList(s32 vramSlots)
     sClockHand = first;
 }
 
+#ifdef SKY_STORY
+static EWRAM_INIT bool8 sAdoptPicture = FALSE;
+#endif
+
 static void ClearVramPool(s32 vramSlots)
 {
     u32 tileBytes = sTileBytes;
@@ -132,6 +137,7 @@ static void ClearVramPool(s32 vramSlots)
         return;
 #ifdef SKY_STORY
     if (gSkyKeepTilemaps) { /* GroundMap_SkySwapPanel: the picture stays up */
+        sAdoptPicture = TRUE; /* the next remap: AdoptPicture */
         BuildFreeList(vramSlots);
         return;
     }
@@ -683,6 +689,47 @@ void GroundBgTileStream_SetCafeWideUiSlots(bool8 menuMode)
     GroundBgTileStream_Invalidate();
 }
 
+#ifdef SKY_STORY
+/* The first remap after GroundMap_SkySwapPanel: the old map's picture is still
+ * on the screen, from its tilemaps in VRAM. A cell whose new tile has the same
+ * pixels as the one shown keeps that slot, and no slot shown is given to
+ * another tile, so the new tilemaps replace the old picture in one copy with
+ * nothing on screen overwritten before it. */
+static void AdoptPicture(u16 **tilemaps, s32 numTilemaps)
+{
+    s32 t, i, w;
+
+    for (t = 0; t < numTilemaps; t++) {
+        /* ScheduleBgTilemapCopy(2 / 3) puts a 4bpp map's at 14 / 15 */
+        const u16 *shown = (const u16 *)BG_SCREEN_ADDR(14 + (tilemaps[t] - &gBgTilemaps[2][0][0]) / 0x400);
+
+        for (i = 0; i < STREAM_VISIBLE_TILEMAP_ENTRIES; i++) {
+            u16 sourceId = tilemaps[t][i] & 0x0FFF;
+            u16 slot = shown[i] & 0x03FF;
+            const u32 *old, *new;
+
+            if (slot < sFirstSlot || slot >= sVramSlots)
+                continue;
+            MarkUsed(slot);
+            if (sourceId == 0 || sourceId >= (u16)sNumTiles
+             || sSourceToSlot[sourceId] != 0 || sSlotToSource[slot] != 0)
+                continue;
+            old = (const u32 *)(sVramBase + slot * sTileBytes);
+            new = (const u32 *)STREAM_TILE_GFX(sourceId);
+            for (w = 0; w < sTileBytes / 4; w++) {
+                if (old[w] != new[w])
+                    break;
+            }
+            if (w == sTileBytes / 4) {
+                sSourceToSlot[sourceId] = slot;
+                sSlotToSource[slot] = sourceId;
+                sSlotStamp[slot] = sClock;
+            }
+        }
+    }
+}
+#endif
+
 /* Remaps every visible tilemap in two passes. Pass A (StampAndCollectMisses)
  * stamps all cached visible tiles and rewrites them, recording the misses. Only
  * after that does pass B (AllocMissesAndRewrite) allocate slots, so AllocSlot
@@ -715,6 +762,13 @@ void GroundBgTileStream_RemapVisibleTilemaps(GroundBg *groundBg)
             tilemaps[numTilemaps++] = mapRender->bgTilemaps[1];
     }
 
+#ifdef SKY_STORY
+    if (sAdoptPicture) {
+        sAdoptPicture = FALSE;
+        if (sBppMode == GROUND_STREAM_4BPP)
+            AdoptPicture(tilemaps, numTilemaps);
+    }
+#endif
     for (t = 0; t < numTilemaps; t++)
         StampAndCollectMisses(tilemaps[t], t);
     AllocMissesAndRewrite(tilemaps, numTilemaps);

@@ -183,12 +183,15 @@ OBJ-window blocks over the cells that differ
 (`src/data/sky_cloud_dissolve.h`, `tools/make_sky_cloud_dissolve.py`) hide
 BG2 there in a growing 8x8 Bayer dither, the panel is swapped without
 GroundMap_Select's blank frames (`GroundMap_SkySwapPanel`), and the dither runs
-back as the new edges form (`src/sky_world_map.c`).
+back as the new edges form (`src/sky_world_map.c`). The old picture stays up
+while the new panel loads: the tile streamer keeps each shown slot whose pixels
+the new tile has and puts the others in slots not on screen (`AdoptPicture`,
+`src/ground_bg_tile_stream.c`), so no tile is overwritten while it is shown.
 
 ## Differences from EoS
 
 - EoS's clouds dissolve smoothly; the GBA's dissolve is an ordered dither
-  (below), and the panel swap under it shows one frame of mixed tiles.
+  (below).
 - m14a0802 / m14a0803's time stop (`supervision_SpecialActing(17)` /
   `(18)`, until `(3)`): EoS sweeps a jagged cyan-white lightning bolt, with
   sparks, dotted rings and a glowing ball, across the picture at about 3 px a
