@@ -249,6 +249,10 @@ void sub_80A2E64(GroundBg *groundBg)
     groundBg->unk52A = 1;
 }
 
+#ifdef SKY_STORY
+EWRAM_INIT bool8 gSkyKeepTilemaps = FALSE; /* GroundMap_SkySwapPanel */
+#endif
+
 void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
 {
     SubStruct_0 *sub0Ptr;
@@ -561,6 +565,11 @@ void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
          * the 640-slot 8bpp pool, thrash the cache, and leave font-alias garbage
          * for the first real camera rebuild. Publish blanks; first sub_80A4764
          * at the player camera is the only Remap. */
+#ifdef SKY_STORY
+        if (gSkyKeepTilemaps)
+            ; /* the picture stays up until the camera's next remap */
+        else
+#endif
         if (groundBg->mapRender[0].numBgs > 1)
             ClearDoubleBgTilemaps(&groundBg->mapRender[0]);
         else

@@ -6215,10 +6215,11 @@ script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   # EoS's top sc
     SET_PLACE_MODE 4
     FADE_IN wait=TRUE frames=30
     WAIT 30
-    FADE_OUT wait=TRUE frames=30   # EoS worldmap_ChangeLevel(2);: the clouds part (a fade between the panels)
+    SKY_CLOUDS_PART level=2   # EoS worldmap_ChangeLevel(2);
+    WAIT 40
     SKY_CHANGE_GROUND map=SKY_WORLD_MAP_2   # S01P01A's level-2 panel
     SKY_CAMERA_SET x=264 y=136   # EoS worldmap_SetCamera(15);
-    FADE_IN wait=TRUE frames=30
+    WAIT 40
     # eos: WaitSubScreen(); (the top screen)
     FANFARE_PLAY 205   # EoS me_Play(6)
     MSG_INSTANT text="{CENTER_ALIGN}The clouds lifted from Fogbound Lake\n{CENTER_ALIGN}and its surrounding areas!"   # EoS message_Mail

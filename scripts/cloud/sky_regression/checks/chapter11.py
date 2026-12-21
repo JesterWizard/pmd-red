@@ -157,6 +157,24 @@ def ch11_mesprit(t):
     return f"{r}; saved at {sc}; Continue: {t.run.data['ch11_continued']}"
 
 
+@check("ch11lake", "m14a0804's world map: the clouds dissolve (src/sky_world_map.c's OBJ window over BG2) to "
+                   "level 4 and the new edges form, the window off afterwards")
+def ch11_clouds_part(t):
+    frames = {"MAP_SKY_WORLD_MAP_3": 0, "MAP_SKY_WORLD_MAP_4": 0}
+    last = 0
+    while True:
+        f = yield
+        if f is None or t.events.get("ch11_saved") == f.n:
+            break
+        name = t.game.map_name(f) if t.game.map_id(f) is not None else None
+        last = f.u8(t.syms["gSkyCloudWindow"])
+        if name in frames and last:
+            frames[name] += 1
+    expect(min(frames.values()) >= 30, f"frames with the window on, by panel: {frames}")
+    expect(last == 0, "the window was left on")
+    return f"window on for {frames}"
+
+
 @check("ch11lake", "m14a0802 / m14a0803 (Grovyle takes the Time Gear): EoS's time stop, the lightning bolt "
                    "sweeping leftwards then rightwards (src/sky_scream.c modes 3 / 4) and the picture greying "
                    "behind it to full stone (SKY_TINT_STONE + 16), both gone by the world map")

@@ -478,6 +478,19 @@ static void GroundMap_SkyMapSelected(s32 mapId)
 }
 #endif
 
+#ifdef SKY_STORY
+/* Another panel of the same EoS level (the world map's cloud levels: one size
+ * and one palette set) without GroundMap_Select's rebuild, which blanks the
+ * screen for several frames: only the files are loaded over the old ones. */
+void GroundMap_SkySwapPanel(s32 mapId)
+{
+    gGroundMapAction->groundMapId = mapId;
+    gSkyKeepTilemaps = TRUE;
+    sub_80A2FBC(gGroundMapDungeon_3001B70, gGroundMapConversionTable[mapId].mapFileTableId);
+    gSkyKeepTilemaps = FALSE;
+}
+#endif
+
 void GroundMap_Select(s32 mapId_)
 {
     const GroundConversionStruct *ptr;

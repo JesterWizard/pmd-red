@@ -6098,10 +6098,11 @@ script g32_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   # EoS's top sc
     SET_PLACE_MODE 4
     FADE_IN wait=TRUE frames=30
     WAIT 30
-    FADE_OUT wait=TRUE frames=30   # EoS worldmap_ChangeLevel(3);: the clouds part (a fade between the panels)
+    SKY_CLOUDS_PART level=3   # EoS worldmap_ChangeLevel(3);
+    WAIT 40
     SKY_CHANGE_GROUND map=SKY_WORLD_MAP_3   # S01P01A's level-3 panel
     SKY_CAMERA_SET x=87 y=16   # EoS worldmap_SetCamera(21);
-    FADE_IN wait=TRUE frames=30
+    WAIT 40
     # eos: WaitSubScreen(); (the top screen)
     FANFARE_PLAY 205   # EoS me_Play(6)
     MSG_INSTANT text="{CENTER_ALIGN}The clouds parted over the Northern Desert!"   # EoS message_Mail
@@ -6126,10 +6127,11 @@ script g33_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   # EoS's top sc
     SET_PLACE_MODE 4
     FADE_IN wait=TRUE frames=30
     WAIT 30
-    FADE_OUT wait=TRUE frames=30   # EoS worldmap_ChangeLevel(4);: the clouds part (a fade between the panels)
+    SKY_CLOUDS_PART level=4   # EoS worldmap_ChangeLevel(4);
+    WAIT 40
     SKY_CHANGE_GROUND map=SKY_WORLD_MAP_4   # S01P01A's level-4 panel
     SKY_CAMERA_SET x=59 y=24   # EoS worldmap_SetCamera(22);
-    FADE_IN wait=TRUE frames=30
+    WAIT 40
     # eos: WaitSubScreen(); (the top screen)
     MSG_INSTANT text="{CENTER_ALIGN}The clouds lifted over\n{CENTER_ALIGN}Quicksand Cave and the\n{CENTER_ALIGN}vicinities of the Arid Area!"   # EoS message_Mail
     TEXTBOX_CLEAR

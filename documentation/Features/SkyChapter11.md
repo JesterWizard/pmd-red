@@ -174,9 +174,21 @@ m10a1213 "The clouds lifted from Fogbound Lake...!" (level 1 to 2) are groups
 of their own on the world map (`tools/event_editor/world_map_tail.py`: gs192
 groups 32 and 33, gs189 group 29), played after the scene.
 
+## The clouds part
+
+`worldmap_ChangeLevel(n)` is `SKY_CLOUDS_PART level=n`, `WAIT 40`,
+`SKY_CHANGE_GROUND` to the level's panel, the camera, `WAIT 40`. The panels
+share their land layer and palettes, so only the cloud layer (BG2) changes:
+OBJ-window blocks over the cells that differ
+(`src/data/sky_cloud_dissolve.h`, `tools/make_sky_cloud_dissolve.py`) hide
+BG2 there in a growing 8x8 Bayer dither, the panel is swapped without
+GroundMap_Select's blank frames (`GroundMap_SkySwapPanel`), and the dither runs
+back as the new edges form (`src/sky_world_map.c`).
+
 ## Differences from EoS
 
-- EoS's clouds dissolve; the GBA fades between the two panels.
+- EoS's clouds dissolve smoothly; the GBA's dissolve is an ordered dither
+  (below), and the panel swap under it shows one frame of mixed tiles.
 - m14a0802 / m14a0803's time stop (`supervision_SpecialActing(17)` /
   `(18)`, until `(3)`): EoS sweeps a jagged cyan-white lightning bolt, with
   sparks, dotted rings and a glowing ball, across the picture at about 3 px a

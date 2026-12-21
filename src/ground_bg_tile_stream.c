@@ -5,6 +5,9 @@
 #include "memory.h"
 #include "debug.h"
 #include "gba/macro.h"
+#ifdef SKY_STORY
+#include "sky_story.h"
+#endif
 
 #define STREAM_MAX_SOURCE_TILES GROUND_STREAM_MAX_SOURCE_TILES
 /* Café screens can need ~640 unique 8bpp tiles in one remap; keep them queued so
@@ -127,6 +130,12 @@ static void ClearVramPool(s32 vramSlots)
      * fully transparent (not leftover map/title bytes). */
     if (first >= vramSlots)
         return;
+#ifdef SKY_STORY
+    if (gSkyKeepTilemaps) { /* GroundMap_SkySwapPanel: the picture stays up */
+        BuildFreeList(vramSlots);
+        return;
+    }
+#endif
     CpuFill16(0, (void *)sVramBase, tileBytes);
     clearSlots = (u32)(vramSlots - first);
     CpuFill16(0, (void *)(sVramBase + first * tileBytes), tileBytes);

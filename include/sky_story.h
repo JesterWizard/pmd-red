@@ -697,6 +697,11 @@ void SkyFlood_Draw(void);
 void SkyWorldMap_Mark(s32 what, s32 x, s32 y);
 void SkyWorldMap_Stop(void);
 void SkyWorldMap_Draw(void);
+void SkyWorldMap_PartClouds(s32 level);
+bool8 SkyWorldMap_IsParting(void);
+void GroundMap_SkySwapPanel(s32 mapId); /* src/ground_map.c */
+extern bool8 gSkyKeepTilemaps;          /* src/ground_bg.c */
+extern bool8 gSkyCloudWindow; /* an OBJ window hides BG2 (VBlank_CB) */
 /* src/sky_confetti.c: EoS EFFECT_CONFETTI, a burst at a map pixel (SKY_CONFETTI) */
 void SkyConfetti_Burst(s32 x, s32 y);
 void SkyConfetti_Draw(void);

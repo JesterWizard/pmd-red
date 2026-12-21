@@ -131,6 +131,15 @@ void VBlank_CB(void)
     /* The pan cover (src/sky_cutaways.c) uses BG1 outside the text windows. */
     REG_WINOUT = WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR | WINOUT_WIN01_BG3 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG0
                | (gSkyCoverActive ? WINOUT_WIN01_BG1 : 0);
+    /* The world map's parting clouds (src/sky_world_map.c): an OBJ window
+     * that shows everything but BG2. */
+    if (gSkyCloudWindow) {
+        REG_WINOUT |= (WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR | WINOUT_WIN01_BG3 | WINOUT_WIN01_BG0
+                       | (gSkyCoverActive ? WINOUT_WIN01_BG1 : 0)) << 8;
+        REG_DISPCNT |= DISPCNT_OBJWIN_ON;
+    }
+    else
+        REG_DISPCNT &= ~DISPCNT_OBJWIN_ON;
 #else
     REG_WINOUT = WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR | WINOUT_WIN01_BG3 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG0;
 #endif

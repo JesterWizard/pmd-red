@@ -168,9 +168,7 @@ sentry-duty songs in these scripts belong to it.
 ### Differences from EoS, and why
 
 - **The dizzy spell** (c00a0701 / c00a1701, EoS effects 621 and 635 over a
-  black screen): white pulses quickening into the vision and slowing out of
-  it (`FLASH_TO` / `FLASH_FROM`), with EoS's sounds; the swirl effect has no
-  GBA picture.
+  black screen): `SKY_SCREAM 1` / `2` (below), redrawn for the GBA's screen.
 - **The storm in the crew room** (m03a1302-1311, `back_SetBackEffect(3)` /
   `(1)`): `SKY_BACK_EFFECT` plays g01p07c's own palette animation from EoS
   (`data/map_bg/EG0107CS.bpl`, `MAP_FILE_ID_SKY_GUILD_CREW_ROOM_STORM`) in a

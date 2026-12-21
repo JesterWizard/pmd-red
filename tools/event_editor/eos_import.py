@@ -2729,14 +2729,15 @@ class Translator:
         rows.append(f"SKY_CHANGE_GROUND map={WORLD_MAP_LEVELS[n]}   # EoS {s.src}: S01P01A's level-{n} panel")
 
     def c_worldmap_ChangeLevel(self, s, a, me, rows, nxt):
-        # the clouds part: a fade from the level's panel to the next one's
+        # the clouds part: they dissolve over the old panel, the next one's edges form
         n = ival(a[0])
         if n not in WORLD_MAP_LEVELS:
             rows.append(f"# eos: {s.src} (no panel of the GBA's for level {n})")
             return
-        rows += [f"FADE_OUT wait=TRUE frames=30   # EoS {s.src}: the clouds part (a fade between the panels)",
+        rows += [f"SKY_CLOUDS_PART level={n}   # EoS {s.src}",
+                 "WAIT 40",
                  f"SKY_CHANGE_GROUND map={WORLD_MAP_LEVELS[n]}   # S01P01A's level-{n} panel",
-                 "FADE_IN wait=TRUE frames=30"]
+                 "WAIT 40"]
 
     def c_worldmap_SetMark(self, s, a, me, rows, nxt):
         m = WORLD_MAP_MARKS.get(ival(a[0]))

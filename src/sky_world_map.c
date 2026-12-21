@@ -14,6 +14,14 @@
  * Scripts: SKY_WORLD_MARK(what, x, y): 1 the mark at map pixel (x, y),
  * 2 the arrow at the place (x, y), 3 the arrow off, 0 everything off. The
  * marks show only on MAP_SKY_WORLD_MAP and go off when another map loads.
+ * SKY_CLOUDS_PART(level) (EoS worldmap_ChangeLevel): the cloud cells that
+ * change on the way to `level` dissolve in an ordered dither. The clouds are
+ * BG2 (EoS's upper layer), so OBJ-window blocks over those cells
+ * (data/sky_cloud_dissolve.h, tools/make_sky_cloud_dissolve.py) hide them
+ * pixel by pixel down to the land; once SKY_CHANGE_GROUND has shown the next
+ * panel, the dither runs back and the new cloud edges form.
+ *
+ * VRAM: the dissolve's OBJ tiles 0x380-0x3BF (the marks are off by then).
  * VRAM: OBJ tiles 0x380-0x387, re-uploaded every frame; palette: OBJ bank 14,
  * kept and put back.
  */
@@ -65,6 +73,135 @@ static void SetPal(void)
         RGB_Array rgb = { .c = { (c & 0x1F) << 3, ((c >> 5) & 0x1F) << 3, ((c >> 10) & 0x1F) << 3, 0 } };
 
         sub_8003810(MARK_PAL_BASE + i, rgb);
+    }
+}
+
+struct SkyCloudBlock {
+    u8 x, y, size; /* map tiles; OBJ size 0-3 */
+};
+
+#include "data/sky_cloud_dissolve.h"
+
+#define CLOUD_TILES 64
+#define CLOUD_FRAMES 40
+#define CLOUD_LEVELS 64
+
+enum { CLOUD_OFF, CLOUD_PART, CLOUD_FORM };
+
+EWRAM_INIT bool8 gSkyCloudWindow = FALSE;
+static EWRAM_INIT u8 sCloudPhase = CLOUD_OFF;
+static EWRAM_INIT u8 sCloudLevel = 0;
+static EWRAM_INIT u8 sCloudTimer = 0;
+static EWRAM_INIT s16 sCloudFrom = 0;
+
+static void CloudsStop(void)
+{
+    sCloudPhase = CLOUD_OFF;
+    gSkyCloudWindow = FALSE;
+}
+
+void SkyWorldMap_PartClouds(s32 level)
+{
+    if (level < 2 || level > 4 || gGroundMapAction == NULL)
+        return;
+    sCloudPhase = CLOUD_PART;
+    sCloudLevel = level;
+    sCloudTimer = 0;
+    sCloudFrom = gGroundMapAction->groundMapId;
+}
+
+bool8 SkyWorldMap_IsParting(void)
+{
+    return sCloudPhase == CLOUD_PART;
+}
+
+/* The window's tiles: the pixels whose 8x8 Bayer rank is under `level`
+ * (0-64). Every block is aligned to the tiles, so they all share them. */
+static void CloudTiles(s32 level)
+{
+    u32 rows[8];
+    vu32 *dst = (vu32 *)(OBJ_VRAM0 + MARK_TILE_NUM * 32);
+    s32 x, y, i;
+
+    for (y = 0; y < 8; y++) {
+        rows[y] = 0;
+        for (x = 0; x < 8; x++) {
+            s32 a = x ^ y, rank = 0;
+
+            for (i = 0; i < 3; i++)
+                rank = rank * 4 + (((a >> i) & 1) << 1) + ((y >> i) & 1);
+            if (rank < level)
+                rows[y] |= 1 << (x * 4);
+        }
+    }
+    for (i = 0; i < CLOUD_TILES * 8; i++)
+        dst[i] = rows[i & 7];
+}
+
+static void CloudsDraw(void)
+{
+    const struct SkyCloudBlock *blocks;
+    PixelPos cam;
+    s32 i, count, level;
+
+    if (sCloudPhase == CLOUD_OFF)
+        return;
+    if (gGroundMapAction == NULL) { /* the map went */
+        CloudsStop();
+        return;
+    }
+    if (sCloudPhase == CLOUD_PART && gGroundMapAction->groundMapId != sCloudFrom) {
+        sCloudPhase = CLOUD_FORM;
+        sCloudTimer = 0;
+    }
+    level = sCloudTimer * CLOUD_LEVELS / CLOUD_FRAMES;
+    if (sCloudPhase == CLOUD_FORM) {
+        level = CLOUD_LEVELS - level;
+        if (level == 0) {
+            CloudsStop();
+            return;
+        }
+    }
+    if (sCloudTimer < CLOUD_FRAMES)
+        sCloudTimer++;
+    if (!sub_809D248(&cam))
+        return;
+
+    switch (sCloudLevel) {
+    case 2:
+        blocks = sCloudBlocks2;
+        count = ARRAY_COUNT(sCloudBlocks2);
+        break;
+    case 3:
+        blocks = sCloudBlocks3;
+        count = ARRAY_COUNT(sCloudBlocks3);
+        break;
+    default:
+        blocks = sCloudBlocks4;
+        count = ARRAY_COUNT(sCloudBlocks4);
+        break;
+    }
+    CloudTiles(level);
+    gSkyCloudWindow = TRUE;
+    for (i = 0; i < count; i++) {
+        s32 x = blocks[i].x * 8 - cam.x;
+        s32 y = blocks[i].y * 8 - cam.y;
+        s32 px = 8 << blocks[i].size;
+        SpriteOAM sprite;
+
+        if (x <= -px || x >= DISPLAY_WIDTH || y <= -px || y >= DISPLAY_HEIGHT)
+            continue;
+        sprite.attrib1 = 0;
+        sprite.attrib2 = 0;
+        sprite.attrib3 = 0;
+        sprite.unk6 = 0;
+        SpriteSetObjMode(&sprite, 2); /* OBJ window */
+        SpriteSetShape(&sprite, 0);
+        SpriteSetSize(&sprite, blocks[i].size);
+        SpriteSetTileNum(&sprite, MARK_TILE_NUM);
+        SpriteSetX(&sprite, x & 0x1FF);
+        SpriteSetY(&sprite, y & 0xFF);
+        AddSprite(&sprite, 0, NULL, NULL);
     }
 }
 
@@ -130,6 +267,7 @@ void SkyWorldMap_Draw(void)
 {
     PixelPos cam;
 
+    CloudsDraw();
     if (!sMarkOn && !sArrowOn)
         return;
     if (gGroundMapAction == NULL || gGroundMapAction->groundMapId != MAP_SKY_WORLD_MAP) {

@@ -227,6 +227,10 @@
 /* EoS back_ChangeGround: show another map's picture under the actors and
  * objects on the map (SELECT_MAP deletes them); the camera stays. */
 #define SKY_CHANGE_GROUND(map)          SPECIAL_PROCESS(0x75, map)
+/* EoS worldmap_ChangeLevel(level): the clouds of the world map's level - 1
+ * dissolve (40 frames); after SKY_CHANGE_GROUND to the level's panel the
+ * changed edges form (40 frames). Keep the camera still. No wait. */
+#define SKY_CLOUDS_PART(level)          SPECIAL_PROCESS(0x87, level)
 /* EoS back_SetBanner2: queue chapter n's card (src/chapter_titles.c); the next
  * map load (SELECT_MAP) shows it, as EVENT_DIVIDE's (N, 0) -> (N, 1) does. */
 #define SKY_CHAPTER_CARD(n)             SPECIAL_PROCESS(0x76, n)
