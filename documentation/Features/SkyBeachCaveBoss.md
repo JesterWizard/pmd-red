@@ -48,11 +48,11 @@ Tiny Woods plays Beach Cave ([`src/sky_story.c`](../../src/sky_story.c)):
 
 Chapter 2's dungeon, **Drenched Bluff**, is played by Thunderwave Cave the
 same way, with EoS's floor layouts, traps and floor items as well (generated
-from mappa_s.bin): see [SkyChapter2.md, "Drenched Bluff"](SkyChapter2.md#drenched-bluff).
+from mappa_s.bin): see [SkyChapter2.md, "Drenched Bluff"](SkyCh2DrenchedBluff.md#drenched-bluff).
 Chapter 3's **Mt. Bristle** and its peak are played by Mt. Steel's two
 entries; the peak is EoS's fixed floor 2 in Red's Skarmory room with Drowzee
 at EoS's boss stats, its cutscene ends in the same boss battle transition:
-see [SkyChapter3.md, "Mt. Bristle"](SkyChapter3.md#mt-bristle).
+see [SkyChapter3.md, "Mt. Bristle"](SkyCh3MtBristle.md#mt-bristle).
 
 ### Dungeon speed
 
