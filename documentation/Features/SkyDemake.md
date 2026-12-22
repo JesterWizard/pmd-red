@@ -2215,10 +2215,13 @@ frame it failed on as a PNG under `$PMD_RED_ARTIFACTS/sky_tests/shots/`, and the
 path is printed. The script exits 1 when a check fails. It builds the tools
 (`make -C scripts/cloud`), then:
 
-1. `vanilla_sha1`: `rm -f pmd_red.elf pmd_red.gba && make STORY=vanilla` must
-   give the recorded sha1, then the sky build is restored. (The sha1 is
-   toolchain-specific; CI skips this check, and `--no-vanilla` skips it
-   locally.)
+1. `vanilla_sha1`: `make STORY=vanilla` must give the same ROM as a build of
+   the commit where the branch left `origin/master` (or `VANILLA_BASE`), so a
+   sky change that leaks into Red's story fails. Then the sky build is
+   restored. The base is built in a temporary worktree (about 3 minutes and
+   1.5 GB, cached per commit in `build/vanilla_base/`). A change meant to alter
+   the vanilla ROM fails this once, until it is in master; `--no-vanilla`
+   skips it. No sha1 is stored: it depends on the toolchain.
 2. It builds the test ROMs. All `DEBUG_BOOT_*` rows play the single
    `debugboot` ROM (`DEBUG_BOOT_RUNTIME=1`, `include/debug_boot.h`): the
    harness writes the Build column's event / floor / seed / level / scenario

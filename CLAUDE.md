@@ -31,7 +31,7 @@ tools/event_editor/chapter_status.py EOS.nds --chapter N   # static: what of EoS
   (`DEBUG_BOOT_RUNTIME=1`) and focused runs keep savestates, so this is a
   seconds-to-minutes loop. Run the **full** suite before pushing/merging
   (`scripts/cloud/fast_loop.sh --full` or `sky_regression.sh`).
-  `--no-vanilla` skips the toolchain-specific vanilla sha1; `--no-build -k
+  `--no-vanilla` skips the vanilla-ROM-unchanged check; `--no-build -k
   NAME` reruns checks on the built ROMs; `--list` lists them. Adding a check:
   SkyDemake.md, "Testing".
 
