@@ -422,6 +422,50 @@ def facing_c(v, n):
     raise SceneError(n, f"facing= is one of {', '.join(FACINGS)} or a number")
 
 
+# A run of at least this many JUMPIF_SCENE_EQ on one variable is compiled to one
+# JUMPIF_SCENE_TABLE (16 bytes a command against 3 a case; same order, same test).
+SCENE_TABLE_MIN = 4
+
+
+def scene_case(r):
+    """A row's (variable, main, sub, label) if the table can hold it, else None."""
+    if r.get("type") == "blank" or r.get("type") == "comment" or r.get("op") != "JUMPIF_SCENE_EQ":
+        return None
+    var, main, sub, label = r["args"]
+    try:
+        main, sub, label = int(main, 0), int(sub, 0), int(label, 0)
+    except ValueError:
+        return None
+    if not (0 <= main <= 255 and -1 <= sub <= 127 and 0 <= label <= 255):
+        return None
+    return var, main, sub, label
+
+
+def scene_runs(rows):
+    """{first row index: (end index, variable, cases)} of the runs to fold.
+    Comments and blank lines inside a run do not end it."""
+    runs, i = {}, 0
+    while i < len(rows):
+        first = scene_case(rows[i])
+        if first is None:
+            i += 1
+            continue
+        cases, end, j = [], i, i
+        while j < len(rows):
+            c = scene_case(rows[j])
+            if c is not None and c[0] == first[0]:
+                cases.append(c[1:])
+                end = j = j + 1
+            elif rows[j].get("type") in ("blank", "comment"):
+                j += 1
+            else:
+                break
+        if len(cases) >= SCENE_TABLE_MIN:
+            runs[i] = (end, first[0], tuple(cases))
+        i = end
+    return runs
+
+
 def compile_c(model: dict, src: str, extra_names: dict | None = None) -> str:
     """Model -> the C header. `src` is the scene file's path (for #line)."""
     known = cmds.all_commands()
@@ -432,6 +476,7 @@ def compile_c(model: dict, src: str, extra_names: dict | None = None) -> str:
     out = [f"/* Generated from {src} by tools/event_editor/scenes.py: edit that file, not this one. */"]
     scripts = {b["name"] for b in model["blocks"] if b["type"] == "script"}
     stations = []
+    tables = {}  # cases -> the C array holding them
 
     def sync(n):
         out.append(f'#line {n} "{src}"')
@@ -458,8 +503,25 @@ def compile_c(model: dict, src: str, extra_names: dict | None = None) -> str:
         tail = " " + c_comment(b["comment"]) if b.get("comment") is not None else ""
         if t == "script":
             arr = P + b["name"] + ("_sref_script" if "control" in b else "")
+            runs = scene_runs(b["rows"])
+            for _, _, cases in runs.values():
+                if cases not in tables:
+                    tables[cases] = f"{P}scene_cases{len(tables)}"
+                    body = " ".join(f"{{ {m}, {s}, {l} }}," for m, s, l in cases)
+                    out.append(f"static const struct SceneCase {tables[cases]}[] = {{ {body} }};")
+                    sync(b["line"])
             out.append(f"static const struct ScriptCommand {arr}[] = {{{tail}")
-            for r in b["rows"]:
+            skip = 0
+            for i, r in enumerate(b["rows"]):
+                if i < skip:
+                    continue
+                if i in runs:
+                    skip, var, cases = runs[i]
+                    var = cmds.full(known["JUMPIF_SCENE_EQ"]["args"][0]["type"], var, extra)
+                    sync(r["line"])
+                    out.append(f"    JUMPIF_SCENE_TABLE({var}, {tables[cases]}),")
+                    sync(b["rows"][skip - 1]["line"] + 1)
+                    continue
                 if r["type"] == "blank":
                     out.append("")
                     continue
