@@ -1,3 +1,4 @@
+#include "sky_exclusive.h"
 #include "global.h"
 #include "globaldata.h"
 #include "dungeon_move_util.h"
@@ -1442,6 +1443,11 @@ void sub_8057588(Entity * pokemon, u8 param_2)
                     if (IqSkillIsEnabled(pokemon, IQ_PP_SAVER) && DungeonRandOutcome(10)) {
                         /* PP Saver: skip PP cost for this use. */
                     }
+#ifdef SKY_STORY
+                    else if (SkyExcl_Has(pokemon, EXCL_SAVE_PP) && DungeonRandOutcome(12)) {
+                        /* Exclusive Item: no PP this time */
+                    }
+#endif
                     else if(PPtoRemove != 0)
                     {
                         PPCounter = PPtoRemove;

@@ -11,7 +11,7 @@ import struct
 from harness import check, expect, fail
 from probes import count_color
 
-MONEY_OFF = 0x2D0         # TeamInventory.teamMoney (include/structs/str_items.h)
+MONEY_OFF = 0x2E4         # TeamInventory.teamMoney (include/structs/str_items.h)
 JOB_SLOTS_OFF = 0xF0      # unkStruct_203B490.jobSlots (include/code_80958E8.h)
 MAIL_SIZE = 0x14          # WonderMail
 # unkDungeon644: dungeonLocation at 0x644, missionKind 0x34 into it

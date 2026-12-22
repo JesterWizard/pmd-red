@@ -210,7 +210,7 @@ class GameInfo:
         base = f.u32(self.syms["gTeamInventoryRef"])
         if not 0x02000000 <= base < 0x03008000:
             return {}
-        return {i: c for i, c in enumerate(f.read(base + 0xC0, 480)) if c}
+        return {i: c for i, c in enumerate(f.read(base + 0xC0, 498)) if c}
 
     def storage_state(self, f):
         """KangaskhanStorageWork.currState, or None outside the menu."""

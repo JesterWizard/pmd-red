@@ -1,3 +1,4 @@
+#include "sky_exclusive.h"
 #include "global.h"
 #include "globaldata.h"
 #include "explosion.h"
@@ -188,6 +189,10 @@ static void sub_807E1A0(Entity *pokemon,Entity *target,u8 moveType,s32 dungeonEx
         if (MonsterIsType(target, TYPE_FIRE)) {
           newHP /= 2;
         }
+#ifdef SKY_STORY
+        if (SkyExcl_Has(target, EXCL_EXPLOSION))
+          newHP /= 2;
+#endif
         if (newHP < 1) {
           newHP = 1;
         }

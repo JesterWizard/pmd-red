@@ -642,7 +642,7 @@ void SkyStory_ApplyFloorItemOverrides(void)
     dst = &gDungeon->itemSpawns[ITEM_SPAWN_NORMAL];
     for (i = 0; i < NUM_ITEM_CATEGORIES; i++)
         dst->categoryValues[i] = fl->categories[i];
-    for (i = 0; i < NUMBER_OF_ITEM_IDS; i++)
+    for (i = 0; i < NUMBER_OF_SPAWN_ITEM_IDS; i++)
         dst->itemValues[i] = 0;
     for (it = fl->items; it->value != 0; it++)
         dst->itemValues[it->item] = it->value;

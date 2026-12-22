@@ -5505,6 +5505,7 @@ static const unkStruct_80CE37C gUnknown_80CE37C[NUMBER_OF_ITEM_IDS] = {
     [ITEM_ALL_HIT_ORB    ] = { .unk0 = 412, .unk2 =   8 },
     [ITEM_FOE_SEAL_ORB   ] = { .unk0 = 412, .unk2 =   8 },
     /* EoS's treasure boxes: as the Link Box */
+    [ITEM_EXCL_FIRST ... ITEM_EXCL_LAST] = { .unk0 = 21, .unk2 = 8 },
     [ITEM_GORGEOUS_BOX] = { .unk0 =  21, .unk2 =   8 },
     [ITEM_HEAVY_BOX] = { .unk0 =  21, .unk2 =   8 },
     [ITEM_SHINY_BOX] = { .unk0 =  21, .unk2 =   8 },

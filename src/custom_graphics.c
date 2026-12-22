@@ -51,6 +51,9 @@ static const RGB_Struct sSkyItemPinkColor = {
     SKY_ITEM_PINK_R, SKY_ITEM_PINK_G, SKY_ITEM_PINK_B, 0x80
 };
 #define ITEM_PINK_COLOR sSkyItemPinkColor
+static const RGB_Struct sSkyItemExclColor = {
+    SKY_ITEM_EXCL_R, SKY_ITEM_EXCL_G, SKY_ITEM_EXCL_B, 0x80
+};
 #else
 #define ITEM_PINK_COLOR sItemPinkColor
 #endif
@@ -679,6 +682,29 @@ void ApplyCustomPokeCoinPalette(void)
         RefreshActiveFontPalette();
     }
 }
+
+#ifdef SKY_STORY
+/* The Swap Shop's Exclusive Item names (EoS's colour), in every window palette
+ * set; off puts the sets' own colour back. */
+void SetSkyExclusiveNameColor(bool32 on)
+{
+    static EWRAM_DATA RGB_Struct sSaved[7] = {0};
+    s32 bank;
+
+    for (bank = 0; bank < 7; bank++) {
+        RGB_Struct *color = &gFontPalette[bank * 16 + ITEM_EXCL_SLOT];
+
+        if (on) {
+            sSaved[bank] = *color;
+            *color = sSkyItemExclColor;
+        }
+        else {
+            *color = sSaved[bank];
+        }
+    }
+    RefreshActiveFontPalette();
+}
+#endif
 
 void ApplyPokeCoinPaletteForDraw(void)
 {

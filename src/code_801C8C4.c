@@ -320,7 +320,7 @@ bool8 sub_801CF50(s32 a0)
         return TRUE;
 
     for (itemID = ITEM_STICK; itemID < NUMBER_OF_ITEM_IDS; itemID++) {
-        if (IsNotMoneyOrUsedTMItem(itemID) && gTeamInventoryRef->teamStorage[itemID] < GetMaxStorageQuantity())
+        if (IsNotMoneyOrUsedTMItem(itemID) && gTeamInventoryRef->teamStorage[itemID] < GetMaxStorageQuantityOf(itemID))
             return FALSE;
     }
 

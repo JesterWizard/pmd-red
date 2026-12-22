@@ -8,7 +8,7 @@ import re
 
 from harness import check, expect
 
-MONEY_OFF = 0x2D0          # TeamInventory.teamMoney (include/structs/str_items.h)
+MONEY_OFF = 0x2E4          # TeamInventory.teamMoney (include/structs/str_items.h)
 ITEM_FIRST_BOX, ITEM_LAST_BOX = 260, 271
 FEE = 150                  # SKY_APPRAISAL_FEE
 
@@ -25,6 +25,9 @@ def bag_ids(f, syms):
         if flags & 1:
             out.append(iid)
     return out
+
+
+EXCL_FIRST = 272   # ITEM_EXCL_FIRST
 
 
 @check("treasure", "Chansey Day Care hatches the Egg (EoS's text_e.str 913-920: the hatching, \"Accept ... into the "
@@ -84,8 +87,8 @@ def job_treasure(t):
     return f"box and Egg paid (Egg days {days}); bag {bag}"
 
 
-@check("swap", "The Croagunk Swap Shop (EoS's menu: Swap, View List, Info, Exit): a Joy Seed for an Oran, a "
-               "Pecha and a Cheri Berry and 200 Poké")
+@check("swap", "The Croagunk Swap Shop (EoS's menu: Swap, View List, Info, Exit): the debug boot's two or three "
+               "1-star Exclusive Items and 200 Poké become the rarer one")
 def croagunk_swap(t):
     f = yield from t.wait_event("swap_done")
     boxes = [plain(x) for x in t.run.data.get("swap_boxes") or []]
@@ -93,8 +96,9 @@ def croagunk_swap(t):
     expect("Swap Shop" in text, f"no greeting: {boxes} at {t.run.data.get('swap_at')}")
     expect("Anything else" in text, f"no swap: {boxes}")
     ids = bag_ids(f, t.syms)
-    expect(74 in ids and not {55, 66, 67} & set(ids), f"bag {ids}")
+    exclusive = [i for i in ids if i >= EXCL_FIRST]
+    expect(len(exclusive) == 1, f"bag {ids}: expected the reward alone")
     money = f.u32(f.u32(t.syms["gTeamInventoryRef"]) + MONEY_OFF)
     expect(money == 800, f"money {money}")
     t.snap(f, "swap_done")
-    return f"Joy Seed in the bag, 800 Poké left ({len(boxes)} boxes)"
+    return f"Exclusive Item {exclusive[0]} in the bag, 800 Poké left ({len(boxes)} boxes)"

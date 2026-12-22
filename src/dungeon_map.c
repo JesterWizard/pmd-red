@@ -1,3 +1,4 @@
+#include "sky_exclusive.h"
 #include "global.h"
 #include "ui_style.h"
 #include "globaldata.h"
@@ -324,6 +325,11 @@ void DrawMinimapTile(s32 x, s32 y)
 
         if (GetFloorType() == FLOOR_TYPE_NORMAL) {
             var_24 = gDungeon->unk181e8.unk18211;
+#ifdef SKY_STORY
+            /* an Exclusive Item shows them too; asked for the stairs' tile only */
+            if (!var_24 && (tile->terrainFlags & TERRAIN_TYPE_STAIRS))
+                var_24 = SkyExcl_TeamHas(EXCL_FIND_STAIRS);
+#endif
         }
         else {
             var_24 = FALSE;

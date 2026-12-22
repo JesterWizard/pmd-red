@@ -1,3 +1,4 @@
+#include "sky_exclusive.h"
 #include "global.h"
 #include "globaldata.h"
 #include "runtime.h"
@@ -58,6 +59,9 @@
 #include "achievements.h"
 #include "effect_main.h"
 #include "moves.h"
+
+#define SKY_EXCL_HP 10
+#define SKY_EXCL_TREASURE_PERCENT 15
 
 static bool8 HandleDealingDamageInternal_Async(Entity *attacker, Entity *target, struct DamageStruct *r5, bool32 isFalseSwipe, bool32 giveExp, s16 dungeonExitReason_, s32 arg8);
 static bool8 sub_806E100(s48_16 *param_1, Entity *pokemon, Entity *target, u8 type, DamageStruct *dmgStruct);
@@ -154,6 +158,11 @@ void HandleDealingDamage_Async(Entity *attacker, Entity *target, struct DamageSt
             && !AbilityIsActive(attacker, ABILITY_MOLD_BREAKER))
             returnDmg += 2;
 
+#ifdef SKY_STORY
+        if (isPhysical && SkyExcl_Has(target, EXCL_COUNTER))
+            returnDmg += 1;
+#endif
+
         if (returnDmg
             && IqSkillIsEnabled(attacker, IQ_HIT_AND_RUNNER)
             && DungeonRandOutcome(50))
@@ -206,6 +215,16 @@ void HandleDealingDamage_Async(Entity *attacker, Entity *target, struct DamageSt
         {
             attackerInfo->abilityEffectFlags |= ABILITY_FLAG_MAGNET_PULL;
         }
+
+#ifdef SKY_STORY
+        /* Exclusive Items: the same flags the contact abilities set */
+        if (SkyExcl_Has(target, EXCL_BURN_FOE) && DungeonRandInt(100) < gFlameBodyActivateChance)
+            attackerInfo->abilityEffectFlags |= ABILITY_FLAG_FLAME_BODY;
+        if (SkyExcl_Has(target, EXCL_PARALYZE_FOE) && DungeonRandInt(100) < gStaticActivateChance)
+            attackerInfo->abilityEffectFlags |= ABILITY_FLAG_STATIC;
+        if (SkyExcl_Has(target, EXCL_HOLD_FOE) && DungeonRandInt(100) < gArenaTrapActivateChance)
+            attackerInfo->abilityEffectFlags |= ABILITY_FLAG_ARENA_TRAP;
+#endif
 
         if (AbilityIsActive(target, ABILITY_STATIC)
             && isPhysical
@@ -352,6 +371,20 @@ static bool8 HandleDealingDamageInternal_Async(Entity *attacker, Entity *target,
         dmgStruct->tookNoDamage = TRUE;
         return FALSE;
     }
+
+#ifdef SKY_STORY
+    else if (dmgStruct->dmg > 0 && SkyExcl_Absorbs(target, dmgStruct->type)) {
+        HealTargetHP(attacker, target, dmgStruct->dmg, 0, 0);
+        dmgStruct->tookNoDamage = TRUE;
+        return FALSE;
+    }
+    /* in place of EoS's extra maximum HP: the same staying power */
+    if (dmgStruct->dmg > 1 && SkyExcl_Has(target, EXCL_TOUGH)) {
+        dmgStruct->dmg = (dmgStruct->dmg * targetData->maxHPStat) / (targetData->maxHPStat + SKY_EXCL_HP);
+        if (dmgStruct->dmg < 1)
+            dmgStruct->dmg = 1;
+    }
+#endif
 
     if (targetData->unk152 == 0) {
         if (dmgStruct->isCrit) {
@@ -735,6 +768,15 @@ static bool8 HandleDealingDamageInternal_Async(Entity *attacker, Entity *target,
         SpawnDroppedItemWrapper(target, &target->pos, &targetData->heldItem);
         ZeroOutItem(&targetData->heldItem);
     }
+#ifdef SKY_STORY
+    else if (targetData->isNotTeamMember && SkyExcl_Has(attacker, EXCL_TREASURE)
+             && DungeonRandInt(100) < SKY_EXCL_TREASURE_PERCENT) {
+        Item drop;
+
+        ItemIdToItem(&drop, DungeonRandInt(2) ? ITEM_ORAN_BERRY : ITEM_APPLE, FALSE);
+        SpawnDroppedItemWrapper(target, &target->pos, &drop);
+    }
+#endif
     if (targetData->bossFlag) {
         gDungeon->unk644.bossSongIndex = STOP_BGM;
     }
@@ -888,7 +930,11 @@ static bool8 sub_806E100(s48_16 *param_1, Entity *pokemon, Entity *target, u8 ty
     for (index = 0; index < 2; index++) {
       const s48_16 *local_48[] = {&gUnknown_8106F3C, &gUnknown_8106F44, &gUnknown_8106F04, &gUnknown_8106F4C};
       if (F48_16_IsZero(param_1)) break;
-      if (((normalOrFightingType) && (targetInfo->types[index] == TYPE_GHOST)) && (targetInfo->exposed == FALSE)) {
+      if (((normalOrFightingType) && (targetInfo->types[index] == TYPE_GHOST)) && (targetInfo->exposed == FALSE)
+#ifdef SKY_STORY
+        && !SkyExcl_Has(pokemon, EXCL_GHOST_HIT)
+#endif
+        ) {
             effectiveness = EFFECTIVENESS_IMMUNE;
             gDungeon->unk134.pokemonExposed = TRUE;
       }
@@ -1079,11 +1125,19 @@ s32 WeightWeakTypePicker(Entity *user, Entity *target, u8 moveType)
         return 0;
     if (moveType == TYPE_GROUND && AbilityIsActiveOnDefense(user, target, ABILITY_LEVITATE))
         return 1;
+#ifdef SKY_STORY
+    if (SkyExcl_Absorbs(target, moveType))
+        return 0;
+#endif
 
     for (i = 0; i < 2; i++) {
         s32 effectiveness;
         u32 typeEffectivenessMultipliers[NUM_EFFECTIVENESS] = {0, 1, 2, 4};
-        if (checkExposed && targetData->types[i] == TYPE_GHOST && !targetData->exposed) {
+        if (checkExposed && targetData->types[i] == TYPE_GHOST && !targetData->exposed
+#ifdef SKY_STORY
+            && !SkyExcl_Has(user, EXCL_GHOST_HIT)
+#endif
+            ) {
             effectiveness = 0;
             gDungeon->unk134.pokemonExposed = TRUE;
         }
@@ -1389,6 +1443,9 @@ void CalcDamage(Entity *attacker, Entity *target, u8 moveType, s32 movePower, s3
             rand = 0; /* Huge/Pure Power on if ability present */
         else
             rand = DungeonRandInt(100);
+#ifdef SKY_STORY
+        SkyExcl_AddStats(attacker, target, splitIndex, &atkStat, &defStat, arg_10);
+#endif
         if (splitIndex == 0) {
             if (HasHeldItem(attacker, ITEM_POWER_BAND)) {
                 atkStat += gPowerBandBoost;
@@ -1483,7 +1540,13 @@ void CalcDamage(Entity *attacker, Entity *target, u8 moveType, s32 movePower, s3
                 }
             }
         }
+#ifdef SKY_STORY
+        if (arg_10 && splitIndex == 1 && SkyExcl_Has(target, EXCL_SPECIAL_GUARD))
+            F48_16_SMul(&unkSp9, &unkSp9, &gUnknown_8106F1C); /* halved */
+        if (arg_10 && !SkyExcl_Has(attacker, EXCL_BYPASS_SCREENS)) {
+#else
         if (arg_10) {
+#endif
             if (splitIndex == 0 && targetInfo->reflectClassStatus.status == STATUS_REFLECT) {
                 if (gCalcDamagePreviewMode == CALC_DAMAGE_NORMAL)
                     sub_8041B74(target);

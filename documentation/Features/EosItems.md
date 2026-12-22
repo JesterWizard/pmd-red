@@ -54,11 +54,36 @@ bit rides in a bit the old format never set:
 So ids up to 511 fit, and older saves load unchanged. The item achievements'
 bit array (`itemsEverGot`, a bit per id below 256) leaves ids 256 and up out.
 
+## Exclusive Items
+
+EoS's Exclusive Items for every species the demake can start you with, hero
+or partner, their evolutions included: 225 items, ids 272 to 496
+(`include/constants/sky_exclusive_items.h`). The type ones are not in: they
+would not fit under id 511. `tools/make_sky_exclusive_items.py` generates the
+ids, item data, names, descriptions and tables from the DS ROM (names, team
+members, rarity, effect, stat boosts and swap recipes are EoS's).
+
+- **In effect** while the item is in the Treasure Bag, on every team member
+  of its family (`src/sky_exclusive.c`). The same item twice counts once.
+- **Effects** are EoS's, with these stand-ins: extra maximum HP is damage
+  scaled by max / (max + 10); more maximum PP and "occasionally no PP" are
+  both a 12% chance to spend none; "more treasure" is a 15% chance that a
+  foe with no item drops an Oran Berry or an Apple; "find Hidden Stairs"
+  shows the floor's stairs on the map (the GBA has no Hidden Stairs).
+- **Sources**: half of all treasure boxes hold one for the leader or partner
+  (1 star, 10% of them 3 stars); Croagunk's Swap Shop makes the rest.
+- **Storage** holds at most 15 of each id from 480 up: those counts are 4-bit,
+  in the spare bytes after the money in the team inventory chunk, so the save
+  layout does not move and older saves load.
+- **Colour**: the Swap Shop writes their names in EoS's `[CS:Z]` periwinkle;
+  the bag and the dungeon log still write them in the item pink.
+- Checks: `croagunk_swap`, `treasure`. The dungeon effects have no check.
+
 ## Where things are
 
 - Ids and counts: `include/constants/item.h` (`ITEM_X_EYE_SEED` ..
   `ITEM_FOE_SEAL_ORB`, then `ITEM_GORGEOUS_BOX` .. `ITEM_SINISTER_BOX`;
-  `NUMBER_OF_ITEM_IDS` is 272 in the sky build).
+  `NUMBER_OF_ITEM_IDS` is 497 in the sky build, with the Exclusive Items).
 - Data: `data/item/item_data_sky.inc`, `item_names_sky.s`,
   `item_descriptions_sky.s`, appended to Red's tables by `data/system_sbin.s`
   in the sky build; their thrown/eaten effect ids are in `src/effect_data.c`.

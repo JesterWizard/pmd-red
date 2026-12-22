@@ -16,6 +16,7 @@
 #include "event_flag.h"
 #include "items.h"
 #include "random.h"
+#include "sky_exclusive.h"
 #include "sky_treasure.h"
 
 /* What each box can hold (ITEM_NOTHING ends a list) */
@@ -68,6 +69,8 @@ ItemId SkyTreasure_BoxItem(u8 kind)
 }
 
 /* What Xatu finds in the box (a random item of its kind's list) */
+#define SKY_BOX_EXCLUSIVE_PERCENT 50
+
 ItemId SkyTreasure_OpenBox(ItemId box)
 {
     const ItemId *list;
@@ -75,6 +78,13 @@ ItemId SkyTreasure_OpenBox(ItemId box)
 
     if (!SkyTreasure_IsBox(box))
         return ITEM_NOTHING;
+    /* as in EoS, a box can hold an Exclusive Item for the team */
+    if (RandInt(100) < SKY_BOX_EXCLUSIVE_PERCENT) {
+        ItemId exclusive = SkyExcl_BoxItem();
+
+        if (exclusive != ITEM_NOTHING)
+            return exclusive;
+    }
     list = sBoxContents[box - ITEM_FIRST_BOX];
     for (n = 0; list[n] != ITEM_NOTHING; n++)
         ;
@@ -225,12 +235,15 @@ void SkyTreasure_DebugSetup(void)
     AddItemToInventory(&box);
     /* a set for the Croagunk Swap Shop (the "swap" ROM) */
     {
-        static const u8 sSwapSet[] = { ITEM_ORAN_BERRY, ITEM_PECHA_BERRY, ITEM_CHERI_BERRY };
-        s32 i;
+        ItemId first, need[3];
+        s32 i, n;
 
-        for (i = 0; i < (s32)ARRAY_COUNT(sSwapSet); i++) {
-            ItemIdToItem(&box, sSwapSet[i], FALSE);
-            AddItemToInventory(&box);
+        if (SkyExcl_TeamRecipes(&first, 1) != 0) {
+            n = SkyExcl_Recipe(first, need);
+            for (i = 0; i < n; i++) {
+                ItemIdToItem(&box, need[i], FALSE);
+                AddItemToInventory(&box);
+            }
         }
     }
     gTeamInventoryRef->teamMoney = 1000;

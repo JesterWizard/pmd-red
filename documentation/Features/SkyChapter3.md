@@ -97,17 +97,12 @@ no longer draws half-loaded background tiles for a few frames.
 - **Croagunk's Swap Shop** (guild B2F, `src/sky_swap.c`,
   `SPECIAL_TEXT_SKY_SWAP`): EoS enter05's lines for every scenario up to the
   demo's end (its thresholds as `JUMPIF_SCENE_LT`), and from (8, 3) the shop
-  with EoS's menu (Swap, View List, Info, Exit) and lines. EoS swaps
-  Exclusive Items, which Red has not got, so the demake's sets are its own,
-  from the Treasure Bag, 200 Poké each (`SKY_SWAP_FEE`):
-
-  | You get | You give |
-  |---|---|
-  | Joy Seed | Oran, Pecha and Cheri Berry |
-  | Reviver Seed | Sleep Seed and Stun Seed |
-  | Max Elixir | Chesto and Rawst Berry |
-  | Big Apple | two Apples |
-  | Joy Ribbon | Joy Seed, Reviver Seed and Max Elixir |
+  with EoS's menu (Swap, View List, Info, Exit) and lines. As in EoS he
+  swaps Exclusive Items ([EosItems.md](EosItems.md#exclusive-items)) from
+  the Treasure Bag for a rarer one, with EoS's recipes, offering the ones for
+  the leader's and the partner's families. The 200 Poké fee (`SKY_SWAP_FEE`)
+  is the demake's own. The item names are in EoS's Exclusive Item colour
+  (`[CS:Z]`, measured in melonDS: (130, 130, 251)).
 
   He stands on his cauldron's ledge, which the hero cannot step onto, two
   tiles from the nearest spot: an invisible object on the ledge's front takes

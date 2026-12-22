@@ -322,9 +322,17 @@
 #define NUM_SKY_BOXES (ITEM_LAST_BOX - ITEM_FIRST_BOX + 1)
 
 #ifdef SKY_STORY
-#define NUMBER_OF_ITEM_IDS (ITEM_SINISTER_BOX + 1)
+#include "constants/sky_exclusive_items.h"
+#define NUMBER_OF_ITEM_IDS (ITEM_EXCL_LAST + 1) /* sky_exclusive_items.h */
 #else
 #define NUMBER_OF_ITEM_IDS (ITEM_WONDER_GUMMI + 1)
+#endif
+/* The ids floors, shops and item sets can spawn: the Exclusive Items never do,
+ * and the dungeon's per-id tables live on the (nearly full) heap. */
+#ifdef SKY_STORY
+#define NUMBER_OF_SPAWN_ITEM_IDS ITEM_EXCL_FIRST
+#else
+#define NUMBER_OF_SPAWN_ITEM_IDS NUMBER_OF_ITEM_IDS
 #endif
 /* First id added by this hack; vanilla data (job items, spawn LUTs) stops before it. */
 #define ITEM_FIRST_CUSTOM ITEM_PRIZE_TICKET
@@ -341,7 +349,16 @@
 /* Kangaskhan storage: u8 count per item id. Sized for future catalog growth
  * (up to 480 ids; Item.id is u16, saves carry 9 bits: ids up to 511);
  * NUMBER_OF_ITEM_IDS remains the live catalog size. */
-#define STORAGE_SIZE 480
+#define STORAGE_BASE_SIZE 480 /* 8-bit counts in the save */
+#ifdef SKY_STORY
+/* The ids past 480 (Exclusive Items) are saved after the chunk's money, in
+ * the bytes it has spare, as 4-bit counts: the save layout does not move. */
+#define STORAGE_SIZE 498
+#define STORAGE_EXTRA_BITS 4
+#define STORAGE_EXTRA_MAX 15
+#else
+#define STORAGE_SIZE STORAGE_BASE_SIZE
+#endif
 #define TEAM_INVENTORY_SAVE_SIZE 0x290 /* was 0x230; fits STORAGE_SIZE * 8-bit counts */
 
 /* Kangaskhan storage per-id caps (counts are u8; see GetMaxStorageQuantity) */

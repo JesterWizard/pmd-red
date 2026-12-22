@@ -283,6 +283,16 @@ s32 GetMaxStorageQuantity(void)
     return MAX_STORAGE_QUANTITY_U8;
 }
 
+#ifdef SKY_STORY
+/* The most of one item storage holds. */
+s32 GetMaxStorageQuantityOf(ItemId itemId)
+{
+    if (itemId >= STORAGE_BASE_SIZE)
+        return STORAGE_EXTRA_MAX;
+    return GetMaxStorageQuantity();
+}
+#endif
+
 s32 GetStorageUsedCount(void)
 {
     s32 i;
@@ -354,7 +364,7 @@ bool8 CanAddQuantityToStorage(ItemId itemId, s32 quantity)
     if (quantity <= 0 || itemId >= STORAGE_SIZE || !IsNotMoneyOrUsedTMItem(itemId))
         return FALSE;
 
-    maxQty = GetMaxStorageQuantity();
+    maxQty = GetMaxStorageQuantityOf(itemId);
     newQty = gTeamInventoryRef->teamStorage[itemId] + quantity;
     if (newQty > maxQty)
         return FALSE;
@@ -1292,7 +1302,7 @@ void MoveToStorage(Item* slot)
         return;
 
     add = GetStorageDepositQuantity(slot);
-    max = GetMaxStorageQuantity();
+    max = GetMaxStorageQuantityOf(slot->id);
     qty = gTeamInventoryRef->teamStorage[slot->id];
 
     if (qty + add > max)
@@ -1551,6 +1561,15 @@ static bool8 AddKecleonWareItem(ItemId itemIndex)
     return TRUE;
 }
 
+#ifdef SKY_STORY
+/* the chunk's bits: 23 per bag slot, 15 per shop item, the money, the storage */
+_Static_assert(INVENTORY_SIZE * 23 + STORAGE_BASE_SIZE * STORAGE_QUANTITY_BITS
+               + (MAX_KECLEON_ITEM_SHOP_ITEMS + MAX_KECLEON_WARE_SHOP_ITEMS) * 15 + 48
+               + (STORAGE_SIZE - STORAGE_BASE_SIZE) * STORAGE_EXTRA_BITS <= TEAM_INVENTORY_SAVE_SIZE * 8,
+               "the team inventory outgrew its save chunk");
+_Static_assert(NUMBER_OF_ITEM_IDS <= STORAGE_SIZE, "an item id storage cannot hold");
+#endif
+
 // arm9.bin::0205F474
 s32 SaveTeamInventory(u8* unk0, u32 size)
 {
@@ -1563,7 +1582,7 @@ s32 SaveTeamInventory(u8* unk0, u32 size)
     for (i = 0; i < INVENTORY_SIZE; i++)
         WriteItemSlotBits(&seri, &gTeamInventoryRef->teamItems[i]);
 
-    for (i = 0; i < STORAGE_SIZE; i++)
+    for (i = 0; i < STORAGE_BASE_SIZE; i++)
         WriteBits(&seri, &gTeamInventoryRef->teamStorage[i], STORAGE_QUANTITY_BITS);
 
     for (i = 0; i < MAX_KECLEON_ITEM_SHOP_ITEMS; i++)
@@ -1574,6 +1593,10 @@ s32 SaveTeamInventory(u8* unk0, u32 size)
 
     WriteBits(&seri, &gTeamInventoryRef->teamMoney, 24);
     WriteBits(&seri, &gTeamInventoryRef->teamSavings, 24);
+#ifdef SKY_STORY
+    for (i = STORAGE_BASE_SIZE; i < STORAGE_SIZE; i++)
+        WriteBits(&seri, &gTeamInventoryRef->teamStorage[i], STORAGE_EXTRA_BITS);
+#endif
 
     FinishBitSerializer(&seri);
     return seri.count;
@@ -1590,7 +1613,7 @@ s32 RestoreTeamInventory(u8 *unk0, u32 size)
     for (i = 0; i < INVENTORY_SIZE; i++)
         ReadItemSlotBits(&seri, &gTeamInventoryRef->teamItems[i]);
 
-    for (i = 0; i < STORAGE_SIZE; i++) {
+    for (i = 0; i < STORAGE_BASE_SIZE; i++) {
         ReadBits(&seri, &gTeamInventoryRef->teamStorage[i], STORAGE_QUANTITY_BITS);
         if (gTeamInventoryRef->teamStorage[i] > GetMaxStorageQuantity())
             gTeamInventoryRef->teamStorage[i] = GetMaxStorageQuantity();
@@ -1607,6 +1630,13 @@ s32 RestoreTeamInventory(u8 *unk0, u32 size)
     gTeamInventoryRef->teamSavings = 0;
     ReadBits(&seri, &gTeamInventoryRef->teamMoney, 24);
     ReadBits(&seri, &gTeamInventoryRef->teamSavings, 24);
+#ifdef SKY_STORY
+    /* zero in a save from before them (the writer clears the chunk) */
+    for (i = STORAGE_BASE_SIZE; i < STORAGE_SIZE; i++) {
+        gTeamInventoryRef->teamStorage[i] = 0;
+        ReadBits(&seri, &gTeamInventoryRef->teamStorage[i], STORAGE_EXTRA_BITS);
+    }
+#endif
     SanitizeTeamMoney();
     EnsurePerpetualGummisInStorage();
 
@@ -1719,16 +1749,16 @@ ItemId GetRandomItemForSet(s32 setId, s32 rndValCategory, s32 rndValItem)
     s32 id, i, arrId;
     u8 foundCategory, ret;
     struct ItemSpawns data;
-    s16 rawArray[NUM_ITEM_CATEGORIES + NUMBER_OF_ITEM_IDS];
+    s16 rawArray[NUM_ITEM_CATEGORIES + NUMBER_OF_SPAWN_ITEM_IDS];
     const u16 *ptr = gRandomItemsSets[setId - 1];
 
     id = 0;
     arrId = 0;
-    while (id < NUM_ITEM_CATEGORIES + NUMBER_OF_ITEM_IDS) {
+    while (id < NUM_ITEM_CATEGORIES + NUMBER_OF_SPAWN_ITEM_IDS) {
         if (ptr[arrId] >= ITEM_SETS_SKIP_NUMBER) {
             s32 a = ptr[arrId] - ITEM_SETS_SKIP_NUMBER;
 
-            while (a != 0 && id < NUM_ITEM_CATEGORIES + NUMBER_OF_ITEM_IDS) {
+            while (a != 0 && id < NUM_ITEM_CATEGORIES + NUMBER_OF_SPAWN_ITEM_IDS) {
                 rawArray[id++] = 0;
                 a--;
             }
@@ -1745,7 +1775,7 @@ ItemId GetRandomItemForSet(s32 setId, s32 rndValCategory, s32 rndValItem)
         arrId++;
     }
 
-    for (id = 0; id < NUMBER_OF_ITEM_IDS; id++) {
+    for (id = 0; id < NUMBER_OF_SPAWN_ITEM_IDS; id++) {
         data.itemValues[id] = rawArray[arrId];
         arrId++;
     }
@@ -1760,7 +1790,7 @@ ItemId GetRandomItemForSet(s32 setId, s32 rndValCategory, s32 rndValItem)
 
     ret = ITEM_PLAIN_SEED;
     if (foundCategory != NUM_ITEM_CATEGORIES) {
-        for (i = 0; i < NUMBER_OF_ITEM_IDS; i++) {
+        for (i = 0; i < NUMBER_OF_SPAWN_ITEM_IDS; i++) {
             if (data.itemValues[i] != 0 && GetItemCategory(i) == foundCategory && data.itemValues[i] >= rndValItem) {
                 ret = i;
                 break;

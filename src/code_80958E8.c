@@ -51,7 +51,12 @@ static EWRAM_DATA s16 sMailJobSpecies[MONSTER_MAX] = { 0 };
 static EWRAM_DATA s32 sMailJobSpeciesCount = { 0 };
 static EWRAM_DATA u8 sMailJobDungeons[64] = { 0 };
 static EWRAM_DATA s32 sMailJobDungeonCount = { 0 };
+#ifdef SKY_STORY
+/* jobs only ask for items below ITEM_FIRST_CUSTOM; EWRAM is nearly full */
+static EWRAM_DATA u8 sMailJobItemStack[ITEM_FIRST_CUSTOM] = { 0 };
+#else
 static EWRAM_DATA u8 sMailJobItemStack[NUMBER_OF_ITEM_IDS] = { 0 };
+#endif
 static EWRAM_DATA s32 sMailJobItemCount = { 0 };
 static EWRAM_DATA u8 sMailJobItemDungeon = { 0xFF };
 static EWRAM_DATA bool8 sMailJobGenActive = { 0 };

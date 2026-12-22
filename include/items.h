@@ -53,6 +53,11 @@ s32 GetBagCapacityForRank(u8 rank);
 u8 GetRankRewardItemId(u8 rank);
 void GrantRankRewardItem(ItemId itemId);
 s32 GetMaxStorageQuantity(void);
+#ifdef SKY_STORY
+s32 GetMaxStorageQuantityOf(ItemId itemId);
+#else
+#define GetMaxStorageQuantityOf(itemId) GetMaxStorageQuantity()
+#endif
 s32 GetStorageUsedCount(void);
 s32 GetStorageCapacity(void);
 s32 GetStorageCapacityForRank(u8 rank);

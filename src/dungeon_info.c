@@ -645,7 +645,7 @@ static const u8 *const sDungeonMissionDifficulty[] = {
 #define NEXT_CHANCE(categoryId, chance) chance
 #define SKIP_CATEGORY_TO_ITEM(prev, next) NUM_ITEM_CATEGORIES - 1 - prev + next + ITEM_SETS_SKIP_NUMBER
 #define SKIP(prev, next) next - prev - 1 + ITEM_SETS_SKIP_NUMBER
-#define SKIP_REMAINING_ITEMS(prev) NUMBER_OF_ITEM_IDS - prev - 1 + ITEM_SETS_SKIP_NUMBER
+#define SKIP_REMAINING_ITEMS(prev) NUMBER_OF_SPAWN_ITEM_IDS - prev - 1 + ITEM_SETS_SKIP_NUMBER
 
 // TODO: Find a way to automate building these tables, as right now modifying them is very error-prone(categories and items need to be in the order they're defined)
 static const u16 sRandomItemsSet1[] = {

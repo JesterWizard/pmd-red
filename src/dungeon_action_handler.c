@@ -1,3 +1,4 @@
+#include "sky_exclusive.h"
 #include "global.h"
 #include "globaldata.h"
 #include "dungeon_action_handler.h"
@@ -570,6 +571,11 @@ void sub_80671A0(Entity *entity)
                 unkStruct.unk2 = 99;
                 break;
         }
+
+#ifdef SKY_STORY
+        if (info->longTossClassStatus.status == 0 && SkyExcl_Has(entity, EXCL_LONG_TOSS))
+            unkStruct.unk2 = 99;
+#endif
 
         if (HasHeldItem(entity, ITEM_PIERCE_BAND)) {
             unkStruct.unk0 = 1;

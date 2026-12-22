@@ -176,7 +176,7 @@ ROMS = {
                      what="(12, 5) with a Gorgeous Box and an Egg due to hatch: Chansey hatches it, Xatu opens the box"),
     "swap": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH11_START", "DEBUG_BOOT_SCENARIO=14,1", "DEBUG_SKY_TREASURE=1"],
                  driver=drivers.swapshop, frames=20000,
-                 what="(14, 1): Croagunk's Swap Shop takes three berries and 200 Poké for a Joy Seed"),
+                 what="(14, 1): Croagunk's Swap Shop takes 1-star Exclusive Items and 200 Poké for a rarer one"),
     "shops": dict(vars=["DEBUG_BOOT_EVENT=SKY_FREE_ROAM_DEBUG_EVENT", "DEBUG_BOOT_SCENARIO=12,5"],
                   driver=drivers.town_shops, frames=20000,
                   what="(12, 5): Treasure Town's Electivire Link Shop, Chansey Day Care and Xatu Appraisal"),

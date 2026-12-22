@@ -1,10 +1,9 @@
 /* Explorers of Sky demake: the Croagunk Swap Shop (Wigglytuff's Guild B1F,
  * EoS's MENU_SWAP_SHOP, with its menu: Swap, View List, Info, Exit). Croagunk's
- * lines are EoS's (MESSAGE/text_e.str 945-967). EoS swaps Exclusive Items,
- * which Red's catalogue does not have: the demake's cauldron takes the items
- * of sSwaps from the Treasure Bag, with a fee, for a rarer one (the recipes
- * and the fee are the demake's own). SPECIAL_TEXT_SKY_SWAP opens it
- * (textbox.c). */
+ * lines are EoS's (MESSAGE/text_e.str 945-967). As in EoS the cauldron takes
+ * Exclusive Items from the Treasure Bag for a rarer one (src/sky_exclusive.c:
+ * EoS's recipes); he offers the ones for the team's leader and partner. The fee
+ * is the demake's own. SPECIAL_TEXT_SKY_SWAP opens it (textbox.c). */
 #include "global.h"
 #include "globaldata.h"
 #include "constants/emotions.h"
@@ -12,6 +11,7 @@
 #include "constants/monster.h"
 #include "achievements.h"
 #include "common_strings.h"
+#include "custom_graphics.h"
 #include "input.h"
 #include "items.h"
 #include "kecleon_bros4.h"
@@ -19,24 +19,15 @@
 #include "menu_input.h"
 #include "music_util.h"
 #include "pokemon.h"
+#include "sky_exclusive.h"
 #include "sky_swap.h"
 #include "string_format.h"
 #include "text_1.h"
 #include "text_2.h"
 
 #define SWAP_MAX_ITEMS 3
-#define SWAP_COUNT 5
-
-static const struct {
-    ItemId reward;
-    ItemId items[SWAP_MAX_ITEMS];   /* ITEM_NOTHING ends a shorter set */
-} sSwaps[SWAP_COUNT] = {
-    { ITEM_JOY_SEED,     { ITEM_ORAN_BERRY, ITEM_PECHA_BERRY, ITEM_CHERI_BERRY } },
-    { ITEM_REVIVER_SEED, { ITEM_SLEEP_SEED, ITEM_STUN_SEED } },
-    { ITEM_MAX_ELIXIR,   { ITEM_CHESTO_BERRY, ITEM_RAWST_BERRY } },
-    { ITEM_BIG_APPLE,    { ITEM_APPLE, ITEM_APPLE } },
-    { ITEM_JOY_RIBBON,   { ITEM_JOY_SEED, ITEM_REVIVER_SEED, ITEM_MAX_ELIXIR } },
-};
+#define SWAP_MAX_RECIPES 32   /* the leader's and the partner's */
+#define SWAP_PAGE 5           /* rewards a menu shows */
 
 enum SwapMenuActions {
     SWAP_CANCEL = 1,
@@ -45,6 +36,7 @@ enum SwapMenuActions {
     SWAP_INFO,
     SWAP_YES,
     SWAP_NO,
+    SWAP_MORE,
     SWAP_FIRST_RECIPE,   /* + the recipe's index */
 };
 
@@ -57,6 +49,7 @@ enum SwapStates {
     SWAP_NO_SET,
     SWAP_SHORT,
     SWAP_DONE,
+    SWAP_NOTHING,   /* no recipes for this team */
     SWAP_LIST,      /* one recipe per message */
     SWAP_INFO_DLG,
     SWAP_BYE,
@@ -70,9 +63,12 @@ typedef struct SkySwapWork
     u32 menuAction;
     s32 recipe;
     s32 listIndex;
-    MenuItem menuItems[SWAP_COUNT + 2];
-    u16 menuRestrict[SWAP_COUNT + 2];
-    u8 names[SWAP_COUNT][0x50];   /* sub_8090E14 fills 0x50 */
+    s32 page;
+    s32 recipeCount;
+    ItemId recipes[SWAP_MAX_RECIPES];
+    MenuItem menuItems[SWAP_PAGE + 3];
+    u16 menuRestrict[SWAP_PAGE + 3];
+    u8 names[SWAP_PAGE][0x50];   /* sub_8090E14 fills 0x50 */
     MonPortraitMsg monPortrait;
     WindowTemplates windows;
 } SkySwapWork;
@@ -83,6 +79,8 @@ static const WindowTemplate sSwapDummyWin = WIN_TEMPLATE_DUMMY;
 
 ALIGNED(4) static const u8 sSwapLabel[] = _("Swap");
 ALIGNED(4) static const u8 sSwapViewList[] = _("View List");
+ALIGNED(4) static const u8 sSwapMore[] = _("More");
+ALIGNED(4) static const u8 sSwapMenuName[] = _("{COLOR PERIWINKLE}%s{RESET}");
 
 ALIGNED(4) static const u8 sSwapWelcome[] = _(
     " Meh-heh-heh. Welcome to the\n"
@@ -96,13 +94,13 @@ ALIGNED(4) static const u8 sSwapWhich[] = _(
     "want?");
 ALIGNED(4) static const u8 sSwapConfirm2[] = _(
     " So you wanna swap your\n"
-    "{COLOR GREEN}{MOVE_ITEM_1}{RESET} and {COLOR GREEN}{MOVE_ITEM_2}{RESET}?{EXTRA_MSG}"
-    " It'll cost {COLOR CYAN}{VALUE_0}{RESET} {POKE}. OK?");
+    "{COLOR PERIWINKLE}{MOVE_ITEM_1}{RESET} and {COLOR PERIWINKLE}{MOVE_ITEM_2}{RESET}?{EXTRA_MSG}"
+    " It'll cost {COLOR CYAN}{VALUE_0}{RESET}{POKE}. OK?");
 ALIGNED(4) static const u8 sSwapConfirm3[] = _(
     " So you wanna swap your\n"
-    "{COLOR GREEN}{MOVE_ITEM_1}{RESET}, {COLOR GREEN}{MOVE_ITEM_2}{RESET},\n"
-    "and {COLOR GREEN}{MOVE_ITEM_3}{RESET}?{EXTRA_MSG}"
-    " It'll cost {COLOR CYAN}{VALUE_0}{RESET} {POKE}. OK?");
+    "{COLOR PERIWINKLE}{MOVE_ITEM_1}{RESET}, {COLOR PERIWINKLE}{MOVE_ITEM_2}{RESET},\n"
+    "and {COLOR PERIWINKLE}{MOVE_ITEM_3}{RESET}?{EXTRA_MSG}"
+    " It'll cost {COLOR CYAN}{VALUE_0}{RESET}{POKE}. OK?");
 ALIGNED(4) static const u8 sSwapRefused[] = _(
     " You don't wanna? Meh-heh-heh!");
 ALIGNED(4) static const u8 sSwapNoSet[] = _(
@@ -121,14 +119,17 @@ ALIGNED(4) static const u8 sSwapDone[] = _(
     "Seems to me your swap went off\n"
     "without a hitch!{EXTRA_MSG}"
     " Those items you swapped got you\n"
-    "this {COLOR GREEN}{MOVE_ITEM_0}{RESET}.");
+    "this {COLOR PERIWINKLE}{MOVE_ITEM_0}{RESET}.");
+ALIGNED(4) static const u8 sSwapNothing[] = _(
+    " Meh-heh... I got nothing to swap\n"
+    "for the likes of your team yet.");
 ALIGNED(4) static const u8 sSwapList2[] = _(
-    " {COLOR GREEN}{MOVE_ITEM_0}{RESET}:\n"
-    "{MOVE_ITEM_1} and {MOVE_ITEM_2}.");
+    " {COLOR PERIWINKLE}{MOVE_ITEM_0}{RESET}:\n"
+    "{COLOR PERIWINKLE}{MOVE_ITEM_1}{RESET} and {COLOR PERIWINKLE}{MOVE_ITEM_2}{RESET}.");
 ALIGNED(4) static const u8 sSwapList3[] = _(
-    " {COLOR GREEN}{MOVE_ITEM_0}{RESET}:\n"
-    "{MOVE_ITEM_1}, {MOVE_ITEM_2},\n"
-    "and {MOVE_ITEM_3}.");
+    " {COLOR PERIWINKLE}{MOVE_ITEM_0}{RESET}:\n"
+    "{COLOR PERIWINKLE}{MOVE_ITEM_1}{RESET}, {COLOR PERIWINKLE}{MOVE_ITEM_2}{RESET},\n"
+    "and {COLOR PERIWINKLE}{MOVE_ITEM_3}{RESET}.");
 ALIGNED(4) static const u8 sSwapInfo[] = _(
     " See the Swap Cauldron behind\n"
     "me? When ya throw in some items...{EXTRA_MSG}"
@@ -153,6 +154,7 @@ bool8 CreateSkySwap(void)
     sSwap = MemoryAlloc(sizeof(SkySwapWork), MEMALLOC_GROUP_8);
     MemoryFill8(sSwap, 0, sizeof(SkySwapWork));
     sSwap->menuAction = SWAP_SWAP;
+    sSwap->recipeCount = SkyExcl_TeamRecipes(sSwap->recipes, SWAP_MAX_RECIPES);
 
     CopyYellowMonsterNametoBuffer(gSpeakerNameBuffer, MONSTER_CROAGUNK);
     faceFile = GetDialogueSpriteDataPtr(MONSTER_CROAGUNK);
@@ -164,6 +166,7 @@ bool8 CreateSkySwap(void)
     sSwap->monPortrait.pos.x = 2;
     sSwap->monPortrait.pos.y = 8;
 
+    SetSkyExclusiveNameColor(TRUE);
     SetSwapState(SWAP_MAIN);
     return TRUE;
 }
@@ -171,6 +174,7 @@ bool8 CreateSkySwap(void)
 void DestroySkySwap(void)
 {
     if (sSwap != NULL) {
+        SetSkyExclusiveNameColor(FALSE);
         TRY_CLOSE_FILE(sSwap->monPortrait.faceFile);
         FREE_AND_SET_NULL(sSwap);
     }
@@ -205,36 +209,46 @@ static void BufferSwapItemName(u8 *dst, ItemId id)
     sub_8090E14(dst, &item, NULL);
 }
 
+/* A menu entry: the name in EoS's Exclusive Item colour. */
+static void BufferSwapMenuName(u8 *dst, ItemId id)
+{
+    u8 name[0x50];
+
+    BufferSwapItemName(name, id);
+    sprintfStatic(dst, sSwapMenuName, name);
+}
+
 /* The reward in {MOVE_ITEM_0}, the recipe's items from {MOVE_ITEM_1}; how many. */
 static s32 BufferSwap(s32 recipe)
 {
-    s32 i;
+    ItemId need[SWAP_MAX_ITEMS];
+    s32 i, n = SkyExcl_Recipe(sSwap->recipes[recipe], need);
 
-    BufferSwapItemName(gFormatBuffer_Items[0], sSwaps[recipe].reward);
-    for (i = 0; i < SWAP_MAX_ITEMS && sSwaps[recipe].items[i] != ITEM_NOTHING; i++)
-        BufferSwapItemName(gFormatBuffer_Items[i + 1], sSwaps[recipe].items[i]);
-    return i;
+    BufferSwapItemName(gFormatBuffer_Items[0], sSwap->recipes[recipe]);
+    for (i = 0; i < n; i++)
+        BufferSwapItemName(gFormatBuffer_Items[i + 1], need[i]);
+    return n;
 }
 
 /* The bag slots holding the recipe's items; FALSE if one is missing. */
 static bool8 FindSwapItems(s32 recipe, s32 *slots, s32 *count)
 {
-    s32 i, j, k, n = 0;
+    ItemId need[SWAP_MAX_ITEMS];
+    s32 i, j, total = SkyExcl_Recipe(sSwap->recipes[recipe], need);
 
-    for (i = 0; i < SWAP_MAX_ITEMS && sSwaps[recipe].items[i] != ITEM_NOTHING; i++) {
+    /* a recipe's items all differ, so each has its own slot */
+    for (i = 0; i < total; i++) {
         for (j = 0; j < INVENTORY_SIZE; j++) {
             Item *item = &gTeamInventoryRef->teamItems[j];
 
-            for (k = 0; k < n && slots[k] != j; k++)
-                ;
-            if (k == n && ItemExists(item) && item->id == sSwaps[recipe].items[i])
+            if (ItemExists(item) && item->id == need[i])
                 break;
         }
         if (j == INVENTORY_SIZE)
             return FALSE;
-        slots[n++] = j;
+        slots[i] = j;
     }
-    *count = n;
+    *count = total;
     return TRUE;
 }
 
@@ -249,10 +263,10 @@ static void DoSwap(void)
     for (i = 0; i < n; i++)
         ClearItemSlotAt(slots[i]);
     FillInventoryGaps();
-    ItemIdToItem(&reward, sSwaps[sSwap->recipe].reward, FALSE);
+    ItemIdToItem(&reward, sSwap->recipes[sSwap->recipe], FALSE);
     AddItemToInventory(&reward);
     AddToTeamMoney(-SKY_SWAP_FEE);
-    NoteAchievementItemObtained(sSwaps[sSwap->recipe].reward);
+    NoteAchievementItemObtained(sSwap->recipes[sSwap->recipe]);
 }
 
 static void SetSwapState(s32 state)
@@ -278,12 +292,19 @@ static void SetSwapState(s32 state)
             ShowSwapMenu(n, state == SWAP_MAIN ? sSwapWelcome : sSwapAgain, sSwap->menuAction);
             break;
         case SWAP_PICK:
-            for (i = 0; i < SWAP_COUNT; i++) {
-                BufferSwapItemName(sSwap->names[i], sSwaps[i].reward);
-                AddSwapMenuItem(&n, sSwap->names[i], SWAP_FIRST_RECIPE + i);
+            for (i = 0; i < SWAP_PAGE && sSwap->page * SWAP_PAGE + i < sSwap->recipeCount; i++) {
+                s32 recipe = sSwap->page * SWAP_PAGE + i;
+
+                BufferSwapMenuName(sSwap->names[i], sSwap->recipes[recipe]);
+                AddSwapMenuItem(&n, sSwap->names[i], SWAP_FIRST_RECIPE + recipe);
             }
+            if (sSwap->recipeCount > SWAP_PAGE)
+                AddSwapMenuItem(&n, sSwapMore, SWAP_MORE);
             AddSwapMenuItem(&n, gCommonCancel[0], SWAP_CANCEL);
             ShowSwapMenu(n, sSwapWhich, SWAP_FIRST_RECIPE + sSwap->recipe);
+            break;
+        case SWAP_NOTHING:
+            ShowSwapMessage(sSwapNothing, SWAP_AGAIN);
             break;
         case SWAP_CONFIRM: {
             s32 count = BufferSwap(sSwap->recipe);
@@ -313,7 +334,7 @@ static void SetSwapState(s32 state)
 
             sSwap->listIndex++;
             ShowSwapMessage(count == 2 ? sSwapList2 : sSwapList3,
-                            sSwap->listIndex < SWAP_COUNT ? SWAP_LIST : SWAP_AGAIN);
+                            sSwap->listIndex < sSwap->recipeCount ? SWAP_LIST : SWAP_AGAIN);
             break;
         }
         case SWAP_INFO_DLG:
@@ -337,11 +358,13 @@ static void HandleSwapMenu(void)
         sSwap->menuAction = menuAction;
     switch (menuAction) {
         case SWAP_SWAP:
-            SetSwapState(SWAP_PICK);
+            sSwap->page = 0;
+            sSwap->recipe = 0;
+            SetSwapState(sSwap->recipeCount != 0 ? SWAP_PICK : SWAP_NOTHING);
             break;
         case SWAP_VIEW_LIST:
             sSwap->listIndex = 0;
-            SetSwapState(SWAP_LIST);
+            SetSwapState(sSwap->recipeCount != 0 ? SWAP_LIST : SWAP_NOTHING);
             break;
         case SWAP_INFO:
             SetSwapState(SWAP_INFO_DLG);
@@ -360,6 +383,12 @@ static void HandleSwapPick(void)
 
     if (sub_80144A4(&menuAction))
         return;
+    if (menuAction == SWAP_MORE) {
+        sSwap->page = (sSwap->page + 1) % ((sSwap->recipeCount + SWAP_PAGE - 1) / SWAP_PAGE);
+        sSwap->recipe = sSwap->page * SWAP_PAGE;
+        SetSwapState(SWAP_PICK);
+        return;
+    }
     if (menuAction < SWAP_FIRST_RECIPE) {
         SetSwapState(SWAP_AGAIN);
         return;

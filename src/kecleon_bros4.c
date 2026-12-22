@@ -432,7 +432,7 @@ bool8 sub_801ADA0(s32 param_1)
 
     pending = GetStorageDepositQuantity(&item);
     selectedSameId = sub_801AE24(item.id);
-    if (gTeamInventoryRef->teamStorage[item.id] + selectedSameId + pending > GetMaxStorageQuantity())
+    if (gTeamInventoryRef->teamStorage[item.id] + selectedSameId + pending > GetMaxStorageQuantityOf(item.id))
         return FALSE;
 
     /* Capacity: stack items cost 1 only when opening a new id (dedupe selection). */

@@ -1,3 +1,4 @@
+#include "sky_exclusive.h"
 #include "global.h"
 #include "globaldata.h"
 #include "dungeon_logic.h"
@@ -404,6 +405,11 @@ s32 sub_8070828(Entity *pokemon, bool8 displayMessage)
         if ((AbilityIsActive(pokemon, ABILITY_CHLOROPHYLL)) && (GetApparentWeather(pokemon) == WEATHER_SUNNY)) {
             flag = TRUE;
         }
+#ifdef SKY_STORY
+        if (SkyExcl_Has(pokemon, EXCL_SUN_SPEED) && GetApparentWeather(pokemon) == WEATHER_SUNNY) {
+            flag = TRUE;
+        }
+#endif
         if ((AbilityIsActive(pokemon, ABILITY_QUICK_FEET)) && MonsterHasNegativeStatus(pokemon)) {
             flag = TRUE;
         }

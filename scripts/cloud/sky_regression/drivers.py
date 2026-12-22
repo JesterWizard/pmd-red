@@ -1476,8 +1476,7 @@ def ch11gate(run):
 def swapshop(run):
     """The Croagunk Swap Shop (DEBUG_BOOT_EVENT=SKY_CH11_START
     DEBUG_BOOT_SCENARIO=14,1 DEBUG_SKY_TREASURE=1): ch11gate's way to B1F, down to B2F,
-    A at Croagunk's ledge, "Swap", the first item (Joy Seed: Oran, Pecha and Cheri
-    Berry), "Yes". Posts "swap_boxes" (each box's text) and "swap_done"."""
+    A at Croagunk's ledge, "Swap", the first item (the debug boot holds what it takes), "Yes". Posts "swap_boxes" (each box's text) and "swap_done"."""
     d = D(run)
     game = run.game
     yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_GUILD_ENTRANCE_DAY" and game.ground_free(f))

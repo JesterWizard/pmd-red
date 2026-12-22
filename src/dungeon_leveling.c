@@ -1,3 +1,4 @@
+#include "sky_exclusive.h"
 #include "global.h"
 #include "globaldata.h"
 #include "runtime.h"
@@ -51,6 +52,10 @@ static void sub_8072778(Entity *pokemon, Entity *target, u8 param_2, u8 param_3)
 static void sub_8072B24(Entity *entity, Move *moves);
 static void sub_8072B78(Entity *pokemon, Entity *target, s16 id);
 
+#ifdef SKY_STORY
+#define SKY_EXCL_EXP_PERCENT 12 /* EoS's EXCLUSIVE_ITEM_EXP_BOOST */
+#endif
+
 void AddExpPoints(Entity *pokemon, Entity *target, s32 exp)
 {
   s32 newExp;
@@ -61,6 +66,11 @@ void AddExpPoints(Entity *pokemon, Entity *target, s32 exp)
     exp *= gRuntimeConfig.exp_multiplier;
   if (IqSkillIsEnabled(target, IQ_EXP_ELITE))
     exp = (exp * 6) / 5;
+
+#ifdef SKY_STORY
+  if (SkyExcl_Has(target, EXCL_EXP))
+    exp = (exp * (100 + SKY_EXCL_EXP_PERCENT)) / 100;
+#endif
 
   info = GetEntInfo(target);
   if (info->level != 100) {

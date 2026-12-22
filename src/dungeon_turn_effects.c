@@ -1,3 +1,4 @@
+#include "sky_exclusive.h"
 #include "global.h"
 #include "globaldata.h"
 #include "runtime.h"
@@ -174,7 +175,11 @@ void DoEndOfTurnEffects_Async(Entity *entity)
 
     if (!EntityIsValid(entity) || IsFloorOver())
         return;
+#ifdef SKY_STORY
+    if (gDungeon->weather.weatherDamageCounter == 0 && !SkyExcl_Has(entity, EXCL_WEATHER)) {
+#else
     if (gDungeon->weather.weatherDamageCounter == 0) {
+#endif
         if (GetApparentWeather(entity) == WEATHER_HAIL) {
             if (AbilityIsActive(entity, ABILITY_ICE_BODY)) {
                 /* Ice Body: hail heals instead of damaging */
@@ -445,6 +450,10 @@ void TickStatusAndHealthRegen(Entity *entity)
         if (regenSpeed != 0) {
             if (HasHeldItem(entity, ITEM_HEAL_RIBBON))
                 regenSpeed += gHealRibbonRegenValue;
+#ifdef SKY_STORY
+            if (SkyExcl_Has(entity, EXCL_REGEN))
+                regenSpeed += gHealRibbonRegenValue;
+#endif
             if (IqSkillIsEnabled(entity, IQ_QUICK_HEALER))
                 regenSpeed += gQuickHealerRegenValue;
             if (entityInfo->reflectClassStatus.status == STATUS_WISH)

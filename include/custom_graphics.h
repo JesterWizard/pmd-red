@@ -75,6 +75,9 @@ const unkChar *GetRemappedIconChar(s32 chr, const unkChar *src);
 
 /* Dungeon: item-pink @ font 11. Town coin golds load on draw. */
 void ApplyCustomPokeCoinPalette(void);
+#ifdef SKY_STORY
+void SetSkyExclusiveNameColor(bool32 on);
+#endif
 
 /* Ensure coin colors before a town {POKE} glyph blit (bank 14, or 13 with portrait). */
 void ApplyPokeCoinPaletteForDraw(void);

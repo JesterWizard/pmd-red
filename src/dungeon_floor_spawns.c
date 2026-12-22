@@ -87,7 +87,7 @@ void sub_803D4AC(void)
 
 void SetFloorItemMonsterSpawns(void)
 {
-    s16 spArray[NUM_ITEM_CATEGORIES + NUMBER_OF_ITEM_IDS];
+    s16 spArray[NUM_ITEM_CATEGORIES + NUMBER_OF_SPAWN_ITEM_IDS];
     s32 i, j, k;
     OpenedFile *file;
     struct DungeonMapParam1 *strPtr;
@@ -145,10 +145,10 @@ void SetFloorItemMonsterSpawns(void)
         u16 *src = ((struct DungeonMapParam2 *)(file->data))->itemSpawns[strPtr->unk6[i]];
         s32 arrId = 0;
 
-        for (j = 0; j < NUM_ITEM_CATEGORIES + NUMBER_OF_ITEM_IDS; ) {
+        for (j = 0; j < NUM_ITEM_CATEGORIES + NUMBER_OF_SPAWN_ITEM_IDS; ) {
             if (src[arrId] >= ITEM_SETS_SKIP_NUMBER) {
                 /* Clamp: a set encoded for a different item count must not overrun spArray. */
-                for (k = src[arrId] - ITEM_SETS_SKIP_NUMBER; k != 0 && j < NUM_ITEM_CATEGORIES + NUMBER_OF_ITEM_IDS; k--) {
+                for (k = src[arrId] - ITEM_SETS_SKIP_NUMBER; k != 0 && j < NUM_ITEM_CATEGORIES + NUMBER_OF_SPAWN_ITEM_IDS; k--) {
                     spArray[j++] = 0;
                 }
             }
@@ -164,7 +164,7 @@ void SetFloorItemMonsterSpawns(void)
             arrId++;
         }
 
-        for (j = 0; j < NUMBER_OF_ITEM_IDS; j++) {
+        for (j = 0; j < NUMBER_OF_SPAWN_ITEM_IDS; j++) {
             gDungeon->itemSpawns[i].itemValues[j] = spArray[arrId];
             arrId++;
         }
@@ -203,7 +203,7 @@ ItemId GetRandomFloorItem(s32 spawnType)
         return ITEM_POKE;
 
     rand = DungeonRandInt(ITEM_SETS_RANDOM_CAP + 1);
-    for (i = 0; i < NUMBER_OF_ITEM_IDS; i++) {
+    for (i = 0; i < NUMBER_OF_SPAWN_ITEM_IDS; i++) {
         if (gDungeon->itemSpawns[spawnType].itemValues[i] != 0 && GetItemCategory(i) == category && gDungeon->itemSpawns[spawnType].itemValues[i] >= rand) {
             return i;
         }
