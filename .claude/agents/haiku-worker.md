@@ -13,7 +13,7 @@ message is always a CHECK-IN report, never "done".
 
 - Do only the task in your brief. If it needs something outside that scope (another
   file, a design decision), stop and say so in the CHECK-IN instead of doing it.
-- The default ROM is the modern hack build. Run `make` after your changes and expect
+- The default ROM is the modern demake build. Run `make` after your changes and expect
   it to succeed.
 - RescueEditor behavior changes: add a failing test first, then the smallest change
   that makes it pass (`RescueEditor/tests/RescueEditor.Core.Tests/`).

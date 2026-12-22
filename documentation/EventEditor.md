@@ -225,7 +225,7 @@ Red's portraits have only the first 13. In the sky build, `DIZZY`, `SIGH` and `S
 show EoS's face where the species has one (exported by
 `tools/make_sky_gen4_portraits.py`) and Normal where it has none (Psyduck,
 Machop, Cubone, most townsfolk). How the portrait code holds them:
-[SkyChapter2.md](Features/SkyChapter2.md#portraits).
+[SkyChapter2.md](Features/SkyCh2Sprites.md#portraits).
 
 ## Import from EoS
 
@@ -419,7 +419,7 @@ made with in `baked.json`). Without the ROM:
 
 With the ROM, `python3 tools/make_sky_opening.py EOS.nds` records the scenes
 again, taking `first`, `last`, `view` and `ease` from `opening.cfg`, so every
-setting comes out exact (see [SkyDemake.md](Features/SkyDemake.md#the-rest-of-the-opening)).
+setting comes out exact (see [SkyDemake.md](Features/SkyOpening.md#the-rest-of-the-opening)).
 The ROM is only read; never commit it.
 
 Nothing else here needs the ROM: the story CGs and pans are built from the

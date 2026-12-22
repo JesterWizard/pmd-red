@@ -65,8 +65,10 @@ payloads/
 | `edits` | Project edits (`script.source`, `dialogue.text`, entity moves, C Patch field history, …) so the editor graph matches after import. |
 | `warnings` | Optional notes from collect (for example a working ROM length mismatch), or the mods it was built on ("Made on top of mods: …"). |
 
-Payload files are raw little-endian ROM bytes for `overlays[i].size` starting at
-`overlays[i].offset`. Paths must stay under the package root (`..` is rejected).
+Overlay segment files (stored under the package's `payloads/` directory)
+contain the raw little-endian replacement bytes for `overlays[i].size`
+starting at `overlays[i].offset`. Paths must stay under the package root
+(`..` is rejected).
 
 ## Collect / apply
 

@@ -94,8 +94,9 @@ The total size is 0xA50F0 bytes.
 - `eos_boot_patch.py IN.nds OUT.nds --chapter N` (or `--scenario MAIN SUB
   --event EVENT_X [--ground LEVEL]`; `--list EVENT_M05` lists coroutines):
   the general form of `eos_ch4_patch.py` below, so a local reference copy's
-  New Game starts at any chapter or event. Keep the output outside the repo
-  and do not distribute it.
+  New Game starts at any chapter or event (an ephemeral local test-harness
+  entrypoint override for automated regression comparisons). Keep the output
+  outside the repo and do not distribute it.
 
 - `eos_ch4_patch.py IN.nds OUT.nds` adjusts four u16 parameters in
   `SCRIPT/COMMON/unionall.ssb` (EVENT_DIVIDE_FIRST, case [2,0]). In the

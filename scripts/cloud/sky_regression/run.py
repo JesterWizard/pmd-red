@@ -25,7 +25,7 @@ import drivers  # noqa: E402
 import boot  # noqa: E402
 import checks  # noqa: E402,F401  (registers the checks)
 from harness import (ERROR, FAIL, PASS, REGISTRY, SKIP, XFAIL, XPASS, Result, Run,  # noqa: E402
-                     run_task)
+                     run_task, tree_stamp)
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 OUT = os.path.join(ROOT, "build", "sky_tests")
@@ -405,6 +405,14 @@ def changed_checks(sel):
 def build_rom(name, logs, jobs):
     log = os.path.join(logs, f"make_{name}.log")
     args = list(ROMS[name]["vars"])
+    roms_dir = os.path.join(OUT, "roms")
+    stamp_path = os.path.join(roms_dir, f"{name}.stamp")
+    stamp = tree_stamp(ROOT, " ".join(args))
+    if os.path.exists(os.path.join(roms_dir, f"{name}.gba")) \
+            and os.path.exists(stamp_path) \
+            and open(stamp_path).read().strip() == stamp:
+        print(f"  {name:<12} {' '.join(args) or '(plain build)'}  cached (tree unchanged)")
+        return True
     if name not in ("sky", "debugboot") and "DEBUG_BOOT_RUNTIME=1" not in args:
         # A code-changing run (treasure / items): its own build, still with
         # the runtime debug boot for the event.
@@ -420,6 +428,8 @@ def build_rom(name, logs, jobs):
     d = os.path.join(OUT, "roms")
     shutil.copy(os.path.join(ROOT, "pmd_red.gba"), os.path.join(d, f"{name}.gba"))
     shutil.copy(os.path.join(ROOT, "pmd_red.elf"), os.path.join(d, f"{name}.elf"))
+    with open(stamp_path, "w") as fh:
+        fh.write(stamp + "\n")
     print(f"  {name:<12} {' '.join(args) or '(plain build)'}  {time.time() - t0:.0f}s")
     return True
 

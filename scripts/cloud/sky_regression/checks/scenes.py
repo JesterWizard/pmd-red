@@ -163,7 +163,7 @@ def emote_tiles_restored(t):
 
 
 # The storm cliff (EoS m01a0102, v01p02a on the top screen), as recorded from
-# EoS frame by frame (SkyDemake.md, "The storm cliff"). Frame 0 is the first
+# EoS frame by frame (SkyWhatPlays.md, "The storm cliff"). Frame 0 is the first
 # frame the cliff shows. Each frame has a state: the DS master-brightness
 # darkening in sixteenths, dark or lit picture, and the bolt's frame (0: none).
 CLIFF_FADE_IN = [15, 14, 14, 13, 13, 12, 12, 11, 11, 10, 10, 9, 9, 8, 8, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1]
