@@ -31,7 +31,7 @@
 #endif
 
 /* The sky build generates jobs again for EoS's Job Bulletin Board and Outlaw
- * Notice Board (guild B1F); see SkyStory_IsJobDungeon for the dungeons. */
+ * Notice Board (guild B1F); see SkyStory_JobDungeons for the dungeons. */
 static const u8 sPossibleMissionTypes[8] = {
     WONDER_MAIL_MISSION_TYPE_RESCUE_CLIENT,
     WONDER_MAIL_MISSION_TYPE_RESCUE_TARGET,
@@ -576,19 +576,11 @@ static void BeginMailJobGeneration(void)
     }
   }
 
-  sMailJobDungeonCount = sub_80A29B0(sMailJobDungeons);
 #ifdef SKY_STORY
-  /* EoS's dungeons in the demo (Beach Cave, Drenched Bluff, Mt. Bristle play in
-   * Red's Tiny Woods, Thunderwave Cave and Mt. Steel runs) */
-  {
-    s32 k, n = 0;
-    for (k = 0; k < sMailJobDungeonCount; k++) {
-      u8 dungeon = sMailJobDungeons[k];
-      if (SkyStory_IsBeachCave(dungeon) || SkyStory_IsDrenchedBluff(dungeon) || SkyStory_IsMtBristle(dungeon))
-        sMailJobDungeons[n++] = dungeon;
-    }
-    sMailJobDungeonCount = n;
-  }
+  /* EoS's: by the story, not by Red's conquered dungeons */
+  sMailJobDungeonCount = SkyStory_JobDungeons(sMailJobDungeons);
+#else
+  sMailJobDungeonCount = sub_80A29B0(sMailJobDungeons);
 #endif
   if (sMailJobDungeonCount == 0) {
     sMailJobDungeons[0] = DUNGEON_TINY_WOODS;

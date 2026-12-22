@@ -1473,6 +1473,42 @@ def ch11gate(run):
     yield from d.idle(60)
 
 
+def swapshop(run):
+    """The Croagunk Swap Shop (DEBUG_BOOT_EVENT=SKY_CH11_START
+    DEBUG_BOOT_SCENARIO=14,1 DEBUG_SKY_TREASURE=1): ch11gate's way to B1F, down to B2F,
+    A at Croagunk's ledge, "Swap", the first item (Joy Seed: Oran, Pecha and Cheri
+    Berry), "Yes". Posts "swap_boxes" (each box's text) and "swap_done"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_GUILD_ENTRANCE_DAY" and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from ch3_walk(d, "UP", 400, lambda f: not game.ground_free(f))
+    yield from _story_to(d, "MAP_SKY_GUILD_B1F_CH3")
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, 46, None)                   # up the ladder's foot: down to B2F
+    yield from ch3_walk(d, "UP", 300, lambda f: game.map_name(f) == "MAP_SKY_GUILD_B2F_CH3")
+    yield from ch3_settle(d)
+    d.post("swap_b2f", game.hero_tile(d.f))
+    yield from ch3_goto(d, None, 33)
+    yield from ch3_goto(d, 28.5, None)
+    yield from ch3_goto(d, None, 31)
+    yield from d.hold("UP", 8)
+    d.post("swap_at", (game.hero_tile(d.f), game.map_name(d.f), run.data.get("swap_b2f")))
+    yield from d.press("A", 4, 40)
+    seen = []
+    for _ in range(60):                        # every menu's first choice
+        yield from d.idle(30)
+        if d.f.text and (not seen or d.f.text != seen[-1]):
+            seen.append(d.f.text)
+            d.post(f"swap_box{len(seen)}")
+        if any("Anything else" in x.replace("\n", " ") for x in seen):
+            break
+        yield from d.press("A", 4, 20 if len(seen) < 1 else 100)
+    d.post("swap_boxes", seen)
+    d.post("swap_done")
+    yield from d.idle(60)
+
+
 def ch11desert(run):
     """(14, 2) at the crossroads (DEBUG_BOOT_EVENT=SKY_CH11_START
     DEBUG_BOOT_SCENARIO=14,2): east, "Northern Desert" (the list's cursor starts on it):

@@ -82,3 +82,19 @@ def job_treasure(t):
     bag = bag_ids(f, t.syms)
     expect(271 in bag, f"no Sinister Box (271) in the bag: {bag}")
     return f"box and Egg paid (Egg days {days}); bag {bag}"
+
+
+@check("swap", "The Croagunk Swap Shop (EoS's menu: Swap, View List, Info, Exit): a Joy Seed for an Oran, a "
+               "Pecha and a Cheri Berry and 200 Poké")
+def croagunk_swap(t):
+    f = yield from t.wait_event("swap_done")
+    boxes = [plain(x) for x in t.run.data.get("swap_boxes") or []]
+    text = " | ".join(boxes)
+    expect("Swap Shop" in text, f"no greeting: {boxes} at {t.run.data.get('swap_at')}")
+    expect("Anything else" in text, f"no swap: {boxes}")
+    ids = bag_ids(f, t.syms)
+    expect(74 in ids and not {55, 66, 67} & set(ids), f"bag {ids}")
+    money = f.u32(f.u32(t.syms["gTeamInventoryRef"]) + MONEY_OFF)
+    expect(money == 800, f"money {money}")
+    t.snap(f, "swap_done")
+    return f"Joy Seed in the bag, 800 Poké left ({len(boxes)} boxes)"

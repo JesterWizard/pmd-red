@@ -538,6 +538,37 @@ bool8 SkyStory_IsBeachCaveStoryRun(void)
     return main == 2;
 }
 
+/* The dungeons the guild's boards take jobs for, as far as the story has come
+ * (EoS dungeon_mode(n) = DMODE_REQUEST / DMODE_OPEN_AND_REQUEST), of those the
+ * crossroads can send the team back to: each from the scenario after which its
+ * list shows it as a plain run (g5_cross_exploration). */
+static const struct {
+    u8 dungeon, main, sub;   /* jobs once SCENARIO_MAIN is past (main, sub) */
+} sJobDungeons[] = {
+    { DUNGEON_TINY_WOODS, 0, 0 },          /* Beach Cave */
+    { DUNGEON_THUNDERWAVE_CAVE, 0, 0 },    /* Drenched Bluff */
+    { DUNGEON_MT_STEEL, 4, 6 },            /* Mt. Bristle */
+    { DUNGEON_SINISTER_WOODS, 6, 6 },      /* Waterfall Cave */
+    { DUNGEON_SILENT_CHASM, 8, 2 },        /* Apple Woods */
+    { DUNGEON_MT_FREEZE, 13, 9 },          /* Amp Plains */
+    { DUNGEON_MAGMA_CAVERN, 14, 5 },       /* Northern Desert */
+    { DUNGEON_SKY_TOWER_SUMMIT, 15, 3 },   /* Quicksand Cave */
+    { DUNGEON_STORMY_SEA, 16, 1 },         /* Crystal Cave */
+};
+
+s32 SkyStory_JobDungeons(u8 *out)
+{
+    u32 main, sub;
+    s32 i, n = 0;
+
+    GetScriptVarScenario(SCENARIO_MAIN, &main, &sub);
+    for (i = 0; i < (s32)ARRAY_COUNT(sJobDungeons); i++) {
+        if (main > sJobDungeons[i].main || (main == sJobDungeons[i].main && sub > sJobDungeons[i].sub))
+            out[n++] = sJobDungeons[i].dungeon;
+    }
+    return n;
+}
+
 static void LoadSpawns(const struct SkySpawn *spawns, s32 count)
 {
     s32 i;

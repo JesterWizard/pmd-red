@@ -92,6 +92,7 @@ static const struct ScriptCommand s_script_SKY_CH12_GETOUT[] = {
   LABEL(9),
     JUMP_SCRIPT(SKY_DAY_END_EVENT),
   LABEL(1),   /* Crystal Cave */
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 16, 1, /* to label */ 9),   /* a job run after the story's */
     SET_PLACE_MODE(1),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
     JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 2),

@@ -631,9 +631,9 @@ closed under `SKY_STORY` (the vanilla code is unchanged):
   goes back to the ground map instead of the Friend Areas map; no Friend
   Area intro on entering a map.
 - **Jobs**: `GeneratePelipperJobs` (run at every dungeon entry and day
-  change) fills EoS's guild boards again (Beach Cave, Drenched Bluff and Mt.
-  Bristle; `BeginMailJobGeneration` keeps only those dungeons and species whose
-  sprites the sky build links). The mailbox and Red's Wonder Mail passwords
+  change) fills EoS's guild boards again (the dungeons the story has opened,
+  `SkyStory_JobDungeons`, see SkyChapter3.md; species whose sprites the sky
+  build links). The mailbox and Red's Wonder Mail passwords
   stay compiled out.
 - **Mission objectives** (dungeon Others): the out-on-rescue case is compiled
   out (no rescue mail); a job run lists the accepted jobs as in Red ("Just go!"

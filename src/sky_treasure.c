@@ -223,6 +223,16 @@ void SkyTreasure_DebugSetup(void)
 
     ItemIdToItem(&box, ITEM_GORGEOUS_BOX, FALSE);
     AddItemToInventory(&box);
+    /* a set for the Croagunk Swap Shop (the "swap" ROM) */
+    {
+        static const u8 sSwapSet[] = { ITEM_ORAN_BERRY, ITEM_PECHA_BERRY, ITEM_CHERI_BERRY };
+        s32 i;
+
+        for (i = 0; i < (s32)ARRAY_COUNT(sSwapSet); i++) {
+            ItemIdToItem(&box, sSwapSet[i], FALSE);
+            AddItemToInventory(&box);
+        }
+    }
     gTeamInventoryRef->teamMoney = 1000;
     SkyTreasure_ReceiveEgg(0);
     SetScriptVarValue(NULL, SKY_EGG_DAYS, 0);

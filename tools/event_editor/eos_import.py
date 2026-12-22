@@ -214,6 +214,8 @@ OBJECTS = {
     "s14p01a2": "SKY_OBJ_S14P01A2",
     "s14p01a3": "SKY_OBJ_S14P01A3",
     "s14p01a4": "SKY_OBJ_S14P01A4",
+    "g01p10a1": "SKY_OBJ_BIDOOF_DIARY",
+    "g01p09a1": "SKY_OBJ_SUNFLORA_DIARY",
 }
 
 # script actor -> the SSA actor standing in for it (m03d0312 places NPC_TEST001 for Kecleon)

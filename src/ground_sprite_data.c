@@ -67,6 +67,8 @@ const char *const gUnknown_81178F4[] = {
     "guildletterc", /* 60: 0x13C */
     "projp1c", /* 61: 0x13D */
     "cafestairsc", /* 62: 0x13E */
+    "bidoofdiaryc", /* 63: 0x13F */
+    "sunfloradiaryc", /* 64: 0x140 */
 #endif
     NULL
 };
@@ -261,6 +263,10 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     /* the crossroads' Assembly Post sign in front of the watering hole
      * (EoS P01P01A layer 7, GROUND/p01p01a1.wan; the "cafestairs" ornament) */
     { 2, 0x13E, "cafestairsp" },
+    /* Bidoof's diary, in his room (EoS GROUND/g01p10a1.wan) */
+    { 1, 0x13F, "bidoofdiaryp" },
+    /* Sunflora's diary, in her room (EoS GROUND/g01p09a1.wan) */
+    { 1, 0x140, "sunfloradiaryp" },
 #endif
     { -1, 0x000, NULL }
 };

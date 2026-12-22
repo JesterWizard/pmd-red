@@ -73,4 +73,6 @@
 #include "data/ornament/projp2.h"
 #include "data/ornament/projp3.h"
 #include "data/ornament/projp4.h"
+#include "data/ornament/bidoofdiary.h"
+#include "data/ornament/sunfloradiary.h"
 #endif

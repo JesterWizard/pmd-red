@@ -37,6 +37,10 @@
 #define SKY_MARK_STORY_CHR 0x8755
 #define SKY_MARK_JOB_CHR 0x8756     /* + Red's dungeon id (DUNGEON_TINY_WOODS 0 ... DUNGEON_MT_STEEL 2) */
 #define SKY_MARK_JOB_COUNT 3
+/* The dungeons the story opens later: Waterfall Cave, Apple Woods, Amp Plains,
+ * Northern Desert, Quicksand Cave, Crystal Cave (src/custom_graphics.c) */
+#define SKY_MARK_LATE_JOB_CHR 0x8760
+#define SKY_MARK_LATE_JOB_COUNT 6
 /* EoS's buttons under a list (charmap SKY_ICON_*): list, close, page left, page right */
 #define SKY_ICON_LIST_CHR 0x8759
 #define SKY_ICON_CLOSE_CHR 0x875A

@@ -33,6 +33,7 @@
 #include "sky_assembly.h"
 #ifdef SKY_STORY
 #include "sky_treasure.h"
+#include "sky_swap.h"
 #endif
 #include "sky_story.h"
 #endif
@@ -1396,6 +1397,14 @@ static const unkStruct_3001B64_unk418 gSkyDayCareHandlers =
     .unk8 = DestroySkyDayCare,
     .unkC = SkyDayCareCallback,
 };
+
+static const unkStruct_3001B64_unk418 gSkySwapHandlers =
+{
+    .unk0 = 1,
+    .unk4 = NULL,
+    .unk8 = DestroySkySwap,
+    .unkC = SkySwapCallback,
+};
 #endif
 
 static const unkStruct_3001B64_unk418 gCustomDebugMenuHandlers =
@@ -2165,6 +2174,14 @@ static bool8 sub_809B648(void)
             ResetTextbox();
             if (CreateSkyAppraisal()) {
                 sTextbox->unk418 = &gSkyAppraisalHandlers;
+                return 1;
+            }
+            sTextbox->unk430 = -1;
+            return 0;
+        case SPECIAL_TEXT_SKY_SWAP:
+            ResetTextbox();
+            if (CreateSkySwap()) {
+                sTextbox->unk418 = &gSkySwapHandlers;
                 return 1;
             }
             sTextbox->unk430 = -1;

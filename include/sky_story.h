@@ -86,6 +86,8 @@
  * (documentation/Features/SkyChapter3.md). Its asset was generated as the
  * "cafestairs" ornament before it was known what the object was. */
 #define SKY_OBJ_ASSEMBLY_SIGN    121
+#define SKY_OBJ_BIDOOF_DIARY     122 /* EoS GROUND/g01p10a1.wan: Bidoof's diary, in his room */
+#define SKY_OBJ_SUNFLORA_DIARY   123 /* EoS GROUND/g01p09a1.wan: Sunflora's diary, in her room */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -217,6 +219,8 @@
 bool8 SkyStory_IsBeachCave(u8 dungeonId);
 /* TRUE on the story run, when Beach Cave Pit hosts the Zubat & Koffing fight. */
 bool8 SkyStory_IsBeachCaveStoryRun(void);
+/* The dungeons the boards' jobs are in now, into out (at most 9); how many. */
+s32 SkyStory_JobDungeons(u8 *out);
 /* Called after floor data is loaded (SetFloorItemMonsterSpawns). */
 void SkyStory_ApplyFloorOverrides(void);
 s32 SkyStory_GetBeachCaveFloorCount(void);

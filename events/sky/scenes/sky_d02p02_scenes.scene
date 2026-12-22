@@ -228,7 +228,7 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
     CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
     CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=6 text="{JOB_MARK_WATERFALL_CAVE}Waterfall Cave"
     CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
     CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
@@ -238,7 +238,7 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
     CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
     CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=6 text="{JOB_MARK_WATERFALL_CAVE}Waterfall Cave"
     CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
     CHOICE label=11 text="*{ICON_STORY_DUNGEON}Apple Woods"
     CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
@@ -248,9 +248,9 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
     CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
     CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=6 text="{JOB_MARK_WATERFALL_CAVE}Waterfall Cave"
     CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
-    CHOICE label=11 text="{ICON_BLANK_MARK}Apple Woods"
+    CHOICE label=11 text="{JOB_MARK_APPLE_WOODS}Apple Woods"
     CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 12
@@ -266,9 +266,9 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
     CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
     CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=6 text="{JOB_MARK_WATERFALL_CAVE}Waterfall Cave"
     CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
-    CHOICE label=11 text="{ICON_BLANK_MARK}Apple Woods"
+    CHOICE label=11 text="{JOB_MARK_APPLE_WOODS}Apple Woods"
     CHOICE label=14 text="*{ICON_STORY_DUNGEON}Amp Plains"
     CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
@@ -281,10 +281,10 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
     CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
     CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=6 text="{JOB_MARK_WATERFALL_CAVE}Waterfall Cave"
     CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
-    CHOICE label=11 text="{ICON_BLANK_MARK}Apple Woods"
-    CHOICE label=14 text="{ICON_BLANK_MARK}Amp Plains"
+    CHOICE label=11 text="{JOB_MARK_APPLE_WOODS}Apple Woods"
+    CHOICE label=14 text="{JOB_MARK_AMP_PLAINS}Amp Plains"
     CHOICE label=17 text="*{ICON_STORY_DUNGEON}Northern Desert"
     CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
@@ -293,10 +293,10 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
     CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
     CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=6 text="{JOB_MARK_WATERFALL_CAVE}Waterfall Cave"
     CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
-    CHOICE label=11 text="{ICON_BLANK_MARK}Apple Woods"
-    CHOICE label=14 text="{ICON_BLANK_MARK}Amp Plains"
+    CHOICE label=11 text="{JOB_MARK_APPLE_WOODS}Apple Woods"
+    CHOICE label=14 text="{JOB_MARK_AMP_PLAINS}Amp Plains"
     CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 17
@@ -308,11 +308,11 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
     CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
     CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=6 text="{JOB_MARK_WATERFALL_CAVE}Waterfall Cave"
     CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
-    CHOICE label=11 text="{ICON_BLANK_MARK}Apple Woods"
-    CHOICE label=14 text="{ICON_BLANK_MARK}Amp Plains"
-    CHOICE label=17 text="{ICON_BLANK_MARK}Northern Desert"
+    CHOICE label=11 text="{JOB_MARK_APPLE_WOODS}Apple Woods"
+    CHOICE label=14 text="{JOB_MARK_AMP_PLAINS}Amp Plains"
+    CHOICE label=17 text="{JOB_MARK_NORTHERN_DESERT}Northern Desert"
     CHOICE label=19 text="*{ICON_STORY_DUNGEON}Quicksand Cave"
     CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
@@ -325,12 +325,12 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
     CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
     CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=6 text="{JOB_MARK_WATERFALL_CAVE}Waterfall Cave"
     CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
-    CHOICE label=11 text="{ICON_BLANK_MARK}Apple Woods"
-    CHOICE label=14 text="{ICON_BLANK_MARK}Amp Plains"
-    CHOICE label=17 text="{ICON_BLANK_MARK}Northern Desert"
-    CHOICE label=19 text="{ICON_BLANK_MARK}Quicksand Cave"
+    CHOICE label=11 text="{JOB_MARK_APPLE_WOODS}Apple Woods"
+    CHOICE label=14 text="{JOB_MARK_AMP_PLAINS}Amp Plains"
+    CHOICE label=17 text="{JOB_MARK_NORTHERN_DESERT}Northern Desert"
+    CHOICE label=19 text="{JOB_MARK_QUICKSAND_CAVE}Quicksand Cave"
     CHOICE label=21 text="*{ICON_STORY_DUNGEON}Crystal Cave"
     CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
@@ -343,13 +343,13 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
     CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
     CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
-    CHOICE label=6 text="{ICON_BLANK_MARK}Waterfall Cave"
+    CHOICE label=6 text="{JOB_MARK_WATERFALL_CAVE}Waterfall Cave"
     CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
-    CHOICE label=11 text="{ICON_BLANK_MARK}Apple Woods"
-    CHOICE label=14 text="{ICON_BLANK_MARK}Amp Plains"
-    CHOICE label=17 text="{ICON_BLANK_MARK}Northern Desert"
-    CHOICE label=19 text="{ICON_BLANK_MARK}Quicksand Cave"
-    CHOICE label=23 text="{ICON_BLANK_MARK}Crystal Cave"
+    CHOICE label=11 text="{JOB_MARK_APPLE_WOODS}Apple Woods"
+    CHOICE label=14 text="{JOB_MARK_AMP_PLAINS}Amp Plains"
+    CHOICE label=17 text="{JOB_MARK_NORTHERN_DESERT}Northern Desert"
+    CHOICE label=19 text="{JOB_MARK_QUICKSAND_CAVE}Quicksand Cave"
+    CHOICE label=23 text="{JOB_MARK_CRYSTAL_CAVE}Crystal Cave"
     CHOICE label=21 text="*{ICON_STORY_DUNGEON}Crystal Crossing"
     CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
@@ -1181,9 +1181,7 @@ script g1_talk_enter05   # EoS G01P04A enter05 (NPC_GUREGGURU)
     JUMP_SCRIPT END_TALK
   LABEL 6   # scenario (8, 3), (8, 4), (8, 5), (8, 6), (8, 7), (8, 8), (8, 9), (9, 0)
     TEXTBOX_CLEAR
-    # eos: message_Menu(MENU_SWAP_SHOP) / MENU_SWAP_SHOP2: Red has no Exclusive Items to swap: the shop's greeting only
-    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
-    MSG_NPC who=TALK_A text=" Meh-heh-heh. Welcome to the\nCroagunk Swap Shop."   # EoS MENU_SWAP_SHOP's greeting (text_e 945)
+    SPECIAL_TEXT SPECIAL_TEXT_SKY_SWAP 0 0   # EoS message_Menu(MENU_SWAP_SHOP)
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
   LABEL 7   # scenario (9, 1), (12, 0)
@@ -1193,9 +1191,7 @@ script g1_talk_enter05   # EoS G01P04A enter05 (NPC_GUREGGURU)
     MSG_NPC who=TALK_A text=" I can't do this while on the\nexpedition, so if you have anything to swap,\ndo it now. Meh-heh-heh."
     TEXTBOX_CLEAR
     TEXTBOX_CLEAR
-    # eos: message_Menu(MENU_SWAP_SHOP) / MENU_SWAP_SHOP2: Red has no Exclusive Items to swap: the shop's greeting only
-    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
-    MSG_NPC who=TALK_A text=" Meh-heh-heh. Welcome to the\nCroagunk Swap Shop."   # EoS MENU_SWAP_SHOP's greeting (text_e 945)
+    SPECIAL_TEXT SPECIAL_TEXT_SKY_SWAP 0 0   # EoS message_Menu(MENU_SWAP_SHOP)
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
   LABEL 8   # scenario (12, 1), (12, 2), (12, 3), (12, 4), (12, 5), (12, 6), (12, 7), (12, 8), (12, 9), (13, 0), (13, 1), (13, 2), (13, 3), (13, 4), (13, 5), (13, 6), (13, 7), (13, 8), (13, 9), (14, 0)
@@ -1205,9 +1201,7 @@ script g1_talk_enter05   # EoS G01P04A enter05 (NPC_GUREGGURU)
     MSG_NPC who=TALK_A text=" Back to doing swaps! My\nfavorite thing! Meh-heh-heh."
     TEXTBOX_CLEAR
     TEXTBOX_CLEAR
-    # eos: message_Menu(MENU_SWAP_SHOP) / MENU_SWAP_SHOP2: Red has no Exclusive Items to swap: the shop's greeting only
-    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
-    MSG_NPC who=TALK_A text=" Meh-heh-heh. Welcome to the\nCroagunk Swap Shop."   # EoS MENU_SWAP_SHOP's greeting (text_e 945)
+    SPECIAL_TEXT SPECIAL_TEXT_SKY_SWAP 0 0   # EoS message_Menu(MENU_SWAP_SHOP)
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
   LABEL 9   # scenario (14, 1), (14, 2), (14, 3), (14, 4), (14, 5), (14, 6), (14, 7), (14, 8), (14, 9), (15, 0), (15, 1), (15, 2), (15, 3)
@@ -1217,9 +1211,7 @@ script g1_talk_enter05   # EoS G01P04A enter05 (NPC_GUREGGURU)
     MSG_NPC who=TALK_A text=" Like for catching Grovyle.\nMeh-heh-heh."
     TEXTBOX_CLEAR
     TEXTBOX_CLEAR
-    # eos: message_Menu(MENU_SWAP_SHOP) / MENU_SWAP_SHOP2: Red has no Exclusive Items to swap: the shop's greeting only
-    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
-    MSG_NPC who=TALK_A text=" Meh-heh-heh. Welcome to the\nCroagunk Swap Shop."   # EoS MENU_SWAP_SHOP's greeting (text_e 945)
+    SPECIAL_TEXT SPECIAL_TEXT_SKY_SWAP 0 0   # EoS message_Menu(MENU_SWAP_SHOP)
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
   LABEL 10   # scenario (15, 4), (15, 5), (15, 6), (15, 7), (15, 8), (15, 9), (16, 0), (16, 1), (16, 2), (16, 3), (16, 4), (16, 5), (16, 6), (16, 7), (16, 8), (16, 9)
@@ -1229,9 +1221,7 @@ script g1_talk_enter05   # EoS G01P04A enter05 (NPC_GUREGGURU)
     MSG_NPC who=TALK_A text=" Do it for those like me who just\nstay home. Meh-heh-heh."
     TEXTBOX_CLEAR
     TEXTBOX_CLEAR
-    # eos: message_Menu(MENU_SWAP_SHOP) / MENU_SWAP_SHOP2: Red has no Exclusive Items to swap: the shop's greeting only
-    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
-    MSG_NPC who=TALK_A text=" Meh-heh-heh. Welcome to the\nCroagunk Swap Shop."   # EoS MENU_SWAP_SHOP's greeting (text_e 945)
+    SPECIAL_TEXT SPECIAL_TEXT_SKY_SWAP 0 0   # EoS message_Menu(MENU_SWAP_SHOP)
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
 end
@@ -7089,6 +7079,7 @@ end
 objects g15_s1_objs
     # EoS enter.sse layer 5: NULL_7 (3x3 at (32.5, 16.5), enter04) over the diary (g01p09a1,
     # no GBA picture): its bottom row, so the hero can face it from below
+    object kind=SKY_OBJ_SUNFLORA_DIARY w=2 h=1 x=32 y=15.5   # EoS g01p09a1
     object kind=15 w=3 h=1 x=32.5 y=17.5 script2=g15_diary   # EoS G01P09A enter04
 end
 
@@ -7129,8 +7120,8 @@ script g16_exit0 control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # to SKY_GUILD_CREW
 end
 
 objects g16_s1_objs
-    # EoS enter.sse layer 5: NULL_7 (2x2 at (27, 30), enter04) over the diary (g01p10a1, no
-    # GBA picture)
+    # EoS enter.sse layer 5: the diary (g01p10a1) and NULL_7 (2x2 at (27, 30), enter04) over it
+    object kind=SKY_OBJ_BIDOOF_DIARY w=2 h=2 x=27 y=30   # EoS g01p10a1
     object kind=15 w=2 h=2 x=27 y=30 script2=g16_diary   # EoS G01P10A enter04
 end
 

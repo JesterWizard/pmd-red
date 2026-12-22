@@ -1,5 +1,6 @@
 #include "global.h"
 #include "custom_graphics.h"
+#include "constants/dungeon.h"
 #include "runtime.h"
 #include "bg_palette_buffer.h"
 #include "cpu.h"
@@ -888,6 +889,10 @@ static bool8 SkyHasJobIn(s32 dungeon)
     return FALSE;
 }
 
+static const u8 sSkyLateJobDungeons[SKY_MARK_LATE_JOB_COUNT] = {
+    DUNGEON_SINISTER_WOODS, DUNGEON_SILENT_CHASM, DUNGEON_MT_FREEZE, DUNGEON_MAGMA_CAVERN, DUNGEON_SKY_TOWER_SUMMIT, DUNGEON_STORMY_SEA,
+};
+
 /* The mark's glyph, or NULL for any other character. */
 const unkChar *GetSkyIconChar(s32 chr)
 {
@@ -895,6 +900,8 @@ const unkChar *GetSkyIconChar(s32 chr)
         return &sSkyStoryMark;
     if (chr >= SKY_MARK_JOB_CHR && chr < SKY_MARK_JOB_CHR + SKY_MARK_JOB_COUNT)
         return SkyHasJobIn(chr - SKY_MARK_JOB_CHR) ? &sSkyJobMark : &sSkyBlankMark;
+    if (chr >= SKY_MARK_LATE_JOB_CHR && chr < SKY_MARK_LATE_JOB_CHR + SKY_MARK_LATE_JOB_COUNT)
+        return SkyHasJobIn(sSkyLateJobDungeons[chr - SKY_MARK_LATE_JOB_CHR]) ? &sSkyJobMark : &sSkyBlankMark;
     if (chr == SKY_MARK_BLANK_CHR)
         return &sSkyBlankMark;
     if (chr >= SKY_ICON_LIST_CHR && chr <= SKY_ICON_RIGHT_CHR)

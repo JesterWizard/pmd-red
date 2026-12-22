@@ -101,6 +101,7 @@ static const struct ScriptCommand s_script_SKY_CH11_GETOUT[] = {
   LABEL(9),
     JUMP_SCRIPT(SKY_DAY_END_EVENT),
   LABEL(3),   /* Quicksand Cave */
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 15, 3, /* to label */ 9),   /* a job run after the story's */
     SET_PLACE_MODE(1),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
     JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 6),
@@ -139,6 +140,7 @@ static const struct ScriptCommand s_script_SKY_CH11_GETOUT[] = {
     EXECUTE_SUBSTATION(MAP_SKY_WORLD_MAP_3, 33, 0),             /* m14a0804: the world map (the clouds lift), the save */
     JUMP_SCRIPT(SKY_CH12_MORNING_EVENT),                        /* after EoS's compulsory save 12: its chapter 12 */
   LABEL(1),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 14, 5, /* to label */ 9),   /* a job run after the story's */
     SET_PLACE_MODE(1),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
     JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 2),
