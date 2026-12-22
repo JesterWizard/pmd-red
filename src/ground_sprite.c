@@ -760,6 +760,9 @@ void sub_80A6E80(void)
     pos.x = gUnknown_2039DD8.x;
     pos.y = gUnknown_2039DD8.y;
     sub_800E90C(&pos);
+#ifdef SKY_STORY
+    SkyActorEffect_DrawWater(); /* sorted with the actors: before the flatten */
+#endif
     sub_8005180();
     nullsub_12();
 }

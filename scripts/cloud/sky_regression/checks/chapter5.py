@@ -227,12 +227,13 @@ def ch5_bathers(t):
     return (yield from _on_map(t, "MAP_SKY_HOT_SPRING", test, "bathers' patches (and at most one shadow)"))
 
 
-@check("ch5cave", "The Hot Spring's bathers (m05a0603): the water patches and EoS's rings are in front of the "
-                  "actors (lower OAM indices: AddSpriteOnTop) at OBJ priority 2, under the text box")
-def ch5_bathers_in_front(t):
+@check("ch5cave", "The Hot Spring's bathers (m05a0603): water patches and rings are sorted by depth with the "
+                  "actors (some rings behind all of them, a patch behind a nearer actor), at OBJ priority 2")
+def ch5_bathers_depth(t):
     import struct
 
     seen = 0
+    rings_behind = patch_behind = False
     while True:
         f = yield
         if f is None:
@@ -240,7 +241,7 @@ def ch5_bathers_in_front(t):
         if f.n % 10 or t.game.map_id(f) is None or t.game.map_name(f) != "MAP_SKY_HOT_SPRING":
             continue
         d = f.read(0x07000000, 1024)
-        patches, actors = [], []
+        patches, rings, actors = [], [], []
         for i in range(128):
             a0, _a1, a2 = struct.unpack_from("<HHH", d, i * 8)
             if (a0 & 0xFF) == 160 or (a0 >> 8) & 3 == 2:
@@ -248,16 +249,20 @@ def ch5_bathers_in_front(t):
             tile, prio, pal = a2 & 0x3FF, (a2 >> 10) & 3, a2 >> 12
             if tile == 0x3E8 and pal == 14:
                 patches.append((i, prio))
+            elif 0x300 <= tile < 0x380 and pal == 15:
+                rings.append((i, prio))
             elif tile < 22 * 16:   # the ground sprites' VRAM slots (sub_80A62F0): the actors
                 actors.append(i)
-        if len(patches) < 5 or not actors:
+        if len(patches) < 5 or not rings or not actors:
             continue
         seen += 1
-        expect(max(i for i, _ in patches) < min(actors),
-               f"frame {f.n}: a patch (OAM {max(i for i, _ in patches)}) behind an actor (OAM {min(actors)})")
-        expect(all(p == 2 for _, p in patches), f"frame {f.n}: patch priorities {sorted({p for _, p in patches})}")
-        return f"{len(patches)} patch OBJs before {len(actors)} actor OBJs at frame {f.n}, priority 2"
-    fail(f"no frame on MAP_SKY_HOT_SPRING with the patches and the actors ({seen} sampled)")
+        expect(all(p == 2 for _, p in patches + rings), f"frame {f.n}: a patch or ring not at priority 2")
+        rings_behind |= max(i for i, _ in rings) > max(actors)
+        patch_behind |= max(i for i, _ in patches) > min(actors)
+        if rings_behind and patch_behind:
+            return f"rings behind the actors and patches sorted among them by frame {f.n}"
+    fail(f"not sorted by depth: rings behind {rings_behind}, patch behind a nearer actor {patch_behind} "
+         f"({seen} frames sampled)")
 
 
 # Debugging (not a regression check): SKY_CH5_SNAPS=1 ... -k snaps writes a
