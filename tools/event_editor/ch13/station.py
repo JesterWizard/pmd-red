@@ -25,6 +25,41 @@ NO_COUNTERPART = {
 }
 
 
+# (Dusknoir's grab, SetAnimation 27, 28 and 50, needs his sprite's EoS ground
+# groups 18, 19 and 25: tools/convert_eos_wan_to_ax.py convert EOS.nds 519
+# dusknoir --palette 6 --max-tiles 0 --ground-groups 18,19,25.)
+# Fixes to the draft, per actor script: {script: [(old, new)]}
+SCRIPT_FIXES = {
+    # The capture's walk out (m16a0701): four actors head for one mark and each
+    # waits there for its next cue, so they stacked. All walk the front one's
+    # distance, keeping their 24px spacing, and make up the rest on the next leg.
+    "g11_s1_grovyle": [("speed=76 dx=-256 dy=4", "speed=76 dx=-232 dy=4"),
+                       ("speed=153 dx=0 dy=-40", "speed=153 dx=-24 dy=0\n    WALK_RELATIVE speed=153 dx=0 dy=-40")],
+    "g11_s1_sableye2": [("speed=76 dx=-280 dy=4", "speed=76 dx=-232 dy=4"),
+                        ("speed=179 dx=0 dy=-40", "speed=179 dx=-48 dy=0\n    WALK_RELATIVE speed=179 dx=0 dy=-40")],
+    "g11_s1_dusknoir": [("speed=76 dx=-304 dy=4", "speed=76 dx=-232 dy=4"),
+                        ("speed=128 dx=-8 dy=-24", "speed=128 dx=-80 dy=-24")],
+    # m16a0702: the three start outside the view; they drift into it.
+    "g12_s1_player": [("SELECT_ANIMATION 11\n", "SELECT_ANIMATION 11\n    MOVE_RELATIVE speed=256 dx=132 dy=126\n")],
+    "g12_s1_partner": [("SELECT_ANIMATION 11\n", "SELECT_ANIMATION 11\n    MOVE_RELATIVE speed=196 dx=-120 dy=64\n")],
+    "g12_s1_dusknoir": [("drawn over the map's front layer\n", "drawn over the map's front layer\n    MOVE_RELATIVE speed=140 dx=-46 dy=86\n")],
+}
+
+
+def fix_scripts(s):
+    for name, fixes in SCRIPT_FIXES.items():
+        head, sep, rest = s.partition(f"\nscript {name} ")
+        if not sep:
+            raise SystemExit(f"no script {name}")
+        body, end, tail = rest.partition("\nend\n")
+        for old, new in fixes:
+            if old not in body:
+                raise SystemExit(f"{name}: no {old!r}")
+            body = body.replace(old, new, 1)
+        s = head + sep + body + end + tail
+    return s
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -39,6 +74,7 @@ def main():
     s = s.replace("group 0 is a placeholder.",
                   "group 0 is a placeholder (the event scripts, src/data/ground/sky/sky_ch13_events.h,\n"
                   "# select every map). Made by tools/event_editor/ch13/station.py.")
+    s = fix_scripts(s)
     lines = s.split("\n")
     for i, ln in enumerate(lines):
         mm = re.fullmatch(r"    DEBUGINFO(?: line=\d+)?(\s*#.*)?", ln)

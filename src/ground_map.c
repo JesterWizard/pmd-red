@@ -467,6 +467,7 @@ static void GroundMap_SkyMapSelected(s32 mapId)
     }
     switch (mapId) {
         case MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH3:
+        case MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13:
             /* the lightning plays only when a script starts it (SKY_BACK_EFFECT 3) */
             sub_80A3B80(gGroundMapDungeon_3001B70, 0, 0);
             break;

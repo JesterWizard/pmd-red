@@ -6868,9 +6868,9 @@ script g11_s1_dusknoir   # EoS actor NPC_S_YONOWAARU, layer 1
     UPDATE_NAME kind=ACTOR_SELF who=DUSKNOIR id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 108
-    WALK_RELATIVE speed=76 dx=-304 dy=4   # EoS MovePositionMark to Position<'m21', 45, 25.5>
+    WALK_RELATIVE speed=76 dx=-232 dy=4   # EoS MovePositionMark to Position<'m21', 45, 25.5>
     AWAIT_CUE 108
-    WALK_RELATIVE speed=128 dx=-8 dy=-24   # EoS MovePositionMark to Position<'m47', 44, 22.5>
+    WALK_RELATIVE speed=128 dx=-80 dy=-24   # EoS MovePositionMark to Position<'m47', 44, 22.5>
     ROTATE_TO speed=4 turn=SPINLEFT1 direction=SOUTH
     AWAIT_CUE_COND 109 0   # done: the station waits for this
     AWAIT_CUE 108
@@ -6928,8 +6928,9 @@ script g11_s1_grovyle   # EoS actor NPC_S_JUPUTORU, layer 1
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 104
     SELECT_ANIMATION 34   # EoS SetAnimation(46)
-    WALK_RELATIVE speed=76 dx=-256 dy=4   # EoS MovePositionMark to Position<'m19', 45, 25.5>
+    WALK_RELATIVE speed=76 dx=-232 dy=4   # EoS MovePositionMark to Position<'m19', 45, 25.5>
     AWAIT_CUE 104
+    WALK_RELATIVE speed=153 dx=-24 dy=0
     WALK_RELATIVE speed=153 dx=0 dy=-40   # EoS MovePositionMark to Position<'m42', 45, 20.5>
     WALK_RELATIVE speed=153 dx=-44 dy=0   # EoS MovePositionMark to Position<'m44', 39.5, 20.5>
     ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
@@ -6961,7 +6962,7 @@ script g11_s1_grovyle   # EoS actor NPC_S_JUPUTORU, layer 1
 end
 
 script g11_s1_sableye1   # EoS actor NPC_S_YAMIRAMI1, layer 1
-    DEBUGINFO line=6964
+    DEBUGINFO line=6965
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 102
@@ -6985,12 +6986,13 @@ script g11_s1_sableye1   # EoS actor NPC_S_YAMIRAMI1, layer 1
 end
 
 script g11_s1_sableye2   # EoS actor NPC_S_YAMIRAMI2, layer 1
-    DEBUGINFO line=6988
+    DEBUGINFO line=6989
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 106
-    WALK_RELATIVE speed=76 dx=-280 dy=4   # EoS MovePositionMark to Position<'m20', 45, 25.5>
+    WALK_RELATIVE speed=76 dx=-232 dy=4   # EoS MovePositionMark to Position<'m20', 45, 25.5>
     AWAIT_CUE 106
+    WALK_RELATIVE speed=179 dx=-48 dy=0
     WALK_RELATIVE speed=179 dx=0 dy=-40   # EoS MovePositionMark to Position<'m45', 45, 20.5>
     WALK_RELATIVE speed=179 dx=-20 dy=0   # EoS MovePositionMark to Position<'m46', 42.5, 20.5>
     ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
@@ -7017,7 +7019,7 @@ script g11_s1_sableye2   # EoS actor NPC_S_YAMIRAMI2, layer 1
 end
 
 script g11_s2_obj0_t01p01a5   # EoS object T01P01A5_178, layer 2
-    DEBUGINFO line=7020
+    DEBUGINFO line=7022
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 110
     SELECT_ANIMATION 4   # EoS SetAnimation(18): opens once and stays open (0x1001)
@@ -7071,7 +7073,7 @@ end
 # ------------------------------------------------------------------------
 
 script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=7074
+    DEBUGINFO line=7076
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
@@ -7120,33 +7122,36 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g12_s1_player   # EoS actor PLAYER, layer 1
-    DEBUGINFO line=7123
+    DEBUGINFO line=7125
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(8): drawn over the map's front layer
     SELECT_ANIMATION 11
+    MOVE_RELATIVE speed=256 dx=132 dy=126
     AWAIT_CUE_COND 65 0   # done: the station waits for this
     HALT
 end
 
 script g12_s1_partner   # EoS actor ATTENDANT1, layer 1
-    DEBUGINFO line=7134
+    DEBUGINFO line=7137
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(8): drawn over the map's front layer
     SELECT_ANIMATION 11
+    MOVE_RELATIVE speed=196 dx=-120 dy=64
     HALT
 end
 
 script g12_s1_dusknoir   # EoS actor NPC_YONOWAARU, layer 1
-    DEBUGINFO line=7145
+    DEBUGINFO line=7149
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(8): drawn over the map's front layer
+    MOVE_RELATIVE speed=140 dx=-46 dy=86
     HALT
 end
 

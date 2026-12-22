@@ -91,7 +91,13 @@ struct GroundLive
     struct UnkGroundSpriteStruct unk170;
 };
 
+#ifdef SKY_STORY
+/* EoS's biggest crowds (chapter 13's town square: the team and 22 others)
+ * need more than Red's 24. Team slots 1 and 2 are not scripted NPC slots. */
+#define UNK_3001B84_ARR_COUNT 0x1C
+#else
 #define UNK_3001B84_ARR_COUNT 0x18
+#endif
 
 struct GroundLives
 {
@@ -865,22 +871,6 @@ static s32 GroundLives_Add(s32 id_, const GroundLivesData *ptr, s32 group_, s32 
                 }
             }
         }
-
-#ifdef SKY_STORY
-        /* EoS's biggest crowds (chapter 13's town square: 22 besides the
-         * hero) also take the team's slots 2 and 1 when they're free. */
-        if (id < 0) {
-            s32 i;
-
-            for (i = 2; i >= 1; i--) {
-                if (gGroundLives->array[i].unk2 == -1) {
-                    id = i;
-                    livesPtr = &gGroundLives->array[i];
-                    break;
-                }
-            }
-        }
-#endif
 
         if (id < 0) {
             return -1;

@@ -92,7 +92,6 @@ extern const RGB_Struct gBidoofdiaryPal[];
 extern const SiroArchive gAxSunfloradiary;
 extern const RGB_Struct gSunfloradiaryPal[];
 extern const SiroArchive gAxDimensionalhole;
-extern const RGB_Struct gDimensionalholePal[];
 #endif
 extern const SiroArchive gAxFlag00;
 extern const RGB_Struct gFlag01Pal[];
