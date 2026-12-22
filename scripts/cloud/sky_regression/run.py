@@ -347,6 +347,28 @@ CHANGE_RULES = [
      {"divide", "pit", "perf", "objectives"}),
     (("scripts/cloud/sky_regression/checks/jobs.py", "scripts/cloud/sky_regression/checks/dungeon.py"),
      {"objectives", "jobreward", "divide"}),
+    # Marowak Dojo (EoS mazes/tilesets/floors) and the hall scene that ends them.
+    (("src/training_maze.c", "src/makuhita_dojo2.c", "include/makuhita_dojo2.h",
+      "src/data/sky_dojo", "events/sky/scenes/sky_t01p05"),
+     {"dojo", "ch5"}),
+    # Shared sky dungeon loading (floor overrides, tilesets, script dungeon
+    # table): representative dungeon runs, as for src/dungeon_* above. The
+    # full suite (no --changed) remains the pre-merge gate.
+    (("src/sky_story.c", "src/sky_dungeon_tileset.c", "include/sky_story.h",
+      "src/code_80A26CC.c", "src/data/sky_", "tools/make_sky_dungeon_floors.py",
+      "tools/convert_eos_dungeon_tileset.py"),
+     {"divide", "pit", "dojo"}),
+    (("src/strings.c",),
+     {"divide", "objectives"}),
+    (("include/constants/dungeon.h", "include/constants/script_dungeon_id.h"),
+     {"divide", "pit", "dojo"}),
+    # The suite's own harness: a representative smoke set (the full suite,
+    # run without --changed, remains the pre-merge gate for harness changes).
+    (("scripts/cloud/sky_regression.sh", "scripts/cloud/sky_regression/run.py",
+      "scripts/cloud/sky_regression/harness.py", "scripts/cloud/sky_regression/game.py",
+      "scripts/cloud/sky_regression/emu.py", "scripts/cloud/sky_regression/boot.py",
+      "scripts/cloud/sky_regression/drivers.py", "scripts/cloud/sky_regression/probes.py"),
+     {"divide", "dojo", "objectives"}),
 ]
 
 
@@ -466,8 +488,11 @@ def main():
 
     first = [c for c in sel if c.stage == "first"]
     for c in first:
-        if args.no_build or args.no_vanilla:
-            results[c.name] = Result(c, SKIP, "skipped (--no-build / --no-vanilla)")
+        if args.no_build or args.no_vanilla or args.changed:
+            why = "--changed (vanilla sha1 is the MODERN=0 compare gate, not the fast loop)" \
+                if args.changed and not (args.no_build or args.no_vanilla) else \
+                "--no-build / --no-vanilla"
+            results[c.name] = Result(c, SKIP, f"skipped ({why})")
             continue
         print(f"== {c.name}: {c.desc}")
         t0 = time.time()
