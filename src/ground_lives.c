@@ -94,7 +94,7 @@ struct GroundLive
 #ifdef SKY_STORY
 /* EoS's biggest crowds (chapter 13's town square: the team and 22 others)
  * need more than Red's 24. Team slots 1 and 2 are not scripted NPC slots. */
-#define UNK_3001B84_ARR_COUNT 0x1C
+#define UNK_3001B84_ARR_COUNT 0x19
 #else
 #define UNK_3001B84_ARR_COUNT 0x18
 #endif

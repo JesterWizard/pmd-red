@@ -33,7 +33,7 @@ team into the Dimensional Hole. There are no new dungeons. The demo ends at
   one sorted block). The others are gs195 ids of maps already there
   (`MAP_SKY_*_CH13`).
 - **Crowds**: the town square holds more than Red does. In the sky build
-  there are 28 ground actor slots (src/ground_lives.c) and 34 sprite slots,
+  there are 25 ground actor slots (src/ground_lives.c) and 34 sprite slots,
   the last five on the OBJ tiles from 0x200 (src/ground_sprite.c). More
   sprites animate than the 24-line anim cache holds, so a sprite that loses
   its line decompresses it again (src/sprite.c).
@@ -45,15 +45,18 @@ team into the Dimensional Hole. There are no new dungeons. The demo ends at
   --palette 6 --max-tiles 0 --ground-groups 18,19,25`, then
   `tools/compress_ax_anims.py`.
 - **Staging**: `station.py`'s `SCRIPT_FIXES` keeps the capture's walk-out
-  actors apart and brings the hero, partner and Dusknoir into the final view.
+  actors apart.
+- **The pull** (m16a0702): EoS's MoveSpecial paths as `station.py`'s `PULLS`,
+  measured on the DS. Dusknoir, the partner and the hero drift in from outside
+  the view to its centre 16 frames apart, turning a quarter every 2 frames,
+  and vanish there.
 - **Free roam**: EoS's um16 sectors 1 ((17, 1)) and 3 ((17, 3)) in chapter
   3's station file: `tools/event_editor/ch3/free_roam.py EOS.nds`, then
   `tools/event_editor/ch13/free_roam_splice.py EOS.nds`.
 
 ## Approximations
 
-- EoS's special actor paths inside the Dimensional Hole (a straight drift here)
-  and Grovyle's bound pose are not drawn.
+- Grovyle's bound pose is not drawn.
 - Talk commands with no GBA counterpart are left as `TODO eos` comments in
   the free roam's talk scripts, as in earlier chapters.
 - EoS also opens Crystal Cave and Crystal Crossing for jobs in this chapter;

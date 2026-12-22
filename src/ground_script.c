@@ -4140,7 +4140,7 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
             {
                 s32 index;
                 #ifdef SKY_STORY
-                for (index = 0; index < 0x1C; index = (s16)(index + 1)) {
+                for (index = 0; index < 0x19; index = (s16)(index + 1)) {
 #else
                 for (index = 0; index < 0x18; index = (s16)(index + 1)) {
 #endif
