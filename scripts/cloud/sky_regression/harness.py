@@ -29,6 +29,7 @@ and does not fail the suite; when it starts passing it is reported as XPASS
 import inspect
 import hashlib
 import os
+import subprocess
 import traceback
 from dataclasses import dataclass, field
 
@@ -39,6 +40,27 @@ from game import GameInfo, load_symbols
 import boot
 
 PASS, FAIL, XFAIL, XPASS, ERROR, SKIP = "PASS", "FAIL", "XFAIL", "XPASS", "ERROR", "SKIP"
+
+
+def tree_stamp(root, extra=""):
+    """Content hash of the working tree (HEAD + diff + untracked file
+    contents) plus `extra` (e.g. a test ROM's make vars). Test-ROM builds
+    and the vanilla sha1 check stamp their output with this and skip the
+    rebuild when it is unchanged, instead of rebuilding on every run."""
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=root, capture_output=True).stdout
+    h = hashlib.sha1()
+    h.update(git("rev-parse", "HEAD"))
+    h.update(git("diff", "HEAD"))
+    for name in git("ls-files", "--others", "--exclude-standard").decode().splitlines():
+        p = os.path.join(root, name)
+        if os.path.isfile(p):
+            h.update(name.encode())
+            with open(p, "rb") as fh:
+                for chunk in iter(lambda: fh.read(1 << 20), b""):
+                    h.update(chunk)
+    h.update(extra.encode())
+    return h.hexdigest()
 
 
 class CheckFailed(Exception):
