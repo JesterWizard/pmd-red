@@ -10,6 +10,9 @@ import struct
 import subprocess
 from pathlib import Path
 
+# The sky build's ground actor slots (UNK_3001B84_ARR_COUNT, src/ground_lives.c)
+GROUND_LIVES = 25
+
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -235,7 +238,7 @@ class GameInfo:
         """{species: raw struct} of the ground actors (GroundLive: id at 0,
         species at 8)."""
         out = {}
-        for e in self._table(f, "gGroundLives", 24, 0, 8, range(0x1E8, 0x210, 4)):
+        for e in self._table(f, "gGroundLives", GROUND_LIVES, 0, 2, range(0x1E8, 0x210, 4)):
             out.setdefault(struct.unpack_from("<h", e, 8)[0], e)
         return out
 
@@ -247,7 +250,7 @@ class GameInfo:
         if not 0x02000000 <= base < 0x03008000:
             return []
         out = []
-        for i in range(24):
+        for i in range(GROUND_LIVES):
             e = f.read(base + i * 0x1F4, 0x1F4)
             idn, kind, _, _, species = struct.unpack_from("<hhhhh", e, 0)
             if idn == -1:

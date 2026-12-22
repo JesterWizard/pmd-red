@@ -36,7 +36,18 @@ typedef struct unkStruct_3001B7C_sub108
     s16 unk2;
 } unkStruct_3001B7C_sub108;
 
+#ifdef SKY_STORY
+/* Chapter 13's town square (23 ground actors, Dusknoir three slots wide) and
+ * the Dimensional Hole (five) need more than Red's 22 slots. Slot i draws at
+ * OBJ tile i * 16 up to the shadows; the slots from SKY_HIGH_SLOT on use the
+ * tiles from 0x200, which the ground scenes leave free. A sprite's slots are
+ * not taken across the two ranges. */
+#define SKY_HIGH_SLOT 29
+#define UNK_3001B7C_SUB0_COUNT (SKY_HIGH_SLOT + 5)
+#define SKY_HIGH_SLOT_TILE 0x200
+#else
 #define UNK_3001B7C_SUB0_COUNT 22
+#endif
 #define UNK_3001B7C_SUB108_COUNT 2
 
 // size: 0x110
@@ -78,12 +89,16 @@ void sub_80A62F0(void)
     sub_800DAC0(1);
 
     sub0 = gUnknown_3001B7C->unk0;
-    gUnknown_2039DD4 = 22;
+    gUnknown_2039DD4 = UNK_3001B7C_SUB0_COUNT;
     gUnknown_2039DD0 = 1;
 
-    for (r0 = 0; r0 < 22; r0 = (s16)(r0 + 1), sub0++) {
+    for (r0 = 0; r0 < UNK_3001B7C_SUB0_COUNT; r0 = (s16)(r0 + 1), sub0++) {
         sub0->unk0 = 0;
         sub0->unk4 = r0 * 16;
+#ifdef SKY_STORY
+        if (r0 >= SKY_HIGH_SLOT)
+            sub0->unk4 = SKY_HIGH_SLOT_TILE + (r0 - SKY_HIGH_SLOT) * 16;
+#endif
         sub0->unk8 = 0;
     }
 
@@ -405,6 +420,10 @@ static bool8 sub_80A68F8(struct UnkGroundSpriteStruct *ptr, struct UnkGroundSpri
         a2 = a1->unk0;
         count = 0;
         for (id = 0; id < UNK_3001B7C_SUB0_COUNT; id = (s16)(id + 1), unkPtr++) {
+#ifdef SKY_STORY
+            if (id == SKY_HIGH_SLOT)
+                count = 0;
+#endif
             if (unkPtr->unk0 == 0) {
                 if (++count >= a2) {
                     unkPtr -= count - 1;
@@ -422,6 +441,10 @@ static bool8 sub_80A68F8(struct UnkGroundSpriteStruct *ptr, struct UnkGroundSpri
         id = UNK_3001B7C_SUB0_COUNT - 1;
         unkPtr = &gUnknown_3001B7C->unk0[UNK_3001B7C_SUB0_COUNT - 1];
         for (; id >= 0; id = (s16)(id - 1), unkPtr--) {
+#ifdef SKY_STORY
+            if (id == SKY_HIGH_SLOT - 1)
+                count = 0;
+#endif
             if (unkPtr->unk0 == 0) {
                 if (++count >= a2) {
                     break;
