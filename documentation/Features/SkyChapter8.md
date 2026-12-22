@@ -77,7 +77,7 @@ A second clear of Forest Path goes back to the camp, as EoS.
   animates as in EoS although the map streams (3289 tiles): its 958
   animated tiles (one per flip used) have frames 1-2 in
   `data/map_bg_anim/EP0301A1.bpa`, re-uploaded where the view shows them
-  ([SkyDemake.md](SkyDemake.md#eos-maps), tile animation on streamed maps;
+  ([SkyDemake.md](SkyEosMaps.md#eos-maps), tile animation on streamed maps;
   checks `ch8_waterfalls_animate`, `ch9_waterfalls_animate`). Before, the
   falls stood still on frame 0.
 - **Layers**: P03P01A / P03P02A's waterfalls are its front layer, and EoS's

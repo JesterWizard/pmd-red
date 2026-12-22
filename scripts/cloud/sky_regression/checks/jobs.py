@@ -1,5 +1,5 @@
-"""Job rewards (EoS's SCRIPT/G01P03A/request.ssb; documentation/Features/SkyDemake.md,
-"Job rewards"): the `jobreward` ROM boots as if back from a job run in Drenched
+"""Job rewards (EoS's SCRIPT/G01P03A/request.ssb; documentation/Features/SkyJobRewards.md):
+the `jobreward` ROM boots as if back from a job run in Drenched
 Bluff (DEBUG_BOOT_EVENT=SKY_JOB_REWARD_DEBUG_EVENT: DUNGEON_ENTER 81, two jobs
 done, SkyJobs_DebugDone: an outlaw, Shellos, for Starly; a rescue of Chingling for
 Bidoof, Poké and an Oran Berry) at (4, 7), and plays the day's end: the

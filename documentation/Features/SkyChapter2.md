@@ -243,7 +243,7 @@ converted in the Sky Jukebox range; the story uses them as `MUS_SKY_*` ids.
 ### Ground maps
 
 Converted with `tools/convert_eos_ground_map.py EOS.nds LEVEL STEM` and
-registered like chapter 1's (SkyDemake.md, [EoS maps](SkyDemake.md#eos-maps)).
+registered like chapter 1's (SkyDemake.md, [EoS maps](SkyEosMaps.md#eos-maps)).
 Every one renders pixel-identical to skytemple's render of the EoS level
 (`--compare`, BPA frame 0) and was looked at in the emulator over a 3x3 grid
 of camera views (each view equal to the render, animated tiles aside).
