@@ -22,7 +22,7 @@ def after_line(name, text):
     return cond
 
 
-# (scene, condition, player, song): EoS's chapter 1 scripts (see SkyDemake.md,
+# (scene, condition, player, song): EoS's chapter 1 scripts (see SkyMusic.md,
 # "Chapter 1 audio audit").
 OPENING = [
     ("storm voices", on_map("MAP_SKY_STORM_SEA"), "bgm", MUS["storm"]),

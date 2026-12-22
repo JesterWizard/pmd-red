@@ -321,7 +321,7 @@ on the FROM line is the baseline. Lag frames = (TO − FROM) − (w0 at TO − w
 
 For CPU load and a profile (which functions the cycles go to), use
 `build/tools/mgba_rpc`'s `prof` and `profdump` commands; see "Profiling" in
-[`documentation/Features/SkyDemake.md`](Features/SkyDemake.md#testing). `make
+[`documentation/Features/SkyTesting.md`](Features/SkyTesting.md#testing). `make
 DEBUG_BOOT_SEED=<n>` fixes the dungeon floor, so two builds can be compared on
 the same layout.
 

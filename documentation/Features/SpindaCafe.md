@@ -176,7 +176,7 @@ Adding more items: append to [`data/item/item_data.json`](../../data/item/item_d
 The sky build (`STORY=sky`) has EoS's café under the crossroads
 (`MAP_SKY_SPINDA_CAFE`, EoS P01P04A). Its story scenes, and when the Juice Bar
 and the Recycle Shop open, are in
-[SkyDemake.md](SkyDemake.md#spindas-café-and-treasure-towns-services). The
+[SkyDemake.md](SkyServices.md#spindas-café-and-treasure-towns-services). The
 shops are this page's menus. The keepers stand behind counters, so A at a
 counter runs the talk on the hero; the Juice Bar talk cues Spinda's own
 actor, so EoS's mixing dialogue and dance play there too. Each `SPECIAL_TEXT`

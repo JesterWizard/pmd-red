@@ -213,7 +213,7 @@ sentry-duty songs in these scripts belong to it.
   `back_SetBackEffect(4)` / `(5)`) is cut, the GBA has no special episodes
   (`tools/event_editor/ch3/station.py`'s cuts, as m03a0801's and m03a0901's
   ends). The bag message is EoS's; m03a1314 sets EoS's `$SCENARIO_BALANCE_FLAG` to 1
-  (`SKY_SCENARIO_BALANCE_FLAG`, [SkyDemake.md](SkyDemake.md#the-treasure-bags-size)):
+  (`SKY_SCENARIO_BALANCE_FLAG`, [SkyDemake.md](SkyGen4.md#the-treasure-bags-size)):
   the bag holds 24 items from then on. EoS's top
   screen shows nothing on the GBA.
 - `EFFECT_TWO_ARROWS_AT_SIDE_RIGHT` has no GBA picture: the Notice emote.
@@ -232,7 +232,7 @@ Continue; the `peak` ROM faints and plays the faint path and Continue; the
 `bluff` ROM goes from chapter 2's good night into chapter 3's morning and
 Continue. Checks:
 [`scripts/cloud/sky_regression/checks/chapter3.py`](../../scripts/cloud/sky_regression/checks/chapter3.py);
-see [SkyDemake.md, "Testing"](SkyDemake.md#testing).
+see [SkyDemake.md, "Testing"](SkyTesting.md#testing).
 
 ## What EoS plays
 
@@ -624,7 +624,7 @@ in the repository root the Makefile does all of this itself, at build time.)
 
 Same pipeline as chapter 2's ([SkyChapter2.md](SkyChapter2.md#maps-and-cgs-piece-1-done)):
 `tools/convert_eos_ground_map.py`, registered under `#ifdef SKY_STORY` as in
-[SkyDemake.md, EoS maps](SkyDemake.md#eos-maps). Every map renders
+[SkyDemake.md, EoS maps](SkyEosMaps.md#eos-maps). Every map renders
 pixel-identical to skytemple's render of the EoS level (`--compare`, BPA
 frame 0; the two cropped ones against the same crop) and was looked at in
 the emulator over a 3x3 grid of camera views: every view equal to the
@@ -1039,4 +1039,4 @@ a boot that stops in Mt. Bristle.
 expectations read from the generated headers): the `bristle` ROM (seed 7,
 level 15) walks 1F-9F, the placeholder enters the peak and the team beats
 Drowzee (about 21,400 frames, 30 s); the `peak` ROM (level 1) loses the fight
-(3,700 frames, 4 s). See [SkyDemake.md, "Testing"](SkyDemake.md#testing).
+(3,700 frames, 4 s). See [SkyDemake.md, "Testing"](SkyTesting.md#testing).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sky build: which monster sprites the story can show (documentation/sky_sprite_reachability.md).
+"""Sky build: which monster sprites the story can show (documentation/ROM_LAYOUT.md).
 Run from the repo root after `make`. The first pass (all sources, conservative); the doc lists the
 tight sources the plan uses."""
 import re, struct, subprocess, glob, collections
