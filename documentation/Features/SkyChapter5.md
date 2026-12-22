@@ -184,12 +184,13 @@ and _06_09.
      the feet, a patch of the spring's colour over each body below its
      waterline (by depth; `src/sky_actor_effect.c`), and no shadow: EoS's
      `ResetOutputAttribute(256)` is Red's actor flag 0x1000000
-     (`CLEAR_OBJ_FLAGS`). The patch and the rings go in front of the actors
-     with `AddSpriteOnTop` (`src/sprite.c`: the ground loop draws its effects
-     after `sub_8005180` flattened the sprite buckets, where `AddSprite`'s
-     bucket 0 put them behind every actor, so the bodies showed through), the
-     patch first and the rings over it, at the actors' OBJ priority 2 so the
-     text box covers them.
+     (`CLEAR_OBJ_FLAGS`). The rings are centred just
+     above the waterline, around the body. The patch and the rings are sorted by depth with the
+     actors: `SkyActorEffect_DrawWater` adds them to `AddSprite`'s buckets
+     before `sub_8005180` flattens them. What a ring has above the
+     waterline goes behind every actor; the patch and the rest of the rings go
+     just in front of their bather, so a nearer actor covers them. OBJ priority 2,
+     so the text box covers them.
    - Kecleon in m03d0312: the SSA places `NPC_TEST001` for the
      `NPC_KAKUREON1` the script names (`ENT_STAND_INS`).
 
@@ -370,8 +371,8 @@ cleared result); `ch5` plays the card, the morning, Continue and the briefing
 to (6, 2); `ch5cave` plays EVENT_M05_03, the dungeon, EVENT_M05_06_09 with the
 save, the night and chapter 6's morning at (7, 0) (SkyChapter6.md), checking each scene's map in
 EoS's order, the world map's marks, the flood and the bathers (their OBJs in
-OAM; `ch5_bathers_in_front`: the patches before the actors in OAM, at
-priority 2); `dojo` plays the Dojo's first visit to the hall's free roam, enters the
+OAM; `ch5_bathers_depth`: rings and patches sorted by depth with the actors,
+at priority 2); `dojo` plays the Dojo's first visit to the hall's free roam, enters the
 Normal Maze (B1F: EoS's species and items), faints there (the leader's HP
 poked to 1) and checks Marowak's m00p0901 lines; `boards`
 takes a job from each board (look at it with the snaps below).

@@ -233,14 +233,20 @@ static void TimeGear_Update(void)
 /* The Hot Spring's bathers (SKY_EFFECT_STUCK_IN_YELLOW_WATER*): EoS draws each
  * one's lower half under the water. Here a patch of the spring's water colour
  * (24x16, flat on top, rounded below) covers the actor's body below its
- * waterline (px from the actor's position, its feet): in front of the actor
- * and behind the effect's rings by OAM order (AddSpriteOnTop: the patch, then
- * the rings), OBJ priority 2 like the actors, so under the text box. Waterlines
- * (px from the actor's centre, by depth); the patch's tiles (0x3E8-0x3ED) and
- * colour (OBJ bank 14, colour 1: the spring's water, kept and put back). */
+ * waterline (px from the actor's position, its feet), and the effect's rings
+ * lie on the water around it, centred just above where the body meets it. Both are sorted by depth with the actors
+ * (SkyActorEffect_DrawWater, in AddSprite's buckets):
+ *  - what a ring has above the waterline goes behind every actor, so no ring
+ *    crosses a body;
+ *  - the patch and, over it, the rest of the rings go just in front of their
+ *    bather, so an actor standing lower on screen still covers them.
+ * OBJ priority 2 like the actors, so under the text box. The patch's tiles
+ * (0x3E8-0x3ED) and colour (OBJ bank 14, colour 1: the spring's water, kept
+ * and put back). */
 #define WATER_TILE_NUM 0x3E8   /* in the flood's range (never both); not 0x3F0: the text box's arrow */
 #define WATER_OBJ_PAL 14
 #define WATER_PAL_INDEX ((16 + WATER_OBJ_PAL) * 16 + 1)
+#define PATCH_HALF_WIDTH 12
 static const u32 sWaterPatchTiles[] = {
     0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111,
     0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x11111111,
@@ -257,18 +263,18 @@ static s32 WaterLine(s32 effect)
     switch (effect) {
     case SKY_EFFECT_STUCK_IN_YELLOW_WATER_DEEP:
     case SKY_EFFECT_STUCK_IN_YELLOW_WATER_DEEP2:
-        return -16;
+        return -9;
     case SKY_EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM:
     case SKY_EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM2:
-        return -13;
+        return -6;
     case SKY_EFFECT_STUCK_IN_YELLOW_WATER:
-        return -10;
+        return -3;
     default:
         return -100;
     }
 }
 
-static void AddPatchPiece(u16 tile, s32 x, s32 y, s32 shape, s32 size)
+static void AddPatchPiece(u16 tile, s32 x, s32 y, s32 shape, s32 size, s32 depth)
 {
     SpriteOAM sprite;
 
@@ -285,14 +291,15 @@ static void AddPatchPiece(u16 tile, s32 x, s32 y, s32 shape, s32 size)
     SpriteSetTileNum(&sprite, WATER_TILE_NUM + tile);
     SpriteSetX(&sprite, x & 0x1FF);
     SpriteSetY(&sprite, y & 0xFF);
-    AddSpriteOnTop(&sprite);   /* in front of the actor's body, behind the rings (added after) */
+    AddSprite(&sprite, depth, NULL, NULL);
 }
 
 /* the patch, centred on x, its top at y */
-static void AddWaterPatch(s32 x, s32 y)
+static void AddWaterPatch(s32 x, s32 y, s32 depth)
 {
-    AddPatchPiece(0, x - 12, y, 0, 1);  /* 16x16 */
-    AddPatchPiece(4, x + 4, y, 2, 1);   /* 8x16 */
+    AddPatchPiece(0, x - 12, y, 0, 1, depth);  /* 16x16 */
+    AddPatchPiece(4, x + 4, y, 2, 0, depth);   /* 8x16 */
+    AddPatchPiece(0, x - 8, y + 12, 1, 0, depth); /* 16x8: the feet and tails below the rest */
 }
 
 static void WaterPalette(bool8 on)
@@ -311,6 +318,119 @@ static void WaterPalette(bool8 on)
 }
 
 static EWRAM_INIT bool8 sWaterThisFrame = FALSE;
+
+#ifdef SKY_EOS_EFFECTS_PRESENT
+/* FALSE: off screen. In front of the actors or behind them by OAM order;
+ * priority 2, the actors': over the map's layers (BG2 ties go to OBJs), under
+ * the text box (priority 1 drew the rings over it). */
+static bool8 SetPieceSprite(SpriteOAM *sprite, const struct SkyEffPiece *p, s32 x, s32 y)
+{
+    if (x >= DISPLAY_WIDTH || x <= -64 || y >= DISPLAY_HEIGHT || y <= -64)
+        return FALSE;
+    sprite->attrib1 = 0;
+    sprite->attrib2 = 0;
+    sprite->attrib3 = 0;
+    sprite->unk6 = 0;
+    SpriteSetShape(sprite, p->shape);
+    SpriteSetSize(sprite, p->size);
+    SpriteSetMatrixNum(sprite, (p->flips & 1) << 3 | (p->flips & 2) << 3);
+    SpriteSetPalNum(sprite, EFF_OBJ_PAL);
+    SpriteSetPriority(sprite, 2);
+    SpriteSetTileNum(sprite, EFF_TILE_NUM + p->tile);
+    SpriteSetX(sprite, x & 0x1FF);
+    SpriteSetY(sprite, y & 0xFF);
+    return TRUE;
+}
+#endif
+
+#ifdef SKY_EOS_EFFECTS_PRESENT
+/* The middle of a frame's pieces, px below its attach point. The rings are
+ * drawn RING_TOP_PAD px above it (the pieces' lower rows are mostly empty). */
+static s32 FrameCentreY(const struct SkyEffFrame *frame)
+{
+    s32 k, top = 127, bottom = -128;
+
+    for (k = 0; k < frame->numPieces; k++) {
+        const struct SkyEffPiece *p = &sSkyEffPieces[frame->firstPiece + k];
+
+        if (p->y < top)
+            top = p->y;
+        if (p->y + 16 > bottom)  /* the rings' pieces are 16 px high */
+            bottom = p->y + 16;
+    }
+    return (top + bottom) / 2;
+}
+#endif
+
+#define RING_TOP_PAD 7
+#define RING_RISE 8  /* the rings' middle, px above the waterline */
+
+/* The bathers' water, added while the actors' depth buckets are still there
+ * (before sub_8005180 flattens them: src/ground_sprite.c). An actor's bucket
+ * is its screen y + ACTOR_DEPTH; within a bucket a later sprite is further
+ * back, so the rings go in before the patch. */
+#define ACTOR_DEPTH 0x40
+void SkyActorEffect_DrawWater(void)
+{
+#ifdef SKY_EOS_EFFECTS_PRESENT
+    PixelPos cam;
+    s32 i, k;
+
+    if (!sEffectsInit || !sEffectsLoaded || sEffectsBrightness == 0 || !sub_809D248(&cam))
+        return;
+
+    for (i = 0; i < EFF_SLOTS; i++) {
+        struct SkyActorEffect *e = &sEffects[i];
+        const struct SkyEffFrame *frame;
+        PixelPos pos;
+        s32 ax, ay, feet, waterY, depth;
+
+        if (e->liveId < 0 || WaterLine(e->effect) <= -100 || sub_80A882C(e->liveId) == NULL)
+            continue;
+        sub_80A8FD8(e->liveId, &pos);
+        frame = &sSkyEffFrames[sSkyEffAnims[e->effect].firstFrame + e->frame];
+        ax = pos.x / 256 - cam.x;
+        feet = pos.y / 256 - cam.y;
+        waterY = feet + WaterLine(e->effect);
+        /* placed from the waterline, so the bather sits in the middle of the
+         * rings (the script's dy is for the other effects) */
+        ay = waterY - RING_RISE + RING_TOP_PAD - FrameCentreY(frame);
+        depth = feet + ACTOR_DEPTH + 1;
+        if (!sWaterThisFrame) {
+            CpuCopy32(sWaterPatchTiles, (void *)(OBJ_VRAM0 + WATER_TILE_NUM * 32), sizeof(sWaterPatchTiles));
+            sWaterThisFrame = TRUE;
+        }
+        for (k = 0; k < frame->numPieces; k++) {
+            const struct SkyEffPiece *p = &sSkyEffPieces[frame->firstPiece + k];
+            SpriteOAM sprite;
+
+            s32 y = ay + p->y;
+
+            if (!SetPieceSprite(&sprite, p, ax + p->x, y))
+                continue;
+            if (y >= waterY) {
+                AddSprite(&sprite, depth, NULL, NULL);
+            }
+            /* A 16x16 piece across the waterline and over the patch: its
+             * lower half lies on the patch, its upper half behind the body
+             * (1D mapping: the lower two tiles are 2 on). */
+            else if (p->shape == 0 && p->size == 1 && y + 8 >= waterY - 4
+                     && p->x < PATCH_HALF_WIDTH && p->x + 16 > -PATCH_HALF_WIDTH) {
+                SpriteSetShape(&sprite, 1);  /* 16x8 */
+                SpriteSetSize(&sprite, 0);
+                AddSprite(&sprite, 0, NULL, NULL);
+                SpriteSetTileNum(&sprite, EFF_TILE_NUM + p->tile + 2);
+                SpriteSetY(&sprite, (y + 8) & 0xFF);
+                AddSprite(&sprite, depth, NULL, NULL);
+            }
+            else {
+                AddSprite(&sprite, 0, NULL, NULL);
+            }
+        }
+        AddWaterPatch(ax, waterY, depth);
+    }
+#endif
+}
 
 static void DrawEffects(void)
 {
@@ -361,41 +481,14 @@ static void DrawEffects(void)
         frame = &sSkyEffFrames[anim->firstFrame + e->frame];
         ax = pos.x / 256 - cam.x;
         ay = pos.y / 256 - cam.y - e->dy;
-        /* the water first: AddSpriteOnTop puts a later sprite in front, so
-         * the patch hides the body and the rings go over the patch */
-        if (WaterLine(e->effect) > -100) {
-            if (!sWaterThisFrame) {
-                CpuCopy32(sWaterPatchTiles, (void *)(OBJ_VRAM0 + WATER_TILE_NUM * 32), sizeof(sWaterPatchTiles));
-                sWaterThisFrame = TRUE;
-            }
-            AddWaterPatch(ax, pos.y / 256 - cam.y + WaterLine(e->effect));
-        }
-        for (k = 0; k < frame->numPieces; k++) {
+        /* the bathers' rings are drawn by SkyActorEffect_DrawWater */
+        for (k = 0; k < frame->numPieces && WaterLine(e->effect) <= -100; k++) {
             const struct SkyEffPiece *p = &sSkyEffPieces[frame->firstPiece + k];
-            s32 sx = ax + p->x;
-            s32 sy = ay + p->y;
             SpriteOAM sprite;
 
-            if (sx >= DISPLAY_WIDTH || sx <= -64 || sy >= DISPLAY_HEIGHT || sy <= -64)
-                continue;
-            sprite.attrib1 = 0;
-            sprite.attrib2 = 0;
-            sprite.attrib3 = 0;
-            sprite.unk6 = 0;
-            SpriteSetShape(&sprite, p->shape);
-            SpriteSetSize(&sprite, p->size);
-            SpriteSetMatrixNum(&sprite, (p->flips & 1) << 3 | (p->flips & 2) << 3);
-            SpriteSetPalNum(&sprite, EFF_OBJ_PAL);
-            /* in front of the actors by OAM order (AddSpriteOnTop); priority
-             * 2, the actors': over the map's layers (BG2 ties go to OBJs),
-             * under the text box (priority 1 drew the rings over it) */
-            SpriteSetPriority(&sprite, 2);
-            SpriteSetTileNum(&sprite, EFF_TILE_NUM + p->tile);
-            SpriteSetX(&sprite, sx & 0x1FF);
-            SpriteSetY(&sprite, sy & 0xFF);
-            AddSpriteOnTop(&sprite);
+            if (SetPieceSprite(&sprite, p, ax + p->x, ay + p->y))
+                AddSpriteOnTop(&sprite);
         }
-
 
         if (++e->timer >= frame->duration) {
             e->timer = 0;
@@ -409,9 +502,9 @@ static void DrawEffects(void)
 /* Every ground frame (src/ground_main.c). */
 void SkyActorEffect_Draw(void)
 {
-    sWaterThisFrame = FALSE;
     DrawEffects();
     WaterPalette(sWaterThisFrame);
+    sWaterThisFrame = FALSE;
 }
 
 #endif /* SKY_STORY */
