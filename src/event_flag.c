@@ -861,7 +861,12 @@ bool8 CheckQuest(s32 questID)
     case QUEST_REACHED_POSTGAME:
         return ScriptVarScenarioAfter(SCENARIO_MAIN, 17, -1);
     case QUEST_UNLOCKED_EVOLUTIONS:
+#ifdef SKY_STORY
+        /* (18, 3) is EoS's chapter 14: nothing evolves before its story's end. */
+        return FALSE;
+#else
         return ScriptVarScenarioAfter(SCENARIO_MAIN, 18, 2);
+#endif
     case QUEST_CAN_CHANGE_LEADER:
         return ScriptVarScenarioAfter(SCENARIO_MAIN, 18, 3);
     case QUEST_CAN_DEPOSIT_PARTNER:

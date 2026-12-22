@@ -2,7 +2,7 @@
 documentation/Features/SkyChapter13.md): `ch13` plays EVENT_M16_01 to the free
 roam at (17, 1); `ch13cave` takes the crossroads' Crystal Cave (EVENT_M16_02);
 `ch13night` is (17, 1)'s day end (EVENT_M16_03, _04); `ch13capture` is (17, 3)'s
-(EVENT_M16_05 .. _07) to the demo's end at (18, 0)."""
+(EVENT_M16_05 .. _07) into chapter 14."""
 
 from harness import check, expect
 
@@ -42,24 +42,15 @@ def ch13_night(t):
     return f"{r}; the free roam on {where} at {sc}"
 
 
-@check("ch13capture", "(17, 3)'s day end: m16a0502, the morning, m16a0601, Grovyle's capture (m16a0701, m16a0702) "
-                      "to the demo's end at (18, 0)")
+@check("ch13capture", "(17, 3)'s day end: m16a0502, the morning, m16a0601, Grovyle's capture (m16a0701, m16a0702), "
+                      "then chapter 14's card (m17a0101) at (18, 0)")
 def ch13_capture(t):
     r = yield from maps_in_order(t, [("m16a0502", "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13"),
                                      ("m16a0601", "MAP_SKY_GUILD_B2F_CH13"),
                                      ("m16a0701", "MAP_SKY_TREASURE_TOWN_SQUARE_CH13"),
-                                     ("m16a0702", "MAP_SKY_CAPTURE_VIEW")],
-                                 lambda f: t.events.get("ch13_demo_end") == f.n)
-    sc = t.run.data["ch13_demo_end"]
-    expect(sc == (18, 0), f"scenario {sc}")
-    return f"{r}; the demo's end at {sc}"
-
-
-@check("ch13capture", "After the demo's end: its note, then the free roam at the crossroads at (18, 0)")
-def ch13_after_demo(t):
-    yield from t.wait_event("ch13_after_demo")
-    note = (t.run.data.get("ch13_demo_note") or "").replace("\n", " ")
-    expect("continue to play the game" in note and "until an update is released" in note, f"the note {note!r}")
-    sc, where = t.run.data["ch13_after_demo"]
-    expect(sc == (18, 0), f"scenario {sc} in the free roam")
-    return f"the note, then the free roam on {where} at {sc}"
+                                     ("m16a0702", "MAP_SKY_CAPTURE_VIEW"),
+                                     ("m17a0101", "MAP_SKY_FUTURE_VIEW_CH14")],
+                                 lambda f: t.events.get("ch13_chapter14") == f.n)
+    sc = t.run.data["ch13_chapter14"]
+    expect(sc in ((18, 0), (18, 1)), f"scenario {sc}")
+    return f"{r}; chapter 14 at {sc}"

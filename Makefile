@@ -270,7 +270,7 @@ SONG_SRCS := $(wildcard sound/songs/*.s)
 # Static Noise) are sky-only; leaving their (empty) objects out of the other links keeps
 # those builds byte-identical (a new object reorders the linker's long-call stubs).
 ifneq ($(GROUND_STORY_DIR),sky)
-  SONG_SRCS := $(filter-out sound/songs/sky_me_%.s sound/songs/sky_se_%.s sound/songs/seq_069.s sound/songs/seq_070.s sound/songs/seq_071.s sound/songs/seq_072.s sound/songs/seq_073.s sound/songs/seq_074.s sound/songs/seq_075.s sound/songs/seq_076.s sound/songs/seq_077.s sound/songs/seq_078.s sound/songs/seq_079.s sound/songs/seq_080.s sound/songs/seq_081.s sound/songs/seq_082.s sound/songs/seq_083.s sound/songs/seq_084.s sound/songs/seq_085.s sound/songs/seq_086.s,$(SONG_SRCS))
+  SONG_SRCS := $(filter-out sound/songs/sky_me_%.s sound/songs/sky_se_%.s sound/songs/seq_069.s sound/songs/seq_070.s sound/songs/seq_071.s sound/songs/seq_072.s sound/songs/seq_073.s sound/songs/seq_074.s sound/songs/seq_075.s sound/songs/seq_076.s sound/songs/seq_077.s sound/songs/seq_078.s sound/songs/seq_079.s sound/songs/seq_080.s sound/songs/seq_081.s sound/songs/seq_082.s sound/songs/seq_083.s sound/songs/seq_084.s sound/songs/seq_085.s sound/songs/seq_086.s sound/songs/seq_087.s,$(SONG_SRCS))
 endif
 # The sky build's song table plays EoS SEs for most of Red's SE ids
 # (sound/sky_red_se_table.inc); the Red SE sequences it no longer names are

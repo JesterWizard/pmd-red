@@ -180,6 +180,9 @@ static const struct GroundObjectTypeData sSkyGroundObjectTypes[] = {
     [SKY_OBJ_BIDOOF_DIARY - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
     [SKY_OBJ_SUNFLORA_DIARY - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
     [SKY_OBJ_DIMENSION_HOLE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    [SKY_OBJ_PRIMAL_DIALGA - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    [SKY_OBJ_STOCKADE_ROPES - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    [SKY_OBJ_STOCKADE_SLASH - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
 };
 #endif
 
@@ -207,7 +210,15 @@ static const s16 gUnknown_81183A0[] = {
 0x80D,
 0x80E,
 0x80F,
-0};
+0,
+#ifdef SKY_STORY
+/* 24 .. 26 (chapter 14): EoS's object SetAnimation 21 (sequence 4 once), 9
+ * and 12 (sequence 0 / 3 held on its first frame) */
+0x1004,
+0x300,
+0x303,
+#endif
+};
 
 void AllocGroundObjects(void)
 {

@@ -439,6 +439,15 @@ enum GroundMapID
     MAP_SKY_CROSSROADS_CH13,  /* MAP_SKY_CROSSROADS's files, on chapter 13's station (gs195) */
     MAP_SKY_CRYSTAL_CAVE_CH13,  /* MAP_SKY_CRYSTAL_CAVE's files, on chapter 13's station (gs195) */
     MAP_SKY_GUILD_SUNFLORA_ROOM_CH13,  /* MAP_SKY_GUILD_SUNFLORA_ROOM's files, on chapter 13's station (gs195) */
+    MAP_SKY_FUTURE_CLIFFS,  /* EoS V17P02A: the paralyzed future, a pan (m17a0102) */
+    MAP_SKY_FUTURE_THRONE,  /* EoS P05P01A: Primal Dialga's hall (m17a0103) */
+    MAP_SKY_FUTURE_JAIL,  /* EoS P05P02A: the jail (m17a0104) */
+    MAP_SKY_FUTURE_JAIL_OPEN,  /* EoS P05P02A2: the jail, its doors open (m17a0201) */
+    MAP_SKY_STOCKADE,  /* EoS P05P03A: the stockade in the dark, then lit (m17a0302) */
+    MAP_SKY_STOCKADE_EXIT,  /* EoS P05P04A: outside the stockade (m17a0401) */
+    MAP_SKY_CHASM_CAVE_WAY_IN,  /* EoS D18P11A: Chasm Cave's way in (m17a0501) */
+    MAP_SKY_FUTURE_VIEW_CH14,
+    MAP_SKY_TREASURE_TOWN_SQUARE_CH14,
 #endif
     MAP_COUNT,
 };

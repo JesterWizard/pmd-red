@@ -461,6 +461,8 @@ s32 SkyStory_SpriteUnits(s32 species, s32 bodySize)
         units = 3;   /* up to 36 tiles: his tail below his body */
     else if (species == MONSTER_MESPRIT || species == MONSTER_AZELF)
         units = 2;   /* up to 20 tiles */
+    else if (species == MONSTER_SABLEYE)
+        units = 2;   /* up to 32 tiles: Fury Swipes in the stockade (m17a0302) */
     return units > bodySize ? units : bodySize;
 }
 

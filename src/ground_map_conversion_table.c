@@ -2189,6 +2189,62 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("???"),
     },
+    [MAP_SKY_FUTURE_CLIFFS] = {
+        /* EoS V17P02A: the paralyzed future, a pan (m17a0102); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FUTURE_CLIFFS,
+        .unk6 = -1,
+        .text = _("???"),
+    },
+    [MAP_SKY_FUTURE_THRONE] = {
+        /* EoS P05P01A: Primal Dialga's hall (m17a0103); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FUTURE_THRONE,
+        .unk6 = -1,
+        .text = _("???"),
+    },
+    [MAP_SKY_FUTURE_JAIL] = {
+        /* EoS P05P02A: the jail (m17a0104); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FUTURE_JAIL,
+        .unk6 = -1,
+        .text = _("Jail Cell"),
+    },
+    [MAP_SKY_FUTURE_JAIL_OPEN] = {
+        /* EoS P05P02A2: the jail, its doors open (m17a0201); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FUTURE_JAIL_OPEN,
+        .unk6 = -1,
+        .text = _("Jail Cell"),
+    },
+    [MAP_SKY_STOCKADE] = {
+        /* EoS P05P03A: the stockade in the dark, then lit (m17a0302); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_STOCKADE,
+        .unk6 = -1,
+        .text = _("Stockade"),
+    },
+    [MAP_SKY_STOCKADE_EXIT] = {
+        /* EoS P05P04A: outside the stockade (m17a0401); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_STOCKADE_EXIT,
+        .unk6 = -1,
+        .text = _("???"),
+    },
+    [MAP_SKY_CHASM_CAVE_WAY_IN] = {
+        /* EoS D18P11A: Chasm Cave's way in (m17a0501); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CHASM_CAVE_WAY_IN,
+        .unk6 = -1,
+        .text = _("Chasm Cave"),
+    },
     [MAP_SKY_WORLD_MAP] = {
         /* EoS S01P01A: the world map (Chatot's map); unk0 6: dual BG layers */
         .unk0 = 6,
@@ -3127,6 +3183,24 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .mapFileTableId = MAP_FILE_ID_SKY_CRYSTAL_LAKE_VIEW,
         .unk6 = -1,
         .text = _("Crystal Lake"),
+    },
+    [MAP_SKY_FUTURE_VIEW_CH14] = {
+        /* MAP_SKY_FUTURE_VIEW's files; a map id of its own so that SELECT_MAP
+         * selects chapter 14's station (gs196) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FUTURE_VIEW,
+        .unk6 = -1,
+        .text = _("???"),
+    },
+    [MAP_SKY_TREASURE_TOWN_SQUARE_CH14] = {
+        /* MAP_SKY_TREASURE_TOWN_SQUARE's files; a map id of its own so that SELECT_MAP
+         * selects chapter 14's station (gs196) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_SQUARE,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
     },
 #endif
 };

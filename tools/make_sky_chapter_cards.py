@@ -43,6 +43,7 @@ CHAPTERS = [
     "Grovyle\nthe Thief",  # EoS m13a0101 (two lines, as EoS's)
     "The Only\nOption",  # EoS m14a0901 (two lines, as EoS's)
     "Dusknoir's\nSecret",  # EoS m16a0101
+    "Into the\nFuture",  # EoS m17a0101 (two lines; back_SetBanner2(LEVEL_S04P01A, 0, 156, 124, 14): a black level)
 ]
 
 

@@ -1758,6 +1758,20 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_SECOND[] = { /* 0x8123a1
 
 static const struct ScriptCommand s_script_EVENT_DIVIDE_AFTER[] = { /* 0x8124268 */
     DEBUGINFO_O(1602),
+#ifdef SKY_STORY
+    /* Explorers of Sky chapter 14 (src/data/ground/sky/sky_ch14_events.h):
+     * (18, 0), after m16a0702, is EoS's EVENT_M17_01; after m17a0302's save
+     * (bit 8 at (18, 2)) Continue goes on with the way out; any other (18, x)
+     * is a map of the free roam (Chasm Cave's way in). */
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 18, 0, /* to label */ 0),
+    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH14_FLAG_SAVED, /* to label */ 1),
+    EXECUTE_MAP_VAR(GROUND_ENTER),
+  LABEL(0),
+    JUMP_SCRIPT(SKY_CH14_START),
+  LABEL(1),
+    JUMP_SCRIPT(SKY_CH14_AFTER_SAVE_EVENT),
+#else
+#line 1603
     CJUMP_SCENARIO_0(SCENARIO_MAIN),
     COND(JUDGE_EQ, 18, /* to label */ 0),
     COND(JUDGE_EQ, 19, /* to label */ 1),
@@ -1906,6 +1920,8 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_AFTER[] = { /* 0x8124268
     SET_RESCUE_CONQUERED(RESCUE_DUNGEON_FAR_OFF_SEA),
     SET_RESCUE_CONQUERED(RESCUE_DUNGEON_PURITY_FOREST),
     JUMP_SCRIPT(EVENT_M02END_L001),
+#endif
+#line 1751
 };
 
 static const struct ScriptCommand s_script_EVENT_DIVIDE_WARP_LOCK_FUNC[] = { /* 0x8124bb8 */
@@ -2086,6 +2102,7 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L002[] = { /* 0x8125270
 #include "sky/sky_ch11_events.h"
 #include "sky/sky_ch12_events.h"
 #include "sky/sky_ch13_events.h"
+#include "sky/sky_ch14_events.h"
 #include "sky/sky_cafe_events.h"
 
 static const struct ScriptCommand s_script_EVENT_M01E01A_L003[] = {
@@ -6148,11 +6165,26 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M02E02H_L001] =           { EVENT_M02E02H_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02H_L001"),           s_script_EVENT_M02E02H_L001           },
 #endif
 #line 5542
+#ifdef SKY_STORY
+    /* Explorers of Sky chapter 14 (include/sky_story.h, src/data/ground/sky/sky_ch14_events.h) */
+    [EVENT_M02END_L001] =            { EVENT_M02END_L001,            SCRIPT_TYPE_10, _("EVENT_M02END_L001"),            s_script_SKY_CH14_START               },
+#else
+#line 5542
     [EVENT_M02END_L001] =            { EVENT_M02END_L001,            SCRIPT_TYPE_10, _("EVENT_M02END_L001"),            s_script_EVENT_M02END_L001            },
+#endif
+#line 5543
     [EVENT_S00E01A_L001] =           { EVENT_S00E01A_L001,           SCRIPT_TYPE_10, _("EVENT_S00E01A_L001"),           s_script_EVENT_S00E01A_L001           },
     [EVENT_S00E01A_L002] =           { EVENT_S00E01A_L002,           SCRIPT_TYPE_10, _("EVENT_S00E01A_L002"),           s_script_EVENT_S00E01A_L002           },
+#ifdef SKY_STORY
+    /* Explorers of Sky chapter 14 (include/sky_story.h, src/data/ground/sky/sky_ch14_events.h) */
+    [EVENT_S00E01A_L003] =           { EVENT_S00E01A_L003,           SCRIPT_TYPE_10, _("EVENT_S00E01A_L003"),           s_script_SKY_CH14_JAILERS             },
+    [EVENT_S00E01A_L004] =           { EVENT_S00E01A_L004,           SCRIPT_TYPE_10, _("EVENT_S00E01A_L004"),           s_script_SKY_CH14_AFTER_SAVE          },
+#else
+#line 5545
     [EVENT_S00E01A_L003] =           { EVENT_S00E01A_L003,           SCRIPT_TYPE_10, _("EVENT_S00E01A_L003"),           s_script_EVENT_S00E01A_L003           },
     [EVENT_S00E01A_L004] =           { EVENT_S00E01A_L004,           SCRIPT_TYPE_10, _("EVENT_S00E01A_L004"),           s_script_EVENT_S00E01A_L004           },
+#endif
+#line 5547
     [EVENT_S01E01A_START] =          { EVENT_S01E01A_START,          SCRIPT_TYPE_11, _("EVENT_S01E01A_START"),          s_script_EVENT_S01E01A_START          },
     [EVENT_S01E01A_CONTINUE] =       { EVENT_S01E01A_CONTINUE,       SCRIPT_TYPE_11, _("EVENT_S01E01A_CONTINUE"),       s_script_EVENT_S01E01A_CONTINUE       },
     [EVENT_S01E01A_END] =            { EVENT_S01E01A_END,            SCRIPT_TYPE_11, _("EVENT_S01E01A_END"),            s_script_EVENT_S01E01A_END            },

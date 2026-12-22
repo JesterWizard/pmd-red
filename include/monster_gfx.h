@@ -570,6 +570,7 @@ extern const SiroArchive gAxDrowzeesky;
 extern const SiroArchive gAxKecleonsky;
 extern const SiroArchive gAxMagnemitesky;
 extern const SiroArchive gAxGrovylesky;
+extern const SiroArchive gAxSableyesky;
 extern const SiroArchive gAxDuskullsky;
 extern const SiroArchive gAxKangaskhansky;
 extern const SiroArchive gAxMarowaksky;

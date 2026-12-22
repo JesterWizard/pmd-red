@@ -27,8 +27,10 @@
 #ifndef SKY_DROP_ax_delcatty
 #include "data/ax/delcatty.h"
 #endif
+#ifndef SKY_STORY /* the sky build uses gAxSableyesky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_sableye
 #include "data/ax/sableye.h"
+#endif
 #endif
 #ifndef SKY_DROP_ax_mawile
 #include "data/ax/mawile.h"

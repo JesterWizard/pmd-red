@@ -74,16 +74,16 @@ song sky_se_0110,  3,  3    @ 369: SE_NUM_MOTION_ANIM_4_13
 song sky_se_0111,  4,  4    @ 370: SE_NUM_MOTION_ANIM_4_14
 song seq_371,  5,  5
 song sky_se_0306,  5,  5    @ 372: SE_NUM_MOTION_WAVE_LARGE
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
+song sky_se_1c12,  5,  5    @ 373: SE_NUM_EVENT_MAIN17_KESSYOU_L
+song sky_se_1c13,  5,  5    @ 374: SE_NUM_EVENT_MAIN17_DOOR
+song sky_se_1c14,  5,  5    @ 375: SE_NUM_EVENT_MAIN17_YAMIRAMI_01
+song sky_se_1c15,  5,  5    @ 376: SE_NUM_EVENT_MAIN17_MEKAKUSHI
+song sky_se_1c17,  5,  5    @ 377: SE_NUM_EVENT_MAIN17_HIKARIDAMA
+song sky_se_1c18,  5,  5    @ 378: SE_NUM_EVENT_MAIN17_APPEAR
+song sky_se_1c19,  5,  5    @ 379: SE_NUM_EVENT_MAIN17_ASHIOTO
+song sky_se_1c1a,  5,  5    @ 380: SE_NUM_EVENT_MAIN15_KAMAE_02
+song sky_se_1c1c,  5,  5    @ 381: SE_NUM_EVENT_MAIN17_YAMIRAMI_02_L
+song sky_se_1406,  5,  5    @ 382: SE_NUM_EVENT_EFF_FLASH_HEAVY_02
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0
