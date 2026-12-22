@@ -8,6 +8,10 @@
 #include "file_system.h"
 #include "ground_assets.h"
 #include "ground_bg_tile_stream.h"
+#ifdef SKY_STORY
+#include "custom_graphics.h"
+#include "palette_owners.h"
+#endif
 #include "map_files_table.h"
 #include "code_8004AA0.h"
 #include "graphics_memory.h"
@@ -16,6 +20,9 @@
 #include "unk_dungeon_load.h"
 #include "palette_fade_util.h"
 #include "constants/dungeon.h"
+#ifdef SKY_STORY
+#include "sky_story.h"
+#endif
 
 // This file most likely deals with map loading and writing to VRAM. It even has a custom decompression function.
 
@@ -246,6 +253,10 @@ void sub_80A2E64(GroundBg *groundBg)
     groundBg->unk52A = 1;
 }
 
+#ifdef SKY_STORY
+EWRAM_INIT bool8 gSkyKeepTilemaps = FALSE; /* GroundMap_SkySwapPanel */
+#endif
+
 void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
 {
     SubStruct_0 *sub0Ptr;
@@ -411,6 +422,10 @@ void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
         groundBg->unk471 = 0;
     }
     else {
+#ifdef SKY_STORY
+        gSkyMapUsesCoinBank = groundBg->unk52C.unk0 <= POKE_COIN_PAL_BANK_TOWN_PORTRAIT
+            && groundBg->unk52C.unk0 + min(bplHeader->numPalettes, groundBg->unk52C.unk2) > POKE_COIN_PAL_BANK_TOWN_PORTRAIT;
+#endif
         for (i = 0; i < bplHeader->numPalettes && i < groundBg->unk52C.unk2; i++) {
             sub_8003810(r5++, str2);
             sub_809971C(r5, (RGB_Array*)rgbPal, 15);
@@ -478,6 +493,28 @@ void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
     vramPtr = (void *)(VRAM + 0x8000 + (groundBg->unk52C.unk4 + layerSpecs->numTiles) * 32);
     for (id = 0; id < 2; id++) {
         SubStruct_3E0 *sub3E0 = &groundBg->unk3E0[id];
+#ifdef SKY_STORY
+        if (mapFilesPtr->bpaFileNames[id] != NULL && GroundBgTileStream_IsActive()) {
+            /* A streamed map's stream BPA (tools/convert_eos_ground_map.py):
+             * its tiles are in the streamed pool, which animates them. The
+             * file stays open in bpaFile; this slot's RT animation stays off. */
+            sub3E0->unk0 = 0;
+            sub3E0->unk1 = 0;
+            sub3E0->unk4 = 0;
+            sub3E0->unk2 = 0;
+            sub3E0->unkC = 0;
+            sub3E0->unk14 = 0;
+            sub3E0->unk10 = 0;
+            sub3E0->unk1C = 0;
+            sub3E0->unk18 = 0;
+            sub3E0->unk20 = 0;
+            sub3E0->unk24 = 0;
+            sub3E0->bpaFile = OpenGroundFileAndGetFileDataPtr(mapFilesPtr->bpaFileNames[id], &gGroundFileArchive);
+            if (id == 0)
+                GroundBgTileStream_SetAnim(sub3E0->bpaFile->data);
+        }
+        else
+#endif
         if (mapFilesPtr->bpaFileNames[id] != NULL) {
             const struct BpaHeader *bpaHeader;
             const void *r1, *r0;
@@ -536,6 +573,11 @@ void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
          * the 640-slot 8bpp pool, thrash the cache, and leave font-alias garbage
          * for the first real camera rebuild. Publish blanks; first sub_80A4764
          * at the player camera is the only Remap. */
+#ifdef SKY_STORY
+        if (gSkyKeepTilemaps)
+            ; /* the picture stays up until the camera's next remap */
+        else
+#endif
         if (groundBg->mapRender[0].numBgs > 1)
             ClearDoubleBgTilemaps(&groundBg->mapRender[0]);
         else
@@ -627,7 +669,14 @@ void sub_80A3440(GroundBg *groundBg, s32 mapFileId_, const DungeonLocation *dung
     groundBg->decompressedBMAData = bmaData;
     sub_80ADD9C(&groundBg->unk43C, &groundBg->unk440, (void *)(VRAM + 0x8000), groundBg->tileMappings, groundBg->chunkMappings[0], dungLoc, a3, 0x40, bmaHeader->mapHeightChunks, groundBg->unk544, 0);
     // Unused return values
+#ifdef SKY_STORY
+    /* The sky build's Beach Cave palette / colour files are not archive files. */
+    if (!SkyStory_IsSkyTilesetFile(groundBg->unk43C))
+#endif
     GetFileDataPtr(groundBg->unk43C, 0);
+#ifdef SKY_STORY
+    if (!SkyStory_IsSkyTilesetFile(groundBg->unk440))
+#endif
     GetFileDataPtr(groundBg->unk440, 0);
 
     {
@@ -957,6 +1006,14 @@ static void InitMapTilemapRenderContext(MapRender *mapRender, GroundBg *groundBg
 static void UpdateMapCameraPosition(MapRender *mapRender, PixelPos *cameraPos)
 {
     mapRender->cameraPos.x = cameraPos->x;
+#ifdef SKY_STORY
+    /* The health and safety screen's camera sits at x = -1: the BG offset
+     * (-1 % 8) then shows the tilemap's last pixel column (not drawn for the
+     * map: Red's black, or tiles left over from an earlier screen) down the
+     * screen's left edge. A map at least a screen wide starts at its edge. */
+    if (mapRender->cameraPos.x < 0 && mapRender->mapSizePixels.x >= DISPLAY_WIDTH)
+        mapRender->cameraPos.x = 0;
+#endif
     mapRender->tilePos.x = mapRender->cameraPos.x / 8;
     mapRender->cameraPos.y = cameraPos->y;
     mapRender->tilePos.y = mapRender->cameraPos.y / 8;
@@ -1575,6 +1632,10 @@ void sub_80A4764(GroundBg *groundBg)
             sub3E0Ptr->unk4 = *(u32 *)(sub3E0Ptr->unk14);
         }
     }
+#ifdef SKY_STORY
+    if (groundBg->layerSpecs.numTiles > groundBg->unk52C.unk6)
+        GroundBgTileStream_TickAnim();   /* this streamed map's BPA animation */
+#endif
 
     mapRender = groundBg->mapRender;
     map478 = groundBg->cameraPixelPosition;

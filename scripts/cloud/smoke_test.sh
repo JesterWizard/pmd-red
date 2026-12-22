@@ -3,9 +3,10 @@
 #
 # Usage: scripts/cloud/smoke_test.sh [--build] [--rom PATH] [--out DIR]
 #
-#   --build     run make -j"$(nproc)" first (log: build/smoke/make.log)
+#   --build     run make -j"$(nproc)" first (log: $PMD_RED_ARTIFACTS/smoke/make.log)
 #   --rom PATH  ROM to test (default: pmd_red.gba); relative to the repo root
-#   --out DIR   capture directory (default: build/smoke); relative to the repo root
+#   --out DIR   capture directory (default: $PMD_RED_ARTIFACTS/smoke, i.e.
+#               /tmp/pmd-red/smoke); relative paths are from the repo root
 #   -h, --help  show this help and exit 0
 #
 # The ROM is emulated for 1800 frames with a fixed button script, and six
@@ -24,16 +25,17 @@ usage() {
 	cat <<'EOF'
 usage: scripts/cloud/smoke_test.sh [--build] [--rom PATH] [--out DIR]
 
-  --build     run make -j"$(nproc)" first (log: build/smoke/make.log)
+  --build     run make -j"$(nproc)" first (log: $PMD_RED_ARTIFACTS/smoke/make.log)
   --rom PATH  ROM to test (default: pmd_red.gba)
-  --out DIR   capture directory (default: build/smoke)
+  --out DIR   capture directory (default: $PMD_RED_ARTIFACTS/smoke)
   -h, --help  show this help and exit
 EOF
 }
 
 BUILD=0
 ROM="pmd_red.gba"
-OUT="build/smoke"
+ARTIFACTS="${PMD_RED_ARTIFACTS:-${TMPDIR:-/tmp}/pmd-red}"
+OUT="$ARTIFACTS/smoke"
 while [[ $# -gt 0 ]]; do
 	case "$1" in
 	--build)
@@ -80,11 +82,11 @@ finish() {
 }
 
 if [[ $BUILD -eq 1 ]]; then
-	mkdir -p build/smoke
-	echo "building: make -j$(nproc) (log: build/smoke/make.log)"
-	if ! make -j"$(nproc)" >build/smoke/make.log 2>&1; then
-		tail -n 40 build/smoke/make.log
-		fail "make failed (full log: $ROOT/build/smoke/make.log)"
+	mkdir -p "$OUT"
+	echo "building: make -j$(nproc) (log: $OUT/make.log)"
+	if ! make -j"$(nproc)" >"$OUT/make.log" 2>&1; then
+		tail -n 40 "$OUT/make.log"
+		fail "make failed (full log: $OUT/make.log)"
 		finish
 	fi
 fi
@@ -138,7 +140,9 @@ if [[ $N -gt 0 ]]; then
 	DISTINCT=$(printf '%s\n' "${RECS[@]}" | awk '{print $3}' | sort -u | wc -l)
 	for ((i = 0; i < N - 1; i++)); do
 		read -r F C _ _ <<<"${RECS[$i]}"
-		if [[ -z $EARLY_OK && $C -ge 16 ]]; then
+		# >= 8: the sky build's EoS boot screens (Nintendo logo, ESRB notice)
+		# are grey antialiased art with ~14 colours; the warning text has 2.
+		if [[ -z $EARLY_OK && $C -ge 8 ]]; then
 			EARLY_OK="frame $F colors=$C"
 		fi
 	done
@@ -157,9 +161,9 @@ else
 fi
 
 if [[ -n $EARLY_OK ]]; then
-	pass "intro graphics rendered: $EARLY_OK before the final capture (>= 16 colors)"
+	pass "intro graphics rendered: $EARLY_OK before the final capture (>= 8 colors)"
 else
-	fail "no intro graphics: no capture before the final one had >= 16 colors"
+	fail "no intro graphics: no capture before the final one had >= 8 colors"
 fi
 
 if [[ -n $LAST_P ]]; then

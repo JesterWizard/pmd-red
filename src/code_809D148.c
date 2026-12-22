@@ -32,6 +32,18 @@ struct unkStruct_20399E8
 };
 
 static EWRAM_DATA struct unkStruct_20399E8 sUnknown_20399E8 = {0};
+#ifdef SKY_STORY
+/* TRUE after SkyCamera_SetView (EoS camera_SetMyself / SetMyPosition): the
+ * scene placed the camera, so a player spawned later in the scene does not
+ * take it back (GroundLives_Add). Cleared by the next map's camera reset and by
+ * any camera follow command. */
+static EWRAM_DATA bool8 sSkyCameraPinned = FALSE;
+
+bool8 SkyCamera_IsPinned(void)
+{
+    return sSkyCameraPinned;
+}
+#endif
 
 void sub_809D0AC(void)
 {
@@ -46,6 +58,9 @@ static const PixelPos sPixelPosZero = {0, 0};
 
 void sub_809D0BC(void)
 {
+#ifdef SKY_STORY
+    sSkyCameraPinned = FALSE;
+#endif
     sUnknown_20399E8.unk3C = sPixelPosZero;
     sUnknown_20399E8.unk44 = 0;
     sub_809D158(0, &sPixelPosZero);
@@ -100,6 +115,9 @@ void sub_809D158(s32 r0, const PixelPos *r1)
 
 void sub_809D170(s32 r0, s32 r1)
 {
+#ifdef SKY_STORY
+    sSkyCameraPinned = FALSE;
+#endif
     sUnknown_20399E8.unk0 = r0;
     sUnknown_20399E8.unk8 = 0;
     sUnknown_20399E8.unk4 = r1;
@@ -295,3 +313,45 @@ void sub_809D25C(void)
 
 void nullsub_120(void)
 {}
+
+#ifdef SKY_STORY
+/* Explorers of Sky demake: move the (fixed) camera by (dx, dy) pixels at
+ * speed/256 pixels a frame, without waiting (EoS MovePositionOffset on the
+ * camera performer). */
+void SkyCamera_MoveBy(s32 dx, s32 dy, s32 speed)
+{
+    /* A move given while one is under way adds to it (a diagonal move is a
+     * SKY_CAMERA_MOVE and a SKY_CAMERA_MOVE_X in a row). */
+    PixelPos from = sUnknown_20399E8.unk8 == 1 ? sUnknown_20399E8.unk1C : sUnknown_20399E8.unk14;
+
+    sUnknown_20399E8.unk0 = 0;
+    sUnknown_20399E8.unk1C.x = from.x + dx * 256;
+    sUnknown_20399E8.unk1C.y = from.y + dy * 256;
+    sUnknown_20399E8.unkC = speed;
+    sUnknown_20399E8.unk8 = 1;
+}
+
+/* Put the (fixed) camera's view top-left at map pixel (x, y) at once
+ * (sub_809D25C turns the camera position into the view's top-left). */
+void SkyCamera_SetView(s32 x, s32 y)
+{
+    PixelPos pos;
+
+    pos.x = x * 256 + 30976 + 0x80;
+    pos.y = y * 256 + 20480 + 2944;
+    sub_809D158(0, &pos);
+    sUnknown_20399E8.unk14 = pos;
+    sSkyCameraPinned = TRUE;
+}
+
+/* As SkyCamera_SetView, but get there at speed/256 pixels a frame. */
+void SkyCamera_PanTo(s32 x, s32 y, s32 speed)
+{
+    sUnknown_20399E8.unk0 = 0;
+    sUnknown_20399E8.unk1C.x = x * 256 + 30976 + 0x80;
+    sUnknown_20399E8.unk1C.y = y * 256 + 20480 + 2944;
+    sUnknown_20399E8.unkC = speed;
+    sUnknown_20399E8.unk8 = 1;
+    sSkyCameraPinned = TRUE;
+}
+#endif

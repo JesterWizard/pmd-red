@@ -849,7 +849,13 @@ bool8 CheckQuest(s32 questID)
     case QUEST_CAN_RECRUIT:
         return ScriptVarScenarioAfter(SCENARIO_MAIN, 5, 0);
     case QUEST_SQUARE_ASLEEP:
+#ifdef SKY_STORY
+        /* Red's fugitive arc puts the square to sleep from (11, 0) to (13, 0),
+         * which is EoS's chapter 10: EoS's shops stay awake there. */
+        return FALSE;
+#else
         return (ScriptVarScenarioAfter(SCENARIO_MAIN, 11, 0) && ScriptVarScenarioBefore(SCENARIO_MAIN, 13, 0));
+#endif
     case QUEST_UNK5:
         return (ScriptVarScenarioAfter(SCENARIO_MAIN, 11, 3) && ScriptVarScenarioBefore(SCENARIO_MAIN, 15, 0));
     case QUEST_REACHED_POSTGAME:

@@ -39,6 +39,9 @@
 #include "dungeon_kecleon_shop.h"
 #include "dungeon_strings.h"
 #include "dungeon_entity_movement.h"
+#ifdef SKY_STORY
+#include "sky_eos_items.h"
+#endif
 
 #define REGULAR_ATTACK_INDEX 4
 
@@ -994,6 +997,12 @@ void HandleUseOrbAction_Async(Entity *pokemon)
         }
 
         if (r8) {
+#ifdef SKY_STORY
+            if (EosItems_IsOrb(IVar5.id)) {
+                r4 = EosItems_UseOrb_Async(pokemon, IVar5.id);
+            }
+            else
+#endif
             if ((IVar5.id == ITEM_SWITCHER_ORB) || (IVar5.id == ITEM_POUNCE_ORB)) {
                 sub_8044DF0(pokemon, 0, 122);
                 move.moveFlags |= MOVE_FLAG_SET;

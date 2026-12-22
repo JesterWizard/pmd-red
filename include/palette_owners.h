@@ -33,6 +33,9 @@
 #define FONT_SLOT_SHADOW 8
 #define FONT_SLOT_HP5_GOLDISH 10
 #define ITEM_PINK_SLOT 11
+/* Sky build: EoS's [CS:Z] (Exclusive Item names) in slot 10, only while the Swap
+ * Shop is open (the dungeon HUD owns it otherwise). */
+#define ITEM_EXCL_SLOT FONT_SLOT_HP5_GOLDISH
 #define FONT_SLOT_HUD_LABEL 12
 #define FONT_SLOT_HUD_13 13
 #define FONT_SLOT_HUD_14 14
@@ -95,6 +98,15 @@
 #define ITEM_PINK_R 255
 #define ITEM_PINK_G 119
 #define ITEM_PINK_B 199
+/* Sky build: EoS's item colour ([CS:I]: item names in the Treasure Bag and
+ * the dungeon log), measured on melonDS as F8C8C8. */
+#define SKY_ITEM_PINK_R 248
+#define SKY_ITEM_PINK_G 200
+#define SKY_ITEM_PINK_B 200
+/* EoS's Exclusive Item colour, (130,130,251) on the DS */
+#define SKY_ITEM_EXCL_R 128
+#define SKY_ITEM_EXCL_G 128
+#define SKY_ITEM_EXCL_B 248
 
 #if POKE_COIN_NUM_GOLD_TONES != 4
 #error "Poké coin must keep all 4 gold tones (town and dungeon)"

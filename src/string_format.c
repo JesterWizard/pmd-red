@@ -12,6 +12,7 @@
 #include "rescue_team_info.h"
 #include "sprite.h"
 #include "string_format.h"
+#include "ui_style.h"
 #include "bg_control.h"
 #include "custom_graphics.h"
 #include "text_1.h"
@@ -193,15 +194,145 @@ void CreateYesNoDialogueBoxAndPortrait_DefaultNo(const u8 *text, MonPortraitMsg 
     CreateMenuDialogueBoxAndPortrait(text, NULL, -1, sYesNoMenuItems_DefaultNo, NULL, 3, 0, monPortraitPtr, flags | 0x300);
 }
 
+#ifdef SKY_STORY
+/* Explorers of Sky dialogue box (measured on EoS's bottom-screen box): 52 px
+ * tall with 5 px frames, in a 7-tile window from row 12 (2 transparent rows
+ * above and below, src/ui_style.c), so the bottom margin is 10 px as on the
+ * DS; text 4 px below and 6 px right of the frame's inner edge, 13 px between
+ * lines. New pages clear instead of scrolling like Red. */
+static EWRAM_INIT bool8 sSkyTextbox = FALSE;
+/* A question whose text starts with {SKY_ONE_ROW_BOX} (charmap 87 5E): a box
+ * one text row high at the screen's bottom, its menu just above it, so a long
+ * menu (the crossroads' destinations) has the room the box would take. */
+#define SKY_ONE_ROW_BOX_0 0x87
+#define SKY_ONE_ROW_BOX_1 0x5E
+#define SKY_ONE_ROW_BOX_Y 15     /* the box's window row: its rows 15-18 */
+static EWRAM_INIT bool8 sSkyOneRowBox = FALSE;
+/* the entries its menu shows (rows 1-12, above the box's top frame row 14);
+ * a longer menu scrolls with its cursor (SkyMenuSetScroll) */
+#define SKY_ONE_ROW_MENU_SHOWN 8
+#define TEXTBOX_TEXT_X (sSkyTextbox ? 5 : 4)
+#define TEXTBOX_TEXT_Y (sSkyTextbox ? 11 : 4)
+#define TEXTBOX_LINE_HEIGHT (sSkyTextbox ? 13 : 11)
+#define TEXTBOX_ARROW_Y (sSkyTextbox ? 43 : TEXTBOX_HEIGHT)
+#else
+#define TEXTBOX_TEXT_X 4
+#define TEXTBOX_TEXT_Y 4
 #define TEXTBOX_LINE_HEIGHT 11
+#define TEXTBOX_ARROW_Y TEXTBOX_HEIGHT
+#endif
 #define TEXTBOX_HEIGHT ((TEXTBOX_LINE_HEIGHT * 3) + 1)
 #define TEXTBOX_OUT_OF_SPACE(y)(y > TEXTBOX_HEIGHT)
+
+#ifdef SKY_STORY
+/* The Sky box is narrower than Red's and speaker names vary (the partner can
+ * be renamed), so the script's own line breaks can run past the box. Wrap a
+ * line that is too wide at its last space; the rest of that line joins the
+ * next one (its '\n' becomes a space) so no word is left alone on a line.
+ * Works in place: a space and a '\n' are both one byte. */
+static void SkyWrapDialogueText(u8 *str, s32 maxWidth)
+{
+    s32 width = 0;
+    u8 *lastSpace = NULL;
+    bool8 wrapped = FALSE;
+
+    while (*str != '\0') {
+        u8 c = *str;
+
+        if (c == '\n' || c == '\r') {
+            if (wrapped && c == '\n' && str[1] != '\0' && str[1] != '\n') {
+                /* carry the wrapped remainder on: the break becomes a space */
+                *str = ' ';
+                wrapped = FALSE;
+                lastSpace = str;
+                width += GetCharacter(' ') != NULL ? GetCharacter(' ')->width + gCharacterSpacing : 0;
+                str++;
+                continue;
+            }
+            width = 0;
+            lastSpace = NULL;
+            wrapped = FALSE;
+            str++;
+            continue;
+        }
+        if (c == '#') {
+            switch (str[1]) {
+            case 'n': case 'P': case 'p':
+                width = 0;
+                lastSpace = NULL;
+                wrapped = FALSE;
+                str += 2;
+                continue;
+            case '[':
+                str += 2;
+                while (*str != '\0' && *str != ']')
+                    str++;
+                if (*str == ']')
+                    str++;
+                continue;
+            case 'C': case 'c': case '~': case ';': case '.':
+                if (str[1] == '.')
+                    width += str[2];
+                str += 3;
+                continue;
+            case '_': case '=': case 'y':
+                str += 3;
+                if (*str == '.')
+                    str++;
+                continue;
+            case 'R': case 'r': case 'W': case ':': case '+':
+                str += 2;
+                continue;
+            case 'S':
+                str += 4;
+                continue;
+            case '>':
+                return; /* tab stops: leave the rest as written */
+            default:
+                break;
+            }
+        }
+        {
+            u32 chr;
+            u8 *next = (u8 *)GetNextCharFromStr(str, &chr);
+
+            if (chr == ' ') {
+                lastSpace = str;
+            }
+            if (chr == '`') {
+                width += 6;
+            }
+            else if (chr != 0x82A0 && chr != 0x82A2) {
+                const unkChar *glyph = GetCharacter(chr);
+                if (glyph != NULL)
+                    width += glyph->width + gCharacterSpacing;
+            }
+            if (width > maxWidth && lastSpace != NULL) {
+                *lastSpace = '\n';
+                str = lastSpace + 1;
+                width = 0;
+                lastSpace = NULL;
+                wrapped = TRUE;
+                continue;
+            }
+            str = next;
+        }
+    }
+}
+#endif
 
 // arm9.bin::0201D700
 void CreateMenuDialogueBoxAndPortrait(const u8 *text, void *a1, u32 r9, const MenuItem *menuItems, void *arg_0, u32 a5, u32 unknownUnused, MonPortraitMsg *monPortraitPtr, u16 flags)
 {
     bool8 portraitOn = FALSE;
 
+#ifdef SKY_STORY
+    sSkyOneRowBox = FALSE;
+    if (menuItems != NULL && text != NULL && text[0] == SKY_ONE_ROW_BOX_0 && text[1] == SKY_ONE_ROW_BOX_1) {
+        sSkyOneRowBox = TRUE;
+        text += 2;
+    }
+#endif
     FormatString(text, sDialogueTextBuffer, sDialogueTextBuffer + DIALOGUE_TEXT_BUFFER_SIZE - 1, flags);
     sCurrStr = sDialogueTextBuffer;
     sTextPrintStruct.unk24 = a1;
@@ -216,6 +347,23 @@ void CreateMenuDialogueBoxAndPortrait(const u8 *text, void *a1, u32 r9, const Me
     else {
         sDialogueBoxWinTemplates.id[0] = sDialogueBoxWindowTemplate;
     }
+#ifdef SKY_STORY
+    sSkyTextbox = !(flags & STR_FORMAT_FLAG_ONLY_TEXT) && UiStyleIsSky();
+    if (sSkyTextbox) {
+        sDialogueBoxWinTemplates.id[0].pos.y = 12;
+        sDialogueBoxWinTemplates.id[0].height = 7;
+        sDialogueBoxWinTemplates.id[0].totalHeight = 8;
+        if (sSkyOneRowBox) {
+            /* the frames' rows, one text row (11-23 px) between them */
+            sDialogueBoxWinTemplates.id[0].pos.y = SKY_ONE_ROW_BOX_Y;
+            sDialogueBoxWinTemplates.id[0].height = 4;
+            sDialogueBoxWinTemplates.id[0].totalHeight = 5;
+        }
+    }
+    else {
+        sSkyOneRowBox = FALSE;
+    }
+#endif
 
     /* Café window tiles are 128..383 (256 slots before UI maps). A 26-wide
      * dialogue + 5×5 portrait + side menu is 257 tiles — one over. Shrink
@@ -233,6 +381,11 @@ void CreateMenuDialogueBoxAndPortrait(const u8 *text, void *a1, u32 r9, const Me
 
         sDialogueBoxWinTemplates.id[1].pos.x = monPortraitPtr->pos.x;
         sDialogueBoxWinTemplates.id[1].pos.y = monPortraitPtr->pos.y;
+#ifdef SKY_STORY
+        /* EoS: 14 px between a bottom portrait's frame (4 px) and the box. */
+        if (sSkyTextbox && sDialogueBoxWinTemplates.id[1].pos.y > 5)
+            sDialogueBoxWinTemplates.id[1].pos.y = 5;
+#endif
         sDialogueBoxWinTemplates.id[1].width = 5;
         sDialogueBoxWinTemplates.id[1].height = 5;
         sDialogueBoxWinTemplates.id[1].totalHeight = 5;
@@ -265,10 +418,15 @@ void CreateMenuDialogueBoxAndPortrait(const u8 *text, void *a1, u32 r9, const Me
     }
     ResetUnusedInputStruct();
     ShowWindows(&sDialogueBoxWinTemplates, TRUE, TRUE);
-    sTextPrintStruct.x = 4;
-    sTextPrintStruct.y = 4;
+#ifdef SKY_STORY
+    /* 3 px right margin, a little under the 5 px on the left */
+    if (sSkyTextbox)
+        SkyWrapDialogueText(sDialogueTextBuffer, sDialogueBoxWinTemplates.id[0].width * 8 - TEXTBOX_TEXT_X - 3);
+#endif
+    sTextPrintStruct.x = TEXTBOX_TEXT_X;
+    sTextPrintStruct.y = TEXTBOX_TEXT_Y;
     sTextPrintStruct.arrowSpritePosX = 112;
-    sTextPrintStruct.arrowSpritePosY = (gWindows[0].y * 8) + TEXTBOX_HEIGHT;
+    sTextPrintStruct.arrowSpritePosY = (gWindows[0].y * 8) + TEXTBOX_ARROW_Y;
     sTextPrintStruct.unk10 = 7;
     sTextPrintStruct.unk1C = 0;
     sTextPrintStruct.waitButtonPress = 0;
@@ -366,7 +524,7 @@ void DrawDialogueBoxString_Async(void)
                      }
 
                      if (*str == '\r' || *str == '\n') {
-                        sTextPrintStruct.x = 4;
+                        sTextPrintStruct.x = TEXTBOX_TEXT_X;
                         sTextPrintStruct.y += TEXTBOX_LINE_HEIGHT;
                         str++;
                      }
@@ -388,7 +546,7 @@ void DrawDialogueBoxString_Async(void)
                             break;
                         }
                         else {
-                            sTextPrintStruct.y = 4;
+                            sTextPrintStruct.y = TEXTBOX_TEXT_Y;
                         }
                      }
                      txtSpeed--;
@@ -525,14 +683,18 @@ void DrawDialogueBoxString_Async(void)
                         sPrintStringState = 11;
                     }
                     else if (sPrintStringState == 8) {
-                        sTextPrintStruct.x = 4;
+                        sTextPrintStruct.x = TEXTBOX_TEXT_X;
                         if (TEXTBOX_OUT_OF_SPACE(sTextPrintStruct.y)) {
-                            sTextPrintStruct.y = 4;
+                            sTextPrintStruct.y = TEXTBOX_TEXT_Y;
                             if (sStringFormatFlags & STR_FORMAT_FLAG_ONLY_TEXT) {
                                 CallPrepareTextbox_8008C54(0);
                                 sPrintStringState = STATE_PRINT_CHAR;
                             }
-                            else if (sTextPrintStruct.unk1C != 0) {
+                            else if (sTextPrintStruct.unk1C != 0
+#ifdef SKY_STORY
+                                     || sSkyTextbox
+#endif
+                                     ) {
                                 CallPrepareTextbox_8008C54(0);
                                 sPrintStringState = STATE_PRINT_CHAR;
                             }
@@ -550,7 +712,7 @@ void DrawDialogueBoxString_Async(void)
                     }
 
                     sTextPrintStruct.arrowSpritePosX = 0x70;
-                    sTextPrintStruct.arrowSpritePosY = (gWindows[0].y * 8) + TEXTBOX_HEIGHT;
+                    sTextPrintStruct.arrowSpritePosY = (gWindows[0].y * 8) + TEXTBOX_ARROW_Y;
                 }
                 keepLooping = FALSE;
             }
@@ -605,8 +767,14 @@ static void GetDialogueMenuSize(const MenuItem *menuItem, s32 *width, s32 *heigh
     s32 r5 = 0;
     s32 r7 = 0;
     s32 i;
+    s32 maxItems = 10;
 
-    for (i = 0; i < 10; menuItem++, i++) {
+#ifdef SKY_STORY
+    /* a scrolling menu: all its entries' widths, the shown ones' height */
+    if (sSkyOneRowBox)
+        maxItems = 64;
+#endif
+    for (i = 0; i < maxItems; menuItem++, i++) {
         s32 val;
         const u8 *linePtr;
 
@@ -634,6 +802,10 @@ static void GetDialogueMenuSize(const MenuItem *menuItem, s32 *width, s32 *heigh
         }
     }
 
+#ifdef SKY_STORY
+    if (sSkyOneRowBox && r5 > SKY_ONE_ROW_MENU_SHOWN * 12)
+        r5 = SKY_ONE_ROW_MENU_SHOWN * 12;
+#endif
     *height = r5 / 8;
     if (r5 % 8)
         (*height)++;
@@ -652,6 +824,17 @@ static void sub_8014A88(void)
     sDialogueBoxWinTemplates.id[2].height = r2;
     sDialogueBoxWinTemplates.id[2].pos.x = 28 - r1;
     sDialogueBoxWinTemplates.id[2].pos.y = 14 - r2;
+#ifdef SKY_STORY
+    if (sSkyTextbox) {
+        /* its bottom frame row is row 11, which the dialogue box (from row
+         * 12) leaves free; higher, a tall menu runs into a money window */
+        sDialogueBoxWinTemplates.id[2].pos.y = 11 - r2;
+        if (sSkyOneRowBox)
+            sDialogueBoxWinTemplates.id[2].pos.y = SKY_ONE_ROW_BOX_Y - 2 - r2;
+        if (sDialogueBoxWinTemplates.id[2].pos.y < 1)
+            sDialogueBoxWinTemplates.id[2].pos.y = 1;
+    }
+#endif
     sDialogueBoxWinTemplates.id[0].flags = WINTEMPLATE_FLAG_x80;
     sDialogueBoxWinTemplates.id[1].flags = WINTEMPLATE_FLAG_x40 | WINTEMPLATE_FLAG_x80;
     if (sNeverWrittenToUnknownStructPtr != NULL) {
@@ -660,6 +843,10 @@ static void sub_8014A88(void)
     ResetUnusedInputStruct();
     ShowWindows(&sDialogueBoxWinTemplates, TRUE, FALSE);
     sub_8012D60(&gUnknown_202EBC0, sDialogueMenuItems, gUnknown_80D48A0, gUnknown_202EC18, gUnknown_202EC1C, 2);
+#ifdef SKY_STORY
+    if (sSkyOneRowBox)
+        SkyMenuSetScroll(&gUnknown_202EBC0, SKY_ONE_ROW_MENU_SHOWN);
+#endif
     if (sNeverWrittenToUnknownStructPtr != NULL) {
         sub_80073B8(3);
         PrintStringOnWindow(4, 2, sNeverWrittenToUnknownStructPtr->unk18, 3, 0);

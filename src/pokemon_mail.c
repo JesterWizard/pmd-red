@@ -20,6 +20,9 @@
 #include "naming_screen.h"
 
 #include "data/pokemon_mail.h"
+#ifdef SKY_STORY
+#include "sky_treasure.h"
+#endif
 
 // There are possibly more funcs in asm currently that belong to this file...
 
@@ -379,6 +382,16 @@ void CreateRescueDescription(unkStruct_802C39C *param_1)
         case 4: // Friend Area
             PrintStringOnWindow(68, y, gMissionRewardText[param_1->rewards.rewardType], param_1->unk0[0], 0);
             break;
+#ifdef SKY_STORY
+        case SKY_MISSION_REWARD_BOX: // EoS's treasure box (src/sky_treasure.c)
+            BufferItemName(gFormatBuffer_Items[0], SkyTreasure_RewardItem(&param_1->rewards, 0), NULL);
+            sprintfStatic(buf_1, gMissionRewardText[ITEM], gFormatBuffer_Items[0]);
+            PrintStringOnWindow(68, y, buf_1, param_1->unk0[0], 0);
+            break;
+        case SKY_MISSION_REWARD_EGG: // an Egg, for Chansey Day Care
+            PrintStringOnWindow(68, y, _("Egg"), param_1->unk0[0], 0);
+            break;
+#endif
         default:
             PrintStringOnWindow(68, y, gMissionRewardText[param_1->rewards.rewardType], param_1->unk0[0], 0);
             break;

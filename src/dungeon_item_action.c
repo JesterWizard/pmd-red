@@ -41,6 +41,9 @@
 #include "move_orb_effects_2.h"
 #include "move_orb_effects_5.h"
 #include "runtime.h"
+#ifdef SKY_STORY
+#include "sky_eos_items.h"
+#endif
 
 static void StunSeedItemAction(Entity *, Entity *);
 static void MaxElixirAction(Entity *, Entity *);
@@ -82,7 +85,7 @@ static void BlinkerSeedItemAction(Entity *, Entity *);
 static void DoomSeedItemAction(Entity *, Entity *);
 static void sub_80482FC(Entity *, Entity *, u32, u8);
 static bool8 ApplyBerrySeedEffect(Entity *pokemon, Entity *target, Item *item, u8 param_3);
-static bool8 IsNaturalGifterItem(u8 itemId);
+static bool8 IsNaturalGifterItem(ItemId itemId);
 static void SpreadNaturalGifterEffects(Entity *pokemon, Entity *eater, Item *item, u8 param_3);
 
 void sub_80479B8(bool8 param_1, bool8 param_2, u8 param_3, Entity *pokemon, Entity *target, Item *item)
@@ -204,6 +207,18 @@ void sub_80479B8(bool8 param_1, bool8 param_2, u8 param_3, Entity *pokemon, Enti
             case ITEM_PLAIN_SEED:
             case ITEM_RAWST_BERRY:
             case ITEM_HUNGER_SEED:
+#ifdef SKY_STORY
+            case ITEM_X_EYE_SEED:
+            case ITEM_PURE_SEED:
+            case ITEM_VIOLENT_SEED:
+            case ITEM_DROPEYE_SEED:
+            case ITEM_REVISER_SEED:
+            case ITEM_SLIP_SEED:
+            case ITEM_VIA_SEED:
+            case ITEM_DOUGH_SEED:
+            case ITEM_MIX_ELIXIR:
+            case ITEM_OREN_BERRY:
+#endif
                 ApplyBerrySeedEffect(pokemon, target, item, param_3);
                 break;
             case ITEM_GINSENG:
@@ -343,7 +358,7 @@ void sub_80479B8(bool8 param_1, bool8 param_2, u8 param_3, Entity *pokemon, Enti
 
 UNUSED static void nullsub_205(void) { }
 
-static bool8 IsNaturalGifterItem(u8 itemId)
+static bool8 IsNaturalGifterItem(ItemId itemId)
 {
     switch (itemId) {
         case ITEM_HEAL_SEED:
@@ -436,7 +451,11 @@ static bool8 ApplyBerrySeedEffect(Entity *pokemon, Entity *target, Item *item, u
             HungerSeedItemAction(pokemon, target);
             return TRUE;
         default:
+#ifdef SKY_STORY
+            return EosItems_ApplyFood(pokemon, target, item->id);
+#else
             return FALSE;
+#endif
     }
 }
 

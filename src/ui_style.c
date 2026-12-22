@@ -1,5 +1,6 @@
 #include "global.h"
 #include "globaldata.h"
+#include "bg_palette_buffer.h"
 #include "cpu.h"
 #include "def_filearchives.h"
 #include "file_system.h"
@@ -35,7 +36,14 @@ struct SkyFrameTint
  * pink / blue averaged along JPEG frame edges), rounded to GBA 5-bit steps.
  * Indexed by enum windowColor. */
 static const struct SkyFrameTint sSkyFrameTints[NUM_WINDOW_COLORS] = {
+#ifdef SKY_STORY
+    /* Measured on EoS's dialogue and portrait frames (DeSmuME, lossless):
+     * 2828C0 inner line, 3030F8 / 4050F8 inner blue, 5068F8-90C0F8 mid
+     * blue, C0E8F8 / E0F8F8 light band. */
+    [WINDOW_COLOR_BLUE]  = { RGB8(40, 40, 192), RGB8(56, 64, 248),  RGB8(96, 136, 248),  RGB8(224, 248, 248) },
+#else
     [WINDOW_COLOR_BLUE]  = { RGB8(40, 40, 168), RGB8(48, 48, 216),  RGB8(144, 176, 232), RGB8(224, 248, 248) },
+#endif
     [WINDOW_COLOR_RED]   = { RGB8(128, 56, 88), RGB8(160, 72, 112), RGB8(224, 104, 176), RGB8(248, 192, 240) },
     [WINDOW_COLOR_GREEN] = { RGB8(24, 120, 24), RGB8(32, 160, 32),  RGB8(72, 184, 72),   RGB8(240, 248, 240) },
 };
@@ -65,6 +73,26 @@ bool8 UiStyleIsSky(void)
     return gRuntimeConfig.ui_style == UI_STYLE_SKY;
 }
 
+#ifdef SKY_STORY
+/* EoS's top menu (and its sub-screens) uses green frames whatever the
+ * window colour option; -1 = follow the option. */
+static EWRAM_INIT s8 sSkyFrameColorOverride = -1;
+
+void SetUiStyleFrameColorOverride(s32 color)
+{
+    s32 i;
+    RGB_Struct *ptr;
+
+    sSkyFrameColorOverride = color;
+    if (!UiStyleIsSky())
+        return;
+    ApplyUiStyleToFontPalette();
+    ptr = sub_80063B0() == 1 ? &gFontPalette[0] : &gFontPalette[16];
+    for (i = 0; i < 16; ptr++, i++)
+        SetBGPaletteBufferColorArray(i + 240, ptr);
+}
+#endif
+
 void ApplyUiStyleToFontPalette(void)
 {
     const struct SkyFrameTint *tint;
@@ -75,6 +103,10 @@ void ApplyUiStyleToFontPalette(void)
         return;
 
     color = gGameOptionsRef != NULL ? gGameOptionsRef->windowColor : WINDOW_COLOR_BLUE;
+#ifdef SKY_STORY
+    if (sSkyFrameColorOverride >= 0)
+        color = sSkyFrameColorOverride;
+#endif
     if (color >= NUM_WINDOW_COLORS)
         color = WINDOW_COLOR_BLUE;
     tint = &sSkyFrameTints[color];
@@ -103,6 +135,13 @@ void LoadUiStyleChromeTiles(void)
 
         CpuCopy((void *)(FONT_CHROME_VRAM + tile * 32), &sUiStyleSkyChromeTiles[i * 32], 32);
     }
+#ifdef SKY_STORY
+    for (i = 0; i < UI_STYLE_SKY_STORY_CHROME_TILE_COUNT; i++) {
+        u32 tile = sUiStyleSkyStoryChromeTileIds[i] - FONT_CHROME_FIRST_TILE;
+
+        CpuCopy((void *)(FONT_CHROME_VRAM + tile * 32), &sUiStyleSkyStoryChromeTiles[i * 32], 32);
+    }
+#endif
 }
 
 /* Menu cursor (OBJ tile 0x3F4 of the fontsp sheet, OBJ bank 15). Sky: EoS's
@@ -172,6 +211,34 @@ void GetUiStyleDialogueTopRows(u32 rows[4])
     }
 }
 
+#ifdef SKY_STORY
+/* EoS's dialogue box is 52 px tall: a 7-row window with 2 transparent pixel
+ * rows above and below, and 5-row frames (outer mid, light, light, inner
+ * blue, inner line; inner line, inner blue, light, light, mid). */
+void GetSkyDialogueTopTileRows(u32 rows[8])
+{
+    rows[0] = 0;
+    rows[1] = 0;
+    rows[2] = 0xEEEEEEEE;
+    rows[3] = 0xFFFFFFFF;
+    rows[4] = 0xFFFFFFFF;
+    rows[5] = 0x99999999;
+    rows[6] = 0xDDDDDDDD;
+    rows[7] = 0;
+}
+
+void GetSkyDialogueBottomTileRows(u32 rows[6])
+{
+    /* rows 1-5 of the last tile row (row 0 is text, 6-7 transparent) */
+    rows[0] = 0xDDDDDDDD;
+    rows[1] = 0x99999999;
+    rows[2] = 0xFFFFFFFF;
+    rows[3] = 0xFFFFFFFF;
+    rows[4] = 0xEEEEEEEE;
+    rows[5] = 0;
+}
+#endif
+
 void GetUiStyleDialogueBottomRows(u32 rows[3])
 {
     if (UiStyleIsSky()) {
@@ -206,20 +273,51 @@ u16 GetUiStyleDialogueCornerTile(bool8 bottom)
 #define FLIP_H TILEMAP_FLIP_HORIZONTAL(1)
 #define FLIP_V TILEMAP_FLIP_VERTICAL(1)
 
+#ifdef SKY_STORY
+/* EoS menu windows (measured on DeSmuME): the 5 px top / bottom frame sits
+ * 2 px in from the outer tile edge with 1 px of fill inside it, the same as
+ * the dialogue box, so the corners are the dialogue box's. */
+#define SKY_TILE_DIALOGUE_TOP_LEFT     0x2E4
+#define SKY_TILE_DIALOGUE_BOTTOM_LEFT  0x2E5
+#define SKY_TILE_MENU_TOP              0x2F8
+#endif
+
 /* EoS frames are lit from the top left: the right edge gets a dark outer line,
  * so the right-hand pieces are their own tiles instead of flipped left ones. */
 static u16 RemapSkyFrameEntry(u16 entry)
 {
     switch (entry) {
+#ifdef SKY_STORY
+        case FRAME_ENTRY(0x2D8, 0):
+        case FRAME_ENTRY(0x2E8, 0):
+            return FRAME_ENTRY(SKY_TILE_DIALOGUE_TOP_LEFT, 0);
+        case FRAME_ENTRY(0x2D8, FLIP_V):
+        case FRAME_ENTRY(0x2E8, FLIP_V):
+            return FRAME_ENTRY(SKY_TILE_DIALOGUE_BOTTOM_LEFT, 0);
+        case FRAME_ENTRY(0x2D8, FLIP_H):
+        case FRAME_ENTRY(0x2E8, FLIP_H):
+            return FRAME_ENTRY(SKY_TILE_DIALOGUE_TOP_RIGHT, 0);
+        case FRAME_ENTRY(0x2D8, FLIP_H | FLIP_V):
+        case FRAME_ENTRY(0x2E8, FLIP_H | FLIP_V):
+            return FRAME_ENTRY(SKY_TILE_DIALOGUE_BOTTOM_RIGHT, 0);
+        case FRAME_ENTRY(0x2D9, 0):
+        case FRAME_ENTRY(0x2E9, 0):
+            return FRAME_ENTRY(SKY_TILE_MENU_TOP, 0);
+        case FRAME_ENTRY(0x2D9, FLIP_V):
+        case FRAME_ENTRY(0x2E9, FLIP_V):
+            return FRAME_ENTRY(SKY_TILE_MENU_TOP, FLIP_V);
+#endif
         case FRAME_ENTRY(0x2DA, FLIP_H):
         case FRAME_ENTRY(0x2EA, FLIP_H):
             return FRAME_ENTRY(SKY_TILE_RIGHT, 0);
+#ifndef SKY_STORY
         case FRAME_ENTRY(0x2D8, FLIP_H):
         case FRAME_ENTRY(0x2E8, FLIP_H):
             return FRAME_ENTRY(SKY_TILE_CORNER_TOP_RIGHT, 0);
         case FRAME_ENTRY(0x2D8, FLIP_H | FLIP_V):
         case FRAME_ENTRY(0x2E8, FLIP_H | FLIP_V):
             return FRAME_ENTRY(SKY_TILE_CORNER_BOTTOM_RIGHT, 0);
+#endif
         case FRAME_ENTRY(0x2E4, FLIP_H):
             return FRAME_ENTRY(SKY_TILE_DIALOGUE_TOP_RIGHT, 0);
         case FRAME_ENTRY(0x2E5, FLIP_H):

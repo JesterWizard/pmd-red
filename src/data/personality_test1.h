@@ -849,6 +849,27 @@ UNUSED static const u8 sUnusedLUT[NUM_PERSONALITIES] = {
     [QUIRKY ] = QUIRKY  + 1,
 };
 
+#ifdef SKY_STORY
+/* Explorers of Sky's quiz results (overlay 13's hero list, read from the EoS
+ * ROM; EoS's Quiet, Rash and Bold natures are not in Red's quiz). Every EoS
+ * hero species is still reachable. */
+static const s16 gStarters[NUM_PERSONALITIES][2] = {
+    //            MALE                FEMALE
+    [HARDY  ] = { MONSTER_TORCHIC,    MONSTER_TREECKO },
+    [DOCILE ] = { MONSTER_CHARMANDER, MONSTER_BULBASAUR },
+    [BRAVE  ] = { MONSTER_PIKACHU,    MONSTER_CHARMANDER },
+    [JOLLY  ] = { MONSTER_TOTODILE,   MONSTER_EEVEE },
+    [IMPISH ] = { MONSTER_PIPLUP,     MONSTER_CHIMCHAR },
+    [NAIVE  ] = { MONSTER_CHIMCHAR,   MONSTER_SKITTY },
+    [TIMID  ] = { MONSTER_CYNDAQUIL,  MONSTER_TURTWIG },
+    [HASTY  ] = { MONSTER_SHINX,      MONSTER_PIKACHU },
+    [SASSY  ] = { MONSTER_RIOLU,      MONSTER_TOTODILE },
+    [CALM   ] = { MONSTER_CHIKORITA,  MONSTER_CYNDAQUIL },
+    [RELAXED] = { MONSTER_PHANPY,     MONSTER_VULPIX },
+    [LONELY ] = { MONSTER_BULBASAUR,  MONSTER_MUDKIP },
+    [QUIRKY ] = { MONSTER_SQUIRTLE,   MONSTER_PIPLUP }
+};
+#else
 static const s16 gStarters[NUM_PERSONALITIES][2] = {
     //            MALE                FEMALE
     [HARDY  ] = { MONSTER_CHARMANDER, MONSTER_PIKACHU },
@@ -865,6 +886,7 @@ static const s16 gStarters[NUM_PERSONALITIES][2] = {
     [LONELY ] = { MONSTER_CUBONE,     MONSTER_PSYDUCK },
     [QUIRKY ] = { MONSTER_MEOWTH,     MONSTER_TREECKO }
 };
+#endif
 
 
 

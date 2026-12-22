@@ -7,6 +7,8 @@
 #include "code_80958E8.h"
 #include "memory.h"
 
+/* The sky build links the Wonder Mail codec again: the job system (EoS's job
+ * boards) uses the mail checks; the password screens stay closed. */
 static EWRAM_INIT u8 sUnknown_203B408 = {1};
 
 #include "data/code_803D0D8.h"
@@ -22,11 +24,13 @@ UNUSED static void sub_803D0E4(u8 a0)
     sUnknown_203B408 = a0;
 }
 
+
 // arm9.bin::020599F8
 u8 sub_803D0F0(u8 r0)
 {
     return sUnknown_80F42F0[r0];
 }
+
 
 // arm9.bin::020599E8
 u8 sub_803D100(u8 r0)

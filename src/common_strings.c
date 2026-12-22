@@ -16,6 +16,16 @@
 #include "data/locale/kecleon_bros_usa.h"
 #include "data/locale/makuhita_dojo_usa.h"
 #include "data/locale/wigglytuff_shop_usa.h"
+#ifdef SKY_STORY
+#ifdef __has_include
+/* EoS's Kecleon Market and Kangaskhan Storage lines, generated from your own
+ * EoS ROM by tools/make_sky_shop_text.py (not in the repository); without it,
+ * Red's lines. */
+#if __has_include("data/locale/sky_shops_usa.h")
+#include "data/locale/sky_shops_usa.h"
+#endif
+#endif
+#endif
 
 #endif
 

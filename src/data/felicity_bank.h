@@ -3,7 +3,11 @@ static const WindowTemplate sUnknown_80DB6DC = WIN_TEMPLATE_DUMMY;
 static const WindowTemplate sUnknown_80DB6F4 = {
     .flags = WINTEMPLATE_FLAG_NONE,
     .type = WINDOW_TYPE_NORMAL,
+#ifdef SKY_STORY
+    .pos = { 2, 1 }, /* above the side menu */
+#else
     .pos = { 2, 3 },
+#endif
     .width = 26,
     .height = 2,
     .totalHeight = 2,

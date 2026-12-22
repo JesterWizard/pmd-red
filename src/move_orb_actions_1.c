@@ -1,3 +1,4 @@
+#include "sky_exclusive.h"
 #include "global.h"
 #include "globaldata.h"
 #include "move_orb_actions_1.h"
@@ -822,6 +823,10 @@ bool8 GigaDrainMoveAction(Entity * pokemon, Entity * target, Move * move, s32 it
   flag = uVar3 != 0 ? TRUE : FALSE;
   if (flag && RollSecondaryEffect(pokemon, 0)) {
     newHP = uVar3 / 2;
+#ifdef SKY_STORY
+    if (SkyExcl_Has(pokemon, EXCL_DRAIN))
+      newHP = (uVar3 * 3) / 4;
+#endif
     entityInfo = GetEntInfo(pokemon);
     flag = TRUE;
     if (newHP < 1) {

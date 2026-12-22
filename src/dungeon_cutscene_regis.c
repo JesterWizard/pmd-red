@@ -32,7 +32,7 @@
 #include "dungeon_map.h"
 
 
-static void sub_808B1CC(u8 itemID);
+static void sub_808B1CC(ItemId itemID);
 static void SetupRegiFacingDirection(Entity *regiEntity);
 static void SetupRegirockFightHP(Entity *r0);
 static void SetupRegiceFightHP(Entity *r0);
@@ -275,7 +275,7 @@ void RegisteelPreFightDialogue(void)
   }
 }
 
-static void sub_808B1CC(u8 itemID)
+static void sub_808B1CC(ItemId itemID)
 {
     Entity *entity;
     Tile *tile;

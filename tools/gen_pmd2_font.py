@@ -110,6 +110,11 @@ def main():
             raise SystemExit(f"band {bi}: got {len(glist)} glyphs, expected {len(ids)}")
         for cid, (x0, x1) in zip(ids, glist):
             bitmap, advance = extract_glyph(ink, y0, y1, x0, x1)
+            # The punctuation band sits one row below the letters' baseline;
+            # lift the low marks onto it. High marks (quotes) already touch
+            # the top row and must not be clipped.
+            if bi == 5 and cid in (0x2C, 0x2E, 0xA1, 0x21, 0xBF, 0x3F):
+                bitmap = bitmap[1:] + [[0] * len(bitmap[0])]
             if cid in (0x2E, 0x2C, ord(":")):
                 advance = max(advance, 3)
             elif cid == ord("1"):

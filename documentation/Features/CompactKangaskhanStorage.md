@@ -57,6 +57,7 @@ Live item catalog is still `NUMBER_OF_ITEM_IDS` (240). Extra storage slots are h
 
 - Kangaskhan will refuse deposits once an id is at the per-id cap, or once total used items hit the ranked capacity (see Rank Rewards).
 - Take list follows **toolbox rules**: non-stack ids expand to one row per unit (no quantity column). Only Stick / Gravelerock stay as one stacked row with a count.
+- The sky build (`SKY_STORY`) keeps **every thrown item** (Geo Pebble, Iron Thorn, ...) as one stacked row with a count and one unit of ranked capacity, as Explorers of Sky's storage does (`IsStorageStackItem`).
 - Withdraw UI that special-cases stacks above 99 still works when the per-id cap is 255; with the default 99 cap that path is unused for full stacks.
 
 ---

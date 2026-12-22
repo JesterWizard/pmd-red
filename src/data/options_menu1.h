@@ -19,5 +19,11 @@ static const WindowTemplate sUnknown_80DBFCC = {
 
 ALIGNED(4) static const u8 sOthers[] = _("Others");
 ALIGNED(4) static const u8 sChangeSettingsPrompt[] = _("Change settings?");
+#ifdef SKY_STORY
+/* EoS's field menu > Others names */
+ALIGNED(4) static const u8 sGameOptions[] = _("Options");
+ALIGNED(4) static const u8 sHints[] = _("Game Hints");
+#else
 ALIGNED(4) static const u8 sGameOptions[] = _("Game Options");
 ALIGNED(4) static const u8 sHints[] = _("Hints");
+#endif

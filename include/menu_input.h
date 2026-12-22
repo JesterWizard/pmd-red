@@ -25,6 +25,10 @@ void ResetTouchScreenMenuInput(TouchScreenMenuInput *param_1);
 void AddMenuCursorSprite(MenuInputStruct *param_1);
 void sub_8013660(MenuInputStruct *param_1);
 void UpdateMenuCursorSpriteCoords(MenuInputStruct *param_1);
+#ifdef SKY_STORY
+// Show only `shown` entries of the menu, scrolling with the cursor (no-op if it has no more).
+void SkyMenuSetScroll(MenuStruct *menu, s32 shown);
+#endif
 void MoveMenuCursorDown(MenuInputStruct *param_1);
 void MoveMenuCursorDownWrapAround(MenuInputStruct *param_1, u8 param_2);
 void MoveMenuCursorUp(MenuInputStruct *param_1);

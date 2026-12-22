@@ -38,8 +38,13 @@ extern const u8 *const gTextStat;
 extern const u8 *const gTextPhysical;
 extern const u8 *const gTextSpecial;
 extern const u8 *const gTextPower;
+#ifdef SKY_STORY
+extern const u8 *const gStatusNames[91];
+extern const u8 *const gFormattedStatusNames[91];
+#else
 extern const u8 *const gStatusNames[89];
 extern const u8 *const gFormattedStatusNames[89];
+#endif
 extern const u8 *const gUnknown_810DD58;
 extern const u8 *const gText_IqSkills;
 extern const u8 *const gText_LevelUnkMacro;
@@ -86,7 +91,11 @@ extern const u8 *const gUnknown_810DFB4;
 extern const u8 *const gUnknown_810DFC8;
 extern const u8 *const gEvolutionStrings[4];
 extern const u8 *const gUnknown_810E02C[6];
+#ifdef SKY_STORY
+extern const StatusText gStatusDescriptions[101];
+#else
 extern const StatusText gStatusDescriptions[99];
+#endif
 extern const DungeonName gDungeonNames[NUM_DUNGEONS];
 extern const u8 *const gIQSkillNames[NUM_IQ_SKILLS];
 extern const u8 *const gIQSkillDescriptions[NUM_IQ_SKILLS];

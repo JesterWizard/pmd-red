@@ -16,5 +16,11 @@ static const WindowTemplate sUnknown_80DFCB4 = {
     NULL
 };
 
+#ifdef SKY_STORY
+/* EoS's two boards on the guild's B1F */
+ALIGNED(4) static const u8 sBulletinBoard[] = _("Job Bulletin Board");
+ALIGNED(4) static const u8 sWantedBoard[] = _("Outlaw Notice Board");
+#else
 ALIGNED(4) static const u8 sBulletinBoard[] = _("Bulletin Board");
 ALIGNED(4) static const u8 sWantedBoard[] = _("Wanted Board");
+#endif

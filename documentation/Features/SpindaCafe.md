@@ -7,6 +7,7 @@
 - [Introduction](#introduction)
 - [Behavior](#behavior)
 - [New Items](#new-items)
+- [Explorers of Sky demake](#explorers-of-sky-demake)
 - [Code Locations](#code-locations)
 - [Limitations](#limitations)
 
@@ -36,12 +37,19 @@ Unlock: stairs + indoor staff after `QUEST_CAN_ACCESS_JOBS`.
 
 1. Mix Drink → pick a Toolbox food item (berries / seeds / vitamins / food / gummis).
 2. Pick a teammate currently on the active team.
-3. Item is consumed. Message flow:
-   - Spinda: "OK! Coming right up〜♪ Watch me mix it!" (Happy portrait).
-   - **Spinda's dance:** the textbox closes and Spinda hops, spins on the spot (spin animation + eight quick turns), tail-whips, turns back to face you and hops again.
+3. Item is consumed. Message flow (EoS s30a0701):
+   - Spinda: " Added the [item]..." (EoS Joyous face).
+   - Wobbuffet: " That's right!"
+   - **Spinda's dance:** Spinda says "Shake it this way...", "Shake it that way...",
+     "And stir it all around..." and "And it's done!" while EoS's own mixing
+     animations play (`SetAnimation` 24 / 25 / 26, the converted ground groups
+     15 / 16 / 17 from `MONSTER/m_ground.bin`). The shake/stir lines use EoS's
+     `FACE_SIGH`, and "And it's done!" returns to `FACE_JOYOUS`; Spinda then
+     turns back and hops.
    - Spinda: "Ta-da! Here you go〜♪"
    - **System:** `{NAME} drank the juice!`
-   - Spinda reacts (Happy / Joyous / Sad portraits; miracle has its own line).
+   - Spinda reacts with EoS's Joyous / Normal / Worried faces; the vanilla
+     Happy / Sad faces are not used. Miracle has its own line.
    - **System:** IQ / Attack / Defense / HP / level / Ginseng rises (amounts via `{VALUE_0}`).
    - **System:** If IQ rose past a skill threshold, each newly available IQ skill is announced (same as gummi feeding).
 4. Effects:
@@ -55,7 +63,36 @@ Unlock: stairs + indoor staff after `QUEST_CAN_ACCESS_JOBS`.
    - **Good feeling** (per-item chance; skipped for vitamins / Joy / Life / Sitrus / Doom / Hunger): ingredient-specific +IQ and/or +HP from [`src/data/spinda_juice_effects.h`](../../src/data/spinda_juice_effects.h). Gummis use 25% for +2 IQ.
    - **Miracle** (~1%; Hunger Seed allowed, other permanent boosters not): +2–5 to one of HP / Atk / Sp.Atk / Def / Sp.Def / IQ, on top of the base effect.
 
-### Recycle Shop (Wynaut / Wobbuffet)
+### Recycle Shop, sky build (`STORY=sky`)
+
+The sky build runs Explorers of Sky's shop itself (`src/sky_recycle_shop.h`), read out of the NA ROM: the menus and trades from overlay 20, the draw from `SCRIPT/P01P04A/s30a0601.ssb`, the trade table from `arm9.bin` (0x020988CC) and the prize tables from `TABLEDAT/item04.dat`..`item15.dat` (`src/data/sky_recycle_shop.h`).
+
+- **Menu:** Recycle / Prize Ticket / Info / Cancel.
+- **Recycle:** ten fixed item trades that unlock as trades add up (0, 2, 4, 8, 10, .. 20) and the four tickets (4 / 6 / 8 / 10 of any items; Silver and Gold at those ranks, Prism at Diamond). Each trade counts once. Items come from storage and the bag together: fixed costs are taken from storage first; for a ticket you pick the items (A adds one, B takes one back). Throwing items and tickets can't be picked.
+- **Offer:** from 22 trades on, one unlocked Offer at a time (Protein, Calcium, Iron, Zinc, Link Box, Life Seed, Curve Band, No-Aim Scope, Patsy Band, Joy Seed). It lasts two days, a day being one dungeon adventure; once traded it is sold out until the next day.
+- **Tickets:** a traded ticket can be redeemed at once or kept. **Prize Ticket** draws with one from the bag.
+- **Bonus:** 6–20 % of trades (per the table) come with a bonus ticket, redeemed then or thrown away.
+- **Draw:** Red / Blue / Yellow card (cosmetic), then loss, win, a fake big win (consolation prize) or a big win:
+
+| Ticket | Loss | Win | Fake big win | Big win |
+|---|---|---|---|---|
+| Prize | 51 % | 30 % | 15 % | 4 % |
+| Silver | 51 % | 40 % | 5 % | 4 % |
+| Gold | 41 % | 40 % | 10 % | 9 % |
+| Prism | 31 % | 45 % | 10 % | 14 % |
+
+Differences from the DS:
+
+- Prizes Red doesn't have are left out of the tables (the Gen 4 TMs, Nectar, IQ Booster, Miracle Chest, Vile and Vanish Seed, Foe-Hold Orb); the rest keep their weights.
+- Prism Tickets need Diamond Rank (EoS: Hyper, a rank Red doesn't have).
+- The onlookers of the fake big win aren't staged (its lines are).
+- The requirement list shares the one screen with the item list.
+
+**Big-win dance.** On EoS's café map a big win stages s30a0601's dance: Ludicolo and four Bellossom come out from behind the counters to EoS's "Ludicolo Dance", with their EoS sprites and every ground group (`ludicolosky`, `bellossomsky`). The camera pans from the hero to the floor as the DS's (`SKY_CAMERA_PAN_TO`), the floor whites out at the end, and Wynaut, Wobbuffet and Spinda dance behind their counters. The shop returns result 0; the keepers' talk script spawns the sectors of gs181 (20: the keepers with dance scripts; 17 / 18 / 19: Ludicolo, then the Bellossom in pairs), cues them (cues 42 / 43 / 45 / 46), puts the keepers back (sector 1), and `SPECIAL_TEXT_RECYCLE_SHOP_RESUME` gives the prize. The dancers' scripts (`g17_dance_*` in `events/sky/scenes/sky_d02p02_scenes.scene`) are written by hand: `tools/event_editor/ch6b/cafe_spring.py` doesn't generate them. EoS's animation ids 42 / 43 / 44 are 30 / 31 / 32 in Red's table.
+
+Saved: the trade count (`itemsRecycled`), the Offer and its day. Saves from before this hold no Offer. The check is `recycle_shop` (`sky_regression.sh --rom recycle`).
+
+### Recycle Shop (Wynaut / Wobbuffet), Red story
 
 Modelled on Explorers of Sky's shop, with Red's items. Menu: **Trade / Get Ticket / Lottery / Info / Cancel**.
 
@@ -130,9 +167,20 @@ Five items use the free IDs 240–244 (`NUMBER_OF_ITEM_IDS` is now 245):
 
 The items are never in dungeon spawn tables or mail-job rewards. They are listed in `gInvalidItemIDs`, and the mail-job loop stops at `ITEM_FIRST_CUSTOM`.
 
-Adding more items: append to [`data/item/item_data.json`](../../data/item/item_data.json), `item_names.s`, `item_descriptions.s`, `include/constants/item.h`, `src/effect_data.c`, the `tools/dungeonjson` item map, and the RescueEditor name/sprite/palette arrays. Spawn sets re-encode automatically: `dungeon_item.mk` depends on the `dungeonjson` tool, and the decoders clamp at the end of the array.
+Adding more items: append to [`data/item/item_data.json`](../../data/item/item_data.json), `item_names.s`, `item_descriptions.s`, `include/constants/item.h`, `src/effect_data.c`, the `tools/dungeonjson` item map, and the RescueEditor name/sprite/palette arrays. Spawn sets re-encode automatically: `make/dungeon_item.mk` depends on the `dungeonjson` tool, and the decoders clamp at the end of the array.
 
 ---
+
+## Explorers of Sky demake
+
+The sky build (`STORY=sky`) has EoS's café under the crossroads
+(`MAP_SKY_SPINDA_CAFE`, EoS P01P04A). Its story scenes, and when the Juice Bar
+and the Recycle Shop open, are in
+[SkyDemake.md](SkyDemake.md#spindas-café-and-treasure-towns-services). The
+shops are this page's menus. The keepers stand behind counters, so A at a
+counter runs the talk on the hero; the Juice Bar talk cues Spinda's own
+actor, so EoS's mixing dialogue and dance play there too. Each `SPECIAL_TEXT`
+result's `COND_EQUAL` must come right after it (after a `LABEL` it is skipped).
 
 ## Code Locations
 
@@ -148,7 +196,7 @@ Adding more items: append to [`data/item/item_data.json`](../../data/item/item_d
 | Juice Bar | [`src/spinda_cafe.c`](../../src/spinda_cafe.c), [`include/spinda_cafe.h`](../../include/spinda_cafe.h) |
 | Good-feeling table | [`src/data/spinda_juice_effects.h`](../../src/data/spinda_juice_effects.h) |
 | Recycle Shop | [`src/recycle_shop.c`](../../src/recycle_shop.c), offers / tickets / pools in [`src/data/recycle_shop.h`](../../src/data/recycle_shop.h) |
-| Spinda's dance | Juice Bar talk + Spinda's behaviour script in the café station files (cues 40 / 41); `SPECIAL_TEXT_SPINDA_JUICE_SERVE` resumes the order after the dance |
+| Spinda's dance | Juice Bar talk + Spinda's behaviour script in the café station files (cues 40 / 41); it plays EoS `SetAnimation` 24 / 25 / 26 (converted ground groups 15 / 16 / 17), and `SPECIAL_TEXT_SPINDA_JUICE_SERVE` resumes the order after the dance. Each of the two Juice Bar texts returns -1 when the player leaves; its `COND_EQUAL(-1, …)` must come right after the `SPECIAL_TEXT` (a result is only matched by the COND commands directly after it, not after a `LABEL`), or leaving loops back into the dance |
 | Team tables | Café lives kinds 10–13; member selection `GetTeamSlotMembers` in [`src/ground_lives.c`](../../src/ground_lives.c) |
 | New items | [`include/constants/item.h`](../../include/constants/item.h), [`data/item/`](../../data/item/), Wonder Gummi in [`src/items.c`](../../src/items.c) (`GetBestGummiIndexForTypes`) and [`src/dungeon_item_action.c`](../../src/dungeon_item_action.c) |
 | Strings | [`src/data/locale/spinda_cafe_usa.h`](../../src/data/locale/spinda_cafe_usa.h) |
@@ -156,7 +204,7 @@ Adding more items: append to [`data/item/item_data.json`](../../data/item/item_d
 
 ### Map art workflow (BMA is LZ)
 
-The café BMA is read from the committed `data/map_bg_lz/T01P08m.bma.lz` (GMLZ). The BPC `data/map_bg/T01P08c.bpc` stays raw for streaming. Both are referenced in [`src/ground_map_files_10.c`](../../src/ground_map_files_10.c). Regenerating only the raw map is a trap: a new BPC paired with an old BMA garbled the room. The Makefile now has a `ground_lz.stamp` rule. It re-runs `compress_ground_assets.py` whenever a `data/map_bg/*` file (or the script) is newer than the stamp, so the committed `.lz` copies cannot go stale.
+The café BMA is read from the committed `data/map_bg_lz/T01P08m.bma.lz` (GMLZ). The BPC `data/map_bg/T01P08c.bpc` stays raw for streaming. Both are referenced in [`src/ground_map_files_10.c`](../../src/ground_map_files_10.c). Regenerating only the raw map is a trap: a new BPC paired with an old BMA garbled the room. The Makefile now has a `ground_lz.stamp` rule. It re-runs `tools/compress_ground_assets.py` whenever a `data/map_bg/*` file (or the script) is newer than the stamp, so the committed `.lz` copies cannot go stale.
 
 1. Edit `graphics/custom/spinda_cafe.png` or `tools/convert_ground_map_png.py`.
 2. `python3 tools/convert_ground_map_png.py graphics/custom/spinda_cafe.png`
@@ -181,4 +229,5 @@ The café BMA is read from the committed `data/map_bg_lz/T01P08m.bma.lz` (GMLZ).
 - Picked items are not marked in the Toolbox list during a ticket exchange. Picking the same slot twice is refused.
 - Stairs / NPC positions may need in-game tuning.
 - **Known, not fixed:** Wobbuffet's speaker name shows "Invalidity:" instead of "Wobbuffet:" (pre-existing).
-- **Known, not fixed:** Spinda's drink dialogue and dance are not yet matched to Explorers of Sky. This needs a reference script from the user.
+- Spinda's drink dialogue and dance follow EoS s30a0701 (`Shake it this way...`,
+  `And it's done!`) after the EoS welcome / pick / confirm lines.

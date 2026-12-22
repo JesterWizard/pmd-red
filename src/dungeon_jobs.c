@@ -19,6 +19,10 @@
 #include "constants/mailbox.h"
 #include "constants/wonder_mail.h"
 #include "runtime.h"
+#ifdef SKY_STORY
+#include "event_flag.h"
+#include "constants/event_flag.h"
+#endif
 
 /* Portrait for dungeon job thank-you lines when show_dungeon_portraits is on. */
 static struct MonDialogueSpriteInfo *JobThankYouPortrait(struct MonDialogueSpriteInfo *out, s16 species)
@@ -97,6 +101,12 @@ void sub_80843BC(s32 id)
                     || jobSlot->missionType == WONDER_MAIL_MISSION_TYPE_OUTLAW_HUNT)
                 && id_s32 == jobSlot->targetSpecies) {
                     jobSlot->mailType = MAIL_TYPE_UNK8;
+#ifdef SKY_STORY
+                    /* EoS's $REQUEST_CLEAR_COUNT: chapter 4's days count the
+                     * jobs done (src/data/ground/sky/sky_ch4_events.h) */
+                    if (GetScriptVarValue(NULL, CLEAR_COUNT) < 100)
+                        SetScriptVarValue(NULL, CLEAR_COUNT, GetScriptVarValue(NULL, CLEAR_COUNT) + 1);
+#endif
                 }
             }
     }

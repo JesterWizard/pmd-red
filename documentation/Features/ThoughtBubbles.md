@@ -65,7 +65,7 @@ Keep the bubble chrome and palette consistent with [`default/thought.png`](../..
 
 Each bubble lives under `graphics/custom/thought_bubbles/<name>/thought.png` (128×64 indexed PNG).
 
-Build (`graphics.mk`):
+Build (`make/graphics.mk`):
 
 - PNG → temporary linear 4bpp (`gbagfx`)
 - `tools/repack_thought_bubble_1d.py` → left then right 64×64 halves for `DISPCNT_OBJ_1D_MAP`
@@ -107,7 +107,7 @@ Keys are packed as `(main << 8) | (sub & 0xFF)` via `THOUGHT_BUBBLE_SCENARIO_KEY
 | L input | [`src/ground_lives_helper.c`](../../src/ground_lives_helper.c) (`sub_809CDC8`) |
 | Draw hook | [`src/ground_main.c`](../../src/ground_main.c) |
 | Scenario tracking | [`src/event_flag.c`](../../src/event_flag.c) (`ScenarioCalc`) |
-| Build rules | [`graphics.mk`](../../graphics.mk), [`tools/repack_thought_bubble_1d.py`](../../tools/repack_thought_bubble_1d.py) |
+| Build rules | [`make/graphics.mk`](../../make/graphics.mk), [`tools/repack_thought_bubble_1d.py`](../../tools/repack_thought_bubble_1d.py) |
 | Template art | [`graphics/custom/thought_bubbles/default/thought.png`](../../graphics/custom/thought_bubbles/default/thought.png) |
 
 | Resource | Value |

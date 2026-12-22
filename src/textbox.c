@@ -29,6 +29,14 @@
 #include "custom_portraits.h"
 #include "runtime.h"
 #include "spinda_cafe.h"
+#ifdef SKY_STORY
+#include "sky_assembly.h"
+#ifdef SKY_STORY
+#include "sky_treasure.h"
+#include "sky_swap.h"
+#endif
+#include "sky_story.h"
+#endif
 #include "ground_map.h"
 #include "ground_script.h"
 #include "gulpin_shop_801FB50.h"
@@ -200,6 +208,26 @@ ALIGNED(4) static const u8 sUndefineText[] = _("{COLOR RED_W}undefine{RESET}");
 ALIGNED(4) static const u8 sSpeechBubbleText[] = _("{SPEECH_BUBBLE}");
 ALIGNED(4) static const u8 sYellowSpeechBubbleText[] = _("{COLOR YELLOW_N}{SPEECH_BUBBLE}{RESET}");
 ALIGNED(4) static const u8 sYellowStringText[] = _("{COLOR YELLOW_N}%s{RESET}");
+#ifdef SKY_STORY
+/* EoS: the hero and partner speak in yellow, everyone else in light blue. */
+ALIGNED(4) static const u8 sCyanStringText[] = _("{color CYAN_RAW}%s{reset}");
+
+static const u8 *SkySpeakerNameFormat(s32 speakerId)
+{
+    s16 species = sTextbox->portraits[speakerId].speciesID;
+    Pokemon *leader = GetLeaderMon2();
+    Pokemon *partner = GetPartnerMon2();
+
+    if (speakerId <= 1
+        || (leader != NULL && leader->speciesNum == species)
+        || (partner != NULL && partner->speciesNum == species))
+        return sYellowStringText;
+    return sCyanStringText;
+}
+#define SPEAKER_NAME_FORMAT(id) SkySpeakerNameFormat(id)
+#else
+#define SPEAKER_NAME_FORMAT(id) sYellowStringText
+#endif
 
 static bool8 IsTextboxOpen_809B40C(TextboxText *a0);
 static void ResetAllTextboxPortraits(void);
@@ -211,11 +239,15 @@ static u8 *sub_809B428(u8 *a0, s32 a1, u8 *a2);
 static bool8 sub_809B648(void);
 static void sub_809C39C(void);
 static void sub_809C3D8(void);
+#ifndef SKY_STORY
 static void sub_809C414(void);
+#endif
 static void sub_809C464(void);
 static void sub_809C478(void);
 static void sub_809C4B0(void);
+#ifndef SKY_STORY
 static void sub_809C504(void);
+#endif
 static void sub_809C550(void);
 
 void TextboxInit(void)
@@ -595,7 +627,7 @@ bool8 sub_809AC18(s32 a0_, s32 a1_)
  */
 static s32 GetSpecialPortraitFaceId(TextboxPortrait *portraitPtr, s32 spriteId, bool8 *preMirrored)
 {
-    s32 emotion = spriteId & 0xF;
+    s32 emotion = PORTRAIT_EMOTION(spriteId);
     s32 offset;
 
     *preMirrored = FALSE;
@@ -606,6 +638,16 @@ static s32 GetSpecialPortraitFaceId(TextboxPortrait *portraitPtr, s32 spriteId, 
             if (emotion < 6)
                 return (s8) ((spriteId + 6) | 0x40);
             return spriteId;
+#ifdef SKY_STORY
+        case SKY_LIVES_KECLEON_PURPLE:
+            // EoS's purple brother (NPC_KAKUREON2) has one face, Normal, kept in
+            // the sky Kecleon pack's slot 6 (tools/make_sky_gen4_portraits.py,
+            // SKY_RED_EXTRA_FACES): every emotion shows it. Without it, the
+            // green brother's face.
+            if (CustomPortraitHasEmotion(portraitPtr->speciesID, EMOTION_CRYING))
+                return (s8) (EMOTION_CRYING | 0x40);
+            return spriteId;
+#endif
         case 0x4D:
             offset = 4;
             break;
@@ -658,7 +700,16 @@ bool8 ScriptSetPortraitInfo(s32 portraitId_, s32 spriteId_, s32 placementId_)
 
         if (portraitPtr->showPortrait) {
             bool8 preMirrored;
-            s32 faceId = GetSpecialPortraitFaceId(portraitPtr, spriteId, &preMirrored);
+            s32 faceId;
+
+#ifdef SKY_STORY
+            // EoS's emotions past Red's 13 exist only as custom faces; a species
+            // without one shows Normal (Red's kao files stop at 13).
+            if (PORTRAIT_EMOTION(spriteId) >= NUM_RED_PORTRAIT_EMOTIONS
+                && !CustomPortraitHasEmotion(portraitPtr->speciesID, spriteId))
+                spriteId = EMOTION_NORMAL;
+#endif
+            faceId = GetSpecialPortraitFaceId(portraitPtr, spriteId, &preMirrored);
 
             portraitPtr->faceFile = OpenPokemonDialogueSpriteFile(portraitPtr->speciesID, faceId);
             if (portraitPtr->faceFile != NULL) {
@@ -670,7 +721,7 @@ bool8 ScriptSetPortraitInfo(s32 portraitId_, s32 spriteId_, s32 placementId_)
                 spriteId = faceId;
 
                 portraitPtr->monPortrait.faceData = (void *) portraitPtr->faceFile->data;
-                portraitPtr->monPortrait.spriteId = spriteId & 0xF;
+                portraitPtr->monPortrait.spriteId = PORTRAIT_EMOTION(spriteId);
             }
             else {
                 portraitPtr->monPortrait.faceFile = NULL;
@@ -819,7 +870,7 @@ void sub_809B028(const MenuItem * menuItems, s32 a1_, s32 a2, s32 a3, s32 a4_, c
             strcpy(gSpeakerNameBuffer, sYellowSpeechBubbleText);
         }
         else {
-            sprintfStatic(gSpeakerNameBuffer, sYellowStringText, gFormatBuffer_Names[a4]);
+            sprintfStatic(gSpeakerNameBuffer, SPEAKER_NAME_FORMAT(a4), gFormatBuffer_Names[a4]);
         }
     }
 
@@ -850,11 +901,13 @@ bool8 ScriptSpecialTextHandler2(s32 kind, u32 a1, MonOrStrPtr_Arg monOrStr)
 bool8 ScriptSpecialTextHandler(s32 kind, u32 a1, s32 a2, MonOrStrPtr_Arg monOrStr)
 {
     switch (kind) {
+#ifndef SKY_STORY
         case SPECIAL_TEXT_BUY_FRIEND_AREAS:
             if (sub_8021700(a1)) {
                 return FALSE;
             }
             break;
+#endif
         case SPECIAL_TEXT_DUNGEON_LIST:
             sub_8001D88();
             if (HasZeroAvailableDungeons()) {
@@ -895,6 +948,19 @@ static bool8 ScriptPrintTextInternal(TextboxText *textboxText, u32 flags_, s32 s
 {
     u16 flags = (u16) flags_;
     s32 speakerId = (s16) speakerId_;
+#ifdef SKY_STORY
+    /* EoS message_SetFaceOnly: the speaker's face, the speech bubble for a name
+     * (a speaker not met yet) */
+    s32 portraitId = speakerId;
+
+    if (speakerId >= SKY_SPEAKER_FACE_ONLY) {
+        portraitId = speakerId - SKY_SPEAKER_FACE_ONLY;
+        speakerId = -1;
+    }
+#define SKY_PORTRAIT_ID portraitId
+#else
+#define SKY_PORTRAIT_ID speakerId
+#endif
 
     textboxText->flags = flags;
     if (text == NULL) {
@@ -916,7 +982,7 @@ static bool8 ScriptPrintTextInternal(TextboxText *textboxText, u32 flags_, s32 s
             strcpy(gSpeakerNameBuffer, sYellowSpeechBubbleText);
         }
         else {
-            sprintfStatic(gSpeakerNameBuffer, sYellowStringText, gFormatBuffer_Names[speakerId]);
+            sprintfStatic(gSpeakerNameBuffer, SPEAKER_NAME_FORMAT(speakerId), gFormatBuffer_Names[speakerId]);
         }
     }
 
@@ -925,7 +991,7 @@ static bool8 ScriptPrintTextInternal(TextboxText *textboxText, u32 flags_, s32 s
         text = textboxText->buffer;
     }
 
-    CreateMenuDialogueBoxAndPortrait(text, sub_809B428, -1, NULL, 0, 3, 0, GetSpeakerPortrait(speakerId),
+    CreateMenuDialogueBoxAndPortrait(text, sub_809B428, -1, NULL, 0, 3, 0, GetSpeakerPortrait(SKY_PORTRAIT_ID),
          ((flags & TEXTBOX_FLAG_SPEAKER) ? STR_FORMAT_FLAG_SPEAKER_NAME | STR_FORMAT_FLAG_DIALOGUE_SOUND : 0)
          | ((flags & TEXTBOX_FLAG_DIALOGUE_SOUND) ? STR_FORMAT_FLAG_DIALOGUE_SOUND : 0)
          | ((sTextbox->type == TEXTBOX_TYPE_ON_BG_AUTO) ? STR_FORMAT_FLAG_ONLY_TEXT : 0)
@@ -939,6 +1005,7 @@ static bool8 ScriptPrintTextInternal(TextboxText *textboxText, u32 flags_, s32 s
 
     return TRUE;
 }
+#undef SKY_PORTRAIT_ID
 
 static bool8 IsTextboxOpen_809B40C(TextboxText *a0)
 {
@@ -1145,6 +1212,7 @@ static const unkStruct_3001B64_unk418 gUnknown_8116208 =
     .unkC = sub_801FC40,
 };
 
+#ifndef SKY_STORY /* Wigglytuff's Friend Area shop: no Friend Areas in the sky build */
 static const unkStruct_3001B64_unk418 gUnknown_8116218 =
 {
     .unk0 = 1,
@@ -1152,7 +1220,10 @@ static const unkStruct_3001B64_unk418 gUnknown_8116218 =
     .unk8 = CleanWigglytuffShop,
     .unkC = sub_8021C5C,
 };
+#endif
 
+/* Wonder Mail, friend rescue and the Pelipper Post Office: not in the sky build. */
+#ifndef SKY_STORY
 static const unkStruct_3001B64_unk418 gUnknown_8116228 =
 {
     .unk0 = 1,
@@ -1185,6 +1256,8 @@ static const unkStruct_3001B64_unk418 gUnknown_8116258 =
     .unkC = HelperPelipperCallback,
 };
 
+#endif
+/* the job board (EoS's guild boards in the sky build) */
 static const unkStruct_3001B64_unk418 gUnknown_8116268 =
 {
     .unk0 = 1,
@@ -1258,6 +1331,7 @@ static const unkStruct_3001B64_unk418 gUnknown_81162E8 =
     .unkC = sub_803B120,
 };
 
+#ifndef SKY_STORY
 static const unkStruct_3001B64_unk418 gUnknown_81162F8 =
 {
     .unk0 = 1,
@@ -1265,6 +1339,7 @@ static const unkStruct_3001B64_unk418 gUnknown_81162F8 =
     .unk8 = sub_809C414,
     .unkC = sub_8025354,
 };
+#endif
 
 static const unkStruct_3001B64_unk418 gUnknown_8116308 =
 {
@@ -1297,6 +1372,40 @@ static const unkStruct_3001B64_unk418 gRecycleShopHandlers =
     .unk8 = DestroyRecycleShop,
     .unkC = RecycleShopCallback,
 };
+
+#ifdef SKY_STORY
+static const unkStruct_3001B64_unk418 gSkyAssemblyHandlers =
+{
+    .unk0 = 1,
+    .unk4 = NULL,
+    .unk8 = DestroySkyAssembly,
+    .unkC = SkyAssemblyCallback,
+};
+
+static const unkStruct_3001B64_unk418 gSkyAppraisalHandlers =
+{
+    .unk0 = 1,
+    .unk4 = NULL,
+    .unk8 = DestroySkyAppraisal,
+    .unkC = SkyAppraisalCallback,
+};
+
+static const unkStruct_3001B64_unk418 gSkyDayCareHandlers =
+{
+    .unk0 = 1,
+    .unk4 = NULL,
+    .unk8 = DestroySkyDayCare,
+    .unkC = SkyDayCareCallback,
+};
+
+static const unkStruct_3001B64_unk418 gSkySwapHandlers =
+{
+    .unk0 = 1,
+    .unk4 = NULL,
+    .unk8 = DestroySkySwap,
+    .unkC = SkySwapCallback,
+};
+#endif
 
 static const unkStruct_3001B64_unk418 gCustomDebugMenuHandlers =
 {
@@ -1474,6 +1583,7 @@ static bool8 sub_809B648(void)
                 }
             }
             return 1;
+#ifndef SKY_STORY
           case SPECIAL_TEXT_BUY_FRIEND_AREAS:
             if (sTextbox->unk420 == 1) {
                 ResetTextbox();
@@ -1496,6 +1606,7 @@ static bool8 sub_809B648(void)
                 }
             }
             return 1;
+#endif
         case SPECIAL_TEXT_DUNGEON_LIST:
             if (sTextbox->unk420 == 1) {
                 s32 rescueDungeonID = ScriptDungeonIDToRescueDungeonID(GetScriptVarValue(NULL, DUNGEON_SELECT));
@@ -1538,6 +1649,11 @@ static bool8 sub_809B648(void)
                 switch(sub_80303AC(1)) {
                     case 3:
                         sTextbox->unk430 = sub_8030418();
+#ifdef SKY_STORY
+                        /* Marowak Dojo (EoS main_EnterTraining): the maze picked; the
+                         * script's DUNGEON_ENTER_VAR enters it after EoS's caution. */
+                        SetScriptVarValue(NULL, DUNGEON_ENTER, sTextbox->unk430);
+#endif
                         sub_8030480();
                         return 0;
                     case 2:
@@ -1614,7 +1730,11 @@ static bool8 sub_809B648(void)
             }
           }
           case SPECIAL_TEXT_LINK_SHOP: {
+#ifdef SKY_STORY
+            u32 mode = 0; /* Electivire's shop: Red's asleep-square mode is Gulpin's */
+#else
             u32 mode = CheckQuest(QUEST_SQUARE_ASLEEP) ? 1 : 0;
+#endif
             ResetTextbox();
             if (sub_801FB50(mode)) {
                 sTextbox->unk418 = &gUnknown_8116208;
@@ -1654,6 +1774,7 @@ static bool8 sub_809B648(void)
                 }
             }
            return 0;
+#ifndef SKY_STORY
         case SPECIAL_TEXT_FRIEND_SHOP: {
             u32 mode = CheckQuest(QUEST_SQUARE_ASLEEP) ? 1 : 0;
             ResetTextbox();
@@ -1664,6 +1785,8 @@ static bool8 sub_809B648(void)
             sTextbox->unk430 = -1;
             return 0;
         }
+#endif
+#ifndef SKY_STORY
           case SPECIAL_TEXT_FRIEND_RESCUE:
             sTextbox->unk418 = &gUnknown_8116228;
             return 1;
@@ -1681,6 +1804,7 @@ static bool8 sub_809B648(void)
             }
             sTextbox->unk418 = &gUnknown_8116258;
             return 1;
+#endif /* the job boards: EoS's guild boards use them in the sky build */
           case SPECIAL_TEXT_BULLETIN_BOARD_JOBS:
             PlayMenuSoundEffect(MENU_SFX_INFO);
             SetPelipperBoardMode(PELIPPER_BOARD_MODE_ALL);
@@ -1688,16 +1812,27 @@ static bool8 sub_809B648(void)
             sTextbox->unk418 = &gUnknown_8116268;
             return 1;
           case SPECIAL_TEXT_OUTLAW_BOARD:
-            /* Unused outdoors; kept for scripts that want Wanted-only. */
+            /* Wanted-only: EoS's Outlaw Notice Board (guild B1F) */
             PlayMenuSoundEffect(MENU_SFX_INFO);
             SetPelipperBoardMode(PELIPPER_BOARD_MODE_OUTLAW);
             SetPelipperBoardDirectToJobs(TRUE);
             sTextbox->unk418 = &gUnknown_8116268;
             return 1;
+#ifdef SKY_STORY
+          case SPECIAL_TEXT_JOB_BOARD:
+            /* EoS's Job Bulletin Board (guild B1F): the usual jobs only; the
+             * Outlaw Notice Board next to it is SPECIAL_TEXT_OUTLAW_BOARD */
+            PlayMenuSoundEffect(MENU_SFX_INFO);
+            SetPelipperBoardMode(PELIPPER_BOARD_MODE_USUAL);
+            SetPelipperBoardDirectToJobs(TRUE);
+            sTextbox->unk418 = &gUnknown_8116268;
+            return 1;
+#endif
           case SPECIAL_TEXT_BULLETIN_BOARD:
             PlayMenuSoundEffect(MENU_SFX_INFO);
             sTextbox->unk418 = &gUnknown_8116278;
             return 1;
+#ifndef SKY_STORY
           case SPECIAL_TEXT_UNK_22: {
             u8 local_34;
             u32 local_30;
@@ -1755,6 +1890,57 @@ static bool8 sub_809B648(void)
                 return 1;
             }
           }
+#else
+          /* EoS's job rewards (SCRIPT/G01P03A/request.ssb, the guild's B1F):
+           * SkyJobRewards in src/data/ground/sky/sky_ch4_events.h runs gs181's
+           * group SKY_JOB_REWARD_GROUP once for each job done in the dungeon
+           * just left while SCENARIO_SELECT is (56, slot). UNK_22 finds the next
+           * one (from the slot on): 1 the client alone, 3 the client and the
+           * target, 4 an outlaw (Officer Magnezone's arrest); 0 none left: the
+           * done jobs leave the Job List and SCENARIO_SELECT goes back to (0, 0).
+           * UNK_23 plays the thank-you and the reward (src/thank_you_messages.c,
+           * src/mission_reward.c). The job was counted (CLEAR_COUNT) when it was
+           * done in the dungeon (src/dungeon_jobs.c), so not here. */
+          case SPECIAL_TEXT_UNK_22: {
+            u8 dungeon;
+            u32 main, slot;
+            struct unkStruct_8096AF8 job;
+
+            if (sub_8099328(&dungeon)) {
+                GetScriptVarScenario(SCENARIO_SELECT, &main, &slot);
+                for (; slot < MAX_ACCEPTED_JOBS; slot++) {
+                    sub_8096AF8(&job, slot, dungeon);
+                    if (job.unk0) {
+                        ScenarioCalc(SCENARIO_SELECT, main, slot);
+                        if (GetJobSlotInfo(slot)->missionType == WONDER_MAIL_MISSION_TYPE_OUTLAW_HUNT)
+                            sTextbox->unk430 = 4;
+                        else if (job.targetSpecies != MONSTER_NONE)
+                            sTextbox->unk430 = 3;
+                        else
+                            sTextbox->unk430 = 1;
+                        return 0;
+                    }
+                }
+            }
+            sTextbox->unk430 = 0;
+            sub_8096BD0();
+            ScenarioCalc(SCENARIO_SELECT, 0, 0);
+            return 0;
+          }
+          case SPECIAL_TEXT_UNK_23: {
+            u8 dungeon;
+            u32 main, slot;
+
+            if (!sub_8099328(&dungeon))
+                return 0;
+            GetScriptVarScenario(SCENARIO_SELECT, &main, &slot);
+            if (!TYM_Create(slot, dungeon))
+                return 0;
+            ScenarioCalc(SCENARIO_SELECT, main, slot + 1);
+            sTextbox->unk418 = &gUnknown_8116288;
+            return 1;
+          }
+#endif
           case SPECIAL_TEXT_DOJO_ENTER:
             if (sTextbox->unk420 == 1) {
               u32 uVar19 = CheckQuest(QUEST_SQUARE_ASLEEP) == FALSE ? 0 : 4;
@@ -1853,6 +2039,7 @@ static bool8 sub_809B648(void)
         case SPECIAL_TEXT_UNK_15:
             ResetTextbox();
             return 0;
+#ifndef SKY_STORY /* pick a Friend Area to warp to: no Friend Areas in the sky build */
           case 0x16:
             if (CreateFriendListMenu(2)) {
                 sTextbox->unk418 = &gUnknown_81162F8;
@@ -1860,6 +2047,7 @@ static bool8 sub_809B648(void)
             }
             sTextbox->unk430 = -2;
             return 0;
+#endif
         case SPECIAL_TEXT_ITEM_REWARD:
             sTextbox->unk430 = TryGiveScriptItem(sTextbox->unk424, sTextbox->unk428);
             sTextbox->unk418 = &gUnknown_8116308;
@@ -1965,6 +2153,48 @@ static bool8 sub_809B648(void)
             sTextbox->unk430 = -1;
             return 0;
         }
+#ifdef SKY_STORY
+        case SPECIAL_TEXT_RECYCLE_SHOP_RESUME:
+            ResetTextbox();
+            if (ResumeRecycleShop()) {
+                sTextbox->unk418 = &gRecycleShopHandlers;
+                return 1;
+            }
+            sTextbox->unk430 = -1;
+            return 0;
+        case SPECIAL_TEXT_TEAM_ASSEMBLY:
+            ResetTextbox();
+            if (CreateSkyAssembly()) {
+                sTextbox->unk418 = &gSkyAssemblyHandlers;
+                return 1;
+            }
+            sTextbox->unk430 = -1;
+            return 0;
+        case SPECIAL_TEXT_SKY_APPRAISAL:
+            ResetTextbox();
+            if (CreateSkyAppraisal()) {
+                sTextbox->unk418 = &gSkyAppraisalHandlers;
+                return 1;
+            }
+            sTextbox->unk430 = -1;
+            return 0;
+        case SPECIAL_TEXT_SKY_SWAP:
+            ResetTextbox();
+            if (CreateSkySwap()) {
+                sTextbox->unk418 = &gSkySwapHandlers;
+                return 1;
+            }
+            sTextbox->unk430 = -1;
+            return 0;
+        case SPECIAL_TEXT_SKY_DAY_CARE:
+            ResetTextbox();
+            if (CreateSkyDayCare()) {
+                sTextbox->unk418 = &gSkyDayCareHandlers;
+                return 1;
+            }
+            sTextbox->unk430 = -1;
+            return 0;
+#endif
         case SPECIAL_TEXT_CUSTOM_DEBUG_MENU:
             CreateCustomDebugMenu();
             sTextbox->unk418 = &gCustomDebugMenuHandlers;
@@ -1991,6 +2221,7 @@ static void sub_809C3D8(void)
     sub_801D1E0();
 }
 
+#ifndef SKY_STORY
 static void sub_809C414(void)
 {
     u8 val;
@@ -2009,6 +2240,7 @@ static void sub_809C414(void)
     CleanFriendListMenu();
 
 }
+#endif
 
 static void sub_809C464(void)
 {
@@ -2059,6 +2291,7 @@ static void sub_809C4B0(void)
         GroundMap_ExecuteEvent(scriptID, FALSE);
 }
 
+#ifndef SKY_STORY
 static void sub_809C504(void)
 {
     u8 temp;
@@ -2075,6 +2308,8 @@ static void sub_809C504(void)
     sub_80282FC();
 }
 
+#endif
+/* the job board's cleanup (EoS's guild boards in the sky build) */
 static void sub_809C550(void)
 {
     u32 ret;

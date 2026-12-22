@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sky_story.h"
 #include "globaldata.h"
 #include "runtime.h"
 #include "dungeon_misc.h"
@@ -965,11 +966,21 @@ void SetMonSummaryInfoFromEntity(MonSummaryInfo *param_1, Entity *target)
         uVar15++;
     }
     if ((info->invisibleClassStatus.status != STATUS_NONE) && (uVar15 < 0xc)) {
+#ifdef SKY_STORY
+        param_1->unk58[uVar15] = (info->invisibleClassStatus.status == STATUS_SLIP) ? 89
+                                 : info->invisibleClassStatus.status + 70;
+#else
         param_1->unk58[uVar15] = info->invisibleClassStatus.status + 70;
+#endif
         uVar15++;
     }
     if ((info->blinkerClassStatus.status != STATUS_NONE) && (uVar15 < 0xc)) {
+#ifdef SKY_STORY
+        param_1->unk58[uVar15] = (info->blinkerClassStatus.status == STATUS_DROPEYE) ? 90
+                                 : info->blinkerClassStatus.status + 74;
+#else
         param_1->unk58[uVar15] = info->blinkerClassStatus.status + 74;
+#endif
         uVar15++;
     }
     if ((info->muzzled.muzzled) && (uVar15 < 0xc)) {
@@ -1349,6 +1360,12 @@ void sub_806A3D4(u8 *dst, s32 _a1, s32 id, bool32 _a3)
     s32 mod;
     struct UnkTalkFileStruct *strPtr;
 
+#ifdef SKY_STORY
+    /* The sky ROM has no Red talk files (talkNN / talkpNN): team members
+     * speak EoS's lines (SkyStory_TalkLine), and nothing calls this. */
+    strcpy(dst, _("{POKEMON_0}:  ..."));
+    return;
+#endif
     if (a3) {
         sprintf(fileName, "talkp%d", (s16) (a1 / 10));
     }

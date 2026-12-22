@@ -50,7 +50,7 @@ void ClearScriptItemScriptVars(void)
     ClearScriptVarArray(NULL, DELIVER_ITEM_TEMP);
 }
 
-s32 HasItemInInventory(u8 item)
+s32 HasItemInInventory(ItemId item)
 {
     if (FindItemInInventory(item) >= 0)
         return TRUE;

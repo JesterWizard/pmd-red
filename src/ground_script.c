@@ -1,6 +1,7 @@
 #include "global.h"
 #include "globaldata.h"
 #include "ground_script.h"
+#include "chapter_titles.h"
 #include "constants/dungeon.h"
 #include "constants/friend_area.h"
 #include "constants/item.h"
@@ -17,6 +18,7 @@
 #include "code_80A26CC.h"
 #include "debug.h"
 #include "dungeon_info.h"
+#include "debug_boot.h"
 #include "event_flag.h"
 #include "exclusive_pokemon.h"
 #include "friend_area.h"
@@ -59,6 +61,9 @@
 #include "training_maze.h"
 #include "dungeon_list_menu.h"
 #include "data_script.h"
+#include "palette_fade_util.h"
+#include "sky_story.h"
+#include "bg_control.h"
 
 // For gScriptLocks, gScriptLockConds, gUnlockBranchLabels
 #define SCRIPT_LOCKS_ARR_COUNT 129
@@ -303,6 +308,10 @@ void GetFunctionScript(Action *param_1, ScriptInfoSmall *script, s16 scriptID)
 {
     s32 index_s32 = scriptID;
     script->ptr = gFunctionScriptTable[index_s32].script;
+#ifdef SKY_STORY
+    if (index_s32 == SKY_DEBUG_SCENE_EVENT)
+        script->ptr = SkyDebugScene_Script();   /* the debug menu's chosen scene */
+#endif
     script->state = 2;
     if (param_1 != NULL) {
         script->group = param_1->group;
@@ -1146,6 +1155,17 @@ s16 HandleAction(Action *action, const DebugLocation *debug)
                                 if (id != -1) {
                                     Pokemon *mon = sub_80A8D54((s16) id);
                                     s32 i;
+#ifdef SKY_STORY
+                                    /* No Pokémon is left nameless: an empty entry
+                                     * takes the species name. */
+                                    if (sPokeNameBuffer[0] == '\0') {
+                                        const char *sp = GetMonSpecies(mon->speciesNum);
+                                        for (i = 0; i < POKEMON_NAME_LENGTH && sp[i] != '\0'; i++)
+                                            sPokeNameBuffer[i] = sp[i];
+                                        for (; i < POKEMON_NAME_LENGTH; i++)
+                                            sPokeNameBuffer[i] = '\0';
+                                    }
+#endif
                                     for (i = 0; i < POKEMON_NAME_LENGTH; i++) {
                                         mon->name[i] = sPokeNameBuffer[i];
                                     }
@@ -1512,6 +1532,11 @@ s16 HandleAction(Action *action, const DebugLocation *debug)
 
 // overlay_0000.bin::021497FC
 // Return value is enum "ESC_RetID"
+#ifdef SKY_STORY
+/* SKY_SHOW_MAP FALSE is in effect (cleared by SKY_SHOW_MAP TRUE or SELECT_MAP) */
+static EWRAM_DATA bool8 sSkyMapHidden = FALSE;
+#endif
+
 static s32 ExecuteScriptCommand(Action *action)
 {
     ScriptCommand curCmd;
@@ -1554,7 +1579,12 @@ static s32 ExecuteScriptCommand(Action *action)
                 break;
             }
             case CMD_BYTE_03: {
+#ifdef SKY_STORY
+                /* To the Friend Areas map: there are none in the sky build. */
+                if (TRUE) {
+#else
                 if (sub_8021700(curCmd.arg1)) {
+#endif
                     action->scriptData.script.ptr = ResolveJump(action, -1);
                 } else {
                     sub_8098D80(curCmd.argShort);
@@ -1633,6 +1663,15 @@ static s32 ExecuteScriptCommand(Action *action)
                         Log(1,"    ground select %3d %3d[%s]", gCurrentMap, gUnknown_2039A32, gGroundMapConversionTable[gCurrentMap].text);
                 }
 
+#ifdef SKY_STORY
+                /* A map hidden by SKY_SHOW_MAP FALSE (EoS's black level, the
+                 * visions) shows again when a scene selects a map: a script that
+                 * ends on the black level leaves it hidden only until then. */
+                if (sSkyMapHidden) {
+                    sSkyMapHidden = FALSE;
+                    SetBGOBJEnableFlags(0);
+                }
+#endif
                 SetScriptVarValue(NULL,GROUND_MAP,gCurrentMap);
                 SetScriptVarValue(NULL,GROUND_PLACE,gGroundMapConversionTable[gCurrentMap].groundPlaceId);
                 GroundSprite_Reset(gUnknown_2039A32);
@@ -1642,7 +1681,24 @@ static s32 ExecuteScriptCommand(Action *action)
                 DeleteGroundObjects();
                 DeleteGroundEffects();
                 sub_809C770(gCurrentMap, gGroundMapConversionTable[gCurrentMap].groundPlaceId);
+#ifdef SKY_STORY
+                /* EoS CORO_EVENT_END_MAPIN, then main_SetGround of the level on
+                 * screen (the morning address handing over to free roam on B2F):
+                 * after CAMERA_MOVE_TO_PLAYER the next SELECT_MAP of the map that
+                 * is shown keeps it. Reloading it in view drew half-loaded tiles
+                 * for about 10 frames. Only then: other same-map selects (a menu
+                 * closing over the map, a reload behind a fade) reload as before. */
+                if (curCmd.op == CMD_BYTE_08 && SkyPaletteFade_GetBrightness(0) != 0
+                    && (SkyGroundMap_KeptId() == gUnknown_2039A32
+                        || (GetScriptVarValue(NULL, GROUND_ENTER_LINK) == 0
+                            && SkyGroundMap_KeptSameFile(gUnknown_2039A32))))
+                    SkyGroundMap_SelectKept(gUnknown_2039A32);
+                else
+#endif
                 GroundMap_Select(gUnknown_2039A32);
+#ifdef SKY_STORY
+                SkyGroundMap_KeepNext(FALSE);
+#endif
                 GroundLink_Select(gUnknown_2039A32);
                 GroundLives_Select(gUnknown_2039A32,0,0);
                 GroundObject_Select(gUnknown_2039A32,0,0);
@@ -2141,6 +2197,21 @@ static s32 ExecuteScriptCommand(Action *action)
             }
             case CMD_BYTE_3D: {
                 s32 i;
+#if defined(DEBUG_BOOT_EVENT) || defined(DEBUG_BOOT_RUNTIME)
+                /* Test hook: no naming screen, so scripted runs don't stall;
+                 * a nameless Pokémon takes its species name. */
+                if (DEBUG_BOOT_IS_ON()) {
+                    if ((s16)curCmd.arg1 != -1) {
+                        Pokemon *mon = sub_80A8D54((s16) curCmd.arg1);
+                        if (mon != NULL && mon->name[0] == '\0') {
+                            const char *sp = GetMonSpecies(mon->speciesNum);
+                            for (i = 0; i < POKEMON_NAME_LENGTH && sp[i] != '\0'; i++)
+                                mon->name[i] = sp[i];
+                        }
+                    }
+                    break;
+                }
+#endif
                 if ((s16)curCmd.arg1 != -1) {
                     Pokemon *mon = sub_80A8D54((s16) curCmd.arg1);
                     if (mon != NULL) {
@@ -2754,6 +2825,9 @@ static s32 ExecuteScriptCommand(Action *action)
                 break;
             }
             case CMD_BYTE_9D: {
+#ifdef SKY_STORY
+                SkyGroundMap_KeepNext(TRUE);   /* EoS CORO_EVENT_END_MAPIN: see SELECT_MAP */
+#endif
                 sub_809D1A8(1, 0, curCmd.argShort);
                 return ESC_RET_02;
             }
@@ -3329,12 +3403,18 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
             sub_8098CC8();
             return 0;
         case 4:
+#ifdef SKY_STORY
+            return 0; /* no mailbox in the sky build: nothing is delivered */
+#else
             return sub_80961D8() == 0 ? 0 : 1;
+#endif
         case 5:
             ResetMailbox();
             return 0;
         case 6:
+#ifndef SKY_STORY /* no mailbox in the sky build */
             sub_80963FC();
+#endif
             return 0;
         case 7:
             sub_8096488();
@@ -3358,6 +3438,7 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
             }
             break;
         case 0xA:
+#ifndef SKY_STORY /* friend-area talk: no Friend Areas in the sky build */
             {
                 if ((action->unkC).unk0 == 1)
                 {
@@ -3378,6 +3459,7 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
                     }
                 }
             }
+#endif
             return 0;
         case 0xB:
             return (CountJobsinDungeon(ScriptDungeonIdToDungeonId(GetScriptVarValue(NULL, DUNGEON_ENTER_INDEX))) > 0);
@@ -4209,6 +4291,157 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
         case 0x4A:
             GroundSprite_ExtendPaletteDelete(0);
             return 0;
+#ifdef SKY_STORY
+        case 0x60:
+            SkyStory_ShowCutaway_Async((s32)r2, r3);
+            return 0;
+        case 0x61:
+            SkyBubbles_Start((s32)r2);
+            return 0;
+        case 0x62:
+            return SkyStory_SaveGame();
+        case 0x63:
+            SkyStory_DemoToTitle();
+            return 0;
+        case 0x64:
+            /* BG0/BG1 (windows) stay; BG2/BG3 (map) and OBJ (sprites) toggle.
+             * SKY_MAP_ONLY_HIDDEN (2): the map only, the sprites stay (EoS's
+             * levels with no picture, objects on black: s30a0303's slides). */
+            SetBGOBJEnableFlags(r2 == SKY_MAP_ONLY_HIDDEN ? 0x0C : r2 ? 0 : 0x1C);
+            sSkyMapHidden = (r2 != TRUE);
+            return 0;
+        case 0x65:
+            SkyCamera_MoveBy(0, (s16)r2, r3);
+            return 0;
+        case 0x66:
+            SkyCamera_SetView((s16)r2, r3);
+            return 0;
+        case 0x67:
+            SkyCamera_MoveBy((s16)r2, 0, r3);
+            return 0;
+        case 0x88:
+            SkyCamera_PanTo((s16)r2, r3, 640);
+            return 0;
+        case 0x70:
+            SkyAmbience_Play((u16)r2, (u16)r3);
+            return 0;
+        case 0x71:
+            SkyAmbience_FadeOut((u16)r2);
+            return 0;
+        case 0x72:
+            SkyStorm_StartBolt();
+            return 0;
+        case 0x73:
+            GroundMap_SkyRestartPaletteAnims();
+            return 0;
+        case 0x74:
+            /* SKY_GIVE_ITEM(id): EoS message_Menu(MENU_GIVE_ITEM) after item_Set.
+             * Into the bag, or the storage when the bag is full (as GIVE_WISH_STONE). */
+            if ((u32)r2 == ITEM_NOTHING || (u32)r2 >= NUMBER_OF_ITEM_IDS)
+                return 0;
+            if (IsBagFull()) {
+                if (IsNotMoneyOrUsedTMItem(r2) && CanAddQuantityToStorage(r2, 1))
+                    gTeamInventoryRef->teamStorage[r2] += 1;
+            }
+            else {
+                AddItemIdToInventory(r2, FALSE);
+                FillInventoryGaps();
+            }
+            return 0;
+        case 0x75:
+            /* SKY_CHANGE_GROUND(map): EoS back_ChangeGround: another map's
+             * picture under the actors and objects on the map (SELECT_MAP
+             * would delete them): B2F's door opening. The camera stays. */
+            gCurrentMap = (s16)r2;
+            gUnknown_2039A32 = GetAdjustedGroundMap((s16)r2);
+            gUnknown_2039A34 = gUnknown_2039A32;
+            SetScriptVarValue(NULL, GROUND_MAP, gCurrentMap);
+            if (SkyWorldMap_IsParting())
+                GroundMap_SkySwapPanel(gUnknown_2039A32);
+            else
+                GroundMap_Select(gUnknown_2039A32);
+            return 0;
+        case 0x87:
+            SkyWorldMap_PartClouds((s16)r2);
+            return 0;
+        case 0x76:
+            /* SKY_CHAPTER_CARD(n): EoS back_SetBanner2 (c00a0201's chapter 3 card) */
+            ChapterTitles_QueueCard((s32)r2);
+            return 0;
+        case 0x77:
+            /* SKY_BACK_EFFECT(n): EoS back_SetBackEffect(n) */
+            GroundMap_SkyBackEffect((s32)r2);
+            return 0;
+        case 0x78: {
+            /* SKY_BACK_SCROLL(dx, dy): EoS back_SetBackScrollSpeed's value in
+             * 1/256 units. Measured in melonDS (m03a1310, -12.0): EoS's picture
+             * moves 0.5 px a frame (2 px every 4 frames), so one unit is 1/24 px
+             * a frame. The map scroll speed (special 0x36) is in 1/8 px. */
+            PixelPos speed;
+            speed.x = (s32)r2 / 768;
+            speed.y = (s32)r3 / 768;
+            sub_80A56F0(&speed);
+            return 0;
+        }
+        case 0x79:
+            /* SKY_AMBIENCE_VOLUME(frames, volume): EoS bgm2_ChangeVolume */
+            SkyAmbience_SetVolume((u16)r2, (u16)r3);
+            return 0;
+        case 0x7A:
+            SkyBubbles_SetDim((s16)r2);
+            return 0;
+        case 0x7B:
+            SkyScream_Start((s16)r2);
+            return 0;
+        case 0x7C:
+            SkyPaletteFade_SetVisionTint((u8)r2);
+            return 0;
+        case 0x7D:
+            /* SKY_ACTOR_EFFECT: only from a ground live's own script */
+            if (action->callbacks != NULL && action->callbacks->maybeId == 1)
+                SkyActorEffect_Set(action->callbacks->getIndex(action->parentObject), (s16)r2, r3);
+            return 0;
+        case 0x7F:
+            SkyFlood_Start((s16)r2);
+            return 0;
+        case 0x80:
+            SkyWorldMap_Mark((s16)r2, (s32)r3 & 0xFFFF, ((s32)r3 >> 16) & 0xFFFF);
+            return 0;
+        case 0x82:
+            SkyConfetti_Burst((s16)r2, (s32)r3);
+            return 0;
+        case 0x83:
+            SkyGas_Start((s16)r2, (s32)r3);
+            return 0;
+        case 0x84:
+            SkyGas_Move((s16)r2, (s32)r3);
+            return 0;
+        case 0x85:
+            SkyJobs_DebugDone();
+            return 0;
+        case 0x86: {
+            /* SKY_SET_LIVES_POS(who, x, y, dir): EoS SetPositionMark<actor>.
+             * r2: who | dir << 8; r3: x*2 | (y*2) << 16 (half-tiles). */
+            s32 who = (s16)r2 & 0xFF;
+            s32 dir = ((s16)r2 >> 8) & 0xFF;
+            s32 hx = (s32)r3 & 0xFFFF;
+            s32 hy = ((s32)r3 >> 16) & 0xFFFF;
+
+            GroundLives_SkySetTeamPos(who, hx * 4 * 256, hy * 4 * 256, dir);
+            return 0;
+        }
+        case 0x81: {
+            PixelPos hero;
+
+            if (GroundLives_SkyTeamPos((s16)r2 == 1 ? 1 : 2, &hero) && (s16)r2 == 3)
+                SkyCamera_SetView(hero.x / 256 - DISPLAY_WIDTH / 2, hero.y / 256 - DISPLAY_HEIGHT / 2);
+            return 0;
+        }
+        case 0x7E:
+            /* SKY_SENTRY_DUTY(mode): EoS QUIZ01 */
+            SetScriptVarValue(NULL, EVENT_LOCAL, SkySentryDuty_Play_Async((s32)r2));
+            return 0;
+#endif
         case 0x4B: {
             static const u8 sTrieloName[] = _("Trielo");
             Pokemon *ptr = sub_80A8D54(1);

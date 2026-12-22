@@ -6,7 +6,7 @@
 void sub_803D4AC(void);
 void SetFloorItemMonsterSpawns(void);
 u8 GetRandomFloorTrap(void);
-u8 GetRandomFloorItem(s32 spawnType);
+ItemId GetRandomFloorItem(s32 spawnType);
 s32 SetMonsterSpawnsArray(SpawnPokemonData *strPtr, s32 id);
 s32 GetAvailableMonsToTransform(SpawnPokemonData *strPtr, s32 id);
 void SetCurrentMonsterSpawns(void);

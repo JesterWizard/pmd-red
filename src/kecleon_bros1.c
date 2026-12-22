@@ -17,6 +17,9 @@
 #include "memory.h"
 #include "menu_input.h"
 #include "pokemon.h"
+#ifdef SKY_STORY
+#include "constants/emotions.h"
+#endif
 #include "string_format.h"
 #include "text_1.h"
 #include "runtime.h"
@@ -173,7 +176,16 @@ bool8 CreateKecleonBros(u32 mode)
             break;
     }
 
+#ifdef SKY_STORY
+    /* EoS's brothers: the green one's Normal (slot 0), the purple one's
+     * (slot 6 of the sky Kecleon pack, as Red keeps its purple Kecleon). The
+     * custom pack lacks Red's other shop faces: SetKecleonPortraitSpriteId
+     * falls back. Without the purple face, Red's purple Kecleon (vanilla kao). */
+    faceFile = GetDialogueSpriteDataPtrForEmotion(MONSTER_KECLEON,
+                                                  sKecleonBrosWork1->isKecleonItemShop ? EMOTION_NORMAL : EMOTION_CRYING);
+#else
     faceFile = GetDialogueSpriteDataPtr(MONSTER_KECLEON);
+#endif
     sKecleonBrosWork1->monPortrait.faceFile = faceFile;
     sKecleonBrosWork1->monPortrait.faceData = (PortraitGfx *) faceFile->data;
     sKecleonBrosWork1->monPortrait.spriteId = 0;
@@ -1047,6 +1059,15 @@ static s32 KecleonCalcSellPriceForSelectedItems(void)
 }
 
 // arm9.bin::020236B8
+#ifdef SKY_STORY
+static bool8 KecleonFaceHasSprite(s32 spriteId)
+{
+    const PortraitGfx *gfx = (const PortraitGfx *) sKecleonBrosWork1->monPortrait.faceData;
+
+    return gfx != NULL && gfx->sprites[spriteId].gfx != NULL;
+}
+#endif
+
 static void SetKecleonPortraitSpriteId(bool32 angrySprite)
 {
     if (sKecleonBrosWork1->isKecleonItemShop) {
@@ -1061,4 +1082,13 @@ static void SetKecleonPortraitSpriteId(bool32 angrySprite)
         else
             sKecleonBrosWork1->monPortrait.spriteId = 6;
     }
+#ifdef SKY_STORY
+    /* EoS has no "Oh?" face for either brother: his Normal one */
+    if (!KecleonFaceHasSprite(sKecleonBrosWork1->monPortrait.spriteId)) {
+        if (!sKecleonBrosWork1->isKecleonItemShop && KecleonFaceHasSprite(6))
+            sKecleonBrosWork1->monPortrait.spriteId = 6;
+        else
+            sKecleonBrosWork1->monPortrait.spriteId = 0;
+    }
+#endif
 }

@@ -31,6 +31,75 @@
 #include "dungeon_portrait_placement.h"
 #include "dungeon_random.h"
 
+#ifdef SKY_STORY
+#include "window_buffer.h"
+/* EoS: a speaker's dialogue box in a dungeon is opaque (src/window_buffer.c) */
+#define SKY_TALK_OPAQUE(on) do { gSkyDungeonTalkOpaque = (on); } while (0)
+#else
+#define SKY_TALK_OPAQUE(on) do { } while (0)
+#endif
+
+#ifdef SKY_STORY
+#include "ui_style.h"
+
+/* Explorers of Sky UI: the message log box is the Sky dialogue box (52 px,
+ * 5 px frames, text 4 px below and 6 px right of the frame's inner edge,
+ * 13 px between lines; see sSkyTextbox in src/string_format.c and
+ * sub_803EAF0 kind 3). Its 7-row window has no spare row below the frame,
+ * so a full box scrolls up first and the new line is written in the space. */
+#define LOG_X (UiStyleIsSky() ? 5 : 4)
+#define LOG_Y0 (UiStyleIsSky() ? 11 : 4)
+#define LOG_LINE (UiStyleIsSky() ? 13 : 11)
+#define LOG_TEXT_TOP 7      /* first pixel row inside the frame */
+#define LOG_TEXT_BOTTOM 49  /* first pixel row of the bottom frame */
+_Static_assert(LOG_TEXT_TOP == 7 && LOG_TEXT_BOTTOM == 49, "SkyLogScrollUp walks rows 7 to 48");
+
+/* Scroll the text inside the frame up a pixel; rows leaving the top of the
+ * text area are dropped and the frame rows are left alone. */
+static void SkyLogScrollUp(void)
+{
+    Window *window = &gWindows[0];
+    s32 stride = window->unk20 + 8;
+    s32 i, t;
+
+    /* Pixel row p of a tile column is word (p / 8) * stride + (p % 8). The
+     * loop walks whole tiles (rows 8-47), so it has no index arithmetic per
+     * row: this runs every frame of a 13-frame scroll and took 16% of a
+     * frame when it computed each row's index (5% now). */
+    for (i = 0; i < window->width; i++) {
+        u32 *col = window->winGFX + i * 8;
+        u32 *above = col + LOG_TEXT_TOP; // the row that takes the tile's first row
+        u32 *tile = col;
+
+        for (t = 1; t < LOG_TEXT_BOTTOM / 8; t++) {
+            tile += stride;
+            *above = tile[0];
+            tile[0] = tile[1];
+            tile[1] = tile[2];
+            tile[2] = tile[3];
+            tile[3] = tile[4];
+            tile[4] = tile[5];
+            tile[5] = tile[6];
+            tile[6] = tile[7];
+            above = tile + 7;
+        }
+        tile += stride; // row 48, the last text row
+        *above = tile[0];
+        tile[0] = 0;
+    }
+    window->unk30 = window->unk28;
+    window->unk34 = window->unk1C;
+    window->unk38 = window->unk2C;
+    window->unk44 = TRUE;
+}
+#define LOG_SCROLL_FIRST UiStyleIsSky()
+#else
+#define LOG_SCROLL_FIRST FALSE
+#define LOG_X 4
+#define LOG_Y0 4
+#define LOG_LINE 11
+#endif
+
 static EWRAM_DATA Entity *sLastLogMsgEntity = NULL;
 static UNUSED EWRAM_DATA u8 sUnused = 0;
 static EWRAM_DATA SpriteOAM sUnknown_202F1F0 = {0};
@@ -62,7 +131,7 @@ void sub_8052210(bool8 a0)
     gDungeon->unk1BDD4.unk1C060 = 0;
     gDungeon->unk1BDD4.unk1C062 = 0;
     gDungeon->unk1BDD4.unk1C064 = 0;
-    gDungeon->unk1BDD4.unk1C066 = 4;
+    gDungeon->unk1BDD4.unk1C066 = LOG_Y0;
     gDungeon->unk1BDD4.unk1C06C = 0;
 
     if (a0 && gUnknown_202EDD0 == 3) {
@@ -220,16 +289,35 @@ void xxx_draw_string_80524F0(void)
             if (id == strPtr->unk1C060) {
                 strPtr->unk1C06C = 0;
             }
+#ifdef SKY_STORY
+            else if (UiStyleIsSky() && strPtr->unk1C066 > LOG_Y0 + 2 * LOG_LINE) {
+                /* Full: scroll a line up, then write in the space. */
+                strPtr->unk1C066 = LOG_Y0 + 2 * LOG_LINE;
+                strPtr->unk1C068 = 0;
+                strPtr->unk1C06C = 3;
+            }
+#endif
             else {
                 const u8 *txtPtr = strPtr->unk0[id];
 
-                sp.x = 4;
+                sp.x = LOG_X;
                 sp.y = strPtr->unk1C066;
                 sp.unk10 = 7;
                 sub_80073B8(0);
+#ifdef SKY_STORY
+                if (strPtr->unk1C054[id] != 0 && strPtr->unk1C066 > LOG_Y0) {
+                    /* EoS: the turn divider is one white line mid-gap, with
+                     * a pixel of padding above and below it */
+                    if (UiStyleIsSky())
+                        AddUnderScoreHighlight(0, 0, strPtr->unk1C066 - 2, 0xE0, 7);
+                    else
+                        AddDoubleUnderScoreHighlight(0, 0, strPtr->unk1C066 - 1, 0xE0, 7);
+                }
+#else
                 if (strPtr->unk1C054[id] != 0 && strPtr->unk1C066 >= 8) {
                     AddDoubleUnderScoreHighlight(0, 0, strPtr->unk1C066 - 1, 0xE0, 7);
                 }
+#endif
 
                 while (TRUE) {
                     txtPtr = HandleSpecialCharFormat(txtPtr, &sp);
@@ -249,9 +337,9 @@ void xxx_draw_string_80524F0(void)
                     id = 0;
                 }
                 strPtr->unk1C062 = id;
-                strPtr->unk1C066 += 11;
-                if (strPtr->unk1C066 >= 48) {
-                    strPtr->unk1C066 = 37;
+                strPtr->unk1C066 += LOG_LINE;
+                if (!LOG_SCROLL_FIRST && strPtr->unk1C066 >= LOG_Y0 + 4 * LOG_LINE) { /* Red: scroll after */
+                    strPtr->unk1C066 = LOG_Y0 + 3 * LOG_LINE;
                     strPtr->unk1C068 = 0;
                     strPtr->unk1C06C = 3;
                 }
@@ -260,10 +348,15 @@ void xxx_draw_string_80524F0(void)
         }
     case 3:
         strPtr->unk1C068++;
+#ifdef SKY_STORY
+        if (UiStyleIsSky())
+            SkyLogScrollUp();
+        else
+#endif
         gIwramTextFunc4(0);
         /* Rows below 4 move up 1px; row 3 and above are erased. */
         ScrollPokeCoinObjSprites(0, -1, 4);
-        if (strPtr->unk1C068 > 10) {
+        if (strPtr->unk1C068 > LOG_LINE - 1) {
             strPtr->unk1C06C = 2;
         }
         break;
@@ -345,9 +438,11 @@ void DisplayDungeonMessage_Async(struct MonDialogueSpriteInfo *monSpriteInfo, co
         }
     }
 
+    SKY_TALK_OPAQUE(monSpriteInfo != NULL);
     CreateMenuDialogueBoxAndPortrait(str, 0, 0, NULL, NULL, 3, 0, monPortraitPtr, a2 ? 0x701 : 0x400);
     gDungeon->unk1BDD4.unk1C05F = 1;
     PRINT_STRING_WAIT_PRESS_ASYNC(&chosenMenuIndex);
+    SKY_TALK_OPAQUE(FALSE);
     gDungeon->unk1BDD4.unk1C05F = 0;
 
     TRY_CLOSE_FILE(monPortrait.faceFile);
@@ -422,7 +517,12 @@ void DisplayDungeonDialogue_Async(const struct DungeonDialogueStruct *dialogueIn
             break;
         default:
             dialogueMonId = dialogueInfo->speciesId;
+#ifdef SKY_STORY
+            /* EoS: everyone but the hero and partner speaks in light blue */
+            CopyCyanMonsterNametoBuffer(gSpeakerNameBuffer, dialogueMonId);
+#else
             CopyYellowMonsterNametoBuffer(gSpeakerNameBuffer, dialogueMonId);
+#endif
             break;
     }
 
@@ -471,8 +571,10 @@ void DisplayDungeonDialogue_Async(const struct DungeonDialogueStruct *dialogueIn
     sub_8052740(10);
     sub_803EAF0(2, NULL);
     sub_8052210(FALSE);
+    SKY_TALK_OPAQUE(TRUE);
     CreateDialogueBoxAndPortrait(dialogueInfo->str, 0, monPortraitPtr, sUnknownDialogueFlags[dialogueInfo->type]);
     PRINT_STRING_WAIT_PRESS_ASYNC(&chosenMenuIndex);
+    SKY_TALK_OPAQUE(FALSE);
 
     if (monPortraitPtr != NULL) {
         CloseFile(monPortraitPtr->faceFile);
@@ -514,6 +616,7 @@ bool32 DisplayDungeonYesNoMessage_Async(struct MonDialogueSpriteInfo *monSpriteI
         }
     }
 
+    SKY_TALK_OPAQUE(monSpriteInfo != NULL);
     if (defaultYes == TRUE) {
         CreateYesNoDialogueBoxAndPortrait_DefaultYes(str, monPortraitPtr, 0x300); // Yes/No - cursor starts at Yes
     }
@@ -522,6 +625,7 @@ bool32 DisplayDungeonYesNoMessage_Async(struct MonDialogueSpriteInfo *monSpriteI
     }
 
     PRINT_STRING_WAIT_PRESS_ASYNC(&chosenMenuIndex);
+    SKY_TALK_OPAQUE(FALSE);
 
     TRY_CLOSE_FILE(monPortrait.faceFile);
 
@@ -563,8 +667,10 @@ s32 DisplayDungeonMenuMessage(struct MonDialogueSpriteInfo *monSpriteInfo, const
         }
     }
 
+    SKY_TALK_OPAQUE(monSpriteInfo != NULL);
     CreateMenuDialogueBoxAndPortrait(str, 0, -1, menuItems, NULL, 3, 0, monPortraitPtr, unkArg);
     PRINT_STRING_WAIT_PRESS_ASYNC(&chosenMenuIndex);
+    SKY_TALK_OPAQUE(FALSE);
 
     TRY_CLOSE_FILE(monPortrait.faceFile);
 
@@ -633,7 +739,7 @@ void TryDisplayGeneralTutorialMessage(void)
     }
 }
 
-void DisplayItemTip(u8 itemId)
+void DisplayItemTip(ItemId itemId)
 {
     u32 itemCategory = GetItemCategory(itemId);
 

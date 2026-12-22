@@ -63,6 +63,14 @@ enum CutsceneKind
     CUTSCENE_MEDICHAM_POSTSTORY,
     CUTSCENE_HOWLING_FOREST,
     CUTSCENE_HOWLING_FOREST_POSTSTORY,
+#ifdef SKY_STORY
+    CUTSCENE_BEACH_CAVE_PIT, /* Explorers of Sky demake: Zubat & Koffing */
+    CUTSCENE_MT_BRISTLE_PEAK, /* Explorers of Sky demake: Drowzee */
+    CUTSCENE_STEAM_CAVE_PEAK, /* Explorers of Sky demake: Groudon (chapter 9) */
+    CUTSCENE_AMP_CLEARING, /* Explorers of Sky demake: Manectric (chapter 10b) */
+    CUTSCENE_UNDERGROUND_LAKE, /* Explorers of Sky demake: Mesprit (chapter 11) */
+    CUTSCENE_CRYSTAL_LAKE, /* Explorers of Sky demake: Grovyle (chapter 12) */
+#endif
 
     NUM_CUTSCENES
 };

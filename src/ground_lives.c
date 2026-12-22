@@ -1,4 +1,5 @@
 #include "global.h"
+#include "personality_test2.h"
 #include "globaldata.h"
 #include "ground_lives.h"
 #include "constants/ground_map.h"
@@ -110,6 +111,120 @@ struct GroundLiveTypeData
 
 extern const struct GroundLiveTypeData gGroundLivesTypeData_811E63C[];
 
+#ifdef SKY_STORY
+/* Explorers of Sky demake: extra NPC kinds appended after the 147 vanilla
+ * entries (kind 147 = Zubat, 148 = Koffing, ...). See include/sky_story.h. */
+#include "sky_story.h"
+static const struct GroundLiveTypeData sSkyLivesTypeData[SKY_LIVES_KIND_COUNT] = {
+    [SKY_LIVES_ZUBAT - SKY_LIVES_KIND_FIRST]      = { 5, MONSTER_ZUBAT,      "", 2, 1 },
+    [SKY_LIVES_KOFFING - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_KOFFING,    "", 2, 1 },
+    [SKY_LIVES_WIGGLYTUFF - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_WIGGLYTUFF, "", 2, 1 },
+    [SKY_LIVES_KRABBY - SKY_LIVES_KIND_FIRST]     = { 5, MONSTER_KRABBY,     "", 2, 1 },
+    [SKY_LIVES_DIGLETT - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_DIGLETT,    "", 2, 1 },
+    [SKY_LIVES_CHATOT - SKY_LIVES_KIND_FIRST]     = { 5, MONSTER_CHATOT,     "", 2, 1 },
+    [SKY_LIVES_LOUDRED - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_LOUDRED,    "", 2, 1 },
+    [SKY_LIVES_DUGTRIO - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_DUGTRIO,    "", 2, 1 },
+    [SKY_LIVES_SUNFLORA - SKY_LIVES_KIND_FIRST]   = { 5, MONSTER_SUNFLORA,   "", 2, 1 },
+    [SKY_LIVES_BIDOOF - SKY_LIVES_KIND_FIRST]     = { 5, MONSTER_BIDOOF,     "", 2, 1 },
+    [SKY_LIVES_CHIMECHO - SKY_LIVES_KIND_FIRST]   = { 5, MONSTER_CHIMECHO,   "", 2, 1 },
+    [SKY_LIVES_CORPHISH - SKY_LIVES_KIND_FIRST]   = { 5, MONSTER_CORPHISH,   "", 2, 1 },
+    [SKY_LIVES_CROAGUNK - SKY_LIVES_KIND_FIRST]   = { 5, MONSTER_CROAGUNK,   "", 2, 1 },
+    [SKY_LIVES_SPOINK - SKY_LIVES_KIND_FIRST]     = { 5, MONSTER_SPOINK,     "", 2, 1 },
+    [SKY_LIVES_WURMPLE - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_WURMPLE,    "", 2, 1 },
+    [SKY_LIVES_SWELLOW - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_SWELLOW,    "", 2, 1 },
+    [SKY_LIVES_PIDGEY - SKY_LIVES_KIND_FIRST]     = { 5, MONSTER_PIDGEY,     "", 2, 1 },
+    [SKY_LIVES_LEDYBA - SKY_LIVES_KIND_FIRST]     = { 5, MONSTER_LEDYBA,     "", 2, 1 },
+    [SKY_LIVES_SEEDOT - SKY_LIVES_KIND_FIRST]     = { 5, MONSTER_SEEDOT,     "", 2, 1 },
+    [SKY_LIVES_MARILL - SKY_LIVES_KIND_FIRST]     = { 5, MONSTER_MARILL,     "", 2, 1 },
+    [SKY_LIVES_AZURILL - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_AZURILL,    "", 2, 1 },
+    [SKY_LIVES_DROWZEE - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_DROWZEE,    "", 2, 1 },
+    [SKY_LIVES_KECLEON - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_KECLEON,    "", 2, 1 },
+    /* palette 10 (sub_80A7428, as for Red's kind 71) */
+    [SKY_LIVES_KECLEON_PURPLE - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_KECLEON, "", 2, 1 },
+    [SKY_LIVES_BIBAREL - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_BIBAREL,    "", 2, 1 },
+    [SKY_LIVES_MAGNEZONE - SKY_LIVES_KIND_FIRST]  = { 5, MONSTER_MAGNEZONE,  "", 2, 1 },
+    [SKY_LIVES_MAGNEMITE - SKY_LIVES_KIND_FIRST]  = { 5, MONSTER_MAGNEMITE,  "", 2, 1 },
+    [SKY_LIVES_GROVYLE - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_GROVYLE,    "", 2, 1 },
+    [SKY_LIVES_DUSKULL - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_DUSKULL,    "", 2, 1 },
+    [SKY_LIVES_KANGASKHAN - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_KANGASKHAN, "", 2, 1 },
+    [SKY_LIVES_MAROWAK - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_MAROWAK,    "", 2, 1 },
+    [SKY_LIVES_URSARING - SKY_LIVES_KIND_FIRST]   = { 5, MONSTER_URSARING,   "", 2, 1 },
+    [SKY_LIVES_TEDDIURSA - SKY_LIVES_KIND_FIRST]  = { 5, MONSTER_TEDDIURSA,  "", 2, 1 },
+    [SKY_LIVES_VIGOROTH - SKY_LIVES_KIND_FIRST]   = { 5, MONSTER_VIGOROTH,   "", 2, 1 },
+    [SKY_LIVES_SHUPPET - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_SHUPPET,    "", 2, 1 },
+    [SKY_LIVES_MURKROW - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_MURKROW,    "", 2, 1 },
+    [SKY_LIVES_TOGEPI - SKY_LIVES_KIND_FIRST]     = { 5, MONSTER_TOGEPI,     "", 2, 1 },
+    [SKY_LIVES_POLITOED - SKY_LIVES_KIND_FIRST]   = { 5, MONSTER_POLITOED,   "", 2, 1 },
+    [SKY_LIVES_POOCHYENA - SKY_LIVES_KIND_FIRST]  = { 5, MONSTER_POOCHYENA,  "", 2, 1 },
+    [SKY_LIVES_SPINDA - SKY_LIVES_KIND_FIRST]     = { 5, MONSTER_SPINDA,     "", 2, 1 },
+    [SKY_LIVES_MAGNEMITE2 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_MAGNEMITE,  "", 2, 1 },
+    [SKY_LIVES_WEAVILE - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_WEAVILE,    "", 2, 1 },
+    [SKY_LIVES_ARBOK - SKY_LIVES_KIND_FIRST]      = { 5, MONSTER_ARBOK,      "", 2, 1 },
+    [SKY_LIVES_DRAPION - SKY_LIVES_KIND_FIRST]    = { 5, MONSTER_DRAPION,    "", 2, 1 },
+    [SKY_LIVES_WYNAUT - SKY_LIVES_KIND_FIRST]     = { 5, MONSTER_WYNAUT,     "", 2, 1 },
+    [SKY_LIVES_WOBBUFFET - SKY_LIVES_KIND_FIRST]  = { 5, MONSTER_WOBBUFFET,  "", 2, 1 },
+    [SKY_LIVES_BELLSPROUT - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_BELLSPROUT, "", 2, 1 },
+    [SKY_LIVES_MANKEY - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_MANKEY, "", 2, 1 },
+    [SKY_LIVES_PRIMEAPE - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_PRIMEAPE, "", 2, 1 },
+    [SKY_LIVES_PONYTA - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_PONYTA, "", 2, 1 },
+    [SKY_LIVES_SANDSLASH - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_SANDSLASH, "", 2, 1 },
+    [SKY_LIVES_SCYTHER - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_SCYTHER, "", 2, 1 },
+    [SKY_LIVES_SLOWPOKE - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_SLOWPOKE, "", 2, 1 },
+    [SKY_LIVES_SLAKOTH - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_SLAKOTH, "", 2, 1 },
+    [SKY_LIVES_TORKOAL - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_TORKOAL, "", 2, 1 },
+    [SKY_LIVES_ZANGOOSE - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ZANGOOSE, "", 2, 1 },
+    [SKY_LIVES_CAMERUPT - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_CAMERUPT, "", 2, 1 },
+    [SKY_LIVES_ELECTIVIRE - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ELECTIVIRE, "", 2, 1 },
+    [SKY_LIVES_GALLADE - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_GALLADE, "", 2, 1 },
+    [SKY_LIVES_WIGGLYTUFF_ANGRY - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_WIGGLYTUFF, "", 2, 1 },
+    [SKY_LIVES_SKUNTANK - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_SKUNTANK, "", 2, 1 },
+    [SKY_LIVES_MR_MIME - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_MR_MIME, "", 2, 1 },
+    [SKY_LIVES_OCTILLERY - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_OCTILLERY, "", 2, 1 },
+    [SKY_LIVES_PACHIRISU - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_PACHIRISU, "", 2, 1 },
+    [SKY_LIVES_HERACROSS - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_HERACROSS, "", 2, 1 },
+    [SKY_LIVES_ZIGZAGOON - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ZIGZAGOON, "", 2, 1 },
+    [SKY_LIVES_GROUDON - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_GROUDON, "", 2, 1 },
+    [SKY_LIVES_UXIE - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_UXIE, "", 2, 1 },
+    [SKY_LIVES_VOLBEAT1 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_VOLBEAT, "", 2, 1 },
+    [SKY_LIVES_VOLBEAT2 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_VOLBEAT, "", 2, 1 },
+    [SKY_LIVES_VOLBEAT3 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_VOLBEAT, "", 2, 1 },
+    [SKY_LIVES_VOLBEAT4 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_VOLBEAT, "", 2, 1 },
+    [SKY_LIVES_ILLUMISE1 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ILLUMISE, "", 2, 1 },
+    [SKY_LIVES_ILLUMISE2 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ILLUMISE, "", 2, 1 },
+    [SKY_LIVES_ILLUMISE3 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ILLUMISE, "", 2, 1 },
+    [SKY_LIVES_ILLUMISE4 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ILLUMISE, "", 2, 1 },
+    [SKY_LIVES_DUSKNOIR - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_DUSKNOIR, "", 2, 1 },
+    [SKY_LIVES_SNEASEL - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_SNEASEL, "", 2, 1 },
+    [SKY_LIVES_MANECTRIC - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_MANECTRIC, "", 2, 1 },
+    [SKY_LIVES_ELECTRIKE1 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ELECTRIKE, "", 2, 1 },
+    [SKY_LIVES_ELECTRIKE2 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ELECTRIKE, "", 2, 1 },
+    [SKY_LIVES_ELECTRIKE3 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ELECTRIKE, "", 2, 1 },
+    [SKY_LIVES_ELECTRIKE4 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ELECTRIKE, "", 2, 1 },
+    [SKY_LIVES_ELECTRIKE5 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ELECTRIKE, "", 2, 1 },
+    [SKY_LIVES_ELECTRIKE6 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ELECTRIKE, "", 2, 1 },
+    [SKY_LIVES_ELECTRIKE7 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ELECTRIKE, "", 2, 1 },
+    [SKY_LIVES_ELECTRIKE8 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ELECTRIKE, "", 2, 1 },
+    [SKY_LIVES_MESPRIT - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_MESPRIT, "", 2, 1 },
+    [SKY_LIVES_AZELF - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_AZELF, "", 2, 1 },
+    [SKY_LIVES_CHANSEY - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_CHANSEY, "", 2, 1 },
+    [SKY_LIVES_XATU - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_XATU, "", 2, 1 },
+    [SKY_LIVES_LUDICOLO - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_LUDICOLO, "", 2, 1 },
+    [SKY_LIVES_BELLOSSOM - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_BELLOSSOM, "", 2, 1 },
+    [SKY_LIVES_BELLOSSOM2 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_BELLOSSOM, "", 2, 1 },
+    [SKY_LIVES_BELLOSSOM3 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_BELLOSSOM, "", 2, 1 },
+    [SKY_LIVES_BELLOSSOM4 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_BELLOSSOM, "", 2, 1 },
+};
+
+static inline const struct GroundLiveTypeData *GetLivesTypeData(s32 kind)
+{
+    if (kind >= SKY_LIVES_KIND_FIRST)
+        return &sSkyLivesTypeData[kind - SKY_LIVES_KIND_FIRST];
+    return &gGroundLivesTypeData_811E63C[kind];
+}
+#else
+#define GetLivesTypeData(kind) (&gGroundLivesTypeData_811E63C[kind])
+#endif
+
 static s32 sub_80A7B94(s16 *a0);
 static s32 GroundLives_Add(s32 id_, const GroundLivesData *ptr, s32 group_, s32 sector_);
 static void GroundLives_Delete(s32 id_);
@@ -172,7 +287,12 @@ static const s16 gUnknown_8117F64[] = {
     0x100D, 0x100E, 0x100F, 0x1010, 0x1011, 0x1012, 0x1013,
     0x1014, 0x80D, 0x80E, 0x80F, 0x810, 0x811, 0x812, 0x813,
     0x814, 0x80D, 0x100E, 0x100F, 0x1010, 0x1011, 0x812,
-    0x1013, 0x1014, 0x1015, 0x1016, 0x1017, 0x818, 0x1019, 0x81A, 0x81B
+    0x1013, 0x1014, 0x1015, 0x1016, 0x1017, 0x818, 0x1019, 0x81A, 0x81B,
+#ifdef SKY_STORY
+    /* 53: EoS SetAnimation(14), which Red's table lacks: group 6 (Hurt)
+     * looping (chapter 3: Drowzee beaten at Mt. Bristle's peak). */
+    0x806,
+#endif
 };
 
 static const s16 sStarterMons[] = {
@@ -389,7 +509,7 @@ static s32 GetTeamSlotMembers(s32 *indices)
 static s32 sub_80A7B94(s16 *a0)
 {
     s32 id = *a0;
-    const struct GroundLiveTypeData *dataPtr = &gGroundLivesTypeData_811E63C[id];
+    const struct GroundLiveTypeData *dataPtr = GetLivesTypeData(id);
     s32 ret = -1;
 
     if (dataPtr->unk0 == 1) {
@@ -553,7 +673,7 @@ s32 sub_80A7DDC(s16 *a0, s16 *speciesDst)
         return -1;
     }
 
-    dataPtr = &gGroundLivesTypeData_811E63C[*a0];
+    dataPtr = GetLivesTypeData(*a0);
     if (dataPtr->unk0 == 3) {
         if (*a0 >= 10 && *a0 < 14) {
             s32 val;
@@ -713,7 +833,7 @@ static s32 GroundLives_Add(s32 id_, const GroundLivesData *ptr, s32 group_, s32 
             break;
     }
 
-    typeDataPtr = &gGroundLivesTypeData_811E63C[sp12];
+    typeDataPtr = GetLivesTypeData(sp12);
     if (id < 0) {
         switch (sp12) {
             case 0x21:
@@ -913,6 +1033,10 @@ static s32 GroundLives_Add(s32 id_, const GroundLivesData *ptr, s32 group_, s32 
     }
 
     if (typeDataPtr->unk0 == 1 && var24) {
+#ifdef SKY_STORY
+        /* a scene that placed the camera keeps it (SkyCamera_SetView) */
+        if (!SkyCamera_IsPinned())
+#endif
         sub_809D170(1, id);
     }
 
@@ -925,6 +1049,10 @@ static void GroundLives_Delete(s32 id_)
     struct GroundLive *livesPtr = &gGroundLives->array[id];
 
     Log(0, "GroundLives Delete id %3d", id);
+#ifdef SKY_STORY
+    /* its effects end with it (a new actor in this slot must not carry them on) */
+    SkyActorEffect_Set(id, SKY_EFFECT_NONE, 0);
+#endif
     sub_80A74E4(&livesPtr->unk170);
     InitAction2(&livesPtr->action);
     livesPtr->unk2 = -1;
@@ -1203,6 +1331,7 @@ s32 sub_80A8C2C(s32 a0)
     return species;
 }
 
+#ifndef SKY_STORY
 s32 sub_80A8C4C(s32 id_, DungeonLocation *dungLoc)
 {
     s32 id = (s16) id_;
@@ -1223,6 +1352,19 @@ s32 sub_80A8C4C(s32 id_, DungeonLocation *dungLoc)
 
     return 0;
 }
+#endif
+
+/* Explorers casting starters (gPmd2CastingStarters; more in the sky build). */
+static bool8 IsPmd2CastingStarter(s32 species)
+{
+    s32 i;
+
+    for (i = 0; i < NUM_PMD2_CASTING_STARTERS; i++) {
+        if (gPmd2CastingStarters[i] == (s16)species)
+            return TRUE;
+    }
+    return FALSE;
+}
 
 bool8 GroundLives_IsStarterMon(s32 id_)
 {
@@ -1236,12 +1378,8 @@ bool8 GroundLives_IsStarterMon(s32 id_)
                 return TRUE;
             }
         }
-        if (gRuntimeConfig.pmd2_casting_starters
-            && (livesPtr->speciesId == MONSTER_VULPIX
-                || livesPtr->speciesId == MONSTER_MEOWTH
-                || livesPtr->speciesId == MONSTER_PHANPY)) {
+        if (gRuntimeConfig.pmd2_casting_starters && IsPmd2CastingStarter(livesPtr->speciesId))
             return TRUE;
-        }
     }
 
     return FALSE;
@@ -1258,12 +1396,8 @@ bool8 IsStarterMonster(s32 monsterId_)
         }
     }
 
-    if (gRuntimeConfig.pmd2_casting_starters
-        && (monsterId == MONSTER_VULPIX
-            || monsterId == MONSTER_MEOWTH
-            || monsterId == MONSTER_PHANPY)) {
+    if (gRuntimeConfig.pmd2_casting_starters && IsPmd2CastingStarter(monsterId))
         return TRUE;
-    }
 
     return FALSE;
 }
@@ -1365,7 +1499,7 @@ void sub_80A8EC0(u8 *buffer, s32 a1)
         CopyMonsterNameToBuffer(buffer, species);
     }
     else if (sp != -1) {
-        const struct GroundLiveTypeData *dataPtr = &gGroundLivesTypeData_811E63C[sp];
+        const struct GroundLiveTypeData *dataPtr = GetLivesTypeData(sp);
 
         switch (sp) {
             case 52:
@@ -1469,6 +1603,7 @@ s32 sub_80A9090(s32 id_, s32 a1_)
     return livesPtr->unk2;
 }
 
+#ifndef SKY_STORY
 s16 GetFriendAreaDialogueId(s32 id_)
 {
     s32 id = (s16) id_;
@@ -1476,6 +1611,7 @@ s16 GetFriendAreaDialogueId(s32 id_)
 
     return livesPtr->friendAreaDialogueId;
 }
+#endif
 
 UNUSED static bool8 sub_80A90E8(s32 id1_, s32 id2_)
 {
@@ -1734,7 +1870,28 @@ static bool8 sub_80A9750(struct GroundLive *livesPtr, u16 a1)
             if (livesPtr->unk164 > 0) {
                 r2 = 0x800;
             }
-            else {
+            else
+#ifdef SKY_STORY
+            /* EoS's SetAnimation(2) stands as Red's does, by species: most
+             * hold their first walk frame (0x300: Chatot and Wigglytuff at
+             * the morning address, Loudred in m04a0101 do not move until a
+             * script animates them), fliers and floaters loop their idle
+             * (0x807: Zubat flaps, Koffing and Magnemite float) and the
+             * species below hold their idle's first frame (0x307: Diglett
+             * and Dugtrio stand with the head out of the ground; their walk
+             * is the dirt mound). Red's switch knows Red's species; EoS's
+             * floaters among the sky actors that Red lacks loop as Red's
+             * relatives do (Magnezone as Magneton, Dusknoir as Duskull, the
+             * lake guardians as Mew and Celebi). Free roam's actors select
+             * the idle loop (4) themselves, as EoS's stations' actors idle. */
+            if (livesPtr->speciesId == MONSTER_MAGNEZONE || livesPtr->speciesId == MONSTER_DUSKNOIR
+                || livesPtr->speciesId == MONSTER_UXIE || livesPtr->speciesId == MONSTER_MESPRIT
+                || livesPtr->speciesId == MONSTER_AZELF) {
+                r2 = 0x807;
+            }
+            else
+#endif
+            {
                 // Peak programming right here
                 switch (livesPtr->speciesId) {
                     case 12: case 15: case 22: case 41: case 42: case 49: case 72: case 73: case 74: case 81: case 82:
@@ -1773,6 +1930,17 @@ static bool8 sub_80A9750(struct GroundLive *livesPtr, u16 a1)
     }
     else {
         r2 = gUnknown_8117F64[livesPtr->unk160];
+#ifdef SKY_STORY
+        /* 32 (EoS SetAnimation(64)): the hero and partner eating, group 15
+         * of EoS's starter sprites. Psyduck, Machop and Cubone keep Red's
+         * sprites (SkyChapter2.md, "Hero and partner"), whose group 15 is
+         * Red's beaten pose, seen from behind (DEC-144): they eat in their
+         * idle loop (4), facing the table as the others do. */
+        if (livesPtr->unk160 == 32
+            && (livesPtr->speciesId == MONSTER_PSYDUCK || livesPtr->speciesId == MONSTER_MACHOP
+                || livesPtr->speciesId == MONSTER_CUBONE))
+            r2 = gUnknown_8117F64[4];
+#endif
     }
 
     if (!(r2 & 0x700)) {
@@ -3100,3 +3268,67 @@ void sub_80ABA7C(void)
         }
     }
 }
+
+#ifdef SKY_STORY
+/* SKY_TEAM_POS (src/ground_script.c): EoS's scenes go on with the hero and
+ * the partner where the player left them, and free roam goes on where a
+ * scene left them. 1 keeps their places (hitbox centres) and facings, 2 puts
+ * the actors of this map there. The partner is lives kind 4 in free roam,
+ * 34 in the scenes. */
+static EWRAM_INIT bool8 sSkyTeamSaved = FALSE;
+static EWRAM_DATA PixelPos sSkyTeamPos[2] = {0};
+static EWRAM_DATA s8 sSkyTeamDir[2] = {0};
+
+static s32 SkyTeamLive(s32 who)
+{
+    s32 id;
+
+    if (who == 0)
+        return sub_80A7AE8(0);
+    id = sub_80A7AE8(4);
+    if (id < 0)
+        id = sub_80A7AE8(34);
+    return id;
+}
+
+/* the hero's saved place, for the camera (FALSE: none) */
+bool8 GroundLives_SkyTeamPos(s32 mode, PixelPos *heroOut)
+{
+    s32 who, id;
+
+    for (who = 0; who < 2; who++) {
+        id = SkyTeamLive(who);
+        if (id < 0)
+            continue;
+        if (mode == 1) {
+            CallbackLivesGetHitboxCenter(&gGroundLives->array[id], &sSkyTeamPos[who]);
+            CallbackLivesGetDirection(&gGroundLives->array[id], &sSkyTeamDir[who]);
+            sSkyTeamSaved = TRUE;
+        }
+        else if (mode == 2 && sSkyTeamSaved) {
+            CallbackLivesSetHitboxPos(&gGroundLives->array[id], &sSkyTeamPos[who]);
+            CallbackLivesSetDirection(&gGroundLives->array[id], sSkyTeamDir[who]);
+        }
+    }
+    if (heroOut != NULL && sSkyTeamSaved)
+        *heroOut = sSkyTeamPos[0];
+    return sSkyTeamSaved;
+}
+
+void GroundLives_SkySetTeamPos(s32 who, s32 x, s32 y, s32 dir)
+{
+    s32 id = SkyTeamLive(who);
+    PixelPos pos;
+
+    if (id < 0)
+        return;
+    pos.x = x;
+    pos.y = y;
+    CallbackLivesSetHitboxPos(&gGroundLives->array[id], &pos);
+    CallbackLivesSetDirection(&gGroundLives->array[id], dir);
+    /* The partner follows the leader's trail (sub_80AB5D4); point it at the
+     * hero's new place, or it keeps walking the trail from before the move. */
+    if (who != 0)
+        sub_80AB5A4();
+}
+#endif

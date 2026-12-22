@@ -27,7 +27,7 @@ jobs:
       - name: Install xdelta and ARM GCC
         run: |
             sudo apt update
-            sudo apt-get install xdelta3 gcc-arm-none-eabi binutils-arm-none-eabi libpng-dev
+            sudo apt-get install xdelta3 gcc-arm-none-eabi binutils-arm-none-eabi libpng-dev python3-pil
 
       - name: Install agbcc
         run: |

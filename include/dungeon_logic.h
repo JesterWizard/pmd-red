@@ -38,6 +38,10 @@ bool8 ShouldAvoidFirstHit(Entity *pokemon, bool8 forceAvoid);
 bool8 ShouldMonsterRunAway(Entity *pokemon);
 bool8 ShouldMonsterRunAwayAndShowEffect(Entity *pokemon, bool8 showRunAwayEffect);
 void CheckRunAwayVisualFlag(Entity *pokemon, bool8 showRunAwayEffect);
+#ifdef SKY_STORY
+// GetCrossableTerrain with EoS's Slip status (water crossable)
+u8 SkyEntityCrossableTerrain(EntityInfo *info);
+#endif
 u8 GetTreatmentBetweenMonsters(Entity *pokemon, Entity *targetPokemon, bool8 ignoreInvisible, bool8 checkPetrified);
 u8 GetTreatmentBetweenMonstersIgnoreStatus(Entity * pokemon, Entity * target);
 bool8 SafeguardIsActive(Entity * pokemon, Entity * target, bool8 displayMessage);

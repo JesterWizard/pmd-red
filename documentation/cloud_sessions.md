@@ -7,14 +7,55 @@ any fresh Ubuntu 24.04 or WSL machine): preparing the toolchain, building
 ## Quick start
 
 ```bash
+scripts/cloud/preflight.sh       # <1 s warm: tools + pmd_red.gba, no sudo
 make -j$(nproc)                  # build pmd_red.gba (first build takes several minutes)
 scripts/cloud/smoke_test.sh      # headless boot check: prints SMOKE TEST PASSED
-scripts/cloud/screenshot.sh      # PNGs of frames 300..1800 in build/screenshots/
+scripts/cloud/screenshot.sh      # PNGs of frames 300..1800 in /screenshots/
 ```
 
 In a cloud session the toolchain and `baserom.gba` are set up for you at session
 start (see [Cloud bootstrap](#cloud-bootstrap)). Locally, run
 `scripts/cloud/setup.sh` once first.
+
+## Fast loop
+
+A one-file fix should take a couple of minutes, not a suite run. The pieces:
+
+```bash
+scripts/cloud/preflight.sh                 # <1 s warm: tools + ROM, no sudo
+scripts/cloud/fast_loop.sh                 # preflight + --changed
+scripts/cloud/sky_regression.sh --changed  # only checks the diff can affect
+scripts/cloud/sky_repro.py ...             # boot/poke/press/PNG, like mgba_shot
+```
+
+- `preflight.sh` builds only what is missing. If `libmgba-dev` is absent it
+  builds the vendored mGBA from `third_party/` (no apt, no sudo); `setup.sh`
+  now fails fast instead of hanging on a passworded `sudo`.
+- The suite's test ROMs are **one runtime debug boot** (`DEBUG_BOOT_RUNTIME=1`,
+  `include/debug_boot.h`): the harness writes the event, floor, seed, level and
+  scenario into `gDebugBootConfig` before New Game. Only the ROMs that change
+  code (`DEBUG_EOS_ITEMS`, `DEBUG_SKY_TREASURE`) still get their own build, so
+  a run builds ~5 ROMs (about 2 minutes) instead of seventy (about 24).
+- Focused runs can keep a savestate. The `objectives` run loads
+  `build/sky_tests/states/<rom>-<hash>/beach_b1f.state` when it exists, so
+  rerunning `--no-build --rom objectives -k mission_objectives` starts in the
+  dungeon instead of replaying chapter 1 (249 frames, ~2 s, instead of 18,555
+  frames, ~27 s).
+- Runs play in parallel; the default is `min(8, nproc)` workers (`-j N` to
+  change it). The full suite is about 10-15 minutes on 8 cores.
+- `sky_repro.py` is the scriptable `mgba_shot`: `--boot-event`,
+  `--load-state`/`--save-state`, `--write SYM+OFF=HEX@FRAME`, `--press
+  FRAME:KEYS[:DUR]`, `--shot FRAME`. The Others > Mission objectives recipe
+  (job slot, `gDungeon` missionKind, B/Down/A presses) is
+  `mission_objectives_job` in `checks/jobs.py`.
+- The full 70-run suite is the pre-push gate: run
+  `scripts/cloud/sky_regression.sh` before pushing/merging (there is no CI job
+  for it). `dungeon_message_log` and `ch7_depart` are marked `xfail` with the
+  HEAD reproduction; they are known branch failures, not regressions.
+- Triage first: search for the screen's own string (e.g. `grep -rn 'Just go!'
+  src`) and reproduce the reported state with a poke/savestate before reading
+  the upstream game. Upstream comparisons are expensive; timebox them to a few
+  minutes and only after the local repro is clear.
 
 ## Cloud bootstrap
 
@@ -36,13 +77,16 @@ it if so:
 | pip | Installs missing modules: `skytemple-files tilequant pillow numpy` |
 | baserom | Regenerates `baserom.gba` from the tracked `baserom.xdelta` if it is missing or its sha1 is wrong. The patch applies to 32 MiB of zeros and must give sha1 `9f4cfc5b5f4859d17169a485462e977c7aac2b89`. The modern build also needs `baserom.gba`, because `tools/check_palette_owners.py` reads it. |
 | tools | `make tools` (host tools under `tools/`) |
-| shots | `make -C scripts/cloud`, which builds `build/tools/mgba_shot` |
+| shots | `make -C scripts/cloud`, which builds `build/tools/mgba_shot` and `build/tools/mgba_rpc` (the emulator the sky regression suite drives) |
 
 Optional flags:
 
 - `--build` (or `PMD_SETUP_BUILD=1`) also runs `make -j$(nproc)` at the end.
 - `--agbcc` (or `PMD_SETUP_AGBCC=1`) clones `pret/agbcc` into `.cache/agbcc`
   and installs it into `tools/agbcc`. Only `make MODERN=0 compare` needs this.
+- `--emu` (or `PMD_SETUP_EMU=1`) runs `scripts/cloud/build_emulators.sh`: builds
+  mGBA and melonDS from `third_party/` and `build/tools/melonds_rpc`. See
+  "Vendored emulators" below.
 
 Logs for the long steps go to `build/setup-logs/` (`tools.log`, `agbcc.log`,
 `make.log`).
@@ -76,13 +120,16 @@ changes.
 scripts/cloud/smoke_test.sh [--build] [--rom PATH] [--out DIR]
 ```
 
-- `--build` runs `make -j$(nproc)` first (log: `build/smoke/make.log`).
+- `--build` runs `make -j$(nproc)` first (log: `$PMD_RED_ARTIFACTS/smoke/make.log`).
 - `--rom PATH` tests a different ROM (default `pmd_red.gba`).
-- `--out DIR` sets the capture directory (default `build/smoke`).
+- `--out DIR` sets the capture directory (default `$PMD_RED_ARTIFACTS/smoke`).
+  `PMD_RED_ARTIFACTS` defaults to `/tmp/pmd-red`; nothing is written under the
+  repository's `build/`.
 
 The test boots the ROM headless for 1800 frames with this button script:
 `--press 600:START --press 900:A --press 1200:A --press 1500:A`. It takes a
-capture every 300 frames, written to `build/smoke/boot_fNNNNN.png`. Then it checks:
+capture every 300 frames, written to `$PMD_RED_ARTIFACTS/smoke/boot_fNNNNN.png`.
+Then it checks:
 
 1. There are exactly 6 captures.
 2. The final capture has at least 64 colors (the title menu is drawn).
@@ -99,8 +146,9 @@ final PNG.
 scripts/cloud/screenshot.sh [OUT_DIR] [-- mgba_shot args]
 ```
 
-`OUT_DIR` is relative to the repo root and defaults to `build/screenshots`. With
-no extra arguments, the default run takes captures at these frames:
+`OUT_DIR` defaults to `$PMD_RED_ARTIFACTS/screenshots` (`/tmp/pmd-red/screenshots`);
+pass a path to write elsewhere. With no extra arguments, the default run takes
+captures at these frames:
 
 | Frame | Screen |
 | --- | --- |
@@ -121,6 +169,80 @@ scripts/cloud/screenshot.sh build/shots -- --frames 2400 --shot 2400 \
 
 Each capture prints a line like this one:
 `shot frame=<F> file=<path> colors=<N> hash=<16 hex digits>`.
+
+## Vendored emulators (mGBA and melonDS)
+
+Both emulators are pinned git submodules, built headless (no Qt, SDL or
+OpenGL) by `scripts/cloud/build_emulators.sh` (about 45 s from scratch, 1 s when
+up to date; log in `build/setup-logs/emu.log`). The script fetches the
+submodules itself (shallow) if they are not checked out.
+
+| Submodule | Version | Built to |
+| --- | --- | --- |
+| `third_party/mgba` | 0.10.2, the same as Ubuntu's `libmgba-dev` | `build/emu/mgba-install/` (static `libmgba.a` + headers) |
+| `third_party/melonDS` | master `ff972523` (2026-11), JIT built in | `build/emu/melonDS/src/libcore.a` |
+
+Tools it builds into `build/tools/`:
+
+- `melonds_rpc [--jit] ROM.nds [SAV]`: the DS twin of `mgba_rpc`, for running
+  Explorers of Sky next to the GBA port. Same line protocol (`run N KEYS`,
+  `read ADDR LEN`, `fb`, `save`/`load PATH`, `frame`, `setframe`, `quit`), plus
+  `touch X Y` / `release` and `png PATH` (both screens, 256x384). Keys add
+  `X=1024 Y=2048` to the GBA mask. Boots by direct boot with melonDS's FreeBIOS
+  and generated firmware, so no BIOS or firmware dumps are needed; the clock is
+  fixed and no save is written, so runs are deterministic. It interprets the
+  ARM code unless `--jit` (about 4x faster; savestates load in either mode).
+  Full protocol: the comment at the top of `scripts/cloud/melonds_rpc.cpp`.
+- `melonds_shot`: scripted EoS captures (`scripts/cloud/melonds/README.md`).
+- `mgba_rpc_vendored`, `mgba_shot_vendored`: `mgba_rpc` / `mgba_shot` linked
+  against `third_party/mgba` instead of the system library. Same version, and
+  checked to give bit-identical frames and RAM to the system build.
+
+The EoS (US) ROM is not in the repository (`*.nds` is gitignored). Put your own
+dump at `baserom.nds` in the repository root (the build's `EOS_ROM` default).
+
+```bash
+printf 'run 600 0\npng /tmp/pmd-red/screenshots/eos.png\nquit\n' | build/tools/melonds_rpc baserom.nds
+```
+
+## Comparing with Explorers of Sky
+
+Tools for porting a chapter without spending most of the effort on looking.
+The agent recipe is `.claude/skills/port-chapter/SKILL.md`.
+
+- `tools/event_editor/chapter_status.py baserom.nds --chapter N`: a static
+  checklist (no emulator, a few seconds; decompiles cached in
+  `build/eos_cache/`). Per EoS script of the chapter (the `mNNa*` acting
+  scripts and the `umNN*` station talk; for the talk, only the branches EoS
+  takes in the chapter's scenarios unless `--all-branches`): ported (which
+  .scene group or free-roam talk script), only mentioned, or MISSING; how many of its messages are on the GBA;
+  `TODO eos` left; then unionall's `EVENT_MNN_*` coroutines. `--missing NAME`
+  lists one script's lines the GBA lacks; `--dump DIR` writes every script as
+  .exps to grep.
+- `scripts/cloud/melonds/eos_boot_patch.py IN.nds OUT.nds --chapter N`: a copy
+  of EoS whose New Game starts at chapter N's card (or `--scenario M S
+  --event EVENT_X`; `--scenario M S --event EVENT_DIVIDE` replays what EoS
+  does on reaching that scenario).
+- New Game still runs the personality quiz. Pass it once:
+  `side_by_side.py --only eos --eos-tap 128,80 --eos-goto ...` (the bow wants
+  the stylus held about 420 frames; use the interpreter, touch does not
+  register under `--eos-jit`), then the partner's nickname by hand (START, A,
+  UP, A). Keep a savestate from just after it: by then `unionall.ssb` is in
+  RAM, so `scripts/cloud/melonds/eos_state_repatch.py OLD.nds NEW.nds STATE
+  OUT` moves that state to any other boot patch in RAM (seconds instead of
+  minutes). `melonds_rpc` has `write ADDR HEX` for such patches.
+- `scripts/cloud/compare/side_by_side.py -o DIR`: plays a scene in both games
+  (from boot, a `--*-goto` pre-roll or `--*-state` savestates) and stops at each
+  still moment (on the GBA: each dialogue box waiting for a key, from the
+  game's own state). Writes `report.txt` (per keyframe: EoS frame, ground
+  script, `$SCENARIO_MAIN` | GBA frame, map, scenario, speaker and text; plus
+  each side's script, map and music changes), contact sheets `sheet_NN.png`
+  (EoS top, EoS bottom at half size, GBA; 6 pairs each), full-size frames in
+  `kf/` and `report.json`. `--save-states DIR` keeps the pre-roll point.
+  `--only gba` runs the GBA alone. `--input A:4,-:120,LEFT:90` holds keys on
+  both sides after the pre-roll (to walk out of a room). EoS addresses (US): the ground script name
+  at `0x02115938`; the script variables from pmdsky-debug's `SCRIPT_VARS`
+  (`0x0209D870`) and `SCRIPT_VARS_VALUES` (`0x022AB0AC`).
 
 ## mgba_shot
 
@@ -191,6 +313,12 @@ The presses in the example walk to Spinda's counter. Change them to walk
 through the window you want to measure. The window runs from trace frame
 FROM to trace frame TO, which is TO − FROM emulated frames. The `w0` value
 on the FROM line is the baseline. Lag frames = (TO − FROM) − (w0 at TO − w0 at FROM).
+
+For CPU load and a profile (which functions the cycles go to), use
+`build/tools/mgba_rpc`'s `prof` and `profdump` commands; see "Profiling" in
+[`documentation/Features/SkyDemake.md`](Features/SkyDemake.md#testing). `make
+DEBUG_BOOT_SEED=<n>` fixes the dungeon floor, so two builds can be compared on
+the same layout.
 
 ## Reaching a map directly (DEBUG_BOOT_MAP)
 

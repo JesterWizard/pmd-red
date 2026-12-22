@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sky_story.h"
 #include "fullscreen_art.h"
 #include "bg_control.h"
 #include "bg_palette_buffer.h"
@@ -18,7 +19,7 @@
 
 /* Same VRAM layout as custom title backgrounds. */
 #define ART_8BPP_TILE_BASE 128
-#define ART_8BPP_MAX_TILES 600
+#define ART_8BPP_MAX_TILES TITLE_BG_8BPP_MAX_TILES
 
 void RunFullscreenArtFrame(void)
 {
@@ -26,6 +27,11 @@ void RunFullscreenArtFrame(void)
     nullsub_8(FALSE);
     sub_8005180();
     ToggleWindowBgBuffer();
+#ifdef SKY_STORY
+    /* After the window buffer calls, which reset the blend weights (the rain
+     * sets its own). */
+    SkyBubbles_DrawCutaway();
+#endif
     UpdateSoundEffectCounters();
     WaitForNextFrameAndAdvanceRNG();
     LoadBufferedInputs();
@@ -44,7 +50,43 @@ void SetFullscreenArtBrightness(const RGB_Struct *pal, s32 brightness)
 
     for (i = 0; i < 240; i++)
         SetBGPaletteBufferColorRGB(i, &pal[i], brightness, NULL);
+#ifdef SKY_STORY
+    SkyBubbles_SetBrightness(brightness);
+#endif
 }
+
+#ifdef SKY_STORY
+/* Same screen set-up as LoadFullscreenArt, with an empty BG3 map: the caller
+ * streams its own 8bpp tiles (src/sky_cutaways.c, the CG scrolls). */
+void LoadFullscreenArtBlank(void)
+{
+    s32 i, j;
+
+    ResetSprites(TRUE);
+    UpdateFadeInTile(0);
+    InitFontPalette();
+    sub_800CDA8(2);
+    ShowWindows(NULL, TRUE, TRUE);
+    SetBG2RegOffsets(0, 0);
+    SetBG3RegOffsets(0, 0);
+    SetBGOBJEnableFlags(0);
+    for (i = 0; i < 32; i++) {
+        for (j = 0; j < 32; j++) {
+            gBgTilemaps[2][i][j] = 0;
+            gBgTilemaps[3][i][j] = 0;
+        }
+    }
+    SetTitleBg8bpp(TRUE);
+    for (i = 0; i < 20; i++) {
+        gBgTilemaps[0][i][0] = 0;
+        gBgTilemaps[1][i][0] = 0;
+    }
+    ScheduleBgTilemapCopy(0);
+    ScheduleBgTilemapCopy(1);
+    ScheduleBgTilemapCopy(2);
+    ScheduleBgTilemapCopy(3);
+}
+#endif
 
 void LoadFullscreenArt(const u8 *at4pn)
 {

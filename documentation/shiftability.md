@@ -13,7 +13,7 @@ unpadded).
 Savings: no 32 MiB pad, ground **BPC/BMA** LZ77, unused opaque blobs stripped,
 monster **AX `.4bpp` tile** LZ77 (`LZ77UnCompVram` on blit), **AX pose/anim
 table dedupe** (`make ax-dedupe`), and **AX anim GMLZ** (`make ax-anim-compress`,
-decompress into a heap anim-cache pool). See `SESSION_HISTORY.md`.
+decompress into a heap anim-cache pool). See `SessionHistory.md`.
 
 ## Ground compression
 

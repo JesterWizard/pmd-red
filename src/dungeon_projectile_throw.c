@@ -1,3 +1,4 @@
+#include "sky_exclusive.h"
 #include "global.h"
 #include "globaldata.h"
 #include "dungeon_projectile_throw.h"
@@ -423,6 +424,10 @@ static bool8 CanProjectileHitTarget(Entity *thrower, Entity *target)
 
     if (GetEntityType(target) == ENTITY_MONSTER && HasHeldItem(target, ITEM_DODGE_SCARF))
         ret = FALSE;
+#ifdef SKY_STORY
+    if (SkyExcl_Has(target, EXCL_NO_THROWN))
+        ret = FALSE;
+#endif
 
     return ret;
 }

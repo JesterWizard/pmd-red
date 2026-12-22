@@ -36,6 +36,9 @@ struct UnkGroundSpriteStruct
     u8 unk70;
     PixelPos unk74;
     s32 unk7C;
+#ifdef SKY_STORY
+    s16 effectTries; /* frames an emotion effect has failed to start */
+#endif
 };
 
 void sub_80A62F0(void);
@@ -50,6 +53,9 @@ bool8 IsOnscreen_80A675C(struct UnkGroundSpriteStruct *ptr, PixelPos *pixPosArg)
 void sub_80A67CC(struct UnkGroundSpriteStruct *ptr, struct UnkGroundSpriteSubStructx48 *a1, s32 a2);
 void sub_80A68A0(struct UnkGroundSpriteStruct *ptr);
 void GroundSprite_ExtendPaletteAdd(struct UnkGroundSpriteStruct *ptr, u16 a1);
+#ifdef SKY_STORY
+s32 SkyGroundSprite_ExtendPaletteSlot(u16 id);
+#endif
 void GroundSprite_ExtendPaletteDelete(struct UnkGroundSpriteStruct *ptr);
 void sub_80A6E68(void);
 void sub_80A6E80(void);

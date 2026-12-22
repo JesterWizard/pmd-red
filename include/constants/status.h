@@ -86,11 +86,13 @@
 #define STATUS_INVISIBLE 1
 #define STATUS_TRANSFORMED 2
 #define STATUS_MOBILE 3
+#define STATUS_SLIP 4 /* EoS's Slip (Slip Seed): walks on water */
 
 // Blinker class statuses
 #define STATUS_BLINKER 1
 #define STATUS_CROSS_EYED 2
 #define STATUS_EYEDROPS 3
+#define STATUS_DROPEYE 4 /* EoS's Dropeye (Dropeye Seed): dark around it, even in rooms */
 
 #define STATUS_SPRITE_ID_SLEEPLESS          0
 #define STATUS_SPRITE_ID_BURNED             1

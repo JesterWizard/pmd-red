@@ -1,4 +1,6 @@
 #include "global.h"
+#include "palette_fade_util.h"
+#include "sky_story.h"
 #include "globaldata.h"
 #include "constants/dungeon.h"
 #include "constants/move_id.h"
@@ -16,6 +18,7 @@
 #include "code_80A26CC.h"
 #include "decompress_sir.h"
 #include "debug.h"
+#include "debug_boot.h"
 #include "event_flag.h"
 #include "friend_area_intros.h"
 #include "graphics_memory.h"
@@ -43,6 +46,9 @@
 #include "text_util.h"
 #include "textbox.h"
 #include "unk_ds_only_feature.h"
+#ifdef SKY_STORY
+#include "sky_treasure.h"
+#endif
 
 enum Unk_20398A8_Kind
 {
@@ -204,7 +210,120 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
             case STARTMODE_NEW_GAME:
                 sub_8098C58();
                 sUnknown_20398B4 = STARTMODE_CONTINUE_GAME;
+#if defined(DEBUG_BOOT_EVENT) || defined(DEBUG_BOOT_RUNTIME)
+                /* Test hook (make DEBUG_BOOT_EVENT=..., or the runtime
+                 * DEBUG_BOOT_RUNTIME build): run one event script. */
+                if (DEBUG_BOOT_IS_ON()) {
+                    scriptID = DEBUG_BOOT_GET_EVENT();
+#ifdef DEBUG_BOOT_SCENARIO
+                    /* (make DEBUG_BOOT_SCENARIO=M,S): at that scenario */
+                    ScenarioCalc(SCENARIO_MAIN, DEBUG_BOOT_SCENARIO);
+#elif defined(DEBUG_BOOT_RUNTIME)
+                    if (DEBUG_BOOT_GET_SCENARIO())
+                        ScenarioCalc(SCENARIO_MAIN, DEBUG_BOOT_GET_SCENARIO_MAJOR(), DEBUG_BOOT_GET_SCENARIO_NUM());
+#endif
+                }
+#endif
+#if defined(SKY_STORY) && defined(DEBUG_SKY_TREASURE) && DEBUG_SKY_TREASURE == 1
+                /* (make DEBUG_SKY_TREASURE=1): a box, Xatu's fee and a hatching Egg */
+                SkyTreasure_DebugSetup();
+#endif
                 break;
+#if defined(SKY_STORY) && !defined(DEBUG_BOOT_MAP)
+            case STARTMODE_CONTINUE_GAME:
+                /* The demo ends at (17, 0), at EoS's chapter 12's end (m15b1201): a finished save
+                 * (SKY_DEMO_FLAG_DONE) goes back to the demo-end message, or (SKY_DEMO_FLAG_ROAM,
+                 * a save made after it) straight to the free roam that follows it. A
+                 * save made at chapter 3's old demo end ($SCENARIO_MAIN_BIT_FLAG[10]
+                 * at (4, 7)) goes on with the next morning. Other saves go on
+                 * through EVENT_DIVIDE: chapter 2's start or its morning;
+                 * chapter 3's or 4's first morning ((4, 0), (5, 0)) or the free
+                 * roam (any other (4, x) / (5, x): the map GROUND_ENTER,
+                 * src/data/ground/sky/sky_ch3_events.h, sky_ch4_events.h). */
+                if (!ScriptVarScenarioBefore(SCENARIO_MAIN, 4, 0)) {
+                    if (GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE)) {
+                        /* An older demo ended at (6, 0) .. (15, 3): its save goes on with
+                         * chapter 5's or 6's morning, chapter 6b's or 7's evening,
+                         * chapter 8's, 9's or 10's arrival, chapter 10b's morning,
+                         * chapter 11's start, (14, 6)'s morning or chapter 12's card now. */
+                        if (ScriptVarScenarioBefore(SCENARIO_MAIN, 7, 0)) {
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_CH5_MORNING_EVENT;
+                        }
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 8, 0)) {
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_CH6_MORNING_EVENT;
+                        }
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 9, 0)) {
+                            /* ... or (8, 0): chapter 6b's evening */
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_CH6B_EVENING_EVENT;
+                        }
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 10, 0)) {
+                            /* ... or (9, 0): chapter 7's evening */
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_CH7_EVENING_EVENT;
+                        }
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 11, 0)) {
+                            /* ... or (10, 0): chapter 8's arrival at the base camp */
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_CH8_ARRIVAL_EVENT;
+                        }
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 12, 0)) {
+                            /* ... or (11, 0): chapter 9's arrival at Steam Cave */
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_CH9_ARRIVAL_EVENT;
+                        }
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 13, 0)) {
+                            /* ... or (12, 0): chapter 10's morning */
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_CH10_ARRIVAL_EVENT;
+                        }
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 14, 0)) {
+                            /* ... or (13, 0): chapter 10b's first morning */
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_CH10B_START;
+                        }
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 14, 1)) {
+                            /* ... or (14, 0): chapter 11's start ... */
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_CH11_ARRIVAL_EVENT;
+                        }
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 15, 0)) {
+                            /* ... or (14, 6): its next morning (the address plays
+                             * EoS EVENT_M14_02B) */
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_NEXT_MORNING_EVENT;
+                        }
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 16, 0)) {
+                            /* ... or (15, 3): chapter 12's card (after
+                             * chapter 11's save) */
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_CH12_MORNING_EVENT;
+                        }
+                        else
+                            scriptID = SKY_DEMO_END_EVENT;
+                    }
+                    /* Saved at the Hot Spring (m05a0606): the night goes on. */
+                    else if (!ScriptVarScenarioBefore(SCENARIO_MAIN, 6, 6)
+                             && ScriptVarScenarioBefore(SCENARIO_MAIN, 7, 0)
+                             && GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH5_FLAG_NIGHT))
+                        scriptID = SKY_CH5_NIGHT_EVENT;
+                    /* Saved after the Perfect Apples (m07a0701): the return goes on. */
+                    else if (!ScriptVarScenarioBefore(SCENARIO_MAIN, 8, 3)
+                             && ScriptVarScenarioBefore(SCENARIO_MAIN, 8, 4)
+                             && GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH6B_FLAG_RETURN))
+                        scriptID = SKY_CH6B_RETURN_EVENT;
+                    else if (GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_DONE))
+                        scriptID = SKY_NEXT_MORNING_EVENT;
+                }
+                /* Saved on the morning after fainting in Drenched Bluff
+                 * (scenario (3, 3) to (3, 5)): back to the bluff from there
+                 * (EVENT_DIVIDE would send (3, 4) and (3, 5) to the map). */
+                else if (!ScriptVarScenarioBefore(SCENARIO_MAIN, 3, 3))
+                    scriptID = SKY_CH2_FAINTED_PATH_EVENT;
+                break;
+#endif
             case STARTMODE_GROUND:
             case STARTMODE_3:
                 sub_8001D88();
@@ -302,12 +421,14 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
         UpdateAdventureAchievements();
         FlushBossFightAchievementUnlocks(FALSE);
         EvaluateAchievements();
+#ifndef SKY_STORY /* no Friend Areas in the sky build */
         {
             u8 introAreaId = MapIdToFriendAreaId(sUnknown_20398BC);
 
             if (introAreaId != FRIEND_AREA_NONE)
                 ShowFriendAreaIntro_Async(introAreaId);
         }
+#endif
         if (scriptID != -1) {
             GroundMap_ExecuteEvent(scriptID, FALSE);
         }
@@ -378,12 +499,33 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
             sub_809B638();
             nullsub_106();
             ThoughtBubble_Draw();
+#ifdef SKY_STORY
+            SkyStorm_Draw(); /* before the rain: the bolts go over it */
+            SkyScream_Draw();
+            SkyFlood_Draw();      /* before the actors' effects: the bathers' water over the flood (never both) */
+            SkyWorldMap_Draw();
+            SkyConfetti_Draw();
+            SkyGas_Draw();
+            SkyActorEffect_Draw();
+            SkyDebugScene_Poll();
+            SkyBubbles_Draw();
+            SkyCutaway_UpdateCover();
+#endif
             sub_80A73EC();
             sub_8099750();
             DoScheduledMemCopies();
         }
 
         GroundMap_Reset();
+#ifdef SKY_STORY
+        SkyBubbles_Start(SKY_BUBBLES_OFF);
+        SkyStorm_Stop();
+        SkyScream_Stop();
+        SkyFlood_Stop();
+        SkyWorldMap_Stop();
+        SkyActorEffect_StopAll();
+        SkyPaletteFade_SetVisionTint(0);
+#endif
         scriptID = -1;
     }
 
@@ -551,7 +693,13 @@ void sub_8098CC8(void)
         temp = 3;
     }
     ChooseKecleonShopInventory(temp);
+#ifndef SKY_STORY
+    /* the sky build fills its boards when they are opened (refresh_bulletin_on_exit):
+     * a roll here would move the story's random sequence (the dungeons' seeds) */
     GeneratePelipperJobs();
+#else
+    SkyBoards_NewDay();
+#endif
     sub_80961B4();
     ClearAllItems_8091FB4();
 }

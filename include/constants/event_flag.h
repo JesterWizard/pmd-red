@@ -421,7 +421,13 @@ enum ScriptVarId
     /* 0x52 */ CUSTOM_STORY, /* SPECIAL: mirrors gRuntimeConfig.custom_story (not saved) */
     /* 0x53 */ LIVING_SQUARE, /* SPECIAL: mirrors gRuntimeConfig.living_square (not saved) */
     /* 0x54 */ OUTLAW_MISSIONS, /* SPECIAL: mirrors gRuntimeConfig.outlaw_missions (not saved) */
-    /* 0x55 */ SCRIPT_VARS_COUNT,
+#ifdef SKY_STORY
+    /* Chansey Day Care's Egg (src/sky_day_care.c): saved in the buffer's bytes
+     * past Red's (232+), which older saves hold as zeros (no Egg). */
+    /* 0x55 */ SKY_EGG_SPECIES,
+    /* 0x56 */ SKY_EGG_DAYS,
+#endif
+    SCRIPT_VARS_COUNT,
     /* 0x400 */ LOCAL0 = 0x400,
     /* 0x401 */ LOCAL1,
     /* 0x402 */ LOCAL2,

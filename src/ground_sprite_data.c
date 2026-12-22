@@ -40,6 +40,36 @@ const char *const gUnknown_81178F4[] = {
     "stoneimc",
     "stairs01c",
     "sign01c",
+#ifdef SKY_STORY
+    "totempole1c", /* 37: 0x125 */
+    "totempole2c", /* 38: 0x126 */
+    "dinnerc",     /* 39: 0x127 */
+    "pearlc",      /* 40: 0x128 */
+    "totempole3c", /* 41: 0x129 */
+    "dojowarpc",   /* 42: 0x12A */
+    "timegearc",   /* 43: 0x12B */
+    "crumblingrockc", /* 44: 0x12C */
+    "timegearglowc", /* 45: 0x12D */
+    "splashc",     /* 46: 0x12E */
+    "leafc",       /* 47: 0x12F */
+    "geyserc",     /* 48: 0x130 */
+    "appletreec",  /* 49: 0x131 */
+    "campsparklec", /* 50: 0x132 */
+    "runestonec",  /* 51: 0x133 */
+    "sharpedoboulderc", /* 52: 0x134 */
+    "lakelight1c", /* 53: 0x135 */
+    "lakewaterc", /* 54: 0x136 */
+    "skullgasc", /* 55: 0x137 */
+    "steam2c", /* 56: 0x138 */
+    "steam3c", /* 57: 0x139 */
+    "ampsparksc", /* 58: 0x13A */
+    "ampgearc", /* 59: 0x13B */
+    "guildletterc", /* 60: 0x13C */
+    "projp1c", /* 61: 0x13D */
+    "cafestairsc", /* 62: 0x13E */
+    "bidoofdiaryc", /* 63: 0x13F */
+    "sunfloradiaryc", /* 64: 0x140 */
+#endif
     NULL
 };
 
@@ -115,6 +145,129 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     /* Shared stairs01c palette (0x100|35) — one extend slot for stairs+sign. */
     { 1, 0x123, "stairs01p" },
     { 1, 0x123, "sign01p" },
+#ifdef SKY_STORY
+    /* Explorers of Sky demake: the Relic Fragment (EoS GROUND/g01p01a1.wan), shared palette 5. */
+    { 1, 0x005, "relicfragmentp" },
+    /* The guild's totem poles (EoS GROUND/t01p01a1.wan, t01p01a3.wan): 32x64,
+     * two 16-tile units each, each on its own EoS palette (extend slots). */
+    { 2, 0x125, "totempole1p" },
+    { 2, 0x126, "totempole2p" },
+    /* Chapter 2 (documentation/Features/SkyChapter2.md). The guild's gate
+     * (GROUND/g01p01a3.wan, 32x32 + 32x16) shows beside both totem poles, so
+     * it shares totem pole 2's palette instead of taking a third extend slot. */
+    { 2, 0x126, "guildgatep" },
+    /* The Exploration Team Kit (GROUND/g01p05a1.wan): shared palette 4. */
+    { 1, 0x004, "teamkitp" },
+    /* The mess hall's dinner (GROUND/g01p06b1.wan) and the pearl at the end of
+     * Drenched Bluff (GROUND/d02p31a1.wan), each on its own EoS palette. */
+    { 1, 0x127, "dinnerp" },
+    { 1, 0x128, "pearlp" },
+    /* Chapter 3 (documentation/Features/SkyChapter3.md). The Outlaw Notice
+     * Board's flipping panel (GROUND/g01p03a1.wan, 20 tiles): shared palette 6. */
+    { 2, 0x006, "outlawpanelp" },
+    /* Azurill's apple (GROUND/p03p02a1.wan): shared palette 8. */
+    { 1, 0x008, "applep" },
+    /* Treasure Town's other two totem poles (GROUND/t01p01a2.wan, t01p01a4.wan)
+     * show beside totem pole 2 (t01p01a3), so they share one extend palette
+     * made for both (convert ... --merge-palette). */
+    { 2, 0x129, "totempole3p" },
+    { 3, 0x129, "totempole4p" },
+    /* Marowak Dojo's warp (GROUND/t01p04a1.wan, 72 tiles), its own EoS palette. */
+    { 5, 0x12A, "dojowarpp" },
+    /* The visions: the Outlaw Notice Board's panel seen from behind and
+     * Dugtrio's hole (GROUND/v03p03a1.wan, v03p03a2.wan: shared palettes 4, 1),
+     * the Time Gear and its glow (v03p06a1.wan and v03p06a2.wan, 120 tiles,
+     * each on its own palette, which src/sky_time_gear.c cycles through the
+     * WANs' four palette rows as EoS does) and the crumbling rock
+     * (v03p11a1.wan, its own palette). */
+    { 3, 0x004, "boardbackp" },
+    { 2, 0x001, "dugtrioholep" },
+    { 1, 0x12B, "timegearp" },
+    { 8, 0x12D, "timegearglowp" },
+    { 2, 0x12C, "crumblingrockp" },
+    /* Chapter 5 (documentation/Features/SkyChapter5.md): the splash at the
+     * waterfall (GROUND/d04p11a1.wan, 64 tiles), the vision's leaf
+     * (v05p02a1.wan) and the Hot Spring's geyser (v05p03a1.wan, 160 tiles),
+     * each on its own EoS palette. */
+    { 4, 0x12E, "splashp" },
+    { 1, 0x12F, "leafp" },
+    { 10, 0x130, "geyserp" },
+    /* Chapter 6b (documentation/Features/SkyChapter6b.md): the Perfect Apple
+     * tree's crown (GROUND/d05p31a1.wan, 224 tiles), on its own EoS palette. */
+    { 14, 0x131, "appletreep" },
+    /* Chapter 8 (documentation/Features/SkyChapter8.md): the base camp's
+     * sparkle (GROUND/d08p11a1.wan) and the rune stone beyond Foggy Forest
+     * (p03p01a1.wan, 120 tiles; p03p02a2.wan, the same stone at rest, 104
+     * tiles, on its palette): VRAM in 16-tile units, so a smaller size let
+     * the next sprite's tiles (Corphish's) overwrite the statue's face. */
+    { 1, 0x132, "campsparklep" },
+    { 8, 0x133, "runestonep" },
+    { 7, 0x133, "runestonestillp" },
+    /* Sharpedo Bluff's greenery over the cave (GROUND/h01p99d1.wan), on its own
+     * EoS palette (Red's shared ones turn its leaves orange). */
+    { 3, 0x134, "sharpedoboulderp" },
+    /* Fogbound Lake: a light (m10a1202) (EoS GROUND/v10p01c1.wan) */
+    { 1, 0x135, "lakelight1p" },
+    /* Fogbound Lake: a light (EoS GROUND/v10p01c2.wan) */
+    { 1, 0x135, "lakelight2p" },
+    /* Fogbound Lake: a light (EoS GROUND/v10p01c3.wan) */
+    { 1, 0x135, "lakelight3p" },
+    /* Fogbound Lake: the water over the Time Gear (m10a1209) (EoS GROUND/v10p03c1.wan) */
+    { 9, 0x136, "lakewaterp" },
+    /* Team Skull's gas (m10a0301) (EoS GROUND/g01p03a2.wan) */
+    { 6, 0x137, "skullgasp" },
+    /* Steam Cave: a steam vent (EoS GROUND/d09p11a2.wan) */
+    { 1, 0x138, "steam2p" },
+    /* Steam Cave: a steam vent (EoS GROUND/d09p11a3.wan) */
+    { 1, 0x139, "steam3p" },
+    /* Amp Clearing: the sparks around the Time Gear (m12a0801) (EoS GROUND/d12p41a1.wan) */
+    { 7, 0x13A, "ampsparksp" },
+    /* Amp Clearing: the Time Gear (m12a0801) (EoS GROUND/d12p41a2.wan) */
+    { 1, 0x13B, "ampgearp" },
+    /* the guild's gate: a letter (m12a0102) (EoS GROUND/g01p01a2.wan) */
+    { 1, 0x13C, "guildletterp" },
+    /* Crystal Cave: a crystal, blue (EoS GROUND/d16p31a2.wan) */
+    { 2, 0x003, "crystalbluep" },
+    /* Crystal Cave: a crystal, purple (EoS GROUND/d16p31a3.wan) */
+    { 2, 0x007, "crystalpurplep" },
+    /* Crystal Cave: a crystal, red (EoS GROUND/d16p31a4.wan) */
+    { 2, 0x001, "crystalredp" },
+    /* Crystal Cave: a crystal, orange (EoS GROUND/d16p31a5.wan) */
+    { 2, 0x006, "crystalorangep" },
+    /* Crystal Cave: a crystal, yellow (EoS GROUND/d16p31a6.wan) */
+    { 2, 0x004, "crystalyellowp" },
+    /* Crystal Cave: a crystal, green (EoS GROUND/d16p31a7.wan) */
+    { 2, 0x008, "crystalgreenp" },
+    /* Crystal Cave: a crystal's glow as it changes (EoS GROUND/d16p31a8.wan) */
+    { 1, 0x001, "crystalglowp" },
+    /* Crystal Cave: the middle crystal (m15a0601) (EoS GROUND/d16p31a9.wan) */
+    { 10, 0x000, "crystalwayp" },
+    /* Crystal Cave, a view: m15a0602 (EoS GROUND/v15p01a1.wan) */
+    { 2, 0x005, "crystalview1p" },
+    /* Crystal Cave, a view: m15a0602 (EoS GROUND/v15p01a2.wan) */
+    { 4, 0x005, "crystalview2p" },
+    /* Crystal Cave, a view: m15a0602 (EoS GROUND/v15p01a3.wan) */
+    { 3, 0x002, "crystalview3p" },
+    /* Crystal Cave, a view: m15a0602 (EoS GROUND/v15p01a4.wan) */
+    { 18, 0x00A, "crystalview4p" },
+    /* the camps' Kangaskhan Rock (EoS monster.md 554: actors OBJECT001 / OBJECT002) */
+    { 1, 0x005, "kangaskhanrockp" },
+    /* Spinda's Project P slide show (EoS s30a0303), picture 1 (EoS GROUND/s14p01a1.wan) */
+    { 15, 0x13D, "projp1p" },
+    /* Spinda's Project P slide show (EoS s30a0303), picture 2 (EoS GROUND/s14p01a2.wan) */
+    { 15, 0x13D, "projp2p" },
+    /* Spinda's Project P slide show (EoS s30a0303), picture 3 (EoS GROUND/s14p01a3.wan) */
+    { 15, 0x13D, "projp3p" },
+    /* Spinda's Project P slide show (EoS s30a0303), picture 4 (EoS GROUND/s14p01a4.wan) */
+    { 1, 0x13D, "projp4p" },
+    /* the crossroads' Assembly Post sign in front of the watering hole
+     * (EoS P01P01A layer 7, GROUND/p01p01a1.wan; the "cafestairs" ornament) */
+    { 2, 0x13E, "cafestairsp" },
+    /* Bidoof's diary, in his room (EoS GROUND/g01p10a1.wan) */
+    { 1, 0x13F, "bidoofdiaryp" },
+    /* Sunflora's diary, in her room (EoS GROUND/g01p09a1.wan) */
+    { 1, 0x140, "sunfloradiaryp" },
+#endif
     { -1, 0x000, NULL }
 };
 

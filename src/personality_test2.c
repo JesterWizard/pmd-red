@@ -43,6 +43,11 @@ static s32 BuildStarterSelectionList(s16 *out)
     for (i = 0; i < NUM_STARTERS; i++)
         out[count++] = gStarterSelectionList[i];
 
+#ifdef SKY_STORY
+    /* The sky list is already Explorers of Sky's whole hero list. */
+    (void)j;
+    return count;
+#endif
     if (gRuntimeConfig.pmd2_casting_starters) {
         for (i = 0; i < NUM_PMD2_CASTING_STARTERS; i++) {
             s16 species = gPmd2CastingStarters[i];
@@ -249,7 +254,13 @@ static s32 GetValidPartners(void)
     PlayerType[0] = GetPokemonType(gUnknown_203B404->StarterID, 0);
     PlayerType[1] = GetPokemonType(gUnknown_203B404->StarterID, 1);
 
+#ifdef SKY_STORY
+    /* Explorers of Sky's own partner list (it has partners that are not
+     * heroes: Meowth, Munchlax). */
+    if (FALSE) {
+#else
     if (gRuntimeConfig.all_starters_as_partners) {
+#endif
         partnerCount = BuildStarterSelectionList(starterCandidates);
         partnerList = starterCandidates;
     }

@@ -23,6 +23,7 @@
 #include "decompress_at.h"
 #include "def_filearchives.h"
 #include "dungeon_info.h"
+#include "debug_boot.h"
 #include "event_flag.h"
 #include "exclusive_pokemon.h"
 #include "friend_area.h"
@@ -49,6 +50,7 @@
 #include "runtime.h"
 #include "ui_style.h"
 #include "save.h"
+#include "sky_story.h"
 #include "save_read.h"
 #include "sprite.h"
 #include "string_format.h"
@@ -68,11 +70,27 @@ static EWRAM_DATA s32 sTitleBrightness = 0; // NDS=210FAC0
 // TODO: I think there's a 2nd s32 here for the bottom screen TitleBrightness.
 
 static EWRAM_INIT OpenedFile *sTitlePaletteFile = NULL;
+#ifdef SKY_STORY
+/* The title background on show, so the CG Gallery can put it back
+ * (MainLoops_SkyReloadTitleBg). */
+static EWRAM_DATA s8 sSkyTitleBgIndex = 0;
+static EWRAM_DATA bool8 sSkyTitleBgKeep = FALSE;
+#define SKY_KEEP_TITLE_BG(rnd) do { if (sSkyTitleBgKeep) rnd = sSkyTitleBgIndex; sSkyTitleBgIndex = rnd; } while (0)
+#else
+#define SKY_KEEP_TITLE_BG(rnd) do { } while (0)
+#endif
 static EWRAM_INIT u32 sMainLoopsUnk = MAINLOOPS_UNK_0;
 static EWRAM_INIT TeamBasicInfo sTeamBasicInfo_203B040 = {
     .unk0 = 0,
+#if defined(DEBUG_BOOT_STARTER) && defined(DEBUG_BOOT_PARTNER)
+    /* Test hook (make DEBUG_BOOT_STARTER=... DEBUG_BOOT_PARTNER=...): the
+     * team DEBUG_BOOT_EVENT creates. */
+    .StarterID = DEBUG_BOOT_STARTER,
+    .PartnerID = DEBUG_BOOT_PARTNER,
+#else
     .StarterID = MONSTER_CHARMANDER,
     .PartnerID = MONSTER_SQUIRTLE,
+#endif
     .StarterName = {""},
     .PartnerNick = {""},
 };
@@ -128,6 +146,48 @@ static void DebugBootMap_Setup(void)
     SetScriptVarValue(NULL, START_MODE, STARTMODE_CONTINUE_GAME);
     SetScriptVarValue(NULL, GROUND_ENTER, DEBUG_BOOT_MAP);
     SetScriptVarValue(NULL, GROUND_ENTER_LINK, 0);
+}
+#endif
+
+#if defined(DEBUG_BOOT_RUNTIME) || (defined(DEBUG_BOOT_EVENT) && defined(DEBUG_BOOT_LEVEL))
+/* Test hook (make DEBUG_BOOT_EVENT=... DEBUG_BOOT_LEVEL=n, or the runtime
+ * DEBUG_BOOT_RUNTIME build's level): the team starts at level n, with the
+ * level-up stat gains and moves of every level on the way (as
+ * ApplyMaxLevelStatsToTeam, up to n). */
+static void DebugBootLevel_Apply(s32 target)
+{
+    s32 monId;
+
+    for (monId = 0; monId < NUM_MONSTERS; monId++) {
+        Pokemon *mon = &gRecruitedPokemonRef->pokemon[monId];
+        s32 level;
+
+        if (!PokemonExists(mon) || (!IsMonTeamLeader(mon) && !IsMonPartner(mon)))
+            continue;
+        for (level = mon->level + 1; level <= target && level <= 100; level++) {
+            LevelData levelData;
+            u16 learnedMoves[16];
+            s32 movesCount, i, slot;
+
+            GetLvlUpEntry(&levelData, mon->speciesNum, level);
+            mon->level = level;
+            mon->currExp = levelData.expRequired;
+            mon->pokeHP = min(mon->pokeHP + levelData.gainHP, 999);
+            mon->offense.att[0] = min(mon->offense.att[0] + levelData.gainAtt[0], 255);
+            mon->offense.att[1] = min(mon->offense.att[1] + levelData.gainAtt[1], 255);
+            mon->offense.def[0] = min(mon->offense.def[0] + levelData.gainDef[0], 255);
+            mon->offense.def[1] = min(mon->offense.def[1] + levelData.gainDef[1], 255);
+            movesCount = GetMovesLearnedAtLevel(learnedMoves, mon->speciesNum, level, 999);
+            for (i = 0; i < movesCount; i++) {
+                for (slot = 0; slot < MAX_MON_MOVES; slot++) {
+                    if (!MoveFlagExists(&mon->moves[slot])) {
+                        InitZeroedPPPokemonMove(&mon->moves[slot], learnedMoves[i]);
+                        break;
+                    }
+                }
+            }
+        }
+    }
 }
 #endif
 
@@ -215,7 +275,11 @@ void GameLoop_Async(void)
         }
 
         tmp3 = 1;
+#ifdef SKY_STORY
+        StartNewBGM(MUS_SKY_TOP_MENU_THEME);
+#else
         StartNewBGM(MUS_FILE_SELECT);
+#endif
         flag = TRUE;
         sub_80095CC(0, 20);
         InitMainMenu();
@@ -294,6 +358,17 @@ void GameLoop_Async(void)
 #ifdef DEBUG_BOOT_MAP
                 DebugBootMap_Setup();
 #endif
+#if defined(DEBUG_BOOT_EVENT) || defined(DEBUG_BOOT_RUNTIME)
+                /* Test hook: skip the quiz; ground_main runs the debug event. */
+                if (DEBUG_BOOT_IS_ON()) {
+                    sub_8001064();
+                    ScenarioCalc(SCENARIO_MAIN, 2, 0);
+#if defined(DEBUG_BOOT_LEVEL) || defined(DEBUG_BOOT_RUNTIME)
+                    if (DEBUG_BOOT_GET_LEVEL() > 0)
+                        DebugBootLevel_Apply(DEBUG_BOOT_GET_LEVEL());
+#endif
+                }
+#endif
                 tmp3 = RunGameMode_Async(0);
                 break;
             }
@@ -336,12 +411,13 @@ typedef struct TitleMenuFile
     /* 0x1000 */ u8 vramStuff[0x4B20];
 } TitleMenuFile;
 
-/* Max 8bpp tiles (CHARBASE1 tile 128 @ 0x6000 → 0xF600).
+/* Max 8bpp tiles (CHARBASE1 tile 128 @ 0x6000 → 0xF600; 0xF800 in the sky
+ * build, TITLE_BG_8BPP_MAX_TILES).
  * Indices 0–127 left free so VRAM 0x4F00–0x5FFF (window chrome) stays intact.
  * Title mode: BG0–2 maps at screenbases 6–8 (0x3000–0x47FF, above Continue
  * window GFX); BG3 map at screenbase 31 (0xF800, after the tile blob). */
 #define CUSTOM_TITLE_8BPP_TILE_BASE 128
-#define CUSTOM_TITLE_8BPP_MAX_TILES 600
+#define CUSTOM_TITLE_8BPP_MAX_TILES TITLE_BG_8BPP_MAX_TILES
 
 static void LoadTitleScreen(void)
 {
@@ -349,9 +425,15 @@ static void LoadTitleScreen(void)
     static const u8 *const sVanillaPal[3] = {"titlen0p", "titlen1p", "titlen2p"};
     static const u8 *const sCustomBG[CUSTOM_TITLE_BG_COUNT] = {
         "ctitle0", "ctitle1", "ctitle2", "ctitle3", "ctitle4", "ctitle5",
+#ifdef SKY_STORY
+        "ctitle6", "ctitle7", "ctitle8", "ctitle9",
+#endif
     };
     static const u8 *const sCustomPal[CUSTOM_TITLE_BG_COUNT] = {
         "ctitle0p", "ctitle1p", "ctitle2p", "ctitle3p", "ctitle4p", "ctitle5p",
+#ifdef SKY_STORY
+        "ctitle6p", "ctitle7p", "ctitle8p", "ctitle9p",
+#endif
     };
     OpenedFile *bgFile;
     s32 i, j;
@@ -366,6 +448,7 @@ static void LoadTitleScreen(void)
         u16 *tilemap;
 
         rnd = RandInt(CUSTOM_TITLE_BG_COUNT);
+        SKY_KEEP_TITLE_BG(rnd);
         sTitlePaletteFile = OpenFileAndGetFileDataPtr(sCustomPal[rnd], &gCustomTitleBgArchive);
         bgFile = OpenFileAndGetFileDataPtr(sCustomBG[rnd], &gCustomTitleBgArchive);
 
@@ -415,6 +498,7 @@ static void LoadTitleScreen(void)
 
         SetTitleBg8bpp(FALSE);
         rnd = RandInt(3);
+        SKY_KEEP_TITLE_BG(rnd);
         sTitlePaletteFile = OpenFileAndGetFileDataPtr(sVanillaPal[rnd], &gTitleMenuFileArchive);
         bgFile = OpenFileAndGetFileDataPtr(sVanillaBG[rnd], &gTitleMenuFileArchive);
         DecompressATFile(&stru->tilemap, 0, bgFile);
@@ -434,6 +518,29 @@ static void LoadTitleScreen(void)
         MemoryFree(stru);
     }
 }
+
+#ifdef SKY_STORY
+/* The CG Gallery (src/sky_cg_gallery.c) shows its CGs where the title
+ * background is: this puts the same background back, its palette black (the
+ * caller fades it in with MainLoops_SkyTitlePalette). */
+void MainLoops_SkyReloadTitleBg(void)
+{
+    s32 i;
+
+    if (sTitlePaletteFile != NULL)
+        CloseFile(sTitlePaletteFile);
+    sSkyTitleBgKeep = TRUE;
+    LoadTitleScreen();
+    sSkyTitleBgKeep = FALSE;
+    for (i = 0; i < 240; i++)
+        SetBGPaletteBufferColorRGB(i, &((RGB_Struct*)sTitlePaletteFile->data)[i], 0, NULL);
+}
+
+const RGB_Struct *MainLoops_SkyTitlePalette(void)
+{
+    return (const RGB_Struct *)sTitlePaletteFile->data;
+}
+#endif
 
 #include "data/main_loops.h"
 
@@ -666,12 +773,20 @@ static u32 RunGameMode_Async(u32 a0)
     ClearScriptVarArray(NULL, EVENT_S08E01);
     while (TRUE) {
         s32 r5;
+#ifndef SKY_STORY
         struct FriendAreasMapSetupStruct friendAreasSetup;
+#endif
         struct WorldMapSetupStruct worldMapSetup;
         DungeonSetupStruct dungeonSetup;
         s16 scriptDungeon;
 
         if (mode == STARTMODE_FRIEND_AREAS) {
+#ifdef SKY_STORY
+            /* No Friend Areas map in the sky build (no ground script asks
+             * for it): back to the ground map that was left. */
+            mode = STARTMODE_GROUND;
+            continue;
+#else
             u8 friendAreaId = MapIdToFriendAreaId(GetScriptVarValue(NULL,GROUND_ENTER));
 
             friendAreasSetup.friendAreasMapPtr = MemoryAlloc(sizeof(*friendAreasSetup.friendAreasMapPtr), MEMALLOC_GROUP_8);
@@ -693,6 +808,7 @@ static u32 RunGameMode_Async(u32 a0)
             }
             mode = STARTMODE_GROUND;
             continue;
+#endif
         }
         else if (mode == STARTMODE_DUNGEON_FROM_WORLD_MAP) {
             s32 i;
@@ -994,7 +1110,13 @@ static void LoadAndRunQuickSaveDungeon_Async(DungeonSetupStruct *setupStr)
         StartBGMusic();
     }
     else {
+        #ifndef SKY_STORY
+        /* the sky build fills its boards when they are opened (refresh_bulletin_on_exit):
+         * a roll here would move the story's random sequence (the dungeons' seeds) */
         GeneratePelipperJobs();
+#else
+        SkyBoards_NewDay();
+#endif
         sub_80961B4();
         sub_808ED00();
     }

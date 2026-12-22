@@ -88,4 +88,8 @@ const struct ScriptVarInfo gScriptVarInfo[SCRIPT_VARS_COUNT] = {
     [CUSTOM_STORY] = {.type = SCRIPT_VAR_TYPE_SPECIAL, 2, 0, 0, 1, 0, "CUSTOM_STORY"},
     [LIVING_SQUARE] = {.type = SCRIPT_VAR_TYPE_SPECIAL, 2, 0, 0, 1, 0, "LIVING_SQUARE"},
     [OUTLAW_MISSIONS] = {.type = SCRIPT_VAR_TYPE_SPECIAL, 2, 0, 0, 1, 0, "OUTLAW_MISSIONS"},
+#ifdef SKY_STORY
+    [SKY_EGG_SPECIES] = {.type = SCRIPT_VAR_TYPE_S16, 6, 232, 0, 1, 0, "SKY_EGG_SPECIES"},
+    [SKY_EGG_DAYS] = {.type = SCRIPT_VAR_TYPE_U8, 6, 234, 0, 1, 0, "SKY_EGG_DAYS"},
+#endif
 };

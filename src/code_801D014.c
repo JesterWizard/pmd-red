@@ -16,6 +16,10 @@
 #include "ground_lives.h"
 #include "ground_main.h"
 #include "ground_map.h"
+#ifdef SKY_STORY
+#include "constants/ground_map.h"
+#include "ground_map_conversion_table.h"
+#endif
 #include "input.h"
 #include "iq_skill_menu.h"
 #include "items.h"
@@ -25,6 +29,7 @@
 #include "party_list_menu.h"
 #include "recruited_mon_summary_menu.h"
 #include "rescue_team_info.h"
+#include "play_time.h"
 #include "runtime.h"
 #include "string_format.h"
 #include "text_1.h"
@@ -37,9 +42,11 @@
 #define RANK_ICON_W 16
 #define RANK_ICON_H 16
 #define RANK_ICON_4BPP_LEN (RANK_ICON_W * RANK_ICON_H / 8)
-/* Bank 13 — town coin uses bank 14 (font 15 if portrait owns 14); dungeon
- * coin uses bank 12 slots 8–11. */
-#define RANK_ICON_PAL_BANK 13
+/* Bank 14 — the EoS ground maps use every bank below it (Treasure Town's
+ * water is bank 13), so the badge must not borrow a map bank. The field menu
+ * panel shows no portrait; its money line no longer uses the Poké coin glyph
+ * (which would want this bank too). */
+#define RANK_ICON_PAL_BANK 14
 #define RANK_ICON_PAL_INDEX (RANK_ICON_PAL_BANK * 16)
 
 // size: 0x8
@@ -51,6 +58,12 @@ struct TeamBadgeData
 
 static EWRAM_INIT struct unk_203B250 *sUnknown_203B250 = {NULL};
 static EWRAM_INIT u32 sUnknown_203B254 = {0};
+#ifdef SKY_STORY
+/* Bank 14 before the badge took it (a portrait/coin palette); put back when
+ * the menu closes. */
+static EWRAM_DATA u16 sSkyMenuBank14[16] = {0};
+static EWRAM_DATA bool8 sSkyMenuBank14Saved = {0};
+#endif
 
 #include "data/code_801D014.h"
 
@@ -62,12 +75,16 @@ static void sub_801D3A8(void);
 static void sub_801D4C0(void);
 static void sub_801D680(void);
 static void sub_801D760(void);
+#ifndef SKY_STORY
 static void sub_801D77C(void);
+#endif
 static void sub_801D798(void);
 static void sub_801D7CC(void);
 static void sub_801D808(void);
 static void sub_801D824(void);
+#ifndef SKY_STORY
 static void sub_801D840(void);
+#endif
 static void sub_801D85C(void);
 static void sub_801D878(void);
 static void sub_801D894(void);
@@ -123,9 +140,11 @@ u32 sub_801D0DC(void)
         case 3:
             sub_801D760();
             break;
+#ifndef SKY_STORY
         case 4:
             sub_801D77C();
             break;
+#endif
         case 5:
             sub_801D798();
             break;
@@ -139,9 +158,11 @@ u32 sub_801D0DC(void)
         case 9:
             sub_801D824();
             break;
+#ifndef SKY_STORY
         case 10:
             sub_801D840();
             break;
+#endif
         case 11:
             sub_801D85C();
             break;
@@ -188,6 +209,15 @@ void sub_801D1E0(void)
         sUnknown_203B254 = sUnknown_203B250->menuAction;
         MemoryFree(sUnknown_203B250);
         sUnknown_203B250 = NULL;
+#ifdef SKY_STORY
+        if (sSkyMenuBank14Saved) {
+            s32 i;
+
+            for (i = 0; i < 16; i++)
+                SetBGPaletteBufferColor(i + RANK_ICON_PAL_INDEX, &sSkyMenuBank14[i]);
+            sSkyMenuBank14Saved = FALSE;
+        }
+#endif
     }
 }
 
@@ -271,9 +301,11 @@ static void sub_801D3A8(void)
         case 3:
             sub_80227B8(sUnknown_203B250->pokeStruct);
             break;
+#ifndef SKY_STORY
         case 4:
             sub_8027074();
             break;
+#endif
         case 5:
             CreatePartyListMenu(sUnknown_203B250->pokeStruct);
             break;
@@ -289,9 +321,11 @@ static void sub_801D3A8(void)
         case 9:
             CreateIQSkillMenu(sUnknown_203B250->index);
             break;
+#ifndef SKY_STORY
         case 10:
             CreateWigglytuffShopFriendAreaMenu(sUnknown_203B250->currFriendAreaLocation, TRUE, 2);
             break;
+#endif
         case 11:
             InitializeJobListMenu(0);
             break;
@@ -310,7 +344,13 @@ static void sub_801D4C0(void)
     MemoryFill16(sUnknown_203B250->unkA8, 0, sizeof(sUnknown_203B250->unkA8));
 
     if (sUnknown_203B250->currFriendAreaLocation == 0) {
+#ifdef SKY_STORY
+        /* EoS's field menu always has Items and Team (Red gated them on a
+         * Pokémon News mailbox scan) */
+        if (TRUE) {
+#else
         if (sub_8096E2C()) {
+#endif
             sUnknown_203B250->unk68[loopMax].menuAction = 2;
             sUnknown_203B250->unk68[loopMax].text = sItems;
             if (GetNumberOfFilledInventorySlots() == 0)
@@ -334,7 +374,16 @@ static void sub_801D4C0(void)
         sUnknown_203B250->unk68[loopMax].text = sOthers;
         sUnknown_203B250->unk68[loopMax].menuAction = 11;
         loopMax++;
+#ifdef SKY_STORY
+        /* EoS's field menu ends with Exit (B also closes it) */
+        sUnknown_203B250->unk68[loopMax].text = gCommonExit[0];
+        sUnknown_203B250->unk68[loopMax].menuAction = 12;
+        loopMax++;
+#endif
     }
+#ifndef SKY_STORY
+    /* A Friend Area's menu: the sky build has no Friend Area maps, so
+     * currFriendAreaLocation (MapIdToFriendAreaId of the map) is always 0. */
     else {
         strcpy(gFormatBuffer_Monsters[0], sTripleQuestionMark);
 
@@ -362,6 +411,7 @@ static void sub_801D4C0(void)
 
         loopMax++;
     }
+#endif
 
     sUnknown_203B250->unk68[loopMax].text = NULL;
     sUnknown_203B250->unk68[loopMax].menuAction = 1;
@@ -425,6 +475,9 @@ static void sub_801D680(void)
         case 11:
             sub_801D208(12);
             break;
+#ifdef SKY_STORY
+        case 12:   /* Exit */
+#endif
         case 1:
             sub_801D208(2);
             break;
@@ -446,6 +499,7 @@ static void sub_801D760(void)
     }
 }
 
+#ifndef SKY_STORY
 static void sub_801D77C(void)
 {
     switch (sub_80270A4()) {
@@ -460,6 +514,7 @@ static void sub_801D77C(void)
             break;
     }
 }
+#endif
 
 static void sub_801D798(void)
 {
@@ -531,6 +586,7 @@ static void sub_801D824(void)
     }
 }
 
+#ifndef SKY_STORY
 static void sub_801D840(void)
 {
     switch (HandleWigglytuffShopFriendAreaMenuInput()) {
@@ -545,6 +601,7 @@ static void sub_801D840(void)
             break;
     }
 }
+#endif
 
 static void sub_801D85C(void)
 {
@@ -587,6 +644,14 @@ static void sub_801D894(void)
         location = GetCurrentGroundPlaceName();
     else
         location = GetFriendAreaName(sUnknown_203B250->currFriendAreaLocation);
+#ifdef SKY_STORY
+    /* the EoS maps share one place id (GROUND_PLACE_SCENE): their own names */
+    {
+        s16 map = GetGroundMapID();
+        if (map >= 0 && map < MAP_COUNT && gGroundMapConversionTable[map].text != NULL)
+            location = gGroundMapConversionTable[map].text;
+    }
+#endif
 
     FormatString(location, buffer, buffer + sizeof(buffer), 0);
     location_length = GetStringLineWidth(buffer);
@@ -598,6 +663,34 @@ static void sub_801D894(void)
     CallPrepareTextbox_8008C54(2);
     sub_80073B8(2);
     LoadTeamRankBadge(2, 8, 6);
+
+#ifdef SKY_STORY
+    /* EoS's field menu panel: the rank and the points to the next one on the
+     * left, play time and money on the right */
+    {
+        u32 hours, minutes, seconds;
+        s32 toNext = GetPtsToNextRank();
+
+        PrintStringOnWindow(32, 4, GetTeamRankString(GetRescueTeamRank()), 2, 0);
+        if (toNext > 0) {
+            gFormatArgs[0] = toNext;
+            PrintFormattedStringOnWindow(32, 18, sSkyToNextRank, 2, 0);
+        }
+        else {
+            PrintStringOnWindow(32, 18, sSkyBestRank, 2, 0);
+        }
+        DeconstructPlayTime(gPlayTimeRef, &hours, &minutes, &seconds);
+        gFormatArgs[0] = hours;
+        gFormatArgs[1] = minutes;
+        gFormatArgs[2] = seconds;
+        PrintFormattedStringOnWindow(136, 4, sSkyPlayTime, 2, 0);
+        SanitizeTeamMoney();
+        gFormatArgs[0] = gTeamInventoryRef->teamMoney;
+        PrintFormattedStringOnWindow(136, 18, sFmtMoneyCyan, 2, 0);
+        sub_80073E0(2);
+        return;
+    }
+#endif
 
     // %s {COLOR CYAN}%d{RESET} Pts.
     sprintfStatic(buffer, sFmtPointsCyan, GetTeamRankString(GetRescueTeamRank()), GetTeamRankPts());
@@ -625,6 +718,14 @@ static void LoadTeamRankBadge(u32 winID, u32 x, u32 y)
     gfx = TMRKPAT_DATA->gfx;
     pal = TMRKPAT_DATA->palette;
 
+#ifdef SKY_STORY
+    /* bank 14, put back when the menu closes (sub_801D1E0) */
+    if (!sSkyMenuBank14Saved) {
+        for (i = 0; i < 16; i++)
+            sSkyMenuBank14[i] = GetBGPaletteBufferColor(i + RANK_ICON_PAL_INDEX);
+        sSkyMenuBank14Saved = TRUE;
+    }
+#endif
     for (i = 0; i < 16; i++) {
         SetBGPaletteBufferColorArray(i + RANK_ICON_PAL_INDEX, pal);
         pal++;

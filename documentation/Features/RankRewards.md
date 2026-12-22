@@ -22,6 +22,8 @@ Toggle: `gRuntimeConfig.pmd2_rank_rewards` in [`configs/runtime.c`](../../config
 
 When `FALSE`: vanilla bag (20 slots / 10 per page), no total storage cap (per-id caps from compact storage still apply), and no rank item prizes.
 
+The sky build (`SKY_STORY`) sizes the bag by the story instead of the rank, as Explorers of Sky does (16 → 24 → 32 → 40 at chapter 3, 6b and 9; [SkyDemake.md](SkyDemake.md#the-treasure-bags-size)); storage and item prizes still follow the rank.
+
 ---
 
 ## Plan

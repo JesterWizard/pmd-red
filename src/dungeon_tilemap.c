@@ -34,6 +34,9 @@
 #include "run_dungeon.h"
 #include "effect_main.h"
 #include "dungeon_8041AD0.h"
+#ifdef SKY_STORY
+#include "sky_eos_items.h"
+#endif
 
 static void sub_803F38C(void);
 static void sub_803F7BC(void);
@@ -329,7 +332,11 @@ static void sub_803F7BC(void)
     if (strPtr->allTilesRevealed != 0 || strPtr->unk1820C != 0 || strPtr->unk18217 != 0) {
         CopyWindowBgBuffer(NULL, COPY_WINDOW_BG_BUFFER_WIN0);
     }
+#ifdef SKY_STORY
+    else if (roomId >= MAX_ROOM_COUNT || EosItems_CameraDropeye()) {
+#else
     else if (roomId >= MAX_ROOM_COUNT) {
+#endif
         /* ROOM_0xFE is a temporary hallway-anchor marker. If one reaches
          * the camera, treat it like a corridor instead of indexing
          * roomData[0xFE] and copying an invalid dim rectangle. */

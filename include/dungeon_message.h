@@ -53,7 +53,7 @@ bool32 DisplayDungeonYesNoMessage_Async(struct MonDialogueSpriteInfo *monSpriteI
 s32 DisplayDungeonMenuMessage(struct MonDialogueSpriteInfo *monSpriteInfo, const u8 *str, const MenuItem *menuItems, u16 unkArg);
 void BufferCutsceneProtagonists(s16 destIDs[2], Entity *leader, Entity *partner);
 void TryDisplayGeneralTutorialMessage(void);
-void DisplayItemTip(u8 itemId);
+void DisplayItemTip(ItemId itemId);
 void DisplayYouReachedDestFloorStr(void);
 void sub_8052FB8(const u8 *str);
 const u8 *GetCurrentDungeonName(void);

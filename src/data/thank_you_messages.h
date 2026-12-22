@@ -18,6 +18,13 @@ ALIGNED(4) static const u8 sThanksForGetting[] = _(
     " Thank you for getting me\n"
     "the {COLOR GREEN}{MOVE_ITEM_0}{RESET}!");
 
+#ifdef SKY_STORY
+/* EoS (MESSAGE/text_e.str 619): Officer Magnezone speaks for an outlaw job */
+ALIGNED(4) static const u8 sThanksForDefeatingOutlaw[] = _(
+    " ZZZT! You brought {COLOR CYAN}{POKEMON_1}{RESET}\n"
+    "in for arrest! ZZZT!");
+#else
 ALIGNED(4) static const u8 sThanksForDefeatingOutlaw[] = _(
     " Thank you for defeating\n"
     "the outlaw {COLOR CYAN}{POKEMON_1}{RESET}!");
+#endif

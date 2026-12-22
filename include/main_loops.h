@@ -17,5 +17,10 @@ s32 GetMainLoopsUnk(void);
 void ReadTeamBasicInfo(TeamBasicInfo *dst);
 void WriteTeamBasicInfo(TeamBasicInfo *src);
 void sub_8001064(void);
+#ifdef SKY_STORY
+#include "structs/rgb.h"
+void MainLoops_SkyReloadTitleBg(void);
+const RGB_Struct *MainLoops_SkyTitlePalette(void);
+#endif
 
 #endif // GUARD_MAIN_LOOPS_H

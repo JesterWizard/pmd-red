@@ -68,7 +68,7 @@ Loading a save mid-chapter, re-entering maps, or replaying a day does not show t
 
 Edit `sChapterTitles` in [`src/chapter_titles.c`](../../src/chapter_titles.c). Each entry holds the `SCENARIO_MAIN` major that opens the chapter, a `FRIEND_AREA_*` id whose intro picture is the background, and the two text lines.
 
-The backgrounds reuse the Friend Area intro art (`gFriendAreaIntroAssets`), so the cards add no image data to the ROM. To use a new picture, add it the same way the Friend Area art is converted (8bpp AT4PN + 240-colour palette, see [`convert_friend_area_backgrounds.py`](../../convert_friend_area_backgrounds.py)) and point the entry at it.
+The backgrounds reuse the Friend Area intro art (`gFriendAreaIntroAssets`), so the cards add no image data to the ROM. To use a new picture, add it the same way the Friend Area art is converted (8bpp AT4PN + 240-colour palette, see [`tools/convert_friend_area_backgrounds.py`](../../tools/convert_friend_area_backgrounds.py)) and point the entry at it.
 
 ---
 

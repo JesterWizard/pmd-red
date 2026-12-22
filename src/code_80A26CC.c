@@ -5,6 +5,9 @@
 #include "event_flag.h"
 #include "constants/dungeon.h"
 #include "constants/rescue_dungeon_id.h"
+#ifdef SKY_STORY
+#include "sky_story.h"
+#endif
 
 static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
     [SCRIPT_DUNGEON_TINY_WOODS] = {
@@ -20,11 +23,23 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_THUNDERWAVE_CAVE] = {
+#ifdef SKY_STORY
+        /* Drenched Bluff (documentation/Features/SkyChapter2.md): back at the
+         * bluff's end when cleared, at the guild when fainted; the story
+         * enters it with NEXT_DUNGEON (no entry scripts: the EVENT_M01E02A_*
+         * slots are chapter 2's events in the sky build). */
+        .mapID1 = MAP_SKY_DRENCHED_BLUFF_ENTRANCE,
+        .mapID2 = MAP_SKY_DRENCHED_BLUFF_END,
+        .mapID3 = MAP_SKY_GUILD_B1F,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = EVENT_M01E02A_L003,
         .scriptID2 = EVENT_M01E02A_L005,
+#endif
         .scriptID3 = GETOUT_M01E02A,
         .dungeonID = DUNGEON_THUNDERWAVE_CAVE,
         .rescueDungeonID = RESCUE_DUNGEON_THUNDERWAVE_CAVE,
@@ -53,14 +68,32 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .dungeonID = DUNGEON_MT_STEEL,
         .rescueDungeonID = RESCUE_DUNGEON_MT_STEEL,
         .unk10 = 1,
+#ifdef SKY_STORY
+        /* Mt. Bristle Peak (chapter 3) is a real run of this entry; Red's
+         * (FALSE) only chains GETOUT_M01E02B to its won branch. */
+        .unk11 = TRUE,
+#else
         .unk11 = FALSE,
+#endif
     },
     [SCRIPT_DUNGEON_SINISTER_WOODS] = {
+#ifdef SKY_STORY
+        /* Waterfall Cave (documentation/Features/SkyChapter5.md): its depths
+         * when cleared, the guild when fainted; the story enters it with
+         * NEXT_DUNGEON (no entry scripts: the EVENT_M01E03A_* slots are
+         * chapter 3's events in the sky build). */
+        .mapID1 = MAP_SKY_WATERFALL,
+        .mapID2 = MAP_SKY_WATERFALL_CAVE_DEPTHS,
+        .mapID3 = MAP_SKY_GUILD_B1F_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = EVENT_M01E03A_L008,
         .scriptID2 = EVENT_M01E03A_L010,
+#endif
         .scriptID3 = GETOUT_M01E03A,
         .dungeonID = DUNGEON_SINISTER_WOODS,
         .rescueDungeonID = RESCUE_DUNGEON_SINISTER_WOODS,
@@ -80,11 +113,23 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = FALSE,
     },
     [SCRIPT_DUNGEON_SILENT_CHASM] = {
+#ifdef SKY_STORY
+        /* Apple Woods (documentation/Features/SkyChapter6b.md): its depths
+         * when cleared, the guild when fainted; the story enters it with
+         * NEXT_DUNGEON (the EVENT_M01E04A_* slots are chapter 4's events in
+         * the sky build). */
+        .mapID1 = MAP_SKY_APPLE_WOODS,
+        .mapID2 = MAP_SKY_APPLE_WOODS_DEPTHS,
+        .mapID3 = MAP_SKY_GUILD_B1F_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = EVENT_M01E04A_L003,
         .scriptID2 = EVENT_M01E04A_L005,
+#endif
         .scriptID3 = GETOUT_M01E04A,
         .dungeonID = DUNGEON_SILENT_CHASM,
         .rescueDungeonID = RESCUE_DUNGEON_SILENT_CHASM,
@@ -92,168 +137,322 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MT_THUNDER] = {
+#ifdef SKY_STORY
+        /* Craggy Coast (documentation/Features/SkyChapter7.md): the story enters
+         * it with NEXT_DUNGEON; after it SKY_CH7_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_CRAGGY_COAST_CH3,
+        .mapID2 = MAP_SKY_MT_HORN_CH3,
+        .mapID3 = MAP_SKY_CRAGGY_COAST_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH7_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_MT_THUNDER_MID,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = EVENT_M01E04B_L003,
         .scriptID2 = EVENT_M01E04B_L005,
         .scriptID3 = GETOUT_M01E04B,
+#endif
         .dungeonID = DUNGEON_MT_THUNDER,
         .rescueDungeonID = RESCUE_DUNGEON_MT_THUNDER,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MT_THUNDER_PEAK] = {
+#ifdef SKY_STORY
+        /* Side Path (documentation/Features/SkyChapter7.md): the story enters
+         * it with NEXT_DUNGEON; after it SKY_CH7_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_CRAGGY_COAST_CH3,
+        .mapID2 = MAP_SKY_CRAGGY_COAST_CH3,
+        .mapID3 = MAP_SKY_CRAGGY_COAST_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH7_GETOUT_EVENT,
+#else
         .mapID1 = -1,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_MT_THUNDER_MID,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E04B,
+#endif
         .dungeonID = DUNGEON_MT_THUNDER_PEAK,
         .rescueDungeonID = RESCUE_DUNGEON_MT_THUNDER,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_GREAT_CANYON] = {
+#ifdef SKY_STORY
+        /* Mt. Horn (documentation/Features/SkyChapter7.md): the story enters
+         * it with NEXT_DUNGEON; after it SKY_CH7_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_MT_HORN_CH3,
+        .mapID2 = MAP_SKY_MT_HORN_CH3,
+        .mapID3 = MAP_SKY_MT_HORN_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH7_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = EVENT_M01E05A_L003,
         .scriptID2 = EVENT_M01E05A_L005,
         .scriptID3 = GETOUT_M01E05A,
+#endif
         .dungeonID = DUNGEON_GREAT_CANYON,
         .rescueDungeonID = RESCUE_DUNGEON_GREAT_CANYON,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_LAPIS_CAVE] = {
+#ifdef SKY_STORY
+        /* Rock Path (documentation/Features/SkyChapter7.md): the story enters
+         * it with NEXT_DUNGEON; after it SKY_CH7_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_MT_HORN_CH3,
+        .mapID2 = MAP_SKY_MT_HORN_CH3,
+        .mapID3 = MAP_SKY_MT_HORN_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH7_GETOUT_EVENT,
+#else
         .mapID1 = MAP_LAPIS_CAVE_ENTRY,
         .mapID2 = MAP_LAPIS_CAVE_END,
         .mapID3 = MAP_LAPIS_CAVE_ENTRY,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E07A,
+#endif
         .dungeonID = DUNGEON_LAPIS_CAVE,
         .rescueDungeonID = RESCUE_DUNGEON_LAPIS_CAVE,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MT_BLAZE] = {
+#ifdef SKY_STORY
+        /* Foggy Forest (documentation/Features/SkyChapter8.md): the story enters
+         * it with NEXT_DUNGEON; after it SKY_CH8_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_BASE_CAMP_CH3,
+        .mapID2 = MAP_SKY_BASE_CAMP_CH3,
+        .mapID3 = MAP_SKY_BASE_CAMP_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH8_GETOUT_EVENT,
+#else
         .mapID1 = MAP_MT_BLAZE_ENTRY,
         .mapID2 = MAP_MT_BLAZE_MID,
         .mapID3 = MAP_MT_BLAZE_ENTRY,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E07B,
+#endif
         .dungeonID = DUNGEON_MT_BLAZE,
         .rescueDungeonID = RESCUE_DUNGEON_MT_BLAZE,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MT_BLAZE_PEAK] = {
+#ifdef SKY_STORY
+        /* Forest Path (documentation/Features/SkyChapter8.md): the story enters
+         * it with NEXT_DUNGEON; after it SKY_CH8_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_BASE_CAMP_CH3,
+        .mapID2 = MAP_SKY_BASE_CAMP_CH3,
+        .mapID3 = MAP_SKY_BASE_CAMP_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH8_GETOUT_EVENT,
+#else
         .mapID1 = -1,
         .mapID2 = -1,
         .mapID3 = MAP_MT_BLAZE_MID,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E07B,
+#endif
         .dungeonID = DUNGEON_MT_BLAZE_PEAK,
         .rescueDungeonID = RESCUE_DUNGEON_MT_BLAZE,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_FROSTY_FOREST] = {
+#ifdef SKY_STORY
+        /* Steam Cave (documentation/Features/SkyChapter9.md): the story enters
+         * it with NEXT_DUNGEON; after it SKY_CH9_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_STEAM_CAVE_CH3,
+        .mapID2 = MAP_SKY_STEAM_CAVE_CH3,
+        .mapID3 = MAP_SKY_STEAM_CAVE_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH9_GETOUT_EVENT,
+#else
         .mapID1 = MAP_FROSTY_FOREST_ENTRY,
         .mapID2 = MAP_FROSTY_FOREST_MID,
         .mapID3 = MAP_FROSTY_FOREST_ENTRY,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E08A,
+#endif
         .dungeonID = DUNGEON_FROSTY_FOREST,
         .rescueDungeonID = RESCUE_DUNGEON_FROSTY_FOREST,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_FROSTY_GROTTO] = {
+#ifdef SKY_STORY
+        /* Upper Steam Cave (documentation/Features/SkyChapter9.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH9_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_UPPER_STEAM_CAVE_CH3,
+        .mapID2 = MAP_SKY_UPPER_STEAM_CAVE_CH3,
+        .mapID3 = MAP_SKY_UPPER_STEAM_CAVE_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH9_GETOUT_EVENT,
+#else
         .mapID1 = -1,
         .mapID2 = -1,
         .mapID3 = MAP_FROSTY_FOREST_MID,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E08A,
+#endif
         .dungeonID = DUNGEON_FROSTY_GROTTO,
         .rescueDungeonID = RESCUE_DUNGEON_FROSTY_FOREST,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MT_FREEZE] = {
+#ifdef SKY_STORY
+        /* Amp Plains (documentation/Features/SkyChapter10b.md): the story enters
+         * it with NEXT_DUNGEON; after it SKY_CH10B_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .mapID2 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .mapID3 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH10B_GETOUT_EVENT,
+#else
         .mapID1 = MAP_MT_FREEZE_ENTRY,
         .mapID2 = MAP_MT_FREEZE_MID,
         .mapID3 = MAP_MT_FREEZE_ENTRY,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E08B,
+#endif
         .dungeonID = DUNGEON_MT_FREEZE,
         .rescueDungeonID = RESCUE_DUNGEON_MT_FREEZE,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MT_FREEZE_PEAK] = {
+#ifdef SKY_STORY
+        /* Far Amp Plains (documentation/Features/SkyChapter10b.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH10B_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .mapID2 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .mapID3 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH10B_GETOUT_EVENT,
+#else
         .mapID1 = -1,
         .mapID2 = -1,
         .mapID3 = MAP_MT_FREEZE_MID,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E08B,
+#endif
         .dungeonID = DUNGEON_MT_FREEZE_PEAK,
         .rescueDungeonID = RESCUE_DUNGEON_MT_FREEZE,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MAGMA_CAVERN] = {
+#ifdef SKY_STORY
+        /* Northern Desert (documentation/Features/SkyChapter11.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH11_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_NORTHERN_DESERT,
+        .mapID2 = MAP_SKY_NORTHERN_DESERT,
+        .mapID3 = MAP_SKY_NORTHERN_DESERT,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH11_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_MAGMA_CAVERN_MID,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = EVENT_M01E09A_L011,
         .scriptID2 = EVENT_M01E09A_L013,
         .scriptID3 = GETOUT_M01E09A,
+#endif
         .dungeonID = DUNGEON_MAGMA_CAVERN,
         .rescueDungeonID = RESCUE_DUNGEON_MAGMA_CAVERN,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MAGMA_CAVERN_PIT] = {
+#ifdef SKY_STORY
+        /* Steam Cave Peak (documentation/Features/SkyChapter9.md): the Groudon
+         * fight, entered with NEXT_DUNGEON; after it SKY_CH9_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_UPPER_STEAM_CAVE_CH3,
+        .mapID2 = MAP_SKY_UPPER_STEAM_CAVE_CH3,
+        .mapID3 = MAP_SKY_UPPER_STEAM_CAVE_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH9_GETOUT_EVENT,
+#else
         .mapID1 = -1,
         .mapID2 = -1,
         .mapID3 = MAP_MAGMA_CAVERN_MID,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E09A,
+#endif
         .dungeonID = DUNGEON_MAGMA_CAVERN_PIT,
         .rescueDungeonID = RESCUE_DUNGEON_MAGMA_CAVERN,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_SKY_TOWER] = {
+#ifdef SKY_STORY
+        /* Amp Clearing (documentation/Features/SkyChapter10b.md): the Manectric
+         * fight, entered with NEXT_DUNGEON; after it SKY_CH10B_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .mapID2 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .mapID3 = MAP_SKY_FAR_AMP_PLAINS_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH10B_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_SKY_TOWER_MID,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = EVENT_M01E10A_L004,
         .scriptID2 = EVENT_M01E10A_L006,
         .scriptID3 = GETOUT_M01E10A,
+#endif
         .dungeonID = DUNGEON_SKY_TOWER,
         .rescueDungeonID = RESCUE_DUNGEON_SKY_TOWER,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_SKY_TOWER_SUMMIT] = {
+#ifdef SKY_STORY
+        /* Quicksand Cave (documentation/Features/SkyChapter11.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH11_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_QUICKSAND_CAVE_WAY_IN,
+        .mapID2 = MAP_SKY_QUICKSAND_CAVE_WAY_IN,
+        .mapID3 = MAP_SKY_QUICKSAND_CAVE_WAY_IN,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH11_GETOUT_EVENT,
+#else
         .mapID1 = -1,
         .mapID2 = -1,
         .mapID3 = MAP_SKY_TOWER_MID,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_M01E10A,
+#endif
         .dungeonID = DUNGEON_SKY_TOWER_SUMMIT,
         .rescueDungeonID = RESCUE_DUNGEON_SKY_TOWER,
         .unk10 = 1,
@@ -272,48 +471,92 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = FALSE,
     },
     [SCRIPT_DUNGEON_UPROAR_FOREST] = {
+#ifdef SKY_STORY
+        /* Quicksand Pit (documentation/Features/SkyChapter11.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH11_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_QUICKSAND_REST_STOP_CH3,
+        .mapID2 = MAP_SKY_QUICKSAND_REST_STOP_CH3,
+        .mapID3 = MAP_SKY_QUICKSAND_REST_STOP_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH11_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S01E01A,
+#endif
         .dungeonID = DUNGEON_UPROAR_FOREST,
         .rescueDungeonID = RESCUE_DUNGEON_UPROAR_FOREST,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_HOWLING_FOREST] = {
+#ifdef SKY_STORY
+        /* Underground Lake (the Mesprit fight) (documentation/Features/SkyChapter11.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH11_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_QUICKSAND_REST_STOP_CH3,
+        .mapID2 = MAP_SKY_QUICKSAND_REST_STOP_CH3,
+        .mapID3 = MAP_SKY_QUICKSAND_REST_STOP_CH3,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH11_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S01E02A,
+#endif
         .dungeonID = DUNGEON_HOWLING_FOREST,
         .rescueDungeonID = RESCUE_DUNGEON_HOWLING_FOREST,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_STORMY_SEA] = {
+#ifdef SKY_STORY
+        /* Crystal Cave (documentation/Features/SkyChapter12.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH12_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_CRYSTAL_CAVE,
+        .mapID2 = MAP_SKY_CRYSTAL_CAVE,
+        .mapID3 = MAP_SKY_CRYSTAL_CAVE,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH12_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S02E01A,
+#endif
         .dungeonID = DUNGEON_STORMY_SEA,
         .rescueDungeonID = RESCUE_DUNGEON_STORMY_SEA,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_SILVER_TRENCH] = {
+#ifdef SKY_STORY
+        /* Crystal Crossing (documentation/Features/SkyChapter12.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH12_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_CRYSTAL_CROSSING,
+        .mapID2 = MAP_SKY_CRYSTAL_CROSSING,
+        .mapID3 = MAP_SKY_CRYSTAL_CROSSING,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH12_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S02E02A,
+#endif
         .dungeonID = DUNGEON_SILVER_TRENCH,
         .rescueDungeonID = RESCUE_DUNGEON_SILVER_TRENCH,
         .unk10 = 1,
@@ -416,12 +659,23 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_PITFALL_VALLEY] = {
+#ifdef SKY_STORY
+        /* Crystal Lake (the Grovyle fight) (documentation/Features/SkyChapter12.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH12_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_CRYSTAL_LAKE,
+        .mapID2 = MAP_SKY_CRYSTAL_LAKE,
+        .mapID3 = MAP_SKY_CRYSTAL_LAKE,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH12_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S06E01B,
+#endif
         .dungeonID = DUNGEON_PITFALL_VALLEY,
         .rescueDungeonID = RESCUE_DUNGEON_PITFALL_VALLEY,
         .unk10 = 1,

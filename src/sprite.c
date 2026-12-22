@@ -26,6 +26,10 @@ EWRAM_DATA static void *sCharMemCursor = { NULL }; // R=2026E30
 UNUSED EWRAM_DATA static u32 sUnused3 = {0}; // R=2026E34
 
 EWRAM_INIT static unkStruct_20266B0 *sUnknown_203B074 = {0};
+#ifdef SKY_STORY
+/* AddSpriteOnTop's last entry (the chain's tail); NULL: walk to it again */
+EWRAM_INIT static UnkSpriteLink *sOnTopTail = NULL;
+#endif
 
 // Side pool for GMLZ anim decompress — must NOT live inside axdata (GroundLives
 // embeds UnkGroundSpriteStruct at a fixed 0x80 with axdata at offset 0).
@@ -123,6 +127,9 @@ void ResetSprites(bool8 a0)
     UnkSpriteLink *e;
 
     sSpriteCount = 0;
+#ifdef SKY_STORY
+    sOnTopTail = NULL;
+#endif
     sCharMemCursor = OBJ_VRAM0;
     sUnknown_203B074 = &sUnknown_20266B0[0];
 
@@ -373,6 +380,43 @@ void AddSprite(SpriteOAM *a0, s32 a1, ax_sprite *a2, unkStruct_2039DB0 *spriteMa
     sSpriteCount++;
 }
 
+#ifdef SKY_STORY
+/* Explorers of Sky demake: an OBJ in front of every sprite added so far (the
+ * effects EoS draws over its actors). CopySpritesToOam fills OAM from the end
+ * walking the chain from sprites[0], so the chain's last entry gets the lowest
+ * OAM index, in front of the others whatever their priority. AddSprite's
+ * buckets only reach the chain before sub_8005180 flattens it (the ground
+ * loop's effects draw after that, where only bucket 0, at the back, is left);
+ * this appends at the tail either way. A later call is in front of an
+ * earlier one. */
+void AddSpriteOnTop(SpriteOAM *a0)
+{
+    UnkSpriteLink *link;
+    SpriteOAM *spr;
+    s32 yPos;
+
+    if (sSpriteCount >= 128)
+        return;
+    spr = &sUnknown_20262A8[sSpriteCount];
+    SpriteCopy(spr, a0);
+    yPos = spr->unk6 >> SPRITEOAM_SHIFT_WORKING_Y;
+    yPos &= SPRITEOAM_MAX_Y;
+    spr->attrib1 &= ~SPRITEOAM_MASK_Y;
+    spr->attrib1 |= yPos;
+
+    link = sOnTopTail;
+    if (link == NULL) {
+        link = &sSpriteList.sprites[0];
+        while (link->unk0 != NULL && link->unk0 != (UnkSpriteLink *)&sSpriteList.unk800)
+            link = link->unk0;
+    }
+    sUnknown_2025EA8[sSpriteCount].unk0 = link->unk0;
+    link->unk0 = &sUnknown_2025EA8[sSpriteCount];
+    sOnTopTail = &sUnknown_2025EA8[sSpriteCount];
+    sSpriteCount++;
+}
+#endif
+
 // arm9.bin::02002048
 void sub_8005180(void)
 {
@@ -381,6 +425,9 @@ void sub_8005180(void)
 
     r2 = &sSpriteList.sprites[0];
     r1 = r2;
+#ifdef SKY_STORY
+    sOnTopTail = NULL;
+#endif
 
     if (r2 != NULL) {
         do {
@@ -576,6 +623,13 @@ void AxResInit(axdata *a0, axmain *a1, u32 a2, u32 direction, u32 a4, u32 sprite
     a0->sub1.unkC = 0;
     a0->sub1.unk10 = 0;
     a0->totalFrames = 0;
+#ifdef SKY_STORY
+    /* Sprites converted from Explorers of Sky have EoS's 13 base groups;
+     * Red's cutscene groups (13+: lying, getting up, ...) fall back to the
+     * nearest base one: lying -> Sleep (5), anything else -> Idle (7). */
+    if (a2 >= a1->animCount)
+        a2 = (a2 == 13 && a1->animCount > 5) ? 5 : (a1->animCount > 7 ? 7 : 0);
+#endif
     a0->nextAnimData = ResolveAxAnimData(a0, a1->animations[a2][direction]);
     a0->activeAnimData = a0->nextAnimData;
     a0->poseData = a1->poses;

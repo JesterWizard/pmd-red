@@ -118,7 +118,7 @@ Poor fit when:
 | Load / steal / ROM | [`src/ground_bg.c`](../../src/ground_bg.c) (`sub_80A2FBC`), [`src/ground_assets.c`](../../src/ground_assets.c) |
 | VBlank flush + tilemap DMA | [`src/graphics_memory.c`](../../src/graphics_memory.c) (`DoScheduledMemCopies`) |
 | Map→BPC tool | [`tools/convert_ground_map_png.py`](../../tools/convert_ground_map_png.py) |
-| Skip LZ for streamed BPC | [`compress_ground_assets.py`](../../compress_ground_assets.py) (`T01P08c.bpc` excluded), raw `INCBIN` in map file tables |
+| Skip LZ for streamed BPC | [`tools/compress_ground_assets.py`](../../tools/compress_ground_assets.py) (`T01P08c.bpc` excluded), raw `INCBIN` in map file tables |
 
 ---
 
