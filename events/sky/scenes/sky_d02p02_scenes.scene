@@ -23699,23 +23699,45 @@ script g17_talk_enter04   # EoS P01P04A enter04 (NPC_SOONANO)
     COND_EQUAL 0 30   # result 0: a big win (a COND must follow its SPECIAL_TEXT)
     JUMP_SCRIPT END_TALK
   LABEL 30   # EoS s30a0601: Ludicolo and the Bellossom
-    FADE_OUT wait=TRUE frames=15
-    SELECT_LIVES group=-1 sector=17
-    SKY_CAMERA_SET x=228 y=76
-    FADE_IN wait=TRUE frames=15
-    BGM_FADEOUT 30
+    SELECT_LIVES group=-1 sector=20   # the keepers, dancing
     ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    BGM_FADEOUT 30
+    SKY_CAMERA_PAN_TO x=228 y=96   # EoS MovePositionMark<performer 0>(2.5, (43.5, 22.5),
+    WAIT 40
+    SKY_CAMERA_PAN_TO x=228 y=72   # (43.5, 19.5))
+    WAIT 40
+    SELECT_LIVES group=-1 sector=17   # Ludicolo
+    WAIT 2
     ALERT_CUE 42
+    SKY_CAMERA_MOVE dy=40 speed=256   # (43.5, 24.5)
+    WAIT 27
+    SELECT_LIVES group=-1 sector=18   # the front pair
+    WAIT 15
+    SELECT_LIVES group=-1 sector=19   # the back pair
+    AWAIT_CUE 43
+    SKY_CAMERA_MOVE dy=16 speed=256   # (43.5, 26.5)
     AWAIT_CUE 45
-    FADE_OUT wait=TRUE frames=30
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)   # EoS screen_WhiteOutAll(1, 30)
     BGM_STOP
     CANCEL_ENTITIES -1 17
+    CANCEL_ENTITIES -1 18
+    CANCEL_ENTITIES -1 19
     CAMERA_FOCUS_PLAYER
+    WAIT 90
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=60 color=RGB_U32(0xFF, 0xFF, 0xFF)   # EoS screen_FadeInAll(1, 60)
     WAIT 30
-    FADE_IN wait=TRUE frames=60
+    ALERT_CUE 46
+    WAIT 10
     SKY_CONFETTI x=420 y=150
-    SKY_CONFETTI x=452 y=160
+    WAIT 40
+    SKY_CONFETTI x=468 y=150
+    WAIT 30
+    SKY_CONFETTI x=408 y=180
+    WAIT 40
+    SKY_CONFETTI x=456 y=180
     WAIT 60
+    SELECT_LIVES group=-1 sector=1   # the keepers as they were
+    CANCEL_ENTITIES -1 20
     BGM_SWITCH SKY_SPINDAS_CAFE
     SPECIAL_TEXT SPECIAL_TEXT_RECYCLE_SHOP_RESUME 0 0
     COND_EQUAL 0 30
@@ -23742,23 +23764,45 @@ script g17_talk_enter04   # EoS P01P04A enter04 (NPC_SOONANO)
     COND_EQUAL 0 30   # result 0: a big win (a COND must follow its SPECIAL_TEXT)
     JUMP_SCRIPT END_TALK
   LABEL 30   # EoS s30a0601: Ludicolo and the Bellossom
-    FADE_OUT wait=TRUE frames=15
-    SELECT_LIVES group=-1 sector=17
-    SKY_CAMERA_SET x=228 y=76
-    FADE_IN wait=TRUE frames=15
-    BGM_FADEOUT 30
+    SELECT_LIVES group=-1 sector=20   # the keepers, dancing
     ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    BGM_FADEOUT 30
+    SKY_CAMERA_PAN_TO x=228 y=96   # EoS MovePositionMark<performer 0>(2.5, (43.5, 22.5),
+    WAIT 40
+    SKY_CAMERA_PAN_TO x=228 y=72   # (43.5, 19.5))
+    WAIT 40
+    SELECT_LIVES group=-1 sector=17   # Ludicolo
+    WAIT 2
     ALERT_CUE 42
+    SKY_CAMERA_MOVE dy=40 speed=256   # (43.5, 24.5)
+    WAIT 27
+    SELECT_LIVES group=-1 sector=18   # the front pair
+    WAIT 15
+    SELECT_LIVES group=-1 sector=19   # the back pair
+    AWAIT_CUE 43
+    SKY_CAMERA_MOVE dy=16 speed=256   # (43.5, 26.5)
     AWAIT_CUE 45
-    FADE_OUT wait=TRUE frames=30
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)   # EoS screen_WhiteOutAll(1, 30)
     BGM_STOP
     CANCEL_ENTITIES -1 17
+    CANCEL_ENTITIES -1 18
+    CANCEL_ENTITIES -1 19
     CAMERA_FOCUS_PLAYER
+    WAIT 90
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=60 color=RGB_U32(0xFF, 0xFF, 0xFF)   # EoS screen_FadeInAll(1, 60)
     WAIT 30
-    FADE_IN wait=TRUE frames=60
+    ALERT_CUE 46
+    WAIT 10
     SKY_CONFETTI x=420 y=150
-    SKY_CONFETTI x=452 y=160
+    WAIT 40
+    SKY_CONFETTI x=468 y=150
+    WAIT 30
+    SKY_CONFETTI x=408 y=180
+    WAIT 40
+    SKY_CONFETTI x=456 y=180
     WAIT 60
+    SELECT_LIVES group=-1 sector=1   # the keepers as they were
+    CANCEL_ENTITIES -1 20
     BGM_SWITCH SKY_SPINDAS_CAFE
     SPECIAL_TEXT SPECIAL_TEXT_RECYCLE_SHOP_RESUME 0 0
     COND_EQUAL 0 30
@@ -27760,23 +27804,45 @@ script g17_talk_um0725   # EoS P01P04A um0725 (NPC_SOONANO)
     COND_EQUAL 0 30   # result 0: a big win (a COND must follow its SPECIAL_TEXT)
     JUMP_SCRIPT END_TALK
   LABEL 30   # EoS s30a0601: Ludicolo and the Bellossom
-    FADE_OUT wait=TRUE frames=15
-    SELECT_LIVES group=-1 sector=17
-    SKY_CAMERA_SET x=228 y=76
-    FADE_IN wait=TRUE frames=15
-    BGM_FADEOUT 30
+    SELECT_LIVES group=-1 sector=20   # the keepers, dancing
     ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    BGM_FADEOUT 30
+    SKY_CAMERA_PAN_TO x=228 y=96   # EoS MovePositionMark<performer 0>(2.5, (43.5, 22.5),
+    WAIT 40
+    SKY_CAMERA_PAN_TO x=228 y=72   # (43.5, 19.5))
+    WAIT 40
+    SELECT_LIVES group=-1 sector=17   # Ludicolo
+    WAIT 2
     ALERT_CUE 42
+    SKY_CAMERA_MOVE dy=40 speed=256   # (43.5, 24.5)
+    WAIT 27
+    SELECT_LIVES group=-1 sector=18   # the front pair
+    WAIT 15
+    SELECT_LIVES group=-1 sector=19   # the back pair
+    AWAIT_CUE 43
+    SKY_CAMERA_MOVE dy=16 speed=256   # (43.5, 26.5)
     AWAIT_CUE 45
-    FADE_OUT wait=TRUE frames=30
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)   # EoS screen_WhiteOutAll(1, 30)
     BGM_STOP
     CANCEL_ENTITIES -1 17
+    CANCEL_ENTITIES -1 18
+    CANCEL_ENTITIES -1 19
     CAMERA_FOCUS_PLAYER
+    WAIT 90
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=60 color=RGB_U32(0xFF, 0xFF, 0xFF)   # EoS screen_FadeInAll(1, 60)
     WAIT 30
-    FADE_IN wait=TRUE frames=60
+    ALERT_CUE 46
+    WAIT 10
     SKY_CONFETTI x=420 y=150
-    SKY_CONFETTI x=452 y=160
+    WAIT 40
+    SKY_CONFETTI x=468 y=150
+    WAIT 30
+    SKY_CONFETTI x=408 y=180
+    WAIT 40
+    SKY_CONFETTI x=456 y=180
     WAIT 60
+    SELECT_LIVES group=-1 sector=1   # the keepers as they were
+    CANCEL_ENTITIES -1 20
     BGM_SWITCH SKY_SPINDAS_CAFE
     SPECIAL_TEXT SPECIAL_TEXT_RECYCLE_SHOP_RESUME 0 0
     COND_EQUAL 0 30
@@ -27803,23 +27869,45 @@ script g17_talk_um0725   # EoS P01P04A um0725 (NPC_SOONANO)
     COND_EQUAL 0 30   # result 0: a big win (a COND must follow its SPECIAL_TEXT)
     JUMP_SCRIPT END_TALK
   LABEL 30   # EoS s30a0601: Ludicolo and the Bellossom
-    FADE_OUT wait=TRUE frames=15
-    SELECT_LIVES group=-1 sector=17
-    SKY_CAMERA_SET x=228 y=76
-    FADE_IN wait=TRUE frames=15
-    BGM_FADEOUT 30
+    SELECT_LIVES group=-1 sector=20   # the keepers, dancing
     ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    BGM_FADEOUT 30
+    SKY_CAMERA_PAN_TO x=228 y=96   # EoS MovePositionMark<performer 0>(2.5, (43.5, 22.5),
+    WAIT 40
+    SKY_CAMERA_PAN_TO x=228 y=72   # (43.5, 19.5))
+    WAIT 40
+    SELECT_LIVES group=-1 sector=17   # Ludicolo
+    WAIT 2
     ALERT_CUE 42
+    SKY_CAMERA_MOVE dy=40 speed=256   # (43.5, 24.5)
+    WAIT 27
+    SELECT_LIVES group=-1 sector=18   # the front pair
+    WAIT 15
+    SELECT_LIVES group=-1 sector=19   # the back pair
+    AWAIT_CUE 43
+    SKY_CAMERA_MOVE dy=16 speed=256   # (43.5, 26.5)
     AWAIT_CUE 45
-    FADE_OUT wait=TRUE frames=30
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)   # EoS screen_WhiteOutAll(1, 30)
     BGM_STOP
     CANCEL_ENTITIES -1 17
+    CANCEL_ENTITIES -1 18
+    CANCEL_ENTITIES -1 19
     CAMERA_FOCUS_PLAYER
+    WAIT 90
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=60 color=RGB_U32(0xFF, 0xFF, 0xFF)   # EoS screen_FadeInAll(1, 60)
     WAIT 30
-    FADE_IN wait=TRUE frames=60
+    ALERT_CUE 46
+    WAIT 10
     SKY_CONFETTI x=420 y=150
-    SKY_CONFETTI x=452 y=160
+    WAIT 40
+    SKY_CONFETTI x=468 y=150
+    WAIT 30
+    SKY_CONFETTI x=408 y=180
+    WAIT 40
+    SKY_CONFETTI x=456 y=180
     WAIT 60
+    SELECT_LIVES group=-1 sector=1   # the keepers as they were
+    CANCEL_ENTITIES -1 20
     BGM_SWITCH SKY_SPINDAS_CAFE
     SPECIAL_TEXT SPECIAL_TEXT_RECYCLE_SHOP_RESUME 0 0
     COND_EQUAL 0 30
@@ -29681,8 +29769,6 @@ end
 script g17_dance_bellossom   # EoS s30a0601 (NPC_KIREIHANA)
     DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision (they walk through the counters)
-    AWAIT_CUE 42
-    WAIT 27
     WALK_RELATIVE speed=307 dx=-4 dy=44
     ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
     SELECT_ANIMATION 2
@@ -29738,8 +29824,6 @@ end
 script g17_dance_bellossom2   # EoS s30a0601 (NPC_KIREIHANA)
     DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision (they walk through the counters)
-    AWAIT_CUE 42
-    WAIT 27
     WALK_RELATIVE speed=307 dx=-4 dy=44
     ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
     SELECT_ANIMATION 2
@@ -29795,8 +29879,6 @@ end
 script g17_dance_bellossom3   # EoS s30a0601 (NPC_KIREIHANA)
     DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision (they walk through the counters)
-    AWAIT_CUE 42
-    WAIT 42
     WALK_RELATIVE speed=307 dx=-4 dy=20
     ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
     SELECT_ANIMATION 2
@@ -29852,8 +29934,6 @@ end
 script g17_dance_bellossom4   # EoS s30a0601 (NPC_KIREIHANA)
     DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision (they walk through the counters)
-    AWAIT_CUE 42
-    WAIT 42
     WALK_RELATIVE speed=307 dx=-4 dy=20
     ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
     SELECT_ANIMATION 2
@@ -29906,12 +29986,103 @@ script g17_dance_bellossom4   # EoS s30a0601 (NPC_KIREIHANA)
     HALT
 end
 
-actors g17_s17_lives   # EoS s30a0601: the big-win dancers
+script g17_dance_wynaut   # EoS s30a0601 (NPC_SOONANO): joins the big-win dance
+    DEBUGINFO
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    AWAIT_CUE 42
+    WAIT 24
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHWEST
+    WAIT 70
+    CALL_SCRIPT JUMP_HAPPY_FUNC
+    SELECT_ANIMATION 2
+    AWAIT_CUE 43
+    WAIT 60
+    SELECT_ANIMATION 5
+    WAIT 865
+    CALL_SCRIPT JUMP_HAPPY_FUNC
+    AWAIT_CUE 45
+    SELECT_ANIMATION 2
+    AWAIT_CUE 46
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHWEST
+    CALL_SCRIPT JUMP_HAPPY_FUNC
+    WAIT 50
+    CALL_SCRIPT JUMP_HAPPY_FUNC
+    SELECT_ANIMATION 2
+    HALT
+end
+
+script g17_dance_wobbuffet   # EoS s30a0601 (NPC_SOONANSU): joins the big-win dance
+    DEBUGINFO
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SELECT_ANIMATION 2
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    AWAIT_CUE 42
+    WAIT 21
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHWEST
+    WAIT 73
+    SELECT_ANIMATION 22
+    WAIT 30
+    SELECT_ANIMATION 2
+    AWAIT_CUE 43
+    WAIT 60
+    SELECT_ANIMATION 5
+    WAIT 820
+    SELECT_ANIMATION 22
+    AWAIT_CUE 45
+    SELECT_ANIMATION 2
+    AWAIT_CUE 46
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    WAIT 40
+    CALL_SCRIPT JUMP_HAPPY_FUNC
+    WAIT 50
+    CALL_SCRIPT JUMP_HAPPY_FUNC
+    SELECT_ANIMATION 2
+    HALT
+end
+
+script g17_dance_spinda   # EoS s30a0601 (NPC_PATCHIIRU): joins the big-win dance
+    DEBUGINFO
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SELECT_ANIMATION 2
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE 42
+    WAIT 27
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHEAST
+    AWAIT_CUE 43
+    WAIT 165
+    SELECT_ANIMATION 32
+    WAIT 305
+    SELECT_ANIMATION 5
+    WAIT 250
+    SELECT_ANIMATION 25
+    WAIT 160
+    SELECT_ANIMATION 26
+    AWAIT_CUE 45
+    SELECT_ANIMATION 2
+    AWAIT_CUE 46
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    HALT
+end
+
+actors g17_s17_lives   # EoS s30a0601: Ludicolo
     actor kind=SKY_LIVES_LUDICOLO facing=SOUTH x=44 y=16.5 script=g17_dance_ludicolo
+end
+
+actors g17_s18_lives   # EoS s30a0601: the front Bellossom
     actor kind=SKY_LIVES_BELLOSSOM facing=SOUTH x=42 y=15.5 script=g17_dance_bellossom
     actor kind=SKY_LIVES_BELLOSSOM2 facing=SOUTH x=46 y=15.5 script=g17_dance_bellossom2
+end
+
+actors g17_s19_lives   # EoS s30a0601: the back Bellossom
     actor kind=SKY_LIVES_BELLOSSOM3 facing=SOUTH x=42 y=15.5 script=g17_dance_bellossom3
     actor kind=SKY_LIVES_BELLOSSOM4 facing=SOUTH x=46 y=15.5 script=g17_dance_bellossom4
+end
+
+actors g17_s20_lives   # EoS s30a0601: the keepers, dancing
+    actor kind=SKY_LIVES_WYNAUT facing=SOUTH x=54 y=18.5 script=g17_dance_wynaut
+    actor kind=SKY_LIVES_WOBBUFFET facing=SOUTH x=57 y=18.5 script=g17_dance_wobbuffet
+    actor kind=SKY_LIVES_SPINDA facing=SOUTH x=32 y=18.5 script=g17_dance_spinda
 end
 
 script g17_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Spinda's Café (EoS P01P04A)
@@ -65683,6 +65854,9 @@ sectors g17
     sector actors=g17_s15_lives
     sector actors=g17_s16_lives
     sector actors=g17_s17_lives
+    sector actors=g17_s18_lives
+    sector actors=g17_s19_lives
+    sector actors=g17_s20_lives
 end
 
 sectors g18

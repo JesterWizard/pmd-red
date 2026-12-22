@@ -210,6 +210,9 @@
 #define SKY_CAMERA_MOVE(dy, spd)        SPECIAL_PROCESS_EX(0x65, dy, spd)
 /* Put the fixed camera's view (top-left) at map pixel (x, y) at once. */
 #define SKY_CAMERA_SET(x, y)            SPECIAL_PROCESS_EX(0x66, x, y)
+/* Pan the camera from where it is to view top-left (x, y), 2.5 pixels a frame
+ * (no wait). */
+#define SKY_CAMERA_PAN_TO(x, y)         SPECIAL_PROCESS_EX(0x88, x, y)
 /* Move the fixed camera dx pixels at spd/256 pixels a frame (no wait). */
 #define SKY_CAMERA_MOVE_X(dx, spd)      SPECIAL_PROCESS_EX(0x67, dx, spd)
 /* EoS's second BGM player (bgm2_*): an ambience under the music. Start song

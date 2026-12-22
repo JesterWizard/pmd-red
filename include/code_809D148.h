@@ -22,6 +22,7 @@ void nullsub_120(void);
 #ifdef SKY_STORY
 void SkyCamera_MoveBy(s32 dx, s32 dy, s32 speed);
 void SkyCamera_SetView(s32 x, s32 y);
+void SkyCamera_PanTo(s32 x, s32 y, s32 speed);
 bool8 SkyCamera_IsPinned(void);
 #endif
 

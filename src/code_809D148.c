@@ -343,4 +343,15 @@ void SkyCamera_SetView(s32 x, s32 y)
     sUnknown_20399E8.unk14 = pos;
     sSkyCameraPinned = TRUE;
 }
+
+/* As SkyCamera_SetView, but get there at speed/256 pixels a frame. */
+void SkyCamera_PanTo(s32 x, s32 y, s32 speed)
+{
+    sUnknown_20399E8.unk0 = 0;
+    sUnknown_20399E8.unk1C.x = x * 256 + 30976 + 0x80;
+    sUnknown_20399E8.unk1C.y = y * 256 + 20480 + 2944;
+    sUnknown_20399E8.unkC = speed;
+    sUnknown_20399E8.unk8 = 1;
+    sSkyCameraPinned = TRUE;
+}
 #endif

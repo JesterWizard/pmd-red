@@ -127,6 +127,7 @@ _C = [
     ("SKY_CUTAWAY", [("cg", "cg"), ("frames", "frames")], "Story CGs",
      "Show a story CG. Still pictures: shown for frames (A/B skips after a while). Pans: the picture is held for frames, then the pan."),
     ("SKY_CAMERA_SET", [("x", "int"), ("y", "int")], "Screen", "Put the camera's top-left corner at map pixel x, y."),
+    ("SKY_CAMERA_PAN_TO", [("x", "int"), ("y", "int")], "Screen", "Pan the camera to top-left x, y at 2.5 pixels a frame."),
     ("SKY_CAMERA_MOVE", [("dy", "int"), ("speed", "int")], "Screen", "Move the camera dy pixels down (speed 256 = 1 pixel a frame)."),
     ("SKY_CAMERA_MOVE_X", [("dx", "int"), ("speed", "int")], "Screen", "Move the camera dx pixels right (speed 256 = 1 pixel a frame)."),
     ("SKY_SHOW_MAP", [("on", "bool")], "Screen", "Hide (FALSE) or show (TRUE) the map and its actors; text boxes stay. SKY_MAP_ONLY_HIDDEN: hide the map, keep the sprites."),

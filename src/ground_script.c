@@ -4319,6 +4319,9 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
         case 0x67:
             SkyCamera_MoveBy((s16)r2, 0, r3);
             return 0;
+        case 0x88:
+            SkyCamera_PanTo((s16)r2, r3, 640);
+            return 0;
         case 0x70:
             SkyAmbience_Play((u16)r2, (u16)r3);
             return 0;
