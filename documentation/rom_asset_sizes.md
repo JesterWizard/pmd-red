@@ -22,7 +22,7 @@ Percentages below are of the **32 MiB** retail image unless noted.
 | (+ custom title BGs / portraits) | **25.30 MiB** | +~0.54 MiB | New always-linked assets |
 | AX pose/anim table dedupe | **21.92 MiB** | **−~3.38 MiB** | Alias duplicate pose/anim arrays |
 | AX anim sequence LZ | **20.71 MiB** | **−~1.20 MiB** | GMLZ anims → `axdata.animCache` on init |
-| Start of 2026-10-28 size pass (`c334a10fd`) | **23.58 MiB** (24,721,801 B) | — | Image had grown to this size before this pass (as hack features were added; not re-attributed here) |
+| Start of 2026-10-28 size pass (`c334a10fd`) | **23.58 MiB** (24,721,801 B) | — | Image had grown to this size before this pass (as demake features were added; not re-attributed here) |
 | Step 1: AT4PX intro/title art (`ba432f97c`) | **22.77 MiB** (23,878,109 B) | **−0.80 MiB** (−843,692 B) | Friend-area and title art AT4PN → AT4PX; loaders size from bytes 0x10..0x11 |
 | Step 2: alias duplicate ground maps (`188fe7e3e`) | **22.56 MiB** (23,657,497 B) | **−0.21 MiB** (−220,612 B) | 117 byte-identical ground files point at one kept symbol; `tools/check_ground_file_aliases.py` |
 
@@ -43,7 +43,7 @@ contiguously (see `pmd_red.map`).
 | `titlemenu_sbin` | 0.14 MiB | ~0.14 MiB | — | Unchanged (vanilla `titlen*`) |
 | `ornament_sbin` | 0.12 MiB | ~0.12 MiB | — | Unchanged |
 | `.text` + `.rodata` | ~2.44 MiB | ~2.4 MiB | — | Poor compression target |
-| Custom title BGs + portraits | 0 | **~0.51 MiB** | *(added)* | Hack features; always linked today |
+| Custom title BGs + portraits | 0 | **~0.51 MiB** | *(added)* | Demake features; always linked today |
 | **Full image** | **32.00 MiB** | **~20.71 MiB** | **~11.29 MiB** | Sum of the above (+ unpad) |
 
 ```
@@ -76,7 +76,7 @@ under `graphics/ax/anim_lz/`. `AxResInit` decompresses into a **heap-backed
 inside `axdata` (that broke `UnkGroundSpriteStruct` / GroundLives at boot).
 Oversized anims (~166) stay raw ROM.
 
-Retail also had AT4PX portraits inside `monster_sbin` (~329 markers). Hack adds
+Retail also had AT4PX portraits inside `monster_sbin` (~329 markers). The demake adds
 optional SpriteCollab portraits outside this bucket (`custom_portraits_*`).
 
 **Not done yet:** pose/position LZ or offset packing, position-set indexing
@@ -113,7 +113,7 @@ samples, drop unused SFX/songs, or add a decode path.
 
 ### 5. Effect graphics — ~1.10–1.21 MiB (unchanged)
 
-SIRO-wrapped, **0 AT4PX**. Probe: raw effect payloads LZ well (~67%). Needs a
+SIRO-wrapped, **0 AT4PX**. Probe: raw effect data LZ well (~67%). Needs a
 load-time decompress path (same idea as ground/AX tiles).
 
 ### 6. Dungeon + system — ~1.77 MiB (unchanged)
@@ -126,7 +126,7 @@ headroom without deleting content.
 `.text` ~0.65–0.71 MiB, misc `.rodata` ~1.7 MiB. Prefer trimming systems/strings
 over compressing code.
 
-### 8. Custom hack assets — 0 → ~0.51 MiB (added)
+### 8. Custom demake assets — 0 → ~0.51 MiB (added)
 
 | Asset | ~Size | Notes |
 | --- | ---: | --- |
@@ -178,13 +178,13 @@ Full list with reasons: [`rom_size_report.md`](rom_size_report.md#further-candid
    Effect tilemaps are reached as the bytes after their 10-entry header, not
    through a pointer. Store tilemap pointers in the effect format first.
 2. **Effect graphics LZ** (~0.4 MiB estimated) — needs a decompress-on-load path
-   in the effect code (raw payloads LZ to ~67%).
+   in the effect code (raw effect data LZ to ~67%).
 3. **Ground BPL/BPA LZ** (~0.4 MiB estimated) — palettes and tile animations are
    read memory-mapped every frame; the earlier heap-decompress attempt hung boot.
    Needs a non-heap scratch path.
 4. **AX position/pose table packing** (~0.8 MiB estimated) — needs a runtime
    format change (offset packing, position-set indexing).
-5. **Remove or build-exclude hack assets** — custom portraits (590,572 B) and
+5. **Remove or build-exclude demake assets** — custom portraits (590,572 B) and
    intro/title backgrounds (1,892,031 B). A feature decision for the owner, not
    a compression.
 6. **Sound** downsample or cull (1,290,906 B in the ROM). Quality trade-off; no

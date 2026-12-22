@@ -30,6 +30,12 @@ never overwritten.
 Heavy assets (actor sprites / sound) sync once, then skip on later launches. Pass
 `--force-assets` / `-ForceAssets` after pulling large graphics or sound changes.
 
+> **Note for automated / sandboxed coding agents:** `./RescueEditor/dev.sh`
+> (without `--linux`) mirrors files outside this repository to
+> `%USERPROFILE%\Github\pmd-red-win`. In automated agent sessions, validate
+> changes with `dotnet test` / `dotnet build` directly inside the workspace
+> unless the user explicitly asks to launch the Windows mirror.
+
 One-shot without watch:
 
 ```sh
