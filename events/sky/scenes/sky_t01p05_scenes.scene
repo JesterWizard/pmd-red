@@ -373,6 +373,41 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     BGM_SWITCH SKY_WIGGLYTUFFS_GUILD_REMIX
     JUMP_LABEL 2
   LABEL 1   # EoS GROUND_START_MODE 8: cleared
+    # EoS: the first time all ten type mazes are cleared, Marowak hands over
+    # his Joy Seed instead of the usual "completed it" lines.
+    JUMPIF_SCENARIOCHECK QUEST_COMPLETED_ALL_MAZES 10
+    JUMP_LABEL 20
+  LABEL 10
+    JUMPIF_ARRAY TRAINING_CONQUEST_LIST 31 20   # already rewarded
+    SET_ARRAYVAL TRAINING_CONQUEST_LIST 31 1
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    WAIT 30
+    FANFARE_PLAY2 466   # EoS se_Play(8967)
+    AWAIT_CUE_COND 68 3   # -> MAROWAK: "!"
+    AWAIT_CUE 69   # <- MAROWAK done
+    PORTRAIT place=CENTERLEFT_TOP who=MAROWAK emotion=NORMAL
+    MSG_NPC who=MAROWAK text=" Oh!{WAIT_PRESS} You've completed it, then!"
+    MSG_NPC who=MAROWAK text=" Not just that..."
+    MSG_NPC who=MAROWAK text=" You've cleared all the training\nmazes!{WAIT_PRESS} I'm blazed and amazed!"
+    AWAIT_CUE_COND 68 4   # -> MAROWAK: CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE 69   # <- MAROWAK done
+    BGM_SWITCH SKY_WIGGLYTUFFS_GUILD_REMIX
+    MSG_NPC who=MAROWAK text=" Wow...{WAIT_PRESS} You've stomped all over\nmy dojo!"
+    MSG_NPC who=MAROWAK text=" For such a thorough stomping,\nyou deserve a trophy of sorts...{WAIT_PRESS} Take the\ndojo's sign...{WAIT_PRESS} No, that wouldn't do."
+    MSG_NPC who=MAROWAK text=" To begin with, the dojo doesn't\nhave a sign. Instead, I'll give you this!"
+    FANFARE_PLAY 203   # EoS me_Play(4)
+    MSG_INSTANT text="{CENTER_ALIGN}Excellent! {NAME_0} obtained a\n{CENTER_ALIGN}Joy Seed!"   # EoS message_Mail
+    WAIT_FANFARE1 203
+    TEXTBOX_CLEAR
+    SKY_GIVE_ITEM item=ITEM_JOY_SEED   # EoS item_Set(0, 89); message_Menu(MENU_GIVE_ITEM2)
+    WAIT 10
+    PORTRAIT place=CENTERLEFT_TOP who=MAROWAK emotion=NORMAL
+    MSG_NPC who=MAROWAK text=" That's my personal treasure!{WAIT_PRESS}\nYou're more than welcome to it!"
+    MSG_NPC who=MAROWAK text=" But don't let this be the end!\nYou'll keep training here, won't you?"
+    TEXTBOX_CLEAR
+    JUMP_LABEL 2
+  LABEL 20   # the usual "completed it" lines (not all ten, or already rewarded)
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
