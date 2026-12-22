@@ -31,10 +31,11 @@ under `events/sky/`, with a local editor: see [EventEditor.md](../EventEditor.md
 
 A demake of the opening chapter of *Pokémon Mystery Dungeon: Explorers of Sky*
 ("A Storm at Sea"), from the storm to the end of the Zubat & Koffing fight in
-Beach Cave Pit, built from the real EoS assets: ground maps, second-screen art,
-dungeon tileset, the Beach Cave Pit room, music, title screens, portraits and
-the Gen 4 Pokémon and moves, all converted from a user-supplied EoS ROM (which
-is never committed). The choreography and text follow the EoS scene scripts
+Beach Cave Pit. Its ground maps, second-screen art, dungeon tileset, the
+Beach Cave Pit room, music, title screens, portraits and Gen 4 Pokémon and
+moves are converted locally, as a build step, from the user's own EoS dump:
+the ROM is never committed or distributed, and neither are the reference
+captures made from it. The choreography and text follow the EoS scene scripts
 (`SCRIPT/<level>/m01a0xxx.ssb`).
 
 ![Chapter 1 in the GBA engine](images/sky_demake.png)

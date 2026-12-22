@@ -44,7 +44,8 @@ scripts/cloud/sky_repro.py ...             # boot/poke/press/PNG, like mgba_shot
 - Runs play in parallel; the default is `min(8, nproc)` workers (`-j N` to
   change it). The full suite is about 10-15 minutes on 8 cores.
 - `sky_repro.py` is the scriptable `mgba_shot`: `--boot-event`,
-  `--load-state`/`--save-state`, `--write SYM+OFF=HEX@FRAME`, `--press
+  `--load-state`/`--save-state`, `--write SYM+OFF=HEX@FRAME` (the emulator's
+  debug write to the running GBA build), `--press
   FRAME:KEYS[:DUR]`, `--shot FRAME`. The Others > Mission objectives recipe
   (job slot, `gDungeon` missionKind, B/Down/A presses) is
   `mission_objectives_job` in `checks/jobs.py`.
@@ -188,9 +189,10 @@ Tools it builds into `build/tools/`:
   Explorers of Sky next to the GBA port. Same line protocol (`run N KEYS`,
   `read ADDR LEN`, `fb`, `save`/`load PATH`, `frame`, `setframe`, `quit`), plus
   `touch X Y` / `release` and `png PATH` (both screens, 256x384). Keys add
-  `X=1024 Y=2048` to the GBA mask. Boots by direct boot with melonDS's FreeBIOS
-  and generated firmware, so no BIOS or firmware dumps are needed; the clock is
-  fixed and no save is written, so runs are deterministic. It interprets the
+  `X=1024 Y=2048` to the GBA mask. Boots by direct boot using melonDS's
+  built-in open-source BIOS replacement and generated firmware (no separate
+  firmware files are needed); the clock is fixed and no save is written, so
+  runs are deterministic. It interprets the
   ARM code unless `--jit` (about 4x faster; savestates load in either mode).
   Full protocol: the comment at the top of `scripts/cloud/melonds_rpc.cpp`.
 - `melonds_shot`: scripted EoS captures (`scripts/cloud/melonds/README.md`).
@@ -198,8 +200,9 @@ Tools it builds into `build/tools/`:
   against `third_party/mgba` instead of the system library. Same version, and
   checked to give bit-identical frames and RAM to the system build.
 
-The EoS (US) ROM is not in the repository (`*.nds` is gitignored). Put your own
-dump at `baserom.nds` in the repository root (the build's `EOS_ROM` default).
+The EoS (US) ROM is not in the repository (`*.nds` is gitignored). Put a dump
+from your own copy at `baserom.nds` in the repository root (the build's
+`EOS_ROM` default); it is a local reference input only and is never committed.
 
 ```bash
 printf 'run 600 0\npng /tmp/pmd-red/screenshots/eos.png\nquit\n' | build/tools/melonds_rpc baserom.nds
@@ -219,18 +222,20 @@ The agent recipe is `.claude/skills/port-chapter/SKILL.md`.
   `TODO eos` left; then unionall's `EVENT_MNN_*` coroutines. `--missing NAME`
   lists one script's lines the GBA lacks; `--dump DIR` writes every script as
   .exps to grep.
-- `scripts/cloud/melonds/eos_boot_patch.py IN.nds OUT.nds --chapter N`: a copy
-  of EoS whose New Game starts at chapter N's card (or `--scenario M S
-  --event EVENT_X`; `--scenario M S --event EVENT_DIVIDE` replays what EoS
-  does on reaching that scenario).
+- `scripts/cloud/melonds/eos_boot_patch.py IN.nds OUT.nds --chapter N`: a
+  local reference copy of the user's EoS dump whose New Game starts at
+  chapter N's card (or `--scenario M S --event EVENT_X`; `--scenario M S
+  --event EVENT_DIVIDE` replays what EoS does on reaching that scenario).
+  Keep OUT outside the repository and do not distribute it.
 - New Game still runs the personality quiz. Pass it once:
   `side_by_side.py --only eos --eos-tap 128,80 --eos-goto ...` (the bow wants
   the stylus held about 420 frames; use the interpreter, touch does not
   register under `--eos-jit`), then the partner's nickname by hand (START, A,
-  UP, A). Keep a savestate from just after it: by then `unionall.ssb` is in
-  RAM, so `scripts/cloud/melonds/eos_state_repatch.py OLD.nds NEW.nds STATE
-  OUT` moves that state to any other boot patch in RAM (seconds instead of
-  minutes). `melonds_rpc` has `write ADDR HEX` for such patches.
+  UP, A). Keep a savestate from just after it: by then `unionall.ssb` is
+  loaded, so `scripts/cloud/melonds/eos_state_repatch.py OLD.nds NEW.nds
+  STATE OUT` transfers that saved state to any other local reference copy
+  (seconds instead of minutes). `melonds_rpc`'s emulator debug interface
+  includes a RAM-write command used for that transfer.
 - `scripts/cloud/compare/side_by_side.py -o DIR`: plays a scene in both games
   (from boot, a `--*-goto` pre-roll or `--*-state` savestates) and stops at each
   still moment (on the GBA: each dialogue box waiting for a key, from the
