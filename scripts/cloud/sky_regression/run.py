@@ -489,7 +489,7 @@ def main():
     first = [c for c in sel if c.stage == "first"]
     for c in first:
         if args.no_build or args.no_vanilla or args.changed:
-            why = "--changed (vanilla sha1 is the MODERN=0 compare gate, not the fast loop)" \
+            why = "--changed (vanilla sha1 is a full-run check, not the fast loop)" \
                 if args.changed and not (args.no_build or args.no_vanilla) else \
                 "--no-build / --no-vanilla"
             results[c.name] = Result(c, SKIP, f"skipped ({why})")
