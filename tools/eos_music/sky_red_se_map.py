@@ -201,6 +201,17 @@ SE_MAP = {
     347: (0x1C10, "SE_NUM_EVENT_MAIN16_HOLE_02: the Dimensional Hole (EoS m16a0701 se_Play(7184))"),
     349: (0x1C1B, "SE_NUM_EVENT_MAIN16_HOLE_03: the Dimensional Hole closes (EoS se_Play(7195))"),
     350: (0x1F07, "SE_NUM_EVENT_SUB01_TAKARABAKO: a treasure box (EoS se_Play(7943))"),
+    # 373-382 (Red's empty song slots): chapter 14 (documentation/Features/SkyChapter14.md).
+    373: (0x1C12, "SE_NUM_EVENT_MAIN17_KESSYOU_L: Primal Dialga's growl, looped (EoS m17a0103 se_Play(7186), se_FadeOut)"),
+    374: (0x1C13, "SE_NUM_EVENT_MAIN17_DOOR: the jail's door (EoS m17a0301 se_Play(7187))"),
+    375: (0x1C14, "SE_NUM_EVENT_MAIN17_YAMIRAMI_01: the Sableye's cry (EoS m17a0302 se_Play(7188))"),
+    376: (0x1C15, "SE_NUM_EVENT_MAIN17_MEKAKUSHI: the blindfold (EoS m17a0301 se_Play(7189))"),
+    377: (0x1C17, "SE_NUM_EVENT_MAIN17_HIKARIDAMA: the Luminous Orb (EoS m17a0302 se_Play(7191))"),
+    378: (0x1C18, "SE_NUM_EVENT_MAIN17_APPEAR: up from the ground (EoS m17a0302 se_Play(7192))"),
+    379: (0x1C19, "SE_NUM_EVENT_MAIN17_ASHIOTO: footsteps (EoS m17a0302 se_Play(7193))"),
+    380: (0x1C1A, "SE_NUM_EVENT_MAIN15_KAMAE_02: a stance (EoS m17a0302 se_Play(7194))"),
+    381: (0x1C1C, "SE_NUM_EVENT_MAIN17_YAMIRAMI_02_L: the Sableye's claws, looped (EoS m17a0302 se_Play(7196), se_Stop)"),
+    382: (0x1406, "SE_NUM_EVENT_EFF_FLASH_HEAVY_02: a heavy flash (EoS m17a0302 se_Play(5126))"),
     600: (0x101C, "SE_NUM_EFF_NIGHTMARE: effect animation #1 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     601: (0x0705, "SE_NUM_EFF_DIVE: effect animation #2 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     602: (0x0704, "SE_NUM_EFF_DIG: effect animation #3 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
@@ -534,7 +545,7 @@ SE_MAP = {
 # Music player (song table player fields) for the SEs put in slots that are
 # empty in Red (empty_song, player 0 = the BGM player): SE player 5, the one
 # Red's own ground-scene sounds (464, 466, 473, 482, ...) use.
-SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *range(314, 329), 345, 347, 349, 350]}
+SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *range(314, 329), 345, 347, 349, 350, *range(373, 383)]}
 # Team Skull's apples repeat under the whole of m09a0701 (SCENE_SE_REPEAT) while
 # the scene's other SEs play: on player 5 the next one (525, an actor's motion)
 # took its place (on player 4, an actor's motion sound did), so it has player 7
@@ -542,7 +553,7 @@ SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *rang
 # own. m09a0701 stops it by its id (FANFARE_STOP2).
 SCENE_SE_PLAYERS[576] = 7
 # Scene SEs in those slots that loop as EoS's do (the script stops them: se_FadeOut / se_Stop)
-SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571, 572, 579, 591, 322, 326}
+SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571, 572, 579, 591, 322, 326, 373, 381}
 # Scene SEs EoS repeats whole until the scene stops it: their sequence has no
 # loop point of its own (EoS's _L name), so it loops from its first tick.
 SCENE_SE_REPEAT = {576}

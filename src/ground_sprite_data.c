@@ -69,6 +69,9 @@ const char *const gUnknown_81178F4[] = {
     "cafestairsc", /* 62: 0x13E */
     "bidoofdiaryc", /* 63: 0x13F */
     "sunfloradiaryc", /* 64: 0x140 */
+    "primaldialgac", /* 65: 0x141 */
+    "stockaderopesc", /* 66: 0x142 */
+    "stockadeslashc", /* 67: 0x143 */
 #endif
     NULL
 };
@@ -270,6 +273,12 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     /* Treasure Town: the Dimensional Hole (m16a0701) (EoS GROUND/t01p01a5.wan): shared palette 9
      * (the town square's totem poles hold both extend slots). */
     { 5, 0x009, "dimensionalholep" },
+    /* Primal Dialga in the dark (m17a0103) (EoS GROUND/p05p01a1.wan) */
+    { 9, 0x141, "primaldialgap" },
+    /* the stockade: the ropes round a prisoner (m17a0302) (EoS GROUND/p05p03a1.wan) */
+    { 2, 0x142, "stockaderopesp" },
+    /* the stockade: the Sableye's Fury Swipes (m17a0302) (EoS GROUND/p05p03a2.wan) */
+    { 2, 0x143, "stockadeslashp" },
 #endif
     { -1, 0x000, NULL }
 };

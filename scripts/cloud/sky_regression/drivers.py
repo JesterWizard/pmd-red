@@ -1739,16 +1739,88 @@ def ch13(run):
 def ch13capture(run):
     """(17, 3)'s day end (DEBUG_BOOT_EVENT=SKY_CH13_CAPTURE_EVENT
     DEBUG_BOOT_SCENARIO=17,3): dinner, the night, the morning, Grovyle's
-    capture, the demo's end and its note, then the free roam at the crossroads.
-    Posts "ch13_demo_end", "ch13_demo_note", "ch13_after_demo"."""
+    capture, then chapter 14's card (m17a0101). Posts "ch13_chapter14"."""
     d = D(run)
     game = run.game
-    yield from d.mash_until(lambda f: "demo ends here" in (f.text or ""))
-    d.post("ch13_demo_end", game.scenario(d.f))
-    yield from d.mash_until(lambda f: "no new events" in (f.text or ""))
-    d.post("ch13_demo_note", d.f.text)
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_FUTURE_VIEW_CH14")
+    yield from d.idle(5)
+    d.post("ch13_chapter14", game.scenario(d.f))
+    yield from d.idle(60)
+
+
+def ch14(run):
+    """Chapter 14's start (DEBUG_BOOT_EVENT=SKY_CH14_START
+    DEBUG_BOOT_SCENARIO=18,0): EVENT_M17_01 to the jail's free roam (18, 1);
+    the doors (m17a0201), the Sableye and the stockade to the save (18, 2);
+    reset and Continue: the way out. Posts "ch14_jail", "ch14_saved",
+    "ch14_continued"."""
+    d = D(run)
+    game = run.game
+    not_free = lambda f: not game.ground_free(f)  # noqa: E731
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_FUTURE_JAIL" and game.ground_free(f))
+    yield from ch3_settle(d)
+    d.post("ch14_jail", (game.scenario(d.f), game.map_name(d.f)))
+    yield from ch3_goto(d, 31.5, None)
+    yield from ch3_walk(d, "UP", 400, not_free)
+    d.post("ch14_doors", game.hero_tile(d.f))
+    # "What can you do right now?": the third answer, "Attack!" (the others ask again)
+    yield from d.mash_until(lambda f: "what to do" in (f.text or ""))
+    yield from d.idle(60)
+    for _ in range(2):
+        yield from d.press("DOWN", 4, 12)
+    yield from d.press("A", 4, 30)
+    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING and "adventure has been saved" in (f.text or ""))
+    d.post("ch14_saved", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(120)
+    yield from d.reset_and_continue("ch14_continued", lambda f: game.map_name(f) == "MAP_SKY_STOCKADE_EXIT")
+    yield from d.idle(60)
+
+
+def ch14way(run):
+    """The way out (DEBUG_BOOT_EVENT=SKY_CH14_AFTER_SAVE_EVENT
+    DEBUG_BOOT_SCENARIO=18,2): EVENT_M17_03_05 after its save to the free roam
+    at Chasm Cave's way in (18, 3); a save at the Kangaskhan Rock, reset and
+    Continue (by the rock); the way on: "Not yet...", then "All set!": the
+    demo's end, its note, the free roam at the crossroads. Posts
+    "ch14_way_in", "ch14_rock_saved", "ch14_rock_continued", "ch14_not_yet",
+    "ch14_demo_end", "ch14_demo_note", "ch14_after_demo"."""
+    d = D(run)
+    game = run.game
+    not_free = lambda f: not game.ground_free(f)  # noqa: E731
+    asks = lambda text: lambda f: text in (f.text or "")  # noqa: E731
+    way_in = lambda f: game.map_name(f) == "MAP_SKY_CHASM_CAVE_WAY_IN" and game.ground_free(f)  # noqa: E731
+    yield from d.mash_until(way_in)
+    yield from ch3_settle(d)
+    d.post("ch14_way_in", (game.scenario(d.f), game.map_name(d.f)))
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_goto(d, 54.5, None)
+    yield from ch3_walk(d, "UP", 60, not_free)
+    yield from d.press("A", 4, 40)
+    yield from d.press("DOWN", 4, 12)
+    yield from d.press("A", 4, 40)
+    yield from d.mash_until(asks("adventure has been saved"))
+    d.post("ch14_rock_saved", game.scenario(d.f))
+    yield from d.idle(120)
+    yield from d.reset_and_continue("ch14_rock_continued", way_in)
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_goto(d, 48.5, None)
+    yield from ch3_walk(d, "UP", 400, asks("Are you ready"))
+    yield from d.idle(60)
+    yield from d.press("DOWN", 4, 12)
+    yield from d.press("A", 4, 40)
+    yield from d.mash_until(asks("before\nthose Sableye"))
+    yield from d.mash_until(lambda f: way_in(f) and game.print_state(f) == 0)
+    yield from d.idle(30)
+    d.post("ch14_not_yet", (game.scenario(d.f), game.hero_tile(d.f)))
+    yield from ch3_goto(d, None, 21)
+    yield from ch3_walk(d, "UP", 400, not_free)
+    yield from d.mash_until(asks("demo ends here"))
+    d.post("ch14_demo_end", game.scenario(d.f))
+    yield from d.mash_until(asks("no new events"))
+    d.post("ch14_demo_note", d.f.text)
     yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
-    d.post("ch13_after_demo", (game.scenario(d.f), game.map_name(d.f)))
+    d.post("ch14_after_demo", (game.scenario(d.f), game.map_name(d.f)))
     yield from d.idle(60)
 
 

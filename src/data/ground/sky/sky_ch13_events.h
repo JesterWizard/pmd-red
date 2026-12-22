@@ -56,7 +56,7 @@ static const struct ScriptCommand s_script_SKY_CH13_NIGHT[] = {
 
 /* The second night, at (17, 3)'s day end (EoS EVENT_M16_05: m16a0502), and
  * EVENT_M16_06_07: the morning address, Grovyle's capture and the Dimensional
- * Hole ((18, 0)); then the demo's end (EoS's chapter 14 next). */
+ * Hole ((18, 0)); then chapter 14 (sky_ch14_events.h). */
 static const struct ScriptCommand s_script_SKY_CH13_CAPTURE[] = {
     DEBUGINFO_O(14102),
     SET_PLACE_MODE(1),
@@ -73,5 +73,5 @@ static const struct ScriptCommand s_script_SKY_CH13_CAPTURE[] = {
     EXECUTE_SUBSTATION(MAP_SKY_CAPTURE_VIEW, 12, 0),            /* m16a0702 (18, 0) */
     SCENARIO_CALC(SCENARIO_MAIN, 18, 0),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
-    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
+    JUMP_SCRIPT(SKY_CH14_START),
 };

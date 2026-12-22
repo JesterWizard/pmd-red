@@ -1,45 +1,73 @@
-# Sky demake: chapter 14 (in progress)
+# Sky demake: chapter 14, "Into the Future" (in progress)
 
-EoS's M17 scripts (25 scripts, 286 messages; `chapter_status.py --chapter 14`):
-the future world, after chapter 13's Dimensional Hole. Nothing of it is in the
-game yet; the demo ends at (18, 0) ([SkyChapter13.md](SkyChapter13.md)). This
-is the port's plan.
+`chapter_status.py --chapter 14` means EoS's M17 scripts: EoS's in-game
+chapter 14, "Into the Future" (its card is in m17a0101). The team wakes in a
+jail of the paralyzed future; the Sableye tie them up next to Grovyle for
+Dusknoir; the three break out, and Grovyle leaves them at the way in to Chasm
+Cave. All of it plays up to that cave's free roam, 282 of the chapter's 286
+messages. The demo ends at (18, 3), where EoS enters Chasm Cave.
 
-## What plays (EoS `unionall.ssb`, scenario 18)
+## What plays (EoS)
 
-| Coroutine | Scripts, in order | Ends on |
+| Coroutine | When (EoS) | Scripts |
 |---|---|---|
-| EVENT_M17_01 ((18, 0)) | m17a0101 (V17P03A), m17a0102 (V17P02A), m17a0103 (P05P01A), m17a0104 (P05P02A) | free roam on P05P02A |
-| EVENT_M17_02 | m17a0201 (P05P02A), then EVENT_M17_03_05 | |
-| EVENT_M17_03_05 | m17a0301 (P05P02A), m17a0302 (P05P03A), m17a0401 (P05P04A), m17a0402 (V17P03A), m17a0403 (P05P04A), m17a0501 (D18P11A), m16d0122 (T01P01A), m16a0103 (V17P03A), m17a0504 (D18P11A) | free roam on D18P11A |
-| EVENT_M17_06 | m17a0601 (D18P11A) | free roam |
-| EVENT_M17_07 ((18, x) with $SCENARIO_MAIN_BIT_FLAG[3]) | m17a0701 (D18P11A) | free roam on D18P11A |
+| EVENT_M17_01 | after chapter 13's m16a0702 ((18, 0)) | m17a0101 (the card), m17a0102, m17a0103, m17a0104 ((18, 1)); free roam in the jail |
+| EVENT_M17_02 | the jail's doors | m17a0201 ((18, 2)) |
+| EVENT_M17_03_05 | follows | m17a0301, m17a0302 and its save; m17a0401, m17a0402, m17a0403, m17a0501, m16d0122, m16a0103, m17a0504 ((18, 3)); free roam at Chasm Cave's way in |
+| EVENT_M17_06 | the cave's way on | m17a0601: "All set!" is the demo's end |
 
-A script in D18P11A enters EoS dungeon 27; chapter 14's first dungeon. The
-um17 free-roam talk is in the levels `chapter_status.py` lists.
+## Still to do
 
-## Maps
+- **Chasm Cave** (EoS dungeon 27, entered by m17a0601): floors, tileset,
+  music, on the next free Red dungeon slot. `SKY_CHASM_CAVE_WAY_ON_EVENT`
+  (include/sky_story.h) is the demo's end until then.
+- **m17a0701** (EVENT_M17_07): the scene after fainting in the cave, four
+  messages. `CHAPTER14_STATION` in `eos_import.py` leaves it out.
 
-All convert with `tools/convert_eos_ground_map.py`:
+## How it is built
 
-| EoS | Tiles | Streamed |
-|---|---|---|
-| V17P02A | 1163 | yes |
-| P05P01A | 822 | no |
-| P05P02A | 680 | no |
-| P05P03A | 882 | no |
-| P05P04A | 1511 | yes |
-| D18P11A | 1796 | yes |
+- **Event scripts**: `src/data/ground/sky/sky_ch14_events.h`
+  (`SKY_CH14_START`, `SKY_CH14_JAILERS_EVENT`, `SKY_CH14_AFTER_SAVE_EVENT`).
+  Chapter 13's capture goes on with `SKY_CH14_START`, and so does Continue on
+  a finished save from the old (18, 0) demo end (src/ground_main.c). Continue
+  on the stockade's save goes on with the way out: bit 8 of
+  `SKY_SCENARIO_MAIN_BIT_FLAG`, read by EVENT_DIVIDE_AFTER.
+- **Station**: gs196 (Red's Mt. Blaze midpoint slot),
+  `events/sky/scenes/sky_d09p02_scenes.scene`, made by
+  `tools/event_editor/ch14/station.py EOS.nds`. Change the script, not the
+  file: it holds the free roams and the hand-made touches.
+- **Maps**: `MAP_SKY_FUTURE_CLIFFS` (V17P02A), `_FUTURE_THRONE` (P05P01A),
+  `_FUTURE_JAIL` (P05P02A), `_FUTURE_JAIL_OPEN` (P05P02A2: its own BMA on
+  the jail's tiles), `_STOCKADE` (P05P03A), `_STOCKADE_EXIT` (P05P04A) and
+  `_CHASM_CAVE_WAY_IN` (D18P11A).
+- **Primal Dialga** (m17a0103) is an object whose WAN fades through eight
+  palette rows: convert it with `--own-palette --palette-rows`, or it is all
+  black. It stands behind the hall's floating rocks, so the map is in
+  `GroundSprite_ActorsBehindFrontLayer` (src/ground_sprite.c).
+- **Sableye** is Red's sprite with EoS's ground groups added (`sableyesky`).
+  Fury Swipes needs 32 OBJ tiles, so it takes two sprite units
+  (`SkyStory_SpriteUnits`); with one it draws into Dusknoir's tiles. The
+  stockade then uses 31 of the 34 sprite slots.
+- **Tied up**: EoS's SetAnimation 78 is ground animation 54 (group 29), which
+  the hero and partner choices have, except Psyduck, Machop and Cubone.
+- **Faces**: an actor that a later sector brings back names itself again and
+  loses its face's place, so from this chapter `eos_import.py` writes the
+  place in full after each supervision_Acting.
 
-V17P03A is already `MAP_SKY_FUTURE_VIEW`.
+## Approximations
 
-## To do
+- The rocks that fly as the three dig out are a short shake, and the puffs
+  of smoke are left out.
+- The hero and partner do not turn to each other in m17a0201 and m17a0601.
+- Psyduck, Machop and Cubone stand held instead of tied up.
+- m17a0103's camera is 12 pixels higher than EoS's, so that Dialga's head
+  shows on the GBA's shorter screen.
 
-1. Register the maps (`tools/add_sky_ground_map.py`; file stems start with `E`).
-2. A station for the scenes (an unused Red slot after gs195):
-   `eos_import.py --chapter14-station` and `tools/event_editor/ch14/station.py`,
-   following chapter 13's.
-3. Dungeon 27 on the next free Red dungeon slot (floors, tileset, music).
-4. Event scripts (`sky_ch14_events.h`), the hooks after chapter 13's capture,
-   Continue, the demo's end.
-5. Actors, sound effects and music the scenes name; the chapter card; checks.
+## Testing
+
+`scripts/cloud/sky_regression.sh -k ch14` (checks
+`scripts/cloud/sky_regression/checks/chapter14.py`: `ch14_start`,
+`ch14_stockade`, `ch14_way_out`, `ch14_after_demo`). Debug boots:
+`make DEBUG_BOOT_EVENT=SKY_CH14_START DEBUG_BOOT_SCENARIO=18,0` (also
+`SKY_CH14_AFTER_SAVE_EVENT` at 18,2). On the DS: `eos_boot_patch.py
+--scenario 18 0 --event EVENT_M17_01`.

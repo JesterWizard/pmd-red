@@ -47,6 +47,7 @@ CH10B = "src/data/ground/sky/sky_ch10b_events.h"
 CH11 = "src/data/ground/sky/sky_ch11_events.h"
 CH12 = "src/data/ground/sky/sky_ch12_events.h"
 CH13 = "src/data/ground/sky/sky_ch13_events.h"
+CH14 = "src/data/ground/sky/sky_ch14_events.h"
 CAFE = "src/data/ground/sky/sky_cafe_events.h"
 SCENES = {
     "d01p01": "events/sky/scenes/sky_d01p01_scenes.scene",   # gs178, chapter 1
@@ -65,12 +66,13 @@ SCENES = {
     "d07p02": "events/sky/scenes/sky_d07p02_scenes.scene",   # gs192, chapter 11
     "d08p01": "events/sky/scenes/sky_d08p01_scenes.scene",   # gs193, chapter 12
     "d09p01": "events/sky/scenes/sky_d09p01_scenes.scene",   # gs195, chapter 13
+    "d09p02": "events/sky/scenes/sky_d09p02_scenes.scene",   # gs196, chapter 14
     "d08p02": "events/sky/scenes/sky_d08p02_scenes.scene",   # gs194, Spinda's Café's story
 }
 STATION_FILE = {"gs178": "d01p01", "gs179": "d01p02", "gs180": "d02p01", "gs181": "d02p02",
                 "gs182": "d03p01", "gs184": "d04p01", "gs185": "d04p02",
                 "gs186": "d05p01", "gs187": "d05p02", "gs188": "d06p01", "gs189": "d06p02", "gs190": "d06p03",
-                "gs191": "d07p01", "gs192": "d07p02", "gs193": "d08p01", "gs194": "d08p02", "gs195": "d09p01"}
+                "gs191": "d07p01", "gs192": "d07p02", "gs193": "d08p01", "gs194": "d08p02", "gs195": "d09p01", "gs196": "d09p02"}
 # chapter 1's scene names (its scene file lists them in a header table)
 CH1_NAMES = {
     ("d01p01", 4): ("m01a0101", "Storm at sea"), ("d01p01", 5): ("m01a0103", "Washed ashore"),
@@ -230,6 +232,9 @@ LISTS = [
     (13, "The card: Dusknoir's news", CH13, "SKY_CH13_START", (17, 0), "d09p01", True),
     (13, "The first night", CH13, "SKY_CH13_NIGHT", (17, 1), "d09p01", False),
     (13, "The capture", CH13, "SKY_CH13_CAPTURE", (17, 3), "d09p01", False),
+    (14, "The card: the paralyzed future", CH14, "SKY_CH14_START", (18, 0), "d09p02", True),
+    (14, "The stockade", CH14, "SKY_CH14_JAILERS", (18, 2), "d09p02", False),
+    (14, "The way out", CH14, "SKY_CH14_AFTER_SAVE", (18, 2), "d09p02", False),
 ]
 # the dungeons, by their debug events: (chapter, name, script id, before which list)
 DUNGEONS = [

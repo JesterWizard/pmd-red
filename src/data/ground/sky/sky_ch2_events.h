@@ -85,7 +85,7 @@ static const struct ScriptCommand s_script_SKY_CH2_START[] = {
     JUMP_SCRIPT(EVENT_DIVIDE),
 };
 
-/* The demo end, after chapter 12's last scene (m15b1201, (17, 0)): save,
+/* The demo end, at Chasm Cave's way in (chapter 14, (18, 3)): save,
  * "the demo ends here", then the free roam goes on from the crossroads
  * (SKY_DEMO_FLAG_ROAM; no story event past the demo's end runs). Continue
  * from a finished save runs it again (src/ground_main.c): from a save made at
@@ -109,7 +109,7 @@ static const struct ScriptCommand s_script_SKY_DEMO_END[] = {
     TEXTBOX_CLEAR,
     WAIT(30),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_ROAM, 1),
-  LABEL(0),   /* past the demo's end: the free roam from the crossroads (EoS's chapter 13 would start with the next morning) */
+  LABEL(0),   /* past the demo's end: the free roam from the crossroads */
     UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_CROSSROADS),
     UPDATE_VARINT(CALC_SET, GROUND_GETOUT, MAP_SKY_CROSSROADS),
     UPDATE_VARINT(CALC_SET, GROUND_ENTER_LINK, 1),

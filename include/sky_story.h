@@ -89,6 +89,9 @@
 #define SKY_OBJ_BIDOOF_DIARY     122 /* EoS GROUND/g01p10a1.wan: Bidoof's diary, in his room */
 #define SKY_OBJ_SUNFLORA_DIARY   123 /* EoS GROUND/g01p09a1.wan: Sunflora's diary, in her room */
 #define SKY_OBJ_DIMENSION_HOLE   124 /* EoS GROUND/t01p01a5.wan: Treasure Town: the Dimensional Hole (m16a0701) */
+#define SKY_OBJ_PRIMAL_DIALGA    125 /* EoS GROUND/p05p01a1.wan: Primal Dialga in the dark (m17a0103) */
+#define SKY_OBJ_STOCKADE_ROPES   126 /* EoS GROUND/p05p03a1.wan: the stockade: the ropes round a prisoner (m17a0302) */
+#define SKY_OBJ_STOCKADE_SLASH   127 /* EoS GROUND/p05p03a2.wan: the stockade: the Sableye's Fury Swipes (m17a0302) */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -215,7 +218,11 @@
 #define SKY_LIVES_SABLEYE1        243 /* NPC_YAMIRAMI1 */
 #define SKY_LIVES_SABLEYE2        244 /* NPC_YAMIRAMI2 */
 #define SKY_LIVES_SABLEYE3        245 /* NPC_YAMIRAMI3 */
-#define SKY_LIVES_KIND_COUNT 99
+/* Chapter 14 (documentation/Features/SkyChapter14.md): the stockade's six Sableye */
+#define SKY_LIVES_SABLEYE4        246 /* NPC_YAMIRAMI4 */
+#define SKY_LIVES_SABLEYE5        247 /* NPC_YAMIRAMI5 */
+#define SKY_LIVES_SABLEYE6        248 /* NPC_YAMIRAMI6 */
+#define SKY_LIVES_KIND_COUNT 102
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -447,7 +454,11 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_CRYSTAL_CAVE                974 /* EoS BGM_CRYSTAL_CAVE (chapter 12) */
 #define MUS_SKY_CRYSTAL_CROSSING            975 /* EoS BGM_CRYSTAL_CROSSING (chapter 12) */
 #define MUS_SKY_AT_THE_END_OF_THE_DAY       976 /* EoS BGM_AT_THE_END_OF_THE_DAY (chapter 13) */
+#define MUS_SKY_IN_THE_FUTURE               977 /* EoS BGM_IN_THE_FUTURE (chapter 14) */
+#define MUS_SKY_PLANETS_PARALYSIS           978 /* EoS BGM_PLANETS_PARALYSIS (chapter 14) */
+#define MUS_SKY_CHASM_CAVE                  979 /* EoS BGM_CHASM_CAVE (chapter 14) */
 #define MUS_SKY_RAIN1                       84 /* EoS BGM_RAIN1 (bgm0106): the rain at the base camp (m10a0904) */
+#define MUS_SKY_ON_THE_CEILING              87 /* EoS BGM_ON_THE_CEILING (bgm0127): the paralyzed future (chapter 14) */
 #define MUS_SKY_OCEAN3                      85 /* EoS BGM_OCEAN3 (bgm0182): the sea at night (m12a0102) */
 #define MUS_SKY_STATIC_NOISE                86 /* EoS BGM_STATIC_NOISE (bgm0112): Amp Clearing's storm (m12a1001) */
 /* Sky Jukebox range (src/data/sky_jukebox_data.h, SKY_JUKEBOX_FIRST_SONG):
@@ -583,6 +594,16 @@ extern u8 gSkyBossExp;
 #define SE_SKY_HOLE_2                        347 /* SE_NUM_EVENT_MAIN16_HOLE_02 (0x1C10) */
 #define SE_SKY_HOLE_3                        349 /* SE_NUM_EVENT_MAIN16_HOLE_03 (0x1C1B) */
 #define SE_SKY_TREASURE_BOX                  350 /* SE_NUM_EVENT_SUB01_TAKARABAKO (0x1F07) */
+#define SE_SKY_DIALGA_GROWL                  373 /* SE_NUM_EVENT_MAIN17_KESSYOU_L (0x1C12): loops */
+#define SE_SKY_JAIL_DOOR                     374 /* SE_NUM_EVENT_MAIN17_DOOR (0x1C13) */
+#define SE_SKY_SABLEYE_CRY                   375 /* SE_NUM_EVENT_MAIN17_YAMIRAMI_01 (0x1C14) */
+#define SE_SKY_BLINDFOLD                     376 /* SE_NUM_EVENT_MAIN17_MEKAKUSHI (0x1C15) */
+#define SE_SKY_LUMINOUS_ORB                  377 /* SE_NUM_EVENT_MAIN17_HIKARIDAMA (0x1C17) */
+#define SE_SKY_BURROW_OUT                    378 /* SE_NUM_EVENT_MAIN17_APPEAR (0x1C18) */
+#define SE_SKY_FOOTSTEPS                     379 /* SE_NUM_EVENT_MAIN17_ASHIOTO (0x1C19) */
+#define SE_SKY_STANCE_2                      380 /* SE_NUM_EVENT_MAIN15_KAMAE_02 (0x1C1A) */
+#define SE_SKY_SABLEYE_CLAWS                 381 /* SE_NUM_EVENT_MAIN17_YAMIRAMI_02_L (0x1C1C): loops */
+#define SE_SKY_FLASH_HEAVY_2                 382 /* SE_NUM_EVENT_EFF_FLASH_HEAVY_02 (0x1406) */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
@@ -1120,10 +1141,25 @@ void GroundMap_SkyBackEffect(s32 effect);
  *   SKY_CH13_START: EVENT_M16_01 after chapter 12 ((17, 1));
  *   SKY_CH13_NIGHT_EVENT: (17, 1)'s day end (EVENT_M16_03 / _04: (17, 3));
  *   SKY_CH13_CAPTURE_EVENT: (17, 3)'s day end (EVENT_M16_05 .. _07: (18, 0),
- *     the demo's end). */
+ *     then chapter 14). */
 #define SKY_CH13_START                   EVENT_M02E02F_L001
 #define SKY_CH13_NIGHT_EVENT             EVENT_M02E02G_L001
 #define SKY_CH13_CAPTURE_EVENT           EVENT_M02E02H_L001
+/* Chapter 14 (EoS's M17 scripts, its chapter 14, "Into the Future":
+ * documentation/Features/SkyChapter14.md), src/data/ground/sky/sky_ch14_events.h:
+ *   SKY_CH14_START: EVENT_M17_01 after chapter 13 ((18, 1));
+ *   SKY_CH14_JAILERS_EVENT: the jail's doors (EVENT_M17_02: (18, 2)), then
+ *     EVENT_M17_03_05 up to its save;
+ *   SKY_CH14_AFTER_SAVE_EVENT: EVENT_M17_03_05 after its save (Continue goes
+ *     on there: SKY_CH14_FLAG_SAVED): (18, 3), Chasm Cave's way in;
+ *   SKY_CHASM_CAVE_WAY_ON_EVENT: "All set!" there. EoS enters Chasm Cave
+ *     (dungeon 27); the demo ends for now. */
+#define SKY_CH14_START                   EVENT_M02END_L001
+#define SKY_CH14_JAILERS_EVENT           EVENT_S00E01A_L003
+#define SKY_CH14_AFTER_SAVE_EVENT        EVENT_S00E01A_L004
+#define SKY_CHASM_CAVE_WAY_ON_EVENT      SKY_DEMO_END_EVENT
+/* Bit 8 (EoS's) at (18, 2): m17a0302's compulsory save was made. */
+#define SKY_CH14_FLAG_SAVED              8
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
  * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending

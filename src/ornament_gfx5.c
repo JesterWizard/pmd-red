@@ -76,4 +76,7 @@
 #include "data/ornament/bidoofdiary.h"
 #include "data/ornament/sunfloradiary.h"
 #include "data/ornament/dimensionalhole.h"
+#include "data/ornament/primaldialga.h"
+#include "data/ornament/stockaderopes.h"
+#include "data/ornament/stockadeslash.h"
 #endif

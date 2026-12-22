@@ -925,6 +925,13 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_SPINDA_CAFE] = &gGroundScript_gs181,
     [MAP_SKY_CAPTURE_VIEW] = &gGroundScript_gs195,
     [MAP_SKY_FUTURE_VIEW] = &gGroundScript_gs195,
+    [MAP_SKY_FUTURE_CLIFFS] = &gGroundScript_gs196,
+    [MAP_SKY_FUTURE_THRONE] = &gGroundScript_gs196,
+    [MAP_SKY_FUTURE_JAIL] = &gGroundScript_gs196,
+    [MAP_SKY_FUTURE_JAIL_OPEN] = &gGroundScript_gs196,
+    [MAP_SKY_STOCKADE] = &gGroundScript_gs196,
+    [MAP_SKY_STOCKADE_EXIT] = &gGroundScript_gs196,
+    [MAP_SKY_CHASM_CAVE_WAY_IN] = &gGroundScript_gs196,
     [MAP_SKY_HOT_SPRING_CH3] = &gGroundScript_gs181,
     /* chapter 7: one station file, gs187 (Red's Silent Chasm end slot) */
     [MAP_SKY_CRAGGY_COAST] = &gGroundScript_gs187,
@@ -1012,5 +1019,7 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_GUILD_CREW_ROOM_CH12] = &gGroundScript_gs193,
     [MAP_SKY_UNDERGROUND_LAKE_CH12] = &gGroundScript_gs193,
     [MAP_SKY_CRYSTAL_LAKE_VIEW_2] = &gGroundScript_gs193,
+    [MAP_SKY_FUTURE_VIEW_CH14] = &gGroundScript_gs196,
+    [MAP_SKY_TREASURE_TOWN_SQUARE_CH14] = &gGroundScript_gs196,
 #endif
 };

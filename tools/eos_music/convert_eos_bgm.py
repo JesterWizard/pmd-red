@@ -110,6 +110,9 @@ SONGS = [
     (84, 106, "sky_rain1"),
     (85, 182, "sky_ocean3"),
     (86, 112, "sky_static_noise"),
+    # chapter 14 (SkyChapter14.md): EoS bgm0127 "On the Ceiling" (the paralyzed
+    # future's wind, m17a0101 / m17a0102).
+    (87, 127, "sky_on_the_ceiling"),
 ]
 
 RENDER_SECONDS = 90

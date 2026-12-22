@@ -4,8 +4,8 @@
 chapter 13, "Dusknoir's Secret" (its card is in m16a0101). Dusknoir tells the
 town that Grovyle and he come from a paralyzed future; the guild plans
 Grovyle's capture; after two nights Grovyle is caught and Dusknoir takes the
-team into the Dimensional Hole. There are no new dungeons. The demo ends at
-(18, 0), after m16a0702 (EoS's chapter 14 next).
+team into the Dimensional Hole. There are no new dungeons. m16a0702 leads into
+chapter 14 at (18, 0) ([SkyChapter14.md](SkyChapter14.md)).
 
 ## What plays (EoS)
 
@@ -67,6 +67,6 @@ team into the Dimensional Hole. There are no new dungeons. The demo ends at
 
 `scripts/cloud/sky_regression.sh -k ch13` (checks
 `scripts/cloud/sky_regression/checks/chapter13.py`: `ch13_start`,
-`ch13_cave`, `ch13_night`, `ch13_capture`, `ch13_after_demo`). Debug boots:
+`ch13_cave`, `ch13_night`, `ch13_capture`). Debug boots:
 `make DEBUG_BOOT_EVENT=SKY_CH13_START DEBUG_BOOT_SCENARIO=17,0` (also
 `SKY_CH13_NIGHT_EVENT` at 17,1 and `SKY_CH13_CAPTURE_EVENT` at 17,3).

@@ -565,7 +565,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_SKITTY - 1] = { "ax325", &gAxSkitty,},
 #endif
     [MONSTER_DELCATTY - 1] = { "ax326", &gAxDelcatty,},
+#ifdef SKY_STORY
+    [MONSTER_SABLEYE - 1] = { "ax327", &gAxSableyesky,}, /* Red sprite + EoS ground groups */
+#else
     [MONSTER_SABLEYE - 1] = { "ax327", &gAxSableye,},
+#endif
     [MONSTER_MAWILE - 1] = { "ax328", &gAxMawile,},
     [MONSTER_ARON - 1] = { "ax329", &gAxAron,},
     [MONSTER_LAIRON - 1] = { "ax330", &gAxLairon,},

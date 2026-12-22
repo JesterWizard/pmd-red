@@ -125,9 +125,10 @@ static bool8 GroundSprite_ActorsBehindFrontLayer(s16 map)
     /* EoS P03P01A / P03P02A: the waterfalls are its front layer, and m09a0701
      * walks the team behind the right one (EoS's (66, 64), (68, 64)); the
      * actors take priority 3, under the falls, as on Red's dual-layer maps.
-     * Actors with lives flag 0x80000 (EoS SetOutputAttribute) stay over it. */
+     * Actors with lives flag 0x80000 (EoS SetOutputAttribute) stay over it.
+     * EoS P05P01A: Primal Dialga is behind the hall's floating rocks (m17a0103). */
     if (map == MAP_SKY_FOGGY_FOREST_END || map == MAP_SKY_FOGGY_FOREST_END_CH9
-        || map == MAP_SKY_QUICKSAND_CAVE)
+        || map == MAP_SKY_QUICKSAND_CAVE || map == MAP_SKY_FUTURE_THRONE)
         return TRUE;
     if (map >= MAP_SKY_STORM_SEA && map < MAP_COUNT)
         return FALSE;

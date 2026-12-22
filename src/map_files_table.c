@@ -2152,5 +2152,54 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EX1703Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_FUTURE_CLIFFS] = {
+        /* v17p02a: the paralyzed future, a pan (m17a0102) */
+        .bplFileName = "EV1702A",
+        .bpcFileName = "EV1702Ac",
+        .bmaFileName = "EV1702Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_FUTURE_THRONE] = {
+        /* p05p01a: Primal Dialga's hall (m17a0103) */
+        .bplFileName = "EP0501A",
+        .bpcFileName = "EP0501Ac",
+        .bmaFileName = "EP0501Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_FUTURE_JAIL] = {
+        /* p05p02a: the jail (m17a0104) */
+        .bplFileName = "EP0502A",
+        .bpcFileName = "EP0502Ac",
+        .bmaFileName = "EP0502Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_STOCKADE] = {
+        /* p05p03a: the stockade in the dark, then lit (m17a0302) */
+        .bplFileName = "EP0503A",
+        .bpcFileName = "EP0503Ac",
+        .bmaFileName = "EP0503Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_STOCKADE_EXIT] = {
+        /* p05p04a: outside the stockade (m17a0401) */
+        .bplFileName = "EP0504A",
+        .bpcFileName = "EP0504Ac",
+        .bmaFileName = "EP0504Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_CHASM_CAVE_WAY_IN] = {
+        /* d18p11a: Chasm Cave's way in (m17a0501) */
+        .bplFileName = "ED1811A",
+        .bpcFileName = "ED1811Ac",
+        .bmaFileName = "ED1811Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_FUTURE_JAIL_OPEN] = {
+        /* p05p02a2: the jail, its doors open (m17a0201): p05p02a's BPC and BPL, its own BMA */
+        .bplFileName = "EP0502A",
+        .bpcFileName = "EP0502Ac",
+        .bmaFileName = "EP0502A2m",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

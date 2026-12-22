@@ -84,9 +84,10 @@ same index. To translate an EoS id, use the Red id that holds the same value:
   63→23, 64→32, 65→33, 66→26, 67→27, 68→28, 69→37, 70→46, 71→47, 72→48,
   74→50, 75→51, 76→52.
 - No Red id: 14 (0x806), 33 and 73 (0x1018), 35-41 (0x101A-0x1020), 50-52
-  (0x815-0x817), 54 (0x819), 57-61 (0x81C-0x820), 77 (0x101C), 78 (0x81D),
+  (0x815-0x817), 54 (0x819), 57-61 (0x81C-0x820), 77 (0x101C),
   79 (0x101F), 80 (0x820), 81-82 (0x1021-0x1022), 83 (0x1000). Chapter 2
-  uses none of them. Using one would need a new entry in the table.
+  uses none of them. Using one would need a new entry in the table, as
+  chapter 14 added 78→54 (0x81D).
 
 The ids chapter 2's actors use (EoS id → Red id, group). Each was checked
 against the converted sprite: the group exists, and in all 8 directions its
