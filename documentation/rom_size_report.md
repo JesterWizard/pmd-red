@@ -125,6 +125,17 @@ ROM: 28,115,873 → **27,318,117 bytes**.
   589,200 → 263,856 bytes), decompressed into the cache `GetLvlUpEntry` already
   uses for Red's own tables.
 
+### 2026-12-22: one copy of identical static tables: −353,316 bytes
+
+ROM: 27,318,117 → **26,964,801 bytes**.
+
+`tools/merge_rodata.py` rewrites cc1's output for the sky build's
+`monster_gfx_sky`, `sky_story`, `sky_cutaways_data` and `ornament_gfx5`: a
+static `.rodata` table whose data (pointers included) repeats an earlier one
+becomes an alias of it. Nothing runs differently. Those units build with
+`-fno-section-anchors`. To add a unit, check that its code does not compare
+table addresses or read past one table into the next.
+
 ## Current ROM by category
 
 Measured from `pmd_red.map` (ROM addresses only). Shares are of the full
