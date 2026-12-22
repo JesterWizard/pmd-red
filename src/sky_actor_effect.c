@@ -234,7 +234,7 @@ static void TimeGear_Update(void)
  * one's lower half under the water. Here a patch of the spring's water colour
  * (24x16, flat on top, rounded below) covers the actor's body below its
  * waterline (px from the actor's position, its feet), and the effect's rings
- * lie on the water around it, centred where the body meets the water. Both are sorted by depth with the actors
+ * lie on the water around it, centred just above where the body meets it. Both are sorted by depth with the actors
  * (SkyActorEffect_DrawWater, in AddSprite's buckets):
  *  - what a ring has above the waterline goes behind every actor, so no ring
  *    crosses a body;
@@ -263,12 +263,12 @@ static s32 WaterLine(s32 effect)
     switch (effect) {
     case SKY_EFFECT_STUCK_IN_YELLOW_WATER_DEEP:
     case SKY_EFFECT_STUCK_IN_YELLOW_WATER_DEEP2:
-        return -16;
+        return -12;
     case SKY_EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM:
     case SKY_EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM2:
-        return -13;
+        return -9;
     case SKY_EFFECT_STUCK_IN_YELLOW_WATER:
-        return -10;
+        return -6;
     default:
         return -100;
     }
@@ -344,7 +344,8 @@ static bool8 SetPieceSprite(SpriteOAM *sprite, const struct SkyEffPiece *p, s32 
 #endif
 
 #ifdef SKY_EOS_EFFECTS_PRESENT
-/* The middle of a frame's rings, px below its attach point. */
+/* The middle of a frame's pieces, px below its attach point. The rings are
+ * drawn RING_TOP_PAD px above it (the pieces' lower rows are mostly empty). */
 static s32 FrameCentreY(const struct SkyEffFrame *frame)
 {
     s32 k, top = 127, bottom = -128;
@@ -360,6 +361,9 @@ static s32 FrameCentreY(const struct SkyEffFrame *frame)
     return (top + bottom) / 2;
 }
 #endif
+
+#define RING_TOP_PAD 7
+#define RING_RISE 5  /* the rings' middle, px above the waterline */
 
 /* The bathers' water, added while the actors' depth buckets are still there
  * (before sub_8005180 flattens them: src/ground_sprite.c). An actor's bucket
@@ -388,9 +392,9 @@ void SkyActorEffect_DrawWater(void)
         ax = pos.x / 256 - cam.x;
         feet = pos.y / 256 - cam.y;
         waterY = feet + WaterLine(e->effect);
-        /* centred on the waterline, so the bather sits in the middle of the
+        /* placed from the waterline, so the bather sits in the middle of the
          * rings (the script's dy is for the other effects) */
-        ay = waterY - FrameCentreY(frame);
+        ay = waterY - RING_RISE + RING_TOP_PAD - FrameCentreY(frame);
         depth = feet + ACTOR_DEPTH + 1;
         if (!sWaterThisFrame) {
             CpuCopy32(sWaterPatchTiles, (void *)(OBJ_VRAM0 + WATER_TILE_NUM * 32), sizeof(sWaterPatchTiles));
