@@ -234,7 +234,7 @@ static void TimeGear_Update(void)
  * one's lower half under the water. Here a patch of the spring's water colour
  * (24x16, flat on top, rounded below) covers the actor's body below its
  * waterline (px from the actor's position, its feet), and the effect's rings
- * lie on the water around it. Both are sorted by depth with the actors
+ * lie on the water around it, centred where the body meets the water. Both are sorted by depth with the actors
  * (SkyActorEffect_DrawWater, in AddSprite's buckets):
  *  - what a ring has above the waterline goes behind every actor, so no ring
  *    crosses a body;
@@ -298,7 +298,8 @@ static void AddPatchPiece(u16 tile, s32 x, s32 y, s32 shape, s32 size, s32 depth
 static void AddWaterPatch(s32 x, s32 y, s32 depth)
 {
     AddPatchPiece(0, x - 12, y, 0, 1, depth);  /* 16x16 */
-    AddPatchPiece(4, x + 4, y, 2, 1, depth);   /* 8x16 */
+    AddPatchPiece(4, x + 4, y, 2, 0, depth);   /* 8x16 */
+    AddPatchPiece(0, x - 8, y + 12, 1, 0, depth); /* 16x8: the feet and tails below the rest */
 }
 
 static void WaterPalette(bool8 on)
@@ -342,6 +343,24 @@ static bool8 SetPieceSprite(SpriteOAM *sprite, const struct SkyEffPiece *p, s32 
 }
 #endif
 
+#ifdef SKY_EOS_EFFECTS_PRESENT
+/* The middle of a frame's rings, px below its attach point. */
+static s32 FrameCentreY(const struct SkyEffFrame *frame)
+{
+    s32 k, top = 127, bottom = -128;
+
+    for (k = 0; k < frame->numPieces; k++) {
+        const struct SkyEffPiece *p = &sSkyEffPieces[frame->firstPiece + k];
+
+        if (p->y < top)
+            top = p->y;
+        if (p->y + 16 > bottom)  /* the rings' pieces are 16 px high */
+            bottom = p->y + 16;
+    }
+    return (top + bottom) / 2;
+}
+#endif
+
 /* The bathers' water, added while the actors' depth buckets are still there
  * (before sub_8005180 flattens them: src/ground_sprite.c). An actor's bucket
  * is its screen y + ACTOR_DEPTH; within a bucket a later sprite is further
@@ -368,8 +387,10 @@ void SkyActorEffect_DrawWater(void)
         frame = &sSkyEffFrames[sSkyEffAnims[e->effect].firstFrame + e->frame];
         ax = pos.x / 256 - cam.x;
         feet = pos.y / 256 - cam.y;
-        ay = feet - e->dy;
         waterY = feet + WaterLine(e->effect);
+        /* centred on the waterline, so the bather sits in the middle of the
+         * rings (the script's dy is for the other effects) */
+        ay = waterY - FrameCentreY(frame);
         depth = feet + ACTOR_DEPTH + 1;
         if (!sWaterThisFrame) {
             CpuCopy32(sWaterPatchTiles, (void *)(OBJ_VRAM0 + WATER_TILE_NUM * 32), sizeof(sWaterPatchTiles));

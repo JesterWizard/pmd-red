@@ -184,7 +184,8 @@ and _06_09.
      the feet, a patch of the spring's colour over each body below its
      waterline (by depth; `src/sky_actor_effect.c`), and no shadow: EoS's
      `ResetOutputAttribute(256)` is Red's actor flag 0x1000000
-     (`CLEAR_OBJ_FLAGS`). The patch and the rings are sorted by depth with the
+     (`CLEAR_OBJ_FLAGS`). The rings are centred on the
+     waterline, around the body. The patch and the rings are sorted by depth with the
      actors: `SkyActorEffect_DrawWater` adds them to `AddSprite`'s buckets
      before `sub_8005180` flattens them. What a ring has above the
      waterline goes behind every actor; the patch and the rest of the rings go
