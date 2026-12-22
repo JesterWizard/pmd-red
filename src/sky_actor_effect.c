@@ -263,12 +263,12 @@ static s32 WaterLine(s32 effect)
     switch (effect) {
     case SKY_EFFECT_STUCK_IN_YELLOW_WATER_DEEP:
     case SKY_EFFECT_STUCK_IN_YELLOW_WATER_DEEP2:
-        return -12;
+        return -9;
     case SKY_EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM:
     case SKY_EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM2:
-        return -9;
-    case SKY_EFFECT_STUCK_IN_YELLOW_WATER:
         return -6;
+    case SKY_EFFECT_STUCK_IN_YELLOW_WATER:
+        return -3;
     default:
         return -100;
     }
@@ -363,7 +363,7 @@ static s32 FrameCentreY(const struct SkyEffFrame *frame)
 #endif
 
 #define RING_TOP_PAD 7
-#define RING_RISE 5  /* the rings' middle, px above the waterline */
+#define RING_RISE 8  /* the rings' middle, px above the waterline */
 
 /* The bathers' water, added while the actors' depth buckets are still there
  * (before sub_8005180 flattens them: src/ground_sprite.c). An actor's bucket
