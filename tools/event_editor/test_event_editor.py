@@ -189,10 +189,14 @@ class OpeningFile(unittest.TestCase):
         doc = opening.load_baked()
         with tempfile.TemporaryDirectory() as tmp:
             cfg_h, table = opening.headers(Cfg.load(opening.CFG), doc, Path(tmp))
-            self.assertFalse(list(Path(tmp).rglob("*.bin")), "no blob is rewritten as shipped")
+            self.assertEqual([p.name for p in Path(tmp).rglob("*.bin")], ["logo_field.bin"],
+                             "only the scene with a lead-in is rewritten as shipped")
         self.assertIn("#define SKY_OP_SHAYMIN_PAN_DIV 2", cfg_h)
-        self.assertIn(f"#define SKY_OP_SCENE_COUNT {len(doc['scenes'])}", table)
+        self.assertIn(f"#define SKY_OP_SCENE_COUNT {len(doc['scenes']) - 1}", table)   # logo_top is left out
+        self.assertIn(f"sOpVer_logo_field, {258 + 111}, {opening.song_tick(doc, 2300)}, ", table)
         for b in doc["scenes"]:
+            if b["name"] in ("logo_top", "logo_field"):
+                continue
             o = b["offs"]
             self.assertIn(f"{{ sOpBlob_{b['name']}, sOpVer_{b['name']}, {b['num_frames']}, {b['tick']}, "
                           f"{{ {b['num_ver'][0]}, {b['num_ver'][1]} }}, 0, {o['frames']}, {o['objs']}, {o['bgsets']}, "

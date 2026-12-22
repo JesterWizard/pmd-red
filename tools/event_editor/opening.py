@@ -149,7 +149,45 @@ def scene_settings(cfg: Cfg, b: dict) -> dict:
     play = cfg.get(sec, "play", "yes")
     if play not in ("yes", "no"):
         raise CfgError(cfg.path, cfg.line_of(sec, "play"), "play is yes or no")
-    return dict(first=first, last=last, view=view, ease=ease == "smooth", play=play == "yes")
+    lead = _int(cfg, sec, "lead_in", 0)
+    loop = _int(cfg, sec, "lead_loop", 1)
+    fade = _int(cfg, sec, "lead_fade", 0)
+    if not 0 <= lead <= 600:
+        raise CfgError(cfg.path, cfg.line_of(sec, "lead_in"), "lead_in is 0..600")
+    if not 1 <= loop <= last - first + 1:
+        raise CfgError(cfg.path, cfg.line_of(sec, "lead_loop"), "lead_loop is 1..the frames played")
+    if not 0 <= fade <= lead:
+        raise CfgError(cfg.path, cfg.line_of(sec, "lead_fade"), "lead_fade is 0..lead_in")
+    return dict(first=first, last=last, view=view, ease=ease == "smooth", play=play == "yes",
+                lead_in=lead, lead_loop=loop, lead_fade=fade)
+
+
+def lead_in(blob: bytes, at: int, n: int, s: dict) -> tuple:
+    """The blob with a new frame table at its end: s['lead_in'] frames, then
+    the n frames at `at`. The lead-in repeats the sprites of the first
+    s['lead_loop'] frames (a walk cycle) and scrolls the layers on backwards
+    at the speed they have; its first s['lead_fade'] frames come out of white."""
+    frames = [list(FRAME.unpack_from(blob, at + FRAME.size * i)) for i in range(n)]
+    lead, loop, fade = s["lead_in"], s["lead_loop"], s["lead_fade"]
+    speed = [(frames[-1][k] - frames[0][k]) / max(1, n - 1) for k in range(4)]
+    out = []
+    for i in range(lead):
+        f = list(frames[(i - lead) % loop])
+        for k in range(4):
+            f[k] = round(frames[0][k] - speed[k] * (lead - i))
+        if i < fade:
+            white = round(16 * (fade - 1 - i) / max(1, fade - 1))
+            f[9] = f[10] = white    # fadeA, fadeB
+            if white == 16:
+                f[13] |= 8          # OP_FRAME_WHITE
+        out.append(f)
+    blob = bytearray(blob)
+    while len(blob) % 4:
+        blob.append(0)
+    offset = len(blob)
+    for f in out + frames:
+        blob += FRAME.pack(*f)
+    return bytes(blob), offset
 
 
 def reaim(b: dict, s: dict) -> bytes:
@@ -234,17 +272,26 @@ def headers(cfg: Cfg, doc: dict, gen: Path) -> tuple:
         offs = dict(b["offs"])
         path = f"graphics/custom/sky_opening/scenes/{name}.bin"
         moved = s["view"] != [tuple(k) for k in b["view"]] or s["ease"] != b["ease"]
+        blob = None
         if moved:
             blob, offs["objs"] = reaim(b, s)
-            out = gen / "opening" / f"{name}.bin"
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_bytes(blob)
-            path = out.resolve().relative_to(ROOT).as_posix() if out.resolve().is_relative_to(ROOT) else str(out)
         skip = s["first"] - b["frames"][0]
         n = s["last"] - s["first"] + 1
         offs["frames"] += FRAME.size * skip
         first = b["eos_first"] + skip
         tick = b["tick"] if b["tick"] < 0 or skip == 0 else song_tick(doc, first)
+        if s["lead_in"]:
+            if blob is None:
+                blob = (SCENE_DIR / f"{name}.bin").read_bytes()
+            blob, offs["frames"] = lead_in(blob, offs["frames"], n, s)
+            n += s["lead_in"]
+            first -= s["lead_in"]
+            tick = song_tick(doc, first)    # the song's time it now starts at
+        if blob is not None:
+            out = gen / "opening" / f"{name}.bin"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_bytes(blob)
+            path = out.resolve().relative_to(ROOT).as_posix() if out.resolve().is_relative_to(ROOT) else str(out)
         L.append(f'static const u32 sOpBlob_{name}[] = INCBIN_U32("{path}");')
         L.append(f"static const struct SkyOpVersion sOpVer_{name}[] = {{")
         for v in b["versions"]:

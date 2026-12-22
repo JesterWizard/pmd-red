@@ -1995,6 +1995,11 @@ static const struct ScriptCommand s_script_DEMO_02[] = { /* 0x81250d0 */
     SKY_CUTAWAY(SKY_CUTAWAY_BOOT_SCREENS, 0),
 #endif
     EXECUTE_SUBSTATION(226, 1, 0),
+#ifdef SKY_STORY
+    /* gs226 (Red's company logos) ends before its 2006 notice: EoS's 2009 one. */
+    SKY_CUTAWAY(SKY_CUTAWAY_COPYRIGHT, 90),
+#endif
+#line 1840
     REQUEST_GAME_END(60),
     HALT,
 };

@@ -1,5 +1,5 @@
 """EoS's opening (src/sky_opening.c): the Shaymin scene and the thirteen
-scenes after it (fourteen on the GBA), to "Pokémon Exploration Team Theme",
+scenes after it, to "Pokémon Exploration Team Theme",
 then the title.
 
 drivers.opening plays it with no input after the health warning and stores
@@ -22,7 +22,7 @@ def playing(status):
     return bool(status & PLAYING) and not status & PAUSED
 
 
-@check("opening", "Every opening scene plays in order without START: Shaymin (1), the 14 GBA scenes after it, the title")
+@check("opening", "Every opening scene plays in order without START: Shaymin (1), the 13 GBA scenes after it, the title")
 def opening_scenes_in_order(t):
     yield from t.wait_event("title")
     expect("no_title" not in t.events, "the title never came (frame 9500)")
@@ -153,7 +153,7 @@ def opening_skip_window_frames(t):
     return (yield from _window_frames_check(t, "skip_menu"))
 
 
-SCENE_LOGO_FIELD = 6    # the field part of EoS's logo scene (GBA_SCENES "logo_field")
+SCENE_LOGO_FIELD = 5    # the field part of EoS's logo scene (GBA_SCENES "logo_field")
 
 
 @check("opening", "The logo scene's field: the Pokémon Mystery Dungeon logo over the field, EXPLORERS OF SKY right under it")
@@ -230,7 +230,7 @@ def opening_white_before_title(t):
 
 # (scene, what): EoS whites these out completely too, and holds the white
 # until the next scene, which fades in from it
-WHITE_OUTS = ((4, "the Time Gear"), (10, "the floating island"), (13, "the forest's light"))
+WHITE_OUTS = ((4, "the Time Gear"), (9, "the floating island"), (12, "the forest's light"))
 
 
 @check("opening", "The other white-outs (Time Gear, island, forest) are complete: all white until the next scene starts")

@@ -623,6 +623,23 @@ static void ShowBootScreens(void)
     }
 }
 
+/* EoS's copyright notice, after the companies' logos (A skips). */
+static void ShowCopyright(s32 frames)
+{
+    const SkyCutawayArt *art = &gSkyTitleArt[SKY_TITLE_COPYRIGHT];
+    s32 i;
+
+    LoadFullscreenArt(art->at4px);
+    Fade(art, TRUE);
+    for (i = 0; i < frames; i++) {
+        RunFullscreenArtFrame();
+        if (i >= 20 && (gRealInputs.pressed & (A_BUTTON | START_BUTTON)))
+            break;
+    }
+    Fade(art, FALSE);
+    UnloadFullscreenArt();
+}
+
 /* "Press START" is OBJ tiles 0.. with OBJ palette 0 (the title card is BG3
  * art only), so the blink leaves the picture's palette and tiles alone. */
 #define PRESS_START_TILE 0
@@ -759,10 +776,13 @@ void SkyStory_ShowCutaway_Async(s32 id, s32 frames)
 
     if (frames <= 0)
         frames = 120;
-    if (id == SKY_CUTAWAY_BOOT_SCREENS || id == SKY_CUTAWAY_TITLE_SCREEN || id == SKY_CUTAWAY_OPENING) {
+    if (id == SKY_CUTAWAY_BOOT_SCREENS || id == SKY_CUTAWAY_TITLE_SCREEN || id == SKY_CUTAWAY_OPENING
+        || id == SKY_CUTAWAY_COPYRIGHT) {
         /* Nothing to go back to: leave BG2/BG3 hidden and the screen black. */
         if (id == SKY_CUTAWAY_BOOT_SCREENS)
             ShowBootScreens();
+        else if (id == SKY_CUTAWAY_COPYRIGHT)
+            ShowCopyright(frames);
         else if (id == SKY_CUTAWAY_OPENING)
             SkyOpening_Play(); /* src/sky_opening.c */
         else

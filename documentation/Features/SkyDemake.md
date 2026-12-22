@@ -102,10 +102,12 @@ file). This saves about 3.7 MB. The vanilla build keeps everything.
 
 ## What plays
 
-Boot: EoS's Nintendo logo and ESRB notice, Red's logo screens, EoS's whole
+Boot: EoS's Nintendo logo and ESRB notice, Red's logo screens, EoS's 2009
+copyright notice, EoS's whole
 opening (Shaymin flying over the land, then thirteen more scenes to the end of
 "Pokémon Exploration Team Theme", see [The opening](#the-opening)), then the
-EoS title (EoS's English logo, blinking "Press START", fading in from white
+EoS title (the cave of EoS's bottom screen with its logo above, blinking
+"PRESS START", fading in from white
 as the song ends). The top
 menu has EoS's options and background and plays the EoS top-menu theme; the quiz uses EoS's intro wording and "Welcome to the World
 of Pokémon". The hero and partner choices are Explorers of Sky's own (overlay 13's
@@ -1568,26 +1570,25 @@ Munchlax, Riolu) has lines; the old Gen 4 → Red talk-file remapping
 writes `graphics/custom/sky_title/`:
 
 - The Nintendo logo and ESRB notice (`BACK/n_logo.bgp`, `BACK/w_esrb.bgp`).
-- The title card: EoS's English logo from ground level **S13P01B**
-  (`MAP_BG/s13p01a.bma`/`.bpc` with the `s13p01b.bpl` palette, the end of the
-  logo fade-in that opens EoS): the orange glow and the "Pokémon Mystery
-  Dungeon" logo, scaled to 7/8 to fit 240 px (the DS top screen, the one
-  with the logo). Under it goes EoS's green "EXPLORERS OF SKY" emblem, which
-  EoS draws as OBJ sprites over the demo loop on the bottom screen:
-  `graphics/custom/sky_title/emblem_src.png` is that sprite layer captured
-  from the running game (DeSmuME, main-engine OBJ layer only; pure black is
-  kept where the full frame is black too, so the outlines survive). The logo,
-  emblem get their own share of the 8bpp palette. As in EoS, the opening's
-  song ends under it and the title is then silent; after START in the
-  opening it is silent from the start. Left alone for 2000 frames (33 s,
-  EoS's wait) it fades to the top menu, where the menu's own theme starts.
-- "Press START" (`press_start.png`, EoS's banner font) is OBJ tiles with its
+- The copyright notice: EoS's 2009 one (its two screens' text, one under the
+  other), shown after the companies' logos (`SKY_CUTAWAY_COPYRIGHT` in
+  `DEMO_02`). The sky build's logo screens (`gs226`) stop before Red's 2006
+  notice.
+- The title card: the bottom screen of EoS's title, the cave of level
+  **V03P07A** with its sprites (the green emblem, "EXPLORERS OF SKY"), and the
+  "Pokémon Mystery Dungeon" logo of the top screen (level **S13P01B**) shrunk
+  to 150 px above them. The sprites sit 17 px lower than on the DS to make
+  room. As in EoS, the opening's song ends under it and the title is then
+  silent; after START in the opening it is silent from the start. Left alone
+  for 2000 frames (33 s, EoS's wait) it fades to the top menu, where the
+  menu's own theme starts.
+- "PRESS START" (`press_start.png`, the DS's own sprite) is OBJ tiles with its
   own OBJ palette over the card, and blinks by being drawn or not (32 frames
-  on, 32 off). It used to be a second full picture swapped in for the blink;
-  the two pictures were quantized separately, so the background's colours
-  shifted slightly with every blink. Now the card's tiles and palette never
-  change while it is up (checked on every frame of twelve blink toggles: no pixel
-  outside the text changes).
+  on, 32 off), so the card's tiles and palette never change.
+- What EoS only composes at run time (the two notices, the bottom screen and
+  its sprites) is captured from the running game by
+  [`tools/sky_title_capture.py`](../../tools/sky_title_capture.py)
+  (melonDS): `copyright_*.png`, `title_bottom*.png`.
 - The main-menu backgrounds: the ten CGs EoS shows on the DS top screen
   during its top menu (`BACK/s09p01a`–`s09p10a.bgp`), scaled to 240×180 and
   cropped to the middle 160 lines; one is picked at random each time
@@ -1732,7 +1733,7 @@ silence until START or the 2000 frames are up (`SKY_CUTAWAY_TITLE_SCREEN,
 2000` in `DEMO_03`; it was 3600, a minute of silence), then the top menu and
 its theme.
 
-The GBA plays all of it after the Shaymin scene, in EoS's order, with the song
+The GBA plays all of it (but scene 5's logo screen) after the Shaymin scene, in EoS's order, with the song
 unbroken: `SkyOpening_Play` no longer fades the music at the end of the
 Shaymin scene, `DEMO_03` no longer switches to the title theme, and the title
 fades in from white (`gSkyTitleFromWhite`, `TitleFadeFromWhite` in
@@ -1951,8 +1952,10 @@ Not matched:
 - The Time Gear's glow is ten states of its 80-frame growth, not every frame.
 - The DS clips sprites at the edge of their own screen; the GBA does not
   (a sprite at the bottom of the top screen can reach into the bottom one).
-- Scene 5 first shows the logo screen on its own, then the field with the
-  small logo; scenes 6–8 have no logo.
+- Of scene 5 only the field with the small logo is shown: the logo screen
+  on its own is left out (`play = no` in `opening.cfg`). The field starts
+  when that screen did, coming out of white, with 111 frames of the walk
+  added before EoS's (`lead_in`). Scenes 6–8 have no logo.
 
 ### Continue: the Adventure Record
 

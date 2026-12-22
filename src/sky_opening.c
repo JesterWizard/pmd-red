@@ -731,6 +731,7 @@ static bool8 OpPlayScenes(void)
         const u8 *blob = (const u8 *)next->blob;
 
         gSkyOpeningScene = s + 2;
+        gSkyOpeningFrame = 0;   /* not the scene before's while this one waits */
         if (next->startTick >= 0 && OpWaitTick(next->startTick)) {
             skip = TRUE;
             break;

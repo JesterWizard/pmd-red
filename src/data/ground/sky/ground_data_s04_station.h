@@ -30,9 +30,6 @@ static const struct ScriptCommand s_gs226_g1_s0_station_sref_script[] = { /* 0x8
     WAIT(20),
     ALERT_CUE(4),
     AWAIT_CUE(3),
-    WAIT(20),
-    ALERT_CUE(4),
-    AWAIT_CUE(3),
     UPDATE_VARINT(CALC_SET, EVENT_LOCAL, 1),
     WAIT(4),
     RET,
@@ -60,11 +57,6 @@ static const struct ScriptCommand s_gs226_g1_s0_eff0_script[] = { /* 0x826f348 *
     FADE_OUT(1, 0x14),
     ALERT_CUE(3),
     AWAIT_CUE(4),
-    WARP_WAYPOINT(0, 2),
-    FADE_IN(1, 0x14),
-    WAIT(60),
-    FADE_OUT(1, 0x14),
-    ALERT_CUE(3),
     HALT,
 };
 

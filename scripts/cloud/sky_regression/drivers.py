@@ -2402,10 +2402,10 @@ def cg_gallery(run):
     yield from d.idle(1)
 
 
-# gSkyOpeningScene: the Shaymin scene (1), then the 14 GBA scenes (EoS's 13,
-# the logo scene in two parts: tools/make_sky_opening.py GBA_SCENES)
-OPENING_SCENES = range(1, 16)
-SCENE_BIDOOF = 7
+# gSkyOpeningScene: the Shaymin scene (1), then the 13 GBA scenes (EoS's 13;
+# of its logo scene only the field, events/sky/opening.cfg)
+OPENING_SCENES = range(1, 15)
+SCENE_BIDOOF = 6
 SCENE_TITLE = 0xFE           # SKY_OPENING_SCENE_TITLE (include/sky_story.h)
 
 
