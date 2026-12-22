@@ -2,12 +2,12 @@
 
 import hashlib
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 
 from harness import check, expect, fail
-
-VANILLA_SHA1 = "29f2c3fec3261843f9575c98b03f6de2439552f6"
 
 
 def make(root, log, *args):
@@ -19,18 +19,60 @@ def make(root, log, *args):
         fail(f"make {' '.join(args)} failed (log {log}):\n      " + "\n      ".join(tail))
 
 
-@check("vanilla", "STORY=vanilla stays byte-identical (sha1 29f2c3fe...), then the sky build is restored",
-       stage="first")
+def git(root, *args):
+    p = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True)
+    if p.returncode:
+        fail(f"git {' '.join(args)}: {p.stderr.strip()}")
+    return p.stdout.strip()
+
+
+def rom_sha1(root):
+    with open(os.path.join(root, "pmd_red.gba"), "rb") as fh:
+        return hashlib.sha1(fh.read()).hexdigest()
+
+
+def base_vanilla_sha1(root, logs, base):
+    """sha1 of STORY=vanilla built from commit `base` with this toolchain. A
+    clean build in a temporary worktree (a few minutes), cached per commit and
+    compiler."""
+    cc = subprocess.run(["arm-none-eabi-gcc", "--version"], capture_output=True, text=True).stdout
+    key = f"{base}-{hashlib.sha1(cc.encode()).hexdigest()[:8]}"
+    cache = os.path.join(root, "build", "vanilla_base", key)
+    if os.path.exists(cache):
+        with open(cache) as fh:
+            return fh.read().strip()
+    tmp = tempfile.mkdtemp(prefix="vanilla_base_")
+    tree = os.path.join(tmp, "tree")
+    try:
+        git(root, "worktree", "add", "-q", "--detach", tree, base)
+        shutil.copy(os.path.join(root, "baserom.gba"), tree)
+        make(tree, os.path.join(logs, "make_vanilla_base.log"), "STORY=vanilla")
+        sha = rom_sha1(tree)
+    finally:
+        subprocess.run(["git", "worktree", "remove", "--force", tree], cwd=root, capture_output=True)
+        shutil.rmtree(tmp, ignore_errors=True)
+    os.makedirs(os.path.dirname(cache), exist_ok=True)
+    with open(cache, "w") as fh:
+        fh.write(sha + "\n")
+    return sha
+
+
+@check("vanilla", "STORY=vanilla builds the same ROM as on master (VANILLA_BASE to pick another commit), "
+       "then the sky build is restored", stage="first")
 def vanilla_sha1(t):
     root, logs = t.env["root"], t.env["logs"]
+    # where this branch left master: what its changes are measured against
+    base = git(root, "merge-base", "HEAD", os.environ.get("VANILLA_BASE", "origin/master"))
     for p in ("pmd_red.elf", "pmd_red.gba"):
         if os.path.exists(os.path.join(root, p)):
             os.remove(os.path.join(root, p))
     make(root, os.path.join(logs, "make_vanilla.log"), "STORY=vanilla")
-    sha = hashlib.sha1(open(os.path.join(root, "pmd_red.gba"), "rb").read()).hexdigest()
+    sha = rom_sha1(root)
     make(root, os.path.join(logs, "make_sky_restore.log"))
-    expect(sha == VANILLA_SHA1, f"STORY=vanilla sha1 {sha}, expected {VANILLA_SHA1}")
-    return f"STORY=vanilla sha1 {sha}"
+    want = base_vanilla_sha1(root, logs, base)
+    expect(sha == want, f"STORY=vanilla sha1 {sha}, but {base[:9]} builds {want}: this change alters "
+                        "Red's story build (fine only if that is meant)")
+    return f"STORY=vanilla sha1 {sha}, as {base[:9]}"
 
 
 @check("sky", "The sky ROM boots to the title menu (scripts/cloud/smoke_test.sh)")
