@@ -6,7 +6,7 @@
 
 As chapter 12's splice, for EoS's um16 sector 1 ((17, 1)) and 3 ((17, 3)):
 free_roam.py's sets ch13a / ch13b; Spinda's Café (g17: um16 sector 1) and the
-Hot Spring (g18: um16 sectors 1 / 3) as sectors of their own.
+Hot Spring (g18) and Sharpedo Bluff (g13), um16 sectors 1 / 3, as sectors of their own.
 
 Running it again does nothing.
 """
@@ -34,7 +34,8 @@ OUT = ROOT / "events/sky/scenes/sky_d02p02_scenes.scene"
 A, B = [(17, 1), (17, 2)], [(17, 3), (17, 4)]
 # (group, level, [(um file, sector, scenarios)])
 APART = [(17, "P01P04A", [("um16", 1, A + B)]),
-         (18, "P02P01A", [("um16", 1, A), ("um16", 3, B)])]
+         (18, "P02P01A", [("um16", 1, A), ("um16", 3, B)]),
+         (13, "H01P99A", [("um16", 1, A), ("um16", 3, B)])]
 
 
 def main():
