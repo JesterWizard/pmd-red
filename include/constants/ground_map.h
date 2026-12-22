@@ -430,6 +430,15 @@ enum GroundMapID
      * café under ids of their own */
     MAP_SKY_CROSSROADS_CAFE,
     MAP_SKY_SPINDA_CAFE_EV,
+    /* chapter 13's (gs195) */
+    MAP_SKY_CAPTURE_VIEW,  /* EoS V16P02A: the capture's sky (m16a0702) */
+    MAP_SKY_FUTURE_VIEW,  /* EoS V17P03A: the dark future (m16a0103) */
+    MAP_SKY_GUILD_B2F_CH13,  /* MAP_SKY_GUILD_B2F's files, on chapter 13's station (gs195) */
+    MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13,  /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH3's files, on chapter 13's station (gs195) */
+    MAP_SKY_TREASURE_TOWN_SQUARE_CH13,  /* MAP_SKY_TREASURE_TOWN_SQUARE's files, on chapter 13's station (gs195) */
+    MAP_SKY_CROSSROADS_CH13,  /* MAP_SKY_CROSSROADS's files, on chapter 13's station (gs195) */
+    MAP_SKY_CRYSTAL_CAVE_CH13,  /* MAP_SKY_CRYSTAL_CAVE's files, on chapter 13's station (gs195) */
+    MAP_SKY_GUILD_SUNFLORA_ROOM_CH13,  /* MAP_SKY_GUILD_SUNFLORA_ROOM's files, on chapter 13's station (gs195) */
 #endif
     MAP_COUNT,
 };

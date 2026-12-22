@@ -206,6 +206,9 @@ static const struct GroundLiveTypeData sSkyLivesTypeData[SKY_LIVES_KIND_COUNT] =
     [SKY_LIVES_ELECTRIKE8 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_ELECTRIKE, "", 2, 1 },
     [SKY_LIVES_MESPRIT - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_MESPRIT, "", 2, 1 },
     [SKY_LIVES_AZELF - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_AZELF, "", 2, 1 },
+    [SKY_LIVES_SABLEYE1 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_SABLEYE, "", 2, 1 },
+    [SKY_LIVES_SABLEYE2 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_SABLEYE, "", 2, 1 },
+    [SKY_LIVES_SABLEYE3 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_SABLEYE, "", 2, 1 },
     [SKY_LIVES_CHANSEY - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_CHANSEY, "", 2, 1 },
     [SKY_LIVES_XATU - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_XATU, "", 2, 1 },
     [SKY_LIVES_LUDICOLO - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_LUDICOLO, "", 2, 1 },
@@ -862,6 +865,22 @@ static s32 GroundLives_Add(s32 id_, const GroundLivesData *ptr, s32 group_, s32 
                 }
             }
         }
+
+#ifdef SKY_STORY
+        /* EoS's biggest crowds (chapter 13's town square: 22 besides the
+         * hero) also take the team's slots 2 and 1 when they're free. */
+        if (id < 0) {
+            s32 i;
+
+            for (i = 2; i >= 1; i--) {
+                if (gGroundLives->array[i].unk2 == -1) {
+                    id = i;
+                    livesPtr = &gGroundLives->array[i];
+                    break;
+                }
+            }
+        }
+#endif
 
         if (id < 0) {
             return -1;

@@ -142,6 +142,52 @@ class Module:
         return next((r for r in self.routines if r.id == str(rid)), None)
 
 
+def inline_subroutines(body: list) -> list:
+    """`call @label_N;` runs the block at @label_N up to its `return;`. The block
+    is put where each call is, and dropped from where it stood."""
+    subs, spans = {}, []
+    called = set()
+
+    def walk(stmts):
+        for s in stmts:
+            if s.kind == "gosub":
+                called.add(s.name)
+            for part in [s.body, s.orelse or []] + [b for _, b in s.cases] + [b for _, b in s.elifs]:
+                if isinstance(part, list):
+                    walk(part)
+    walk(body)
+    if not called:
+        return body
+    for i, s in enumerate(body):
+        if s.kind == "label" and s.name in called:
+            j = i + 1
+            while j < len(body) and not (body[j].kind == "ctrl" and body[j].name == "return"):
+                j += 1
+            subs[s.name] = body[i + 1:j]
+            spans.append((i, j))
+    missing = called - set(subs)
+    if missing:
+        raise ExpsError(f"call of unknown label(s) {sorted(missing)}")
+    body = [s for i, s in enumerate(body) if not any(a <= i <= b for a, b in spans)]
+
+    def expand(stmts, depth=0):
+        if depth > 8:
+            raise ExpsError("call @label recursion")
+        out = []
+        for s in stmts:
+            if s.kind == "gosub":
+                out += expand(subs[s.name], depth + 1)
+                continue
+            s.body = expand(s.body, depth)
+            if s.orelse:
+                s.orelse = expand(s.orelse, depth)
+            s.cases = [(v, expand(b, depth) if isinstance(b, list) else b) for v, b in s.cases]
+            s.elifs = [(c, expand(b, depth)) for c, b in s.elifs]
+            out.append(s)
+        return out
+    return expand(body)
+
+
 class Parser:
     def __init__(self, text: str):
         self.text = text
@@ -186,7 +232,7 @@ class Parser:
                     self.next()
                     kind = self.next().value
                     target = (kind, self.next().value)
-                body = self.block()
+                body = inline_subroutines(self.block())
                 out.append(Routine(tok.value, str(rid), target, body, tok.line))
             elif tok.value == "import":
                 while not self.at(";"):
@@ -232,6 +278,11 @@ class Parser:
             lab = self.next()
             self.expect(";")
             return Stmt("jump", line, line, name=str(lab.value).lstrip("@"), src=f"jump {lab.value};")
+        if tok.kind == "name" and v == "call" and self.peek(1).kind == "label":
+            self.next()
+            lab = self.next()
+            self.expect(";")
+            return Stmt("gosub", line, line, name=lab.value[1:], src=f"call {lab.value};")
         if tok.kind == "name" and v == "forever":
             self.next()
             body = self.block()

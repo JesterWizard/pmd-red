@@ -6,11 +6,8 @@ is in m16a0101). After Mesprit, the team learns of Crystal Lake in a vision;
 the guild splits up; the team crosses Crystal Cave, solves the riddle of its
 three crystals, crosses Crystal Crossing and reaches Crystal Lake, where
 Grovyle has beaten Azelf. Grovyle fights the team, takes the Time Gear, and
-the guild carries the team home. The demo ends at (17, 0), after m15b1201
-(EoS's chapter 13 card next): the save prompt, "The demo ends here.", the
-note "You may continue to play the game normally, but no new events will
-occur until an update is released.", then free roam at the crossroads
-(`SKY_DEMO_FLAG_ROAM`; Continue afterwards goes straight to the free roam).
+the guild carries the team home; after m15b1201 ((17, 0)) chapter 13 starts
+([SkyChapter13.md](SkyChapter13.md)).
 
 Static checklist: `python3 tools/event_editor/chapter_status.py EOS.nds
 --chapter 12` (every M15 script ported or in the free roam, 333/333 lines;
@@ -30,7 +27,7 @@ sector, which its story never reaches).
 | EVENT_M15_06 | the three crystals blue | m15a0601, m15a0602 (V15P01A), m15b0603; into Crystal Crossing |
 | EVENT_M15_07 / _08 | fainted in Crystal Crossing / the crossroads from (16, 2) | m15b0701 / m15b0801 |
 | EVENT_M15_09 | Crystal Crossing cleared | m15b0901 .. m15b0909 (Azelf, Grovyle); into Crystal Lake |
-| EVENT_M15_10_12 | Crystal Lake, won or lost | m15b1001, the world map (level 4 to 5), the save (13); m15b1101, m15b1201 ((17, 0)); the demo's end |
+| EVENT_M15_10_12 | Crystal Lake, won or lost | m15b1001, the world map (level 4 to 5), the save (13); m15b1101, m15b1201 ((17, 0)); chapter 13 |
 
 ## How it is built
 
