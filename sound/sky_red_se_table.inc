@@ -46,12 +46,12 @@ song sky_se_1309,  5,  5    @ 341: SE_NUM_MOTION_STAIRS_DOWN
 song sky_se_1307,  2,  2    @ 342: SE_NUM_MOTION_MISS_PLAYER
 song sky_se_1306,  2,  2    @ 343: SE_NUM_MOTION_MISS_ENEMY
 song sky_se_130b,  5,  5    @ 344: SE_NUM_MOTION_TAIATARI
-song seq_345,  3,  3
+song sky_se_1c0f,  5,  5    @ 345: SE_NUM_EVENT_MAIN16_HOLE_01
 song sky_se_0305,  3,  3    @ 346: SE_NUM_MOTION_DOOR_GENERAL
-song seq_347,  3,  3
+song sky_se_1c10,  5,  5    @ 347: SE_NUM_EVENT_MAIN16_HOLE_02
 song sky_se_011c,  3,  3    @ 348: SE_NUM_MOTION_SWITCH
-song empty_song,  0,  0
-song empty_song,  0,  0
+song sky_se_1c1b,  5,  5    @ 349: SE_NUM_EVENT_MAIN16_HOLE_03
+song sky_se_1f07,  5,  5    @ 350: SE_NUM_EVENT_SUB01_TAKARABAKO
 song sky_se_0104,  2,  2    @ 351: SE_NUM_MOTION_ANIM_2
 song sky_se_0112,  4,  4    @ 352: SE_NUM_MOTION_ANIM_8
 song sky_se_0113,  3,  3    @ 353: SE_NUM_MOTION_ANIM_9

@@ -117,6 +117,8 @@ const File gOrnamentFiles[ORNAMENT_FILES_COUNT] = {
     { "crystalview4p", &gAxCrystalview4, },
     { "crystalwayp", &gAxCrystalway, },
     { "crystalyellowp", &gAxCrystalyellow, },
+    { "dimensionalholec", &gDimensionalholePal, },
+    { "dimensionalholep", &gAxDimensionalhole, },
     { "dinnerc", &gDinnerPal, },
     { "dinnerp", &gAxDinner, },
     { "dojowarpc", &gDojowarpPal, },

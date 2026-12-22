@@ -69,6 +69,7 @@ const char *const gUnknown_81178F4[] = {
     "cafestairsc", /* 62: 0x13E */
     "bidoofdiaryc", /* 63: 0x13F */
     "sunfloradiaryc", /* 64: 0x140 */
+    "dimensionalholec", /* 65: 0x141 */
 #endif
     NULL
 };
@@ -267,6 +268,8 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 1, 0x13F, "bidoofdiaryp" },
     /* Sunflora's diary, in her room (EoS GROUND/g01p09a1.wan) */
     { 1, 0x140, "sunfloradiaryp" },
+    /* Treasure Town: the Dimensional Hole (m16a0701) (EoS GROUND/t01p01a5.wan) */
+    { 5, 0x141, "dimensionalholep" },
 #endif
     { -1, 0x000, NULL }
 };

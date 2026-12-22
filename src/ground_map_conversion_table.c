@@ -1698,6 +1698,15 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
+    [MAP_SKY_GUILD_SUNFLORA_ROOM_CH13] = {
+        /* MAP_SKY_GUILD_SUNFLORA_ROOM's files; a map id of its own so that SELECT_MAP
+         * selects chapter 13's station (gs195) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_SUNFLORA_ROOM,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
     [MAP_SKY_GUILD_BIDOOF_ROOM] = {
         /* unk0 1: single BG layer */
         .unk0 = 1,
@@ -2041,6 +2050,15 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Crystal Cave"),
     },
+    [MAP_SKY_CRYSTAL_CAVE_CH13] = {
+        /* MAP_SKY_CRYSTAL_CAVE's files; a map id of its own so that SELECT_MAP
+         * selects chapter 13's station (gs195) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CRYSTAL_CAVE,
+        .unk6 = -1,
+        .text = _("Crystal Cave"),
+    },
     [MAP_SKY_CRYSTAL_CAVE_DEPTHS] = {
         /* EoS D16P31A: the crystals' room (m15a0401); unk0 6: dual BG layers */
         .unk0 = 6,
@@ -2155,6 +2173,22 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Spinda's Café"),
     },
+    [MAP_SKY_CAPTURE_VIEW] = {
+        /* EoS V16P02A: the capture's sky (m16a0702); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CAPTURE_VIEW,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_FUTURE_VIEW] = {
+        /* EoS V17P03A: the dark future (m16a0103); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FUTURE_VIEW,
+        .unk6 = -1,
+        .text = _("???"),
+    },
     [MAP_SKY_WORLD_MAP] = {
         /* EoS S01P01A: the world map (Chatot's map); unk0 6: dual BG layers */
         .unk0 = 6,
@@ -2265,6 +2299,15 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
+    [MAP_SKY_GUILD_B2F_CH13] = {
+        /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
+         * selects chapter 13's station (gs195) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
     [MAP_SKY_GUILD_B2F_DOOR] = {
         /* unk0 6: dual BG layers (EoS upper layer in front of sprites) */
         .unk0 = 6,
@@ -2345,6 +2388,15 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Treasure Town"),
     },
+    [MAP_SKY_TREASURE_TOWN_SQUARE_CH13] = {
+        /* MAP_SKY_TREASURE_TOWN_SQUARE's files; a map id of its own so that SELECT_MAP
+         * selects chapter 13's station (gs195) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_SQUARE,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
     [MAP_SKY_TREASURE_TOWN_WEST] = {
         /* unk0 6: dual BG layers (EoS upper layer in front of sprites) */
         .unk0 = 6,
@@ -2355,6 +2407,15 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
     },
     [MAP_SKY_CROSSROADS] = {
         /* unk0 6: dual BG layers (EoS upper layer in front of sprites) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CROSSROADS,
+        .unk6 = -1,
+        .text = _("Crossroads"),
+    },
+    [MAP_SKY_CROSSROADS_CH13] = {
+        /* MAP_SKY_CROSSROADS's files; a map id of its own so that SELECT_MAP
+         * selects chapter 13's station (gs195) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_CROSSROADS,
@@ -2548,6 +2609,15 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         /* MAP_SKY_GUILD_CREW_ROOM_NIGHT with EoS's palette animation (the
          * lightning: SKY_BACK_EFFECT); a map id of its own so that SELECT_MAP
          * selects chapter 3's station (gs181) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_STORM,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13] = {
+        /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH3's files; a map id of its own so that SELECT_MAP
+         * selects chapter 13's station (gs195) */
         .unk0 = 1,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_STORM,

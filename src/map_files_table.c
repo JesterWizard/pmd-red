@@ -2138,5 +2138,19 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EP0103Am",
         .bpaFileNames = {"EP0103A1", NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_CAPTURE_VIEW] = {
+        /* v16p02a: the capture's sky (m16a0702) */
+        .bplFileName = "EX1602A",
+        .bpcFileName = "EX1602Ac",
+        .bmaFileName = "EX1602Am",
+        .bpaFileNames = {"EX1602A1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_FUTURE_VIEW] = {
+        /* v17p03a: the dark future (m16a0103) */
+        .bplFileName = "EX1703A",
+        .bpcFileName = "EX1703Ac",
+        .bmaFileName = "EX1703Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

@@ -88,6 +88,7 @@
 #define SKY_OBJ_ASSEMBLY_SIGN    121
 #define SKY_OBJ_BIDOOF_DIARY     122 /* EoS GROUND/g01p10a1.wan: Bidoof's diary, in his room */
 #define SKY_OBJ_SUNFLORA_DIARY   123 /* EoS GROUND/g01p09a1.wan: Sunflora's diary, in her room */
+#define SKY_OBJ_DIMENSION_HOLE   124 /* EoS GROUND/t01p01a5.wan: Treasure Town: the Dimensional Hole (m16a0701) */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -210,7 +211,11 @@
 #define SKY_LIVES_BELLOSSOM2     240
 #define SKY_LIVES_BELLOSSOM3     241
 #define SKY_LIVES_BELLOSSOM4     242
-#define SKY_LIVES_KIND_COUNT 96
+/* Chapter 13 (documentation/Features/SkyChapter13.md): Dusknoir's Sableye */
+#define SKY_LIVES_SABLEYE1        243 /* NPC_YAMIRAMI1 */
+#define SKY_LIVES_SABLEYE2        244 /* NPC_YAMIRAMI2 */
+#define SKY_LIVES_SABLEYE3        245 /* NPC_YAMIRAMI3 */
+#define SKY_LIVES_KIND_COUNT 99
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -424,6 +429,7 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_QUICKSAND_PIT               973 /* EoS BGM_QUICKSAND_PIT (chapter 11) */
 #define MUS_SKY_CRYSTAL_CAVE                974 /* EoS BGM_CRYSTAL_CAVE (chapter 12) */
 #define MUS_SKY_CRYSTAL_CROSSING            975 /* EoS BGM_CRYSTAL_CROSSING (chapter 12) */
+#define MUS_SKY_AT_THE_END_OF_THE_DAY       976 /* EoS BGM_AT_THE_END_OF_THE_DAY (chapter 13) */
 #define MUS_SKY_RAIN1                       84 /* EoS BGM_RAIN1 (bgm0106): the rain at the base camp (m10a0904) */
 #define MUS_SKY_OCEAN3                      85 /* EoS BGM_OCEAN3 (bgm0182): the sea at night (m12a0102) */
 #define MUS_SKY_STATIC_NOISE                86 /* EoS BGM_STATIC_NOISE (bgm0112): Amp Clearing's storm (m12a1001) */
@@ -556,6 +562,10 @@ extern u8 gSkyBossExp;
 #define SE_SKY_SIREN_LOOP                     326 /* SE_NUM_EVENT_MAIN15_SIREN_L (0x1C0E): loops */
 #define SE_SKY_CLUNK                          327 /* SE_NUM_EVENT_MAIN15_GAKON (0x1C1D) */
 #define SE_SKY_THUNDER_2                      328 /* SE_NUM_EVENT_MAIN25_THUNDER_01 (0x1E0A) */
+#define SE_SKY_HOLE_1                        345 /* SE_NUM_EVENT_MAIN16_HOLE_01 (0x1C0F) */
+#define SE_SKY_HOLE_2                        347 /* SE_NUM_EVENT_MAIN16_HOLE_02 (0x1C10) */
+#define SE_SKY_HOLE_3                        349 /* SE_NUM_EVENT_MAIN16_HOLE_03 (0x1C1B) */
+#define SE_SKY_TREASURE_BOX                  350 /* SE_NUM_EVENT_SUB01_TAKARABAKO (0x1F07) */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
@@ -1084,6 +1094,15 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH12_AFTER_SAVE_EVENT        EVENT_M02E02B_L001
 #define SKY_CH12_START                   EVENT_M02E02C_L001
 #define SKY_CRYSTAL_HINT_EVENT           EVENT_M02E02D_L001
+/* Chapter 13 (EoS's M16 scripts, its chapter 13, "Dusknoir's Secret":
+ * documentation/Features/SkyChapter13.md), src/data/ground/sky/sky_ch13_events.h:
+ *   SKY_CH13_START: EVENT_M16_01 after chapter 12 ((17, 1));
+ *   SKY_CH13_NIGHT_EVENT: (17, 1)'s day end (EVENT_M16_03 / _04: (17, 3));
+ *   SKY_CH13_CAPTURE_EVENT: (17, 3)'s day end (EVENT_M16_05 .. _07: (18, 0),
+ *     the demo's end). */
+#define SKY_CH13_START                   EVENT_M02E02F_L001
+#define SKY_CH13_NIGHT_EVENT             EVENT_M02E02G_L001
+#define SKY_CH13_CAPTURE_EVENT           EVENT_M02E02H_L001
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
  * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending

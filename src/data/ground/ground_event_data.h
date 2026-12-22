@@ -2085,6 +2085,7 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L002[] = { /* 0x8125270
 #include "sky/sky_ch10b_events.h"
 #include "sky/sky_ch11_events.h"
 #include "sky/sky_ch12_events.h"
+#include "sky/sky_ch13_events.h"
 #include "sky/sky_cafe_events.h"
 
 static const struct ScriptCommand s_script_EVENT_M01E01A_L003[] = {
@@ -6135,10 +6136,18 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
 #line 5538
     [EVENT_M02E02E_L001] =           { EVENT_M02E02E_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02E_L001"),           s_script_EVENT_M02E02E_L001           },
 #endif
+#ifdef SKY_STORY
+    /* Explorers of Sky chapter 13 (include/sky_story.h, src/data/ground/sky/sky_ch13_events.h) */
+    [EVENT_M02E02F_L001] =           { EVENT_M02E02F_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02F_L001"),           s_script_SKY_CH13_START               },
+    [EVENT_M02E02G_L001] =           { EVENT_M02E02G_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02G_L001"),           s_script_SKY_CH13_NIGHT               },
+    [EVENT_M02E02H_L001] =           { EVENT_M02E02H_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02H_L001"),           s_script_SKY_CH13_CAPTURE             },
+#else
 #line 5539
     [EVENT_M02E02F_L001] =           { EVENT_M02E02F_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02F_L001"),           s_script_EVENT_M02E02F_L001           },
     [EVENT_M02E02G_L001] =           { EVENT_M02E02G_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02G_L001"),           s_script_EVENT_M02E02G_L001           },
     [EVENT_M02E02H_L001] =           { EVENT_M02E02H_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02H_L001"),           s_script_EVENT_M02E02H_L001           },
+#endif
+#line 5542
     [EVENT_M02END_L001] =            { EVENT_M02END_L001,            SCRIPT_TYPE_10, _("EVENT_M02END_L001"),            s_script_EVENT_M02END_L001            },
     [EVENT_S00E01A_L001] =           { EVENT_S00E01A_L001,           SCRIPT_TYPE_10, _("EVENT_S00E01A_L001"),           s_script_EVENT_S00E01A_L001           },
     [EVENT_S00E01A_L002] =           { EVENT_S00E01A_L002,           SCRIPT_TYPE_10, _("EVENT_S00E01A_L002"),           s_script_EVENT_S00E01A_L002           },
