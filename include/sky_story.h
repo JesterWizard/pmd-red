@@ -202,7 +202,13 @@
  * Chansey Day Care in the square, Xatu Appraisal on the west side) */
 #define SKY_LIVES_CHANSEY         236 /* NPC_RAKKII */
 #define SKY_LIVES_XATU            237 /* NPC_NEITYIO */
-#define SKY_LIVES_KIND_COUNT 91
+/* The Recycle Shop's big-win dancers (a kind each: one live per kind) */
+#define SKY_LIVES_LUDICOLO       238
+#define SKY_LIVES_BELLOSSOM      239
+#define SKY_LIVES_BELLOSSOM2     240
+#define SKY_LIVES_BELLOSSOM3     241
+#define SKY_LIVES_BELLOSSOM4     242
+#define SKY_LIVES_KIND_COUNT 96
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -396,6 +402,7 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_CAVE_AND_SIDE_PATH          962 /* EoS BGM_CAVE_AND_SIDE_PATH (dungeon music 7) */
 #define MUS_SKY_MT_HORN                     963 /* EoS BGM_MT_HORN (dungeon music 8) */
 #define MUS_SKY_FOGGY_FOREST                964 /* EoS BGM_FOGGY_FOREST (dungeon music 10; the Sky Jukebox's) */
+#define MUS_SKY_LUDICOLO_DANCE              959 /* EoS BGM_LUDICOLO_DANCE */
 #define MUS_SKY_SPINDAS_CAFE                958 /* EoS BGM_SPINDAS_CAFE (the Sky Jukebox's): Spinda's Café */
 /* chapters 9-11 (SkyChapter9.md .. SkyChapter11.md): the Sky Jukebox's
  * conversions, and three ambience tracks of their own (story songs 84-86) */

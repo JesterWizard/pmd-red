@@ -9,7 +9,9 @@
 #include "data/ax/ampharos.h"
 #endif
 #ifndef SKY_DROP_ax_bellossom
+#ifndef SKY_STORY /* the sky build uses gAxBellossomsky (monster_gfx_sky.c) */
 #include "data/ax/bellossom.h"
+#endif
 #endif
 #ifndef SKY_STORY /* the sky build uses gAxMarillsky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_marill

@@ -582,6 +582,8 @@ extern const SiroArchive gAxTogepisky;
 extern const SiroArchive gAxPolitoedsky;
 extern const SiroArchive gAxPoochyenasky;
 extern const SiroArchive gAxSpindasky;
+extern const SiroArchive gAxLudicolosky;
+extern const SiroArchive gAxBellossomsky;
 extern const SiroArchive gAxArboksky;
 extern const SiroArchive gAxWynautsky;
 extern const SiroArchive gAxWobbuffetsky;

@@ -24,7 +24,9 @@
 #include "data/ax/lombre.h"
 #endif
 #ifndef SKY_DROP_ax_ludicolo
+#ifndef SKY_STORY /* the sky build uses gAxLudicolosky (monster_gfx_sky.c) */
 #include "data/ax/ludicolo.h"
+#endif
 #endif
 #ifndef SKY_STORY /* the sky build uses gAxSeedotsky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_seedot

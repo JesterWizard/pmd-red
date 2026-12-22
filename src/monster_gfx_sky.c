@@ -165,6 +165,12 @@
 #ifndef SKY_DROP_ax_poochyenasky
 #include "data/ax/poochyenasky.h"
 #endif
+#ifndef SKY_DROP_ax_bellossomsky
+#include "data/ax/bellossomsky.h"
+#endif
+#ifndef SKY_DROP_ax_ludicolosky
+#include "data/ax/ludicolosky.h"
+#endif
 #ifndef SKY_DROP_ax_spindasky
 #include "data/ax/spindasky.h"
 #endif

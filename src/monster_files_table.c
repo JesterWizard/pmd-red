@@ -316,7 +316,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_MAREEP - 1] = { "ax179", &gAxMareep,},
     [MONSTER_FLAAFFY - 1] = { "ax180", &gAxFlaaffy,},
     [MONSTER_AMPHAROS - 1] = { "ax181", &gAxAmpharos,},
+#ifdef SKY_STORY
+    [MONSTER_BELLOSSOM - 1] = { "ax182", &gAxBellossomsky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_BELLOSSOM - 1] = { "ax182", &gAxBellossom,},
+#endif
 #ifdef SKY_STORY
     [MONSTER_MARILL - 1] = { "ax183", &gAxMarillsky,}, /* EoS sprite + ground groups */
 #else
@@ -499,7 +503,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_DUSTOX - 1] = { "ax294", &gAxDustox,},
     [MONSTER_LOTAD - 1] = { "ax295", &gAxLotad,},
     [MONSTER_LOMBRE - 1] = { "ax296", &gAxLombre,},
+#ifdef SKY_STORY
+    [MONSTER_LUDICOLO - 1] = { "ax297", &gAxLudicolosky,}, /* EoS sprite + ground groups */
+#else
     [MONSTER_LUDICOLO - 1] = { "ax297", &gAxLudicolo,},
+#endif
 #ifdef SKY_STORY
     [MONSTER_SEEDOT - 1] = { "ax298", &gAxSeedotsky,}, /* EoS sprite + ground groups */
 #else

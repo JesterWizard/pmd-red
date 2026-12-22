@@ -65,6 +65,9 @@ void DestroySpindaJuiceBar(void);
 u32 SpindaJuiceBarCallback(void);
 
 bool8 CreateRecycleShop(s32 mode);
+#ifdef SKY_STORY
+bool8 ResumeRecycleShop(void); /* after the big-win dance */
+#endif
 void DestroyRecycleShop(void);
 u32 RecycleShopCallback(void);
 

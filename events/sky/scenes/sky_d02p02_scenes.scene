@@ -23696,6 +23696,29 @@ script g17_talk_enter04   # EoS P01P04A enter04 (NPC_SOONANO)
     JUMP_LABEL 3   # another scenario: the latest one's
   LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (7, 3), (7, 4), (7, 5), (7, 6), (8, 0), (8, 1), (8, 2), (8, 3), (8, 4)
     SPECIAL_TEXT SPECIAL_TEXT_RECYCLE_SHOP 0 0   # EoS's Recycle Shop (CORO_EVENT_S30_04-06, Project P): Red's
+    COND_EQUAL 0 30   # result 0: a big win (a COND must follow its SPECIAL_TEXT)
+    JUMP_SCRIPT END_TALK
+  LABEL 30   # EoS s30a0601: Ludicolo and the Bellossom
+    FADE_OUT wait=TRUE frames=15
+    SELECT_LIVES group=-1 sector=17
+    SKY_CAMERA_SET x=228 y=76
+    FADE_IN wait=TRUE frames=15
+    BGM_FADEOUT 30
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    ALERT_CUE 42
+    AWAIT_CUE 45
+    FADE_OUT wait=TRUE frames=30
+    BGM_STOP
+    CANCEL_ENTITIES -1 17
+    CAMERA_FOCUS_PLAYER
+    WAIT 30
+    FADE_IN wait=TRUE frames=60
+    SKY_CONFETTI x=420 y=150
+    SKY_CONFETTI x=452 y=160
+    WAIT 60
+    BGM_SWITCH SKY_SPINDAS_CAFE
+    SPECIAL_TEXT SPECIAL_TEXT_RECYCLE_SHOP_RESUME 0 0
+    COND_EQUAL 0 30
     JUMP_SCRIPT END_TALK
   LABEL 1   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6), (7, 0), (7, 1), (7, 2)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_WOBBUFFET   # the text names it
@@ -23716,6 +23739,29 @@ script g17_talk_enter04   # EoS P01P04A enter04 (NPC_SOONANO)
     JUMP_SCRIPT END_TALK
   LABEL 3   # scenario (8, 7), (8, 8), (8, 9), (9, 0), (9, 1), (12, 0), (12, 1), (12, 2), (12, 3), (12, 4), (12, 5), (12, 6), (12, 7), (12, 8), (12, 9), (13, 0), (13, 1), (13, 2), (13, 3), (13, 4), (13, 5), (13, 6), (13, 7), (13, 8), (13, 9), (14, 0), (14, 1), (14, 2), (14, 3), (14, 4), (14, 5), (14, 6), (14, 7), (14, 8), (14, 9), (15, 0), (15, 1), (15, 2), (15, 3), (15, 4), (15, 5), (15, 6), (15, 7), (15, 8), (15, 9), (16, 0), (16, 1), (16, 2), (16, 3), (16, 4), (16, 5), (16, 6), (16, 7), (16, 8), (16, 9)
     SPECIAL_TEXT SPECIAL_TEXT_RECYCLE_SHOP 0 0   # EoS's Recycle Shop (CORO_EVENT_S30_04-06, Project P): Red's
+    COND_EQUAL 0 30   # result 0: a big win (a COND must follow its SPECIAL_TEXT)
+    JUMP_SCRIPT END_TALK
+  LABEL 30   # EoS s30a0601: Ludicolo and the Bellossom
+    FADE_OUT wait=TRUE frames=15
+    SELECT_LIVES group=-1 sector=17
+    SKY_CAMERA_SET x=228 y=76
+    FADE_IN wait=TRUE frames=15
+    BGM_FADEOUT 30
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    ALERT_CUE 42
+    AWAIT_CUE 45
+    FADE_OUT wait=TRUE frames=30
+    BGM_STOP
+    CANCEL_ENTITIES -1 17
+    CAMERA_FOCUS_PLAYER
+    WAIT 30
+    FADE_IN wait=TRUE frames=60
+    SKY_CONFETTI x=420 y=150
+    SKY_CONFETTI x=452 y=160
+    WAIT 60
+    BGM_SWITCH SKY_SPINDAS_CAFE
+    SPECIAL_TEXT SPECIAL_TEXT_RECYCLE_SHOP_RESUME 0 0
+    COND_EQUAL 0 30
     JUMP_SCRIPT END_TALK
 end
 
@@ -27711,6 +27757,29 @@ script g17_talk_um0725   # EoS P01P04A um0725 (NPC_SOONANO)
     JUMP_LABEL 3   # another scenario: the latest one's
   LABEL 0   # scenario (4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (4, 7), (5, 0), (7, 3), (7, 4), (7, 5), (7, 6), (8, 0), (8, 1), (8, 2), (8, 3), (8, 4)
     SPECIAL_TEXT SPECIAL_TEXT_RECYCLE_SHOP 0 0   # EoS's Recycle Shop (CORO_EVENT_S30_04-06, Project P): Red's
+    COND_EQUAL 0 30   # result 0: a big win (a COND must follow its SPECIAL_TEXT)
+    JUMP_SCRIPT END_TALK
+  LABEL 30   # EoS s30a0601: Ludicolo and the Bellossom
+    FADE_OUT wait=TRUE frames=15
+    SELECT_LIVES group=-1 sector=17
+    SKY_CAMERA_SET x=228 y=76
+    FADE_IN wait=TRUE frames=15
+    BGM_FADEOUT 30
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    ALERT_CUE 42
+    AWAIT_CUE 45
+    FADE_OUT wait=TRUE frames=30
+    BGM_STOP
+    CANCEL_ENTITIES -1 17
+    CAMERA_FOCUS_PLAYER
+    WAIT 30
+    FADE_IN wait=TRUE frames=60
+    SKY_CONFETTI x=420 y=150
+    SKY_CONFETTI x=452 y=160
+    WAIT 60
+    BGM_SWITCH SKY_SPINDAS_CAFE
+    SPECIAL_TEXT SPECIAL_TEXT_RECYCLE_SHOP_RESUME 0 0
+    COND_EQUAL 0 30
     JUMP_SCRIPT END_TALK
   LABEL 1   # scenario (5, 5), (5, 6), (5, 7), (5, 8), (6, 0), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6), (7, 0), (7, 1), (7, 2)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_WOBBUFFET   # the text names it
@@ -27731,6 +27800,29 @@ script g17_talk_um0725   # EoS P01P04A um0725 (NPC_SOONANO)
     JUMP_SCRIPT END_TALK
   LABEL 3   # scenario (8, 7), (8, 8), (8, 9), (9, 0), (9, 1), (12, 0), (12, 1), (12, 2), (12, 3), (12, 4), (12, 5), (12, 6), (12, 7), (12, 8), (12, 9), (13, 0), (13, 1), (13, 2), (13, 3), (13, 4), (13, 5), (13, 6), (13, 7), (13, 8), (13, 9), (14, 0), (14, 1), (14, 2), (14, 3), (14, 4), (14, 5), (14, 6), (14, 7), (14, 8), (14, 9), (15, 0), (15, 1), (15, 2), (15, 3), (15, 4), (15, 5), (15, 6), (15, 7), (15, 8), (15, 9), (16, 0), (16, 1), (16, 2), (16, 3), (16, 4), (16, 5), (16, 6), (16, 7), (16, 8), (16, 9)
     SPECIAL_TEXT SPECIAL_TEXT_RECYCLE_SHOP 0 0   # EoS's Recycle Shop (CORO_EVENT_S30_04-06, Project P): Red's
+    COND_EQUAL 0 30   # result 0: a big win (a COND must follow its SPECIAL_TEXT)
+    JUMP_SCRIPT END_TALK
+  LABEL 30   # EoS s30a0601: Ludicolo and the Bellossom
+    FADE_OUT wait=TRUE frames=15
+    SELECT_LIVES group=-1 sector=17
+    SKY_CAMERA_SET x=228 y=76
+    FADE_IN wait=TRUE frames=15
+    BGM_FADEOUT 30
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    ALERT_CUE 42
+    AWAIT_CUE 45
+    FADE_OUT wait=TRUE frames=30
+    BGM_STOP
+    CANCEL_ENTITIES -1 17
+    CAMERA_FOCUS_PLAYER
+    WAIT 30
+    FADE_IN wait=TRUE frames=60
+    SKY_CONFETTI x=420 y=150
+    SKY_CONFETTI x=452 y=160
+    WAIT 60
+    BGM_SWITCH SKY_SPINDAS_CAFE
+    SPECIAL_TEXT SPECIAL_TEXT_RECYCLE_SHOP_RESUME 0 0
+    COND_EQUAL 0 30
     JUMP_SCRIPT END_TALK
 end
 
@@ -29533,6 +29625,293 @@ end
 actors g17_s10_lives
     actor kind=0 facing=NORTH x=43 y=38 script=ch3_hero   # entry 1
     actor kind=4 facing=NORTH x=43 y=40 script=ch3_partner
+end
+
+script g17_dance_ludicolo   # EoS s30a0601 (NPC_RUNPAPPA): the big win
+    DEBUGINFO
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision (they walk through the counters)
+    AWAIT_CUE 42
+    WALK_RELATIVE speed=307 dx=-4 dy=64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    WAIT 30
+    ROTATE_RELATIVE 2 2 DIR_TRANS_SPINRIGHT2
+    SELECT_ANIMATION 22
+    WAIT 30
+    UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_LUDICOLO
+    PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
+    MSG_NPC who=TALK_A text=" Oh, yeaaaaah!"
+    TEXTBOX_CLEAR
+    ALERT_CUE 43
+    WAIT 60
+    BGM_SWITCH SKY_LUDICOLO_DANCE
+    SELECT_ANIMATION 5
+    WAIT 75
+    SELECT_ANIMATION 17
+    WAIT 30
+    SELECT_ANIMATION 20
+    WAIT 75
+    SELECT_ANIMATION 18
+    WAIT 28
+    SELECT_ANIMATION 17
+    WAIT 58
+    SELECT_ANIMATION 32
+    WAIT 144
+    SELECT_ANIMATION 24
+    WAIT 82
+    SELECT_ANIMATION 18
+    WAIT 28
+    SELECT_ANIMATION 5
+    WAIT 10
+    SELECT_ANIMATION 31
+    WAIT 70
+    SELECT_ANIMATION 23
+    WAIT 26
+    SELECT_ANIMATION 32
+    WAIT 74
+    SELECT_ANIMATION 24
+    WAIT 82
+    SELECT_ANIMATION 2
+    WAIT 58
+    SELECT_ANIMATION 22
+    WAIT 80
+    ALERT_CUE 45
+    HALT
+end
+
+script g17_dance_bellossom   # EoS s30a0601 (NPC_KIREIHANA)
+    DEBUGINFO
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision (they walk through the counters)
+    AWAIT_CUE 42
+    WAIT 27
+    WALK_RELATIVE speed=307 dx=-4 dy=44
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    SELECT_ANIMATION 2
+    AWAIT_CUE 43
+    SELECT_ANIMATION 5
+    WALK_RELATIVE speed=307 dx=-16 dy=16
+    WALK_RELATIVE speed=307 dx=0 dy=28
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    WAIT 24
+    SELECT_ANIMATION 19
+    WAIT 30
+    SELECT_ANIMATION 5
+    WAIT 75
+    SELECT_ANIMATION 30
+    WAIT 5
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    WAIT 4
+    MOVE_RELATIVE speed=256 dx=0 dy=8
+    WAIT 10
+    SELECT_ANIMATION 19
+    WAIT 30
+    SELECT_ANIMATION 5
+    WAIT 96
+    SELECT_ANIMATION 30
+    WAIT 6
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    WAIT 4
+    MOVE_RELATIVE speed=256 dx=0 dy=8
+    WAIT 4
+    MOVE_RELATIVE speed=256 dx=22 dy=0
+    WAIT 2
+    MOVE_RELATIVE speed=256 dx=-22 dy=0
+    WAIT 2
+    MOVE_RELATIVE speed=256 dx=22 dy=0
+    WAIT 164
+    SELECT_ANIMATION 31
+    WAIT 6
+    MOVE_RELATIVE speed=256 dx=-22 dy=0
+    WAIT 2
+    MOVE_RELATIVE speed=256 dx=22 dy=0
+    WAIT 2
+    MOVE_RELATIVE speed=256 dx=-22 dy=0
+    WAIT 34
+    SELECT_ANIMATION 23
+    WAIT 60
+    SELECT_ANIMATION 2
+    WAIT 82
+    SELECT_ANIMATION 24
+    WAIT 138
+    HALT
+end
+
+script g17_dance_bellossom2   # EoS s30a0601 (NPC_KIREIHANA)
+    DEBUGINFO
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision (they walk through the counters)
+    AWAIT_CUE 42
+    WAIT 27
+    WALK_RELATIVE speed=307 dx=-4 dy=44
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    SELECT_ANIMATION 2
+    AWAIT_CUE 43
+    SELECT_ANIMATION 5
+    WALK_RELATIVE speed=307 dx=16 dy=16
+    WALK_RELATIVE speed=307 dx=0 dy=28
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    WAIT 24
+    SELECT_ANIMATION 19
+    WAIT 30
+    SELECT_ANIMATION 5
+    WAIT 75
+    SELECT_ANIMATION 30
+    WAIT 5
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    WAIT 4
+    MOVE_RELATIVE speed=256 dx=0 dy=8
+    WAIT 10
+    SELECT_ANIMATION 19
+    WAIT 30
+    SELECT_ANIMATION 5
+    WAIT 96
+    SELECT_ANIMATION 30
+    WAIT 6
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    WAIT 4
+    MOVE_RELATIVE speed=256 dx=0 dy=8
+    WAIT 4
+    MOVE_RELATIVE speed=256 dx=-22 dy=0
+    WAIT 2
+    MOVE_RELATIVE speed=256 dx=22 dy=0
+    WAIT 2
+    MOVE_RELATIVE speed=256 dx=-22 dy=0
+    WAIT 164
+    SELECT_ANIMATION 31
+    WAIT 6
+    MOVE_RELATIVE speed=256 dx=22 dy=0
+    WAIT 2
+    MOVE_RELATIVE speed=256 dx=-22 dy=0
+    WAIT 2
+    MOVE_RELATIVE speed=256 dx=22 dy=0
+    WAIT 34
+    SELECT_ANIMATION 23
+    WAIT 60
+    SELECT_ANIMATION 2
+    WAIT 82
+    SELECT_ANIMATION 24
+    WAIT 138
+    HALT
+end
+
+script g17_dance_bellossom3   # EoS s30a0601 (NPC_KIREIHANA)
+    DEBUGINFO
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision (they walk through the counters)
+    AWAIT_CUE 42
+    WAIT 42
+    WALK_RELATIVE speed=307 dx=-4 dy=20
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    SELECT_ANIMATION 2
+    AWAIT_CUE 43
+    SELECT_ANIMATION 5
+    WALK_RELATIVE speed=307 dx=0 dy=16
+    WALK_RELATIVE speed=307 dx=-16 dy=20
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    WAIT 61
+    SELECT_ANIMATION 19
+    WAIT 30
+    SELECT_ANIMATION 5
+    WAIT 45
+    SELECT_ANIMATION 30
+    WAIT 5
+    MOVE_RELATIVE speed=256 dx=0 dy=8
+    WAIT 4
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    WAIT 40
+    SELECT_ANIMATION 19
+    WAIT 30
+    SELECT_ANIMATION 5
+    WAIT 66
+    SELECT_ANIMATION 30
+    WAIT 6
+    MOVE_RELATIVE speed=256 dx=0 dy=8
+    WAIT 4
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    WAIT 4
+    MOVE_RELATIVE speed=256 dx=22 dy=0
+    WAIT 2
+    MOVE_RELATIVE speed=256 dx=-22 dy=0
+    WAIT 2
+    MOVE_RELATIVE speed=256 dx=22 dy=0
+    WAIT 164
+    SELECT_ANIMATION 31
+    WAIT 6
+    MOVE_RELATIVE speed=256 dx=-22 dy=0
+    WAIT 2
+    MOVE_RELATIVE speed=256 dx=22 dy=0
+    WAIT 2
+    MOVE_RELATIVE speed=256 dx=-22 dy=0
+    WAIT 34
+    SELECT_ANIMATION 23
+    WAIT 60
+    SELECT_ANIMATION 2
+    WAIT 82
+    SELECT_ANIMATION 24
+    WAIT 138
+    HALT
+end
+
+script g17_dance_bellossom4   # EoS s30a0601 (NPC_KIREIHANA)
+    DEBUGINFO
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision (they walk through the counters)
+    AWAIT_CUE 42
+    WAIT 42
+    WALK_RELATIVE speed=307 dx=-4 dy=20
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    SELECT_ANIMATION 2
+    AWAIT_CUE 43
+    SELECT_ANIMATION 5
+    WALK_RELATIVE speed=307 dx=0 dy=16
+    WALK_RELATIVE speed=307 dx=16 dy=20
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    WAIT 61
+    SELECT_ANIMATION 19
+    WAIT 30
+    SELECT_ANIMATION 5
+    WAIT 45
+    SELECT_ANIMATION 30
+    WAIT 5
+    MOVE_RELATIVE speed=256 dx=0 dy=8
+    WAIT 4
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    WAIT 40
+    SELECT_ANIMATION 19
+    WAIT 30
+    SELECT_ANIMATION 5
+    WAIT 66
+    SELECT_ANIMATION 30
+    WAIT 6
+    MOVE_RELATIVE speed=256 dx=0 dy=8
+    WAIT 4
+    MOVE_RELATIVE speed=256 dx=0 dy=-8
+    WAIT 4
+    MOVE_RELATIVE speed=256 dx=-22 dy=0
+    WAIT 2
+    MOVE_RELATIVE speed=256 dx=22 dy=0
+    WAIT 2
+    MOVE_RELATIVE speed=256 dx=-22 dy=0
+    WAIT 164
+    SELECT_ANIMATION 31
+    WAIT 6
+    MOVE_RELATIVE speed=256 dx=22 dy=0
+    WAIT 2
+    MOVE_RELATIVE speed=256 dx=-22 dy=0
+    WAIT 2
+    MOVE_RELATIVE speed=256 dx=22 dy=0
+    WAIT 34
+    SELECT_ANIMATION 23
+    WAIT 60
+    SELECT_ANIMATION 2
+    WAIT 82
+    SELECT_ANIMATION 24
+    WAIT 138
+    HALT
+end
+
+actors g17_s17_lives   # EoS s30a0601: the big-win dancers
+    actor kind=SKY_LIVES_LUDICOLO facing=SOUTH x=44 y=16.5 script=g17_dance_ludicolo
+    actor kind=SKY_LIVES_BELLOSSOM facing=SOUTH x=42 y=15.5 script=g17_dance_bellossom
+    actor kind=SKY_LIVES_BELLOSSOM2 facing=SOUTH x=46 y=15.5 script=g17_dance_bellossom2
+    actor kind=SKY_LIVES_BELLOSSOM3 facing=SOUTH x=42 y=15.5 script=g17_dance_bellossom3
+    actor kind=SKY_LIVES_BELLOSSOM4 facing=SOUTH x=46 y=15.5 script=g17_dance_bellossom4
 end
 
 script g17_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Spinda's Café (EoS P01P04A)
@@ -65303,6 +65682,7 @@ sectors g17
     sector actors=g17_s14_lives
     sector actors=g17_s15_lives
     sector actors=g17_s16_lives
+    sector actors=g17_s17_lives
 end
 
 sectors g18

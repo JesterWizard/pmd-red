@@ -85,8 +85,10 @@ Differences from the DS:
 
 - Prizes Red doesn't have are left out of the tables (the Gen 4 TMs, Nectar, IQ Booster, Miracle Chest, Vile and Vanish Seed, Foe-Hold Orb); the rest keep their weights.
 - Prism Tickets need Diamond Rank (EoS: Hyper, a rank Red doesn't have).
-- The Ludicolo and Bellossom big-win dance and the onlookers of the fake big win aren't staged; their lines and jingle are.
+- The onlookers of the fake big win aren't staged (its lines are), and Wynaut, Wobbuffet and Spinda don't join in the big-win dance.
 - The requirement list shares the one screen with the item list.
+
+**Big-win dance.** On EoS's café map a big win stages s30a0601's dance: Ludicolo and four Bellossom come out from behind the counters to EoS's "Ludicolo Dance", with their EoS sprites and every ground group (`ludicolosky`, `bellossomsky`). The shop returns result 0, the keepers' talk script spawns sector 17 of gs181 and cues the dancers (cues 42 / 43 / 45), and `SPECIAL_TEXT_RECYCLE_SHOP_RESUME` gives the prize. The dancers' scripts (`g17_dance_*` in `events/sky/scenes/sky_d02p02_scenes.scene`) are written by hand: `tools/event_editor/ch6b/cafe_spring.py` doesn't generate them. EoS's animation ids 42 / 43 / 44 are 30 / 31 / 32 in Red's table.
 
 Saved: the trade count (`itemsRecycled`), the Offer and its day. Saves from before this hold no Offer. The check is `recycle_shop` (`sky_regression.sh --rom recycle`).
 

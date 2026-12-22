@@ -2145,6 +2145,14 @@ static bool8 sub_809B648(void)
             return 0;
         }
 #ifdef SKY_STORY
+        case SPECIAL_TEXT_RECYCLE_SHOP_RESUME:
+            ResetTextbox();
+            if (ResumeRecycleShop()) {
+                sTextbox->unk418 = &gRecycleShopHandlers;
+                return 1;
+            }
+            sTextbox->unk430 = -1;
+            return 0;
         case SPECIAL_TEXT_TEAM_ASSEMBLY:
             ResetTextbox();
             if (CreateSkyAssembly()) {

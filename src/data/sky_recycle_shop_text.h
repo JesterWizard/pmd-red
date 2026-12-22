@@ -147,7 +147,6 @@ ALIGNED(4) static const u8 sSorryHopes[] = _(
     "hopes up.{EXTRA_MSG}"
     " Why not take this\n"
     "consolation prize?");
-ALIGNED(4) static const u8 sOhYeah[] = _(" Oh, yeaaaaah!");
 ALIGNED(4) static const u8 sBigPrize[] = _(
     " I must congratulate you.{EXTRA_MSG}"
     " Why not? Here is your\n"

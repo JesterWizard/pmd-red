@@ -310,6 +310,7 @@ enum SpecialTextKind
     SPECIAL_TEXT_TEAM_ASSEMBLY, // EoS's Chimecho Assembly (sky build: src/sky_assembly.c)
     SPECIAL_TEXT_SKY_APPRAISAL, // EoS's Xatu Appraisal (sky build: src/sky_appraisal.c)
     SPECIAL_TEXT_SKY_DAY_CARE, // EoS's Chansey Day Care (sky build: src/sky_day_care.c)
+    SPECIAL_TEXT_RECYCLE_SHOP_RESUME, // after the big-win dance (sky build café)
 };
 
 #endif // GUARD_CONSTANTS_SCRIPT_CMD_H

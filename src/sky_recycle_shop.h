@@ -8,6 +8,8 @@
 #include "constants/monster.h"
 #include "structs/menu.h"
 #include "achievements.h"
+#include "constants/ground_map.h"
+#include "event_flag.h"
 #include "adventure_info.h"
 #include "bg_control.h"
 #include "code_800D090.h"
@@ -147,6 +149,7 @@ enum RecycleStates
     ST_RESULT,
     ST_PRIZE,
     ST_AFTER_PRIZE,
+    ST_DANCE,        /* hand back to the café script for the big-win dance */
     ST_EXIT,
 };
 
@@ -168,6 +171,7 @@ typedef struct SkyRecycleWork
     bool8 welcomed;
     bool8 traded;     /* since the main menu */
     bool8 fromMain;
+    bool8 dancePending;
     /* trade */
     u8 kind;          /* TRADE_ITEM (items and tickets) or TRADE_OFFER */
     u8 trades[24];
@@ -1062,13 +1066,21 @@ static void RunStep(void)
                     break;
                 default:
                     ADD(WOBBUFFET, sThatsRight);
-                    ADD(WYNAUT, sOhYeah);
-                    ADD(WYNAUT, sBigPrize);
                     break;
             }
 #undef ADD
             if (sWork->outcome == DRAW_WIN || sWork->outcome == DRAW_BIG)
                 PlayFanfareSE(SE_RECEIVED, 0x100);
+            /* EoS: Ludicolo and the Bellossom dance before the big prize. The
+             * dancers are on EoS's café map only. */
+            if (sWork->outcome == DRAW_BIG) {
+                if (GetScriptVarValue(NULL, GROUND_MAP) == MAP_SKY_SPINDA_CAFE) {
+                    SayLines(line, n, ST_DANCE);
+                    break;
+                }
+                line[n].speaker = WYNAUT;
+                line[n++].text = sBigPrize;
+            }
             SayLines(line, n, ST_PRIZE);
             break;
         }
@@ -1094,20 +1106,13 @@ static void Goto(s32 state)
 
 /* ----------------------------------------------------------- entry points */
 
-bool8 CreateRecycleShop(s32 mode)
+static void OpenShopScreen(void)
 {
     static const u16 sSpecies[2] = { MONSTER_WYNAUT, MONSTER_WOBBUFFET };
     s32 i;
 
-    (void)mode;
-    if (!gRuntimeConfig.spinda_cafe)
-        return FALSE;
-
     ResetUnusedInputStruct();
     ShowWindows(NULL, TRUE, TRUE);
-    sWork = MemoryAlloc(sizeof(SkyRecycleWork), MEMALLOC_GROUP_8);
-    MemoryFill8(sWork, 0, sizeof(SkyRecycleWork));
-
     for (i = 0; i < 2; i++) {
         MonPortraitMsg *portrait = &sWork->portraits[i];
 
@@ -1116,6 +1121,19 @@ bool8 CreateRecycleShop(s32 mode)
         portrait->pos.x = 2;
         portrait->pos.y = 8;
     }
+}
+
+bool8 CreateRecycleShop(s32 mode)
+{
+    (void)mode;
+    if (!gRuntimeConfig.spinda_cafe)
+        return FALSE;
+
+    if (sWork != NULL)
+        FREE_AND_SET_NULL(sWork); /* stale (a script that never came back from the dance) */
+    sWork = MemoryAlloc(sizeof(SkyRecycleWork), MEMALLOC_GROUP_8);
+    MemoryFill8(sWork, 0, sizeof(SkyRecycleWork));
+    OpenShopScreen();
 
     /* Saves from before tickets were items held one abstract ticket. */
     if (gSpindaCafeData.ticketType != CAFE_TICKET_NONE && gSpindaCafeData.ticketType <= CAFE_TICKET_PRISM) {
@@ -1128,6 +1146,18 @@ bool8 CreateRecycleShop(s32 mode)
     }
     RefreshOffer();
     Goto(ST_MAIN);
+    return TRUE;
+}
+
+/* SPECIAL_TEXT_RECYCLE_SHOP_RESUME: after the dance, the big prize. */
+bool8 ResumeRecycleShop(void)
+{
+    if (sWork == NULL || !sWork->dancePending)
+        return FALSE;
+
+    sWork->dancePending = FALSE;
+    OpenShopScreen();
+    SayAs(WYNAUT, sBigPrize, ST_PRIZE);
     return TRUE;
 }
 
@@ -1154,8 +1184,11 @@ u32 RecycleShopCallback(void)
         case ST_PICK_LIST:
             UpdatePickList();
             break;
+        case ST_DANCE:
+            sWork->dancePending = TRUE;
+            return 3; /* script result 0 */
         case ST_EXIT:
-            return 3;
+            return 2; /* script result -1 */
     }
     return 0;
 }
@@ -1165,6 +1198,7 @@ void DestroyRecycleShop(void)
     if (sWork != NULL) {
         CloseFile(sWork->portraits[0].faceFile);
         CloseFile(sWork->portraits[1].faceFile);
-        FREE_AND_SET_NULL(sWork);
+        if (!sWork->dancePending)
+            FREE_AND_SET_NULL(sWork);
     }
 }
