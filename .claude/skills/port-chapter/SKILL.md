@@ -6,8 +6,14 @@ description: Use when porting (or checking) an Explorers of Sky chapter or scene
 # Port an EoS chapter: compare DS and GBA cheaply
 
 Reference: `documentation/cloud_sessions.md` ("Comparing with Explorers of
-Sky"). Pipeline background: `documentation/Features/SkyChapter4.md` (the
-latest chapter done the same way) and `documentation/EventEditor.md`.
+Sky"). Pipeline background: `documentation/Features/SkyChapter13.md` (the
+latest completed chapter done the same way), `documentation/Features/SkyChapter14.md`
+(the in-progress plan for the next chapter) and `documentation/EventEditor.md`.
+
+The EoS ROM used for comparison is the user's own dump. It is never
+committed, and any locally adjusted copy made for reference captures stays
+outside the repository and is not distributed; converting assets or scripts
+from it is a local build step for this interoperability demake.
 
 The rule: **text before pictures, files before context.** Each image costs
 about as much as a page of text; a decompiled script read into the
@@ -53,9 +59,9 @@ rather than diffing drafts by eye. `scenes.py check` before building.
 ## 3. Get both games to the scene once, then reuse savestates
 
 - EoS: `python3 -I scripts/cloud/melonds/eos_boot_patch.py baserom.nds
-  $SCRATCH/eos_chN.nds --chapter N` (New Game starts at the chapter's card;
-  `--scenario M S --event EVENT_X` for another point; keep the copy out of
-  the repo).
+  $SCRATCH/eos_chN.nds --chapter N` (a local reference copy whose New Game
+  starts at the chapter's card; `--scenario M S --event EVENT_X` for another
+  point; keep the copy out of the repo and do not distribute it).
 - GBA: `make DEBUG_BOOT_EVENT=...` (debug boots listed in each chapter doc).
 - Then one pre-roll, saved:
 
@@ -69,9 +75,10 @@ Later runs start from `--eos-state` / `--gba-state` in a second or two.
 
 The personality quiz: `--eos-tap 128,80` without `--eos-jit` gets past the
 bow; the nickname needs START, A, UP, A. Save a state right after the quiz
-and reuse it for every boot point with
+and reuse it for every start point with
 `scripts/cloud/melonds/eos_state_repatch.py OLD.nds NEW.nds STATE OUT`
-instead of replaying the quiz.
+(which transfers that saved emulator state to the other local reference
+copy) instead of replaying the quiz.
 
 ## 4. Compare a scene: read report.txt, look at few sheets
 

@@ -1,9 +1,10 @@
 # melonds_shot
 
-A headless melonDS driver for the Explorers of Sky reference captures. It
-runs a script of commands with no window or audio, using FreeBIOS, generated
-firmware, direct boot, the software renderer and the JIT. It runs at about
-400 to 15000 fps.
+A headless melonDS driver for the Explorers of Sky reference captures, run
+locally against the user's own EoS dump (never committed or distributed). It
+runs a script of commands with no window or audio, using melonDS's built-in
+open-source BIOS replacement and generated firmware, direct boot, the
+software renderer and the JIT. It runs at about 400 to 15000 fps.
 
 ## Build
 
@@ -55,7 +56,7 @@ Write one command per line. `#` starts a comment. Numbers can be decimal or `0x`
 | `savestate F` / `loadstate F` | melonDS savestate, plus a 16-byte trailer with the driver's frame counter, which loadstate restores. |
 | `peek ADDR LEN` | Hex dump of ARM9 bus reads. |
 | `peekstr ADDR LEN` | Print the bytes as a string. |
-| `poke8/poke16/poke32 ADDR VAL` | ARM9 bus write, for main RAM at 0x02000000. |
+| `poke8/poke16/poke32 ADDR VAL` | Emulator debug write to emulated ARM9 RAM (main RAM at 0x02000000), for reaching a state without replaying it. |
 | `dump ADDR LEN FILE` | Raw bytes from the ARM9 bus. |
 | `dumpvram FILE` | Raw VRAM; layout below. |
 | `until ADDR STR MAX [KEYS]` | Run (mashing KEYS like `mash`) until the bytes at ADDR equal STR, or until MAX frames. `untilnot` waits for them to differ. Prints the frame, or TIMEOUT. |
@@ -92,13 +93,15 @@ The total size is 0xA50F0 bytes.
 
 - `eos_boot_patch.py IN.nds OUT.nds --chapter N` (or `--scenario MAIN SUB
   --event EVENT_X [--ground LEVEL]`; `--list EVENT_M05` lists coroutines):
-  the general form of `eos_ch4_patch.py` below, so New Game starts at any
-  chapter or event. Keep the output outside the repo.
+  the general form of `eos_ch4_patch.py` below, so a local reference copy's
+  New Game starts at any chapter or event. Keep the output outside the repo
+  and do not distribute it.
 
-- `eos_ch4_patch.py IN.nds OUT.nds` patches four u16 parameters in
-  `SCRIPT/COMMON/unionall.ssb` (EVENT_DIVIDE_FIRST, case [2,0]). After the patch,
-  New Game sets $SCENARIO_MAIN=[5,0], calls DIVIDE_INIT_FUNC and jumps to
-  EVENT_HA_KI. That plays the chapter 4 card "The Gatekeepers", then the
-  morning in the crew room. Keep the output outside the repo.
+- `eos_ch4_patch.py IN.nds OUT.nds` adjusts four u16 parameters in
+  `SCRIPT/COMMON/unionall.ssb` (EVENT_DIVIDE_FIRST, case [2,0]). In the
+  resulting local copy, New Game sets $SCENARIO_MAIN=[5,0], calls
+  DIVIDE_INIT_FUNC and jumps to EVENT_HA_KI. That plays the chapter 4 card
+  "The Gatekeepers", then the morning in the crew room. Keep the output
+  outside the repo and do not distribute it.
 - The name of the current ground scene is at `0x02115938` (8 ASCII bytes,
   for example `M04A0101`, `QUIZ01`). Example: `until 0x02115938 QUIZ01 8000 A`.
