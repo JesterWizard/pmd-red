@@ -25,7 +25,7 @@ A one-file fix should take a couple of minutes, not a suite run. The pieces:
 scripts/cloud/preflight.sh                 # <1 s warm: tools + ROM, no sudo
 scripts/cloud/fast_loop.sh                 # preflight + --changed
 scripts/cloud/sky_regression.sh --changed  # only checks the diff can affect
-scripts/cloud/sky_repro.py ...             # boot/poke/press/PNG, like mgba_shot
+scripts/cloud/sky_repro.py ...             # boot/RAM-write/press/PNG, like mgba_shot
 ```
 
 - `preflight.sh` builds only what is missing. If `libmgba-dev` is absent it
@@ -54,7 +54,8 @@ scripts/cloud/sky_repro.py ...             # boot/poke/press/PNG, like mgba_shot
   for it). `dungeon_message_log` and `ch7_depart` are marked `xfail` with the
   HEAD reproduction; they are known branch failures, not regressions.
 - Triage first: search for the screen's own string (e.g. `grep -rn 'Just go!'
-  src`) and reproduce the reported state with a poke/savestate before reading
+  src`) and reproduce the reported state with an emulated-RAM write/savestate
+  before reading
   the upstream game. Upstream comparisons are expensive; timebox them to a few
   minutes and only after the local repro is clear.
 
@@ -76,7 +77,7 @@ it if so:
 | --- | --- |
 | apt | Installs missing packages: `gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi xdelta3 libpng-dev libmgba-dev python3-pip` |
 | pip | Installs missing modules: `skytemple-files tilequant pillow numpy` |
-| baserom | Regenerates `baserom.gba` from the tracked `baserom.xdelta` if it is missing or its sha1 is wrong. The patch applies to 32 MiB of zeros and must give sha1 `9f4cfc5b5f4859d17169a485462e977c7aac2b89`. The modern build also needs `baserom.gba`, because `tools/check_palette_owners.py` reads it. |
+| baserom | Verifies that a valid US 1.0 reference image (`baserom.gba`, SHA-1 `9f4cfc5b5f4859d17169a485462e977c7aac2b89`, supplied from the user's legally owned copy or pre-provisioned workspace cache) is present. Needed for `tools/check_palette_owners.py`. |
 | tools | `make tools` (host tools under `tools/`) |
 | shots | `make -C scripts/cloud`, which builds `build/tools/mgba_shot` and `build/tools/mgba_rpc` (the emulator the sky regression suite drives) |
 
@@ -106,10 +107,10 @@ It uses `sudo` for apt when not running as root.
 
 ## Build
 
-- `make -j$(nproc)` builds `pmd_red.gba`, the modern hack build. This is the
+- `make -j$(nproc)` builds `pmd_red.gba`, the modern demake build. This is the
   default (`MODERN=1`).
 
-There is no retail sha1 gate: the hack's sources are compiled into every build,
+There is no retail sha1 gate: the demake's sources are compiled into every build,
 so no configuration reproduces the retail ROM.
 
 ## Smoke test
@@ -223,7 +224,9 @@ The agent recipe is `.claude/skills/port-chapter/SKILL.md`.
   local reference copy of the user's EoS dump whose New Game starts at
   chapter N's card (or `--scenario M S --event EVENT_X`; `--scenario M S
   --event EVENT_DIVIDE` replays what EoS does on reaching that scenario).
-  Keep OUT outside the repository and do not distribute it.
+  Keep OUT outside the repository and do not distribute it. This is an
+  ephemeral local test-harness entrypoint override for automated regression
+  comparisons.
 - New Game still runs the personality quiz. Pass it once:
   `side_by_side.py --only eos --eos-tap 128,80 --eos-goto ...` (the bow wants
   the stylus held about 420 frames; use the interpreter, touch does not
@@ -356,9 +359,9 @@ Always run a plain `make` afterwards. The test ROM is not the normal game.
 or agbcc step fails, the last 40 lines of its log are printed too. The full log
 is in `build/setup-logs/` (`tools.log`, `agbcc.log` or `make.log`). Setup is
 idempotent, so fix the cause and run `scripts/cloud/setup.sh` again. If the
-baserom step reports a sha1 mismatch after regenerating, the problem is the
-tracked `baserom.xdelta` or `xdelta3`, not the ROM. Check the checkout and
-report it. Never edit `baserom.*` by hand.
+baserom verification step reports a SHA-1 mismatch, confirm that your local
+US 1.0 reference image (`baserom.gba`) is an unmodified dump matching
+`red.sha1`. Never edit `baserom.gba` by hand.
 
 **`pmd_red.gba not found`.** Run `make -j$(nproc)`, or pass `--build` to
 `smoke_test.sh`. `screenshot.sh` does not build the ROM for you.

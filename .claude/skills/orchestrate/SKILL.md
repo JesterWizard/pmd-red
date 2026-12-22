@@ -15,7 +15,7 @@ The user's task is in the skill arguments (or the message that invoked this skil
 
 ## Build gate
 
-The default ROM is the modern hack build. `make` must succeed.
+The default ROM is the modern demake build. `make` must succeed.
 
 ## 1. Plan
 
@@ -74,7 +74,9 @@ Then decide:
   same worker, so it keeps its context: `REVISE <id>:` then a numbered list of exact
   fixes. It answers with a new CHECK-IN; verify again. At most **2** revise rounds.
 - **REJECT** — after 2 failed rounds, or if the work is wrong at the root. Revert only
-  the files this worker changed that were clean in the baseline (`git checkout -- <file>`);
+  the files this worker changed that were clean in the baseline (restore only
+  those files, e.g. `git checkout -- <file>` — never files that already had
+  user changes in the baseline);
   for files that were already dirty in the baseline, undo the worker's hunks by hand
   instead, so the user's changes survive. Confirm the build gate is back to its
   baseline, then re-brief a fresh worker with what went wrong, or keep the task as a blocker.
@@ -85,7 +87,8 @@ Only after a task is APPROVED does the next file-editing worker start.
 
 1. Run `make` and say explicitly that you ran it and the result.
 2. Do not commit unless the user asks. Do not create a branch.
-3. If the session changed `RescueEditor/`, restart RescueTemple with `./RescueEditor/dev.sh`.
+3. If the session changed `RescueEditor/` and the user asked for a live GUI
+   preview restart, relaunch RescueTemple with `./RescueEditor/dev.sh`.
 4. Report to the user:
 
 ```

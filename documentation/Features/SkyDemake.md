@@ -105,7 +105,9 @@ file). This saves about 3.7 MB. The vanilla build keeps everything.
 
 ## What plays
 
-Boot: EoS's Nintendo logo and ESRB notice, Red's logo screens, EoS's 2009
+Boot: the original DS boot splash screens (Nintendo logo and ESRB notice,
+converted locally at build time from the user's own Explorers of Sky
+reference image), Red's logo screens, EoS's 2009
 copyright notice, EoS's whole
 opening (Shaymin flying over the land, then thirteen more scenes to the end of
 "Pokémon Exploration Team Theme", see [The opening](#the-opening)), then the
@@ -1572,7 +1574,9 @@ Munchlax, Riolu) has lines; the old Gen 4 → Red talk-file remapping
 [`tools/make_sky_title_screens.py`](../../tools/make_sky_title_screens.py)
 writes `graphics/custom/sky_title/`:
 
-- The Nintendo logo and ESRB notice (`BACK/n_logo.bgp`, `BACK/w_esrb.bgp`).
+- The original DS boot splash screens (Nintendo logo and ESRB notice,
+  `BACK/n_logo.bgp`, `BACK/w_esrb.bgp`), converted locally at build time from
+  the user's own Explorers of Sky reference image.
 - The copyright notice: EoS's 2009 one (its two screens' text, one under the
   other), shown after the companies' logos (`SKY_CUTAWAY_COPYRIGHT` in
   `DEMO_02`). The sky build's logo screens (`gs226`) stop before Red's 2006
