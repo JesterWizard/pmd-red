@@ -27,11 +27,16 @@ bool8 sub_8097504(s16 mazeIndex)
     s32 questID;
     s32 mazeIndex_ = Self_s16(mazeIndex); // Needed to match
 
-    /* All type mazes + postgame team courses (incl. Team ACT); skip unused maze 22. */
+    /* All type mazes + postgame team courses (incl. Team ACT); skip unused maze 22.
+     * The sky build lists EoS's ten type mazes only; Explorer/Final are appended. */
     if (gRuntimeConfig.all_makuhita_dojo) {
+#ifdef SKY_STORY
+        return mazeIndex_ < 10;
+#else
         if (mazeIndex_ > 21)
             return FALSE;
         return TRUE;
+#endif
     }
 
     if (mazeIndex < 17) {
@@ -108,7 +113,12 @@ const u8 *sub_80975DC(s16 r0)
 bool8 HasCompletedAllMazes(void)
 {
     s32 index;
-    for (index = 0; index < NUM_BASIC_DUNGEON_MAZE; index++) {
+#ifdef SKY_STORY
+    s32 count = 10;   /* EoS's ten Marowak Dojo type mazes (Red has 17) */
+#else
+    s32 count = NUM_BASIC_DUNGEON_MAZE;
+#endif
+    for (index = 0; index < count; index++) {
         if(!IsMazeCompleted(index))
             return FALSE;
     }

@@ -6,6 +6,8 @@ sky build's dungeon overrides (src/sky_story.c).
     tools/make_sky_dungeon_floors.py EOS.nds 4 sMtBristle > src/data/sky_mt_bristle_floors.h
     tools/make_sky_dungeon_floors.py EOS.nds 5 sMtBristlePeak --boss-codes 16 > src/data/sky_mt_bristle_peak_floors.h
     tools/make_sky_dungeon_floors.py EOS.nds 180 sNormalFlyMaze --floors 0x35:0:5 >> src/data/sky_dojo_maze_floors.h
+    tools/make_sky_dungeon_floors.py EOS.nds 190 sExplorerMaze --floors 0x35:50:1 --boss-codes 22,23,24,25 > src/data/sky_dojo_extra_floors.h
+    tools/make_sky_dungeon_floors.py EOS.nds 191 sFinalMaze --floors 0x35:51:48 >> src/data/sky_dojo_extra_floors.h
 
 For each floor of EoS dungeon N (the dungeon list in arm9 gives its floors in
 mappa_s.bin) it writes:
@@ -76,7 +78,7 @@ EOS_TILE_TO_RED = {0x00: RED_FLOOR, 0x02: RED_WALL, 0x04: RED_TEAM[0], 0x60: RED
                    0x63: RED_FLOOR,
                    # Quicksand Pit's depths (fixed floor 5): the quicksand around Mesprit's
                    # arena ("Chasm, Hallway; Impassable"); the background draws it
-                   0x0A: RED_WALL}
+                   0x0A: RED_WALL, 0x0B: RED_FLOOR}
 
 
 def constants(path, prefix):
@@ -266,7 +268,7 @@ def main() -> int:
         c = const_name(n, "ITEM_")
         if c not in items and "ITEM_TM_" + c[len("ITEM_"):] in items:
             c = "ITEM_TM_" + c[len("ITEM_"):]   # EoS's TMs are named for their move; Red's ITEM_TM_<move>
-        if c not in items and 188 <= eos_id <= 279:
+        if c not in items and 188 <= eos_id <= 292:
             note(f"left out: TM {n} (EoS item {eos_id}, Red has none)")   # EoS's TMs: Gen 4 moves Red has no TM of
             return None, n
         if c not in items:

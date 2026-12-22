@@ -56,6 +56,18 @@
 #include "data/sky_crystal_cave_deep_tileset.h"
 #include "data/sky_crystal_crossing_tileset.h"
 #include "data/sky_crystal_lake_tileset.h"
+#include "data/sky_dojo_normal_fly_tileset.h"
+#include "data/sky_dojo_dark_fire_tileset.h"
+#include "data/sky_dojo_rock_water_tileset.h"
+#include "data/sky_dojo_grass_tileset.h"
+#include "data/sky_dojo_elec_steel_tileset.h"
+#include "data/sky_dojo_ice_ground_tileset.h"
+#include "data/sky_dojo_fight_psych_tileset.h"
+#include "data/sky_dojo_poison_bug_tileset.h"
+#include "data/sky_dojo_dragon_tileset.h"
+#include "data/sky_dojo_ghost_tileset.h"
+#include "data/sky_dojo_explorer_tileset.h"
+#include "data/sky_dojo_final_tileset.h"
 
 static const OpenedFile sPaletteFile = { NULL, sBeachCavePalette };
 static const OpenedFile sAnimFile = { NULL, sBeachCaveAnim };
@@ -112,6 +124,32 @@ static const OpenedFile sCrystalCrossingAnimFile = { NULL, sCrystalCrossingAnim 
 static const OpenedFile sCrystalLakePaletteFile = { NULL, sCrystalLakePalette };
 static const OpenedFile sCrystalLakeAnimFile = { NULL, sCrystalLakeAnim };
 
+#define DOJO_FILES(prefix) \
+    static const OpenedFile prefix##PaletteFile = { NULL, prefix##Palette }; \
+    static const OpenedFile prefix##AnimFile = { NULL, prefix##Anim }
+DOJO_FILES(sDojoNormalFly);
+DOJO_FILES(sDojoDarkFire);
+DOJO_FILES(sDojoRockWater);
+DOJO_FILES(sDojoGrass);
+DOJO_FILES(sDojoElecSteel);
+DOJO_FILES(sDojoIceGround);
+DOJO_FILES(sDojoFightPsych);
+DOJO_FILES(sDojoPoisonBug);
+DOJO_FILES(sDojoDragon);
+DOJO_FILES(sDojoGhost);
+DOJO_FILES(sDojoExplorer);
+DOJO_FILES(sDojoFinal);
+#undef DOJO_FILES
+
+#define LOAD_DOJO(prefix) do { \
+    CpuCopy((void *)0x06008000, prefix##Tiles, sizeof(prefix##Tiles)); \
+    CpuCopy(cel, prefix##Chunks, sizeof(prefix##Chunks)); \
+    CpuCopy(cex, prefix##Cex, sizeof(prefix##Cex)); \
+    *paletteFile = (OpenedFile *)&prefix##PaletteFile; \
+    *animFile = (OpenedFile *)&prefix##AnimFile; \
+    return; \
+} while (0)
+
 bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
 {
     return file == &sPaletteFile || file == &sAnimFile
@@ -140,7 +178,19 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sCrystalCavePaletteFile || file == &sCrystalCaveAnimFile
         || file == &sCrystalCaveDeepPaletteFile || file == &sCrystalCaveDeepAnimFile
         || file == &sCrystalCrossingPaletteFile || file == &sCrystalCrossingAnimFile
-        || file == &sCrystalLakePaletteFile || file == &sCrystalLakeAnimFile;
+        || file == &sCrystalLakePaletteFile || file == &sCrystalLakeAnimFile
+        || file == &sDojoNormalFlyPaletteFile || file == &sDojoNormalFlyAnimFile
+        || file == &sDojoDarkFirePaletteFile || file == &sDojoDarkFireAnimFile
+        || file == &sDojoRockWaterPaletteFile || file == &sDojoRockWaterAnimFile
+        || file == &sDojoGrassPaletteFile || file == &sDojoGrassAnimFile
+        || file == &sDojoElecSteelPaletteFile || file == &sDojoElecSteelAnimFile
+        || file == &sDojoIceGroundPaletteFile || file == &sDojoIceGroundAnimFile
+        || file == &sDojoFightPsychPaletteFile || file == &sDojoFightPsychAnimFile
+        || file == &sDojoPoisonBugPaletteFile || file == &sDojoPoisonBugAnimFile
+        || file == &sDojoDragonPaletteFile || file == &sDojoDragonAnimFile
+        || file == &sDojoGhostPaletteFile || file == &sDojoGhostAnimFile
+        || file == &sDojoExplorerPaletteFile || file == &sDojoExplorerAnimFile
+        || file == &sDojoFinalPaletteFile || file == &sDojoFinalAnimFile;
 }
 
 static void LoadBeachCaveFloorTiles(void *tiles, void *cel, u8 *cex, OpenedFile **paletteFile, OpenedFile **animFile)
@@ -155,6 +205,21 @@ static void LoadBeachCaveFloorTiles(void *tiles, void *cel, u8 *cex, OpenedFile 
 /* Fills the same destinations LoadDungeonTilesetAssets does. */
 void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile, u16 (*cel)[9], u8 *cex)
 {
+    switch (SkyStory_GetDungeonEosTileset(gDungeon->unk644.dungeonLocation.id)) {
+        case SKY_EOS_DOJO_NORMAL_FLY_TILESET: LOAD_DOJO(sDojoNormalFly); break;
+        case SKY_EOS_DOJO_DARK_FIRE_TILESET: LOAD_DOJO(sDojoDarkFire); break;
+        case SKY_EOS_DOJO_ROCK_WATER_TILESET: LOAD_DOJO(sDojoRockWater); break;
+        case SKY_EOS_DOJO_GRASS_TILESET: LOAD_DOJO(sDojoGrass); break;
+        case SKY_EOS_DOJO_ELEC_STEEL_TILESET: LOAD_DOJO(sDojoElecSteel); break;
+        case SKY_EOS_DOJO_ICE_GROUND_TILESET: LOAD_DOJO(sDojoIceGround); break;
+        case SKY_EOS_DOJO_FIGHT_PSYCH_TILESET: LOAD_DOJO(sDojoFightPsych); break;
+        case SKY_EOS_DOJO_POISON_BUG_TILESET: LOAD_DOJO(sDojoPoisonBug); break;
+        case SKY_EOS_DOJO_DRAGON_TILESET: LOAD_DOJO(sDojoDragon); break;
+        case SKY_EOS_DOJO_GHOST_TILESET: LOAD_DOJO(sDojoGhost); break;
+        case SKY_EOS_DOJO_EXPLORER_TILESET: LOAD_DOJO(sDojoExplorer); break;
+        case SKY_EOS_DOJO_FINAL_TILESET: LOAD_DOJO(sDojoFinal); break;
+        default: break;
+    }
     if (gDungeon->tileset == SKY_MT_BRISTLE_PEAK_TILESET) {
         /* Mt. Bristle Peak: EoS fixed-floor background dungeon_bg1 (533
          * tiles: the grid tiles move after them, as for the Pit). */

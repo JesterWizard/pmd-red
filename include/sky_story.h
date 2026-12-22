@@ -349,6 +349,23 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 #define SKY_CRYSTAL_CAVE_DEEP_TILESET 0x32
 #define SKY_CRYSTAL_CROSSING_TILESET 0x31
 #define SKY_CRYSTAL_LAKE_TILESET 0x47
+/* Marowak Dojo: EoS's own dungeon.bin tilesets (the type mazes, Explorer and
+ * Final Maze; src/sky_dungeon_tileset.c draws them, the Red id only keeps the
+ * terrain/camouflage logic). */
+#define SKY_EOS_DOJO_NORMAL_FLY_TILESET 69
+#define SKY_EOS_DOJO_DARK_FIRE_TILESET 123
+#define SKY_EOS_DOJO_ROCK_WATER_TILESET 109
+#define SKY_EOS_DOJO_GRASS_TILESET 74
+#define SKY_EOS_DOJO_ELEC_STEEL_TILESET 101
+#define SKY_EOS_DOJO_ICE_GROUND_TILESET 88
+#define SKY_EOS_DOJO_FIGHT_PSYCH_TILESET 81
+#define SKY_EOS_DOJO_POISON_BUG_TILESET 85
+#define SKY_EOS_DOJO_DRAGON_TILESET 104
+#define SKY_EOS_DOJO_GHOST_TILESET 68
+#define SKY_EOS_DOJO_EXPLORER_TILESET 87
+#define SKY_EOS_DOJO_FINAL_TILESET 79
+/* The EoS dojo tileset drawn for a dungeon, or 0 (non-dojo). */
+u8 SkyStory_GetDungeonEosTileset(u8 dungeonId);
 void SkyStory_LoadDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, u16 (*cel)[9], u8 *cex);
 void SkyStory_LoadGroundDungeonTileset(struct OpenedFile **paletteFile, struct OpenedFile **animFile, void *tiles, void *cel, u8 *cex);
 bool8 SkyStory_IsSkyTilesetFile(const struct OpenedFile *file);
