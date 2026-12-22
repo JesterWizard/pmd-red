@@ -727,6 +727,10 @@
 
 #define JUMPIF_SCENE_EQ(v,a,b,l)        { CMD_BYTE_B9, l, v, a, b, NULL }
 
+// Many JUMPIF_SCENE_EQ on one variable in a single command: `t` is an array of
+// struct SceneCase, tried in order. tools/event_editor/scenes.py emits it.
+#define JUMPIF_SCENE_TABLE(v,t)         { CMD_BYTE_B9, 0, v, ARRAY_COUNT(t), 0, (const u8 *)(t) }
+
 #define JUMPIF_SCENE_GT(v,a,b,l)        { CMD_BYTE_BA, l, v, a, b, NULL }
 
 // Jumps to a label if `CheckQuest(i)` returns TRUE.

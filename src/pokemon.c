@@ -1198,25 +1198,31 @@ void GetLvlUpEntry(LevelData* a1, s32 _id, s32 level)
   s32 id = SpeciesId(_id);
 
 #ifdef SKY_STORY
-  /* Gen 4 species (and EoS Munchlax) use EoS's level-up tables. */
-  if (id >= SKY_FIRST_GEN4_MONSTER || id == MONSTER_MUNCHLAX) {
-    level -= 1;
-    if (level < 0)
-      level = 0;
-    if (level > 99)
-      level = 99;
-    *a1 = gSkyGen4LevelData[id == MONSTER_MUNCHLAX ? SKY_GEN4_MONSTER_COUNT : id - SKY_FIRST_GEN4_MONSTER][level];
-    return;
-  }
-  /* Red species EoS also has: EoS's growth, as their EoS base stats. */
-  if (id > 0 && id < SKY_FIRST_GEN4_MONSTER && gSkyRedLevelIndex[id] >= 0) {
-    level -= 1;
-    if (level < 0)
-      level = 0;
-    if (level > 99)
-      level = 99;
-    *a1 = gSkyRedLevelData[gSkyRedLevelIndex[id]][level];
-    return;
+  /* Gen 4 species (and EoS Munchlax) use EoS's level-up tables; Red species
+   * EoS also has use EoS's growth, as their EoS base stats. */
+  {
+    s32 table = -1;
+
+    if (id >= SKY_FIRST_GEN4_MONSTER || id == MONSTER_MUNCHLAX)
+      table = SKY_RED_LEVEL_TABLES
+            + (id == MONSTER_MUNCHLAX ? SKY_GEN4_MONSTER_COUNT : id - SKY_FIRST_GEN4_MONSTER);
+    else if (id > 0 && gSkyRedLevelIndex[id] >= 0)
+      table = gSkyRedLevelIndex[id];
+
+    if (table >= 0) {
+      if (sLevelCurrentPokeId != id) {
+        sLevelCurrentPokeId = id;
+        /* gSkyLevelDataLz: u32 count, u32 byte offset[count], LZ77 blobs */
+        LZ77UnCompWram((const u8 *)gSkyLevelDataLz + gSkyLevelDataLz[1 + table], sLevelCurrentData);
+      }
+      level -= 1;
+      if (level < 0)
+        level = 0;
+      if (level > 99)
+        level = 99;
+      *a1 = sLevelCurrentData[level];
+      return;
+    }
   }
 #endif
   if (sLevelCurrentPokeId != id)

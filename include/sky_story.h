@@ -640,10 +640,13 @@ extern const SkyCutawayArt gSkyCutaways[];
 extern const MonsterDataEntry gSkyMonsterData[];
 extern const MoveDataEntry gSkyMoveData[];
 extern const MoveLearnset gSkyMoveLearnsets[];
-extern const LevelData gSkyGen4LevelData[][100];
 /* Red species EoS also has: index into gSkyRedLevelData, or -1 (Red's own). */
 extern const s16 gSkyRedLevelIndex[];
-extern const LevelData gSkyRedLevelData[][100];
+/* EoS level-up tables, one LZ77 blob a species (tools/lz_chunks.py, from
+ * data/sky/level_data.bin): SKY_RED_LEVEL_TABLES for Red species, then one a
+ * Gen 4 species, then Munchlax. */
+extern const u32 gSkyLevelDataLz[];
+
 /* Gen 4 moves borrow Red effect handlers / animations (src/sky_gen4_moves.c). */
 u16 SkyStory_MoveEffectId(u16 moveId);
 u16 SkyStory_MoveAnimId(u16 moveId);

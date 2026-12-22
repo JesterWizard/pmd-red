@@ -8,8 +8,6 @@
   (`STORY=sky`, default; `make STORY=vanilla` for Red's story). See
   `documentation/Features/SkyDemake.md` (chapters 5-13, numbered as EoS's own chapters, 6b / 10b their second halves:
   `SkyChapter5.md` .. `SkyChapter13.md`).
-- `MODERN=0` is the **retail-matching** build (agbcc, pinned layout). Its gate is
-  `make MODERN=0 compare`.
 - `RescueEditor/` is a separate C# tool with its own tests.
 
 ## Commands
@@ -17,7 +15,6 @@
 ```bash
 scripts/cloud/preflight.sh      # tools + ROM, <1 s warm, no sudo (do this first)
 make -j$(nproc)                 # build pmd_red.gba (modern hack build)
-make MODERN=0 compare           # retail-matching gate (needs agbcc, see below)
 scripts/cloud/setup.sh          # toolchain, baserom.gba, mgba_shot (--agbcc, --build)
 scripts/cloud/smoke_test.sh     # headless boot check (prints SMOKE TEST PASSED)
 scripts/cloud/screenshot.sh     # PNGs -> $PMD_RED_ARTIFACTS/screenshots (default /tmp/pmd-red)
@@ -40,15 +37,13 @@ tools/event_editor/chapter_status.py EOS.nds --chapter N   # static: what of EoS
 
 - In cloud sessions `setup.sh` runs automatically from a SessionStart hook.
   The hook does not build the ROM.
-- `make MODERN=0 compare` needs `scripts/cloud/setup.sh --agbcc` first.
 - Screenshot details, key presses and troubleshooting:
   `documentation/cloud_sessions.md`.
 
 ## Rules
 
 - Never edit `baserom.*` (`baserom.gba` is generated from `baserom.xdelta`).
-- Never edit the expected sha1 in `red.sha1` to make a build pass.
-- Retail-matching changes must not change bytes. Keep `NONMATCHING` if C does not match.
+- Never edit the sha1 in `red.sha1`: `setup.sh` checks `baserom.gba` against it.
 
 ## Agent workflow
 

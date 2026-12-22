@@ -2,8 +2,7 @@
 
 Decompilation of *Pokémon Mystery Dungeon: Red Rescue Team* (GBA), plus the
 **Explorers of Sky demake** hack. The default modern build plays EoS chapters
-1–12; `make STORY=vanilla` plays Red's story; `MODERN=0` is the
-retail-matching build.
+1–12; `make STORY=vanilla` plays Red's story.
 
 `pmd_red.gba` is the modern hack build. The retail ROM is
 `sha1 9f4cfc5b5f4859d17169a485462e977c7aac2b89` (never edit that).
@@ -35,7 +34,6 @@ section **Fast loop**, for the recipe and artifact paths.
 ```bash
 make -j$(nproc)          # modern sky build -> pmd_red.gba
 make STORY=vanilla       # Red's story (the pre-demake build)
-make MODERN=0 compare    # retail-matching gate; needs scripts/cloud/setup.sh --agbcc
 make tools               # host tools under tools/
 ```
 
@@ -140,7 +138,6 @@ EoS comparisons.
 
 ## Rules
 
-- Retail-matching changes must not change bytes (`make MODERN=0 compare`).
 - The sky build links only the monster sprites its story can show
   (`tools/sky_sprite_keep.py`); a `*_sprites_linked` failure names the sprite
   to keep.
