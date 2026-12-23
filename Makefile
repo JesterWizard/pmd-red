@@ -507,12 +507,11 @@ ifneq ($(wildcard $(EOS_ROM)),)
   CPPFLAGS += -DSKY_EOS_ASSETS=1
   SKY_EOS_ASSET_STAMP := $(BUILD_DIR)/sky_eos_assets.stamp
 $(SKY_EOS_ASSET_STAMP): $(EOS_ROM) Makefile tools/make_sky_shop_text.py tools/make_sky_gen4_portraits.py tools/convert_eos_ground_map.py \
-		tools/make_sky_eos_effects.py tools/make_sky_eos_gas.py
+		tools/make_sky_eos_effects.py
 	@mkdir -p $(dir $@)
 	python3 tools/make_sky_shop_text.py $(EOS_ROM)
 	python3 tools/make_sky_gen4_portraits.py $(EOS_ROM) --extra-only
 	python3 tools/make_sky_eos_effects.py $(EOS_ROM)   # the dinner's apple and crumbs
-	python3 tools/make_sky_eos_gas.py $(EOS_ROM)   # Skuntank's gas (effect 639)
 	@touch $@
 $(GROUND_LZ_STAMP): $(SKY_EOS_ASSET_STAMP)
 $(C_BUILDDIR)/common_strings.o: $(SKY_EOS_ASSET_STAMP)

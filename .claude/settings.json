@@ -10,22 +10,5 @@
         ]
       }
     ]
-  },
-  "permissions": {
-    "allow": [
-      "Bash(make*)",
-      "Bash(scripts/cloud/preflight.sh*)",
-      "Bash(scripts/cloud/setup.sh*)",
-      "Bash(scripts/cloud/smoke_test.sh*)",
-      "Bash(scripts/cloud/screenshot.sh*)",
-      "Bash(scripts/cloud/sky_regression.sh*)",
-      "Bash(scripts/cloud/fast_loop.sh*)",
-      "Bash(scripts/cloud/sky_repro.py*)",
-      "Bash(scripts/cloud/build_emulators.sh*)",
-      "Bash(scripts/cloud/compare/side_by_side.py*)",
-      "Bash(python3 -I scripts/cloud/melonds/*)",
-      "Bash(python3 tools/event_editor/chapter_status.py*)",
-      "Bash(python3 tools/event_editor/*)"
-    ]
   }
 }
