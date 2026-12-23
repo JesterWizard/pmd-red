@@ -472,7 +472,7 @@ MUSIC_SUBST = {}
 # Woods, Drenched Bluff Red's Thunderwave Cave (SkyChapter2.md, Drenched Bluff);
 # -1 (EoS's $DUNGEON_ENTER) is chapter 2's dungeon
 DUNGEONS = {1: "TINY_WOODS", 3: "THUNDERWAVE_CAVE", -1: "THUNDERWAVE_CAVE"}
-DUNGEON_OPEN = {3: "RESCUE_DUNGEON_THUNDERWAVE_CAVE",
+DUNGEON_OPEN = {3: "RESCUE_DUNGEON_THUNDERWAVE_CAVE", 34: "RESCUE_DUNGEON_METEOR_CAVE",
                 6: "RESCUE_DUNGEON_SINISTER_WOODS",   # chapter 5: Waterfall Cave (Red's Sinister Woods)
                 7: "RESCUE_DUNGEON_SILENT_CHASM",     # chapter 6b: Apple Woods (Red's Silent Chasm)
                 # chapter 7: Craggy Coast, Side Path, Mt. Horn, Rock Path
@@ -498,6 +498,8 @@ DUNGEON_OPEN = {3: "RESCUE_DUNGEON_THUNDERWAVE_CAVE",
 # chapter 3: the event scripts (sky_ch3_events.h) enter Mt. Bristle (Red's Mt. Steel run)
 # and its peak (SCRIPT_DUNGEON_3), SkyChapter3.md "Mt. Bristle": the scene ends there
 DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3",
+                # chapter 16: Brine Cave (Red's Meteor Cave slot), SkyChapter16.md
+                34: "METEOR_CAVE",
                 # chapter 5: Waterfall Cave (Red's Sinister Woods slot), SkyChapter5.md
                 6: "SINISTER_WOODS",
                 # chapter 6b: Apple Woods (Red's Silent Chasm slot), SkyChapter6b.md

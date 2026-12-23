@@ -1887,7 +1887,7 @@ def _ch15_dungeon(d, name):
     yield from d.idle(120)
 
 
-def _ch15_way_on(d, x, y, line):
+def _ch15_way_on(d, x, y, line):   # (chapter 16 too)
     """A way in's way on, up to (x, y)'s area: "No" (line: the answer's words) gives control
     back, then "Yes"."""
     game = d.run.game
@@ -1977,12 +1977,86 @@ def ch15deep(run):
     yield from ch3_story(d, asks("adventure has been saved"), free_frames=None, limit=60000)
     d.post("ch15_saved", (game.scenario(d.f), game.map_name(d.f)))
     yield from d.idle(120)
-    yield from d.reset_and_continue("ch15_demo_end", asks("demo ends here"))
-    yield from d.mash_until(asks("no new events"))
-    d.post("ch15_demo_note", d.f.text)
-    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
-    d.post("ch15_after_demo", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.reset_and_continue("ch15_continued", lambda f: game.map_name(f) == "MAP_SKY_BEACH_CH16")
+    d.post("ch15_chapter16", (game.scenario(d.f), game.map_name(d.f)))
     yield from d.idle(60)
+
+
+def ch16(run):
+    """Chapter 16's start (DEBUG_BOOT_EVENT=SKY_CH16_START
+    DEBUG_BOOT_SCENARIO=21,0): the card and its save (21, 1), reset and Continue;
+    the bluff to its save (m20a0207), reset and Continue; on to Brine Cave's way
+    in; a save at the Kangaskhan Rock, reset and Continue; the way on ("No", then
+    "Yes") into Brine Cave (21, 2); the debug menu's R+B clear: m20a0701 ..
+    m20a0901's save (22, 0); reset and Continue: the demo's end. Posts
+    "ch16_card_saved", "ch16_card_continued", "ch16_bluff_saved",
+    "ch16_bluff_continued", "ch16_way_in", "ch16_rock_saved",
+    "ch16_rock_continued", "ch15_no", "ch16_dungeon", "ch16_saved",
+    "ch16_demo_end", "ch16_demo_note", "ch16_after_demo"."""
+    d = D(run)
+    game = run.game
+    not_free = lambda f: not game.ground_free(f)  # noqa: E731
+    asks = lambda text: lambda f: text in (f.text or "")  # noqa: E731
+    saved = asks("adventure has been saved")
+    on = lambda name: lambda f: game.map_name(f) == name  # noqa: E731
+    way_in = lambda f: game.map_name(f) == "MAP_SKY_BRINE_CAVE_WAY_IN" and game.ground_free(f)  # noqa: E731
+    for name, after in (("card", "MAP_SKY_BLUFF_VIEW_CH16"), ("bluff", "MAP_SKY_BLUFF_INSIDE_NIGHT")):
+        # (the last save's "has been saved" is still in the text buffer: the question first)
+        yield from ch3_story(d, asks("Would you like to save"), free_frames=None, limit=60000)
+        yield from ch3_story(d, saved, free_frames=None, limit=2000)
+        d.post(f"ch16_{name}_saved", (game.scenario(d.f), game.map_name(d.f)))
+        yield from d.idle(120)
+        yield from d.reset_and_continue(f"ch16_{name}_continued", on(after))
+    yield from ch3_story(d, way_in, free_frames=None, limit=90000)
+    yield from ch3_settle(d)
+    d.post("ch16_way_in", (game.scenario(d.f), game.map_name(d.f)))
+    yield from ch3_goto(d, None, 32)
+    yield from ch3_goto(d, 44, None)
+    yield from ch3_walk(d, "UP", 60, not_free)
+    yield from d.press("A", 4, 40)
+    yield from d.press("DOWN", 4, 12)
+    yield from d.press("A", 4, 40)
+    yield from d.mash_until(lambda f: not saved(f))
+    yield from d.mash_until(saved)
+    d.post("ch16_rock_saved", game.scenario(d.f))
+    yield from d.idle(120)
+    yield from d.reset_and_continue("ch16_rock_continued", way_in)
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 31.5)   # (below the rock before the walk west)
+    yield from ch3_goto(d, 29, None)
+    yield from _ch15_way_on(d, 29, 18, "when you")
+    yield from _ch15_dungeon(d, "ch16_dungeon")
+    yield from d.press("R+B", 4, 30)
+    yield from _story_to(d, "MAP_SKY_BRINE_CAVE_DEPTHS")
+    # m20a0901's choice: "Treasure Town" asks again, so the second one, the guild
+    yield from ch3_story(d, lambda f: game.print_state(f) == 4 and "Hm? What is it" in (f.text or ""),
+                         free_frames=None, limit=90000)
+    yield from d.idle(30)
+    yield from d.press("DOWN", 4, 12)
+    yield from d.press("A", 4, 40)
+    yield from ch3_story(d, asks("Would you like to save"), free_frames=None, limit=90000)
+    yield from ch3_story(d, saved, free_frames=None, limit=2000)
+    d.post("ch16_saved", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(120)
+    yield from d.reset_and_continue("ch16_demo_end", asks("demo ends here"))
+    yield from d.mash_until(asks("no new events"))
+    d.post("ch16_demo_note", d.f.text)
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
+    d.post("ch16_after_demo", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
+def ch16faint(run):
+    """Fainted in Brine Cave (DEBUG_BOOT_EVENT=SKY_CH16_START
+    DEBUG_BOOT_SCENARIO=21,2): m20a0601 to the way in's free roam, the way on
+    straight into Brine Cave. Posts "ch16_fainted", "ch16_dungeon"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_BRINE_CAVE_WAY_IN" and game.ground_free(f))
+    yield from ch3_settle(d)
+    d.post("ch16_fainted", (game.scenario(d.f), game.map_name(d.f)))
+    yield from _ch15_way_on(d, 29, 18, "when you")
+    yield from _ch15_dungeon(d, "ch16_dungeon")
 
 
 def ch13cave(run):

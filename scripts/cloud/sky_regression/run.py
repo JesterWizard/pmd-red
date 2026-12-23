@@ -266,7 +266,14 @@ ROMS = {
     "ch15deep": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH15_START", "DEBUG_BOOT_SCENARIO=20,3"],
                      driver=drivers.ch15deep, frames=120000,
                      what="fainted in Deep Dusk Forest: EVENT_M19_09 (20, 4), the way on; cleared: EVENT_M19_10 "
-                          "to its save (21, 0), Continue: the demo's end"),
+                          "to its save (21, 0), Continue: chapter 16"),
+    "ch16": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH16_START", "DEBUG_BOOT_SCENARIO=21,0"],
+                 driver=drivers.ch16, frames=260000,
+                 what="chapter 16's start: its saves on the way, Brine Cave's way in (21, 1), the rock's save, "
+                      "into Brine Cave; cleared: m20a0901's save (22, 0), Continue: the demo's end"),
+    "ch16faint": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH16_START", "DEBUG_BOOT_SCENARIO=21,2"],
+                      driver=drivers.ch16faint, frames=30000,
+                      what="fainted in Brine Cave: m20a0601 to its way in, the way on"),
     "items": dict(vars=["DEBUG_BOOT_EVENT=SKY_DRENCHED_BLUFF_DEBUG_EVENT", f"DEBUG_BOOT_SEED={BLUFF_SEED}",
                         f"DEBUG_BOOT_LEVEL={BLUFF_LEVEL}", "DEBUG_EOS_ITEMS=1"], driver=drivers.bluff, frames=9000,
                   what="Drenched Bluff B1F-B2F with the EoS items' self-test (src/sky_eos_items.c) at each "

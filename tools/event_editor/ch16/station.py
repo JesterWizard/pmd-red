@@ -53,7 +53,6 @@ NO_COUNTERPART = {
     "WaitBgm2(": "(the second BGM player: not waited for)",
     "dungeon_mode(": "(EoS's dungeon list)",
     "MovePositionMark<": "(EoS walks them out of the top of the map: group 20 fades out)",
-    "main_EnterDungeon(": "(NEXT_DUNGEON below)",
 }
 STAND = """script ch16_stand
     DEBUGINFO
@@ -125,7 +124,8 @@ def after_yes(s):
         "    SKY_TEAM_POS mode=3   # the hero and partner where they stood, the camera at the hero",
         "    FADE_IN wait=TRUE frames=0   # (the map as it was)", "    SET_PLACE_MODE 4",
         "    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL"] + tail
-    out = "\n".join(out).replace("dungeon=THUNDERWAVE_CAVE", "dungeon=METEOR_CAVE")
+    out = "\n".join(out)
+    assert "dungeon=METEOR_CAVE" in out, "no way into Brine Cave"
     s = s[:a] + out + s[b:]
     s = s.replace(f"sectors g{YES}\n    sector station={YES}\n",
                   f"sectors g{YES}\n    sector actors=g{YES}_s0_lives station={YES}\n")
@@ -144,6 +144,31 @@ def saved_flags(s):
     return s
 
 
+def one_selection(s):
+    """EoS supervision_Acting for the layer already up does nothing; SELECT_ENTITIES would
+    start its actors' scripts again (m20a0302's Grovyle would lose his cues)."""
+    out, last = [], None
+    for ln in s.split("\n"):
+        if ln.startswith("script "):
+            last = None
+        if ln.strip().startswith("SELECT_ENTITIES "):
+            sel = ln.split("#")[0].strip()
+            if sel == last:
+                out.append("    # eos: supervision_Acting (the layer already up)")
+                continue
+            last = sel
+        out.append(ln)
+    return "\n".join(out)
+
+
+def black_screens(s):
+    """A black screen (EoS S04P01A) in the middle of a scene: SKY_SHOW_MAP FALSE hides the map
+    and the actors, and SELECT_MAP there and back would delete them (m20a0207's cues)."""
+    return re.sub(r"(    SELECT_MAP (\w+)\n(?:(?!\nend\n).)*?)    SELECT_MAP \w+   # EoS LEVEL_S04P01A: a black screen\n"
+                  r"(    SKY_SHOW_MAP FALSE\n(?:(?!\nend\n).)*?    SKY_SHOW_MAP TRUE\n)    SELECT_MAP \2\n",
+                  r"\1\3", s, flags=re.S)
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -158,6 +183,8 @@ def main():
     body, rows = free_roam(talk, s)
     s = after_yes(s)
     s = saved_flags(s)
+    s = one_selection(s)
+    s = black_screens(s)
     a = s.index("script g0_s0_station ")
     s = s[:a] + C14.TEAM.replace("ch14_", "ch16_") + "\n" + STAND + "\n" + HUB + s[s.index("\nend\n", a) + len("\nend"):]
     a = s.index("\nstations\n")
