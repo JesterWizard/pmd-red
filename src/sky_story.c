@@ -361,7 +361,7 @@ static const struct SkyDungeon sDeepDuskForest = {
  * Meteor Cave, both 20 floors (EoS tileset 37 on B1F-B8F, 38 from B9F). */
 static const struct SkyDungeon sBrineCave = {
     sBrineCaveFloors, sBrineCaveFloorCount, SKY_BRINE_CAVE_TILESET, FIXED_ROOM_NONE, 0,
-    MUS_SKY_BRINE_CAVE, /* EoS mappa music 25 on every floor */
+    MUS_SKY_TREESHROUD_FOREST, /* EoS mappa music 25 on every floor */
     SKY_BRINE_CAVE_DEEP_TILESET, 9,
 };
 

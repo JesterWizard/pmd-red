@@ -2187,7 +2187,7 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_BRINE_CAVE_WAY_IN,
         .unk6 = -1,
-        .text = _("Brine Cave"),
+        .text = _("Treeshroud Forest"),
     },
     [MAP_SKY_BRINE_CAVE_DEPTHS] = {
         /* EoS D24P31B: chapter 16's D24P31B; unk0 6: dual BG layers */
@@ -2195,7 +2195,7 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_BRINE_CAVE_DEPTHS,
         .unk6 = -1,
-        .text = _("Brine Cave Pit"),
+        .text = _("Treeshroud Forest"),
     },
     [MAP_SKY_SHARPEDO_BLUFF_DUSK] = {
         /* EoS H01P99D: chapter 16's H01P99D; unk0 6: dual BG layers */

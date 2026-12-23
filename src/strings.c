@@ -869,7 +869,7 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_SILVER_TRENCH] = { _("Silver Trench"), _("Silver Trench")},
 #endif
 #ifdef SKY_STORY
-    [DUNGEON_METEOR_CAVE] = { _("Brine Cave"), _("Brine Cave")},   /* chapter 16 */
+    [DUNGEON_METEOR_CAVE] = { _("Treeshroud Forest"), _("Treeshroud Forest")},   /* chapter 16 */
 #else
     [DUNGEON_METEOR_CAVE] = { _("Meteor Cave"), _("Meteor Cave")},
 #endif

@@ -2,7 +2,7 @@
 
 EoS's chapter 16 is its M20 scripts. The team is back in the present with
 Grovyle, hides at Sharpedo Bluff, plans the way to the Time Gears, goes
-through Brine Cave, and resolves to go home to Wigglytuff's Guild. After
+through Treeshroud Forest, and resolves to go home to Wigglytuff's Guild. After
 m20a0901's save ((22, 0)) chapter 17 follows.
 
 ## What plays
@@ -11,10 +11,10 @@ m20a0901's save ((22, 0)) chapter 17 follows.
 |---|---|
 | after chapter 15's m19b1014 ((21, 0)) | m20a0101 (the card, (21, 1)) and its save |
 | on | m20a0201, 0202, 0203, 0205, m18d0112 (remembered), m20a0207 and its save |
-| on | m20a0301, 0302, m19d1072, m20a0305, m05d0332, m20a0307, m10d0952, m20a0309 .. 0312 (the world map), m20a0401; free roam at Brine Cave's way in |
-| the way on | m20a0501's question ((21, 2)); Brine Cave |
+| on | m20a0301, 0302, m19d1072, m20a0305, m05d0332, m20a0307, m10d0952, m20a0309 .. 0312 (the world map), m20a0401; free roam at Treeshroud Forest's way in |
+| the way on | m20a0501's question ((21, 2)); Treeshroud Forest |
 | fainting there | m20a0601, back to the way in |
-| Brine Cave cleared | m20a0701 .. 0704, m16d0712 (remembered), m20a0706, 0707, 0801, 0901 ((22, 0)) and its save; chapter 17 |
+| Treeshroud Forest cleared | m20a0701 .. 0704, m16d0712 (remembered), m20a0706, 0707, 0801, 0901 ((22, 0)) and its save; chapter 17 |
 
 The station is gs199 (Red's Frosty Forest middle), its scenes in
 `events/sky/scenes/sky_d10p02_scenes.scene`, made by
@@ -25,7 +25,7 @@ The station is gs199 (Red's Frosty Forest middle), its scenes in
 
 | EoS | Red's slot | Floors |
 |---|---|---|
-| 34 Brine Cave | Meteor Cave | 20, going down |
+| 34 Treeshroud Forest | Meteor Cave | 20, going down |
 
 Tilesets: EoS 37 on B1F-B8F, 38 from B9F (`sky_brine_cave_tileset.h`,
 `sky_brine_cave_deep_tileset.h`). Floors: `tools/make_sky_dungeon_floors.py`
@@ -44,3 +44,7 @@ There is no boss.
 ## Tests
 
 `ch16` and `ch16faint` (`scripts/cloud/sky_regression/checks/chapter16.py`).
+
+The code's identifiers for this dungeon and its maps say `BRINE_CAVE`; it is
+EoS's Treeshroud Forest (dungeon 34, level D24). Brine Cave is dungeons 35-37,
+in chapter 18.
