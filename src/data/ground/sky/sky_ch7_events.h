@@ -21,9 +21,15 @@
  * (src/code_80A26CC.c).
  */
 
-/* The camps' free roam (gs181 groups 67 and 68), from entry 1 */
-#define SKY_CH7_COAST_CAMP SKY_CH3_FREE_ROAM(MAP_SKY_CRAGGY_COAST_CH3, 1)
-#define SKY_CH7_HORN_CAMP  SKY_CH3_FREE_ROAM(MAP_SKY_MT_HORN_CH3, 1)
+/* The camps' free roam (gs181 groups 67 and 68), from entry 1. Faded out
+ * first (EoS's CORO_EVENT_END_FREE does): the camp is another map id of the
+ * same art, and its tiles would be seen loading over the scene's last view. */
+#define SKY_CH7_COAST_CAMP                                               \
+    FADE_OUT(TRUE, 15),                                                  \
+    SKY_CH3_FREE_ROAM(MAP_SKY_CRAGGY_COAST_CH3, 1)
+#define SKY_CH7_HORN_CAMP                                                \
+    FADE_OUT(TRUE, 15),                                                  \
+    SKY_CH3_FREE_ROAM(MAP_SKY_MT_HORN_CH3, 1)
 
 /* (9, 0): EoS EVENT_M08_01_02, after chapter 6b's last day: Chatot's
  * announcement at dinner (m08a0101), the crew room at night (m08a0102),
