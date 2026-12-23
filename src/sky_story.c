@@ -134,6 +134,11 @@ struct SkyFloor {
 #include "data/sky_crystal_cave_floors.h"
 #include "data/sky_crystal_crossing_floors.h"
 #include "data/sky_crystal_lake_floors.h"
+#include "data/sky_chasm_cave_floors.h"
+#include "data/sky_dark_hill_floors.h"
+#include "data/sky_sealed_ruin_floors.h"
+#include "data/sky_sealed_ruin_pit_floors.h"
+#include "data/sky_spiritomb_floors.h"
 #include "data/sky_dojo_maze_floors.h"
 #include "data/sky_dojo_extra_floors.h"
 
@@ -303,6 +308,37 @@ static const struct SkyDungeon sCrystalLake = {
     MUS_SKY_BOSS_BATTLE, /* EoS: silence, then the cutscene's Boss Battle! */
 };
 
+/* Chapter 14 (documentation/Features/SkyChapter14.md): Chasm Cave on Red's
+ * Fiery Field (tileset 26, 27 from 5F), Dark Hill on Northwind Field (28, 29
+ * from 7F), the Sealed Ruin on Solar Cave (30), its pit on Lightning Field
+ * (31), EoS's fixed floor 7 (Spiritomb) on Darknight Relic, in Red's Skarmory
+ * room. */
+static const struct SkyDungeon sChasmCave = {
+    sChasmCaveFloors, sChasmCaveFloorCount, SKY_CHASM_CAVE_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_CHASM_CAVE, SKY_CHASM_CAVE_DEEP_TILESET, 5,
+};
+
+static const struct SkyDungeon sDarkHill = {
+    sDarkHillFloors, sDarkHillFloorCount, SKY_DARK_HILL_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_DARK_HILL, SKY_DARK_HILL_DEEP_TILESET, 7,
+};
+
+static const struct SkyDungeon sSealedRuin = {
+    sSealedRuinFloors, sSealedRuinFloorCount, SKY_SEALED_RUIN_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_SEALED_RUIN,
+};
+
+static const struct SkyDungeon sSealedRuinPit = {
+    sSealedRuinPitFloors, sSealedRuinPitFloorCount, SKY_SEALED_RUIN_PIT_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_SEALED_RUIN_PIT,
+};
+
+static const struct SkyDungeon sSpiritombRoom = {
+    sSpiritombRoomFloors, sSpiritombRoomFloorCount, SKY_SEALED_RUIN_PIT_TILESET,
+    FIXED_ROOM_MT_STEEL_SKARMORY, 0,
+    MUS_SKY_BOSS_BATTLE, /* EoS: silence, then the cutscene's Boss Battle! */
+};
+
 /* Marowak Dojo's training mazes (DEC-150): EoS's ten mazes (dungeons 180-189,
  * mappa_s.bin floor list 0x35, 5 floors each: their species at levels 1, 10,
  * 20, 25 and 35, Oran Berries, Poké and Escape Orbs) under Red's 17 mazes,
@@ -436,6 +472,18 @@ bool8 SkyStory_IsChapter12Dungeon(u8 dungeonId)
         || dungeonId == DUNGEON_PITFALL_VALLEY;
 }
 
+bool8 SkyStory_IsChapter14Dungeon(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_FIERY_FIELD || dungeonId == DUNGEON_NORTHWIND_FIELD
+        || dungeonId == DUNGEON_SOLAR_CAVE || dungeonId == DUNGEON_LIGHTNING_FIELD
+        || dungeonId == DUNGEON_DARKNIGHT_RELIC;
+}
+
+bool8 SkyStory_IsSpiritombRoom(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_DARKNIGHT_RELIC;
+}
+
 bool8 SkyStory_IsCrystalLake(u8 dungeonId)
 {
     return dungeonId == DUNGEON_PITFALL_VALLEY;
@@ -450,7 +498,8 @@ bool8 SkyStory_GoesUp(u8 dungeonId)
         || dungeonId == DUNGEON_GREAT_CANYON || SkyStory_IsChapter8Dungeon(dungeonId)
         || SkyStory_IsChapter9Dungeon(dungeonId) || dungeonId == DUNGEON_MT_FREEZE
         || dungeonId == DUNGEON_MT_FREEZE_PEAK
-        || dungeonId == DUNGEON_MAGMA_CAVERN;   /* Northern Desert; the Quicksand dungeons go down */
+        || dungeonId == DUNGEON_MAGMA_CAVERN   /* Northern Desert; the Quicksand dungeons go down */
+        || dungeonId == DUNGEON_NORTHWIND_FIELD;   /* Dark Hill; chapter 14's others go down */
 }
 
 s32 SkyStory_SpriteUnits(s32 species, s32 bodySize)
@@ -519,6 +568,16 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sCrystalCrossing;
     if (dungeonId == DUNGEON_PITFALL_VALLEY)
         return &sCrystalLake;
+    if (dungeonId == DUNGEON_FIERY_FIELD)
+        return &sChasmCave;
+    if (dungeonId == DUNGEON_NORTHWIND_FIELD)
+        return &sDarkHill;
+    if (dungeonId == DUNGEON_SOLAR_CAVE)
+        return &sSealedRuin;
+    if (dungeonId == DUNGEON_LIGHTNING_FIELD)
+        return &sSealedRuinPit;
+    if (dungeonId == DUNGEON_DARKNIGHT_RELIC)
+        return &sSpiritombRoom;
     if (dungeonId == DUNGEON_RESCUE_TEAM_2)   /* EoS Explorer Maze */
         return &sExplorerMaze;
     if (dungeonId == DUNGEON_RESCUE_TEAM_MAZE)   /* EoS Final Maze */

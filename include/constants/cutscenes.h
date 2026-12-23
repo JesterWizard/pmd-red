@@ -70,6 +70,7 @@ enum CutsceneKind
     CUTSCENE_AMP_CLEARING, /* Explorers of Sky demake: Manectric (chapter 10b) */
     CUTSCENE_UNDERGROUND_LAKE, /* Explorers of Sky demake: Mesprit (chapter 11) */
     CUTSCENE_CRYSTAL_LAKE, /* Explorers of Sky demake: Grovyle (chapter 12) */
+    CUTSCENE_SPIRITOMB, /* Explorers of Sky demake: chapter 14 */
 #endif
 
     NUM_CUTSCENES

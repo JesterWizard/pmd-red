@@ -234,7 +234,7 @@ C_SOURCES := $(foreach src,$(C_SRCS_IN),$(if $(findstring .inc.c,$(src)),,$(src)
 # Sky-only C files added after the vanilla ROM was pinned: even an empty object
 # moves the vanilla link, so the other builds leave them out.
 SKY_ONLY_C_SOURCES := $(C_SUBDIR)/sky_cg_gallery.c $(C_SUBDIR)/sky_storm.c $(C_SUBDIR)/sky_flood.c $(C_SUBDIR)/sky_world_map.c $(C_SUBDIR)/sky_confetti.c $(C_SUBDIR)/sky_gas.c $(C_SUBDIR)/sky_debug_scene.c $(C_SUBDIR)/sky_scream.c $(C_SUBDIR)/sky_actor_effect.c $(C_SUBDIR)/sky_dungeon_talk.c $(C_SUBDIR)/sky_opening.c $(C_SUBDIR)/sky_boss_wipe.c \
-	$(C_SUBDIR)/dungeon_cutscene_mt_bristle.c $(C_SUBDIR)/sky_sentry_duty.c $(C_SUBDIR)/dungeon_cutscene_steam_cave.c $(C_SUBDIR)/dungeon_cutscene_amp_clearing.c $(C_SUBDIR)/dungeon_cutscene_underground_lake.c $(C_SUBDIR)/dungeon_cutscene_crystal_lake.c \
+	$(C_SUBDIR)/dungeon_cutscene_mt_bristle.c $(C_SUBDIR)/sky_sentry_duty.c $(C_SUBDIR)/dungeon_cutscene_steam_cave.c $(C_SUBDIR)/dungeon_cutscene_amp_clearing.c $(C_SUBDIR)/dungeon_cutscene_underground_lake.c $(C_SUBDIR)/dungeon_cutscene_crystal_lake.c $(C_SUBDIR)/dungeon_cutscene_spiritomb.c \
 	$(C_SUBDIR)/sky_eos_items.c $(C_SUBDIR)/sky_assembly.c \
 	$(C_SUBDIR)/sky_treasure.c $(C_SUBDIR)/sky_appraisal.c $(C_SUBDIR)/sky_swap.c $(C_SUBDIR)/sky_exclusive.c $(C_SUBDIR)/sky_day_care.c \
 	$(C_SUBDIR)/debug_boot.c

@@ -885,11 +885,31 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_DESERT_REGION] = { _("Desert Region"), _("Desert Region")},
     [DUNGEON_SOUTHERN_CAVERN] = { _("Southern Cavern"), _("Southern Cavern")},
     [DUNGEON_WYVERN_HILL] = { _("Wyvern Hill"), _("Wyvern Hill")},
+#ifdef SKY_STORY
+    [DUNGEON_FIERY_FIELD] = { _("Chasm Cave"), _("Chasm Cave")},   /* chapter 14 */
+#else
     [DUNGEON_FIERY_FIELD] = { _("Fiery Field"), _("Fiery Field")},
+#endif
+#ifdef SKY_STORY
+    [DUNGEON_NORTHWIND_FIELD] = { _("Dark Hill"), _("Dark Hill")},   /* chapter 14 */
+#else
     [DUNGEON_NORTHWIND_FIELD] = { _("Northwind Field"), _("Northwind Field")},
+#endif
+#ifdef SKY_STORY
+    [DUNGEON_SOLAR_CAVE] = { _("Sealed Ruin"), _("Sealed Ruin")},   /* chapter 14 */
+#else
     [DUNGEON_SOLAR_CAVE] = { _("Solar Cave"), _("Solar Cave")},
+#endif
+#ifdef SKY_STORY
+    [DUNGEON_LIGHTNING_FIELD] = { _("Sealed Ruin Pit"), _("Sealed Ruin Pit")},   /* chapter 14 */
+#else
     [DUNGEON_LIGHTNING_FIELD] = { _("Lightning Field"), _("Lightning Field")},
+#endif
+#ifdef SKY_STORY
+    [DUNGEON_DARKNIGHT_RELIC] = { _("Sealed Ruin Pit"), _("Sealed Ruin Pit")},   /* chapter 14 */
+#else
     [DUNGEON_DARKNIGHT_RELIC] = { _("Darknight Relic"), _("Darknight Relic")},
+#endif
     [DUNGEON_WONDROUS_SEA] = { _("Wondrous Sea"), _("Wondrous Sea")},
     [DUNGEON_MURKY_CAVE] = { _("Murky Cave"), _("Murky Cave")},
     [DUNGEON_GRAND_SEA] = { _("Grand Sea"), _("Grand Sea")},

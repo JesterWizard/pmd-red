@@ -277,6 +277,11 @@ bool8 SkyStory_IsUndergroundLake(u8 dungeonId);
  * (Grovyle; EoS 24-26). */
 bool8 SkyStory_IsChapter12Dungeon(u8 dungeonId);
 bool8 SkyStory_IsCrystalLake(u8 dungeonId);
+/* Chapter 14's (SkyChapter14.md): Fiery Field plays Chasm Cave, Northwind Field
+ * Dark Hill, Solar Cave the Sealed Ruin, Lightning Field its pit, Darknight
+ * Relic Spiritomb's floor (EoS 27-31). */
+bool8 SkyStory_IsChapter14Dungeon(u8 dungeonId);
+bool8 SkyStory_IsSpiritombRoom(u8 dungeonId);
 bool8 SkyStory_GoesUp(u8 dungeonId);
 /* The sprite slots (16 OBJ tiles each) a species' sprite takes: its body size,
  * or more for an EoS sprite converted uncropped whose poses outgrow it
@@ -359,6 +364,15 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 #define SKY_CRYSTAL_CAVE_DEEP_TILESET 0x32
 #define SKY_CRYSTAL_CROSSING_TILESET 0x31
 #define SKY_CRYSTAL_LAKE_TILESET 0x47
+/* Chapter 14's (SkyChapter14.md): Chasm Cave, Dark Hill, the Sealed Ruin and
+ * its pit, which Spiritomb's floor also draws (EoS tilesets 26-31; EoS shows a
+ * painted background, dungeon_bg6, on that floor). */
+#define SKY_CHASM_CAVE_TILESET 0x24
+#define SKY_CHASM_CAVE_DEEP_TILESET 0x25
+#define SKY_DARK_HILL_TILESET 0x29
+#define SKY_DARK_HILL_DEEP_TILESET 0x2B
+#define SKY_SEALED_RUIN_TILESET 0x33
+#define SKY_SEALED_RUIN_PIT_TILESET 0x35
 /* Marowak Dojo: EoS's own dungeon.bin tilesets (the type mazes, Explorer and
  * Final Maze; src/sky_dungeon_tileset.c draws them, the Red id only keeps the
  * terrain/camouflage logic). */
@@ -1324,6 +1338,11 @@ void SkyStory_HandleUndergroundLakeBossFaint(u8 monsterBehavior);
 /* Crystal Lake (src/dungeon_cutscene_crystal_lake.c): the same for Grovyle. */
 bool8 SkyStory_TrySetCrystalLakeCutscene(void);
 void SkyStory_CrystalLakeSetup(void);
+/* Spiritomb's floor (src/dungeon_cutscene_spiritomb.c). */
+bool8 SkyStory_TrySetSpiritombCutscene(void);
+void SkyStory_SpiritombSetup(void);
+void SkyStory_SpiritombPreFightDialogue(void);
+void SkyStory_HandleSpiritombBossFaint(u8 monsterBehavior);
 void SkyStory_CrystalLakePreFightDialogue(void);
 void SkyStory_HandleCrystalLakeBossFaint(u8 monsterBehavior);
 #endif
