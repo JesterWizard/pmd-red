@@ -2085,14 +2085,11 @@ def ch17night(run):
 def ch17spring(run):
     """(22, 2) at the crossroads (DEBUG_BOOT_EVENT=SKY_CH12_START
     DEBUG_BOOT_SCENARIO=22,2): the list to the Hot Spring, Torkoal, EVENT_M21_06
-    to the demo's end (23, 0), its save; reset and Continue: the note, then the
-    free roam. Posts "ch17_spring", "ch17_saved", "ch17_demo_end",
-    "ch17_demo_note", "ch17_after_demo"."""
+    and the next morning (the second half): the free roam on B2F at (23, 1).
+    Posts "ch17_spring", "ch17_next"."""
     d = D(run)
     game = run.game
     not_free = lambda f: not game.ground_free(f)  # noqa: E731
-    asks = lambda text: lambda f: text in (f.text or "")  # noqa: E731
-    saved = asks("adventure has been saved")
     yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
     yield from ch3_settle(d)
     yield from ch3_goto(d, None, 24.5)
@@ -2108,8 +2105,66 @@ def ch17spring(run):
     yield from ch3_goto(d, 33, None)
     yield from ch3_walk(d, "UP", 60, not_free)   # up against Torkoal
     yield from d.press("A", 4, 40)
-    yield from ch3_story(d, asks("Would you like to save"), free_frames=None, limit=120000)
-    yield from ch3_story(d, saved, free_frames=None, limit=2000)
+    b2f = lambda f: game.map_name(f) == "MAP_SKY_GUILD_B2F_CH3" and game.ground_free(f)  # noqa: E731
+    yield from ch3_story(d, b2f, free_frames=None, limit=120000)
+    yield from ch3_settle(d)
+    d.post("ch17_next", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
+def ch17b(run):
+    """Chapter 17's second half (DEBUG_BOOT_EVENT=SKY_CH17B_START
+    DEBUG_BOOT_SCENARIO=23,0): the morning to B2F at (23, 1); out of the guild:
+    m22a0302 (23, 2); the town's west end: Sharpedo Bluff and the letter (23, 3).
+    Posts "ch17b_free", "ch17b_left", "ch17b_bluff"."""
+    d = D(run)
+    game = run.game
+    free = lambda name: lambda f: game.map_name(f) == name and game.ground_free(f)  # noqa: E731
+    yield from ch3_story(d, free("MAP_SKY_GUILD_B2F_CH3"), free_frames=None, limit=120000)
+    yield from ch3_settle(d)
+    d.post("ch17b_free", (game.scenario(d.f), game.map_name(d.f)))
+    yield from ch3_goto(d, 43, None)                    # past the pot, then up to B1F's ladder
+    yield from ch3_goto(d, None, 14)
+    yield from ch3_through(d, 40, 11)
+    import sys  # DBG
+    last = [None]  # DBG
+    def dbg(f):  # DBG
+        k = (game.map_name(f), game.scenario(f), (f.text or "")[:40], game.ground_free(f))  # DBG
+        if k != last[0]: print("DBG", f.n if hasattr(f, "n") else d.n, k, file=sys.__stderr__, flush=True); last[0] = k  # DBG
+        if d.n % 400 == 0: print("DBG", d.n, game.lives_positions(f)[:8], file=sys.__stderr__, flush=True)  # DBG
+        return False  # DBG
+    yield from ch3_story(d, dbg, free_frames=None, limit=14000)  # DBG
+    yield from ch3_story(d, lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f) and
+                         game.scenario(f) == (23, 2), free_frames=None, limit=60000)
+    yield from ch3_settle(d)
+    d.post("ch17b_left", (game.scenario(d.f), game.map_name(d.f)))
+    yield from ch3_goto(d, None, 23)
+    yield from ch3_through(d, 1, None)                   # the square
+    yield from ch3_goto(d, None, 26)
+    yield from ch3_through(d, 1, None)                   # the town's west side
+    yield from ch3_goto(d, None, 27)
+    yield from ch3_through(d, 1, None)                   # the way to Sharpedo Bluff
+    yield from ch3_story(d, lambda f: free("MAP_SKY_SHARPEDO_BLUFF")(f) and game.scenario(f) == (23, 3),
+                         free_frames=None, limit=120000)
+    yield from ch3_settle(d)
+    d.post("ch17b_bluff", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
+def ch17beach(run):
+    """(23, 3) at the crossroads (DEBUG_BOOT_EVENT=SKY_CH12_START
+    DEBUG_BOOT_SCENARIO=23,3): down the path to the beach, where the demo ends
+    (23, 4), its save; reset and Continue: the note, then the free roam. Posts
+    "ch17_saved", "ch17_demo_note", "ch17_after_demo"."""
+    d = D(run)
+    game = run.game
+    asks = lambda text: lambda f: text in (f.text or "")  # noqa: E731
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, 27, None)
+    yield from ch3_walk(d, "DOWN", 900, lambda f: game.scenario(f) == (23, 4))
+    yield from ch3_story(d, asks("Would you like to save"), free_frames=None, limit=30000)
+    yield from ch3_story(d, asks("adventure has been saved"), free_frames=None, limit=2000)
     d.post("ch17_saved", (game.scenario(d.f), game.map_name(d.f)))
     yield from d.idle(120)
     yield from d.reset_and_continue("ch17_demo_end", asks("demo ends here"))

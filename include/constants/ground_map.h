@@ -494,6 +494,15 @@ enum GroundMapID
     MAP_SKY_TREASURE_TOWN_SQUARE_CH17,  /* MAP_SKY_TREASURE_TOWN_SQUARE_CH14's files, on chapter 17's station (gs200) */
     MAP_SKY_HOT_SPRING_CH17,  /* MAP_SKY_HOT_SPRING's files, on chapter 17's station (gs200) */
     MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH17,  /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13's files, on chapter 17's station (gs200) */
+    MAP_SKY_GUILD_B2F_CH18,  /* MAP_SKY_GUILD_B2F_CH13's files, on chapter 17's station (gs201) */
+    MAP_SKY_BEACH_DUSK_CH18,  /* MAP_SKY_BEACH_DUSK's files, on chapter 17's station (gs201) */
+    MAP_SKY_CROSSROADS_CH18,  /* MAP_SKY_CROSSROADS's files, on chapter 17's station (gs201) */
+    MAP_SKY_CROSSROADS_CAFE_CH18,  /* MAP_SKY_CROSSROADS_CAFE's files, on chapter 17's station (gs201) */
+    MAP_SKY_TREASURE_TOWN_SQUARE_CH18,  /* MAP_SKY_TREASURE_TOWN_SQUARE_CH14's files, on chapter 17's station (gs201) */
+    MAP_SKY_TREASURE_TOWN_WEST_CH18,  /* MAP_SKY_TREASURE_TOWN_WEST's files, on chapter 17's station (gs201) */
+    MAP_SKY_SHARPEDO_BLUFF_CH18,  /* MAP_SKY_SHARPEDO_BLUFF's files, on chapter 17's station (gs201) */
+    MAP_SKY_BLUFF_INSIDE_CH18,  /* MAP_SKY_BLUFF_INSIDE's files, on chapter 17's station (gs201) */
+    MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18,  /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13's files, on chapter 17's station (gs201) */
 #endif
     MAP_COUNT,
 };

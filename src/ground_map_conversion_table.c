@@ -3573,5 +3573,77 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
+    [MAP_SKY_GUILD_B2F_CH18] = {
+        /* MAP_SKY_GUILD_B2F_CH13's files, on chapter 17's station (gs201) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_BEACH_DUSK_CH18] = {
+        /* MAP_SKY_BEACH_DUSK's files, on chapter 17's station (gs201) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BEACH_DUSK,
+        .unk6 = -1,
+        .text = _("Beach"),
+    },
+    [MAP_SKY_CROSSROADS_CH18] = {
+        /* MAP_SKY_CROSSROADS's files, on chapter 17's station (gs201) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CROSSROADS,
+        .unk6 = -1,
+        .text = _("Crossroads"),
+    },
+    [MAP_SKY_CROSSROADS_CAFE_CH18] = {
+        /* MAP_SKY_CROSSROADS_CAFE's files, on chapter 17's station (gs201) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CROSSROADS_OPEN,
+        .unk6 = -1,
+        .text = _("Crossroads"),
+    },
+    [MAP_SKY_TREASURE_TOWN_SQUARE_CH18] = {
+        /* MAP_SKY_TREASURE_TOWN_SQUARE_CH14's files, on chapter 17's station (gs201) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_SQUARE,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_TREASURE_TOWN_WEST_CH18] = {
+        /* MAP_SKY_TREASURE_TOWN_WEST's files, on chapter 17's station (gs201) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_WEST,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_SHARPEDO_BLUFF_CH18] = {
+        /* MAP_SKY_SHARPEDO_BLUFF's files, on chapter 17's station (gs201) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SHARPEDO_BLUFF,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
+    },
+    [MAP_SKY_BLUFF_INSIDE_CH18] = {
+        /* MAP_SKY_BLUFF_INSIDE's files, on chapter 17's station (gs201) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BLUFF_INSIDE,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
+    },
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18] = {
+        /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13's files, on chapter 17's station (gs201) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_STORM,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
 #endif
 };

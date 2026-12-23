@@ -23,7 +23,7 @@ The game is a demo of EoS's chapters 1 to 17, numbered as EoS's own (its
 chapter cards); where one EoS chapter spans two of its script sets, the
 second half is "b": 6b (EoS's M07 scripts, the end of chapter 6) and 10b
 (M12, the end of chapter 10). `chapter_status.py --chapter N` takes EoS's
-chapter, `--scripts NN` its script set. At scenario (23, 0), after
+chapter, `--scripts NN` its script set. At scenario (23, 4), after
 chapter 17, the demo ends and leaves the team in free roam at the
 crossroads (see [SkyChapter17.md](SkyChapter17.md)).
 

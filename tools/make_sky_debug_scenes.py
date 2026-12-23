@@ -52,6 +52,7 @@ CH14B = "src/data/ground/sky/sky_ch14b_events.h"
 CH15 = "src/data/ground/sky/sky_ch15_events.h"
 CH16 = "src/data/ground/sky/sky_ch16_events.h"
 CH17 = "src/data/ground/sky/sky_ch17_events.h"
+CH17B = "src/data/ground/sky/sky_ch17b_events.h"
 CAFE = "src/data/ground/sky/sky_cafe_events.h"
 SCENES = {
     "d01p01": "events/sky/scenes/sky_d01p01_scenes.scene",   # gs178, chapter 1
@@ -75,6 +76,7 @@ SCENES = {
     "d09p03": "events/sky/scenes/sky_d09p03_scenes.scene",   # gs197, chapter 15
     "d10p02": "events/sky/scenes/sky_d10p02_scenes.scene",   # gs199, chapter 16
     "d10p03": "events/sky/scenes/sky_d10p03_scenes.scene",   # gs200, chapter 17
+    "d11p01": "events/sky/scenes/sky_d11p01_scenes.scene",   # gs201, chapter 17's second half
     "d08p02": "events/sky/scenes/sky_d08p02_scenes.scene",   # gs194, Spinda's Café's story
 }
 STATION_FILE = {"gs178": "d01p01", "gs179": "d01p02", "gs180": "d02p01", "gs181": "d02p02",
@@ -82,7 +84,7 @@ STATION_FILE = {"gs178": "d01p01", "gs179": "d01p02", "gs180": "d02p01", "gs181"
                 "gs186": "d05p01", "gs187": "d05p02", "gs188": "d06p01", "gs189": "d06p02", "gs190": "d06p03",
                 "gs191": "d07p01", "gs192": "d07p02", "gs193": "d08p01", "gs194": "d08p02", "gs195": "d09p01", "gs196": "d09p02",
                 "gs197": "d09p03", "gs198": "d10p01",
-                "gs199": "d10p02", "gs200": "d10p03"}
+                "gs199": "d10p02", "gs200": "d10p03", "gs201": "d11p01"}
 # chapter 1's scene names (its scene file lists them in a header table)
 CH1_NAMES = {
     ("d01p01", 4): ("m01a0101", "Storm at sea"), ("d01p01", 5): ("m01a0103", "Washed ashore"),
@@ -259,6 +261,9 @@ LISTS = [
     (17, "The card: the news", CH17, "SKY_CH17_START", (22, 0), "d10p03", True),
     (17, "The second morning", CH17, "SKY_CH17_NIGHT", (22, 2), "d10p03", False),
     (17, "Torkoal's news", CH17, "SKY_CH17_SPRING", (22, 2), "d10p03", False),
+    (17, "The morning after", CH17B, "SKY_CH17B_START", (23, 0), "d11p01", False),
+    (17, "Out of the guild", CH17B, "SKY_CH17B_LEAVE", (23, 1), "d11p01", False),
+    (17, "Sharpedo Bluff: the letter", CH17B, "SKY_CH17B_BLUFF", (23, 2), "d11p01", False),
 ]
 # the dungeons, by their debug events: (chapter, name, script id, before which list)
 DUNGEONS = [

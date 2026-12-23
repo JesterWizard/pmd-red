@@ -1269,6 +1269,15 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH17_START                   EVENT_S04E01B_L001
 #define SKY_CH17_NIGHT_EVENT             EVENT_S04E01C_L001
 #define SKY_CH17_SPRING_EVENT            EVENT_S04E01D_L001
+/* Chapter 17's second half (src/data/ground/sky/sky_ch17b_events.h): EoS
+ * EVENT_M22_01_02 (START: (23, 0)) .. _08, and the beach path (the demo's end). */
+#define SKY_CH17B_START                  EVENT_S04E01E_L001
+#define SKY_CH17B_LEAVE_EVENT            EVENT_S04E01F_L001
+#define SKY_CH17B_DUNGEONS_EVENT         EVENT_S06E01B_L001
+#define SKY_CH17B_SQUARE_EVENT           EVENT_S06E01B_L002
+#define SKY_CH17B_BLUFF_EVENT            EVENT_S07E01A_L001
+#define SKY_CH17B_ROADS_EVENT            EVENT_S07E01A_L002
+#define SKY_CH17B_BEACH_EVENT            EVENT_S07E01A_L003
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
  * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending

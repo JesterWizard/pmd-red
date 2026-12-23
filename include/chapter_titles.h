@@ -12,7 +12,7 @@
 
 #ifdef SKY_STORY
 /* EoS's chapter 11 and 12 cards ("Grovyle the Thief", "The Only Option", "Dusknoir's Secret", "Into the Future") too */
-#define CHAPTER_TITLE_COUNT 15
+#define CHAPTER_TITLE_COUNT 18
 #else
 #define CHAPTER_TITLE_COUNT 10
 #endif

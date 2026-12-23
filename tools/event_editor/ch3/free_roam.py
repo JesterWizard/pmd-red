@@ -70,7 +70,9 @@ SCN = [(4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6),
        # ((17, 3))
        (17, 0), (17, 1), (17, 2), (17, 3), (17, 4),
        # chapter 17 (SkyChapter17.md, "Free roam"): EoS's um21 sectors at (22, 2) and (22, 3)
-       (22, 0), (22, 1), (22, 2), (22, 3),]
+       (22, 0), (22, 1), (22, 2), (22, 3),
+       # chapter 17's second half (EoS's M22): um22 sectors at (23, 1) and from (23, 2)
+       (23, 0), (23, 1), (23, 2), (23, 3), (23, 4),]
 
 # ---------------------------------------------------------------- the maps
 # links: entry number -> (hero x, y, facing), (partner x, y). Link 0 is where the
@@ -91,6 +93,7 @@ CH11A, CH11B, CH11C, CH11D = "ch11a", "ch11b", "ch11c", "ch11d"
 CH12A, CH12B, CH12C = "ch12a", "ch12b", "ch12c"
 CH13A, CH13B = "ch13a", "ch13b"
 CH17A, CH17B = "ch17a", "ch17b"
+CH17C, CH17D = "ch17c", "ch17d"
 SET_OF = {(4, 0): MORNING, (4, 1): TOWN1, (4, 2): TOWN2, (4, 3): OPEN, (4, 4): OPEN, (4, 5): FAIL, (4, 6): FAIL,
           (4, 7): AFTER, (5, 0): None, (5, 5): CH4, (5, 6): CH4, (5, 7): CH4, (5, 8): CH4,
           (6, 0): CH5, (6, 1): CH5, (6, 2): CH5, (6, 3): CH5, (6, 4): CH5, (6, 5): CH5, (6, 6): CH5,
@@ -104,7 +107,8 @@ SET_OF = {(4, 0): MORNING, (4, 1): TOWN1, (4, 2): TOWN2, (4, 3): OPEN, (4, 4): O
           (15, 0): None, **{(15, n): CH11D for n in range(1, 4)}, **{(15, n): CH12A for n in range(4, 10)},
           (16, 0): CH12B, (16, 1): CH12B, **{(16, n): CH12C for n in range(2, 10)},
           (17, 0): None, (17, 1): CH13A, (17, 2): CH13A, (17, 3): CH13B, (17, 4): CH13B,
-          (22, 0): None, (22, 1): CH17A, (22, 2): CH17A, (22, 3): CH17B}
+          (22, 0): None, (22, 1): CH17A, (22, 2): CH17A, (22, 3): CH17B,
+          (23, 0): None, (23, 1): CH17C, (23, 2): CH17D, (23, 3): CH17D, (23, 4): CH17D}
 # the station layer EoS shows in each of these sets: (station file, layer): um03's sector 8
 # from (4, 7), um04's sector 3 from (5, 5) (their um0300 / um0400)
 STATION_SETS = {AFTER: ("um03", 8), CH4: ("um04", 3), CH5: ("um05", 7),
@@ -124,7 +128,11 @@ STATION_SETS = {AFTER: ("um03", 8), CH4: ("um04", 3), CH5: ("um05", 7),
                 CH17A: ("um21", {"T01P01A": 2, "T01P02A": 2, "P01P04A": 2, "P02P01A": 8, "G01P03A": 8,
                                  "G01P04A": 8, "G01P05A": 8, None: 99}),
                 CH17B: ("um21", {"T01P01A": 4, "T01P02A": 4, "P01P04A": 2, "P02P01A": 8, "G01P03A": 8,
-                                 "G01P04A": 8, "G01P05A": 8, None: 99})}
+                                 "G01P04A": 8, "G01P05A": 8, None: 99}),
+                # EoS's um2200 layers by map
+                CH17C: ("um22", {"G01P04A": 2, "G01P05A": 2, None: 99}),
+                CH17D: ("um22", {"G01P03A": 8, "G01P04A": 8, "G01P05A": 8, "P01P04A": 3,
+                                 "T01P01A": 8, "T01P02A": 8, None: 99})}
 
 MAPS = [
     dict(group=1, name="b2f", map="SKY_GUILD_B2F_CH3", level="G01P04A", bgm="SKY_WIGGLYTUFFS_GUILD", keep0=True,
