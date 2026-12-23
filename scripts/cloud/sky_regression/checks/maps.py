@@ -376,6 +376,10 @@ def sky_map_files(t):
         hdr = struct.unpack_from("<8h", (root / "data" / "map_bg" / f"{bpc}.bpc").read_bytes(), 0)
         n_tiles, anim = hdr[2], sum(hdr[3:7])
         layers = 2 if unk0 == 6 else 1
+        # a one-layer map registered as dual (unk0 6) draws black in game
+        bma_layers = struct.unpack_from("<H", (root / "data" / "map_bg" / f"{bma}.bma").read_bytes(), 6)[0]
+        if bma_layers != layers:
+            problems.append(f"{name}: unk0 {unk0} draws {layers} layer(s), the map has {bma_layers}")
         slots = 1024 if layers == 2 else 0x380
         if n_tiles > slots:
             view = window_max(root, bpc, bma, n_tiles, FIXED_VIEWS.get(name))
@@ -386,6 +390,9 @@ def sky_map_files(t):
             if n_tiles + anim > slots:
                 problems.append(f"{name}: {n_tiles} + {anim} animated tiles > {slots}")
             kind = f"{n_tiles}" + (f"+{anim}" if anim else "")
+        n_pals = struct.unpack_from("<H", (root / "data" / "map_bg" / f"{bpl}.bpl").read_bytes(), 0)[0]
+        if layers == 1 and n_pals > conv.SINGLE_LAYER_PALETTES:
+            problems.append(f"{name}: {n_pals} palettes, a one-layer map loads {conv.SINGLE_LAYER_PALETTES} (the rest white)")
         img = conv.render_rt_image(bpl, bpc[:-1], bma[:-1], tuple(bpas))
         sha = hashlib.sha1(img.tobytes()).hexdigest()
         want = RENDER_SHA1.get(name)

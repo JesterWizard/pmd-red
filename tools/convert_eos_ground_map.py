@@ -54,6 +54,7 @@ from skytemple_files.common.types.file_types import FileType
 ROOT = Path(__file__).resolve().parents[1]
 CHUNK = 3
 MAX_PALETTES = 14          # SubStruct_52C.unk2 for dual-layer ground maps
+SINGLE_LAYER_PALETTES = 13  # SubStruct_52C.unk2 for one-layer maps (unk0 1); the rest load white
 VRAM_TILE_SLOTS = 1024     # SubStruct_52C.unk6
 STREAM_MAX_TILES = 4096    # GROUND_STREAM_MAX_SOURCE_TILES (sky build; 12-bit ids)
 STREAM_ANIM_MAX_GROUPS = 2  # src/ground_bg_tile_stream.c
@@ -399,6 +400,12 @@ def convert(rom_path: Path, name: str, stem: str, render: Path | None,
     if "upper" in rt_layers:
         rt.number_of_layers = 2
         rt.layer0 = rt_layers["upper"]
+        rt.layer1 = rt_layers["lower"]
+    elif n_pals > SINGLE_LAYER_PALETTES:
+        # only the dual-layer ground map (unk0 6) loads this many palettes, and
+        # it draws black unless the map has two layers: an empty front one
+        rt.number_of_layers = 2
+        rt.layer0 = [0] * len(rt_layers["lower"])
         rt.layer1 = rt_layers["lower"]
     else:
         rt.number_of_layers = 1

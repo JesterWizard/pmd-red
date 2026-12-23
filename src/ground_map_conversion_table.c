@@ -1906,7 +1906,7 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
     },
     [MAP_SKY_STEAM_CAVE_PEAK] = {
         /* EoS D10P41A: Steam Cave's peak (Groudon); unk0 6: dual BG layers */
-        .unk0 = 1,
+        .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_STEAM_CAVE_PEAK,
         .unk6 = -1,
@@ -2534,8 +2534,8 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .text = _("Brine Cave"),
     },
     [MAP_SKY_LOWER_BRINE_STOP] = {
-        /* EoS D26P21A: Chapter 18: d26p21a; unk0 6: dual BG layers */
-        .unk0 = 6,
+        /* EoS D26P21A: Chapter 18: d26p21a; unk0 1: one BG layer */
+        .unk0 = 1,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_LOWER_BRINE_STOP,
         .unk6 = -1,
@@ -2550,7 +2550,7 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .text = _("Brine Cave"),
     },
     [MAP_SKY_BRINE_PIT_ARENA] = {
-        /* EoS D26P43A: Chapter 18: d26p43a; unk0 6: dual BG layers */
+        /* EoS D26P43A: Chapter 18: d26p43a; unk0 6: dual BG layers (14 palettes) */
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_BRINE_PIT_ARENA,
@@ -3284,7 +3284,7 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
     [MAP_SKY_STEAM_CAVE_PEAK_CH10] = {
         /* MAP_SKY_STEAM_CAVE_PEAK's files; a map id of its own so that SELECT_MAP
          * selects chapter 10's station (gs190) */
-        .unk0 = 1,
+        .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_STEAM_CAVE_PEAK,
         .unk6 = -1,
@@ -3559,7 +3559,7 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
     },
     [MAP_SKY_STEAM_CAVE_CH16] = {
         /* MAP_SKY_STEAM_CAVE_PEAK's files, on chapter 16's station (gs199) */
-        .unk0 = 1,
+        .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_STEAM_CAVE_PEAK,
         .unk6 = -1,
