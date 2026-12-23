@@ -1501,6 +1501,13 @@ s16 sub_80A2750(s16 scriptDungeon)
         return 2;
     if (scriptDungeon == SCRIPT_DUNGEON_82)
         return 4;
+#ifdef SKY_STORY
+    /* chapter 14's Sealed Ruin and Spiritomb's floor are on two slots of the
+     * range below; their results must name them (DUNGEON_ENTER), not
+     * SCRIPT_DUNGEON_81 */
+    if (scriptDungeon == SCRIPT_DUNGEON_SOLAR_CAVE || scriptDungeon == SCRIPT_DUNGEON_DARKNIGHT_RELIC)
+        return 1;
+#endif
     if (scriptDungeon >= SCRIPT_DUNGEON_DESERT_REGION && scriptDungeon <= SCRIPT_DUNGEON_FANTASY_STRAIT)
         return 2;
     if (scriptDungeon >= SCRIPT_DUNGEON_NORMAL_MAZE_2 && scriptDungeon <= SCRIPT_DUNGEON_SNOW_PATH)

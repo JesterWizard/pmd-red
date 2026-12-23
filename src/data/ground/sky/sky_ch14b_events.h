@@ -29,6 +29,7 @@ static const struct ScriptCommand s_script_SKY_CH14_GETOUT[] = {
     JUMPIF_EQUAL(DUNGEON_ENTER, SCRIPT_DUNGEON_SOLAR_CAVE, /* to label */ 8),
     JUMPIF_EQUAL(DUNGEON_ENTER, SCRIPT_DUNGEON_LIGHTNING_FIELD, /* to label */ 8),
     JUMPIF_EQUAL(DUNGEON_ENTER, SCRIPT_DUNGEON_DARKNIGHT_RELIC, /* to label */ 8),
+    JUMPIF_EQUAL(DUNGEON_ENTER, SCRIPT_DUNGEON_81, /* to label */ 8),   /* a wrong result: leave it to fail */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 18, 3, /* to label */ 100),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 18, 4, /* to label */ 101),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 19, 1, /* to label */ 102),
