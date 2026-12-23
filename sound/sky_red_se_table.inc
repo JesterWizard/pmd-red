@@ -84,12 +84,12 @@ song sky_se_1c19,  5,  5    @ 379: SE_NUM_EVENT_MAIN17_ASHIOTO
 song sky_se_1c1a,  5,  5    @ 380: SE_NUM_EVENT_MAIN15_KAMAE_02
 song sky_se_1c1c,  5,  5    @ 381: SE_NUM_EVENT_MAIN17_YAMIRAMI_02_L
 song sky_se_1406,  5,  5    @ 382: SE_NUM_EVENT_EFF_FLASH_HEAVY_02
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
+song sky_se_1d01,  5,  5    @ 383: SE_NUM_EVENT_MAIN18_MIKARUGE_01
+song sky_se_1d02,  5,  5    @ 384: SE_NUM_EVENT_MAIN18_MIKARUGE_02
+song sky_se_1d03,  5,  5    @ 385: SE_NUM_EVENT_MAIN18_MIKARUGE_03
+song sky_se_1d04,  5,  5    @ 386: SE_NUM_EVENT_MAIN18_MIKARUGE_04
+song sky_se_1d05,  5,  5    @ 387: SE_NUM_EVENT_MAIN18_MIKARUGE_05
+song sky_se_1d17,  5,  5    @ 388: SE_NUM_EVENT_MAIN18_MIKARUGE_08
 song empty_song,  0,  0
 song seq_390,  5,  5
 song seq_391,  5,  5

@@ -2245,6 +2245,46 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Chasm Cave"),
     },
+    [MAP_SKY_DARK_HILL_WAY_IN] = {
+        /* EoS D19P11A: the way up to Dark Hill; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_DARK_HILL_WAY_IN,
+        .unk6 = -1,
+        .text = _("Dark Hill"),
+    },
+    [MAP_SKY_SEALED_RUIN_WAY_IN] = {
+        /* EoS D20P11A: the Sealed Ruin's way in; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SEALED_RUIN_WAY_IN,
+        .unk6 = -1,
+        .text = _("Sealed Ruin"),
+    },
+    [MAP_SKY_SEALED_RUIN_HALL] = {
+        /* EoS D21P21A: the Sealed Ruin's hall */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SEALED_RUIN_HALL,
+        .unk6 = -1,
+        .text = _("Sealed Ruin"),
+    },
+    [MAP_SKY_SEALED_RUIN_PIT] = {
+        /* EoS D21P41A: the Sealed Ruin's pit */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SEALED_RUIN_PIT,
+        .unk6 = -1,
+        .text = _("Sealed Ruin Pit"),
+    },
+    [MAP_SKY_FUTURE_CAPTIVES] = {
+        /* EoS P06P01A: the captured future; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FUTURE_CAPTIVES,
+        .unk6 = -1,
+        .text = _("Future"),
+    },
     [MAP_SKY_WORLD_MAP] = {
         /* EoS S01P01A: the world map (Chatot's map); unk0 6: dual BG layers */
         .unk0 = 6,

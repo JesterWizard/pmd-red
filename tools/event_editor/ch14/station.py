@@ -15,8 +15,7 @@ gs196) with the hand-made touches below, then checks the names:
     EoS does, then SKY_CH14_JAILERS_EVENT (EVENT_M17_03_05);
   * group 14, Chasm Cave's way in (EoS D18P11A enter.sse / enter01, enter06):
     the Kangaskhan Rock (Storage, Save) and the way on, which plays m17a0601;
-    "All set!" runs SKY_CHASM_CAVE_WAY_ON_EVENT (the demo's end for now: EoS
-    enters dungeon 27 there);
+    "All set!" enters Chasm Cave;
   * EoS's calls with no GBA counterpart as comments; a short shake for the
     rocks that fly as Grovyle, the partner and the hero dig out (m17a0302).
 """
@@ -141,12 +140,10 @@ def jail(s):
 def way_in(s, talk):
     g = WAY_IN
     ask = scene_lines(s, g, "PORTRAIT", "HALT")
-    ask = [ln for ln in ask if "AWAIT_CUE" not in ln and "MENU_DUNGEON" not in ln and "main_EnterDungeon" not in ln]
+    ask = [ln for ln in ask if "AWAIT_CUE" not in ln and "MENU_DUNGEON" not in ln and "# eos: main_EnterDungeon" not in ln]
     no = scene_lines(s, g, "LABEL 2", "RET")
     way = [f"script g{g}_way_on control=GETOUT_NORMAL type=SCRIPT_TYPE_07   # EoS D18P11A enter01: the way on (EVENT_M17_06: m17a0601)",
-           "    DEBUGINFO", "    WAIT 1"] + NAMES + ask + [
-           "    # eos: main_EnterDungeon(27, 30); (Chasm Cave: not in the demo yet)",
-           "    EXECUTE_FUNCTION SKY_CHASM_CAVE_WAY_ON_EVENT", "    HALT"] + no + ["    JUMP_SCRIPT END_TALK", "end", ""]
+           "    DEBUGINFO", "    WAIT 1"] + NAMES + ask + ["    HALT"] + no + ["    JUMP_SCRIPT END_TALK", "end", ""]
     rock = camps.rock_script(talk, g, "D18P11A", "enter06")
     body = "\n".join(way + [rock, ""]) + "\n"
     body += event(g, "way_on", "EoS D18P11A enter.sse layer 0: the way on", (11, 3, 43, 14, 2)) + "\n"

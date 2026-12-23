@@ -2201,5 +2201,40 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EP0502A2m",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_DARK_HILL_WAY_IN] = {
+        /* d19p11a: the way up to Dark Hill */
+        .bplFileName = "ED1911A",
+        .bpcFileName = "ED1911Ac",
+        .bmaFileName = "ED1911Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_SEALED_RUIN_WAY_IN] = {
+        /* d20p11a: the Sealed Ruin's way in */
+        .bplFileName = "ED2011A",
+        .bpcFileName = "ED2011Ac",
+        .bmaFileName = "ED2011Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_SEALED_RUIN_HALL] = {
+        /* d21p21a: the Sealed Ruin's hall */
+        .bplFileName = "ED2121A",
+        .bpcFileName = "ED2121Ac",
+        .bmaFileName = "ED2121Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_SEALED_RUIN_PIT] = {
+        /* d21p41a: the Sealed Ruin's pit */
+        .bplFileName = "ED2141A",
+        .bpcFileName = "ED2141Ac",
+        .bmaFileName = "ED2141Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_FUTURE_CAPTIVES] = {
+        /* p06p01a: the captured future */
+        .bplFileName = "EP0601A",
+        .bpcFileName = "EP0601Ac",
+        .bmaFileName = "EP0601Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

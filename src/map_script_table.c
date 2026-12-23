@@ -932,6 +932,11 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_STOCKADE] = &gGroundScript_gs196,
     [MAP_SKY_STOCKADE_EXIT] = &gGroundScript_gs196,
     [MAP_SKY_CHASM_CAVE_WAY_IN] = &gGroundScript_gs196,
+    [MAP_SKY_DARK_HILL_WAY_IN] = &gGroundScript_gs198,
+    [MAP_SKY_SEALED_RUIN_WAY_IN] = &gGroundScript_gs198,
+    [MAP_SKY_SEALED_RUIN_HALL] = &gGroundScript_gs198,
+    [MAP_SKY_SEALED_RUIN_PIT] = &gGroundScript_gs198,
+    [MAP_SKY_FUTURE_CAPTIVES] = &gGroundScript_gs198,
     [MAP_SKY_HOT_SPRING_CH3] = &gGroundScript_gs181,
     /* chapter 7: one station file, gs187 (Red's Silent Chasm end slot) */
     [MAP_SKY_CRAGGY_COAST] = &gGroundScript_gs187,

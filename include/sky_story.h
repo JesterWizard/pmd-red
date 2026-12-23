@@ -92,6 +92,8 @@
 #define SKY_OBJ_PRIMAL_DIALGA    125 /* EoS GROUND/p05p01a1.wan: Primal Dialga in the dark (m17a0103) */
 #define SKY_OBJ_STOCKADE_ROPES   126 /* EoS GROUND/p05p03a1.wan: the stockade: the ropes round a prisoner (m17a0302) */
 #define SKY_OBJ_STOCKADE_SLASH   127 /* EoS GROUND/p05p03a2.wan: the stockade: the Sableye's Fury Swipes (m17a0302) */
+#define SKY_OBJ_SPIRIT_SWIRL     128 /* EoS GROUND/d21p41a1.wan: the spirits round the keystone (m18b1101) */
+#define SKY_OBJ_ODD_KEYSTONE     129 /* EoS GROUND/d21p41a2.wan: the Odd Keystone (m18b0902) */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -222,7 +224,8 @@
 #define SKY_LIVES_SABLEYE4        246 /* NPC_YAMIRAMI4 */
 #define SKY_LIVES_SABLEYE5        247 /* NPC_YAMIRAMI5 */
 #define SKY_LIVES_SABLEYE6        248 /* NPC_YAMIRAMI6 */
-#define SKY_LIVES_KIND_COUNT 102
+#define SKY_LIVES_SPIRITOMB       249 /* NPC_MIKARUGE: the Sealed Ruin's Spiritomb */
+#define SKY_LIVES_KIND_COUNT 103
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -456,7 +459,11 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_AT_THE_END_OF_THE_DAY       976 /* EoS BGM_AT_THE_END_OF_THE_DAY (chapter 13) */
 #define MUS_SKY_IN_THE_FUTURE               977 /* EoS BGM_IN_THE_FUTURE (chapter 14) */
 #define MUS_SKY_PLANETS_PARALYSIS           978 /* EoS BGM_PLANETS_PARALYSIS (chapter 14) */
+#define MUS_SKY_IN_THE_HANDS_OF_FATE        994 /* EoS BGM_IN_THE_HANDS_OF_FATE */
 #define MUS_SKY_CHASM_CAVE                  979 /* EoS BGM_CHASM_CAVE (chapter 14) */
+#define MUS_SKY_DARK_HILL                   980 /* EoS BGM_DARK_HILL (chapter 14) */
+#define MUS_SKY_SEALED_RUIN                 981 /* EoS BGM_SEALED_RUIN (chapter 14) */
+#define MUS_SKY_SEALED_RUIN_PIT             982 /* EoS BGM_SEALED_RUIN_PIT (chapter 14) */
 #define MUS_SKY_RAIN1                       84 /* EoS BGM_RAIN1 (bgm0106): the rain at the base camp (m10a0904) */
 #define MUS_SKY_ON_THE_CEILING              87 /* EoS BGM_ON_THE_CEILING (bgm0127): the paralyzed future (chapter 14) */
 #define MUS_SKY_OCEAN3                      85 /* EoS BGM_OCEAN3 (bgm0182): the sea at night (m12a0102) */
@@ -482,6 +489,12 @@ extern u8 gSkyBossExp;
 #define SE_SKY_TACKLE                       519 /* SE_NUM_EVENT_MOTION_DAMEGE_01 (0x1401) */
 #define SE_SKY_SWEAT_DROP                   520 /* SE_NUM_EVENT_SIGN_ASE_01 (0x2301) */
 #define SE_SKY_FLUSTERED                    521 /* SE_NUM_EVENT_SIGN_HATENA_03 (0x2303) */
+#define SE_SKY_EVENT_MAIN18_MIKARUGE_01      383 /* SE_NUM_EVENT_MAIN18_MIKARUGE_01 (0x1D01) */
+#define SE_SKY_EVENT_MAIN18_MIKARUGE_02      384 /* SE_NUM_EVENT_MAIN18_MIKARUGE_02 (0x1D02) */
+#define SE_SKY_EVENT_MAIN18_MIKARUGE_03      385 /* SE_NUM_EVENT_MAIN18_MIKARUGE_03 (0x1D03) */
+#define SE_SKY_EVENT_MAIN18_MIKARUGE_04      386 /* SE_NUM_EVENT_MAIN18_MIKARUGE_04 (0x1D04) */
+#define SE_SKY_EVENT_MAIN18_MIKARUGE_05      387 /* SE_NUM_EVENT_MAIN18_MIKARUGE_05 (0x1D05) */
+#define SE_SKY_EVENT_MAIN18_MIKARUGE_08      388 /* SE_NUM_EVENT_MAIN18_MIKARUGE_08 (0x1D17) */
 #define SE_SKY_RELIC_FRAGMENT               522 /* SE_NUM_EVENT_MAIN02_HAKO_01 (0x190A) */
 #define SE_SKY_FRAGMENT_TOSS                523 /* SE_NUM_EVENT_MAIN01_KAKERA_03 (0x1906) */
 #define SE_SKY_FLEE                         524 /* SE_NUM_EVENT_MAIN18_MIKARUGE_06 (0x1D06) */
@@ -1152,12 +1165,13 @@ void GroundMap_SkyBackEffect(s32 effect);
  *     EVENT_M17_03_05 up to its save;
  *   SKY_CH14_AFTER_SAVE_EVENT: EVENT_M17_03_05 after its save (Continue goes
  *     on there: SKY_CH14_FLAG_SAVED): (18, 3), Chasm Cave's way in;
- *   SKY_CHASM_CAVE_WAY_ON_EVENT: "All set!" there. EoS enters Chasm Cave
- *     (dungeon 27); the demo ends for now. */
+ *   SKY_CH14_GETOUT_EVENT, SKY_SEALED_HALL_WAY_ON_EVENT: sky_ch14b_events.h.
+ */
 #define SKY_CH14_START                   EVENT_M02END_L001
 #define SKY_CH14_JAILERS_EVENT           EVENT_S00E01A_L003
 #define SKY_CH14_AFTER_SAVE_EVENT        EVENT_S00E01A_L004
-#define SKY_CHASM_CAVE_WAY_ON_EVENT      SKY_DEMO_END_EVENT
+#define SKY_CH14_GETOUT_EVENT            EVENT_S01E02A_L001
+#define SKY_SEALED_HALL_WAY_ON_EVENT     EVENT_S01E02A_L002
 /* Bit 8 (EoS's) at (18, 2): m17a0302's compulsory save was made. */
 #define SKY_CH14_FLAG_SAVED              8
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,

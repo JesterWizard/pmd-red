@@ -446,6 +446,11 @@ enum GroundMapID
     MAP_SKY_STOCKADE,  /* EoS P05P03A: the stockade in the dark, then lit (m17a0302) */
     MAP_SKY_STOCKADE_EXIT,  /* EoS P05P04A: outside the stockade (m17a0401) */
     MAP_SKY_CHASM_CAVE_WAY_IN,  /* EoS D18P11A: Chasm Cave's way in (m17a0501) */
+    MAP_SKY_DARK_HILL_WAY_IN,  /* EoS D19P11A: the way up to Dark Hill */
+    MAP_SKY_SEALED_RUIN_WAY_IN,  /* EoS D20P11A: the Sealed Ruin's way in */
+    MAP_SKY_SEALED_RUIN_HALL,  /* EoS D21P21A: the Sealed Ruin's hall */
+    MAP_SKY_SEALED_RUIN_PIT,  /* EoS D21P41A: the Sealed Ruin's pit */
+    MAP_SKY_FUTURE_CAPTIVES,  /* EoS P06P01A: the captured future */
     MAP_SKY_FUTURE_VIEW_CH14,
     MAP_SKY_TREASURE_TOWN_SQUARE_CH14,
 #endif

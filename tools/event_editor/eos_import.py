@@ -167,6 +167,7 @@ ACTORS = {
     "NPC_YAMIRAMI4": ("SABLEYE4", "SKY_LIVES_SABLEYE4"),
     "NPC_YAMIRAMI5": ("SABLEYE5", "SKY_LIVES_SABLEYE5"),
     "NPC_YAMIRAMI6": ("SABLEYE6", "SKY_LIVES_SABLEYE6"),
+    "NPC_MIKARUGE": ("SPIRITOMB", "SKY_LIVES_SPIRITOMB"),
     # Treasure Town's Chansey Day Care and Xatu Appraisal (T01P01A / T01P02A layer 99, from (12, 0))
     "NPC_RAKKII": ("CHANSEY", "SKY_LIVES_CHANSEY"),
     "NPC_NEITYIO": ("XATU", "SKY_LIVES_XATU"),
@@ -229,6 +230,8 @@ OBJECTS = {
     "p05p01a1": "SKY_OBJ_PRIMAL_DIALGA",
     "p05p03a1": "SKY_OBJ_STOCKADE_ROPES",
     "p05p03a2": "SKY_OBJ_STOCKADE_SLASH",
+    "d21p41a1": "SKY_OBJ_SPIRIT_SWIRL",
+    "d21p41a2": "SKY_OBJ_ODD_KEYSTONE",
 }
 
 # script actor -> the SSA actor standing in for it (m03d0312 places NPC_TEST001 for Kecleon)
@@ -374,7 +377,11 @@ LEVELS_CAFE = {"P01P01A": "SKY_CROSSROADS_CAFE", "P01P03A": "SKY_CROSSROADS_CAFE
 LEVELS_CH14 = {"V17P03A": "SKY_FUTURE_VIEW_CH14", "V17P02A": "SKY_FUTURE_CLIFFS", "P05P01A": "SKY_FUTURE_THRONE",
                "P05P02A": "SKY_FUTURE_JAIL", "P05P02A2": "SKY_FUTURE_JAIL_OPEN", "P05P03A": "SKY_STOCKADE",
                "P05P04A": "SKY_STOCKADE_EXIT", "D18P11A": "SKY_CHASM_CAVE_WAY_IN",
-               "T01P01A": "SKY_TREASURE_TOWN_SQUARE_CH14"}
+               "T01P01A": "SKY_TREASURE_TOWN_SQUARE_CH14",
+               # its M18 scripts, on gs198 (slot d10p01)
+               "D19P11A": "SKY_DARK_HILL_WAY_IN", "D20P11A": "SKY_SEALED_RUIN_WAY_IN",
+               "D21P21A": "SKY_SEALED_RUIN_HALL", "D21P41A": "SKY_SEALED_RUIN_PIT",
+               "P06P01A": "SKY_FUTURE_CAPTIVES"}
 LEVELS_CHAPTER = {10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11, 14: LEVELS_CH12, 15: LEVELS_CH13, 16: LEVELS_CH14,
                   CAFE_CHAPTER: LEVELS_CAFE}
 BLACK_MAPS = {10: "SKY_UPPER_STEAM_CAVE", 11: "SKY_GUILD_B2F_CH10", 12: "SKY_FAR_AMP_PLAINS",
@@ -441,7 +448,11 @@ DUNGEON_OPEN = {3: "RESCUE_DUNGEON_THUNDERWAVE_CAVE",
                 # Amp Clearing (Red's Sky Tower)
                 17: "RESCUE_DUNGEON_MT_FREEZE", 18: "RESCUE_DUNGEON_MT_FREEZE", 19: "RESCUE_DUNGEON_SKY_TOWER",
                 # chapter 12: Crystal Cave, Crystal Crossing (Red's Stormy Sea, Silver Trench)
-                24: "RESCUE_DUNGEON_STORMY_SEA", 25: "RESCUE_DUNGEON_SILVER_TRENCH"}
+                24: "RESCUE_DUNGEON_STORMY_SEA", 25: "RESCUE_DUNGEON_SILVER_TRENCH",
+                # chapter 14: Chasm Cave, Dark Hill, Sealed Ruin (Red's Fiery Field, Northwind
+                # Field, Solar Cave)
+                27: "RESCUE_DUNGEON_FIERY_FIELD", 28: "RESCUE_DUNGEON_NORTHWIND_FIELD",
+                29: "RESCUE_DUNGEON_SOLAR_CAVE"}
 # chapter 3: the event scripts (sky_ch3_events.h) enter Mt. Bristle (Red's Mt. Steel run)
 # and its peak (SCRIPT_DUNGEON_3), SkyChapter3.md "Mt. Bristle": the scene ends there
 DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3",
@@ -463,7 +474,11 @@ DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3",
                 # chapter 11's M14 part: Quicksand Cave, Quicksand Pit, Underground Lake (Mesprit)
                 21: "SKY_TOWER_SUMMIT", 22: "UPROAR_FOREST", 23: "HOWLING_FOREST",
                 # chapter 12 (SkyChapter12.md): Crystal Cave, Crystal Crossing, Crystal Lake (Grovyle)
-                24: "STORMY_SEA", 25: "SILVER_TRENCH", 26: "PITFALL_VALLEY"}
+                24: "STORMY_SEA", 25: "SILVER_TRENCH", 26: "PITFALL_VALLEY",
+                # chapter 14 (SkyChapter14.md): Chasm Cave, Dark Hill, Sealed Ruin, its pit and
+                # Spiritomb's floor
+                27: "FIERY_FIELD", 28: "NORTHWIND_FIELD", 29: "SOLAR_CAVE", 30: "LIGHTNING_FIELD",
+                31: "DARKNIGHT_RELIC"}
 # EoS's guild boards -> Red's job board (Pelipper's, re-skinned), each straight
 # to its own list (B closes it, as EoS's): the usual jobs on the Job Bulletin
 # Board, the outlaws on the Outlaw Notice Board (src/textbox.c, src/pelipper_board.c)
@@ -3890,8 +3905,8 @@ CHAPTER14_STATION = [
     ("P05P02A", "m17a0301", 0), ("P05P03A", "m17a0302", 0), ("P05P04A", "m17a0401", 0), ("V17P03A", "m17a0402", 0),
     ("P05P04A", "m17a0403", 0), ("D18P11A", "m17a0501", 0), ("T01P01A", "m16d0122", 0),
     ("D18P11A", "m17a0504", 0),
-    # EVENT_M17_06: into Chasm Cave (EVENT_M17_07, the faint, m17a0701, comes with the dungeon)
-    ("D18P11A", "m17a0601", 0),
+    # EVENT_M17_06: into Chasm Cave; EVENT_M17_07: after fainting in it
+    ("D18P11A", "m17a0601", 0), ("D18P11A", "m17a0701", 0),
 ]
 
 
@@ -3907,6 +3922,39 @@ def chapter14_station(rom, out: Path) -> int:
     out.write_text(sf.text(["Explorers of Sky chapter 14 (EoS's M17 scripts) on its station gs196",
                             "(SkyChapter14.md), in play order. Translated by tools/event_editor/eos_import.py",
                             "--chapter14-station; group 0 is a placeholder."]))
+    st = sf.stats()
+    print(f"{out}: {len(sf.groups)} groups, {st['translated']} commands translated, {st['todo']} TODO")
+    for n in sf.notes:
+        print(f"note: {n}", file=sys.stderr)
+    return 0
+
+
+# Chapter 14's second half (EoS's m17a0701 is on gs196 with its first): the M18 scripts
+# from the way up to Dark Hill to the Sealed Ruin's pit (m18b1401 is chapter 15's card)
+CHAPTER14B_STATION = [
+    # EVENT_M18_01: Chasm Cave behind them, the way up to Dark Hill ((19, 1)); _02: its way on; _03: a faint
+    ("D19P11A", "m18a0101", 0), ("D19P11A", "m18a0201", 0), ("D19P11A", "m18a0301", 0),
+    # EVENT_M18_04_05 ((19, 2)): the captives, the Sealed Ruin's way in; _06, _07
+    ("P06P01A", "m18a0401", 0), ("D20P11A", "m18b0501", 0), ("D20P11A", "m18b0601", 0), ("D20P11A", "m18b0701", 0),
+    # EVENT_M18_08 / _09: the hall, Spiritomb's ruin ((19, 3)); _10: a faint
+    ("D21P21A", "m18b0801", 0), ("D21P21A", "m18b0901", 0), ("D21P41A", "m18b0902", 0), ("D21P21A", "m18b1002", 0),
+    # EVENT_M18_11 / _12: Spiritomb ((19, 4)); _13_14: after it
+    ("D21P41A", "m18b1101", 0), ("D21P41A", "m18b1201", 0), ("D21P41A", "m18b1301", 0),
+]
+
+
+def chapter14b_station(rom, out: Path) -> int:
+    """Chapter 14's M18 scenes as one draft of gs198's scene file (groups 1.., in play order)."""
+    if rom is None:
+        raise SystemExit("--chapter14b-station needs the EoS ROM")
+    sf = SceneFile("D10P01", rom, prefix="s_gs198_", debug_file="src/data/ground/sky/ground_data_d10p01_station.h",
+                   first_group=CHAPTER14_FIRST_GROUP, chapter=16)
+    load_items(rom, sf)
+    for level, name, sector in CHAPTER14B_STATION:
+        sf.add(*rom.load(f"SCRIPT/{level}/{name}"), sector=sector)
+    out.write_text(sf.text(["Explorers of Sky chapter 14, second half (EoS's M18 scripts) on its station gs198",
+                            "(SkyChapter14.md), in play order. Translated by tools/event_editor/eos_import.py",
+                            "--chapter14b-station; group 0 is a placeholder."]))
     st = sf.stats()
     print(f"{out}: {len(sf.groups)} groups, {st['translated']} commands translated, {st['todo']} TODO")
     for n in sf.notes:
@@ -4115,6 +4163,8 @@ def main(argv=None) -> int:
                     help="all of chapter 10 in play order as one draft of gs190's scene file (CHAPTER10_STATION)")
     ap.add_argument("--chapter14-station", metavar="FILE",
                     help="write chapter 14's station scenes (SkyChapter14.md) as a draft of its station's file")
+    ap.add_argument("--chapter14b-station", metavar="FILE",
+                    help="write chapter 14's station scenes (SkyChapter14.md) as a draft of its station's file")
     ap.add_argument("--chapter13-station", metavar="FILE",
                     help="all of chapter 13 in play order as one draft of gs195's scene file (CHAPTER13_STATION)")
     ap.add_argument("--chapter12-station", metavar="FILE",
@@ -4149,6 +4199,8 @@ def main(argv=None) -> int:
         return chapter10_station(rom, Path(args.chapter10_station))
     if args.chapter14_station:
         return chapter14_station(rom, Path(args.chapter14_station))
+    if args.chapter14b_station:
+        return chapter14b_station(rom, Path(args.chapter14b_station))
     if args.chapter13_station:
         return chapter13_station(rom, Path(args.chapter13_station))
     if args.chapter12_station:

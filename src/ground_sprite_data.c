@@ -72,6 +72,8 @@ const char *const gUnknown_81178F4[] = {
     "primaldialgac", /* 65: 0x141 */
     "stockaderopesc", /* 66: 0x142 */
     "stockadeslashc", /* 67: 0x143 */
+    "spiritswirlc", /* 68: 0x144 */
+    "oddkeystonec", /* 69: 0x145 */
 #endif
     NULL
 };
@@ -279,6 +281,10 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 2, 0x142, "stockaderopesp" },
     /* the stockade: the Sableye's Fury Swipes (m17a0302) (EoS GROUND/p05p03a2.wan) */
     { 2, 0x143, "stockadeslashp" },
+    /* the spirits swirling round the keystone (m18b1101) (EoS GROUND/d21p41a1.wan) */
+    { 1, 0x144, "spiritswirlp" },
+    /* the Odd Keystone (m18b0902) (EoS GROUND/d21p41a2.wan) */
+    { 1, 0x145, "oddkeystonep" },
 #endif
     { -1, 0x000, NULL }
 };

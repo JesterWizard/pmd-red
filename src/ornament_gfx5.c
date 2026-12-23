@@ -79,4 +79,6 @@
 #include "data/ornament/primaldialga.h"
 #include "data/ornament/stockaderopes.h"
 #include "data/ornament/stockadeslash.h"
+#include "data/ornament/spiritswirl.h"
+#include "data/ornament/oddkeystone.h"
 #endif

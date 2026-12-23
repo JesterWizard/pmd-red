@@ -182,6 +182,8 @@ static const struct GroundObjectTypeData sSkyGroundObjectTypes[] = {
     [SKY_OBJ_DIMENSION_HOLE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
     [SKY_OBJ_PRIMAL_DIALGA - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
     [SKY_OBJ_STOCKADE_ROPES - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    [SKY_OBJ_SPIRIT_SWIRL - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    [SKY_OBJ_ODD_KEYSTONE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
     [SKY_OBJ_STOCKADE_SLASH - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
 };
 #endif

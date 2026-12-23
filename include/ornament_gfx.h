@@ -98,6 +98,10 @@ extern const SiroArchive gAxStockaderopes;
 extern const RGB_Struct gStockaderopesPal[];
 extern const SiroArchive gAxStockadeslash;
 extern const RGB_Struct gStockadeslashPal[];
+extern const SiroArchive gAxSpiritswirl;
+extern const RGB_Struct gSpiritswirlPal[];
+extern const SiroArchive gAxOddkeystone;
+extern const RGB_Struct gOddkeystonePal[];
 #endif
 extern const SiroArchive gAxFlag00;
 extern const RGB_Struct gFlag01Pal[];
