@@ -48,9 +48,9 @@ The EoS ROM is never committed. Only the converted map files are:
 | `MAP_SKY_GROVYLE_CLOSEUP` | `EV0312A` | `v03p12a` | 1195 (streamed) |
 
 The chapter-2 maps (from `MAP_SKY_GUILD_ENTRANCE`) and what was left out of
-them: [SkyChapter2.md](SkyCh2MapsAndCGs.md#ground-maps); the chapter-3 maps (from
+them: [SkyChapter2.md](SkyChapter2.md#ground-maps); the chapter-3 maps (from
 `MAP_SKY_TREASURE_TOWN_SQUARE`), the two cropped ones and the river left
-still on the square: [SkyChapter3.md](SkyCh3MapsAndCGs.md#ground-maps). Where EoS has two levels
+still on the square: [SkyChapter3.md](SkyChapter3.md#ground-maps). Where EoS has two levels
 over one BPC (g01p01b / g01p01b2, g01p04a / g01p04a2, g01p07a / g01p07c),
 the demake shares the files the same way: a `<STEM>2m` BMA, or one map's
 BPC and BMA under another's BPL (`gMapFilesTable` names each file).
@@ -128,7 +128,7 @@ block is inserted under `#ifdef SKY_STORY` and later indices shift by
 `SELECT_MAP` also selects the script file of the map in `gMapScriptTable`, so
 each EoS map points at the station file whose groups use it (gs178 for the
 beach, guild and storm scenes, gs179 for Beach Cave Pit, gs180 for every
-chapter-2 map: [SkyChapter2.md](SkyCh2MapsAndCGs.md#station-gs180), gs181 for
-every chapter-3 map: [SkyChapter3.md](SkyCh3MapsAndCGs.md#station-gs181)).
+chapter-2 map: [SkyChapter2.md](SkyChapter2.md#station-gs180), gs181 for
+every chapter-3 map: [SkyChapter3.md](SkyChapter3.md#station-gs181)).
 
 ---

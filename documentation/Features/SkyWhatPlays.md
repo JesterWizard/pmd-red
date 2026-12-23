@@ -36,8 +36,8 @@ no Quiet, Rash or Bold, but every EoS hero is still reachable). Then:
 | 8 | m01a0401 | Beach Cave Pit (B5F) | The EoS Pit room and background, "In the Depths of the Pit", pre-fight dialogue, then the Zubat & Koffing fight ("Boss Battle") |
 | 9 | m01a0701 | `d01p41a` Beach Cave Pit | The thieves give the fragment back and flee |
 | 10 | m01a0702 | `d01p11b` beach (sunset) | The Relic Fragment; "Form a team / Say no"; "And so..." |
-| 11 | — | — | The save prompt; chapter 2 (card, the guild, Drenched Bluff, the faint path): [SkyChapter2.md](SkyCh2WhatPlays.md#what-plays) |
-| 12 | — | — | After chapter 2's good night: chapter 3 (card, Treasure Town, Mt. Bristle, the dream): [SkyChapter3.md](SkyCh3WhatPlays.md#what-plays) |
+| 11 | — | — | The save prompt; chapter 2 (card, the guild, Drenched Bluff, the faint path): [SkyChapter2.md](SkyChapter2.md#what-plays) |
+| 12 | — | — | After chapter 2's good night: chapter 3 (card, Treasure Town, Mt. Bristle, the dream): [SkyChapter3.md](SkyChapter3.md#what-plays) |
 | 13 | m03a1314, then the demo end | `v03p12a` | The save prompt, "The demo ends here. Look forward to updates!", the title |
 
 The Relic Fragment is a ground object (EoS `GROUND/g01p01a1.wan`, ornament

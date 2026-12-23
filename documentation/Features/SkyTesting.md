@@ -315,18 +315,18 @@ make DEBUG_BOOT_EVENT=EVENT_DIVIDE DEBUG_BOOT_FLOOR=5
   n, with the stat gains and moves of each level on the way.
 - `DEBUG_BOOT_EVENT=SKY_CH2_START`: chapter 2 from its start (scenario
   (3,0), EVENT_DIVIDE: the card, then the guild), as after chapter 1's save
-  ([SkyChapter2.md](SkyCh2WhatPlays.md#debug-boot)).
+  ([SkyChapter2.md](SkyChapter2.md#debug-boot)).
 - `DEBUG_BOOT_EVENT=SKY_DRENCHED_BLUFF_DEBUG_EVENT`: straight into chapter 2's
   Drenched Bluff at scenario (3,3) (see
-  [SkyChapter2.md](SkyCh2DrenchedBluff.md#debug-boot)); with `DEBUG_BOOT_LEVEL=8` the
+  [SkyChapter2.md](SkyChapter2.md#debug-boot-1)); with `DEBUG_BOOT_LEVEL=8` the
   team survives it, with `DEBUG_BOOT_FLOOR=6` it starts on the last floor.
 - `DEBUG_BOOT_EVENT=SKY_CH3_START`: chapter 3 from its start (scenario (4,0),
   EVENT_DIVIDE: the card, then the morning), as after chapter 2's good night
-  ([SkyChapter3.md](SkyCh3WhatPlays.md#what-plays)).
+  ([SkyChapter3.md](SkyChapter3.md#what-plays)).
 - `DEBUG_BOOT_EVENT=SKY_MT_BRISTLE_DEBUG_EVENT` / `SKY_MT_BRISTLE_PEAK_DEBUG_EVENT`:
   straight into chapter 3's Mt. Bristle at scenario (4,5), or into the peak's
   Drowzee fight at (4,6) (see
-  [SkyChapter3.md](SkyCh3MtBristle.md#debug-boot)); with `DEBUG_BOOT_LEVEL=15`
+  [SkyChapter3.md](SkyChapter3.md#debug-boot)); with `DEBUG_BOOT_LEVEL=15`
   the team clears Mt. Bristle and beats Drowzee.
 
 Then drive it with `mgba_shot` (A every 60 frames reaches the dungeon at about

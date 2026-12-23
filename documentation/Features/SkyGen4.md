@@ -28,13 +28,13 @@ moves, from [`tools/make_sky_gen4_data.py`](../../tools/make_sky_gen4_data.py)
   learnset, so old species can learn Gen 4 moves.
 - **Portraits**: EoS's `FONT/kaomado.kao` faces, each of Red's 13 emotions EoS
   has, plus EoS's Dizzy (13) and Sigh (16), which the story scripts use and the
-  sky build's portrait code can show ([SkyChapter2.md](SkyCh2Sprites.md#portraits))
+  sky build's portrait code can show ([SkyChapter2.md](SkyChapter2.md#portraits))
   ([`tools/make_sky_gen4_portraits.py`](../../tools/make_sky_gen4_portraits.py)
   → `graphics/portraits/<species>/`, built by `tools/convert_custom_portraits.py`
   into the custom portrait archive under `SKY_STORY`).
   The same tool exports EoS's faces for every Red hero / partner choice and
   for Zubat, Koffing and chapter 2's Red species (see
-  [SkyChapter2.md](SkyCh2Sprites.md#portraits)) into
+  [SkyChapter2.md](SkyChapter2.md#portraits)) into
   `graphics/portraits_sky/<species>/`; in the sky
   build they replace those species' Red faces (Red's Charmander "Determined"
   grins, EoS's frowns), the vanilla build keeps Red's.
@@ -76,7 +76,7 @@ moves, from [`tools/make_sky_gen4_data.py`](../../tools/make_sky_gen4_data.py)
   ones and Munchlax regenerated in place). Psyduck, Machop and Cubone keep
   Red's sprites, whose 28 groups are EoS's. Chapter 1's lying / getting-up
   poses (`INIT_SLEEP_FUNC`, `WAKEUP_FUNC`: groups 13 and 14) are EoS's for
-  everyone now. Details: [SkyChapter2.md](SkyCh2Sprites.md#hero-and-partner).
+  everyone now. Details: [SkyChapter2.md](SkyChapter2.md#hero-and-partner).
 - **Chapter 2's ground actors** (Chatot, Loudred, Dugtrio, Sunflora, Bidoof,
   Chimecho, Corphish, Croagunk, Spoink, Wurmple, Swellow, Pidgey, Ledyba,
   Seedot, and chapter 1's Wigglytuff and Diglett kinds) are EoS's sprites in
@@ -85,7 +85,7 @@ moves, from [`tools/make_sky_gen4_data.py`](../../tools/make_sky_gen4_data.py)
   `SetAnimation` ids sit at a different index in Red's table (42-44 are Red's
   30-32). The full id translation, the guild gate / Exploration Team Kit /
   dinner / pearl objects (`SKY_OBJ_*` 72-75) and their portraits are in
-  [SkyChapter2.md](SkyCh2Sprites.md#sprites).
+  [SkyChapter2.md](SkyChapter2.md#sprites).
 - **Chapter 3's ground actors** (Marill, Azurill, Drowzee, the Kecleon
   brothers, Bibarel, Magnezone, Magnemite, Grovyle, and the Treasure Town,
   guild and crossroads folk of its free roam) the same way: kinds
@@ -95,7 +95,7 @@ moves, from [`tools/make_sky_gen4_data.py`](../../tools/make_sky_gen4_data.py)
   id 53 (sky only). Objects `SKY_OBJ_*` 76-85 (the outlaw board's panel, the
   apple, the town's totem poles 3 and 4 on one merged extend palette, the
   dojo warp, the visions' objects) and the portraits (now with Stunned): see
-  [SkyChapter3.md](SkyCh3Sprites.md#sprites).
+  [SkyChapter3.md](SkyChapter3.md#sprites).
 
 ![Turtwig and Piplup on the beach, the Relic Fragment in Beach Cave Pit, Shellos using Mud Bomb, the fragment after the theft](images/sky_demake_gen4.png)
 

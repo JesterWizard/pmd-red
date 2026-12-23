@@ -225,7 +225,7 @@ Red's portraits have only the first 13. In the sky build, `DIZZY`, `SIGH` and `S
 show EoS's face where the species has one (exported by
 `tools/make_sky_gen4_portraits.py`) and Normal where it has none (Psyduck,
 Machop, Cubone, most townsfolk). How the portrait code holds them:
-[SkyChapter2.md](Features/SkyCh2Sprites.md#portraits).
+[SkyChapter2.md](Features/SkyChapter2.md#portraits).
 
 ## Import from EoS
 
