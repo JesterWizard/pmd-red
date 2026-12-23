@@ -76,7 +76,7 @@ script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_CROSSROADS_CH13   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
-    FADE_IN wait=TRUE frames=0
+    # eos: screen_FadeIn (not here: the screen stays black into the chapter card)
     SET_PLACE_MODE 4
     BGM_STOP
     SKY_CHAPTER_CARD 13   # EoS chapter card "Dusknoir's Secret" (back_SetBanner2(LEVEL_V05P02A, 0, 156, 144, 13,)

@@ -149,6 +149,11 @@ void SkyScream_Stop(void)
 #define TS_RING_TILE 41     /* 16 x 16 */
 #define TS_BALL_TILE 45     /* 16 x 16 */
 #define TS_TILES 49
+/* the bolt's zigzags, drawn once at the start: drawing one takes so long that
+ * the scrolling picture behind tore */
+#define TS_BOLTS 4
+#define TS_BOLT_TILES 40
+#define TS_VARIANT_TILE(n) (TS_TILES + (n) * TS_BOLT_TILES)
 #define TS_DELAY 10         /* frames before the bolt comes in */
 #define TS_SPEED 3          /* px a frame */
 #define TS_CROSS ((DISPLAY_WIDTH + 16) / TS_SPEED)
@@ -177,12 +182,13 @@ static void TimeStop_Plot(s32 tile0, s32 wTiles, s32 x, s32 y, s32 c, bool8 unde
     *w = (*w & ~(0xFu << sh)) | ((u32)c << sh);
 }
 
-static void TimeStop_DrawBolt(void)
+static void TimeStop_DrawBolt(s32 variant)
 {
     s32 x = 8, y = 0, yy, i;
+    s32 tile = TS_VARIANT_TILE(variant);
 
     for (i = 0; i < 40 * 8; i++)
-        sTimeStopGfx[TS_BOLT_TILE * 8 + i] = 0;
+        sTimeStopGfx[tile * 8 + i] = 0;
     while (y < 160) {
         s32 ny = y + 4 + TimeStop_Rand(10);
         s32 nx = 3 + TimeStop_Rand(10);
@@ -195,16 +201,21 @@ static void TimeStop_DrawBolt(void)
             s32 a = px < cx ? px : cx, b = px < cx ? cx : px, xx;
 
             for (xx = a; xx <= b; xx++) {
-                TimeStop_Plot(TS_BOLT_TILE, 2, xx, yy, 1, FALSE);
-                TimeStop_Plot(TS_BOLT_TILE, 2, xx - 1, yy, 3, TRUE);
-                TimeStop_Plot(TS_BOLT_TILE, 2, xx + 1, yy, 3, TRUE);
+                TimeStop_Plot(tile, 2, xx, yy, 1, FALSE);
+                TimeStop_Plot(tile, 2, xx - 1, yy, 3, TRUE);
+                TimeStop_Plot(tile, 2, xx + 1, yy, 3, TRUE);
             }
             px = cx;
         }
         x = nx;
         y = ny;
     }
-    CpuCopy32(&sTimeStopGfx[TS_BOLT_TILE * 8], SCREAM_VRAM, 40 * 32);
+}
+
+static void TimeStop_ShowBolt(s32 variant)
+{
+    CpuCopy32(&sTimeStopGfx[TS_VARIANT_TILE(variant) * 8], (u8 *)SCREAM_VRAM + TS_BOLT_TILE * 32,
+              TS_BOLT_TILES * 32);
 }
 
 static void TimeStop_DrawFixed(void)
@@ -255,7 +266,7 @@ static void TimeStop_Start(s32 mode)
         for (i = 0; i < 16; i++)
             sSavedPal[i] = SkyPaletteFade_GetColor(SCREAM_PAL_BASE + i);
     }
-    sTimeStopGfx = MemoryAlloc(TS_TILES * 32, MEMALLOC_GROUP_0);
+    sTimeStopGfx = MemoryAlloc(TS_VARIANT_TILE(TS_BOLTS) * 32, MEMALLOC_GROUP_0);
     if (sTimeStopGfx == NULL) {
         SkyScream_Stop();
         return;
@@ -264,7 +275,9 @@ static void TimeStop_Start(s32 mode)
         sub_8003810(SCREAM_PAL_BASE + i, sBoltPal[i]);
     sTimeStopSeed = 0x5EED0000 + mode;
     TimeStop_DrawFixed();
-    TimeStop_DrawBolt();
+    for (i = 0; i < TS_BOLTS; i++)
+        TimeStop_DrawBolt(i);
+    TimeStop_ShowBolt(0);
     sScreamMode = mode;
     sScreamTimer = 0;
     REG_DISPCNT |= DISPCNT_OBJ_ON;
@@ -285,7 +298,7 @@ static void TimeStop_Draw(s32 t)
         return;
     x = left ? DISPLAY_WIDTH - TS_SPEED * s : -16 + TS_SPEED * s;
     if ((s % 3) == 0)
-        TimeStop_DrawBolt();
+        TimeStop_ShowBolt((s / 3) % TS_BOLTS);
     for (i = 0; i < 5; i++)
         AddPlain(TS_BOLT_TILE, 2, 2, x, i * 32);
     /* sparks along it, rings and the ball a little behind (the stone side) */
