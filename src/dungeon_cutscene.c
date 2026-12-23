@@ -124,7 +124,7 @@ void sub_80847D4(void)
     if (SkyStory_TrySetBeachCavePitCutscene() || SkyStory_TrySetMtBristlePeakCutscene()
         || SkyStory_TrySetSteamCavePeakCutscene() || SkyStory_TrySetAmpClearingCutscene()
         || SkyStory_TrySetUndergroundLakeCutscene() || SkyStory_TrySetCrystalLakeCutscene()
-        || SkyStory_TrySetSpiritombCutscene()) {
+        || SkyStory_TrySetSpiritombCutscene() || SkyStory_TrySetBrinePitCutscene()) {
         FlushTempCutsceneFlags();
         return;
     }
@@ -223,6 +223,9 @@ void sub_80848F0(void)
             break;
         case CUTSCENE_SPIRITOMB:
             SkyStory_SpiritombSetup();
+            break;
+        case CUTSCENE_SKY_BRINE_PIT:
+            SkyStory_BrinePitSetup();
             break;
 #endif
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT1:
@@ -420,6 +423,9 @@ void DisplayPreFightDialogue(void)
             break;
         case CUTSCENE_SPIRITOMB:
             SkyStory_SpiritombPreFightDialogue();
+            break;
+        case CUTSCENE_SKY_BRINE_PIT:
+            SkyStory_BrinePitPreFightDialogue();
             break;
 #endif
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT1:
@@ -631,6 +637,9 @@ void HandleBossFaint_Async(Entity *entity, u8 monsterBehavior, bool8 transformed
             break;
         case CUTSCENE_SPIRITOMB:
             SkyStory_HandleSpiritombBossFaint(monsterBehavior);
+            break;
+        case CUTSCENE_SKY_BRINE_PIT:
+            SkyStory_HandleBrinePitBossFaint(monsterBehavior);
             break;
 #endif
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT1:

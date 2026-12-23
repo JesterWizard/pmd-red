@@ -197,6 +197,15 @@ static const struct GroundObjectTypeData sSkyGroundObjectTypes[] = {
     [SKY_OBJ_H02P99C1 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
     [SKY_OBJ_H02P99C2 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
     [SKY_OBJ_V21P02A1 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    [SKY_OBJ_V22P01A1 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    [SKY_OBJ_V22P02A1 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    [SKY_OBJ_V22P02A2 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    [SKY_OBJ_V22P03A1 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    [SKY_OBJ_V22P03A2 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    [SKY_OBJ_P11P01A2 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    [SKY_OBJ_P11P01A3 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    [SKY_OBJ_V23P04A1 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    [SKY_OBJ_V23P04A2 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
 };
 #endif
 

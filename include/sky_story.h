@@ -106,6 +106,15 @@
 #define SKY_OBJ_H02P99C1         139 /* EoS GROUND/h02p99c1.wan: the bluff at night */
 #define SKY_OBJ_H02P99C2         140 /* EoS GROUND/h02p99c2.wan: the bluff at night */
 #define SKY_OBJ_V21P02A1         141 /* EoS GROUND/v21p02a1.wan: the view from the bluff */
+#define SKY_OBJ_V22P01A1         142 /* EoS GROUND/v22p01a1.wan: Chapter 18: v22p01a1 (the crossing) */
+#define SKY_OBJ_V22P02A1         143 /* EoS GROUND/v22p02a1.wan: Chapter 18: v22p02a1 (the crossing) */
+#define SKY_OBJ_V22P02A2         144 /* EoS GROUND/v22p02a2.wan: Chapter 18: v22p02a2 (the crossing) */
+#define SKY_OBJ_V22P03A1         145 /* EoS GROUND/v22p03a1.wan: Chapter 18: v22p03a1 (the crossing) */
+#define SKY_OBJ_V22P03A2         146 /* EoS GROUND/v22p03a2.wan: Chapter 18: v22p03a2 (the crossing) */
+#define SKY_OBJ_P11P01A2         147 /* EoS GROUND/p11p01a2.wan: Chapter 18: p11p01a2 */
+#define SKY_OBJ_P11P01A3         148 /* EoS GROUND/p11p01a3.wan: Chapter 18: p11p01a3 */
+#define SKY_OBJ_V23P04A1         149 /* EoS GROUND/v23p04a1.wan: Chapter 18: v23p04a1 */
+#define SKY_OBJ_V23P04A2         150 /* EoS GROUND/v23p04a2.wan: Chapter 18: v23p04a2 */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -239,7 +248,12 @@
 #define SKY_LIVES_SPIRITOMB       249 /* NPC_MIKARUGE: the Sealed Ruin's Spiritomb */
 /* Chapter 15 (documentation/Features/SkyChapter15.md) */
 #define SKY_LIVES_CELEBI          250 /* NPC_SEREBII: the pink Celebi of the future */
-#define SKY_LIVES_KIND_COUNT 104
+#define SKY_LIVES_LAPRAS          251 /* NPC_RAPURASU: the Lapras that carries the team to the Hidden Land */
+/* Chapter 18's Brine Cave: Kabutops and its two Omastar */
+#define SKY_LIVES_KABUTOPS        252 /* NPC_KABUTOPUSU */
+#define SKY_LIVES_OMASTAR1        253 /* NPC_OMUSUTAA */
+#define SKY_LIVES_OMASTAR2        254 /* NPC_OMUSUTAA2 */
+#define SKY_LIVES_KIND_COUNT 108
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -296,6 +310,8 @@ bool8 SkyStory_IsCrystalLake(u8 dungeonId);
  * Relic Spiritomb's floor (EoS 27-31). */
 bool8 SkyStory_IsChapter14Dungeon(u8 dungeonId);
 bool8 SkyStory_IsSpiritombRoom(u8 dungeonId);
+bool8 SkyStory_IsBrinePit(u8 dungeonId);
+bool8 SkyStory_IsChapter18Dungeon(u8 dungeonId);
 /* Chapter 15's (documentation/Features/SkyChapter15.md): Southern Cavern plays
  * Dusk Forest, Wyvern Hill Deep Dusk Forest (EoS 32, 33). */
 bool8 SkyStory_IsChapter15Dungeon(u8 dungeonId);
@@ -402,6 +418,10 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 /* Chapter 16's (documentation/Features/SkyChapter16.md): Brine Cave draws EoS
  * tileset 37 (B1F-B8F) on Red id 0x20 and 38 (from B9F) on 0x21. */
 #define SKY_BRINE_CAVE_TILESET 0x20
+/* Chapter 18's Brine Cave, Lower Brine Cave and Brine Cave Pit (a pre-drawn id) */
+#define SKY_BRINE_SEA_CAVE_TILESET 0x36
+#define SKY_LOWER_BRINE_TILESET 0x37
+#define SKY_BRINE_PIT_TILESET 0x46
 #define SKY_BRINE_CAVE_DEEP_TILESET 0x21
 /* Marowak Dojo: EoS's own dungeon.bin tilesets (the type mazes, Explorer and
  * Final Maze; src/sky_dungeon_tileset.c draws them, the Red id only keeps the
@@ -513,6 +533,7 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_THE_POWER_OF_DARKNESS       985 /* EoS BGM_THE_POWER_OF_DARKNESS (chapter 15) */
 #define MUS_SKY_TREESHROUD_FOREST           986 /* EoS BGM_TREESHROUD_FOREST (chapter 16) */
 #define MUS_SKY_BRINE_CAVE                  987 /* EoS BGM_BRINE_CAVE (chapter 16) */
+#define MUS_SKY_LOWER_BRINE_CAVE            988 /* EoS BGM_LOWER_BRINE_CAVE (chapter 18) */
 #define MUS_SKY_STRONG_BLAST_NOISE          88 /* EoS BGM_STRONG_BLAST_NOISE (bgm0113): Primal Dialga's blast (chapter 15) */
 #define MUS_SKY_ANOTHER_STATIC_NOISE        89 /* EoS BGM_ANOTHER_STATIC_NOISE (bgm0114): after Celebi's light (chapter 15) */
 #define MUS_SKY_RAIN1                       84 /* EoS BGM_RAIN1 (bgm0106): the rain at the base camp (m10a0904) */
@@ -548,6 +569,12 @@ extern u8 gSkyBossExp;
 #define SE_SKY_EVENT_MAIN18_MIKARUGE_08      388 /* SE_NUM_EVENT_MAIN18_MIKARUGE_08 (0x1D17) */
 #define SE_SKY_EVENT_MAIN20_LIGHT_01         427 /* SE_NUM_EVENT_MAIN20_LIGHT_01 (0x1D10), chapter 16 */
 #define SE_SKY_EVENT_MAIN20_KAKIWAKE         428 /* SE_NUM_EVENT_MAIN20_KAKIWAKE (0x1D1A), chapter 16 */
+#define SE_SKY_EVENT_MAIN17_GANKOU            429 /* SE_NUM_EVENT_MAIN17_GANKOU (0x1C11), chapter 18 */
+#define SE_SKY_EVENT_MAIN23_CHAKUCHI          430 /* SE_NUM_EVENT_MAIN23_CHAKUCHI (0x1D13), chapter 18 */
+#define SE_SKY_EVENT_MAIN23_LIGHT_01_L        431 /* SE_NUM_EVENT_MAIN23_LIGHT_01_L (0x1D14), chapter 18 */
+#define SE_SKY_EVENT_MAIN23_LIGHT_02_L        432 /* SE_NUM_EVENT_MAIN23_LIGHT_02_L (0x1D15), chapter 18 */
+#define SE_SKY_EVENT_MAIN23_LIGHT_03_L        433 /* SE_NUM_EVENT_MAIN23_LIGHT_03_L (0x1D19), chapter 18 */
+#define SE_SKY_EVENT_MAIN26_LIGHT_03          434 /* SE_NUM_EVENT_MAIN26_LIGHT_03 (0x2106), chapter 18 */
 #define SE_SKY_RELIC_FRAGMENT               522 /* SE_NUM_EVENT_MAIN02_HAKO_01 (0x190A) */
 #define SE_SKY_FRAGMENT_TOSS                523 /* SE_NUM_EVENT_MAIN01_KAKERA_03 (0x1906) */
 #define SE_SKY_FLEE                         524 /* SE_NUM_EVENT_MAIN18_MIKARUGE_06 (0x1D06) */
@@ -1269,6 +1296,20 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH17_START                   EVENT_S04E01B_L001
 #define SKY_CH17_NIGHT_EVENT             EVENT_S04E01C_L001
 #define SKY_CH17_SPRING_EVENT            EVENT_S04E01D_L001
+/* Chapter 17's second half (src/data/ground/sky/sky_ch17b_events.h): EoS
+ * EVENT_M22_01_02 (START: (23, 0)) .. _08, and the beach path (the demo's end). */
+#define SKY_CH17B_START                  EVENT_S04E01E_L001
+#define SKY_CH17B_LEAVE_EVENT            EVENT_S04E01F_L001
+#define SKY_CH17B_DUNGEONS_EVENT         EVENT_S06E01B_L001
+#define SKY_CH17B_SQUARE_EVENT           EVENT_S06E01B_L002
+#define SKY_CH17B_BLUFF_EVENT            EVENT_S07E01A_L001
+#define SKY_CH17B_ROADS_EVENT            EVENT_S07E01A_L002
+#define SKY_CH17B_BEACH_EVENT            EVENT_S07E01A_L003
+#define SKY_CH18_START                   EVENT_S09E01A_L001
+#define SKY_CH18_CAVE                    EVENT_S09E01A_L002
+#define SKY_CH18_GETOUT_EVENT            EVENT_S09E01A_L003
+#define SKY_CH18_CAVE_ON_EVENT           EVENT_S09E01A_L004   /* the way in's free roam, going on */
+#define SKY_CH18_LOWER_ON_EVENT          EVENT_S09E01A_L005   /* the stop's */
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
  * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending
@@ -1421,6 +1462,10 @@ bool8 SkyStory_TrySetCrystalLakeCutscene(void);
 void SkyStory_CrystalLakeSetup(void);
 /* Spiritomb's floor (src/dungeon_cutscene_spiritomb.c). */
 bool8 SkyStory_TrySetSpiritombCutscene(void);
+bool8 SkyStory_TrySetBrinePitCutscene(void);
+void SkyStory_BrinePitSetup(void);
+void SkyStory_BrinePitPreFightDialogue(void);
+void SkyStory_HandleBrinePitBossFaint(u8 monsterBehavior);
 void SkyStory_SpiritombSetup(void);
 void SkyStory_SpiritombPreFightDialogue(void);
 void SkyStory_HandleSpiritombBossFaint(u8 monsterBehavior);

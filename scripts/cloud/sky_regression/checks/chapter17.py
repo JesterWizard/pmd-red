@@ -31,18 +31,42 @@ def ch17_night(t):
     return f"{r}; the free roam on {where} at {sc}"
 
 
-@check("ch17spring", "Torkoal at the Hot Spring runs EVENT_M21_06 to the demo's end at (23, 0); Continue shows the "
-                     "note, then the free roam")
+@check("ch17spring", "Torkoal at the Hot Spring runs EVENT_M21_06 (23, 0) and the next morning to the free roam "
+                     "on B2F at (23, 1)")
 def ch17_spring(t):
     yield from t.wait_event("ch17_spring")
     r = yield from maps_in_order(t, [("m21a0601", "MAP_SKY_HOT_SPRING_CH17"), ("m21a0701", "MAP_SKY_GUILD_B2F_CH17"),
-                                     ("m21a0802", "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH17")],
-                                 lambda f: t.events.get("ch17_saved") == f.n)
-    sc, where = t.run.data["ch17_saved"]
-    expect(sc == (23, 0), f"scenario {sc} at the save")
-    yield from t.wait_event("ch17_after_demo")
-    note = (t.run.data.get("ch17_demo_note") or "").replace("\n", " ")
-    expect("continue to play the game" in note and "until an update is released" in note, f"the note {note!r}")
-    sc2, where2 = t.run.data["ch17_after_demo"]
-    expect(sc2 == (23, 0), f"scenario {sc2} in the free roam")
-    return f"{r}; saved at {sc}; the demo's note, then the free roam on {where2}"
+                                     ("m21a0802", "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH17"),
+                                     ("m22a0101", "MAP_SKY_GUILD_B2F_CH18")],
+                                 lambda f: t.events.get("ch17_next") == f.n)
+    sc, where = t.run.data["ch17_next"]
+    expect(sc == (23, 1), f"scenario {sc}")
+    return f"{r}; the free roam on {where} at {sc}"
+
+
+@check("ch17b", "The morning (23, 1); leaving the guild plays m22a0302 (23, 2); the town's west end leads to "
+                "Sharpedo Bluff and Grovyle's letter (23, 3)")
+def ch17_second_half(t):
+    r = yield from maps_in_order(t, [("m22a0101", "MAP_SKY_GUILD_B2F_CH18"), ("m01d0722", "MAP_SKY_BEACH_DUSK_CH18"),
+                                     ("m22a0204", "MAP_SKY_GUILD_B2F_CH18"),
+                                     ("m22a0302", "MAP_SKY_CROSSROADS_CAFE_CH18"),
+                                     ("m22a0601", "MAP_SKY_SHARPEDO_BLUFF_CH18"),
+                                     ("m22a0602", "MAP_SKY_BLUFF_INSIDE_CH18")],
+                                 lambda f: t.events.get("ch17b_bluff") == f.n)
+    for name, want in (("ch17b_free", (23, 1)), ("ch17b_left", (23, 2)), ("ch17b_bluff", (23, 3))):
+        sc, where = t.run.data[name]
+        expect(sc == want, f"{name}: scenario {sc}")
+    return f"{r}; then the free roam on the bluff"
+
+
+@check("ch17beach", "The path to the beach at (23, 3) starts chapter 18: the beach, the night, the crossing, then "
+                    "the walk into Brine Cave")
+def ch17_beach(t):
+    yield from maps_in_order(t, [("m22a0901", "MAP_SKY_BEACH_DUSK_CH18B"), ("c00a0601", "MAP_SKY_GUILD_MESS_HALL"),
+                                 ("m22a1002", "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18B"),
+                                 ("m22a1003", "MAP_SKY_MOONLIT_SEA"), ("m22a1004", "MAP_SKY_SHORE_NIGHT"),
+                                 ("m23a0201", "MAP_SKY_BRINE_CAVE_MOUTH")],
+                             lambda f: t.events.get("ch17_cave") == f.n)
+    sc, loc = t.run.data["ch17_cave"]
+    expect(sc == (24, 1) and loc[0] == 41, f"in dungeon {loc} at {sc}")
+    return f"chapter 18 from the beach into Brine Cave at {sc}"

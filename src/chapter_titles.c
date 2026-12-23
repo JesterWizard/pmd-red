@@ -97,6 +97,9 @@ static const ChapterTitle sChapterTitles[CHAPTER_TITLE_COUNT] = {
     {  0, FRIEND_AREA_RAINBOW_PEAK,     _("Chapter 13"), _("Dusknoir's Secret") },         /* EoS m16a0101 */
     {  0, FRIEND_AREA_RAINBOW_PEAK,     _("Chapter 14"), _("Into the Future") },           /* EoS m17a0101 */
     {  0, FRIEND_AREA_NONE,             _("Chapter 15"), _("The Secret of the Planet's Paralysis") },   /* EoS m18b1401 */
+    {  0, FRIEND_AREA_NONE,             _("Chapter 16"), _("A New Dawn") },                /* EoS m20a0101 */
+    {  0, FRIEND_AREA_NONE,             _("Chapter 17"), _("The Guild's Crew") },          /* EoS m21a0101 */
+    {  0, FRIEND_AREA_NONE,             _("Chapter 18"), _("Lapras") },                    /* EoS m22a0901 */
 #else
     { 15, FRIEND_AREA_CRATER,           _("Chapter 9"),  _("Heart of the Volcano") },      /* Magma Cavern */
     { 16, FRIEND_AREA_STRATOS_LOOKOUT,  _("Chapter 10"), _("Toward the Sky") },            /* Sky Tower */

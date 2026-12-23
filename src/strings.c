@@ -869,7 +869,7 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_SILVER_TRENCH] = { _("Silver Trench"), _("Silver Trench")},
 #endif
 #ifdef SKY_STORY
-    [DUNGEON_METEOR_CAVE] = { _("Brine Cave"), _("Brine Cave")},   /* chapter 16 */
+    [DUNGEON_METEOR_CAVE] = { _("Treeshroud Forest"), _("Treeshroud Forest")},   /* chapter 16 */
 #else
     [DUNGEON_METEOR_CAVE] = { _("Meteor Cave"), _("Meteor Cave")},
 #endif
@@ -923,15 +923,27 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_DARKNIGHT_RELIC] = { _("Darknight Relic"), _("Darknight Relic")},
 #endif
     [DUNGEON_WONDROUS_SEA] = { _("Wondrous Sea"), _("Wondrous Sea")},
+#ifdef SKY_STORY
+    [DUNGEON_MURKY_CAVE] = { _("Brine Cave Pit"), _("Brine Cave Pit")},   /* chapter 18 */
+#else
     [DUNGEON_MURKY_CAVE] = { _("Murky Cave"), _("Murky Cave")},
+#endif
+#ifdef SKY_STORY
+    [DUNGEON_GRAND_SEA] = { _("Brine Cave"), _("Brine Cave")},   /* chapter 18 */
+#else
     [DUNGEON_GRAND_SEA] = { _("Grand Sea"), _("Grand Sea")},
+#endif
 #ifdef SKY_STORY
     [DUNGEON_UPROAR_FOREST] = { _("Quicksand Pit"), _("Quicksand Pit")},   /* chapter 11 */
 #else
     [DUNGEON_UPROAR_FOREST] = { _("Uproar Forest"), _("Uproar Forest")},
 #endif
     [DUNGEON_ODDITY_CAVE] = { _("Oddity Cave"), _("Oddity Cave")},
+#ifdef SKY_STORY
+    [DUNGEON_REMAINS_ISLAND] = { _("Lower Brine Cave"), _("Lower Brine Cave")},   /* chapter 18 */
+#else
     [DUNGEON_REMAINS_ISLAND] = { _("Remains Island"), _("Remains Island")},
+#endif
     [DUNGEON_MARVELOUS_SEA] = { _("Marvelous Sea"), _("Marvelous Sea")},
     [DUNGEON_FANTASY_STRAIT] = { _("Fantasy Strait"), _("Fantasy Strait")},
     [DUNGEON_ROCK_PATH] = { _("Rock Path"), _("Rock Path")},

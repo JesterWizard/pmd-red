@@ -145,7 +145,7 @@ class CutawaysFile(unittest.TestCase):
 
     def test_shipped(self):
         h = self.header(cutaways.CFG.read_text())
-        for line in ("#define SKY_CG_COUNT 35", "#define SKY_CG_PANS_AS_SHIPPED 1", "#define SKY_CG_FADE_FRAMES_PER_STEP 1",
+        for line in ("#define SKY_CG_COUNT 38", "#define SKY_CG_PANS_AS_SHIPPED 1", "#define SKY_CG_FADE_FRAMES_PER_STEP 1",
                      "#define SKY_CG_SKIP_AFTER 30", "#define SKY_CG_SEA_FRAMES 8", "#define SKY_CG_PAN_BEACH_NUM 3",
                      "#define SKY_CG_PAN_BEACH_DEN 5", "[SKY_CUTAWAY_GUILD_SKY] = { sGuildSkyGfx, sGuildSkyPal },",
                      "[SKY_CUTAWAY_SUNSET_SEA0 + 7] = { sSunsetSea7Gfx, sSunsetSea7Pal },"):

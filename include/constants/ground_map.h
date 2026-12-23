@@ -309,6 +309,15 @@ enum GroundMapID
     MAP_SKY_HOT_SPRING_SKY,  /* EoS V05P03A: the sky over the Hot Spring */
     MAP_SKY_WORLD_MAP,  /* EoS S01P01A: the world map (Chatot's map) */
     MAP_SKY_THAT_SHAPE,  /* EoS S02P01A: "That shape...": the red backdrop */
+    MAP_SKY_MOONLIT_SEA,  /* EoS V22P03A: The sea under the moon (chapter 18) */
+    MAP_SKY_SHORE_NIGHT,  /* EoS P10P01A: The shore at night (chapter 18) */
+    MAP_SKY_BRINE_PATTERN,  /* EoS V23P01A: Chapter 18: v23p01a */
+    MAP_SKY_BRINE_ALTAR,  /* EoS V23P04A: Chapter 18: v23p04a */
+    MAP_SKY_BRINE_CAVE_MOUTH,  /* EoS D25P11A: Chapter 18: d25p11a */
+    MAP_SKY_LOWER_BRINE_STOP,  /* EoS D26P21A: Chapter 18: d26p21a */
+    MAP_SKY_BRINE_PIT_WAY,  /* EoS D26P31A: Chapter 18: d26p31a */
+    MAP_SKY_BRINE_PIT_ARENA,  /* EoS D26P43A: Chapter 18: d26p43a */
+    MAP_SKY_LAPRAS_SHORE,  /* EoS P11P01A: Chapter 18: p11p01a */
     MAP_SKY_GUILD_B2F_CH5,
     MAP_SKY_GUILD_CREW_ROOM_CH5,
     MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH5,
@@ -494,6 +503,18 @@ enum GroundMapID
     MAP_SKY_TREASURE_TOWN_SQUARE_CH17,  /* MAP_SKY_TREASURE_TOWN_SQUARE_CH14's files, on chapter 17's station (gs200) */
     MAP_SKY_HOT_SPRING_CH17,  /* MAP_SKY_HOT_SPRING's files, on chapter 17's station (gs200) */
     MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH17,  /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13's files, on chapter 17's station (gs200) */
+    MAP_SKY_GUILD_B2F_CH18,  /* MAP_SKY_GUILD_B2F_CH13's files, on chapter 17's station (gs201) */
+    MAP_SKY_BEACH_DUSK_CH18,  /* MAP_SKY_BEACH_DUSK's files, on chapter 17's station (gs201) */
+    MAP_SKY_CROSSROADS_CH18,  /* MAP_SKY_CROSSROADS's files, on chapter 17's station (gs201) */
+    MAP_SKY_CROSSROADS_CAFE_CH18,  /* MAP_SKY_CROSSROADS_CAFE's files, on chapter 17's station (gs201) */
+    MAP_SKY_TREASURE_TOWN_SQUARE_CH18,  /* MAP_SKY_TREASURE_TOWN_SQUARE_CH14's files, on chapter 17's station (gs201) */
+    MAP_SKY_TREASURE_TOWN_WEST_CH18,  /* MAP_SKY_TREASURE_TOWN_WEST's files, on chapter 17's station (gs201) */
+    MAP_SKY_SHARPEDO_BLUFF_CH18,  /* MAP_SKY_SHARPEDO_BLUFF's files, on chapter 17's station (gs201) */
+    MAP_SKY_BLUFF_INSIDE_CH18,  /* MAP_SKY_BLUFF_INSIDE's files, on chapter 17's station (gs201) */
+    MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18,  /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13's files, on chapter 17's station (gs201) */
+    MAP_SKY_BEACH_DUSK_CH18B,  /* MAP_SKY_BEACH_DUSK's files, on chapter 18's station (gs202) */
+    MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18B,  /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13's files, on chapter 18's station (gs202) */
+    MAP_SKY_GUILD_B2F_CH18B,  /* MAP_SKY_GUILD_B2F_CH13's files, on chapter 18's station (gs203) */
 #endif
     MAP_COUNT,
 };

@@ -45,6 +45,9 @@ CHAPTERS = [
     "Dusknoir's\nSecret",  # EoS m16a0101
     "Into the\nFuture",  # EoS m17a0101 (two lines; back_SetBanner2(LEVEL_S04P01A, 0, 156, 124, 14): a black level)
     "The Secret of the\nPlanet's Paralysis",  # EoS m18b1401 (two lines; back_SetBanner2(LEVEL_V17P03A, 0, 256, 152, 15))
+    "A New Dawn",  # EoS m20a0101
+    "The Guild's\nCrew",  # EoS m21a0101 (two lines)
+    "Lapras",  # EoS m22a0901
 ]
 
 

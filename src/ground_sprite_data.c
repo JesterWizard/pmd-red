@@ -83,6 +83,15 @@ const char *const gUnknown_81178F4[] = {
     "springdc", /* 76: 0x14C */
     "bluffac", /* 77: 0x14D */
     "bluffviewc", /* 78: 0x14E */
+    "lapraswakec", /* 79: 0x14F */
+    "voyageac", /* 80: 0x150 */
+    "voyagebc", /* 81: 0x151 */
+    "moonseaac", /* 82: 0x152 */
+    "moonseabc", /* 83: 0x153 */
+    "shipac", /* 84: 0x154 */
+    "shipbc", /* 85: 0x155 */
+    "pitac", /* 86: 0x156 */
+    "pitbc", /* 87: 0x157 */
 #endif
     NULL
 };
@@ -318,6 +327,24 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 2, 0x14D, "bluffbp" },
     /* the view from the bluff (EoS GROUND/v21p02a1.wan) */
     { 2, 0x14E, "bluffviewp" },
+    /* Chapter 18: v22p01a1 (the crossing) (EoS GROUND/v22p01a1.wan) */
+    { 2, 0x14F, "lapraswakep" },
+    /* Chapter 18: v22p02a1 (the crossing) (EoS GROUND/v22p02a1.wan) */
+    { 4, 0x150, "voyageap" },
+    /* Chapter 18: v22p02a2 (the crossing) (EoS GROUND/v22p02a2.wan) */
+    { 2, 0x151, "voyagebp" },
+    /* Chapter 18: v22p03a1 (the crossing) (EoS GROUND/v22p03a1.wan) */
+    { 12, 0x152, "moonseaap" },
+    /* Chapter 18: v22p03a2 (the crossing) (EoS GROUND/v22p03a2.wan) */
+    { 2, 0x153, "moonseabp" },
+    /* Chapter 18: p11p01a2 (EoS GROUND/p11p01a2.wan) */
+    { 2, 0x154, "shipap" },
+    /* Chapter 18: p11p01a3 (EoS GROUND/p11p01a3.wan) */
+    { 1, 0x155, "shipbp" },
+    /* Chapter 18: v23p04a1 (EoS GROUND/v23p04a1.wan) */
+    { 4, 0x156, "pitap" },
+    /* Chapter 18: v23p04a2 (EoS GROUND/v23p04a2.wan) */
+    { 1, 0x157, "pitbp" },
 #endif
     { -1, 0x000, NULL }
 };

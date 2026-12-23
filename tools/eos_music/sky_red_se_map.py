@@ -551,6 +551,12 @@ SE_MAP = {
     938: (0x0205, "SE_NUM_EFF_ICE_ON: effect animation #434 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     427: (0x1D10, "SE_NUM_EVENT_MAIN20_LIGHT_01: chapter 16 (EoS se_Play(7440))"),
     428: (0x1D1A, "SE_NUM_EVENT_MAIN20_KAKIWAKE: chapter 16 (EoS se_Play(7450))"),
+    429: (0x1C11, "SE_NUM_EVENT_MAIN17_GANKOU: chapter 18 (EoS se_Play(7185))"),
+    430: (0x1D13, "SE_NUM_EVENT_MAIN23_CHAKUCHI: chapter 18 (EoS se_Play(7443))"),
+    431: (0x1D14, "SE_NUM_EVENT_MAIN23_LIGHT_01_L: chapter 18 (EoS se_Play(7444))"),
+    432: (0x1D15, "SE_NUM_EVENT_MAIN23_LIGHT_02_L: chapter 18 (EoS se_Play(7445))"),
+    433: (0x1D19, "SE_NUM_EVENT_MAIN23_LIGHT_03_L: chapter 18 (EoS se_Play(7449))"),
+    434: (0x2106, "SE_NUM_EVENT_MAIN26_LIGHT_03: chapter 18 (EoS se_Play(8454))"),
     # 383-388 (Red's empty song slots): chapter 14's Spiritomb (SkyChapter14.md)
     383: (0x1D01, "SE_NUM_EVENT_MAIN18_MIKARUGE_01: Spiritomb (EoS se_Play(7425))"),
     384: (0x1D02, "SE_NUM_EVENT_MAIN18_MIKARUGE_02: Spiritomb (EoS se_Play(7426))"),

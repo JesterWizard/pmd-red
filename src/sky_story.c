@@ -110,6 +110,9 @@ struct SkyFloor {
     u8 bossSpawnCount;
 };
 
+#include "data/sky_brine_cave2_floors.h"
+#include "data/sky_lower_brine_floors.h"
+#include "data/sky_brine_pit_floors.h"
 #include "data/sky_drenched_bluff_floors.h"
 #include "data/sky_mt_bristle_floors.h"
 #include "data/sky_mt_bristle_peak_floors.h"
@@ -361,8 +364,27 @@ static const struct SkyDungeon sDeepDuskForest = {
  * Meteor Cave, both 20 floors (EoS tileset 37 on B1F-B8F, 38 from B9F). */
 static const struct SkyDungeon sBrineCave = {
     sBrineCaveFloors, sBrineCaveFloorCount, SKY_BRINE_CAVE_TILESET, FIXED_ROOM_NONE, 0,
-    MUS_SKY_BRINE_CAVE, /* EoS mappa music 25 on every floor */
+    MUS_SKY_TREESHROUD_FOREST, /* EoS mappa music 25 on every floor */
     SKY_BRINE_CAVE_DEEP_TILESET, 9,
+};
+
+/* Chapter 18 (documentation/Features/SkyChapter18.md): Brine Cave (EoS 35,
+ * tileset 39) on Red's Grand Sea, Lower Brine Cave (36, tileset 40) on its
+ * Wondrous Sea, Brine Cave Pit (37: its fixed floor, Kabutops) on Murky Cave. */
+static const struct SkyDungeon sBrineCave2 = {
+    sBrineCave2Floors, sBrineCave2FloorCount, SKY_BRINE_SEA_CAVE_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_BRINE_CAVE,
+};
+
+static const struct SkyDungeon sLowerBrine = {
+    sLowerBrineFloors, sLowerBrineFloorCount, SKY_LOWER_BRINE_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_LOWER_BRINE_CAVE,
+};
+
+static const struct SkyDungeon sBrinePit = {
+    sBrinePitFloors, sBrinePitFloorCount, SKY_BRINE_PIT_TILESET,
+    FIXED_ROOM_MT_STEEL_SKARMORY, 0,
+    MUS_SKY_BOSS_BATTLE,
 };
 
 /* Marowak Dojo's training mazes (DEC-150): EoS's ten mazes (dungeons 180-189,
@@ -505,6 +527,17 @@ bool8 SkyStory_IsChapter14Dungeon(u8 dungeonId)
         || dungeonId == DUNGEON_DARKNIGHT_RELIC;
 }
 
+bool8 SkyStory_IsBrinePit(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_MURKY_CAVE;
+}
+
+bool8 SkyStory_IsChapter18Dungeon(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_GRAND_SEA || dungeonId == DUNGEON_REMAINS_ISLAND
+        || dungeonId == DUNGEON_MURKY_CAVE;
+}
+
 bool8 SkyStory_IsSpiritombRoom(u8 dungeonId)
 {
     return dungeonId == DUNGEON_DARKNIGHT_RELIC;
@@ -615,6 +648,12 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sSealedRuinPit;
     if (dungeonId == DUNGEON_DARKNIGHT_RELIC)
         return &sSpiritombRoom;
+    if (dungeonId == DUNGEON_GRAND_SEA)
+        return &sBrineCave2;
+    if (dungeonId == DUNGEON_REMAINS_ISLAND)
+        return &sLowerBrine;
+    if (dungeonId == DUNGEON_MURKY_CAVE)
+        return &sBrinePit;
     if (dungeonId == DUNGEON_METEOR_CAVE)
         return &sBrineCave;
     if (dungeonId == DUNGEON_SOUTHERN_CAVERN)

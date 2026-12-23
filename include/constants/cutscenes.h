@@ -71,6 +71,7 @@ enum CutsceneKind
     CUTSCENE_UNDERGROUND_LAKE, /* Explorers of Sky demake: Mesprit (chapter 11) */
     CUTSCENE_CRYSTAL_LAKE, /* Explorers of Sky demake: Grovyle (chapter 12) */
     CUTSCENE_SPIRITOMB, /* Explorers of Sky demake: chapter 14 */
+    CUTSCENE_SKY_BRINE_PIT, /* ... chapter 18 */
 #endif
 
     NUM_CUTSCENES

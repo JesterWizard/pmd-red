@@ -188,7 +188,7 @@ static const struct ScriptCommand s_script_SKY_CH12_AFTER_SAVE[] = {
  * after (15, 4)'s address) the crossroads (Crystal Cave); 16,1 Crystal Cave just cleared (EVENT_M15_04); 16,2 the
  * crystal room (the colours EoS sets: green, orange, red); 16,3 Crystal
  * Crossing just cleared (EVENT_M15_09); 16,4 Crystal Lake fought
- * (EVENT_M15_10_12); 17,1 / 22,2 the crossroads again (chapters 13 / 17). */
+ * (EVENT_M15_10_12); 17,1 / 22,2 / 23,3 the crossroads again (chapters 13 / 17). */
 static const struct ScriptCommand s_script_SKY_CH12_START[] = {
     DEBUGINFO_O(14006),
 #if defined(DEBUG_BOOT_SCENARIO) || defined(DEBUG_BOOT_RUNTIME)
@@ -196,6 +196,7 @@ static const struct ScriptCommand s_script_SKY_CH12_START[] = {
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 16, 0, /* to label */ 1),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 17, 1, /* to label */ 1), /* chapter 13's Crystal Cave */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 22, 2, /* to label */ 1), /* chapter 17's Torkoal */
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 23, 3, /* to label */ 1), /* ... and its beach path */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 16, 1, /* to label */ 2),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 16, 2, /* to label */ 3),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 16, 3, /* to label */ 4),

@@ -64,6 +64,9 @@
 #include "data/sky_sealed_ruin_pit_tileset.h"
 #include "data/sky_brine_cave_tileset.h"
 #include "data/sky_brine_cave_deep_tileset.h"
+#include "data/sky_brine_sea_cave_tileset.h"
+#include "data/sky_lower_brine_tileset.h"
+#include "data/sky_brine_pit_tileset.h"
 #include "data/sky_dusk_forest_tileset.h"
 #include "data/sky_dusk_forest_deep_tileset.h"
 #include "data/sky_deep_dusk_forest_tileset.h"
@@ -151,6 +154,12 @@ static const OpenedFile sBrineCavePaletteFile = { NULL, sBrineCavePalette };
 static const OpenedFile sBrineCaveAnimFile = { NULL, sBrineCaveAnim };
 static const OpenedFile sBrineCaveDeepPaletteFile = { NULL, sBrineCaveDeepPalette };
 static const OpenedFile sBrineCaveDeepAnimFile = { NULL, sBrineCaveDeepAnim };
+static const OpenedFile sBrineSeaCavePaletteFile = { NULL, sBrineSeaCavePalette };
+static const OpenedFile sBrineSeaCaveAnimFile = { NULL, sBrineSeaCaveAnim };
+static const OpenedFile sLowerBrineTsPaletteFile = { NULL, sLowerBrineTsPalette };
+static const OpenedFile sLowerBrineTsAnimFile = { NULL, sLowerBrineTsAnim };
+static const OpenedFile sBrinePitBgPaletteFile = { NULL, sBrinePitBgPalette };
+static const OpenedFile sBrinePitBgAnimFile = { NULL, sBrinePitBgAnim };
 static const OpenedFile sDuskForestPaletteFile = { NULL, sDuskForestPalette };
 static const OpenedFile sDuskForestAnimFile = { NULL, sDuskForestAnim };
 static const OpenedFile sDuskForestDeepPaletteFile = { NULL, sDuskForestDeepPalette };
@@ -223,6 +232,9 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sSealedRuinPitPaletteFile || file == &sSealedRuinPitAnimFile
         || file == &sBrineCavePaletteFile || file == &sBrineCaveAnimFile
         || file == &sBrineCaveDeepPaletteFile || file == &sBrineCaveDeepAnimFile
+        || file == &sBrineSeaCavePaletteFile || file == &sBrineSeaCaveAnimFile
+        || file == &sLowerBrineTsPaletteFile || file == &sLowerBrineTsAnimFile
+        || file == &sBrinePitBgPaletteFile || file == &sBrinePitBgAnimFile
         || file == &sDuskForestPaletteFile || file == &sDuskForestAnimFile
         || file == &sDuskForestDeepPaletteFile || file == &sDuskForestDeepAnimFile
         || file == &sDeepDuskForestPaletteFile || file == &sDeepDuskForestAnimFile
@@ -557,6 +569,35 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         *animFile = (OpenedFile *)&sSealedRuinPitAnimFile;
         return;
     }
+    if (gDungeon->tileset == SKY_BRINE_SEA_CAVE_TILESET) {
+        /* Brine Cave: EoS dungeon.bin #39. */
+        CpuCopy((void *)0x06008000, sBrineSeaCaveTiles, sizeof(sBrineSeaCaveTiles));
+        CpuCopy(cel, sBrineSeaCaveChunks, sizeof(sBrineSeaCaveChunks));
+        CpuCopy(cex, sBrineSeaCaveCex, sizeof(sBrineSeaCaveCex));
+        *paletteFile = (OpenedFile *)&sBrineSeaCavePaletteFile;
+        *animFile = (OpenedFile *)&sBrineSeaCaveAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_LOWER_BRINE_TILESET) {
+        /* Lower Brine Cave: EoS dungeon.bin #40. */
+        CpuCopy((void *)0x06008000, sLowerBrineTsTiles, sizeof(sLowerBrineTsTiles));
+        CpuCopy(cel, sLowerBrineTsChunks, sizeof(sLowerBrineTsChunks));
+        CpuCopy(cex, sLowerBrineTsCex, sizeof(sLowerBrineTsCex));
+        *paletteFile = (OpenedFile *)&sLowerBrineTsPaletteFile;
+        *animFile = (OpenedFile *)&sLowerBrineTsAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_BRINE_PIT_TILESET) {
+        /* Brine Cave Pit: EoS fixed-floor background dungeon_bg7. */
+        CpuCopy((void *)0x06008000, sBrinePitBgTiles, sizeof(sBrinePitBgTiles));
+        CpuCopy(cel, sBrinePitBgChunks, sizeof(sBrinePitBgChunks));
+        CpuCopy(cex, sBrinePitBgEmap, sizeof(sBrinePitBgEmap));
+        if (sizeof(sBrinePitBgTiles) > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sizeof(sBrinePitBgTiles) / 0x20);
+        *paletteFile = (OpenedFile *)&sBrinePitBgPaletteFile;
+        *animFile = (OpenedFile *)&sBrinePitBgAnimFile;
+        return;
+    }
     if (gDungeon->tileset == SKY_BRINE_CAVE_TILESET) {
         /* Brine Cave B1F-B8F: EoS dungeon.bin #37. */
         CpuCopy((void *)0x06008000, sBrineCaveTiles, sizeof(sBrineCaveTiles));
@@ -638,7 +679,8 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
 u8 SkyStory_BackgroundChunk(const u8 *emap, s32 x, s32 y)
 {
     if (gDungeon->tileset == SKY_MT_BRISTLE_PEAK_TILESET || gDungeon->tileset == SKY_STEAM_CAVE_PEAK_TILESET
-        || gDungeon->tileset == SKY_UNDERGROUND_LAKE_TILESET || gDungeon->tileset == SKY_CRYSTAL_LAKE_TILESET) {
+        || gDungeon->tileset == SKY_UNDERGROUND_LAKE_TILESET || gDungeon->tileset == SKY_CRYSTAL_LAKE_TILESET
+        || gDungeon->tileset == SKY_BRINE_PIT_TILESET) {
         if (x > 23)
             x = 21 + (x - 21) % 3;
         if (y > 23)

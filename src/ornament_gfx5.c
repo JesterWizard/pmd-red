@@ -93,4 +93,13 @@
 #include "data/ornament/bluffa.h"
 #include "data/ornament/bluffb.h"
 #include "data/ornament/bluffview.h"
+#include "data/ornament/lapraswake.h"
+#include "data/ornament/voyagea.h"
+#include "data/ornament/voyageb.h"
+#include "data/ornament/moonseaa.h"
+#include "data/ornament/moonseab.h"
+#include "data/ornament/shipa.h"
+#include "data/ornament/shipb.h"
+#include "data/ornament/pita.h"
+#include "data/ornament/pitb.h"
 #endif

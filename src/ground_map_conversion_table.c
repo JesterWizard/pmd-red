@@ -2187,7 +2187,7 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_BRINE_CAVE_WAY_IN,
         .unk6 = -1,
-        .text = _("Brine Cave"),
+        .text = _("Treeshroud Forest"),
     },
     [MAP_SKY_BRINE_CAVE_DEPTHS] = {
         /* EoS D24P31B: chapter 16's D24P31B; unk0 6: dual BG layers */
@@ -2195,7 +2195,7 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_BRINE_CAVE_DEPTHS,
         .unk6 = -1,
-        .text = _("Brine Cave Pit"),
+        .text = _("Treeshroud Forest"),
     },
     [MAP_SKY_SHARPEDO_BLUFF_DUSK] = {
         /* EoS H01P99D: chapter 16's H01P99D; unk0 6: dual BG layers */
@@ -2492,6 +2492,78 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .mapFileTableId = MAP_FILE_ID_SKY_THAT_SHAPE,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_MOONLIT_SEA] = {
+        /* EoS V22P03A: The sea under the moon (chapter 18); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_MOONLIT_SEA,
+        .unk6 = -1,
+        .text = _("Moonlit sea"),
+    },
+    [MAP_SKY_SHORE_NIGHT] = {
+        /* EoS P10P01A: The shore at night (chapter 18); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SHORE_NIGHT,
+        .unk6 = -1,
+        .text = _("Shore at night"),
+    },
+    [MAP_SKY_BRINE_PATTERN] = {
+        /* EoS V23P01A: Chapter 18: v23p01a; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BRINE_PATTERN,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
+    },
+    [MAP_SKY_BRINE_ALTAR] = {
+        /* EoS V23P04A: Chapter 18: v23p04a; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BRINE_ALTAR,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
+    },
+    [MAP_SKY_BRINE_CAVE_MOUTH] = {
+        /* EoS D25P11A: Chapter 18: d25p11a; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BRINE_CAVE_MOUTH,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
+    },
+    [MAP_SKY_LOWER_BRINE_STOP] = {
+        /* EoS D26P21A: Chapter 18: d26p21a; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_LOWER_BRINE_STOP,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
+    },
+    [MAP_SKY_BRINE_PIT_WAY] = {
+        /* EoS D26P31A: Chapter 18: d26p31a; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BRINE_PIT_WAY,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
+    },
+    [MAP_SKY_BRINE_PIT_ARENA] = {
+        /* EoS D26P43A: Chapter 18: d26p43a; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BRINE_PIT_ARENA,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
+    },
+    [MAP_SKY_LAPRAS_SHORE] = {
+        /* EoS P11P01A: Chapter 18: p11p01a; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_LAPRAS_SHORE,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
     },
     [MAP_SKY_GUILD_B2F_CH5] = {
         /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
@@ -3570,6 +3642,102 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk0 = 1,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_STORM,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_B2F_CH18] = {
+        /* MAP_SKY_GUILD_B2F_CH13's files, on chapter 17's station (gs201) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_BEACH_DUSK_CH18] = {
+        /* MAP_SKY_BEACH_DUSK's files, on chapter 17's station (gs201) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BEACH_DUSK,
+        .unk6 = -1,
+        .text = _("Beach"),
+    },
+    [MAP_SKY_CROSSROADS_CH18] = {
+        /* MAP_SKY_CROSSROADS's files, on chapter 17's station (gs201) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CROSSROADS,
+        .unk6 = -1,
+        .text = _("Crossroads"),
+    },
+    [MAP_SKY_CROSSROADS_CAFE_CH18] = {
+        /* MAP_SKY_CROSSROADS_CAFE's files, on chapter 17's station (gs201) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CROSSROADS_OPEN,
+        .unk6 = -1,
+        .text = _("Crossroads"),
+    },
+    [MAP_SKY_TREASURE_TOWN_SQUARE_CH18] = {
+        /* MAP_SKY_TREASURE_TOWN_SQUARE_CH14's files, on chapter 17's station (gs201) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_SQUARE,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_TREASURE_TOWN_WEST_CH18] = {
+        /* MAP_SKY_TREASURE_TOWN_WEST's files, on chapter 17's station (gs201) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_WEST,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_SHARPEDO_BLUFF_CH18] = {
+        /* MAP_SKY_SHARPEDO_BLUFF's files, on chapter 17's station (gs201) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SHARPEDO_BLUFF,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
+    },
+    [MAP_SKY_BLUFF_INSIDE_CH18] = {
+        /* MAP_SKY_BLUFF_INSIDE's files, on chapter 17's station (gs201) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BLUFF_INSIDE,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
+    },
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18] = {
+        /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13's files, on chapter 17's station (gs201) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_STORM,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_BEACH_DUSK_CH18B] = {
+        /* MAP_SKY_BEACH_DUSK's files, on chapter 18's station (gs202) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BEACH_DUSK,
+        .unk6 = -1,
+        .text = _("Beach"),
+    },
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18B] = {
+        /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13's files, on chapter 18's station (gs202) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_STORM,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_B2F_CH18B] = {
+        /* MAP_SKY_GUILD_B2F_CH13's files, on chapter 18's station (gs203) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },

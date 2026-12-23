@@ -2404,5 +2404,68 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EV2102Bm",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_MOONLIT_SEA] = {
+        /* v22p03a: The sea under the moon (chapter 18) */
+        .bplFileName = "EV2203A",
+        .bpcFileName = "EV2203Ac",
+        .bmaFileName = "EV2203Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_SHORE_NIGHT] = {
+        /* p10p01a: The shore at night (chapter 18) */
+        .bplFileName = "EP1001A",
+        .bpcFileName = "EP1001Ac",
+        .bmaFileName = "EP1001Am",
+        .bpaFileNames = {"EP1001A1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_BRINE_PATTERN] = {
+        /* v23p01a: Chapter 18: v23p01a */
+        .bplFileName = "EV2301A",
+        .bpcFileName = "EV2301Ac",
+        .bmaFileName = "EV2301Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_BRINE_ALTAR] = {
+        /* v23p04a: Chapter 18: v23p04a */
+        .bplFileName = "EV2304A",
+        .bpcFileName = "EV2304Ac",
+        .bmaFileName = "EV2304Am",
+        .bpaFileNames = {"EV2304A1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_BRINE_CAVE_MOUTH] = {
+        /* d25p11a: Chapter 18: d25p11a */
+        .bplFileName = "ED2511A",
+        .bpcFileName = "ED2511Ac",
+        .bmaFileName = "ED2511Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_LOWER_BRINE_STOP] = {
+        /* d26p21a: Chapter 18: d26p21a */
+        .bplFileName = "ED2621A",
+        .bpcFileName = "ED2621Ac",
+        .bmaFileName = "ED2621Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_BRINE_PIT_WAY] = {
+        /* d26p31a: Chapter 18: d26p31a */
+        .bplFileName = "ED2631A",
+        .bpcFileName = "ED2631Ac",
+        .bmaFileName = "ED2631Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_BRINE_PIT_ARENA] = {
+        /* d26p43a: Chapter 18: d26p43a */
+        .bplFileName = "ED2643A",
+        .bpcFileName = "ED2643Ac",
+        .bmaFileName = "ED2643Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_LAPRAS_SHORE] = {
+        /* p11p01a: Chapter 18: p11p01a */
+        .bplFileName = "EP1101A",
+        .bpcFileName = "EP1101Ac",
+        .bmaFileName = "EP1101Am",
+        .bpaFileNames = {"EP1101A1", NULL, NULL, NULL},
+    },
 #endif
 };
