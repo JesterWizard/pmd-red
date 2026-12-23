@@ -983,10 +983,10 @@ script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=GROVYLE id=SKY_LIVES_GROVYLE   # the text names it
     BGM_STOP
     # eos: back2_SetMode(4); (the top screen)
-    # eos: back2_SetGround(LEVEL_V02P06A); (the top screen's picture: NIGHT_SKY; left out as in chapter 1)
+    # eos: back2_SetGround(LEVEL_V02P06A); (the top screen's picture: NIGHT_SKY)
     # eos: camera2_SetPositionMark(Position<'m0', 19.5, 17.5>); (the top screen's view)
     # eos: screen2_FadeIn(1, 60); (the top screen)
-    WAIT 150
+    SKY_CUTAWAY cg=NIGHT_SKY frames=270   # EoS: the top screen's picture (screen2_FadeIn 60, Wait(150), FadeOut 60)
     # eos: screen2_FadeOut(1, 60); (the top screen)
     # eos: back2_SetMode(0); (the top screen)
     SELECT_MAP SKY_BLUFF_INSIDE_NIGHT
@@ -1947,7 +1947,7 @@ actors g9_s1_lives
 end
 
 objects g9_s1_objs
-    object kind=SKY_OBJ_V21P02A1 w=2 h=1 x=20 y=26.5 script=g9_s1_obj0_v21p02a1   # EoS V21P02A1_272
+    object kind=SKY_OBJ_V21P02A1 w=2 h=1 x=20 y=60 script=g9_s1_obj0_v21p02a1   # EoS V21P02A1_272; off the map: EoS draws the rising sun on the top screen
 end
 
 # ------------------------------------------------------------------------
@@ -2333,7 +2333,7 @@ actors g11_s0_lives
 end
 
 objects g11_s0_objs
-    object kind=SKY_OBJ_V21P02A1 w=2 h=1 x=20 y=20 script=g11_s0_obj0_v21p02a1   # EoS V21P02A1_272
+    object kind=SKY_OBJ_V21P02A1 w=2 h=1 x=20 y=60 script=g11_s0_obj0_v21p02a1   # EoS V21P02A1_272; off the map: EoS draws the rising sun on the top screen
 end
 
 objects g11_s1_objs
@@ -2476,7 +2476,7 @@ actors g13_s0_lives
 end
 
 objects g13_s0_objs
-    object kind=SKY_OBJ_V21P02A1 w=2 h=1 x=20 y=20 script=g13_s0_obj0_v21p02a1   # EoS V21P02A1_272
+    object kind=SKY_OBJ_V21P02A1 w=2 h=1 x=20 y=60 script=g13_s0_obj0_v21p02a1   # EoS V21P02A1_272; off the map: EoS draws the rising sun on the top screen
     object kind=SKY_OBJ_RELIC_FRAGMENT w=2 h=1 x=25.5 y=18 script=g13_s0_obj1_g01p01a1   # EoS G01P01A1_93
 end
 
@@ -2782,7 +2782,7 @@ actors g15_s0_lives
 end
 
 objects g15_s0_objs
-    object kind=SKY_OBJ_V21P02A1 w=2 h=1 x=20 y=20 script=g15_s0_obj0_v21p02a1   # EoS V21P02A1_272
+    object kind=SKY_OBJ_V21P02A1 w=2 h=1 x=20 y=60 script=g15_s0_obj0_v21p02a1   # EoS V21P02A1_272; off the map: EoS draws the rising sun on the top screen
     object kind=SKY_OBJ_RELIC_FRAGMENT w=2 h=1 x=25.5 y=18 script=g15_s0_obj1_g01p01a1   # EoS G01P01A1_93
 end
 

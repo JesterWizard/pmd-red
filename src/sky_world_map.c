@@ -1,6 +1,6 @@
 /*
  * Explorers of Sky demake: EoS's world map marks (m05a0202, m05a0203,
- * m05a0604: worldmap_SetMark / SetArrow / DeleteArrow) on MAP_SKY_WORLD_MAP.
+ * m05a0604: worldmap_SetMark / SetArrow / DeleteArrow) on the world map.
  *
  * Measured in melonDS (chapter 5's briefing): the mark is a yellow dot
  * centred on the place (Treasure Town (211, 179) on S01P01A's level-1 panel,
@@ -13,7 +13,7 @@
  *
  * Scripts: SKY_WORLD_MARK(what, x, y): 1 the mark at map pixel (x, y),
  * 2 the arrow at the place (x, y), 3 the arrow off, 0 everything off. The
- * marks show only on MAP_SKY_WORLD_MAP and go off when another map loads.
+ * marks show only on the world map's panels and go off when another map loads.
  * SKY_CLOUDS_PART(level) (EoS worldmap_ChangeLevel): the cloud cells that
  * change on the way to `level` dissolve in an ordered dither. The clouds are
  * BG2 (EoS's upper layer), so OBJ-window blocks over those cells
@@ -58,6 +58,24 @@ static EWRAM_INIT PixelPos sMark = {0};
 static EWRAM_INIT PixelPos sArrow = {0};
 static EWRAM_INIT bool8 sPalSaved = FALSE;
 static EWRAM_DATA RGB_Array sSavedPal[16] = {0};
+
+/* Every panel of EoS's S01P01A: the levels' clouds differ, the places don't. */
+static bool8 IsWorldMap(s32 mapId)
+{
+    switch (mapId) {
+    case MAP_SKY_WORLD_MAP:
+    case MAP_SKY_WORLD_MAP_CH7:
+    case MAP_SKY_WORLD_MAP_2:
+    case MAP_SKY_WORLD_MAP_3:
+    case MAP_SKY_WORLD_MAP_4:
+    case MAP_SKY_WORLD_MAP_5:
+    case MAP_SKY_WORLD_MAP_CH9:
+    case MAP_SKY_WORLD_MAP_CH11:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
 
 static void SetPal(void)
 {
@@ -270,7 +288,7 @@ void SkyWorldMap_Draw(void)
     CloudsDraw();
     if (!sMarkOn && !sArrowOn)
         return;
-    if (gGroundMapAction == NULL || gGroundMapAction->groundMapId != MAP_SKY_WORLD_MAP) {
+    if (gGroundMapAction == NULL || !IsWorldMap(gGroundMapAction->groundMapId)) {
         SkyWorldMap_Stop();
         return;
     }

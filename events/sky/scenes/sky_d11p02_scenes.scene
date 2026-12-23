@@ -245,7 +245,7 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: camera2_SetPositionMark(Position<'m0', 33, 9.5>); (the top screen's view)
     SKY_CAMERA_SET x=192 y=100   # EoS camera_SetMyself<performer 0>
     WAIT 1
-    # eos: supervision_SpecialActing(21, 600, 0); (EoS's special effect: not ported)
+    SKY_BUBBLES KRABBY_SUNSET   # EoS supervision_SpecialActing(21, 600, 0): the flashback's bubbles
     # eos: supervision2_SpecialActing(21, 600, 0); (the top screen)
     AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
     AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
@@ -298,6 +298,7 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: back2_SetMode(0); (the top screen)
     # eos: screen2_FlushIn(1, 0, 1, 0, 0, 0); (the top screen)
     SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0);
+    SKY_BUBBLES OFF
     # eos: supervision_SpecialActing(3, 0, 0); (EoS's special effect: not ported)
     # eos: supervision2_SpecialActing(3, 0, 0); (the top screen)
     RET
@@ -746,10 +747,10 @@ script g4_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=0
     BGM_STOP
     # eos: back2_SetMode(4); (the top screen)
-    # eos: back2_SetGround(LEVEL_V02P06A); (the top screen's picture: NIGHT_SKY; left out as in chapter 1)
+    # eos: back2_SetGround(LEVEL_V02P06A); (the top screen's picture: NIGHT_SKY)
     # eos: camera2_SetPositionMark(Position<'m0', 19.5, 15.5>); (the top screen's view)
     # eos: screen2_FadeIn(1, 60); (the top screen)
-    WAIT 150
+    SKY_CUTAWAY cg=NIGHT_SKY frames=270   # EoS: the top screen's picture (screen2_FadeIn 60, Wait(150), FadeOut 60)
     # eos: screen2_FadeOut(1, 60); (the top screen)
     # eos: back2_SetMode(0); (the top screen)
     SELECT_MAP SKY_GUILD_CREW_ROOM_NIGHT_CH18B

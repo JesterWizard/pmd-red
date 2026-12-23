@@ -206,6 +206,10 @@ def main():
                   "# src/data/ground/sky/sky_ch16_events.h, select the scenes' maps); group 31 is the free roam.\n"
                   "# Made by tools/event_editor/ch16/station.py.")
     s = s.replace("#define NPC_", "#define NPC_TALK_A 9\n#define NPC_", 1)   # the free roam's speaker
+    # EoS's rising sun (v21p02a1) is in the top screen's view; on the GBA's one
+    # screen it would sit in the sea (BLUFF_SUNRISE shows it), so park it off the map.
+    s = re.sub(r"(kind=SKY_OBJ_V21P02A1 w=2 h=1 x=20 y=)[\d.]+(.*)",
+               r"\g<1>60\2; off the map: EoS draws the rising sun on the top screen", s)
     lines = s.split("\n")
     for i, ln in enumerate(lines):
         mm = re.fullmatch(r"    DEBUGINFO(?: line=\d+)?(\s*#.*)?", ln)

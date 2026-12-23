@@ -697,6 +697,8 @@ OBJECT_ANIMS_KIND = {
     "SKY_OBJ_DIALGA_CHARGE": {9: 25, 17: 3},
     # m15a0602's sparkles: 17 once
     **{f"SKY_OBJ_CRYSTAL_VIEW_{n}": {17: 3} for n in (1, 2, 3, 4)},
+    # the carving's flash out to sea (p11p01a2): 17 the sparkle, orb and beam, once (3: 0x1000)
+    "SKY_OBJ_P11P01A2": {17: 3},
     # chapter 18's beam of light (v23p04a1): 17 it shoots down (once), 2 it holds (loop), 19 it
     # thins away (once)
     "SKY_OBJ_V23P04A1": {17: 3, 2: 2, 19: 5},
