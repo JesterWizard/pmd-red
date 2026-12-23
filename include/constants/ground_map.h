@@ -489,6 +489,11 @@ enum GroundMapID
     MAP_SKY_WATERFALL_VISION_2_CH16,  /* MAP_SKY_WATERFALL_VISION_2's files, on chapter 16's station (gs199) */
     MAP_SKY_SHARPEDO_BLUFF_CH16,  /* MAP_SKY_SHARPEDO_BLUFF's files, on chapter 16's station (gs199) */
     MAP_SKY_WATERFALL_CH16,  /* MAP_SKY_WATERFALL's files, on chapter 16's station (gs199) */
+    MAP_SKY_GUILD_ENTRANCE_CH17,  /* MAP_SKY_GUILD_ENTRANCE's files, on chapter 17's station (gs200) */
+    MAP_SKY_GUILD_B2F_CH17,  /* MAP_SKY_GUILD_B2F_CH13's files, on chapter 17's station (gs200) */
+    MAP_SKY_TREASURE_TOWN_SQUARE_CH17,  /* MAP_SKY_TREASURE_TOWN_SQUARE_CH14's files, on chapter 17's station (gs200) */
+    MAP_SKY_HOT_SPRING_CH17,  /* MAP_SKY_HOT_SPRING's files, on chapter 17's station (gs200) */
+    MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH17,  /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13's files, on chapter 17's station (gs200) */
 #endif
     MAP_COUNT,
 };

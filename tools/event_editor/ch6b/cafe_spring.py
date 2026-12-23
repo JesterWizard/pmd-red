@@ -56,7 +56,7 @@ CAFE = dict(group=17, level="P01P04A", map="SKY_SPINDA_CAFE", bgm="SKY_SPINDAS_C
                   ("um07", [8], [(8, n) for n in range(7, 10)]), ("um08", [2], [(9, 0), (9, 1)])])
 SPRING = dict(group=18, level="P02P01A", map="SKY_HOT_SPRING_CH3", bgm="SKY_HEARTWARMING",
               what="the Hot Spring (EoS P02P01A)",
-              hero=((35, 32, "NORTH"), (31, 32)), exit=(27, 32, 10, 2, "MAP_SKY_CROSSROADS", 4),
+              hero=((35, 30, "NORTH"), (31, 30)), exit=(27, 32, 10, 2, "MAP_SKY_CROSSROADS", 4),
               keepers=None,
               sets=[("um06", [3], [(7, n) for n in range(6)]), ("um06", [5], [(7, 6)]),
                     ("um07", [10], [(8, 1), (8, 2)]), ("um07", [6], [(8, 3)]),
@@ -74,6 +74,8 @@ def ssa_actors(rom, level, sfile, layers):
             x = a.pos.x_relative + a.pos.x_offset / 2
             y = a.pos.y_relative + a.pos.y_offset / 2 + (0 if level == "P02P01A" else F.STATION_Y)
             f = FACING.get(a.pos.direction.name if a.pos.direction else "Down", "SOUTH")
+            if level == "P02P01A" and a.actor.name == "NPC_KOOTASU":
+                y = 21   # (EoS's 19 is out of reach: the team walks up to 22.5)
             out.append((a.actor.name, x, y, f, a.script_id))
     return out
 

@@ -46,8 +46,8 @@ def ch16_brine_cave(t):
     return f"saved and continued at the rock; into Brine Cave at {sc}"
 
 
-@check("ch16", "Brine Cave cleared plays EVENT_M20_07_09 in EoS's order to m20a0901's save at (22, 0); Continue is "
-               "the demo's end")
+@check("ch16", "Brine Cave cleared plays EVENT_M20_07_09 in EoS's order to m20a0901's save at (22, 0); Continue goes on with "
+               "chapter 17")
 def ch16_end(t):
     yield from t.wait_event("ch16_dungeon")
     r = yield from maps_in_order(t, [("m20a0701", "MAP_SKY_BRINE_CAVE_DEPTHS"),
@@ -59,12 +59,9 @@ def ch16_end(t):
                                  lambda f: t.events.get("ch16_saved") == f.n)
     sc, where = t.run.data["ch16_saved"]
     expect(sc == (22, 0), f"scenario {sc} at the save")
-    yield from t.wait_event("ch16_after_demo")
-    note = (t.run.data.get("ch16_demo_note") or "").replace("\n", " ")
-    expect("continue to play the game" in note and "until an update is released" in note, f"the note {note!r}")
-    sc2, where2 = t.run.data["ch16_after_demo"]
-    expect(sc2 == (22, 0), f"scenario {sc2} in the free roam")
-    return f"{r}; saved on {where} at {sc}; the demo's note, then the free roam on {where2}"
+    yield from t.wait_event("ch16_next")
+    sc2, where2 = t.run.data["ch16_next"]
+    return f"{r}; saved on {where} at {sc}; Continue: {where2} at {sc2} (chapter 17)"
 
 
 @check("ch16faint", "Fainted in Brine Cave: m20a0601 to the way in; \"Yes\" goes straight back in")

@@ -19,13 +19,13 @@ captures made from it. The choreography and text follow the EoS scene scripts
 ![Chapter 1 in the GBA engine](images/sky_demake.png)
 
 It is the default story of the modern build on this branch (`STORY=sky`).
-The game is a demo of EoS's chapters 1 to 16, numbered as EoS's own (its
+The game is a demo of EoS's chapters 1 to 17, numbered as EoS's own (its
 chapter cards); where one EoS chapter spans two of its script sets, the
 second half is "b": 6b (EoS's M07 scripts, the end of chapter 6) and 10b
 (M12, the end of chapter 10). `chapter_status.py --chapter N` takes EoS's
-chapter, `--scripts NN` its script set. At scenario (22, 0), after
-chapter 16, the demo ends and leaves the team in free roam at the
-crossroads (see [SkyChapter16.md](SkyChapter16.md)).
+chapter, `--scripts NN` its script set. At scenario (23, 0), after
+chapter 17, the demo ends and leaves the team in free roam at the
+crossroads (see [SkyChapter17.md](SkyChapter17.md)).
 
 Red's story after chapter 1 is not in the sky build: only the ground maps the
 demo visits keep their scripts and map files. The other station scripts
@@ -52,6 +52,7 @@ keeps everything.
 | 14 | Into the Future (up to Spiritomb) | [SkyChapter14.md](SkyChapter14.md) |
 | 15 | The Secret of the Planet's Paralysis | [SkyChapter15.md](SkyChapter15.md) |
 | 16 | A New Dawn | [SkyChapter16.md](SkyChapter16.md) |
+| 17 | The Guild's Crew | [SkyChapter17.md](SkyChapter17.md) |
 
 ## Topic docs (split from this file)
 

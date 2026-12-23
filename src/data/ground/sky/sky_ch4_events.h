@@ -121,6 +121,8 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
      * (sky_ch7_events.h). (8, 4) and (8, 5) stay, as in EoS: the crossroads
      * steps them (Spinda's Café's story, sky_cafe_events.h; gs181's exits). */
     /* chapter 10 (sky_ch10_events.h): (12, 1) EoS EVENT_M11_03, (12, 4) EVENT_M11_06_07 */
+    /* chapter 17 (sky_ch17_events.h): (22, 2)'s night */
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 22, 2, /* to label */ 28),
     /* chapter 13 (sky_ch13_events.h): (17, 1) and (17, 3) are its two nights */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 17, 1, /* to label */ 26),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 17, 3, /* to label */ 27),
@@ -138,6 +140,8 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
     JUMP_SCRIPT(SKY_CH13_NIGHT_EVENT),
   LABEL(27),
     JUMP_SCRIPT(SKY_CH13_CAPTURE_EVENT),
+  LABEL(28),
+    JUMP_SCRIPT(SKY_CH17_NIGHT_EVENT),
   LABEL(17),   /* LABEL_SET_M07_CLEAR00_END */
     JUMPIF(JUDGE_LT, CLEAR_COUNT, 1, /* to label */ 21),
     SCENARIO_CALC(SCENARIO_MAIN, 8, 7),

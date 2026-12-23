@@ -102,5 +102,5 @@ static const struct ScriptCommand s_script_SKY_CH16_GETOUT[] = {
     EXECUTE_SUBSTATION(MAP_SKY_BRINE_VIEW, 28, 0),                 /* m20a0707 */
     EXECUTE_SUBSTATION(MAP_SKY_BLUFF_INSIDE, 29, 0),               /* m20a0801 */
     EXECUTE_SUBSTATION(MAP_SKY_BEACH_CH16, 30, 0),                 /* m20a0901 (22, 0): the save */
-    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
+    JUMP_SCRIPT(SKY_CH17_START),
 };

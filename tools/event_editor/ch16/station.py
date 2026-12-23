@@ -147,10 +147,15 @@ def saved_flags(s):
 def one_selection(s):
     """EoS supervision_Acting for the layer already up does nothing; SELECT_ENTITIES would
     start its actors' scripts again (m20a0302's Grovyle would lose his cues)."""
-    out, last = [], None
+    out, last, falls = [], None, True
     for ln in s.split("\n"):
         if ln.startswith("script "):
             last = None
+        code = ln.split("#")[0].strip()
+        if code.startswith("LABEL ") and not falls:   # another path: its own selection
+            last = None
+        if code and not code.startswith("LABEL "):
+            falls = code.split()[0] not in ("JUMP_LABEL", "JUMP_SCRIPT", "RET", "HALT", "END")
         if ln.strip().startswith("SELECT_ENTITIES "):
             sel = ln.split("#")[0].strip()
             if sel == last:

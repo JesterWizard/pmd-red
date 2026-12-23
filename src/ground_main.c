@@ -317,6 +317,10 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                             /* ... or (21, 0): chapter 16 */
                             scriptID = SKY_CH16_START;
                         }
+                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 22, 1)) {
+                            /* ... or (22, 0): chapter 17 */
+                            scriptID = SKY_CH17_START;
+                        }
                         else
                             scriptID = SKY_DEMO_END_EVENT;
                     }
