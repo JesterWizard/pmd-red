@@ -498,7 +498,7 @@ script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: screen2_FadeIn(1, 15); (the top screen)
     # eos: screen2_FadeOut(1, 15); (the top screen)
     FADE_OUT wait=TRUE frames=20   # fade the scene out and back in around the CG
-    SKY_CUTAWAY cg=CROSSING_SEA frames=60   # EoS: the top screen's picture
+    SKY_CUTAWAY cg=CROSSING_SEA_FAR frames=60   # EoS: the top screen's picture
     FADE_IN wait=TRUE frames=20
     # eos: camera2_SetPositionMark(Position<'m6', 19, 9.5>); (the top screen's view)
     # eos: back2_SetBackEffect(2); (the top screen's: no GBA counterpart)

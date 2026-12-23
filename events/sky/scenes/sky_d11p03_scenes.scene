@@ -4735,7 +4735,7 @@ script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
     AWAIT_CUE 65   # <- PLAYER done
     SELECT_LIVES group=-1 sector=2   # EoS supervision_Acting(2)
-    # eos: SetEffect<performer 3>(668, 3); (an emote with no counterpart here)
+    # eos: SetEffect<performer 3>(668, 3); (the carving lights up: its picture, below)
     FANFARE_PLAY2 473   # EoS se_Play(8973)
     ALERT_CUE 64   # -> PLAYER
     AWAIT_CUE_COND 68 0   # -> GROVYLE (waits until it is ready)
@@ -4745,6 +4745,9 @@ script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_NPC who=PARTNER text=" Wow! The pattern on the wall's\nglowing now?!"
     MSG_NPC who=PARTNER text=" It's as if...{WAIT_PRESS}it's reacting to the\nRelic Fragment!"
     TEXTBOX_CLEAR
+    FADE_OUT wait=TRUE frames=20
+    SKY_CUTAWAY cg=BRINE_CARVING_GLOW frames=90   # EoS: the top screen's picture, lighting up
+    FADE_IN wait=TRUE frames=20
     SKY_AMBIENCE_FADEOUT 10
     FANFARE_PLAY2 SE_SKY_EVENT_MAIN23_LIGHT_03_L   # EoS se_Play(7449)
     # eos: screen2_WhiteChange(0, 5, 256, 64); (the top screen's: no GBA counterpart)

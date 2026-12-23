@@ -59,7 +59,9 @@ EoS's warm flashback tint, `SKY_VISION_TINT_WARM`: its `screen_FlushOut(..,
   (D10P21A), `MAP_SKY_STEAM_CAVE_PEAK` (D10P41A), `MAP_SKY_FOGBOUND_LAKE`
   (P04P01C), `MAP_SKY_FOGBOUND_LAKE_GEYSERS` (V10P01C, its tile animation
   kept), `MAP_SKY_FOGBOUND_LAKE_TIME_GEAR` (V10P03C, both animated BPAs
-  streamed as `EV1003C1.bpa`); chapter 8's P03P02A and
+  streamed as `EV1003C1.bpa`; EoS shows its water column over both screens,
+  so m10a1209 and m10a1211 start at its top and pan down to the base);
+  chapter 8's P03P02A and
   chapter 3's V03P09A as `MAP_SKY_FOGGY_FOREST_END_CH9` / `MAP_SKY_TIME_FLOW_CH9`
   (gs189); the free roam's `MAP_SKY_STEAM_CAVE_CH3`, `MAP_SKY_UPPER_STEAM_CAVE_CH3`
   (gs181). `tools/add_sky_ground_map.py` now registers a map whose id is a

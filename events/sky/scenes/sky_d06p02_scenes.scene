@@ -4720,7 +4720,8 @@ script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: back2_SetMode(5); (the top screen)
     SELECT_MAP SKY_FOGBOUND_LAKE_TIME_GEAR
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
-    SKY_CAMERA_SET x=40 y=240   # EoS camera_SetMyself<performer 0>
+    SKY_CAMERA_SET x=40 y=40   # EoS shows the column over both screens: from its top, then down to
+    # the base (EoS camera_SetMyself<performer 0>)
     AWAIT_CUE_COND 64 0   # -> V10P03C1_227 (waits until it is ready)
     AWAIT_CUE_COND 66 0   # -> V10P01C1_212 (waits until it is ready)
     AWAIT_CUE_COND 68 0   # -> V10P01C1_213 (waits until it is ready)
@@ -4740,7 +4741,9 @@ script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: screen2_FadeIn(0, 60); (the top screen)
     FADE_IN wait=TRUE frames=60
     SET_PLACE_MODE 4
-    WAIT 210
+    WAIT 60
+    SKY_CAMERA_PAN_TO x=40 y=240
+    WAIT 150
     # eos: screen2_FadeOut(0, 60); (the top screen)
     FADE_OUT wait=TRUE frames=60
     # eos: back2_SetMode(0); (the top screen)
@@ -5240,13 +5243,15 @@ script g25_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: back2_SetMode(5); (the top screen)
     SELECT_MAP SKY_FOGBOUND_LAKE_TIME_GEAR
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
-    SKY_CAMERA_SET x=40 y=240   # EoS camera_SetMyself<performer 0>
+    SKY_CAMERA_SET x=40 y=40   # EoS shows the column over both screens: from its top, then down to
+    # the base (EoS camera_SetMyself<performer 0>)
     AWAIT_CUE_COND 64 0   # -> V10P03C1_227 (waits until it is ready)
     # eos: screen2_FadeIn(0, 60); (the top screen)
     FADE_IN wait=TRUE frames=60
     SET_PLACE_MODE 4
-    WAIT 30
-    WAIT 180
+    WAIT 60
+    SKY_CAMERA_PAN_TO x=40 y=240
+    WAIT 150
     PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
     MSG_NPC who=PARTNER text=" .................."
     MSG_NPC who=PARTNER text=" Are you taking in this view,\n{NAME_0}? This is utterly magical!"

@@ -53,9 +53,11 @@ TILE_BUDGET = {"outlaw_board": BOARD_TILES, "outlaw_board_flipped": BOARD_TILES,
                "sky_flash": 400,
                **{f"sky_flash{i}": 400 for i in range(1, 8)},
                # over the streamed beach at dusk (chapter 18, m22a0903)
-               "crossing_sea": 240, "crossing_islet": 240,
-               # over chapter 18's streamed Brine Cave maps
-               "brine_carving": 240,
+               "crossing_sea": BOARD_TILES, "crossing_islet": BOARD_TILES,
+               "crossing_sea_far": BOARD_TILES,
+               # over chapter 18's streamed Brine Cave maps (480 tiles did not fit: the
+               # game reset at the CG; 400 did)
+               "brine_carving": 384, "brine_carving_glow": 384,
                # over the guild's B1F, as the board pictures
                "grovyle_picture": BOARD_TILES}
 
@@ -134,8 +136,10 @@ CUTAWAYS = [
     # chapter 18: the night the Lapras crosses (m22a0903 camera2 marks)
     ("crossing_sea",  "v22p01a", 19 * 8, 9.5 * 8),
     ("crossing_islet", "v22p02a", 25 * 8, 9.5 * 8),
+    ("crossing_sea_far", "v22p01a", 19 * 8, 9.5 * 8),
     # chapter 18's Brine Cave: the carving in the pattern room (m23a0901 camera2 m3)
     ("brine_carving", "v23p05a", 19.5 * 8, 16.5 * 8),
+    ("brine_carving_glow", "v23p05a", 19.5 * 8, 16.5 * 8),
     # chapter 16: the sunrise from the bluff (m20a0205 camera2 m2)
     ("bluff_sunrise", "v21p02a", 20 * 8, 18.5 * 8),
     # chapter 11's M14 part: the underground lake at Quicksand Pit's depths (m14a0601 camera2 m4)
@@ -209,14 +213,64 @@ def reduce_tiles(q: Image.Image, budget: int) -> Image.Image:
     return res
 
 
+def refine_tiles(q: Image.Image, src: Image.Image, budget: int) -> Image.Image:
+    """A closer fit to `src` than reduce_tiles gives when a picture is far over
+    budget (dark areas of fine detail all end as one repeated tile): k-means
+    over the 8x8 tiles, started from reduce_tiles' picture, each centre
+    mapped back to q's palette."""
+    import numpy as np
+    pal = np.array(q.getpalette()[:768], dtype=np.float32).reshape(-1, 3)
+    ncol = int(np.asarray(q).max()) + 1
+    pal = pal[:ncol]
+
+    def tiles(a):
+        h, w = a.shape[:2]
+        return a.reshape(h // 8, 8, w // 8, 8, -1).swapaxes(1, 2).reshape(-1, 8, 8, a.shape[2])
+
+    want = tiles(np.asarray(src.convert("RGB"), dtype=np.float32))
+    start = np.asarray(reduce_tiles(q, budget))[:, :, None]
+    cent = []
+    seen = set()
+    for t in tiles(start)[:, :, :, 0]:
+        keys = [f.tobytes() for f in (t, t[:, ::-1], t[::-1, :], t[::-1, ::-1])]
+        if not seen.intersection(keys):
+            seen.add(keys[0])
+            cent.append(t)
+    cent = np.stack(cent)
+    x = want.reshape(len(want), -1)
+    xf = [f.reshape(len(want), -1) for f in
+          (want, want[:, :, ::-1], want[:, ::-1, :], want[:, ::-1, ::-1])]
+    for it in range(12):
+        c = pal[cent].reshape(len(cent), -1)
+        d = np.stack([(f ** 2).sum(1)[:, None] + (c ** 2).sum(1)[None, :] - 2 * f @ c.T for f in xf])
+        flip = d.min(2).argmin(0)
+        lab = d.min(0).argmin(1)
+        if it == 11:
+            break
+        for k in range(len(cent)):
+            members = np.flatnonzero(lab == k)
+            if not len(members):
+                continue
+            mean = np.mean([xf[flip[i]][i] for i in members], axis=0).reshape(64, 3)
+            cent[k] = ((mean[:, None, :] - pal[None]) ** 2).sum(2).argmin(1).reshape(8, 8)
+    out = np.zeros((len(want), 8, 8), np.uint8)
+    for i in range(len(want)):
+        t = cent[lab[i]]
+        out[i] = (t, t[:, ::-1], t[::-1, :], t[::-1, ::-1])[flip[i]]
+    h, w = np.asarray(q).shape
+    res = Image.fromarray(out.reshape(h // 8, w // 8, 8, 8).swapaxes(1, 2).reshape(h, w), "P")
+    res.putpalette(q.getpalette())
+    return res
+
+
 # Levels whose upper layer EoS adds to the lower one (light: black adds
 # nothing), not pasted over it: v12p01a's flares over the sky.
 ADDITIVE_UPPER = {"v12p01a"}
 
-# Levels whose upper layer EoS brightens over the lower one (the pattern
-# glowing on the cave wall, m23a1003's effect 668): the upper layer's opaque
-# pixels are boosted by this factor, the rest stays the normal composite.
-GLOW_UPPER = {"v23p05a": 1.4}
+# Pictures of a level as it lights up (the pattern glowing on the cave wall,
+# m23a1003's effect 668): the upper layer's opaque pixels are boosted by this
+# factor, the rest stays the normal composite.
+GLOW_UPPER = {"brine_carving_glow": 1.25}
 
 # Cutaways taken from a later palette/BPA frame than frame 0: the lake's
 # glow at its brightest (frame 5 of v14p01a's palette animation), so the
@@ -229,6 +283,8 @@ CUTAWAY_FRAMES = {"underground_lake": 5}
 CROSSING_OBJECTS = {
     "crossing_sea": [("v22p01a1", 0, 12 * 8, 16.5 * 8)],
     "crossing_islet": [("v22p02a2", 0, 34 * 8, 18.5 * 8), ("v22p02a1", 0, 34 * 8, 18.5 * 8)],
+    # the third look (m22a0903's m7 -> m8): further on to the right
+    "crossing_sea_far": [("v22p01a1", 0, 29.5 * 8, 16.5 * 8)],
 }
 
 
@@ -292,7 +348,7 @@ def glow_upper_layer(bma, bpc, bpl, bpas, factor):
     return Image.fromarray(out.astype(np.uint8))
 
 
-def render(rom, files, name, frame=0):
+def render(rom, files, name, frame=0, glow=None):
     def pick(ext):
         for cand in (f"MAP_BG/{name}.{ext}", f"MAP_BG/{name[:-1]}.{ext}"):
             if cand in files:
@@ -307,8 +363,8 @@ def render(rom, files, name, frame=0):
         bpas.append(FileType.BPA.deserialize(rom.getFileByName(n)) if n in files else None)
     if name in ADDITIVE_UPPER:
         return add_upper_layer(bma, bpc, bpl, bpas)
-    if name in GLOW_UPPER:
-        return glow_upper_layer(bma, bpc, bpl, bpas, GLOW_UPPER[name])
+    if glow:
+        return glow_upper_layer(bma, bpc, bpl, bpas, glow)
     img = bma.to_pil(bpc, bpl, bpas, False, False)
     if isinstance(img, list):
         img = img[min(frame, len(img) - 1)]
@@ -332,9 +388,12 @@ def main() -> int:
     for slug, level, cx, cy in CUTAWAYS:
         if only and slug not in only:
             continue
-        if level not in cache:
-            cache[level] = render(rom, files, level, CUTAWAY_FRAMES.get(slug, 0))
-        src = cache[level]
+        if slug in GLOW_UPPER:
+            src = render(rom, files, level, glow=GLOW_UPPER[slug])
+        else:
+            if level not in cache:
+                cache[level] = render(rom, files, level, CUTAWAY_FRAMES.get(slug, 0))
+            src = cache[level]
         x0 = int(min(max(cx - 120, 0), src.width - 240))
         y0 = int(min(max(cy - 80, 0), src.height - 160))
         im = src.crop((x0, y0, x0 + 240, y0 + 160))
@@ -357,7 +416,8 @@ def main() -> int:
         q = title.quantize_gba(im)
         if slug in TILE_BUDGET:
             # the PNG is then the reduced picture, as the GBA shows it
-            q = reduce_tiles(q, TILE_BUDGET[slug])
+            fit = refine_tiles if slug.startswith("brine_carving") else None
+            q = fit(q, im, TILE_BUDGET[slug]) if fit else reduce_tiles(q, TILE_BUDGET[slug])
             im = q.convert("RGB")
         im.save(png)
         raw, pal, ntiles, ncolors, merged = title.convert_image(
