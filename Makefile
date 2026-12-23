@@ -580,22 +580,10 @@ $(C_BUILDDIR)/%.o: $(C_SUBDIR)/%.c
 	@$(CPP) $(CPPFLAGS) $< -o $(C_BUILDDIR)/$*.i
 	@$(PREPROC) $(C_BUILDDIR)/$*.i charmap.txt | $(CC1) $(CC1FLAGS) -o $(C_BUILDDIR)/$*.s
 	@echo -e ".text\n\t.align\t2, 0\n" >> $(C_BUILDDIR)/$*.s
-	$(if $(filter $*,$(MERGE_RODATA)),@python3 tools/merge_rodata.py $(C_BUILDDIR)/$*.s)
 	$(AS) $(ASFLAGS) -o $@ $(C_BUILDDIR)/$*.s
 
 $(C_BUILDDIR)/%.d: $(C_SUBDIR)/%.c
 	@$(call scaninc,$(INCLUDE_PATHS))
-
-# The sky build's units with many identical static tables (dungeon item and
-# spawn lists, sprite positions and frames): tools/merge_rodata.py leaves one
-# copy of each. Not for a unit that compares table addresses or reads across
-# tables.
-ifneq ($(filter sky,$(STORY)),)
-  MERGE_RODATA := monster_gfx_sky sky_story sky_cutaways_data ornament_gfx5
-  MERGE_RODATA_OBJECTS := $(MERGE_RODATA:%=$(C_BUILDDIR)/%.o)
-  $(MERGE_RODATA_OBJECTS): override CC1FLAGS += -fno-section-anchors
-  $(MERGE_RODATA_OBJECTS): tools/merge_rodata.py
-endif
 
 # runtime.c uses C99 designated initializers; compile with modern gcc.
 $(CONFIG_BUILDDIR)/%.o: $(CONFIG_SUBDIR)/%.c
