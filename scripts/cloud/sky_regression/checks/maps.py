@@ -207,6 +207,20 @@ RENDER_SHA1 = {
     "MAP_SKY_SEALED_RUIN_HALL": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # ED2121A, gs198
     "MAP_SKY_SEALED_RUIN_PIT": "7b05d4c21670c0d2a9d04f5cd4d9dce5123aa5a4",  # ED2141A, gs198
     "MAP_SKY_FUTURE_CAPTIVES": "ce00f50bbe54dfd713b8f155b4d5a3d7c4ac73c0",  # EP0601A, gs198
+    "MAP_SKY_FUTURE_HIDEOUT": "9e7f81ca15266a64679049f36574ffc20dfd240c",  # EP0701A, gs197
+    "MAP_SKY_DUSK_FOREST_WAY_IN": "217653bdc69cc6cf4c24d2c2a148cb34d3e5062b",  # ED2211A, gs197
+    "MAP_SKY_DUSK_FOREST_CLEARING": "3f2e5e7d4e885b50a2b7503e7df4f785fcf95181",  # EP0801A, gs197
+    "MAP_SKY_DEEP_DUSK_FOREST_WAY_IN": "bdc4f1076227ca77aa3e6049727348546acbf8a6",  # ED2311A, gs197
+    "MAP_SKY_PASSAGE_OF_TIME": "cfa0d2fe78d0bae8d5acb22adca354c38cd7343a",  # EP0901A, gs197
+    "MAP_SKY_DIALGA_EYES": "a8685199335c9cccf5689f5f38ab382c2f9610cd",  # EV1901A, gs197
+    "MAP_SKY_DIALGA_CLIFF": "21316a0f6dd72a01570e99ffe185dd806627c3c2",  # EV1902A, gs197
+    "MAP_SKY_DIALGA_BLAST": "6b7d6479b3a2820dc5dd751972404d15a68490a0",  # EV1903A, gs197
+    "MAP_SKY_DIALGA_FAN": "ed51c0b40177f87f1b0a1a7d6db981d502fb79ac",  # EV1904A, gs197
+    "MAP_SKY_DIALGA_CHARGE": "a6f230b3ff36db61060911a84a872982769ea8dc",  # EV1905A, gs197
+    "MAP_SKY_TIME_BREAKS": "385d6aa045136b5107f98cad5b5e675bfc0e9bb9",  # EV1906A, gs197
+    "MAP_SKY_FUTURE_CLIFFS_CH15": "5fbbf8850b007d359d089d27a596ff1c601d5655",  # MAP_SKY_FUTURE_CLIFFS's files, gs197 script
+    "MAP_SKY_FUTURE_THRONE_CH15": "45d73c275a01fe2e5013cc23a234b890e5bca7c9",  # MAP_SKY_FUTURE_THRONE's files, gs197 script
+    "MAP_SKY_CAPTURE_VIEW_CH15": "4e10d31918c54b5826500a130311aa41ea833f9a",  # MAP_SKY_CAPTURE_VIEW's files, gs197 script
     "MAP_SKY_FUTURE_VIEW_CH14": "6a2d6a3ad11d365486f963cff48ddea4f6e6d401",  # MAP_SKY_FUTURE_VIEW's files, gs196 script
     "MAP_SKY_TREASURE_TOWN_SQUARE_CH14": "fa5d27ae13a7c5874652021403e0fe7b63997839",  # MAP_SKY_TREASURE_TOWN_SQUARE's files, gs196 script
     "MAP_SKY_GUILD_B2F_CH13": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs195 script
@@ -247,7 +261,14 @@ def sky_maps(root):
     return out
 
 
-def window_max(root, bpc, bma, n_tiles):
+# Maps whose camera only takes set places (their scenes SKY_CAMERA_SET them): the
+# tile budget holds for those views, in pixels
+FIXED_VIEWS = {
+    "MAP_SKY_DIALGA_BLAST": [(x, y) for x in (40, 352, 664) for y in (32, 64, 72, 304, 544)],  # m19b1007
+}
+
+
+def window_max(root, bpc, bma, n_tiles, views=None):
     """The most distinct tiles a 32x24-tile window (both layers) shows: what
     one stream remap must fit into the VRAM slots."""
     from skytemple_files.common.types.file_types import FileType
@@ -266,14 +287,16 @@ def window_max(root, bpc, bma, n_tiles):
                 g[cy * 3 + k // 3][cx * 3 + k % 3] = e & 0xFFF
         grids.append(g)
     best = 0
-    for ty in range(max(1, m.map_height_camera - 19)):
-        for tx in range(max(1, m.map_width_camera - 29)):
-            s = set()
-            for g in grids:
-                for row in g[ty:ty + 24]:
-                    s.update(row[tx:tx + 32])
-            s.discard(0)
-            best = max(best, len(s))
+    places = [(y // 8, x // 8) for x, y in views] if views else [
+        (ty, tx) for ty in range(max(1, m.map_height_camera - 19))
+        for tx in range(max(1, m.map_width_camera - 29))]
+    for ty, tx in places:
+        s = set()
+        for g in grids:
+            for row in g[ty:ty + 24]:
+                s.update(row[tx:tx + 32])
+        s.discard(0)
+        best = max(best, len(s))
     return best
 
 
@@ -307,7 +330,7 @@ def sky_map_files(t):
         layers = 2 if unk0 == 6 else 1
         slots = 1024 if layers == 2 else 0x380
         if n_tiles > slots:
-            view = window_max(root, bpc, bma, n_tiles)
+            view = window_max(root, bpc, bma, n_tiles, FIXED_VIEWS.get(name))
             if n_tiles > STREAM_MAX_TILES or view > slots - 1 or anim:
                 problems.append(f"{name}: streamed, {n_tiles} tiles, {view} in one view, {anim} animated")
             kind = f"{n_tiles} streamed ({view} in a view)"

@@ -1526,14 +1526,11 @@ s16 sub_80A2750(s16 scriptDungeon)
     if (scriptDungeon == SCRIPT_DUNGEON_82)
         return 4;
 #ifdef SKY_STORY
-#ifdef SKY_STORY
     /* chapter 14's Sealed Ruin and Spiritomb's floor and chapter 15's Dusk and
      * Deep Dusk Forests are on slots of the range below; their results must
      * name them (DUNGEON_ENTER), not SCRIPT_DUNGEON_81 */
     if (scriptDungeon == SCRIPT_DUNGEON_SOLAR_CAVE || scriptDungeon == SCRIPT_DUNGEON_DARKNIGHT_RELIC
         || scriptDungeon == SCRIPT_DUNGEON_SOUTHERN_CAVERN || scriptDungeon == SCRIPT_DUNGEON_WYVERN_HILL)
-        return 1;
-#endif
         return 1;
 #endif
     if (scriptDungeon >= SCRIPT_DUNGEON_DESERT_REGION && scriptDungeon <= SCRIPT_DUNGEON_FANTASY_STRAIT)

@@ -1,10 +1,10 @@
-# Sky demake: chapter 14, "Into the Future" (in progress)
+# Sky demake: chapter 14, "Into the Future"
 
 `chapter_status.py --chapter 14` covers EoS's M17 scripts and its M18 scripts
 up to m18b1301 (chapter 15's card is in m18b1401). The team wakes in a jail of
 the paralyzed future, breaks out with Grovyle, crosses Chasm Cave, Dark Hill
-and the Sealed Ruin, and Spiritomb is beaten. The demo ends at (19, 4), after
-m18b1301's save.
+and the Sealed Ruin, and Spiritomb is beaten. Chapter 15
+([SkyChapter15.md](SkyChapter15.md)) follows m18b1301's save at (19, 4).
 
 ## What plays (EoS)
 
@@ -19,7 +19,7 @@ m18b1301's save.
 | EVENT_M18_04 .. 07 | Dark Hill cleared ((19, 2)); the Sealed Ruin | m18a0401, m18b0501; m18b0601 (the way in); m18b0701 (a faint) |
 | EVENT_M18_08, 09 | the Sealed Ruin's hall ((19, 3)) | m18b0801 (the way on), m18b0901, m18b0902; the pit |
 | EVENT_M18_10 .. 12 | the pit and Spiritomb ((19, 4)) | m18b1002 (a faint), m18b1101, m18b1201 (again) |
-| EVENT_M18_13_14 | Spiritomb beaten | m18b1301 and its save; the demo's end |
+| EVENT_M18_13_14 | Spiritomb beaten | m18b1301 and its save; chapter 15 |
 
 ## Dungeons
 
