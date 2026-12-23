@@ -2,8 +2,8 @@
 
 EoS's chapter 18 is m22a0901 to m22a1004 and its M23 scripts (card 19 is in
 m24a0102). The guild sends the team off, Lapras carries them over the sea, and
-the guild's expedition goes through Brine Cave. The demo ends at (23, 4) after
-m23a1008.
+the guild's expedition goes through Brine Cave. The current save handover is
+at (23, 4) after m23a1008.
 
 ## What plays
 

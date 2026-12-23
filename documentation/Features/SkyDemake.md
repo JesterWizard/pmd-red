@@ -24,14 +24,13 @@ chapter cards); where one EoS chapter spans two of its script sets, the
 second half is "b": 6b (EoS's M07 scripts, the end of chapter 6) and 10b
 (M12, the end of chapter 10). `chapter_status.py --chapter N` takes EoS's
 chapter, `--scripts NN` its script set. At scenario (23, 4), after
-chapter 18, the demo ends and leaves the team in free roam at the
-crossroads (the demo now ends after chapter 18, [SkyChapter18.md](SkyChapter18.md);
+chapter 18, the game saves and leaves the team in free roam at the
+crossroads (the current save handover, [SkyChapter18.md](SkyChapter18.md);
 the free roam there is chapter 17's).
 
-**Where the demake stops for now:** the end of chapter 18 (EoS's m23a1008).
-The demo saves there and hands over to that free roam. Nothing after it is
-ported: the Hidden Land, the Temporal Tower and the end of the main story are
-not in the build.
+**Implementation status:** chapters 1–18 are implemented. Later EoS script
+sets are registered as their integrations are verified; the current save
+handover follows EoS's `m23a1008`.
 
 Red's story after chapter 1 is not in the sky build: only the ground maps the
 demo visits keep their scripts and map files. The other station scripts

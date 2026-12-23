@@ -6,19 +6,30 @@ description: Use when porting (or checking) an Explorers of Sky chapter or scene
 # Port an EoS chapter: compare DS and GBA cheaply
 
 Reference: `documentation/cloud_sessions.md` ("Comparing with Explorers of
-Sky"). Pipeline background: `documentation/Features/SkyChapter13.md` (the
-latest completed chapter done the same way), `documentation/Features/SkyChapter14.md`
-(the in-progress plan for the next chapter) and `documentation/EventEditor.md`.
+Sky"). Pipeline background: `documentation/Features/SkyChapter18.md` (the
+latest completed chapter done the same way), `SkyChapter14.md`–`SkyChapter17.md`
+for the intervening chapters, and `documentation/EventEditor.md`. For any
+later script set, determine the chapter/script-set mapping from
+`unionall.ssb` and extend `chapter_status.py` accordingly.
 
 The EoS ROM used for comparison is the user's own dump. It is never
 committed, and any locally adjusted copy made for reference captures stays
 outside the repository and is not distributed; converting assets or scripts
 from it is a local build step for this interoperability demake.
 
+Name the track in the brief accurately. EoS-demake tasks should describe the
+engineering operation (map registration, converter or event-flow changes,
+tileset handling, scene-command translation, regression checks). Original-
+story tasks should use only new scenes/dialogue and reuse the GBA engine,
+scene DSL, and mechanics; do not present EoS scenes as custom or original.
+
 The rule: **text before pictures, files before context.** Each image costs
 about as much as a page of text; a decompiled script read into the
 conversation costs thousands of tokens. Write big things to files and grep
-them.
+them. Keep reference-ROM dumps, screenshots, and generated script text in
+local files, and refer in the conversation to script/coroutine IDs, maps,
+actors, triggers, command sequences, and timing/test names rather than
+pasting large dialogue or script dumps.
 
 ## 0. Setup (once a session)
 
