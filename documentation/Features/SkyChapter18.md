@@ -53,6 +53,9 @@ at the carving has no converted song, so the music stops there instead.
   two pictures keep to 384 tiles over the streamed Brine Cave map (480 reset
   the game).
 
+- The debug menu's Scenes lists the chapter through its end: the ways on
+  from the two free roams and every scene out of the three parts of Brine Cave.
+
 ## Rooms, the pit's picture and the beam
 
 - The mid-dungeon rest stops (D10P21A, D12P21A, D15P21A, D21P21A, D26P21A)

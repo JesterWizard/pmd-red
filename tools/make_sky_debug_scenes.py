@@ -135,6 +135,12 @@ NAMES = {
     "s30a0301": "the grand opening", "s30a0304": "after Project P", "m11d0512": "Dusknoir, remembered", "m10a1211": "the Time Gear's glow", "m10a1212": "time restored", "m10d0952": "Groudon's heart, remembered",
 }
 NAMES.update({
+    "m23a0401": "Brine Cave: ready?", "m23a0402": "Lower Brine Cave: go on?",
+    "m23a0301": "beaten back", "m23a0501": "the rest stop", "m23a0601": "beaten back again",
+    "m23a0701": "into the pit", "m23a0703": "the pit's end", "m23a0704": "the pattern on the wall",
+    "m23a0706": "Team Skull: the fight", "m23a0801": "back into the pit", "m23a0901": "Kabutops is down",
+    "m23a1001": "the shore", "m23a1002": "the sea outside", "m23a1003": "the carving lights up",
+    "m23a1007": "the beam of light", "m23a1008": "Lapras",
     "m06a0201": "Chimecho at the boards", "m06a0401": "Loudred's sentry duty",
     "m07a0501": "back empty-handed", "m07a1101": "the crew room",
     "m08a0102": "the crew room at night", "m08a0203": "Grovyle at the Time Gear",
@@ -160,6 +166,10 @@ SCENARIO_AT = {("SKY_DRENCHED_BLUFF_FAINTED", 21): (3, 4), ("SKY_DRENCHED_BLUFF_
                # chapter 7's dungeons: each branch's scenario
                ("SKY_CH7_GETOUT", "m08a0701"): (9, 2), ("SKY_CH7_GETOUT", "m08b1201"): (9, 4),
                ("SKY_CH7_GETOUT", "m08a1101"): (9, 5),
+               # chapter 18's way out of the three parts of Brine Cave
+               ("SKY_CH18_GETOUT", "m23a0301"): (24, 1), ("SKY_CH18_GETOUT", "m23a0501"): (24, 1),
+               ("SKY_CH18_GETOUT", "m23a0601"): (24, 2), ("SKY_CH18_GETOUT", "m23a0701"): (24, 2),
+               ("SKY_CH18_GETOUT", "m23a0801"): (24, 3), ("SKY_CH18_GETOUT", "m23a0901"): (24, 3),
                # Spinda's Café's story: one event, three of EoS's coroutines (S30_01 .. _03)
                ("SKY_CAFE_STORY", 2): (7, 2), ("SKY_CAFE_STORY", 4): (8, 4)}
 # scenes listed under another chapter than their list's ((list, group): chapter)
@@ -271,6 +281,9 @@ LISTS = [
     (17, "Sharpedo Bluff: the letter", CH17B, "SKY_CH17B_BLUFF", (23, 2), "d11p01", False),
     (18, "Lapras: the beach", CH18, "SKY_CH18_START", (23, 4), "d11p02", False),
     (18, "Brine Cave: the way in", CH18, "SKY_CH18_CAVE", (24, 0), "d11p03", False),
+    (18, "Brine Cave: ready?", CH18, "SKY_CH18_CAVE_ON", (24, 1), "d11p03", False),
+    (18, "Lower Brine Cave: go on?", CH18, "SKY_CH18_LOWER_ON", (24, 2), "d11p03", False),
+    (18, "After the dungeons", CH18, "SKY_CH18_GETOUT", (24, 1), "d11p03", False),
 ]
 # the dungeons, by their debug events: (chapter, name, script id, before which list)
 DUNGEONS = [

@@ -3124,7 +3124,7 @@ def scene_index(name):
     import re
     from game import ROOT
     path = os.path.join(ROOT, "build", "pmd_red", "gen", "sky", "sky_debug_scenes.h")
-    rows = [l for l in open(path, encoding="utf-8") if re.match(r'\s*\{ \d, _\("', l)]
+    rows = [l for l in open(path, encoding="utf-8") if re.match(r'\s*\{ \d+, _\("', l)]
     return next(i for i, l in enumerate(rows) if f'_("{name} ' in l)
 
 
