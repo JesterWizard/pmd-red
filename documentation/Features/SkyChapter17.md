@@ -3,7 +3,7 @@
 EoS's chapter 17 is its M21 scripts and m22a0101 to m22a0801 (chapter cards
 mark the boundaries: card 18, "Lapras", is in m22a0901). The team is back at
 Wigglytuff's Guild, tells what happened in the future, and the guild and the
-town set out to help. The demo ends at (23, 4), on the path to the beach.
+town set out to help. Chapter 18 starts on the path to the beach, at (23, 4).
 
 ## What plays
 
@@ -17,7 +17,7 @@ town set out to help. The demo ends at (23, 4), on the path to the beach.
 | east at the crossroads | m22a0401; the square |
 | east in the square | m22a0501 |
 | the way to Sharpedo Bluff | m22a0601 ((23, 3)), 0602, 0701 (Grovyle's letter); free roam |
-| the path to the beach | (23, 4): the demo's end |
+| the path to the beach | (23, 4): chapter 18 |
 
 The station is gs200 (Red's Frosty Forest end), its scenes in
 `events/sky/scenes/sky_d10p03_scenes.scene`, made by

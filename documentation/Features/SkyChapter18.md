@@ -1,0 +1,49 @@
+# Sky demake: chapter 18, "Lapras"
+
+EoS's chapter 18 is m22a0901 to m22a1004 and its M23 scripts (card 19 is in
+m24a0102). The guild sends the team off, Lapras carries them over the sea, and
+the guild's expedition goes through Brine Cave. The demo ends at (23, 4) after
+m23a1008.
+
+## What plays
+
+| When | Scripts |
+|---|---|
+| down the path to the beach at (23, 3) | m22a0901 (the card), m01d0284, 0903, the night at the guild, the morning, 1002 to 1004: the crossing ((24, 0)) |
+| the expedition | m23a0101 ((24, 1)), 0201; Brine Cave |
+| Brine Cave cleared | m23a0501 ((24, 2)); free roam at the stop |
+| on from the stop | m23a0402; Lower Brine Cave |
+| Lower Brine Cave cleared | m23a0701 ((24, 3)), 0703, 0704, 0706; the fight with Kabutops and two Omastar |
+| the fight won | m23a0901, 1001, 1002, 1003, 1007, 1008; the demo's end |
+
+Beaten back out of Brine Cave (m23a0301) or Lower Brine Cave (m23a0601), the
+team is in free roam before it, with a Kangaskhan Rock (storage and save).
+Beaten by Kabutops, m23a0801 goes straight back in.
+
+## Dungeons
+
+| EoS | Name | Red's dungeon it plays on | Floors |
+|---|---|---|---|
+| 35 | Brine Cave | Grand Sea | 9 |
+| 36 | Lower Brine Cave | Remains Island | 5 |
+| 37 | Brine Cave Pit (the boss room) | Murky Cave | 1 |
+
+The floors are `src/data/sky_brine_cave2_floors.h`, `sky_lower_brine_floors.h`
+and `sky_brine_pit_floors.h` (`tools/make_sky_dungeon_floors.py`); the fight is
+`src/dungeon_cutscene_brine_pit.c`.
+
+Chapter 16's dungeon is Treeshroud Forest; its code identifiers still say
+BRINE_CAVE.
+
+## Files
+
+* Part one: `events/sky/scenes/sky_d11p02_scenes.scene` (gs202), made by
+  `python3 tools/event_editor/ch18/station.py EOS.nds`.
+* The expedition: `events/sky/scenes/sky_d11p03_scenes.scene` (gs203), made by
+  `python3 tools/event_editor/ch18/station_b.py EOS.nds`; its groups 21 and 22
+  are the two free roams.
+* Event scripts: `src/data/ground/sky/sky_ch18_events.h`.
+* Tests: `ch17beach`, `ch18cave`, `ch18faint` (SkyTesting.md).
+
+The guild members' talks at Brine Cave's way in are ported. EoS's humming noise
+at the carving has no converted song, so the music stops there instead.

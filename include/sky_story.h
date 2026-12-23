@@ -310,6 +310,8 @@ bool8 SkyStory_IsCrystalLake(u8 dungeonId);
  * Relic Spiritomb's floor (EoS 27-31). */
 bool8 SkyStory_IsChapter14Dungeon(u8 dungeonId);
 bool8 SkyStory_IsSpiritombRoom(u8 dungeonId);
+bool8 SkyStory_IsBrinePit(u8 dungeonId);
+bool8 SkyStory_IsChapter18Dungeon(u8 dungeonId);
 /* Chapter 15's (documentation/Features/SkyChapter15.md): Southern Cavern plays
  * Dusk Forest, Wyvern Hill Deep Dusk Forest (EoS 32, 33). */
 bool8 SkyStory_IsChapter15Dungeon(u8 dungeonId);
@@ -416,6 +418,10 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 /* Chapter 16's (documentation/Features/SkyChapter16.md): Brine Cave draws EoS
  * tileset 37 (B1F-B8F) on Red id 0x20 and 38 (from B9F) on 0x21. */
 #define SKY_BRINE_CAVE_TILESET 0x20
+/* Chapter 18's Brine Cave, Lower Brine Cave and Brine Cave Pit (a pre-drawn id) */
+#define SKY_BRINE_SEA_CAVE_TILESET 0x36
+#define SKY_LOWER_BRINE_TILESET 0x37
+#define SKY_BRINE_PIT_TILESET 0x46
 #define SKY_BRINE_CAVE_DEEP_TILESET 0x21
 /* Marowak Dojo: EoS's own dungeon.bin tilesets (the type mazes, Explorer and
  * Final Maze; src/sky_dungeon_tileset.c draws them, the Red id only keeps the
@@ -1300,6 +1306,10 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH17B_ROADS_EVENT            EVENT_S07E01A_L002
 #define SKY_CH17B_BEACH_EVENT            EVENT_S07E01A_L003
 #define SKY_CH18_START                   EVENT_S09E01A_L001
+#define SKY_CH18_CAVE                    EVENT_S09E01A_L002
+#define SKY_CH18_GETOUT_EVENT            EVENT_S09E01A_L003
+#define SKY_CH18_CAVE_ON_EVENT           EVENT_S09E01A_L004   /* the way in's free roam, going on */
+#define SKY_CH18_LOWER_ON_EVENT          EVENT_S09E01A_L005   /* the stop's */
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
  * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending
@@ -1452,6 +1462,10 @@ bool8 SkyStory_TrySetCrystalLakeCutscene(void);
 void SkyStory_CrystalLakeSetup(void);
 /* Spiritomb's floor (src/dungeon_cutscene_spiritomb.c). */
 bool8 SkyStory_TrySetSpiritombCutscene(void);
+bool8 SkyStory_TrySetBrinePitCutscene(void);
+void SkyStory_BrinePitSetup(void);
+void SkyStory_BrinePitPreFightDialogue(void);
+void SkyStory_HandleBrinePitBossFaint(u8 monsterBehavior);
 void SkyStory_SpiritombSetup(void);
 void SkyStory_SpiritombPreFightDialogue(void);
 void SkyStory_HandleSpiritombBossFaint(u8 monsterBehavior);

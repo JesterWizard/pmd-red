@@ -542,6 +542,8 @@ DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3",
                 14: "FROSTY_FOREST", 15: "FROSTY_GROTTO", 16: "MAGMA_CAVERN_PIT",
                 # chapter 10b (SkyChapter10b.md): Amp Plains, Far Amp Plains, Amp Clearing
                 17: "MT_FREEZE", 18: "MT_FREEZE_PEAK", 19: "SKY_TOWER",
+                # chapter 18 (SkyChapter18.md): Brine Cave, Lower Brine Cave, Brine Cave Pit
+                35: "GRAND_SEA", 36: "REMAINS_ISLAND", 37: "MURKY_CAVE",
                 # chapter 11 (SkyChapter11.md): Northern Desert on Red's Magma Cavern
                 20: "MAGMA_CAVERN",
                 # chapter 11's M14 part: Quicksand Cave, Quicksand Pit, Underground Lake (Mesprit)

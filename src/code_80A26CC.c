@@ -771,12 +771,22 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MURKY_CAVE] = {
+#ifdef SKY_STORY
+        /* chapter 18 (documentation/Features/SkyChapter18.md) */
+        .mapID1 = MAP_SKY_BRINE_PIT_WAY,
+        .mapID2 = MAP_SKY_BRINE_PIT_WAY,
+        .mapID3 = MAP_SKY_BRINE_PIT_WAY,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH18_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = EVENT_S09E01B_L001B,
         .scriptID2 = EVENT_S09E01B_L001B,
         .scriptID3 = GETOUT_S09E01B,
+#endif
         .dungeonID = DUNGEON_MURKY_CAVE,
         .rescueDungeonID = RESCUE_DUNGEON_MURKY_CAVE,
         .unk10 = 1,
@@ -887,12 +897,22 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_GRAND_SEA] = {
+#ifdef SKY_STORY
+        /* chapter 18 (documentation/Features/SkyChapter18.md) */
+        .mapID1 = MAP_SKY_BRINE_CAVE_MOUTH,
+        .mapID2 = MAP_SKY_BRINE_CAVE_MOUTH,
+        .mapID3 = MAP_SKY_BRINE_CAVE_MOUTH,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH18_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_R00E01A,
+#endif
         .dungeonID = DUNGEON_GRAND_SEA,
         .rescueDungeonID = -1,
         .unk10 = 1,
@@ -971,12 +991,22 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_REMAINS_ISLAND] = {
+#ifdef SKY_STORY
+        /* chapter 18 (documentation/Features/SkyChapter18.md) */
+        .mapID1 = MAP_SKY_LOWER_BRINE_STOP,
+        .mapID2 = MAP_SKY_LOWER_BRINE_STOP,
+        .mapID3 = MAP_SKY_LOWER_BRINE_STOP,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH18_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_D44E01A,
+#endif
         .dungeonID = DUNGEON_REMAINS_ISLAND,
         .rescueDungeonID = -1,
         .unk10 = 1,
