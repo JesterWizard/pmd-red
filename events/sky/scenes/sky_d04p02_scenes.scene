@@ -1391,7 +1391,7 @@ script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 45
     SKY_CAMERA_MOVE_X dx=-136 speed=384   # EoS MovePositionMark<performer 0>(1.5, Position<'m14', 38, 31.5>);
     WAIT 91   # EoS WaitExecutePerformer(0): the rest of the camera's move
-    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    SKY_GAS x=-1 y=-1   # EoS SetEffect<performer 3>(EFFECT_NONE, 3);: no more puffs
     WAIT 30
     AWAIT_CUE_COND 80 0   # -> SKUNTANK (waits until it is ready)
     AWAIT_CUE_COND 72 26   # -> PARTNER: batch 26
@@ -3078,7 +3078,7 @@ script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     TEXTBOX_CLEAR
     FANFARE_FADEOUT2 30 SE_SKY_SKUNTANK_GAS
     ALERT_CUE 74   # -> BIDOOF
-    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    SKY_GAS x=-1 y=-1   # EoS SetEffect<performer 3>(EFFECT_NONE, 3);: no more puffs
     WAIT 30
     BGM_SWITCH SKY_TEAM_SKULL
     SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)

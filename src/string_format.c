@@ -2,6 +2,7 @@
 #include "globaldata.h"
 #include "constants/input.h"
 #include "bg_palette_buffer.h"
+#include "palette_fade_util.h"
 #include "code_800D090.h"
 #include "music_util.h"
 #include "event_flag.h"
@@ -392,6 +393,11 @@ void CreateMenuDialogueBoxAndPortrait(const u8 *text, void *a1, u32 r9, const Me
 
         for (i = 0; i < 16; i++) {
             SetBGPaletteBufferColorArray(224 + i, &monPortraitPtr->faceData->sprites[monPortraitPtr->spriteId].pal[i]);
+#ifdef SKY_STORY
+            /* Also where the fades start from: a scene's flash over this row
+             * would otherwise redraw the portrait from black. */
+            sub_8003810(224 + i, *(const RGB_Array *) &monPortraitPtr->faceData->sprites[monPortraitPtr->spriteId].pal[i]);
+#endif
         }
         /* Bank 14 = portrait; town {POKE} coin must font-fallback while set. */
         SetPokeCoinTownPortraitBankInUse(TRUE);

@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 import ndspy.rom
-from PIL import Image
+from PIL import Image, ImageChops
 from PIL import Image as _I
 from skytemple_files.common.types.file_types import FileType
 
@@ -50,8 +50,8 @@ TILE_BUDGET = {"outlaw_board": BOARD_TILES, "outlaw_board_flipped": BOARD_TILES,
                # 240 tiles did not fit (the game stopped at the CG), 160 does with room
                "rune_inscription": 160,
                # over the streamed beach (D01P11A, 1651 tiles)
-               "sky_flash": 240,
-               **{f"sky_flash{i}": 240 for i in range(1, 8)},
+               "sky_flash": 400,
+               **{f"sky_flash{i}": 400 for i in range(1, 8)},
                # over the streamed beach at dusk (chapter 18, m22a0903)
                "crossing_sea": 240, "crossing_islet": 240,
                # over chapter 18's streamed Brine Cave maps
@@ -209,6 +209,32 @@ def reduce_tiles(q: Image.Image, budget: int) -> Image.Image:
     return res
 
 
+# Levels whose upper layer EoS adds to the lower one (light: black adds
+# nothing), not pasted over it: v12p01a's flares over the sky.
+ADDITIVE_UPPER = {"v12p01a"}
+
+
+def add_upper_layer(bma, bpc, bpl, bpas):
+    """The map with its upper layer (BPC layer 0, BMA layer1) added to the lower."""
+    cw, ch = 8 * bma.tiling_width, 8 * bma.tiling_height
+    size = (bma.map_width_chunks * cw, bma.map_height_chunks * ch)
+    layers = []
+    for bpc_layer, ids in ((1, bma.layer0), (0, bma.layer1)):
+        chunks = bpc.chunks_animated_to_pil(bpc_layer, bpl.palettes, bpas, 1)[0]
+        im = Image.new("P", size)
+        im.putpalette(chunks.getpalette())
+        for i, mt in enumerate(ids):
+            at = (i % bma.map_width_chunks * cw, i // bma.map_width_chunks * ch)
+            im.paste(chunks.crop((0, mt * ch, cw, mt * ch + ch)), at)
+        layers.append(im)
+    lower, upper = layers
+    # colour 0 of each 16-colour palette is see-through
+    mask = Image.frombytes("L", size, bytes(255 if c % 16 else 0 for c in upper.tobytes()))
+    light = Image.new("RGB", size)
+    light.paste(upper.convert("RGB"), (0, 0), mask)
+    return ImageChops.add(lower.convert("RGB"), light)
+
+
 def render(rom, files, name):
     def pick(ext):
         for cand in (f"MAP_BG/{name}.{ext}", f"MAP_BG/{name[:-1]}.{ext}"):
@@ -222,6 +248,8 @@ def render(rom, files, name):
     for slot in range(8):
         n = f"MAP_BG/{name}{slot + 1}.bpa"
         bpas.append(FileType.BPA.deserialize(rom.getFileByName(n)) if n in files else None)
+    if name in ADDITIVE_UPPER:
+        return add_upper_layer(bma, bpc, bpl, bpas)
     img = bma.to_pil(bpc, bpl, bpas, False, False)
     if isinstance(img, list):
         img = img[0]

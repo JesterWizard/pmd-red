@@ -2190,7 +2190,7 @@ script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 74 0   # -> KOFFING (waits until it is ready)
     # eos: supervision_RemoveActing(1);
     AWAIT_CUE_COND 72 0   # -> ZUBAT (waits until it is ready)
-    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    SKY_GAS x=-1 y=-1   # EoS SetEffect<performer 3>(EFFECT_NONE, 3);: no more puffs
     AWAIT_CUE_COND 76 0   # -> P03P02A1_128 (waits until it is ready)
     AWAIT_CUE_COND 78 0   # -> P03P02A1_129 (waits until it is ready)
     AWAIT_CUE_COND 80 0   # -> P03P02A1_130 (waits until it is ready)

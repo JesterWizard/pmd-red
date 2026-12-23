@@ -2159,7 +2159,7 @@ class Translator:
             rows.append(f"SKY_BUBBLES RAIN   # EoS {s.src}")
             self.rain = True
             return
-        if isinstance(e, tuple) and nm == "NONE":
+        if isinstance(e, tuple) and nm == "NONE" and not (e == ("performer", 3) and getattr(self, "gas", False)):
             rows.append(f"SKY_BUBBLES OFF   # EoS {s.src}" if getattr(self, "rain", False)
                         else f"# eos: {s.src} (nothing on)")
             self.rain = False
