@@ -4241,10 +4241,10 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     BGM_STOP
     SCENARIO_CALC SCENARIO_MAIN 17 2   # EoS scenario numbers
     # eos: back2_SetMode(4); (the top screen)
-    # eos: back2_SetGround(LEVEL_V02P06A); (the top screen's picture: NIGHT_SKY; left out as in chapter 1)
+    SKY_CUTAWAY cg=NIGHT_SKY frames=270   # EoS: the top screen's picture
     # eos: camera2_SetPositionMark(Position<'m0', 19.5, 15.5>); (the top screen's view)
     # eos: screen2_FadeIn(1, 60); (the top screen)
-    WAIT 150
+    # eos: Wait(150); (the CG is up)
     # eos: screen2_FadeOut(1, 60); (the top screen)
     # eos: back2_SetMode(0); (the top screen)
     SELECT_MAP SKY_GUILD_CREW_ROOM_NIGHT_CH13
@@ -4649,10 +4649,10 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: dungeon_mode(25) = DMODE_REQUEST;   (script variable) (the event scripts open the dungeons: sky_ch13_events.h)
     SCENARIO_CALC SCENARIO_MAIN 17 4   # EoS scenario numbers
     # eos: back2_SetMode(4); (the top screen)
-    # eos: back2_SetGround(LEVEL_V02P06A); (the top screen's picture: NIGHT_SKY; left out as in chapter 1)
+    SKY_CUTAWAY cg=NIGHT_SKY frames=270   # EoS: the top screen's picture
     # eos: camera2_SetPositionMark(Position<'m0', 19.5, 15.5>); (the top screen's view)
     # eos: screen2_FadeIn(1, 60); (the top screen)
-    WAIT 150
+    # eos: Wait(150); (the CG is up)
     # eos: screen2_FadeOut(1, 60); (the top screen)
     # eos: back2_SetMode(0); (the top screen)
     SELECT_MAP SKY_GUILD_CREW_ROOM_NIGHT_CH13

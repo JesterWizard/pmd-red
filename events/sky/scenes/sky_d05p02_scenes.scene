@@ -682,10 +682,10 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=90
     WAIT 60
     # eos: back2_SetMode(4); (the top screen)
-    # eos: back2_SetGround(LEVEL_V02P06A); (the top screen's picture: NIGHT_SKY; left out as in chapter 1)
+    SKY_CUTAWAY cg=NIGHT_SKY frames=270   # EoS: the top screen's picture
     # eos: camera2_SetPositionMark(Position<'m0', 19.5, 15.5>); (the top screen's view)
     # eos: screen2_FadeIn(1, 60); (the top screen)
-    WAIT 150
+    # eos: Wait(150); (the CG is up)
     # eos: screen2_FadeOut(1, 60); (the top screen)
     # eos: back2_SetMode(0); (the top screen)
     WAIT 60
@@ -4723,6 +4723,7 @@ script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=BIDOOF id=SKY_LIVES_BIDOOF   # the text names it
     SELECT_MAP SKY_WORLD_MAP_CH7   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
+    WAIT 2   # the reloaded map is drawn before it shows
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
     BGM_SWITCH SKY_MT_HORN

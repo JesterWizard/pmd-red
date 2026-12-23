@@ -45,7 +45,11 @@ m19b1007 and m19b1009 and goes as it breaks.
 
 ## Approximations
 
-- Primal Dialga's parts, on EoS's top screen, are scenes of their own.
+- Primal Dialga's parts, on EoS's top screen, are scenes of their own. On
+  the DS the Passage's ring (bottom screen, from `SetEffect<performer 3>(640)`
+  at m19b1001's start) and Dialga's top-screen views (from line 516) play at
+  the same time; the GBA shows them in sequence (the Passage groups, then
+  the Dialga groups), so Dialga is not on screen during the ring.
 - The sparkle as Celebi appears (m19a0601) and the light as the Passage breaks
   (m19b1009) are left out.
 - EoS's team set-up menu before Deep Dusk Forest is left to Red's own.

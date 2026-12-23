@@ -2165,10 +2165,9 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     BGM_STOP
     JUMPIF_ARRAY SKY_SCENARIO_MAIN_BIT_FLAG 8 3
     # eos: back2_SetMode(4); (the top screen)
-    # eos: back2_SetGround(LEVEL_V02P06A); (the top screen's picture: NIGHT_SKY; left out as in chapter 1)
+    SKY_CUTAWAY cg=NIGHT_SKY frames=270   # EoS: the top screen's picture (screen2_FadeIn 60, Wait(150), FadeOut 60)
     # eos: camera2_SetPositionMark(Position<'m0', 19.5, 15.5>); (the top screen's view)
     # eos: screen2_FadeIn(1, 60); (the top screen)
-    WAIT 150
     # eos: screen2_FadeOut(1, 60); (the top screen)
     # eos: back2_SetMode(0); (the top screen)
     SELECT_MAP SKY_GUILD_CREW_ROOM_NIGHT
@@ -4809,10 +4808,9 @@ script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     BGM_STOP
     # eos: if ( variation ): never in the story (EoS's variation run)
     # eos: back2_SetMode(4); (the top screen)
-    # eos: back2_SetGround(LEVEL_V02P06A); (the top screen's picture: NIGHT_SKY; left out as in chapter 1)
+    SKY_CUTAWAY cg=NIGHT_SKY frames=270   # EoS: the top screen's picture (screen2_FadeIn 60, Wait(150), FadeOut 60)
     # eos: camera2_SetPositionMark(Position<'m0', 19.5, 15.5>); (the top screen's view)
     # eos: screen2_FadeIn(1, 60); (the top screen)
-    WAIT 150
     # eos: screen2_FadeOut(1, 60); (the top screen)
     # eos: back2_SetMode(0); (the top screen)
     SELECT_MAP SKY_GUILD_CREW_ROOM_NIGHT

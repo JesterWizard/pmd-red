@@ -213,6 +213,39 @@ def reduce_tiles(q: Image.Image, budget: int) -> Image.Image:
 # nothing), not pasted over it: v12p01a's flares over the sky.
 ADDITIVE_UPPER = {"v12p01a"}
 
+# Levels whose upper layer EoS brightens over the lower one (the pattern
+# glowing on the cave wall, m23a1003's effect 668): the upper layer's opaque
+# pixels are boosted by this factor, the rest stays the normal composite.
+GLOW_UPPER = {"v23p05a": 1.4}
+
+# Cutaways taken from a later palette/BPA frame than frame 0: the lake's
+# glow at its brightest (frame 5 of v14p01a's palette animation), so the
+# light on the water reads as thick as EoS's peak frame.
+CUTAWAY_FRAMES = {"underground_lake": 5}
+
+# The crossing's Lapras on the top screen (m22a0903's sectors 1-3): objects
+# EoS shows over v22p01a/v22p02a, at their MovePositionMark targets:
+# (WAN file, pose frame, world x, world y in pixels).
+CROSSING_OBJECTS = {
+    "crossing_sea": [("v22p01a1", 0, 12 * 8, 16.5 * 8)],
+    "crossing_islet": [("v22p02a2", 0, 34 * 8, 18.5 * 8), ("v22p02a1", 0, 34 * 8, 18.5 * 8)],
+}
+
+
+def add_crossing_objects(rom, im, x0, y0, slug):
+    """Draw the crossing's top-screen objects (Lapras and its wake) over the
+    crop, as m22a0903 shows them (cf. add_pelippers)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import convert_eos_wan_to_ax as wan
+    layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    for name, frame_no, wx, wy in CROSSING_OBJECTS[slug]:
+        model, groups, _ = wan.object_wan_model(rom.getFileByName(f"GROUND/{name}.wan"))
+        frame = groups[0][1][0][frame_no]
+        wan.render_pose(model, frame.pose, layer, round(wx - x0), round(wy - y0))
+    out = im.convert("RGBA")
+    out.alpha_composite(layer)
+    return out.convert("RGB")
+
 
 def add_upper_layer(bma, bpc, bpl, bpas):
     """The map with its upper layer (BPC layer 0, BMA layer1) added to the lower."""
@@ -235,7 +268,31 @@ def add_upper_layer(bma, bpc, bpl, bpas):
     return ImageChops.add(lower.convert("RGB"), light)
 
 
-def render(rom, files, name):
+def glow_upper_layer(bma, bpc, bpl, bpas, factor):
+    """The normal composite, with the upper layer's opaque pixels boosted by
+    `factor` (the cave-wall pattern glowing, m23a1003's effect 668)."""
+    import numpy as np
+    cw, ch = 8 * bma.tiling_width, 8 * bma.tiling_height
+    size = (bma.map_width_chunks * cw, bma.map_height_chunks * ch)
+    layers = []
+    for bpc_layer, ids in ((1, bma.layer0), (0, bma.layer1)):
+        chunks = bpc.chunks_animated_to_pil(bpc_layer, bpl.palettes, bpas, 1)[0]
+        im = Image.new("P", size)
+        im.putpalette(chunks.getpalette())
+        for i, mt in enumerate(ids):
+            at = (i % bma.map_width_chunks * cw, i // bma.map_width_chunks * ch)
+            im.paste(chunks.crop((0, mt * ch, cw, mt * ch + ch)), at)
+        layers.append(im)
+    lower_p, upper_p = layers
+    lower = np.asarray(lower_p.convert("RGB")).astype(np.float32)
+    upper = np.asarray(upper_p.convert("RGB")).astype(np.float32)
+    mask = (np.asarray(upper_p) % 16) != 0
+    out = lower.copy()
+    out[mask] = np.clip(upper[mask] * factor, 0, 255)
+    return Image.fromarray(out.astype(np.uint8))
+
+
+def render(rom, files, name, frame=0):
     def pick(ext):
         for cand in (f"MAP_BG/{name}.{ext}", f"MAP_BG/{name[:-1]}.{ext}"):
             if cand in files:
@@ -250,9 +307,11 @@ def render(rom, files, name):
         bpas.append(FileType.BPA.deserialize(rom.getFileByName(n)) if n in files else None)
     if name in ADDITIVE_UPPER:
         return add_upper_layer(bma, bpc, bpl, bpas)
+    if name in GLOW_UPPER:
+        return glow_upper_layer(bma, bpc, bpl, bpas, GLOW_UPPER[name])
     img = bma.to_pil(bpc, bpl, bpas, False, False)
     if isinstance(img, list):
-        img = img[0]
+        img = img[min(frame, len(img) - 1)]
     return img.convert("RGB")
 
 
@@ -274,11 +333,13 @@ def main() -> int:
         if only and slug not in only:
             continue
         if level not in cache:
-            cache[level] = render(rom, files, level)
+            cache[level] = render(rom, files, level, CUTAWAY_FRAMES.get(slug, 0))
         src = cache[level]
         x0 = int(min(max(cx - 120, 0), src.width - 240))
         y0 = int(min(max(cy - 80, 0), src.height - 160))
         im = src.crop((x0, y0, x0 + 240, y0 + 160))
+        if slug in CROSSING_OBJECTS:
+            im = add_crossing_objects(rom, im, x0, y0, slug)
         if slug.startswith("sky_flash"):
             im = add_pelippers(rom, im, x0, y0, int(slug[9:] or 0))
         if slug.startswith("sunset_sea"):

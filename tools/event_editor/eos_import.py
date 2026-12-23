@@ -2609,7 +2609,16 @@ class Translator:
     def c_screen2_FadeIn(self, s, a, me, rows, nxt):
         rows.append(f"# eos: {s.src} (the top screen)")
 
-    c_screen2_FadeOut = c_screen2_FlushOut = c_screen2_FlushIn = c_back2_SetMode = c_screen2_FadeIn
+    def c_screen2_FadeOut(self, s, a, me, rows, nxt):
+        # A scene-start top-screen picture that fades back out before the main
+        # scene shows is a brief insert (the night sky over the guild): show
+        # it as a cutaway. One that stays up is the scene's base picture,
+        # discarded by flush_cg when the main scene begins.
+        if self.cg_open and len(self.cg_open) > 4 and self.cg_open[4]:
+            self.flush_cg(rows, brief=True)
+        rows.append(f"# eos: {s.src} (the top screen)")
+
+    c_screen2_FlushOut = c_screen2_FlushIn = c_back2_SetMode = c_screen2_FadeIn
 
     def c_camera2_SetPositionMark(self, s, a, me, rows, nxt):
         rows.append(f"# eos: {s.src} (the top screen's view)")
@@ -2623,8 +2632,15 @@ class Translator:
             if pan:
                 self.pending_pan = pan
             else:
-                # a still picture over the whole scene: chapter 1 leaves these out (m01a0301, m01a0702)
-                rows.append(f"# eos: {s.src} (the top screen's picture: {still}; left out as in chapter 1)")
+                # Defer: if screen2_FadeOut follows before the main scene
+                # shows, this is a brief insert (e.g. the night sky); flush_cg
+                # turns it into a cutaway then. A still that stays up for the
+                # whole scene is chapter 1's base picture (m01a0301, m01a0702)
+                # and is discarded back to this comment when the scene begins.
+                # The 60 initial frames are its FadeIn; flush_cg adds FadeOut's.
+                rows.append(None)
+                self.cg_open = [still, len(rows) - 1, rows, 60, True,
+                                f"# eos: {s.src} (the top screen's picture: {still}; left out as in chapter 1)"]
             return
         self.flush_cg(rows)
         if still == getattr(self, "base_cg", None):
@@ -2634,12 +2650,17 @@ class Translator:
         rows.append(None)          # the SKY_CUTAWAY, once its frames are known
         self.cg_open = [still, len(rows) - 1, rows, 0]
 
-    def flush_cg(self, rows):
+    def flush_cg(self, rows, brief=False):
         if not self.cg_open:
             return
-        still, idx, rr, frames = self.cg_open
+        still, idx, rr, frames = self.cg_open[:4]
+        if len(self.cg_open) > 4 and self.cg_open[4] and not brief:
+            rr[idx] = self.cg_open[5]
+            self.cg_open = None
+            return
         rr[idx] = f"SKY_CUTAWAY cg={still} frames={max(60, frames + 60)}   # EoS: the top screen's picture"
-        rr.insert(idx + 1, "FADE_IN wait=TRUE frames=20")
+        if not brief:
+            rr.insert(idx + 1, "FADE_IN wait=TRUE frames=20")
         self.cg_open = None
 
     def c_back_SetGround(self, s, a, me, rows, nxt):

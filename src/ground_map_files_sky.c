@@ -286,6 +286,7 @@ const u8 gFileEV1001C1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EV1001C1.bpa")
 const u8 gFileEV1001Cc[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV1001Cc.bpc");
 const u8 gFileEV1001Cm[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1001Cm.bma.lz");
 const u8 gFileEV1003C[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV1003C.bpl");
+const u8 gFileEV1003C1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EV1003C1.bpa");
 const u8 gFileEV1003Cc[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV1003Cc.bpc");
 const u8 gFileEV1003Cm[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1003Cm.bma.lz");
 const u8 gFileEG0101C[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0101C.bpl");
