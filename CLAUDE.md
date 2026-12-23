@@ -35,7 +35,7 @@ tools/event_editor/chapter_status.py EOS.nds --chapter N   # static: what of EoS
   (`scripts/cloud/fast_loop.sh --full` or `sky_regression.sh`).
   `--no-vanilla` skips the vanilla-ROM-unchanged check; `--no-build -k
   NAME` reruns checks on the built ROMs; `--list` lists them. Adding a check:
-  SkyTesting.md, "Testing".
+  SkyDemake.md, "Testing".
 
 - In cloud sessions `setup.sh` runs automatically from a SessionStart hook.
   The hook is a no-op on local machines (it exits immediately unless
@@ -60,7 +60,7 @@ tools/event_editor/chapter_status.py EOS.nds --chapter N   # static: what of EoS
 - `scripts/cloud/melonds/`: headless melonDS (`build/tools/melonds_shot`) for EoS reference captures.
 - `.claude/skills/port-chapter`: porting / comparing an EoS chapter cheaply (text reports before images).
 - The sky build links only the monster sprites its story can show (`tools/sky_sprite_keep.py`;
-  `documentation/ROM_LAYOUT.md`): a `*_sprites_linked` regression failure names a
+  `documentation/sky_sprite_reachability.md`): a `*_sprites_linked` regression failure names a
   sprite to keep.
 - Sky scenes, story CGs and opening timings are text under `events/sky/` (compiled by the build;
   editor: `python3 tools/event_editor/serve.py`): `documentation/EventEditor.md`.

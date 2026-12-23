@@ -419,7 +419,7 @@ made with in `baked.json`). Without the ROM:
 
 With the ROM, `python3 tools/make_sky_opening.py EOS.nds` records the scenes
 again, taking `first`, `last`, `view` and `ease` from `opening.cfg`, so every
-setting comes out exact (see [SkyDemake.md](Features/SkyOpening.md#the-rest-of-the-opening)).
+setting comes out exact (see [SkyDemake.md](Features/SkyDemake.md#the-rest-of-the-opening)).
 The ROM is only read; never commit it.
 
 Nothing else here needs the ROM: the story CGs and pans are built from the

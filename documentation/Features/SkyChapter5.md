@@ -42,7 +42,7 @@ and _06_09.
    The waterfall (D04P11A, streamed: 2471 tiles) animates as EoS's: its
    BPA (749 tiles, 3 frames of 6 ground frames; 847 tiles with the flips
    baked) has frames 1-2 in `data/map_bg_anim/ED0411A1.bpa`, which the
-   streamer re-uploads where the view shows them ([SkyDemake.md](SkyEosMaps.md#eos-maps),
+   streamer re-uploads where the view shows them ([SkyDemake.md](SkyDemake.md#eos-maps),
    tile animation on streamed maps); each frame is pixel-identical to
    EoS's (`--compare --frame N`). Check `ch5_waterfall_animates` (and
    `ch11_waterfall_animates` for chapter 11's `MAP_SKY_WATERFALL_CH11`).

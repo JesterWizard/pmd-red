@@ -6,7 +6,7 @@ In Explorers of Sky, jobs can pay a **treasure box** or an **Egg**. Xatu
 Appraisal in Treasure Town opens a box for a fee. Chansey Day Care keeps an
 Egg until it hatches, and the Pokémon can then join the team. This port adds
 both, open from scenario (12, 0) as Xatu and Chansey are
-([SkyDemake.md](SkyServices.md#spindas-café-and-treasure-towns-services)).
+([SkyDemake.md](SkyDemake.md#spindas-café-and-treasure-towns-services)).
 
 ## The boxes (items 260-271)
 

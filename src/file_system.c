@@ -13,7 +13,7 @@ static EWRAM_INIT u32 sFileCacheCursorPosition = { 0 };
 #include "monster_gfx.h"
 /* The sky build leaves out the monster sprites its story cannot show (their
  * gMonsterFiles entries open the Decoy doll: tools/sky_sprite_keep.py,
- * documentation/ROM_LAYOUT.md). Each time one is opened all
+ * documentation/sky_sprite_reachability.md). Each time one is opened all
  * the same, these count it and keep its file index; the sky regression suite
  * fails a run that opens any. */
 EWRAM_DATA u32 gSkySpriteMissCount = 0;
