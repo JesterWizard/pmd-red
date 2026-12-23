@@ -2488,13 +2488,6 @@ bool8 sub_809017C(DungeonLocation* a1)
 // Treats all mazes as DUNGEON_NORMAL_MAZE
 void GeneralizeMazeDungeonLoc(DungeonLocation *dst, const DungeonLocation *src)
 {
-#ifdef SKY_STORY
-    if (src->id == DUNGEON_RESCUE_TEAM_2 || src->id == DUNGEON_RESCUE_TEAM_MAZE) {
-        *dst = *src;
-        dst->floor = SkyStory_RemapDataFloor(src->id, src->floor);
-        return;
-    }
-#endif
     if (DUNGEON_IS_MAZE(src->id)) {
         s32 floorInMaze = src->floor;
 
@@ -2539,10 +2532,6 @@ void CopyDungeonName1toBuffer(u8 *buffer, DungeonLocation *dungeonLocation)
 
 s32 GetDungeonFloorCount(u8 dungeon)
 {
-#ifdef SKY_STORY
-    if (dungeon == DUNGEON_RESCUE_TEAM_2 || dungeon == DUNGEON_RESCUE_TEAM_MAZE)
-        return SkyStory_GetEosFloorCount(dungeon);   /* Explorer / Final Maze */
-#endif
     if (DUNGEON_IS_MAZE(dungeon)) {
         /* Vanilla: 3 playable floors + boss, exit at 4.
          * PMD2 training grounds: 5 playable floors, auto-exit at 6 (no boss). */

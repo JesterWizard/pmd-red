@@ -135,7 +135,6 @@ struct SkyFloor {
 #include "data/sky_crystal_crossing_floors.h"
 #include "data/sky_crystal_lake_floors.h"
 #include "data/sky_dojo_maze_floors.h"
-#include "data/sky_dojo_extra_floors.h"
 
 _Static_assert(sizeof(FloorProperties) == 0x1C, "FloorProperties is EoS's floor layout (0x00-0x1B)");
 
@@ -149,12 +148,10 @@ struct SkyDungeon {
     u16 music;
     u8 deepTileset; /* from floor deepFrom on, this Red tileset id (0: none) */
     u8 deepFrom;
-    u8 eosTileset; /* EoS dojo tileset to draw (0: not a dojo maze) */
 };
 
-/* A SkyDungeon's tileset / music: Red's own for the story dungeons; the dojo
- * mazes draw EoS's tileset and play EoS's Marowak Dojo song (the sky build
- * maps Red's Makuhita Dojo song to it). */
+/* A SkyDungeon's tileset / music: Red's own (the dojo's mazes: EoS's maze
+ * tilesets and song are not converted). */
 #define SKY_TILESET_RED 0xFF
 #define SKY_MUSIC_RED 0
 
@@ -306,36 +303,20 @@ static const struct SkyDungeon sCrystalLake = {
 /* Marowak Dojo's training mazes (DEC-150): EoS's ten mazes (dungeons 180-189,
  * mappa_s.bin floor list 0x35, 5 floors each: their species at levels 1, 10,
  * 20, 25 and 35, Oran Berries, Poké and Escape Orbs) under Red's 17 mazes,
- * each by its type. Red's 5-floor run (gRuntimeConfig.pmd2_training_grounds)
- * stays; EoS's dungeon.bin tileset and Marowak Dojo song are drawn.
- * mappa floor list 0x35 continues with the Explorer Maze (offset 50, one
- * floor, fixed room 110) and the Final Maze (offset 51, 48 floors). */
-#define SKY_MAZE(name, eosTileset) \
-    { name##Floors, name##FloorCount, SKY_TILESET_RED, FIXED_ROOM_NONE, 0, MUS_MAKUHITA_DOJO, 0, 0, eosTileset }
+ * each by its type. Red's tileset, music and 5-floor run
+ * (gRuntimeConfig.pmd2_training_grounds) stay. */
+#define SKY_MAZE(name) { name##Floors, name##FloorCount, SKY_TILESET_RED, FIXED_ROOM_NONE, 0, SKY_MUSIC_RED }
 static const struct SkyDungeon sDojoMazes[] = {
-    SKY_MAZE(sNormalFlyMaze, SKY_EOS_DOJO_NORMAL_FLY_TILESET),
-    SKY_MAZE(sDarkFireMaze, SKY_EOS_DOJO_DARK_FIRE_TILESET),
-    SKY_MAZE(sRockWaterMaze, SKY_EOS_DOJO_ROCK_WATER_TILESET),
-    SKY_MAZE(sGrassMaze, SKY_EOS_DOJO_GRASS_TILESET),
-    SKY_MAZE(sElecSteelMaze, SKY_EOS_DOJO_ELEC_STEEL_TILESET),
-    SKY_MAZE(sIceGroundMaze, SKY_EOS_DOJO_ICE_GROUND_TILESET),
-    SKY_MAZE(sFightPsychMaze, SKY_EOS_DOJO_FIGHT_PSYCH_TILESET),
-    SKY_MAZE(sPoisonBugMaze, SKY_EOS_DOJO_POISON_BUG_TILESET),
-    SKY_MAZE(sDragonMaze, SKY_EOS_DOJO_DRAGON_TILESET),
-    SKY_MAZE(sGhostMaze, SKY_EOS_DOJO_GHOST_TILESET),
-};
-
-/* EoS's Explorer Maze (one fixed floor with the received team's room) and
- * Final Maze (48 floors, water and lava). */
-static const struct SkyDungeon sExplorerMaze = {
-    sExplorerMazeFloors, sExplorerMazeFloorCount, SKY_BEACH_CAVE_TILESET,
-    FIXED_ROOM_RESCUE_TEAM_MAZE_BOSS, 0, MUS_MAKUHITA_DOJO, 0, 0,
-    SKY_EOS_DOJO_EXPLORER_TILESET,
-};
-static const struct SkyDungeon sFinalMaze = {
-    sFinalMazeFloors, sFinalMazeFloorCount, SKY_STEAM_CAVE_TILESET,
-    FIXED_ROOM_NONE, 0, MUS_MAKUHITA_DOJO, 0, 0,
-    SKY_EOS_DOJO_FINAL_TILESET,
+    SKY_MAZE(sNormalFlyMaze),
+    SKY_MAZE(sDarkFireMaze),
+    SKY_MAZE(sRockWaterMaze),
+    SKY_MAZE(sGrassMaze),
+    SKY_MAZE(sElecSteelMaze),
+    SKY_MAZE(sIceGroundMaze),
+    SKY_MAZE(sFightPsychMaze),
+    SKY_MAZE(sPoisonBugMaze),
+    SKY_MAZE(sDragonMaze),
+    SKY_MAZE(sGhostMaze),
 };
 
 /* Red's maze (DUNGEON_NORMAL_MAZE_2 .. DUNGEON_STEEL_MAZE) -> EoS's maze of its type. */
@@ -517,21 +498,10 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sCrystalCrossing;
     if (dungeonId == DUNGEON_PITFALL_VALLEY)
         return &sCrystalLake;
-    if (dungeonId == DUNGEON_RESCUE_TEAM_2)   /* EoS Explorer Maze */
-        return &sExplorerMaze;
-    if (dungeonId == DUNGEON_RESCUE_TEAM_MAZE)   /* EoS Final Maze */
-        return &sFinalMaze;
     if (dungeonId >= DUNGEON_NORMAL_MAZE_2 && dungeonId <= DUNGEON_STEEL_MAZE
         && gRuntimeConfig.pmd2_training_grounds)   /* EoS's 5 floors; Red's 3 + boss otherwise */
         return &sDojoMazes[sDojoMazeOfRedMaze[dungeonId - DUNGEON_NORMAL_MAZE_2]];
     return NULL;
-}
-
-u8 SkyStory_GetDungeonEosTileset(u8 dungeonId)
-{
-    const struct SkyDungeon *d = EosDungeon(dungeonId);
-
-    return d != NULL ? d->eosTileset : 0;
 }
 
 s32 SkyStory_GetEosFloorCount(u8 dungeonId)
@@ -750,8 +720,6 @@ s32 SkyStory_GetBeachCaveFloorCount(void)
  * floor 9 (then all are replaced by EoS's floor, SkyStory_ApplyFloorOverrides). */
 u8 SkyStory_RemapDataFloor(u8 dungeonId, u8 floor)
 {
-    if (dungeonId == DUNGEON_RESCUE_TEAM_2 || dungeonId == DUNGEON_RESCUE_TEAM_MAZE)
-        return (floor - 1) % 3 + 1;   /* Red's 3-floor maze data under EoS's floors */
     if (SkyStory_IsBeachCave(dungeonId) && floor > 3)
         return 3;
     if (SkyStory_IsDrenchedBluff(dungeonId) && floor > 5)

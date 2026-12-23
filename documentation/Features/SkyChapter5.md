@@ -259,39 +259,33 @@ hall, T01P03A. The demake:
 - The up-right doorway (enter02, EoS `main_EnterTraining`): Red's maze list
   (`SPECIAL_TEXT_DOJO_LIST`, which in the sky build also stores the maze in
   `DUNGEON_ENTER`), then EoS's caution and Yes / No; Yes enters the maze
-  (`DUNGEON_ENTER_VAR`, Red's command 0x07 with -1). The sky build lists
-  EoS's ten type mazes (5 floors each, `gRuntimeConfig.pmd2_training_grounds`)
-  and then the Explorer Maze and Final Maze; Red's team courses are replaced.
+  (`DUNGEON_ENTER_VAR`, Red's command 0x07 with -1). Red's 17 mazes are
+  listed (every course, `all_makuhita_dojo`), 5 floors each
+  (`gRuntimeConfig.pmd2_training_grounds`).
 - The mazes' floors are EoS's (DEC-150): EoS's ten mazes (dungeons 180-189,
   `BALANCE/mappa_s.bin` floor list 0x35, 5 floors each) are
   `src/data/sky_dojo_maze_floors.h` (`tools/make_sky_dungeon_floors.py ...
   --floors 0x35:5k:5`, one call a maze), played under Red's maze of the same
-  type (`sDojoMazeOfRedMaze` in `src/sky_story.c`). So: EoS's species
-  (Normal/Fly: Doduo and Staravia) at levels 1, 10, 20, 25, 35, EoS's
-  layouts and traps, and the floor items Oran Berries, Poké and Escape Orbs.
-  The mazes draw EoS's own `dungeon.bin` tilesets
-  (`tools/convert_eos_dungeon_tileset.py`, `src/data/sky_dojo_*_tileset.h`)
-  and play EoS's Marowak Dojo song (`MUS_MAKUHITA_DOJO`, mapped to the Sky
-  Jukebox's "Marowak Dojo").
-- The same list continues with EoS's **Explorer Maze** (one fixed floor,
-  `sExplorerMaze`) and **Final Maze** (48 floors, `sFinalMaze`, water and
-  lava), `src/data/sky_dojo_extra_floors.h` (`--floors 0x35:50:1` and
-  `0x35:51:48`). They use their own EoS tilesets (87 and 79) and the same
-  dojo song. The Explorer Maze replaces Red's Team ACT slot; the Final Maze
-  Red's Rescue Team Maze slot, so no Red team courses appear in the sky
-  build.
+  type (`sDojoMazeOfRedMaze` in `src/sky_story.c`: Normal and Flying ->
+  Normal/Fly, Fire and Dark -> Dark/Fire, Water and Rock -> Rock/Water,
+  Electric and Steel -> Elec/Steel, Ice and Ground -> Ice/Ground, Fighting
+  and Psychic -> Fight/Psych, Poison and Bug -> Poison/Bug; Grass, Dragon,
+  Ghost). So: EoS's species (Normal/Fly: Doduo and Staravia) at levels 1,
+  10, 20, 25, 35, EoS's layouts and traps, and the floor items Oran Berries,
+  Poké and Escape Orbs (Red's mazes had no items). Red's maze tileset and
+  music stay (EoS's are not converted). The Final Maze and the Explorer Maze
+  are not there.
 - Out of a maze `GETOUT_T00E01A` and EVENT_DIVIDE bring the team back, and
   group 2 plays m00p0901: with Marowak in front of the team, "Oh! You've
   completed it! ..." when cleared (`STARTMODE_DUNGEON_WON`, EoS's
   GROUND_START_MODE 8), "Ack! You couldn't get through... But one must try
   and try again..." when fainted or escaped with an Escape Orb (EoS's 9-11);
-  then the hall's free roam where they stand (entry 4). The first time all
-  ten type mazes are cleared, Marowak instead plays EoS's "You've cleared
-  all the training mazes!" lines and gives the **Joy Seed**
-  (`TRAINING_CONQUEST_LIST` bit 31 remembers it once).
+  then the hall's free roam where they stand (entry 4). Not ported: the
+  first time every maze is cleared (EoS bits 14-24: "You've cleared all the
+  training mazes!" and the Joy Seed; the GBA's scenario bit flag has no 11
+  bits left) and the Final Maze's lines.
 - T01P04A (the Final Maze's room, the hall's left doorway in EoS's
-  post-game) is not converted; the maze list's Final Maze entry enters the
-  floors directly.
+  post-game) is not converted.
 
 ## Chimecho Assembly
 
