@@ -480,6 +480,15 @@ enum GroundMapID
     MAP_SKY_FUTURE_CLIFFS_CH15,  /* MAP_SKY_FUTURE_CLIFFS's files, on chapter 15's station (gs197) */
     MAP_SKY_FUTURE_THRONE_CH15,  /* MAP_SKY_FUTURE_THRONE's files, on chapter 15's station (gs197) */
     MAP_SKY_CAPTURE_VIEW_CH15,  /* MAP_SKY_CAPTURE_VIEW's files, on chapter 15's station (gs197) */
+    MAP_SKY_BEACH_CH16,  /* MAP_SKY_BEACH_DAY's files, on chapter 16's station (gs199) */
+    MAP_SKY_DARK_HILL_WAY_IN_CH16,  /* MAP_SKY_DARK_HILL_WAY_IN's files, on chapter 16's station (gs199) */
+    MAP_SKY_PASSAGE_CH16,  /* MAP_SKY_PASSAGE_OF_TIME's files, on chapter 16's station (gs199) */
+    MAP_SKY_STEAM_CAVE_CH16,  /* MAP_SKY_STEAM_CAVE_PEAK's files, on chapter 16's station (gs199) */
+    MAP_SKY_TREASURE_TOWN_SQUARE_CH16,  /* MAP_SKY_TREASURE_TOWN_SQUARE_CH14's files, on chapter 16's station (gs199) */
+    MAP_SKY_WATERFALL_VISION_CH16,  /* MAP_SKY_WATERFALL_VISION's files, on chapter 16's station (gs199) */
+    MAP_SKY_WATERFALL_VISION_2_CH16,  /* MAP_SKY_WATERFALL_VISION_2's files, on chapter 16's station (gs199) */
+    MAP_SKY_SHARPEDO_BLUFF_CH16,  /* MAP_SKY_SHARPEDO_BLUFF's files, on chapter 16's station (gs199) */
+    MAP_SKY_WATERFALL_CH16,  /* MAP_SKY_WATERFALL's files, on chapter 16's station (gs199) */
 #endif
     MAP_COUNT,
 };

@@ -112,6 +112,17 @@ extern const SiroArchive gAxDialgashadow;
 extern const RGB_Struct gDialgashadowPal[];
 extern const SiroArchive gAxDialgacharge;
 extern const RGB_Struct gDialgachargePal[];
+extern const SiroArchive gAxSpringa;
+extern const RGB_Struct gSpringaPal[];
+extern const SiroArchive gAxSpringb;
+extern const SiroArchive gAxSpringc;
+extern const SiroArchive gAxSpringd;
+extern const RGB_Struct gSpringdPal[];
+extern const SiroArchive gAxBluffa;
+extern const RGB_Struct gBluffaPal[];
+extern const SiroArchive gAxBluffb;
+extern const SiroArchive gAxBluffview;
+extern const RGB_Struct gBluffviewPal[];
 #endif
 extern const SiroArchive gAxFlag00;
 extern const RGB_Struct gFlag01Pal[];

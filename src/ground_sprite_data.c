@@ -79,6 +79,10 @@ const char *const gUnknown_81178F4[] = {
     "dialgashadowc", /* 72: 0x148 */
     "dialgachargec", /* 73: 0x149 */
     "passageglowc", /* 74: 0x14A */
+    "springac", /* 75: 0x14B */
+    "springdc", /* 76: 0x14C */
+    "bluffac", /* 77: 0x14D */
+    "bluffviewc", /* 78: 0x14E */
 #endif
     NULL
 };
@@ -300,6 +304,20 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 2, 0x149, "dialgachargep" },
     /* the rings pulsing out of the Passage of Time (EoS SetEffect 640) */
     { 6, 0x14A, "passageglowp" },
+    /* the beach sparkle (EoS GROUND/p26p01a1.wan) */
+    { 1, 0x14B, "springap" },
+    /* the beach (m20a0101) (EoS GROUND/p26p01a2.wan) */
+    { 1, 0x14B, "springbp" },
+    /* the beach (m20a0101) (EoS GROUND/p26p01a3.wan) */
+    { 1, 0x14B, "springcp" },
+    /* the beach (m20a0101) (EoS GROUND/p20p01a2.wan) */
+    { 2, 0x14C, "springdp" },
+    /* the bluff at night (EoS GROUND/h02p99c1.wan) */
+    { 2, 0x14D, "bluffap" },
+    /* the bluff at night (EoS GROUND/h02p99c2.wan) */
+    { 2, 0x14D, "bluffbp" },
+    /* the view from the bluff (EoS GROUND/v21p02a1.wan) */
+    { 2, 0x14E, "bluffviewp" },
 #endif
     { -1, 0x000, NULL }
 };

@@ -121,7 +121,7 @@ static const struct ScriptCommand s_script_SKY_CH15_GETOUT[] = {
 /* EoS EVENT_M19_10: the Passage of Time. The remembered scenes are earlier
  * chapters' (gs190, gs191; EoS's empty m19b1005, m19b1006, m19d1053, m19d1055
  * and m19d1063 between them are left out). After m19b1014's save at (21, 0)
- * EoS's chapter 16 follows: the demo's end. */
+ * chapter 16 follows. */
 static const struct ScriptCommand s_script_SKY_CH15_PASSAGE[] = {
     DEBUGINFO_O(14304),
     SET_PLACE_MODE(1),
@@ -137,5 +137,5 @@ static const struct ScriptCommand s_script_SKY_CH15_PASSAGE[] = {
     EXECUTE_SUBSTATION(MAP_SKY_TIME_BREAKS, 18, 0),             /* m19b1008 */
     EXECUTE_SUBSTATION(MAP_SKY_PASSAGE_OF_TIME, 19, 0),         /* m19b1009 */
     EXECUTE_SUBSTATION(MAP_SKY_CAPTURE_VIEW_CH15, 20, 0),       /* m19b1014 (21, 0): the save */
-    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
+    JUMP_SCRIPT(SKY_CH16_START),
 };

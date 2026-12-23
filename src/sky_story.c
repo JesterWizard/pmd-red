@@ -139,6 +139,7 @@ struct SkyFloor {
 #include "data/sky_sealed_ruin_floors.h"
 #include "data/sky_sealed_ruin_pit_floors.h"
 #include "data/sky_spiritomb_floors.h"
+#include "data/sky_brine_cave_floors.h"
 #include "data/sky_dusk_forest_floors.h"
 #include "data/sky_deep_dusk_forest_floors.h"
 #include "data/sky_dojo_maze_floors.h"
@@ -356,6 +357,14 @@ static const struct SkyDungeon sDeepDuskForest = {
     SKY_DEEP_DUSK_FOREST_DEEP_TILESET, 7,
 };
 
+/* Chapter 16 (documentation/Features/SkyChapter16.md): Brine Cave on Red's
+ * Meteor Cave, both 20 floors (EoS tileset 37 on B1F-B8F, 38 from B9F). */
+static const struct SkyDungeon sBrineCave = {
+    sBrineCaveFloors, sBrineCaveFloorCount, SKY_BRINE_CAVE_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_BRINE_CAVE, /* EoS mappa music 25 on every floor */
+    SKY_BRINE_CAVE_DEEP_TILESET, 9,
+};
+
 /* Marowak Dojo's training mazes (DEC-150): EoS's ten mazes (dungeons 180-189,
  * mappa_s.bin floor list 0x35, 5 floors each: their species at levels 1, 10,
  * 20, 25 and 35, Oran Berries, Poké and Escape Orbs) under Red's 17 mazes,
@@ -506,6 +515,11 @@ bool8 SkyStory_IsChapter15Dungeon(u8 dungeonId)
     return dungeonId == DUNGEON_SOUTHERN_CAVERN || dungeonId == DUNGEON_WYVERN_HILL;
 }
 
+bool8 SkyStory_IsChapter16Dungeon(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_METEOR_CAVE;   /* Brine Cave */
+}
+
 bool8 SkyStory_IsCrystalLake(u8 dungeonId)
 {
     return dungeonId == DUNGEON_PITFALL_VALLEY;
@@ -601,6 +615,8 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sSealedRuinPit;
     if (dungeonId == DUNGEON_DARKNIGHT_RELIC)
         return &sSpiritombRoom;
+    if (dungeonId == DUNGEON_METEOR_CAVE)
+        return &sBrineCave;
     if (dungeonId == DUNGEON_SOUTHERN_CAVERN)
         return &sDuskForest;
     if (dungeonId == DUNGEON_WYVERN_HILL)

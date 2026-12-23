@@ -549,6 +549,8 @@ SE_MAP = {
     936: (0x0219, "SE_NUM_EFF_TRICK_DOWN: effect animation #432 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     937: (0x020F, "SE_NUM_EFF_TRICK_UP: effect animation #433 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     938: (0x0205, "SE_NUM_EFF_ICE_ON: effect animation #434 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
+    427: (0x1D10, "SE_NUM_EVENT_MAIN20_LIGHT_01: chapter 16 (EoS se_Play(7440))"),
+    428: (0x1D1A, "SE_NUM_EVENT_MAIN20_KAKIWAKE: chapter 16 (EoS se_Play(7450))"),
     # 383-388 (Red's empty song slots): chapter 14's Spiritomb (SkyChapter14.md)
     383: (0x1D01, "SE_NUM_EVENT_MAIN18_MIKARUGE_01: Spiritomb (EoS se_Play(7425))"),
     384: (0x1D02, "SE_NUM_EVENT_MAIN18_MIKARUGE_02: Spiritomb (EoS se_Play(7426))"),
@@ -561,7 +563,7 @@ SE_MAP = {
 # Music player (song table player fields) for the SEs put in slots that are
 # empty in Red (empty_song, player 0 = the BGM player): SE player 5, the one
 # Red's own ground-scene sounds (464, 466, 473, 482, ...) use.
-SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *range(314, 329), 345, 347, 349, 350, *range(373, 390), *range(393, 400)]}
+SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *range(314, 329), 345, 347, 349, 350, *range(373, 390), *range(393, 400), *range(427, 450)]}
 # Team Skull's apples repeat under the whole of m09a0701 (SCENE_SE_REPEAT) while
 # the scene's other SEs play: on player 5 the next one (525, an actor's motion)
 # took its place (on player 4, an actor's motion sound did), so it has player 7

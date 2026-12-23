@@ -86,4 +86,11 @@
 #include "data/ornament/passageglow.h"
 #include "data/ornament/dialgashadow.h"
 #include "data/ornament/dialgacharge.h"
+#include "data/ornament/springa.h"
+#include "data/ornament/springb.h"
+#include "data/ornament/springc.h"
+#include "data/ornament/springd.h"
+#include "data/ornament/bluffa.h"
+#include "data/ornament/bluffb.h"
+#include "data/ornament/bluffview.h"
 #endif

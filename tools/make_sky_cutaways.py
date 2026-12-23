@@ -127,6 +127,8 @@ CUTAWAYS = [
 ] + [
     # chapter 11: Grovyle's picture at the guild's meeting (m13a0101 camera2 m16)
     ("grovyle_picture", "v13p01a", 19.5 * 8, 17.5 * 8),
+    # chapter 16: the sunrise from the bluff (m20a0205 camera2 m2)
+    ("bluff_sunrise", "v21p02a", 20 * 8, 18.5 * 8),
     # chapter 11's M14 part: the underground lake at Quicksand Pit's depths (m14a0601 camera2 m4)
     ("underground_lake", "v14p01a", 34.5 * 8, 17.5 * 8),
 ] + [

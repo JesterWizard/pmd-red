@@ -1764,21 +1764,28 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_AFTER[] = { /* 0x8124268
      * (bit 8 at (18, 2)) Continue goes on with the way out, and after
      * m18b1301's (bit 8 at (19, 4)) with chapter 15; any other (18, x), (19, x)
      * or (20, x) is a map of the free roam (the dungeons' ways in); (21, 0),
-     * after m19b1014's save, is the demo's end. */
+     * after m19b1014's save, is chapter 16; (22, 0), after m20a0901's, the
+     * demo's end. */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 18, 0, /* to label */ 0),
     JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH14_FLAG_SAVED, /* to label */ 1),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 21, 0, /* to label */ 2),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 21, 0, /* to label */ 4),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 22, 0, /* to label */ 2),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 20, 0, /* to label */ 3),
     EXECUTE_MAP_VAR(GROUND_ENTER),
   LABEL(0),
     JUMP_SCRIPT(SKY_CH14_START),
   LABEL(1),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 21, 1, /* to label */ 5),   /* chapter 16's saves on the way */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 19, 4, /* to label */ 3),   /* m18b1301's save: chapter 15 */
     JUMP_SCRIPT(SKY_CH14_AFTER_SAVE_EVENT),
   LABEL(2),
     JUMP_SCRIPT(SKY_DEMO_END_EVENT),
   LABEL(3),
     JUMP_SCRIPT(SKY_CH15_START),
+  LABEL(4),
+    JUMP_SCRIPT(SKY_CH16_START),
+  LABEL(5),
+    JUMP_SCRIPT(SKY_CH16_AFTER_SAVE_EVENT),
 #else
 #line 1603
     CJUMP_SCENARIO_0(SCENARIO_MAIN),
@@ -2114,6 +2121,7 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L002[] = { /* 0x8125270
 #include "sky/sky_ch14_events.h"
 #include "sky/sky_ch14b_events.h"
 #include "sky/sky_ch15_events.h"
+#include "sky/sky_ch16_events.h"
 #include "sky/sky_cafe_events.h"
 
 static const struct ScriptCommand s_script_EVENT_M01E01A_L003[] = {
@@ -6239,10 +6247,26 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_S01E02B_L002] =           { EVENT_S01E02B_L002,           SCRIPT_TYPE_12, _("EVENT_S01E02B_L002"),           s_script_EVENT_S01E02B_L002           },
     [EVENT_S02E01A_START] =          { EVENT_S02E01A_START,          SCRIPT_TYPE_11, _("EVENT_S02E01A_START"),          s_script_EVENT_S02E01A_START          },
     [EVENT_S02E01A_END] =            { EVENT_S02E01A_END,            SCRIPT_TYPE_11, _("EVENT_S02E01A_END"),            s_script_EVENT_S02E01A_END            },
+#ifdef SKY_STORY
+    [EVENT_S02E01A_L001] =           { EVENT_S02E01A_L001,           SCRIPT_TYPE_10, _("EVENT_S02E01A_L001"),           s_script_SKY_CH16_START                          },
+#else
     [EVENT_S02E01A_L001] =           { EVENT_S02E01A_L001,           SCRIPT_TYPE_12, _("EVENT_S02E01A_L001"),           s_script_EVENT_S02E01A_L001           },
+#endif
+#ifdef SKY_STORY
+    [EVENT_S02E01A_L002] =           { EVENT_S02E01A_L002,           SCRIPT_TYPE_10, _("EVENT_S02E01A_L002"),           s_script_SKY_CH16_AFTER_SAVE                     },
+#else
     [EVENT_S02E01A_L002] =           { EVENT_S02E01A_L002,           SCRIPT_TYPE_12, _("EVENT_S02E01A_L002"),           s_script_EVENT_S02E01A_L002           },
+#endif
+#ifdef SKY_STORY
+    [EVENT_S02E01A_L003] =           { EVENT_S02E01A_L003,           SCRIPT_TYPE_10, _("EVENT_S02E01A_L003"),           s_script_SKY_CH16_GETOUT                         },
+#else
     [EVENT_S02E01A_L003] =           { EVENT_S02E01A_L003,           SCRIPT_TYPE_12, _("EVENT_S02E01A_L003"),           s_script_EVENT_S02E01A_L003           },
+#endif
+#ifdef SKY_STORY
+    [EVENT_S02E01A_L004] =           { EVENT_S02E01A_L004,           SCRIPT_TYPE_10, _("EVENT_S02E01A_L004"),           s_script_SKY_BRINE_CAVE_WAY_ON                   },
+#else
     [EVENT_S02E01A_L004] =           { EVENT_S02E01A_L004,           SCRIPT_TYPE_12, _("EVENT_S02E01A_L004"),           s_script_EVENT_S02E01A_L004           },
+#endif
     [EVENT_S02E01A_L004L] =          { EVENT_S02E01A_L004L,          SCRIPT_TYPE_12, _("EVENT_S02E01A_L004L"),          s_script_EVENT_S02E01A_L004L          },
     [EVENT_S02E02A_START] =          { EVENT_S02E02A_START,          SCRIPT_TYPE_11, _("EVENT_S02E02A_START"),          s_script_EVENT_S02E02A_START          },
     [EVENT_S02E02A_END] =            { EVENT_S02E02A_END,            SCRIPT_TYPE_11, _("EVENT_S02E02A_END"),            s_script_EVENT_S02E02A_END            },

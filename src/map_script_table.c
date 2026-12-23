@@ -1053,5 +1053,14 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_FUTURE_CLIFFS_CH15] = &gGroundScript_gs197,
     [MAP_SKY_FUTURE_THRONE_CH15] = &gGroundScript_gs197,
     [MAP_SKY_CAPTURE_VIEW_CH15] = &gGroundScript_gs197,
+    [MAP_SKY_BEACH_CH16] = &gGroundScript_gs199,
+    [MAP_SKY_DARK_HILL_WAY_IN_CH16] = &gGroundScript_gs199,
+    [MAP_SKY_PASSAGE_CH16] = &gGroundScript_gs199,
+    [MAP_SKY_STEAM_CAVE_CH16] = &gGroundScript_gs199,
+    [MAP_SKY_TREASURE_TOWN_SQUARE_CH16] = &gGroundScript_gs199,
+    [MAP_SKY_WATERFALL_VISION_CH16] = &gGroundScript_gs199,
+    [MAP_SKY_WATERFALL_VISION_2_CH16] = &gGroundScript_gs199,
+    [MAP_SKY_SHARPEDO_BLUFF_CH16] = &gGroundScript_gs199,
+    [MAP_SKY_WATERFALL_CH16] = &gGroundScript_gs199,
 #endif
 };

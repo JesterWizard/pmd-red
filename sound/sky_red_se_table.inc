@@ -90,7 +90,7 @@ song sky_se_1d03,  5,  5    @ 385: SE_NUM_EVENT_MAIN18_MIKARUGE_03
 song sky_se_1d04,  5,  5    @ 386: SE_NUM_EVENT_MAIN18_MIKARUGE_04
 song sky_se_1d05,  5,  5    @ 387: SE_NUM_EVENT_MAIN18_MIKARUGE_05
 song sky_se_1d17,  5,  5    @ 388: SE_NUM_EVENT_MAIN18_MIKARUGE_08
-song sky_se_1d07,  5,  5    @ 389: SE_NUM_EVENT_MAIN19_LIGHT_01
+song sky_se_1d10,  5,  5    @ 389: SE_NUM_EVENT_MAIN20_LIGHT_01
 song seq_390,  5,  5
 song seq_391,  5,  5
 song seq_392,  5,  5

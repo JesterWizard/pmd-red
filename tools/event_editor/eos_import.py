@@ -239,6 +239,13 @@ OBJECTS = {
     "p09p01a2": "SKY_OBJ_CELEBI_LIGHT",
     "v19p02a1": "SKY_OBJ_DIALGA_SHADOW",
     "v19p05a1": "SKY_OBJ_DIALGA_CHARGE",
+    "p26p01a1": "SKY_OBJ_P26P01A1",
+    "p26p01a2": "SKY_OBJ_P26P01A2",
+    "p26p01a3": "SKY_OBJ_P26P01A3",
+    "p20p01a2": "SKY_OBJ_P20P01A2",
+    "h02p99c1": "SKY_OBJ_H02P99C1",
+    "h02p99c2": "SKY_OBJ_H02P99C2",
+    "v21p02a1": "SKY_OBJ_V21P02A1",
 }
 
 # script actor -> the SSA actor standing in for it (m03d0312 places NPC_TEST001 for Kecleon)
@@ -302,7 +309,10 @@ WORLD_MAP_MARKS = {184: (211, 179),   # Treasure Town
                    # Quicksand Cave (MAP_MARKER_PLACEMENTS 22, level 268, less 1)
                    22: (179, 115),
                    # chapter 12's: Crystal Crossing, Crystal Lake (MAP_MARKER_PLACEMENTS 25, 26)
-                   25: (307, 91), 26: (291, 67)}
+                   25: (307, 91), 26: (291, 67),
+                   # chapter 16's (MAP_MARKER_PLACEMENTS, level 268, less 1): the Underground Lake
+                   # and Treeshroud Forest
+                   188: (163, 131), 35: (363, 107)}
 # EoS's world map levels after the first (S01P01A's panels, row by row: SkyChapter11.md)
 WORLD_MAP_LEVELS = {2: "SKY_WORLD_MAP_2", 3: "SKY_WORLD_MAP_3", 4: "SKY_WORLD_MAP_4", 5: "SKY_WORLD_MAP_5"}
 LEVELS.update({"S01P01A": "SKY_WORLD_MAP", "S02P01A": "SKY_THAT_SHAPE"})
@@ -312,7 +322,7 @@ CARDS = {3: "The Scream", 4: "The Gatekeepers", 5: "The First Official Explorati
          8: "The Guild's Big Expedition", 9: "Groudon's Heart",
          10: "The Mystery of Fogbound Lake", 11: "Dusknoir", 13: "Grovyle the Thief",
          14: "The Only Option", 15: "Dusknoir's Secret", 16: "Into the Future",
-         17: "The Secret of the Planet's Paralysis"}
+         17: "The Secret of the Planet's Paralysis", 18: "A New Dawn"}
 # chapter 6 (SkyChapter6.md): its scenes are on gs185 (Red's Sinister Woods end slot),
 # the guild's maps (and chapter 1's Beach Cave pit, the sentry cross-section) under map
 # ids of their own
@@ -398,10 +408,22 @@ LEVELS_CH15 = {"P07P01A": "SKY_FUTURE_HIDEOUT", "V17P02A": "SKY_FUTURE_CLIFFS_CH
                "V19P01A": "SKY_DIALGA_EYES", "V19P02A": "SKY_DIALGA_CLIFF", "V19P03A": "SKY_DIALGA_BLAST",
                "V19P04A": "SKY_DIALGA_FAN", "V19P05A": "SKY_DIALGA_CHARGE", "V19P06A": "SKY_TIME_BREAKS",
                "V16P02A": "SKY_CAPTURE_VIEW_CH15"}
-LEVELS_CHAPTER = {10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11, 14: LEVELS_CH12, 15: LEVELS_CH13, 16: LEVELS_CH14, 17: LEVELS_CH15,
+# chapter 16 (SkyChapter16.md: EoS's M20 scripts; internally 18): its scenes are on gs199 (Red's slot
+# d10p02). The flashbacks it replays (m18d0112, m19d1072, m05d0332, m10d0952, m16d0712) get their maps
+# on that station too
+LEVELS_CH16 = {"D01P11A": "SKY_BEACH_CH16", "P26P01A": "SKY_HOT_SPRING_CH16", "V01P03A": "SKY_BEACH_SKY_CH16",
+               "V31P01A": "SKY_BEACH_SKY_CH16", "V21P01A": "SKY_BLUFF_VIEW_CH16", "V21P02A": "SKY_BLUFF_VIEW_2",
+               "V21P02B": "SKY_BLUFF_VIEW_3", "H01P99A": "SKY_SHARPEDO_BLUFF_CH16", "H01P99D": "SKY_SHARPEDO_BLUFF_DUSK",
+               "H01P99E": "SKY_SHARPEDO_BLUFF_NIGHT", "H02P99A": "SKY_BLUFF_INSIDE", "H02P99C": "SKY_BLUFF_INSIDE_NIGHT",
+               "V02P06A": "SKY_GUILD_VIEW_CH16", "D24P11A": "SKY_BRINE_CAVE_WAY_IN", "D24P31B": "SKY_BRINE_CAVE_DEPTHS",
+               "D24P31A": "SKY_BRINE_CAVE_DEPTHS", "V03P06B": "SKY_BRINE_VIEW", "V03P06A": "SKY_BRINE_VIEW",
+               "D19P11A": "SKY_DARK_HILL_WAY_IN_CH16", "P09P01A": "SKY_PASSAGE_CH16", "D04P11A": "SKY_WATERFALL_CH16",
+               "D10P41A": "SKY_STEAM_CAVE_CH16", "T01P01A": "SKY_TREASURE_TOWN_SQUARE_CH16",
+               "V05P01A": "SKY_WATERFALL_VISION_CH16", "V05P02A": "SKY_WATERFALL_VISION_2_CH16"}
+LEVELS_CHAPTER = {18: LEVELS_CH16, 10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11, 14: LEVELS_CH12, 15: LEVELS_CH13, 16: LEVELS_CH14, 17: LEVELS_CH15,
                   CAFE_CHAPTER: LEVELS_CAFE}
 BLACK_MAPS = {10: "SKY_UPPER_STEAM_CAVE", 11: "SKY_GUILD_B2F_CH10", 12: "SKY_FAR_AMP_PLAINS",
-              13: "SKY_QUICKSAND_CAVE_WAY_IN", 14: "SKY_CRYSTAL_LAKE_PATH", 15: "SKY_CRYSTAL_CAVE_CH13", 16: "SKY_FUTURE_JAIL", 17: "SKY_DIALGA_CLIFF", CAFE_CHAPTER: "SKY_SPINDA_CAFE_EV"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
+              13: "SKY_QUICKSAND_CAVE_WAY_IN", 14: "SKY_CRYSTAL_LAKE_PATH", 15: "SKY_CRYSTAL_CAVE_CH13", 16: "SKY_FUTURE_JAIL", 17: "SKY_DIALGA_CLIFF", 18: "SKY_BLUFF_VIEW_CH16", CAFE_CHAPTER: "SKY_SPINDA_CAFE_EV"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
 LEVELS_CH6B = {"G01P03A": "SKY_GUILD_B1F_CH6B", "G01P04A": "SKY_GUILD_B2F_CH6B",
               "G01P07A": "SKY_GUILD_CREW_ROOM_CH6B", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH6B",
               "G01P06B": "SKY_GUILD_MESS_HALL_CH6B", "G01P05C": "SKY_GUILD_WIGGLYTUFF_NIGHT_CH6B"}
@@ -425,6 +447,7 @@ CGS.update({"V03P01A": ("OUTLAW_BOARD", None), "V03P02A": ("OUTLAW_BOARD_FLIPPED
             "V03P04A": ("DROWZEE_POSTER", None)})
 # chapter 8's (SkyChapter8.md): the footprint runes (m09a0601), also the card's picture
 CGS.update({"V09P01A": ("RUNE_INSCRIPTION", None)})
+CGS.update({"V21P02A": ("BLUFF_SUNRISE", None)})   # chapter 16
 # chapter 10b's (SkyChapter10b.md): the sky the hero remembers on the beach (m12a1201)
 CGS.update({"V12P01A": ("SKY_FLASH", None)})
 # chapter 11's (SkyChapter11.md): Grovyle's picture at the guild's meeting (m13a0101)
@@ -959,7 +982,7 @@ class Translator:
         self.chapter6b = self.chapter_n == 7
         self.chapter7 = self.chapter_n == 8
         self.chapter8 = self.chapter_n == 9
-        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, CAFE_CHAPTER)
+        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, CAFE_CHAPTER)
         self.chapter2 = self.name.startswith(("m02", "c00")) and not self.chapter3
         self.main_cg = None        # [CG, frames, rows, index]: a main-screen level shown as a CG
         self.banner = False        # back_SetBanner2's fade in / wait / fade out follow
@@ -4059,6 +4082,43 @@ def ch15_carry_on(ssa, tr):
     return ssa
 
 
+CHAPTER16_FIRST_GROUP = 1
+# EVENT_M20_01_04, _05, _06, _07_09 in play order
+CHAPTER16_STATION = [
+    ("D01P11A", "m20a0101", 0),
+    ("V21P01A", "m20a0201", 0), ("H01P99A", "m20a0202", 0), ("H02P99A", "m20a0203", 0), ("H02P99C", "m20a0205", 0),
+    ("D19P11A", "m18d0112", 0), ("H02P99C", "m20a0207", 0), ("H02P99C", "m20a0301", 0), ("H01P99D", "m20a0302", 0),
+    ("P09P01A", "m19d1072", 0), ("H01P99E", "m20a0305", 0), ("D04P11A", "m05d0332", 0), ("H01P99E", "m20a0307", 0),
+    ("D10P41A", "m10d0952", 0), ("H01P99E", "m20a0309", 0), ("H02P99A", "m20a0310", 0), ("S01P01A", "m20a0311", 0),
+    ("H02P99A", "m20a0312", 0), ("D24P11A", "m20a0401", 0), ("D24P11A", "m20a0501", 0), ("D24P11A", "m20a0601", 0),
+    ("D24P31A", "m20a0701", 0), ("V05P01A", "m20a0702", 0), ("V05P02A", "m20a0703", 0), ("D24P31A", "m20a0704", 0),
+    ("T01P01A", "m16d0712", 0), ("D24P31A", "m20a0706", 0), ("V03P06A", "m20a0707", 0), ("H02P99A", "m20a0801", 0),
+    ("D01P11A", "m20a0901", 0),
+]
+
+
+def chapter16_station(rom, out: Path) -> int:
+    """All of chapter 16 as one draft of gs199's scene file (groups 1.., in play order)."""
+    if rom is None:
+        raise SystemExit("--chapter16-station needs the EoS ROM")
+    sf = SceneFile("D10P02", rom, prefix="s_gs199_", debug_file="src/data/ground/sky/ground_data_d10p02_station.h",
+                   first_group=CHAPTER16_FIRST_GROUP, chapter=18)
+    load_items(rom, sf)
+    for level, name, sector in CHAPTER16_STATION:
+        try:
+            sf.add(*rom.load(f"SCRIPT/{level}/{name}"), sector=sector)
+        except Exception as ex:
+            print(f"FAILED {level}/{name}: {ex!r}", file=sys.stderr)
+    out.write_text(sf.text(["Explorers of Sky chapter 16 (EoS's M20 scripts) on its station gs199",
+                            "(SkyChapter16.md), in play order. Translated by tools/event_editor/eos_import.py",
+                            "--chapter16-station; group 0 is a placeholder."]))
+    st = sf.stats()
+    print(f"{out}: {len(sf.groups)} groups, {st['translated']} commands translated, {st['todo']} TODO")
+    for n in sf.notes:
+        print(f"note: {n}", file=sys.stderr)
+    return 0
+
+
 def chapter15_station(rom, out: Path) -> int:
     """All of chapter 15 as one draft of its station's scene file (groups CHAPTER15_FIRST_GROUP.., in play order)."""
     if rom is None:
@@ -4285,6 +4345,8 @@ def main(argv=None) -> int:
                     help="all of chapter 9 in play order as one draft of gs189's scene file (CHAPTER9_STATION)")
     ap.add_argument("--chapter10-station", metavar="FILE",
                     help="all of chapter 10 in play order as one draft of gs190's scene file (CHAPTER10_STATION)")
+    ap.add_argument("--chapter16-station", metavar="FILE",
+                    help="write chapter 16's station scenes (SkyChapter16.md) as a draft of its station's file")
     ap.add_argument("--chapter15-station", metavar="FILE",
                     help="write chapter 15's station scenes (SkyChapter15.md) as a draft of its station's file")
     ap.add_argument("--chapter14-station", metavar="FILE",
@@ -4323,6 +4385,8 @@ def main(argv=None) -> int:
         return chapter9_station(rom, Path(args.chapter9_station))
     if args.chapter10_station:
         return chapter10_station(rom, Path(args.chapter10_station))
+    if args.chapter16_station:
+        return chapter16_station(rom, Path(args.chapter16_station))
     if args.chapter15_station:
         return chapter15_station(rom, Path(args.chapter15_station))
     if args.chapter14_station:
