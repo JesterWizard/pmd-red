@@ -12951,7 +12951,7 @@ script g51_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 4
     WAIT 60
     FANFARE_PLAY2 461   # EoS se_Play(6401)
-    SKY_STORM_BOLT   # EoS SetAnimation<object OBJECT_V01P07B1_191>(18); (chapter 1's lightning, src/sky_storm.c)
+    SKY_STORM_BOLT_CLOUDS   # EoS SetAnimation<object OBJECT_V01P07B1_191>(18); (chapter 1's lightning, src/sky_storm.c)
     WAIT 118   # EoS WaitAnimation: the storm cloud's lightning (118 frames)
     # eos: WaitExecuteObject(OBJECT_V01P07B1_191); (SKY_STORM_BOLT)
     WAIT 120
@@ -13403,7 +13403,7 @@ script g59_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 4
     WAIT 60
     FANFARE_PLAY2 461   # EoS se_Play(6401)
-    SKY_STORM_BOLT   # EoS SetAnimation<object OBJECT_V01P07B1_191>(18); (chapter 1's lightning, src/sky_storm.c)
+    SKY_STORM_BOLT_CLOUDS   # EoS SetAnimation<object OBJECT_V01P07B1_191>(18); (chapter 1's lightning, src/sky_storm.c)
     WAIT 118   # EoS WaitAnimation: the storm cloud's lightning (118 frames)
     # eos: WaitExecuteObject(OBJECT_V01P07B1_191); (SKY_STORM_BOLT)
     WAIT 60

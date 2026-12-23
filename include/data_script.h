@@ -222,6 +222,7 @@
 #define SKY_AMBIENCE_FADEOUT(frames)    SPECIAL_PROCESS_EX(0x71, frames, 0)
 /* The stormy sea: EoS's lit clouds and lightning bolt, once (no wait). */
 #define SKY_STORM_BOLT                  SPECIAL_PROCESS(0x72, 0)
+#define SKY_STORM_BOLT_CLOUDS           SPECIAL_PROCESS(0x72, 1) /* over MAP_SKY_STORM_CLOUDS */
 /* Restart the map's palette animations from their first frame. */
 #define SKY_MAP_PAL_RESTART             SPECIAL_PROCESS(0x73, 0)
 /* Give an item (ITEM_*): into the bag, or the storage when the bag is full
@@ -268,6 +269,10 @@
 /* Chapter 5's flood (src/sky_flood.c, EoS SpecialActing(7)): the band's crest
  * `top` px down the screen, rushing in from the right; 0 stops it. No wait. */
 #define SKY_FLOOD(top)                  SPECIAL_PROCESS(0x7F, top)
+/* The geyser under the team (src/sky_geyser.c, EoS SpecialActing(8)): in the
+ * hero's script, SKY_GEYSER_RIDE (the cap follows this actor), _LET_GO (the
+ * cap sinks), _OFF. No wait. */
+#define SKY_GEYSER(mode)                SPECIAL_PROCESS(0x89, mode)
 /* The hero and the partner where the player left them: 1 keep their places
  * (free roam, before a scene / the end of a scene), 2 put them back (the
  * actors of this map), 3 put them back and centre the view on the hero

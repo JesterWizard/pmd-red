@@ -225,6 +225,12 @@ static const u8 *SkySpeakerNameFormat(s32 speakerId)
     return sCyanStringText;
 }
 #define SPEAKER_NAME_FORMAT(id) SkySpeakerNameFormat(id)
+
+/* EoS's crowd lines ("Everyone: HOORAY!") are written without a speaker: they
+ * take "Everyone" as their name, in the others' light blue, not the speech
+ * bubble of an unseen voice. */
+ALIGNED(4) static const u8 sEveryonePrefix[] = _("Everyone: ");
+ALIGNED(4) static const u8 sEveryoneName[] = _("{color CYAN_RAW}Everyone{reset}");
 #else
 #define SPEAKER_NAME_FORMAT(id) sYellowStringText
 #endif
@@ -978,6 +984,13 @@ static bool8 ScriptPrintTextInternal(TextboxText *textboxText, u32 flags_, s32 s
 
     textboxText->unk4 = 1;
     if (flags & TEXTBOX_FLAG_SPEAKER) {
+#ifdef SKY_STORY
+        if (speakerId < 0 && strncmp(text, sEveryonePrefix, sizeof(sEveryonePrefix) - 1) == 0) {
+            strcpy(gSpeakerNameBuffer, sEveryoneName);
+            text += sizeof(sEveryonePrefix) - 1;
+        }
+        else
+#endif
         if (speakerId < 0) {
             strcpy(gSpeakerNameBuffer, sYellowSpeechBubbleText);
         }

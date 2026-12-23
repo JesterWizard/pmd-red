@@ -8,6 +8,7 @@ frame counts and game state, so runs are deterministic.
 """
 
 import os
+import struct
 import numpy as np
 
 from emu import keymask
@@ -2645,6 +2646,7 @@ def peak(run):
 CH2_BOX_DELAY = 20   # frames a waiting box stays up before the A press
 CH2_IDLE_A = 300     # frames with no box (a menu, the save prompt) before A every 60
 CH2_DUNGEON_LIMIT = 12000  # frames in Drenched Bluff before the driver gives up
+CH2_FIGHT_FRAMES = 5000    # then the leader is left 1 HP
 
 
 def ch2_story(d, stop):
@@ -2713,8 +2715,15 @@ def ch2(run):
     yield from d.reset_and_continue("goodnight_continued")
     yield from ch2_story(d, lambda f: game.in_dungeon(f))
     d.post("dungeon_1")
-    start = d.n
+    start, weakened = d.n, False
     while game.in_dungeon(d.f) and d.n - start < CH2_DUNGEON_LIMIT:
+        if not weakened and d.n - start > CH2_FIGHT_FRAMES:
+            # still standing (whether the foes win depends on the frame each
+            # press lands on): leave the leader 1 HP, so the next hit ends it
+            base = d.f.u32(run.syms["gDungeon"])
+            info = d.f.u32(d.f.u32(base + game._dungeon_offsets(d.f)[0]) + 0x70)
+            run.emu.write(info + 0xE, struct.pack("<h", 1))   # EntityInfo.HP
+            weakened = True
         if game.print_state(d.f) in PRINT_WAITING:
             yield from d.press("A", 4, 8)
         else:

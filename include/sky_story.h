@@ -807,7 +807,7 @@ void SkyBubbles_SetDim(s32 level);
 void SkyBubbles_Draw(void);
 
 /* Lightning over the stormy sea (src/sky_storm.c): SKY_STORM_BOLT in scripts. */
-void SkyStorm_StartBolt(void);
+void SkyStorm_StartBolt(bool8 clouds);
 void SkyStorm_Stop(void);
 void SkyStorm_Draw(void);
 /* The dimensional scream (src/sky_scream.c): SKY_SCREAM(1) into a vision (ends
@@ -859,6 +859,13 @@ void SkyScream_Draw(void);
 void SkyFlood_Start(s32 top);
 void SkyFlood_Stop(void);
 void SkyFlood_Draw(void);
+/* The geyser's foam cap and column (src/sky_geyser.c): SKY_GEYSER(mode). */
+#define SKY_GEYSER_OFF    0
+#define SKY_GEYSER_RIDE   1
+#define SKY_GEYSER_LET_GO 2
+void SkyGeyser_Set(s32 liveId, s32 mode);
+void SkyGeyser_Stop(void);
+void SkyGeyser_Draw(void);
 /* EoS's world map marks (src/sky_world_map.c): SKY_WORLD_MARK(what, x, y):
  * 1 the mark, 2 the arrow at map pixel (x, y), 3 the arrow off, 0 all off. */
 void SkyWorldMap_Mark(s32 what, s32 x, s32 y);

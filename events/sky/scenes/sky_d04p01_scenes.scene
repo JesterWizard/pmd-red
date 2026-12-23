@@ -2907,7 +2907,7 @@ script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     ALERT_CUE 64   # -> WIGGLYTUFF
     AWAIT_CUE 65   # <- WIGGLYTUFF done
     WAIT 15
-    SKY_FLOOD top=39   # EoS supervision_SpecialActing(7, 0, 0);: the flood
+    SKY_FLOOD top=38   # EoS supervision_SpecialActing(7, 0, 0);: the flood
     ALERT_CUE 64   # -> WIGGLYTUFF
     AWAIT_CUE 65   # <- WIGGLYTUFF done
     ALERT_CUE 64   # -> WIGGLYTUFF
@@ -3080,7 +3080,7 @@ script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_NPC who=PARTNER text=" Waaah! It's a flood!"
     TEXTBOX_CLEAR
     BGM_SWITCH SKY_STORMY_OCEAN1
-    SKY_FLOOD top=39   # EoS supervision_SpecialActing(7, 0, 0);: the flood
+    SKY_FLOOD top=38   # EoS supervision_SpecialActing(7, 0, 0);: the flood
     ALERT_CUE 66   # -> PLAYER
     # eos: MovePositionOffset<actor ACTOR_UNIT_NPC2>(1.5, -96, 0); (the team's other members: not on the GBA)
     WAIT 10
@@ -3223,16 +3223,19 @@ script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 4
     FADE2_IN wait=TRUE frames=0
     FANFARE_PLAY2 SE_SKY_GEYSER_FLY   # EoS se_Play(6659)
-    SELECT_OBJECTS group=-1 sector=1   # EoS supervision_Acting(1)
+    SELECT_ENTITIES group=-1 sector=1   # EoS supervision_Acting(1), and the team on the geyser
     SKY_CAMERA_MOVE dy=-80 speed=512   # EoS MovePositionMark<performer 0>(2, Position<'m0', 19.5, 43.5>);
     SKY_CAMERA_MOVE_X dx=4 speed=512
-    # eos: supervision2_SpecialActing(8, 60, 0); (the top screen)
+    # eos: supervision2_SpecialActing(8, 60, 0): the team on its cap of foam (the actors, SKY_GEYSER)
     AWAIT_CUE_COND 64 0   # -> V05P03A1_207 (waits until it is ready)
     AWAIT_CUE 65   # <- V05P03A1_207 done
     ALERT_CUE 64   # -> V05P03A1_207
     PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=SHOUTING
     MSG_NPC who=PARTNER text=" Waaaaaaah!"
-    WAIT 92
+    WAIT 62
+    ALERT_CUE 70   # -> PLAYER: flung off the cap
+    ALERT_CUE 72   # -> PARTNER
+    WAIT 30
     # eos: screen2_FadeOut(0, 30); (the top screen)
     FADE_OUT wait=TRUE frames=30
     FADE2_OUT wait=TRUE frames=0
@@ -3246,6 +3249,38 @@ script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
     FADE2_IN wait=TRUE frames=0   # the text layer back for the next scene
     RET
+end
+
+script g19_s1_player   # the hero, thrown up by the geyser
+    DEBUGINFO line=3250
+    SELECT_ANIMATION 11
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    CLEAR_OBJ_FLAGS 0x1000000   # no shadow: in the air
+    SKY_GEYSER mode=1
+    WAIT 20
+    MOVE_RELATIVE speed=1434 dx=0 dy=-224
+    AWAIT_CUE 70
+    SKY_GEYSER mode=2
+    MOVE_RELATIVE speed=256 dx=0 dy=-20
+    HALT
+end
+
+script g19_s1_partner
+    DEBUGINFO line=3251
+    SELECT_ANIMATION 11
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    CLEAR_OBJ_FLAGS 0x1000000   # no shadow: in the air
+    WAIT 20
+    MOVE_RELATIVE speed=1434 dx=0 dy=-224
+    AWAIT_CUE 72
+    MOVE_RELATIVE speed=256 dx=0 dy=-20
+    HALT
+end
+
+actors g19_s1_lives
+    actor kind=0 facing=SOUTH x=17.5 y=67 script=g19_s1_player
+    actor kind=34 facing=SOUTH x=21.5 y=67 script=g19_s1_partner
 end
 
 script g19_s1_obj0_v05p03a1   # EoS object V05P03A1_207, layer 1
@@ -4125,7 +4160,7 @@ script g25_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 64 4   # -> WIGGLYTUFF: batch 4
     AWAIT_CUE 65   # <- WIGGLYTUFF done
     WAIT 15
-    SKY_FLOOD top=39   # EoS supervision_SpecialActing(7, 0, 0);: the flood
+    SKY_FLOOD top=38   # EoS supervision_SpecialActing(7, 0, 0);: the flood
     AWAIT_CUE_COND 64 5   # -> WIGGLYTUFF: batch 5
     AWAIT_CUE 65   # <- WIGGLYTUFF done
     AWAIT_CUE_COND 64 6   # -> WIGGLYTUFF: batch 6
@@ -4616,12 +4651,8 @@ script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     BGM_STOP
-    # eos: back2_SetMode(4); (the top screen)
-    # eos: back2_SetGround(LEVEL_V02P06A); (the top screen's picture: NIGHT_SKY; left out as in chapter 1)
-    # eos: camera2_SetPositionMark(Position<'m0', 19.5, 15.5>); (the top screen's view)
-    # eos: screen2_FadeIn(1, 60); (the top screen)
-    WAIT 150
-    # eos: screen2_FadeOut(1, 60); (the top screen)
+    # eos: back2_SetMode(4); back2_SetGround(LEVEL_V02P06A); camera2_SetPositionMark(Position<'m0', 19.5, 15.5>);
+    SKY_CUTAWAY cg=NIGHT_SKY frames=270   # EoS: the top screen's picture (screen2_FadeIn 60, Wait(150), FadeOut 60)
     # eos: back2_SetMode(0); (the top screen)
     SELECT_MAP SKY_GUILD_CREW_ROOM_NIGHT_CH5
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
@@ -5890,7 +5921,7 @@ end
 
 sectors g19
     sector station=19
-    sector objects=g19_s1_objs
+    sector actors=g19_s1_lives objects=g19_s1_objs
 end
 
 sectors g20

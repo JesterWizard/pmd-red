@@ -1929,7 +1929,7 @@ class Translator:
     # ---- actors
     def c_SetAnimation(self, s, a, me, rows, nxt):
         if self.storm(s):
-            rows.append(f"SKY_STORM_BOLT   # EoS {s.src} (chapter 1's lightning, src/sky_storm.c)")
+            rows.append(f"SKY_STORM_BOLT_CLOUDS   # EoS {s.src} (chapter 1's lightning, src/sky_storm.c)")
             return
         e = self.target(s, me)
         if not isinstance(e, Entity):
@@ -2781,7 +2781,7 @@ class Translator:
         if mode is None and k == (7, 0, 0) and self.chapter5:
             # chapter 5's flood in the depths (m05d0616): src/sky_flood.c. EoS's crest is 55 px
             # down its 192-px screen; the GBA's view of the same camera is 16 px lower
-            rows.append(f"SKY_FLOOD top=39   # EoS {s.src}: the flood")
+            rows.append(f"SKY_FLOOD top=38   # EoS {s.src}: the flood")
             return
         if mode is None and k == (3, 0, 0) and self.chapter5:
             rows.append(f"SKY_FLOOD top=0   # EoS {s.src}: the screen effect ends")
