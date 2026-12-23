@@ -322,7 +322,7 @@ CARDS = {3: "The Scream", 4: "The Gatekeepers", 5: "The First Official Explorati
          8: "The Guild's Big Expedition", 9: "Groudon's Heart",
          10: "The Mystery of Fogbound Lake", 11: "Dusknoir", 13: "Grovyle the Thief",
          14: "The Only Option", 15: "Dusknoir's Secret", 16: "Into the Future",
-         17: "The Secret of the Planet's Paralysis", 18: "A New Dawn"}
+         17: "The Secret of the Planet's Paralysis", 18: "A New Dawn", 19: "The Guild's Crew"}
 # chapter 6 (SkyChapter6.md): its scenes are on gs185 (Red's Sinister Woods end slot),
 # the guild's maps (and chapter 1's Beach Cave pit, the sentry cross-section) under map
 # ids of their own
@@ -420,7 +420,11 @@ LEVELS_CH16 = {"D01P11A": "SKY_BEACH_CH16", "P26P01A": "SKY_HOT_SPRING_CH16", "V
                "D19P11A": "SKY_DARK_HILL_WAY_IN_CH16", "P09P01A": "SKY_PASSAGE_CH16", "D04P11A": "SKY_WATERFALL_CH16",
                "D10P41A": "SKY_STEAM_CAVE_CH16", "T01P01A": "SKY_TREASURE_TOWN_SQUARE_CH16",
                "V05P01A": "SKY_WATERFALL_VISION_CH16", "V05P02A": "SKY_WATERFALL_VISION_2_CH16"}
-LEVELS_CHAPTER = {18: LEVELS_CH16, 10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11, 14: LEVELS_CH12, 15: LEVELS_CH13, 16: LEVELS_CH14, 17: LEVELS_CH15,
+# chapter 17 (SkyChapter17.md: EoS's M21 scripts; internally 19): its scenes are on gs200
+LEVELS_CH17 = {"G01P01B": "SKY_GUILD_ENTRANCE_CH17", "G01P04A": "SKY_GUILD_B2F_CH17",
+               "T01P01A": "SKY_TREASURE_TOWN_SQUARE_CH17", "P02P01A": "SKY_HOT_SPRING_CH17",
+               "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH17"}
+LEVELS_CHAPTER = {19: LEVELS_CH17, 18: LEVELS_CH16, 10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11, 14: LEVELS_CH12, 15: LEVELS_CH13, 16: LEVELS_CH14, 17: LEVELS_CH15,
                   CAFE_CHAPTER: LEVELS_CAFE}
 BLACK_MAPS = {10: "SKY_UPPER_STEAM_CAVE", 11: "SKY_GUILD_B2F_CH10", 12: "SKY_FAR_AMP_PLAINS",
               13: "SKY_QUICKSAND_CAVE_WAY_IN", 14: "SKY_CRYSTAL_LAKE_PATH", 15: "SKY_CRYSTAL_CAVE_CH13", 16: "SKY_FUTURE_JAIL", 17: "SKY_DIALGA_CLIFF", 18: "SKY_BLUFF_VIEW_CH16", CAFE_CHAPTER: "SKY_SPINDA_CAFE_EV"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
@@ -4121,6 +4125,36 @@ def chapter16_station(rom, out: Path) -> int:
     return 0
 
 
+CHAPTER17_FIRST_GROUP = 1
+CHAPTER17_STATION = [
+    ("G01P01B", "m21a0101", 0), ("G01P04A", "m21a0201", 0), ("T01P01A", "m16d0714", 0), ("G01P04A", "m21a0203", 0),
+    ("P02P01A", "m05a0606", 1), ("G01P04A", "m21a0205", 0), ("G01P07C", "m21a0302", 0), ("G01P04A", "m21a0410", 0),
+    ("G01P04A", "m21a0520", 0), ("P02P01A", "m21a0601", 0), ("G01P04A", "m21a0701", 0), ("G01P07C", "m21a0802", 0),
+]
+
+
+def chapter17_station(rom, out: Path) -> int:
+    """All of chapter 17 as one draft of gs200's scene file (groups 1.., in play order)."""
+    if rom is None:
+        raise SystemExit("--chapter17-station needs the EoS ROM")
+    sf = SceneFile("D10P03", rom, prefix="s_gs200_", debug_file="src/data/ground/sky/ground_data_d10p03_station.h",
+                   first_group=CHAPTER17_FIRST_GROUP, chapter=19)
+    load_items(rom, sf)
+    for level, name, sector in CHAPTER17_STATION:
+        try:
+            sf.add(*rom.load(f"SCRIPT/{level}/{name}"), sector=sector)
+        except Exception as ex:
+            print(f"FAILED {level}/{name}: {ex!r}", file=sys.stderr)
+    out.write_text(sf.text(["Explorers of Sky chapter 17 (EoS's M21 scripts) on its station gs200",
+                            "(SkyChapter17.md), in play order. Translated by tools/event_editor/eos_import.py",
+                            "--chapter17-station; group 0 is a placeholder."]))
+    st = sf.stats()
+    print(f"{out}: {len(sf.groups)} groups, {st['translated']} commands translated, {st['todo']} TODO")
+    for n in sf.notes:
+        print(f"note: {n}", file=sys.stderr)
+    return 0
+
+
 def chapter15_station(rom, out: Path) -> int:
     """All of chapter 15 as one draft of its station's scene file (groups CHAPTER15_FIRST_GROUP.., in play order)."""
     if rom is None:
@@ -4349,6 +4383,8 @@ def main(argv=None) -> int:
                     help="all of chapter 10 in play order as one draft of gs190's scene file (CHAPTER10_STATION)")
     ap.add_argument("--chapter16-station", metavar="FILE",
                     help="write chapter 16's station scenes (SkyChapter16.md) as a draft of its station's file")
+    ap.add_argument("--chapter17-station", metavar="FILE",
+                    help="write chapter 17's station scenes (SkyChapter17.md) as a draft of its station's file")
     ap.add_argument("--chapter15-station", metavar="FILE",
                     help="write chapter 15's station scenes (SkyChapter15.md) as a draft of its station's file")
     ap.add_argument("--chapter14-station", metavar="FILE",
@@ -4389,6 +4425,8 @@ def main(argv=None) -> int:
         return chapter10_station(rom, Path(args.chapter10_station))
     if args.chapter16_station:
         return chapter16_station(rom, Path(args.chapter16_station))
+    if args.chapter17_station:
+        return chapter17_station(rom, Path(args.chapter17_station))
     if args.chapter15_station:
         return chapter15_station(rom, Path(args.chapter15_station))
     if args.chapter14_station:

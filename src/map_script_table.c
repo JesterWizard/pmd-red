@@ -1062,5 +1062,10 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_WATERFALL_VISION_2_CH16] = &gGroundScript_gs199,
     [MAP_SKY_SHARPEDO_BLUFF_CH16] = &gGroundScript_gs199,
     [MAP_SKY_WATERFALL_CH16] = &gGroundScript_gs199,
+    [MAP_SKY_GUILD_ENTRANCE_CH17] = &gGroundScript_gs200,
+    [MAP_SKY_GUILD_B2F_CH17] = &gGroundScript_gs200,
+    [MAP_SKY_TREASURE_TOWN_SQUARE_CH17] = &gGroundScript_gs200,
+    [MAP_SKY_HOT_SPRING_CH17] = &gGroundScript_gs200,
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH17] = &gGroundScript_gs200,
 #endif
 };

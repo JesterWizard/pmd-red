@@ -1262,6 +1262,13 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH16_AFTER_SAVE_EVENT        EVENT_S02E01A_L002
 #define SKY_CH16_GETOUT_EVENT            EVENT_S02E01A_L003
 #define SKY_BRINE_CAVE_WAY_ON_EVENT      EVENT_S02E01A_L004
+/* Chapter 17 (src/data/ground/sky/sky_ch17_events.h):
+ *   SKY_CH17_START: EVENT_M21_01_03 / _04: (22, 0), the card, to the free roam at (22, 2);
+ *   SKY_CH17_NIGHT_EVENT: the day's end at (22, 2) (EVENT_M21_05);
+ *   SKY_CH17_SPRING_EVENT: Torkoal at the Hot Spring (EVENT_M21_06). */
+#define SKY_CH17_START                   EVENT_S04E01B_L001
+#define SKY_CH17_NIGHT_EVENT             EVENT_S04E01C_L001
+#define SKY_CH17_SPRING_EVENT            EVENT_S04E01D_L001
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
  * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending

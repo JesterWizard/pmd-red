@@ -5,10 +5,10 @@
 - Decompilation of Pokémon Mystery Dungeon: Red Rescue Team (GBA), plus an
   Explorers of Sky GBA demake mod.
 - Default build (`MODERN=1`) is the **modern demake build** → `pmd_red.gba`.
-- This branch: the modern build plays the **Explorers of Sky demake, chapters 1–16**
+- This branch: the modern build plays the **Explorers of Sky demake, chapters 1–17**
   (`STORY=sky`, default; `make STORY=vanilla` for Red's story). See
   `documentation/Features/SkyDemake.md` (chapters 5-15, numbered as EoS's own chapters, 6b / 10b their second halves:
-  `SkyChapter5.md` .. `SkyChapter16.md`).
+  `SkyChapter5.md` .. `SkyChapter17.md`).
 - `RescueEditor/` is a separate C# tool with its own tests.
 
 ## Commands

@@ -3533,5 +3533,45 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Waterfall Cave"),
     },
+    [MAP_SKY_GUILD_ENTRANCE_CH17] = {
+        /* MAP_SKY_GUILD_ENTRANCE's files, on chapter 17's station (gs200) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_ENTRANCE,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_B2F_CH17] = {
+        /* MAP_SKY_GUILD_B2F_CH13's files, on chapter 17's station (gs200) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_TREASURE_TOWN_SQUARE_CH17] = {
+        /* MAP_SKY_TREASURE_TOWN_SQUARE_CH14's files, on chapter 17's station (gs200) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_SQUARE,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_HOT_SPRING_CH17] = {
+        /* MAP_SKY_HOT_SPRING's files, on chapter 17's station (gs200) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_HOT_SPRING,
+        .unk6 = -1,
+        .text = _("Hot Spring"),
+    },
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH17] = {
+        /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13's files, on chapter 17's station (gs200) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_STORM,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
 #endif
 };
