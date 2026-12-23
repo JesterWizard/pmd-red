@@ -102,6 +102,14 @@ extern const SiroArchive gAxSpiritswirl;
 extern const RGB_Struct gSpiritswirlPal[];
 extern const SiroArchive gAxOddkeystone;
 extern const RGB_Struct gOddkeystonePal[];
+extern const SiroArchive gAxPassageoftime;
+extern const RGB_Struct gPassageoftimePal[];
+extern const SiroArchive gAxCelebilight;
+extern const RGB_Struct gCelebilightPal[];
+extern const SiroArchive gAxDialgashadow;
+extern const RGB_Struct gDialgashadowPal[];
+extern const SiroArchive gAxDialgacharge;
+extern const RGB_Struct gDialgachargePal[];
 #endif
 extern const SiroArchive gAxFlag00;
 extern const RGB_Struct gFlag01Pal[];

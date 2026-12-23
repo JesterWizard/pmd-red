@@ -57,11 +57,14 @@ SKY_RED_SPECIES = {  # folder: national dex
     "bellsprout": 69, "mankey": 56, "primeape": 57, "ponyta": 77, "sandslash": 28, "scyther": 123, "slowpoke": 79, "slakoth": 287, "torkoal": 324, "zangoose": 335, "camerupt": 323,
     # Spinda's Café's patrons (SkyChapter6b.md, "Free roam")
     "mr_mime": 122, "octillery": 224, "heracross": 214, "zigzagoon": 263,
+    # chapter 15's Celebi (SkyChapter15.md): the pink one
+    "celebi": 251,
 }
 # Species whose faces come from another EoS md entry than the species' first
 # (male) one: the female Wobbuffet (md 829, NPC_SOONANSU) has her own faces,
-# as she has her own sprite (src/data/ax/wobbuffetsky.h).
-SKY_RED_MD = {"wobbuffet": 829}
+# as she has her own sprite (src/data/ax/wobbuffetsky.h); the future's Celebi
+# (NPC_SEREBII, md 279) is pink (src/data/ax/celebisky.h).
+SKY_RED_MD = {"wobbuffet": 829, "celebi": 279}
 GEN4_H = ROOT / "include" / "constants" / "sky_gen4.h"
 EMOTIONS = ["Normal", "Happy", "Pained", "Angry", "Worried", "Sad", "Crying",
             "Shouting", "TearyEye", "Determined", "Joyous", "Inspired", "Surprised"]

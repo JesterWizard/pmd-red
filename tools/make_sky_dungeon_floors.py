@@ -66,6 +66,8 @@ ITEM_EOS_TO_RED = {
     # sky build (documentation/Features/EosItems.md): no entry, same names.
     "Foe-Hold Orb": "ITEM_PETRIFY_ORB",   # EoS renamed Red's Petrify Orb
     "Poké": "ITEM_POKE",
+    "Vile Seed": None,
+    "Gravelyrock": None,
 }
 
 # Red fixedmap codes (PlaceFixedRoomTile) for EoS's fixed-floor tile rules.

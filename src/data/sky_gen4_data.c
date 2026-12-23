@@ -7346,7 +7346,7 @@ const MonsterDataEntry gSkyMonsterData[MONSTER_MAX] = {
     },
     {
         .species = (u8 *)MonsterNameCelebi, .category = (u8 *)MonsterCategoryTimeTravel,
-        .overworldPalette = 3, .bodySize = 1,
+        .overworldPalette = 10, .bodySize = 1,
         .movementSpeed = 1, .dialogueSprites = 0,
         .unk12 = 1,
         .types = { TYPE_PSYCHIC, TYPE_GRASS }, .movementType = MOVEMENT_TYPE_CHASM,

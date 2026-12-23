@@ -231,7 +231,7 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                 break;
 #if defined(SKY_STORY) && !defined(DEBUG_BOOT_MAP)
             case STARTMODE_CONTINUE_GAME:
-                /* The demo ends at (19, 4), after m18b1301 (chapter 14's end): a finished save
+                /* The demo ends at (21, 0), at EoS's chapter 15's end (m19b1014): a finished save
                  * (SKY_DEMO_FLAG_DONE) goes back to the demo-end message, or (SKY_DEMO_FLAG_ROAM,
                  * a save made after it) straight to the free roam that follows it. A
                  * save made at chapter 3's old demo end ($SCENARIO_MAIN_BIT_FLAG[10]

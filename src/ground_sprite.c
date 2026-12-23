@@ -128,7 +128,8 @@ static bool8 GroundSprite_ActorsBehindFrontLayer(s16 map)
      * Actors with lives flag 0x80000 (EoS SetOutputAttribute) stay over it.
      * EoS P05P01A: Primal Dialga is behind the hall's floating rocks (m17a0103). */
     if (map == MAP_SKY_FOGGY_FOREST_END || map == MAP_SKY_FOGGY_FOREST_END_CH9
-        || map == MAP_SKY_QUICKSAND_CAVE || map == MAP_SKY_FUTURE_THRONE)
+        || map == MAP_SKY_QUICKSAND_CAVE || map == MAP_SKY_FUTURE_THRONE
+        || map == MAP_SKY_FUTURE_THRONE_CH15)
         return TRUE;
     if (map >= MAP_SKY_STORM_SEA && map < MAP_COUNT)
         return FALSE;

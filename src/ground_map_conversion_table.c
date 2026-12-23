@@ -2285,6 +2285,94 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Future"),
     },
+    [MAP_SKY_FUTURE_HIDEOUT] = {
+        /* EoS P07P01A: among the rocks, out of the Sableye's sight (m18b1401); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FUTURE_HIDEOUT,
+        .unk6 = -1,
+        .text = _("???"),
+    },
+    [MAP_SKY_DUSK_FOREST_WAY_IN] = {
+        /* EoS D22P11A: Dusk Forest's way in (m19a0201); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_DUSK_FOREST_WAY_IN,
+        .unk6 = -1,
+        .text = _("Dusk Forest"),
+    },
+    [MAP_SKY_DUSK_FOREST_CLEARING] = {
+        /* EoS P08P01A: past Dusk Forest: Celebi (m19a0601); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_DUSK_FOREST_CLEARING,
+        .unk6 = -1,
+        .text = _("Dusk Forest"),
+    },
+    [MAP_SKY_DEEP_DUSK_FOREST_WAY_IN] = {
+        /* EoS D23P11A: Deep Dusk Forest's way in (m19b0701); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_DEEP_DUSK_FOREST_WAY_IN,
+        .unk6 = -1,
+        .text = _("Deep Dusk Forest"),
+    },
+    [MAP_SKY_PASSAGE_OF_TIME] = {
+        /* EoS P09P01A: the Passage of Time (m19b1001); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PASSAGE_OF_TIME,
+        .unk6 = -1,
+        .text = _("???"),
+    },
+    [MAP_SKY_DIALGA_EYES] = {
+        /* EoS V19P01A: two red eyes in the dark (m19b1001: EoS's top screen); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_DIALGA_EYES,
+        .unk6 = -1,
+        .text = _("???"),
+    },
+    [MAP_SKY_DIALGA_CLIFF] = {
+        /* EoS V19P02A: Primal Dialga's cliff (m19b1001: EoS's top screen) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_DIALGA_CLIFF,
+        .unk6 = -1,
+        .text = _("???"),
+    },
+    [MAP_SKY_DIALGA_BLAST] = {
+        /* EoS V19P03A: Primal Dialga's cliff and its blast (m19b1007: EoS's top screen); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_DIALGA_BLAST,
+        .unk6 = -1,
+        .text = _("???"),
+    },
+    [MAP_SKY_DIALGA_FAN] = {
+        /* EoS V19P04A: Primal Dialga's fan opens (m19b1007: EoS's top screen); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_DIALGA_FAN,
+        .unk6 = -1,
+        .text = _("???"),
+    },
+    [MAP_SKY_DIALGA_CHARGE] = {
+        /* EoS V19P05A: Primal Dialga's charge (m19b1007: EoS's top screen); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_DIALGA_CHARGE,
+        .unk6 = -1,
+        .text = _("???"),
+    },
+    [MAP_SKY_TIME_BREAKS] = {
+        /* EoS V19P06A: the screen cracks (m19b1008) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TIME_BREAKS,
+        .unk6 = -1,
+        .text = _("???"),
+    },
     [MAP_SKY_WORLD_MAP] = {
         /* EoS S01P01A: the world map (Chatot's map); unk0 6: dual BG layers */
         .unk0 = 6,
@@ -3239,6 +3327,33 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk0 = 6,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_SQUARE,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_FUTURE_CLIFFS_CH15] = {
+        /* MAP_SKY_FUTURE_CLIFFS's files; a map id of its own so that SELECT_MAP
+         * selects chapter 15's station (gs197) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FUTURE_CLIFFS,
+        .unk6 = -1,
+        .text = _("???"),
+    },
+    [MAP_SKY_FUTURE_THRONE_CH15] = {
+        /* MAP_SKY_FUTURE_THRONE's files; a map id of its own so that SELECT_MAP
+         * selects chapter 15's station (gs197) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FUTURE_THRONE,
+        .unk6 = -1,
+        .text = _("???"),
+    },
+    [MAP_SKY_CAPTURE_VIEW_CH15] = {
+        /* MAP_SKY_CAPTURE_VIEW's files; a map id of its own so that SELECT_MAP
+         * selects chapter 15's station (gs197) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CAPTURE_VIEW,
         .unk6 = -1,
         .text = _("Treasure Town"),
     },

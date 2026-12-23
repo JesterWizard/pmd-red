@@ -937,6 +937,17 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_SEALED_RUIN_HALL] = &gGroundScript_gs198,
     [MAP_SKY_SEALED_RUIN_PIT] = &gGroundScript_gs198,
     [MAP_SKY_FUTURE_CAPTIVES] = &gGroundScript_gs198,
+    [MAP_SKY_FUTURE_HIDEOUT] = &gGroundScript_gs197,
+    [MAP_SKY_DUSK_FOREST_WAY_IN] = &gGroundScript_gs197,
+    [MAP_SKY_DUSK_FOREST_CLEARING] = &gGroundScript_gs197,
+    [MAP_SKY_DEEP_DUSK_FOREST_WAY_IN] = &gGroundScript_gs197,
+    [MAP_SKY_PASSAGE_OF_TIME] = &gGroundScript_gs197,
+    [MAP_SKY_DIALGA_EYES] = &gGroundScript_gs197,
+    [MAP_SKY_DIALGA_CLIFF] = &gGroundScript_gs197,
+    [MAP_SKY_DIALGA_BLAST] = &gGroundScript_gs197,
+    [MAP_SKY_DIALGA_FAN] = &gGroundScript_gs197,
+    [MAP_SKY_DIALGA_CHARGE] = &gGroundScript_gs197,
+    [MAP_SKY_TIME_BREAKS] = &gGroundScript_gs197,
     [MAP_SKY_HOT_SPRING_CH3] = &gGroundScript_gs181,
     /* chapter 7: one station file, gs187 (Red's Silent Chasm end slot) */
     [MAP_SKY_CRAGGY_COAST] = &gGroundScript_gs187,
@@ -1026,5 +1037,8 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_CRYSTAL_LAKE_VIEW_2] = &gGroundScript_gs193,
     [MAP_SKY_FUTURE_VIEW_CH14] = &gGroundScript_gs196,
     [MAP_SKY_TREASURE_TOWN_SQUARE_CH14] = &gGroundScript_gs196,
+    [MAP_SKY_FUTURE_CLIFFS_CH15] = &gGroundScript_gs197,
+    [MAP_SKY_FUTURE_THRONE_CH15] = &gGroundScript_gs197,
+    [MAP_SKY_CAPTURE_VIEW_CH15] = &gGroundScript_gs197,
 #endif
 };

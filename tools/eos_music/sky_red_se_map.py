@@ -212,6 +212,15 @@ SE_MAP = {
     380: (0x1C1A, "SE_NUM_EVENT_MAIN15_KAMAE_02: a stance (EoS m17a0302 se_Play(7194))"),
     381: (0x1C1C, "SE_NUM_EVENT_MAIN17_YAMIRAMI_02_L: the Sableye's claws, looped (EoS m17a0302 se_Play(7196), se_Stop)"),
     382: (0x1406, "SE_NUM_EVENT_EFF_FLASH_HEAVY_02: a heavy flash (EoS m17a0302 se_Play(5126))"),
+    # 389, 393-399 (Red's empty song slots): chapter 15 (documentation/Features/SkyChapter15.md).
+    389: (0x1D07, "SE_NUM_EVENT_MAIN19_LIGHT_01: two red eyes in the dark (EoS m19b1001 se_Play(7431))"),
+    393: (0x1D09, "SE_NUM_EVENT_MAIN19_LIGHT_03: (EoS se_Play(7433))"),
+    394: (0x1D0A, "SE_NUM_EVENT_MAIN19_DARK: (EoS se_Play(7434))"),
+    395: (0x1D0B, "SE_NUM_EVENT_MAIN19_LIGHT_04: Celebi's light (EoS se_Play(7435))"),
+    396: (0x1D0D, "SE_NUM_EVENT_MAIN19_WING: Primal Dialga's fan opens (EoS m19b1007 se_Play(7437), se_FadeOut)"),
+    397: (0x1D0E, "SE_NUM_EVENT_MAIN19_GLASS: the time travel breaks (EoS m19b1008 se_Play(7438))"),
+    398: (0x1D0F, "SE_NUM_EVENT_MAIN19_LIGHT_05: the light goes (EoS m19b1009 se_Play(7439))"),
+    399: (0x1D18, "SE_NUM_EVENT_MAIN19_LIGHT_06: Primal Dialga's charge (EoS m19b1007 se_Play(7448))"),
     600: (0x101C, "SE_NUM_EFF_NIGHTMARE: effect animation #1 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     601: (0x0705, "SE_NUM_EFF_DIVE: effect animation #2 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     602: (0x0704, "SE_NUM_EFF_DIG: effect animation #3 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
@@ -552,7 +561,7 @@ SE_MAP = {
 # Music player (song table player fields) for the SEs put in slots that are
 # empty in Red (empty_song, player 0 = the BGM player): SE player 5, the one
 # Red's own ground-scene sounds (464, 466, 473, 482, ...) use.
-SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *range(314, 329), 345, 347, 349, 350, *range(373, 389)]}
+SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *range(314, 329), 345, 347, 349, 350, *range(373, 390), *range(393, 400)]}
 # Team Skull's apples repeat under the whole of m09a0701 (SCENE_SE_REPEAT) while
 # the scene's other SEs play: on player 5 the next one (525, an actor's motion)
 # took its place (on player 4, an actor's motion sound did), so it has player 7

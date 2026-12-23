@@ -72,7 +72,7 @@ def pull(dx, dy, frames):
 def pull_scripts(s):
     for name, (kind, cue, wait, (dx, dy), frames, anchor) in PULLS.items():
         x, y = VIEW_CENTRE[0] + dx, VIEW_CENTRE[1] + anchor + dy
-        s, n = re.subn(rf"(actor kind={kind} facing=SOUTH) x=\S+ y=\S+ (script={name}\b)",
+        s, n = re.subn(rf"(actor kind={kind} facing=\w+) x=\S+ y=\S+ (script={name}\b)",
                        rf"\g<1> x={round(x / 4) / 2:g} y={round(y / 4) / 2:g} \2", s)
         head, sep, rest = s.partition(f"\nscript {name} ")
         body, end, tail = rest.partition("\nend\n")

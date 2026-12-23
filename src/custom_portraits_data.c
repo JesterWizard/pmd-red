@@ -8021,6 +8021,7 @@ static const PortraitGfx sHoohPortraits = {
 
 const SiroArchive gCustomKaoHooh = { "SIRO", &sHoohPortraits };
 
+#ifndef SKY_STORY
 static const u8 sCelebiNormalPal[] = INCBIN_U8("graphics/portraits/celebi/Normal.pal");
 static const u8 sCelebiNormalGfx[] = INCBIN_U8("graphics/portraits/celebi/Normal.at4px");
 
@@ -8043,6 +8044,55 @@ static const PortraitGfx sCelebiPortraits = {
 };
 
 const SiroArchive gCustomKaoCelebi = { "SIRO", &sCelebiPortraits };
+#endif
+
+#ifdef SKY_STORY
+static const u8 sSkyCelebiNormalPal[] = INCBIN_U8("graphics/portraits_sky/celebi/Normal.pal");
+static const u8 sSkyCelebiNormalGfx[] = INCBIN_U8("graphics/portraits_sky/celebi/Normal.at4px");
+static const u8 sSkyCelebiHappyPal[] = INCBIN_U8("graphics/portraits_sky/celebi/Happy.pal");
+static const u8 sSkyCelebiHappyGfx[] = INCBIN_U8("graphics/portraits_sky/celebi/Happy.at4px");
+static const u8 sSkyCelebiPainedPal[] = INCBIN_U8("graphics/portraits_sky/celebi/Pained.pal");
+static const u8 sSkyCelebiPainedGfx[] = INCBIN_U8("graphics/portraits_sky/celebi/Pained.at4px");
+static const u8 sSkyCelebiAngryPal[] = INCBIN_U8("graphics/portraits_sky/celebi/Angry.pal");
+static const u8 sSkyCelebiAngryGfx[] = INCBIN_U8("graphics/portraits_sky/celebi/Angry.at4px");
+static const u8 sSkyCelebiCryingPal[] = INCBIN_U8("graphics/portraits_sky/celebi/Crying.pal");
+static const u8 sSkyCelebiCryingGfx[] = INCBIN_U8("graphics/portraits_sky/celebi/Crying.at4px");
+static const u8 sSkyCelebiShoutingPal[] = INCBIN_U8("graphics/portraits_sky/celebi/Shouting.pal");
+static const u8 sSkyCelebiShoutingGfx[] = INCBIN_U8("graphics/portraits_sky/celebi/Shouting.at4px");
+static const u8 sSkyCelebiTearyEyePal[] = INCBIN_U8("graphics/portraits_sky/celebi/TearyEye.pal");
+static const u8 sSkyCelebiTearyEyeGfx[] = INCBIN_U8("graphics/portraits_sky/celebi/TearyEye.at4px");
+static const u8 sSkyCelebiSurprisedPal[] = INCBIN_U8("graphics/portraits_sky/celebi/Surprised.pal");
+static const u8 sSkyCelebiSurprisedGfx[] = INCBIN_U8("graphics/portraits_sky/celebi/Surprised.at4px");
+static const u8 sSkyCelebiSighPal[] = INCBIN_U8("graphics/portraits_sky/celebi/Sigh.pal");
+static const u8 sSkyCelebiSighGfx[] = INCBIN_U8("graphics/portraits_sky/celebi/Sigh.at4px");
+static const u8 sSkyCelebiStunnedPal[] = INCBIN_U8("graphics/portraits_sky/celebi/Stunned.pal");
+static const u8 sSkyCelebiStunnedGfx[] = INCBIN_U8("graphics/portraits_sky/celebi/Stunned.at4px");
+
+static const PortraitGfxSky sSkyCelebiPortraits = {
+    .sprites = {
+        { (const RGB_Struct *)sSkyCelebiNormalPal, sSkyCelebiNormalGfx },
+        { (const RGB_Struct *)sSkyCelebiHappyPal, sSkyCelebiHappyGfx },
+        { (const RGB_Struct *)sSkyCelebiPainedPal, sSkyCelebiPainedGfx },
+        { (const RGB_Struct *)sSkyCelebiAngryPal, sSkyCelebiAngryGfx },
+        { NULL, NULL },
+        { NULL, NULL },
+        { (const RGB_Struct *)sSkyCelebiCryingPal, sSkyCelebiCryingGfx },
+        { (const RGB_Struct *)sSkyCelebiShoutingPal, sSkyCelebiShoutingGfx },
+        { (const RGB_Struct *)sSkyCelebiTearyEyePal, sSkyCelebiTearyEyeGfx },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { (const RGB_Struct *)sSkyCelebiSurprisedPal, sSkyCelebiSurprisedGfx },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { (const RGB_Struct *)sSkyCelebiSighPal, sSkyCelebiSighGfx },
+        { (const RGB_Struct *)sSkyCelebiStunnedPal, sSkyCelebiStunnedGfx },
+    },
+};
+
+const SiroArchive gCustomKaoSkyCelebi = { "SIRO", &sSkyCelebiPortraits };
+#endif
 
 #ifndef SKY_STORY
 static const u8 sTreeckoNormalPal[] = INCBIN_U8("graphics/portraits/treecko/Normal.pal");
@@ -15769,7 +15819,12 @@ const s16 gCustomPortraitSpecies[CUSTOM_PORTRAIT_COUNT] = {
     273, /* tyranitar */
     274, /* lugia */
     275, /* hooh */
+#ifndef SKY_STORY
     276, /* celebi */
+#endif
+#ifdef SKY_STORY
+    276, /* celebi */
+#endif
 #ifndef SKY_STORY
     277, /* treecko */
 #endif
@@ -16829,7 +16884,12 @@ const CustomPortraitMask gCustomPortraitMasks[CUSTOM_PORTRAIT_COUNT] = {
     0x0001, /* tyranitar */
     0x0001, /* lugia */
     0x0001, /* hooh */
+#ifndef SKY_STORY
     0x0001, /* celebi */
+#endif
+#ifdef SKY_STORY
+    0x311CF, /* celebi */
+#endif
 #ifndef SKY_STORY
     0x0001, /* treecko */
 #endif
@@ -17886,7 +17946,12 @@ static const File sCustomPortraitFiles[CUSTOM_PORTRAIT_COUNT] = {
     { "ckao273", &gCustomKaoTyranitar },
     { "ckao274", &gCustomKaoLugia },
     { "ckao275", &gCustomKaoHooh },
+#ifndef SKY_STORY
     { "ckao276", &gCustomKaoCelebi },
+#endif
+#ifdef SKY_STORY
+    { "ckao276", &gCustomKaoSkyCelebi },
+#endif
 #ifndef SKY_STORY
     { "ckao277", &gCustomKaoTreecko },
 #endif

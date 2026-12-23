@@ -2236,5 +2236,82 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EP0601Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_FUTURE_HIDEOUT] = {
+        /* p07p01a: among the rocks, out of the Sableye's sight (m18b1401) */
+        .bplFileName = "EP0701A",
+        .bpcFileName = "EP0701Ac",
+        .bmaFileName = "EP0701Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_DUSK_FOREST_WAY_IN] = {
+        /* d22p11a: Dusk Forest's way in (m19a0201) */
+        .bplFileName = "ED2211A",
+        .bpcFileName = "ED2211Ac",
+        .bmaFileName = "ED2211Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_DUSK_FOREST_CLEARING] = {
+        /* p08p01a: past Dusk Forest: Celebi (m19a0601) */
+        .bplFileName = "EP0801A",
+        .bpcFileName = "EP0801Ac",
+        .bmaFileName = "EP0801Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_DEEP_DUSK_FOREST_WAY_IN] = {
+        /* d23p11a: Deep Dusk Forest's way in (m19b0701) */
+        .bplFileName = "ED2311A",
+        .bpcFileName = "ED2311Ac",
+        .bmaFileName = "ED2311Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_PASSAGE_OF_TIME] = {
+        /* p09p01a: the Passage of Time (m19b1001) */
+        .bplFileName = "EP0901A",
+        .bpcFileName = "EP0901Ac",
+        .bmaFileName = "EP0901Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_DIALGA_EYES] = {
+        /* v19p01a: two red eyes in the dark (m19b1001: EoS's top screen) */
+        .bplFileName = "EV1901A",
+        .bpcFileName = "EV1901Ac",
+        .bmaFileName = "EV1901Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_DIALGA_CLIFF] = {
+        /* v19p02a: Primal Dialga's cliff (m19b1001: EoS's top screen) */
+        .bplFileName = "EV1902A",
+        .bpcFileName = "EV1902Ac",
+        .bmaFileName = "EV1902Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_DIALGA_BLAST] = {
+        /* v19p03a: Primal Dialga's cliff and its blast (m19b1007: EoS's top screen) */
+        .bplFileName = "EV1903A",
+        .bpcFileName = "EV1903Ac",
+        .bmaFileName = "EV1903Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_DIALGA_FAN] = {
+        /* v19p04a: Primal Dialga's fan opens (m19b1007: EoS's top screen) */
+        .bplFileName = "EV1904A",
+        .bpcFileName = "EV1904Ac",
+        .bmaFileName = "EV1904Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_DIALGA_CHARGE] = {
+        /* v19p05a: Primal Dialga's charge (m19b1007: EoS's top screen) */
+        .bplFileName = "EV1905A",
+        .bpcFileName = "EV1905Ac",
+        .bmaFileName = "EV1905Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_TIME_BREAKS] = {
+        /* v19p06a: the screen cracks (m19b1008) */
+        .bplFileName = "EV1906A",
+        .bpcFileName = "EV1906Ac",
+        .bmaFileName = "EV1906Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

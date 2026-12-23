@@ -135,6 +135,9 @@
 #ifndef SKY_DROP_ax_sableyesky
 #include "data/ax/sableyesky.h"
 #endif
+#ifndef SKY_DROP_ax_celebisky
+#include "data/ax/celebisky.h"
+#endif
 #ifndef SKY_DROP_ax_duskullsky
 #include "data/ax/duskullsky.h"
 #endif

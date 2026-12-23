@@ -3,7 +3,7 @@ documentation/Features/SkyChapter14.md): `ch14` plays EVENT_M17_01 to the
 jail's free roam, its doors, the stockade and its save, then Continue;
 `ch14way` the way out to Chasm Cave's way in at (18, 3), the Kangaskhan Rock's
 save and the way into Chasm Cave; `ch14cave` the rest
-of the chapter's dungeons and Spiritomb, to the demo's end."""
+of the chapter's dungeons and Spiritomb, into chapter 15."""
 
 from harness import check, expect
 
@@ -100,10 +100,9 @@ def ch14_pit(t):
     return "the pit, then Spiritomb's floor"
 
 
-@check("ch14cave", "Spiritomb beaten: m18b1301 to its save; Continue: the demo's end")
+@check("ch14cave", "Spiritomb beaten: m18b1301 to its save; Continue: chapter 15 starts")
 def ch14_spiritomb(t):
     yield from t.wait_event("ch14c_saved")
-    yield from t.wait_event("ch14c_demo_end")
-    sc = t.run.data["ch14c_demo_end"]
-    expect(sc == (19, 4), f"scenario {sc}")
-    return f"saved; the demo's end at {sc}"
+    yield from t.wait_event("ch14c_chapter15")
+    sc, where = t.run.data["ch14c_chapter15"]
+    return f"saved; chapter 15 on {where} at {sc}"

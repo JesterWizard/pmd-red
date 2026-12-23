@@ -139,6 +139,8 @@ struct SkyFloor {
 #include "data/sky_sealed_ruin_floors.h"
 #include "data/sky_sealed_ruin_pit_floors.h"
 #include "data/sky_spiritomb_floors.h"
+#include "data/sky_dusk_forest_floors.h"
+#include "data/sky_deep_dusk_forest_floors.h"
 #include "data/sky_dojo_maze_floors.h"
 #include "data/sky_dojo_extra_floors.h"
 
@@ -339,6 +341,21 @@ static const struct SkyDungeon sSpiritombRoom = {
     MUS_SKY_BOSS_BATTLE, /* EoS: silence, then the cutscene's Boss Battle! */
 };
 
+/* Chapter 15 (documentation/Features/SkyChapter15.md): Dusk Forest on Red's
+ * Southern Cavern (EoS tileset 33 on 1F-4F, 34 from 5F), Deep Dusk Forest on
+ * Wyvern Hill (35 on 1F-6F, 36 from 7F). */
+static const struct SkyDungeon sDuskForest = {
+    sDuskForestFloors, sDuskForestFloorCount, SKY_DUSK_FOREST_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_DUSK_FOREST, /* EoS mappa music 23 on every floor */
+    SKY_DUSK_FOREST_DEEP_TILESET, 5,
+};
+
+static const struct SkyDungeon sDeepDuskForest = {
+    sDeepDuskForestFloors, sDeepDuskForestFloorCount, SKY_DEEP_DUSK_FOREST_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_DEEP_DUSK_FOREST, /* EoS mappa music 24 on every floor */
+    SKY_DEEP_DUSK_FOREST_DEEP_TILESET, 7,
+};
+
 /* Marowak Dojo's training mazes (DEC-150): EoS's ten mazes (dungeons 180-189,
  * mappa_s.bin floor list 0x35, 5 floors each: their species at levels 1, 10,
  * 20, 25 and 35, Oran Berries, Poké and Escape Orbs) under Red's 17 mazes,
@@ -484,6 +501,11 @@ bool8 SkyStory_IsSpiritombRoom(u8 dungeonId)
     return dungeonId == DUNGEON_DARKNIGHT_RELIC;
 }
 
+bool8 SkyStory_IsChapter15Dungeon(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_SOUTHERN_CAVERN || dungeonId == DUNGEON_WYVERN_HILL;
+}
+
 bool8 SkyStory_IsCrystalLake(u8 dungeonId)
 {
     return dungeonId == DUNGEON_PITFALL_VALLEY;
@@ -499,7 +521,8 @@ bool8 SkyStory_GoesUp(u8 dungeonId)
         || SkyStory_IsChapter9Dungeon(dungeonId) || dungeonId == DUNGEON_MT_FREEZE
         || dungeonId == DUNGEON_MT_FREEZE_PEAK
         || dungeonId == DUNGEON_MAGMA_CAVERN   /* Northern Desert; the Quicksand dungeons go down */
-        || dungeonId == DUNGEON_NORTHWIND_FIELD;   /* Dark Hill; chapter 14's others go down */
+        || dungeonId == DUNGEON_NORTHWIND_FIELD   /* Dark Hill; chapter 14's others go down */
+        || SkyStory_IsChapter15Dungeon(dungeonId);   /* both forests: 1F, 2F, ... */
 }
 
 s32 SkyStory_SpriteUnits(s32 species, s32 bodySize)
@@ -578,6 +601,10 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sSealedRuinPit;
     if (dungeonId == DUNGEON_DARKNIGHT_RELIC)
         return &sSpiritombRoom;
+    if (dungeonId == DUNGEON_SOUTHERN_CAVERN)
+        return &sDuskForest;
+    if (dungeonId == DUNGEON_WYVERN_HILL)
+        return &sDeepDuskForest;
     if (dungeonId == DUNGEON_RESCUE_TEAM_2)   /* EoS Explorer Maze */
         return &sExplorerMaze;
     if (dungeonId == DUNGEON_RESCUE_TEAM_MAZE)   /* EoS Final Maze */

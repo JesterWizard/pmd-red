@@ -74,6 +74,10 @@ const char *const gUnknown_81178F4[] = {
     "stockadeslashc", /* 67: 0x143 */
     "spiritswirlc", /* 68: 0x144 */
     "oddkeystonec", /* 69: 0x145 */
+    "passageoftimec", /* 70: 0x146 */
+    "celebilightc", /* 71: 0x147 */
+    "dialgashadowc", /* 72: 0x148 */
+    "dialgachargec", /* 73: 0x149 */
 #endif
     NULL
 };
@@ -285,6 +289,14 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 1, 0x144, "spiritswirlp" },
     /* the Odd Keystone (m18b0902) (EoS GROUND/d21p41a2.wan) */
     { 1, 0x145, "oddkeystonep" },
+    /* the Passage of Time (m19b1001) (EoS GROUND/p09p01a1.wan) */
+    { 6, 0x146, "passageoftimep" },
+    /* Celebi's light round the team (m19b1007) (EoS GROUND/p09p01a2.wan) */
+    { 3, 0x147, "celebilightp" },
+    /* Primal Dialga on the cliff, roaring (m19b1001) (EoS GROUND/v19p02a1.wan) */
+    { 13, 0x148, "dialgashadowp" },
+    /* Primal Dialga's charge (m19b1007) (EoS GROUND/v19p05a1.wan) */
+    { 2, 0x149, "dialgachargep" },
 #endif
     { -1, 0x000, NULL }
 };

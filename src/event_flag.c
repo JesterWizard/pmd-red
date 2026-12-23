@@ -596,7 +596,12 @@ void sub_8001D88(void)
         ScenarioCalc(SCENARIO_SUB1,0x1f,1);
         sub_809733C(RESCUE_DUNGEON_HOWLING_FOREST, TRUE);
     }
+#ifdef SKY_STORY
+    /* Red's post-ending dungeons: (18, x) on is EoS's story (chapters 14 on). */
+    if (FALSE) {
+#else
     if (sMain_main > 0x11) {
+#endif
         sub_80973A8(RESCUE_DUNGEON_WATERFALL_POND, TRUE);
         if (FindItemInInventory(ITEM_HM_DIVE) != -1 || gTeamInventoryRef->teamStorage[ITEM_HM_DIVE] != 0 || ScriptVarScenarioAfter(SCENARIO_SUB2,0x21,3)) {
             sub_80973A8(RESCUE_DUNGEON_SOLAR_CAVE, TRUE);
@@ -868,9 +873,17 @@ bool8 CheckQuest(s32 questID)
         return ScriptVarScenarioAfter(SCENARIO_MAIN, 18, 2);
 #endif
     case QUEST_CAN_CHANGE_LEADER:
+#ifdef SKY_STORY
+        return FALSE;   /* as above: (20, x) is EoS's chapter 15 */
+#else
         return ScriptVarScenarioAfter(SCENARIO_MAIN, 18, 3);
+#endif
     case QUEST_CAN_DEPOSIT_PARTNER:
+#ifdef SKY_STORY
+        return FALSE;
+#else
         return ScriptVarScenarioAfter(SCENARIO_MAIN, 18, -1);
+#endif
     case QUEST_UNK10:
         if (gRuntimeConfig.all_makuhita_dojo)
             return TRUE;

@@ -451,8 +451,22 @@ enum GroundMapID
     MAP_SKY_SEALED_RUIN_HALL,  /* EoS D21P21A: the Sealed Ruin's hall */
     MAP_SKY_SEALED_RUIN_PIT,  /* EoS D21P41A: the Sealed Ruin's pit */
     MAP_SKY_FUTURE_CAPTIVES,  /* EoS P06P01A: the captured future */
+    MAP_SKY_FUTURE_HIDEOUT,  /* EoS P07P01A: among the rocks, out of the Sableye's sight (m18b1401) */
+    MAP_SKY_DUSK_FOREST_WAY_IN,  /* EoS D22P11A: Dusk Forest's way in (m19a0201) */
+    MAP_SKY_DUSK_FOREST_CLEARING,  /* EoS P08P01A: past Dusk Forest: Celebi (m19a0601) */
+    MAP_SKY_DEEP_DUSK_FOREST_WAY_IN,  /* EoS D23P11A: Deep Dusk Forest's way in (m19b0701) */
+    MAP_SKY_PASSAGE_OF_TIME,  /* EoS P09P01A: the Passage of Time (m19b1001) */
+    MAP_SKY_DIALGA_EYES,  /* EoS V19P01A: two red eyes in the dark (m19b1001: EoS's top screen) */
+    MAP_SKY_DIALGA_CLIFF,  /* EoS V19P02A: Primal Dialga's cliff (m19b1001: EoS's top screen) */
+    MAP_SKY_DIALGA_BLAST,  /* EoS V19P03A: Primal Dialga's cliff and its blast (m19b1007: EoS's top screen) */
+    MAP_SKY_DIALGA_FAN,  /* EoS V19P04A: Primal Dialga's fan opens (m19b1007: EoS's top screen) */
+    MAP_SKY_DIALGA_CHARGE,  /* EoS V19P05A: Primal Dialga's charge (m19b1007: EoS's top screen) */
+    MAP_SKY_TIME_BREAKS,  /* EoS V19P06A: the screen cracks (m19b1008) */
     MAP_SKY_FUTURE_VIEW_CH14,
     MAP_SKY_TREASURE_TOWN_SQUARE_CH14,
+    MAP_SKY_FUTURE_CLIFFS_CH15,  /* MAP_SKY_FUTURE_CLIFFS's files, on chapter 15's station (gs197) */
+    MAP_SKY_FUTURE_THRONE_CH15,  /* MAP_SKY_FUTURE_THRONE's files, on chapter 15's station (gs197) */
+    MAP_SKY_CAPTURE_VIEW_CH15,  /* MAP_SKY_CAPTURE_VIEW's files, on chapter 15's station (gs197) */
 #endif
     MAP_COUNT,
 };

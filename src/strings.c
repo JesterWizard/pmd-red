@@ -883,8 +883,16 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_NORTHERN_RANGE] = { _("Northern Range"), _("Northern Range")},
     [DUNGEON_BOSS_9] = { _("Boss 9"), _("Boss 9")},
     [DUNGEON_DESERT_REGION] = { _("Desert Region"), _("Desert Region")},
+#ifdef SKY_STORY
+    [DUNGEON_SOUTHERN_CAVERN] = { _("Dusk Forest"), _("Dusk Forest")},   /* chapter 15 */
+#else
     [DUNGEON_SOUTHERN_CAVERN] = { _("Southern Cavern"), _("Southern Cavern")},
+#endif
+#ifdef SKY_STORY
+    [DUNGEON_WYVERN_HILL] = { _("Deep Dusk Forest"), _("Deep Dusk Forest")},   /* chapter 15 */
+#else
     [DUNGEON_WYVERN_HILL] = { _("Wyvern Hill"), _("Wyvern Hill")},
+#endif
 #ifdef SKY_STORY
     [DUNGEON_FIERY_FIELD] = { _("Chasm Cave"), _("Chasm Cave")},   /* chapter 14 */
 #else

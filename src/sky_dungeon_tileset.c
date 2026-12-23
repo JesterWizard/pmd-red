@@ -62,6 +62,10 @@
 #include "data/sky_dark_hill_deep_tileset.h"
 #include "data/sky_sealed_ruin_tileset.h"
 #include "data/sky_sealed_ruin_pit_tileset.h"
+#include "data/sky_dusk_forest_tileset.h"
+#include "data/sky_dusk_forest_deep_tileset.h"
+#include "data/sky_deep_dusk_forest_tileset.h"
+#include "data/sky_deep_dusk_forest_deep_tileset.h"
 #include "data/sky_dojo_normal_fly_tileset.h"
 #include "data/sky_dojo_dark_fire_tileset.h"
 #include "data/sky_dojo_rock_water_tileset.h"
@@ -141,6 +145,14 @@ static const OpenedFile sSealedRuinPaletteFile = { NULL, sSealedRuinPalette };
 static const OpenedFile sSealedRuinAnimFile = { NULL, sSealedRuinAnim };
 static const OpenedFile sSealedRuinPitPaletteFile = { NULL, sSealedRuinPitPalette };
 static const OpenedFile sSealedRuinPitAnimFile = { NULL, sSealedRuinPitAnim };
+static const OpenedFile sDuskForestPaletteFile = { NULL, sDuskForestPalette };
+static const OpenedFile sDuskForestAnimFile = { NULL, sDuskForestAnim };
+static const OpenedFile sDuskForestDeepPaletteFile = { NULL, sDuskForestDeepPalette };
+static const OpenedFile sDuskForestDeepAnimFile = { NULL, sDuskForestDeepAnim };
+static const OpenedFile sDeepDuskForestPaletteFile = { NULL, sDeepDuskForestPalette };
+static const OpenedFile sDeepDuskForestAnimFile = { NULL, sDeepDuskForestAnim };
+static const OpenedFile sDeepDuskForestDeepPaletteFile = { NULL, sDeepDuskForestDeepPalette };
+static const OpenedFile sDeepDuskForestDeepAnimFile = { NULL, sDeepDuskForestDeepAnim };
 
 #define DOJO_FILES(prefix) \
     static const OpenedFile prefix##PaletteFile = { NULL, prefix##Palette }; \
@@ -203,6 +215,10 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sDarkHillDeepPaletteFile || file == &sDarkHillDeepAnimFile
         || file == &sSealedRuinPaletteFile || file == &sSealedRuinAnimFile
         || file == &sSealedRuinPitPaletteFile || file == &sSealedRuinPitAnimFile
+        || file == &sDuskForestPaletteFile || file == &sDuskForestAnimFile
+        || file == &sDuskForestDeepPaletteFile || file == &sDuskForestDeepAnimFile
+        || file == &sDeepDuskForestPaletteFile || file == &sDeepDuskForestAnimFile
+        || file == &sDeepDuskForestDeepPaletteFile || file == &sDeepDuskForestDeepAnimFile
         || file == &sDojoNormalFlyPaletteFile || file == &sDojoNormalFlyAnimFile
         || file == &sDojoDarkFirePaletteFile || file == &sDojoDarkFireAnimFile
         || file == &sDojoRockWaterPaletteFile || file == &sDojoRockWaterAnimFile
@@ -531,6 +547,42 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         CpuCopy(cex, sSealedRuinPitCex, sizeof(sSealedRuinPitCex));
         *paletteFile = (OpenedFile *)&sSealedRuinPitPaletteFile;
         *animFile = (OpenedFile *)&sSealedRuinPitAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_DUSK_FOREST_TILESET) {
+        /* Dusk Forest 1F-4F: EoS dungeon.bin #33. */
+        CpuCopy((void *)0x06008000, sDuskForestTiles, sizeof(sDuskForestTiles));
+        CpuCopy(cel, sDuskForestChunks, sizeof(sDuskForestChunks));
+        CpuCopy(cex, sDuskForestCex, sizeof(sDuskForestCex));
+        *paletteFile = (OpenedFile *)&sDuskForestPaletteFile;
+        *animFile = (OpenedFile *)&sDuskForestAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_DUSK_FOREST_DEEP_TILESET) {
+        /* Dusk Forest 5F-8F: EoS dungeon.bin #34. */
+        CpuCopy((void *)0x06008000, sDuskForestDeepTiles, sizeof(sDuskForestDeepTiles));
+        CpuCopy(cel, sDuskForestDeepChunks, sizeof(sDuskForestDeepChunks));
+        CpuCopy(cex, sDuskForestDeepCex, sizeof(sDuskForestDeepCex));
+        *paletteFile = (OpenedFile *)&sDuskForestDeepPaletteFile;
+        *animFile = (OpenedFile *)&sDuskForestDeepAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_DEEP_DUSK_FOREST_TILESET) {
+        /* Deep Dusk Forest 1F-6F: EoS dungeon.bin #35. */
+        CpuCopy((void *)0x06008000, sDeepDuskForestTiles, sizeof(sDeepDuskForestTiles));
+        CpuCopy(cel, sDeepDuskForestChunks, sizeof(sDeepDuskForestChunks));
+        CpuCopy(cex, sDeepDuskForestCex, sizeof(sDeepDuskForestCex));
+        *paletteFile = (OpenedFile *)&sDeepDuskForestPaletteFile;
+        *animFile = (OpenedFile *)&sDeepDuskForestAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_DEEP_DUSK_FOREST_DEEP_TILESET) {
+        /* Deep Dusk Forest 7F-12F: EoS dungeon.bin #36. */
+        CpuCopy((void *)0x06008000, sDeepDuskForestDeepTiles, sizeof(sDeepDuskForestDeepTiles));
+        CpuCopy(cel, sDeepDuskForestDeepChunks, sizeof(sDeepDuskForestDeepChunks));
+        CpuCopy(cex, sDeepDuskForestDeepCex, sizeof(sDeepDuskForestDeepCex));
+        *paletteFile = (OpenedFile *)&sDeepDuskForestDeepPaletteFile;
+        *animFile = (OpenedFile *)&sDeepDuskForestDeepAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_NORTHERN_DESERT_TILESET) {
