@@ -1977,11 +1977,11 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
     [MAP_FILE_ID_SKY_FAR_AMP_PLAINS] = {
-        /* d12p21a: Far Amp Plains, the rest stop (EoS's ED1221A is ED1021A
-         * byte for byte: Upper Steam Cave's rest stop's files) */
-        .bplFileName = "ED1021A",
-        .bpcFileName = "ED1021Ac",
-        .bmaFileName = "ED1021Am",
+        /* d12p21a: Far Amp Plains, the rest stop (EoS's BMA is D10P21A's; the
+         * tileset is dungeon 17's) */
+        .bplFileName = "ED1221A",
+        .bpcFileName = "ED1221Ac",
+        .bmaFileName = "ED1221Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
     [MAP_FILE_ID_SKY_AMP_CLEARING] = {
@@ -2466,6 +2466,13 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bpcFileName = "EP1101Ac",
         .bmaFileName = "EP1101Am",
         .bpaFileNames = {"EP1101A1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_QUICKSAND_REST_STOP] = {
+        /* d15p21a: Quicksand Pit's rest stop */
+        .bplFileName = "ED1521A",
+        .bpcFileName = "ED1521Ac",
+        .bmaFileName = "ED1521Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
 #endif
 };

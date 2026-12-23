@@ -46,6 +46,7 @@ import argparse
 import struct
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import ndspy.rom
 from PIL import Image
@@ -54,6 +55,7 @@ from skytemple_files.common.types.file_types import FileType
 ROOT = Path(__file__).resolve().parents[1]
 CHUNK = 3
 MAX_PALETTES = 14          # SubStruct_52C.unk2 for dual-layer ground maps
+SINGLE_LAYER_PALETTES = 13  # SubStruct_52C.unk2 for one-layer maps (unk0 1); the rest load white
 VRAM_TILE_SLOTS = 1024     # SubStruct_52C.unk6
 STREAM_MAX_TILES = 4096    # GROUND_STREAM_MAX_SOURCE_TILES (sky build; 12-bit ids)
 STREAM_ANIM_MAX_GROUPS = 2  # src/ground_bg_tile_stream.c
@@ -111,6 +113,79 @@ def layer_tiles(bpc, layer: int, bpas) -> list[bytes]:
     return tiles
 
 
+def _patch_putpalette() -> None:
+    """skytemple hands Pillow an iterator as the palette; newer Pillow wants a
+    sequence (as tools/make_sky_cutaways.py)."""
+    orig = Image.Image.putpalette
+    if not getattr(orig, "_sky_patched", False):
+        def putpalette(self, data, rawmode="RGB"):
+            if not isinstance(data, (bytes, bytearray, list)):
+                data = list(data)
+            return orig(self, data, rawmode)
+        putpalette._sky_patched = True
+        Image.Image.putpalette = putpalette
+
+
+def load_dungeon_level(rom: ndspy.rom.NintendoDSRom, name: str, level: str):
+    """A level EoS draws with a dungeon tileset (level_list mapty 10: the rest
+    stops in the middle of a dungeon). Its MAP_BG `name`.bma only says where
+    floor, wall and water are (its own BPC is placeholder art); the look is the
+    tileset overlay11 maps `level` to. Returns that as (bpc, bma, bpl, bpas),
+    the shape load_eos returns, with one layer."""
+    from skytemple_files.common.ppmdu_config.data import Pmd2Data
+    from skytemple_files.common.util import get_ppmdu_config_for_rom
+    from skytemple_files.graphics.dma.dma_drawer import DmaDrawer
+    from skytemple_files.hardcoded.dungeons import HardcodedDungeons
+    from skytemple_files.hardcoded.ground_dungeon_tilesets import (
+        HardcodedGroundDungeonTilesets, resolve_mapping_for_level)
+
+    _patch_putpalette()
+    cfg: Pmd2Data = get_ppmdu_config_for_rom(rom)
+    levels = {l.name: l for l in cfg.script_data.level_list}
+    ov11 = rom.loadArm9Overlays([11])[11].data
+    dma, dpc, dpci, dpl, dpla, fixed_room = resolve_mapping_for_level(
+        levels[level], HardcodedGroundDungeonTilesets.get_ground_dungeon_tilesets(ov11, cfg),
+        FileType.MAPPA_BIN.deserialize(rom.getFileByName("BALANCE/mappa_s.bin")),
+        FileType.FIXED_BIN.deserialize(rom.getFileByName("BALANCE/fixed.bin"), static_data=cfg),
+        FileType.DUNGEON_BIN.deserialize(rom.getFileByName("DUNGEON/dungeon.bin"), cfg),
+        HardcodedDungeons.get_dungeon_list(rom.arm9, cfg))
+    if fixed_room:
+        raise SystemExit(f"{level}: drawn from a fixed room, not from its BMA")
+    bma = FileType.BMA.deserialize(rom.getFileByName(f"MAP_BG/{name}.bma"))
+    drawer = DmaDrawer(dma)
+    rows = drawer.get_mappings_for_rules(drawer.rules_from_bma(bma.layer0, bma.map_width_chunks),
+                                         treat_outside_as_wall=True, variation_index=0)
+    bma.layer0 = [c for row in rows for c in row]
+    bma.layer1 = None
+    bma.number_of_layers = 1
+    layer = SimpleNamespace(tiles=[bytes(t) for t in dpci.tiles],
+                            tilemap=[e for chunk in dpc.chunks for e in chunk])
+    bpc = SimpleNamespace(number_of_layers=1, layers=[layer], get_bpas_for_layer=lambda i, b: [])
+
+    # DPL palettes, with the DPLA's animated colour sets on palettes 10 and 11
+    # turned into BPL palette animations.
+    palettes = [list(p) for p in dpl.palettes]
+    specs = [SimpleNamespace(duration_per_frame=0, number_of_frames=0) for _ in palettes]
+    frames: list[list[int]] = []
+    for k in range(2):
+        pal = 10 + k
+        colors = dpla.colors[k * 16 + 1:(k + 1) * 16]
+        n = max((len(c) // 3 for c in colors), default=0)
+        if not n:
+            continue
+        def colour(c, i, f):
+            return c[f % (len(c) // 3) * 3:][:3] if c else palettes[pal][i * 3:i * 3 + 3]
+        anim = [[v for i, c in enumerate(colors, 1) for v in colour(c, i, f)] for f in range(n)]
+        palettes[pal][3:] = anim[0]
+        if n > 1:
+            specs[pal] = SimpleNamespace(
+                duration_per_frame=dpla.durations_per_frame_for_colors[k * 16 + 1], number_of_frames=n)
+            frames += anim
+    bpl = SimpleNamespace(palettes=palettes, has_palette_animation=bool(frames),
+                          animation_specs=specs, animation_palette=frames)
+    return bpc, bma, bpl, []
+
+
 def crop_bma(bma, crop: tuple[int, int, int, int] | None) -> None:
     """Keep only the chunks `crop` = (x, y, width, height) of the BMA (both
     layers, collision): for an EoS level that is larger than what its scripts
@@ -136,9 +211,11 @@ def crop_bma(bma, crop: tuple[int, int, int, int] | None) -> None:
 
 def convert(rom_path: Path, name: str, stem: str, render: Path | None,
             palette_animation: bool = True, crop: tuple[int, int, int, int] | None = None,
-            upper_only: bool = False, stream_anim: bool = True) -> None:
+            upper_only: bool = False, stream_anim: bool = True,
+            dungeon_level: str | None = None) -> None:
     rom = ndspy.rom.NintendoDSRom.fromFile(str(rom_path))
-    bpc, bma, bpl, bpas = load_eos(rom, name)
+    bpc, bma, bpl, bpas = (load_dungeon_level(rom, name, dungeon_level) if dungeon_level
+                           else load_eos(rom, name))
     crop_bma(bma, crop)
 
     # BMA layer -> BPC layer (skytemple: BMA layer0 is the LOWER layer, which
@@ -400,6 +477,12 @@ def convert(rom_path: Path, name: str, stem: str, render: Path | None,
         rt.number_of_layers = 2
         rt.layer0 = rt_layers["upper"]
         rt.layer1 = rt_layers["lower"]
+    elif n_pals > SINGLE_LAYER_PALETTES:
+        # only the dual-layer ground map (unk0 6) loads this many palettes, and
+        # it draws black unless the map has two layers: an empty front one
+        rt.number_of_layers = 2
+        rt.layer0 = [0] * len(rt_layers["lower"])
+        rt.layer1 = rt_layers["lower"]
     else:
         rt.number_of_layers = 1
         rt.layer0 = rt_layers["lower"]
@@ -499,21 +582,28 @@ def render_rt_image(bpl: str, bpc: str | None = None, bma: str | None = None,
 
 
 def render_eos_image(rom_path: Path, name: str, crop: tuple[int, int, int, int] | None = None,
-                     frame: int = 0) -> Image.Image:
+                     frame: int = 0, dungeon_level: str | None = None) -> Image.Image:
     """skytemple's render of the EoS level `name` (BPA animation `frame`;
     with `crop`, the chunks (x, y, width, height) of it)."""
-    # skytemple hands Pillow an iterator as the palette; newer Pillow wants a
-    # sequence (as tools/make_sky_cutaways.py)
-    orig = Image.Image.putpalette
-    if not getattr(orig, "_sky_patched", False):
-        def putpalette(self, data, rawmode="RGB"):
-            if not isinstance(data, (bytes, bytearray, list)):
-                data = list(data)
-            return orig(self, data, rawmode)
-        putpalette._sky_patched = True
-        Image.Image.putpalette = putpalette
+    _patch_putpalette()
     rom = ndspy.rom.NintendoDSRom.fromFile(str(rom_path))
-    bpc, bma, bpl, bpas = load_eos(rom, name)
+    if dungeon_level:
+        bpc, bma, bpl, bpas = load_dungeon_level(rom, name, dungeon_level)
+        import numpy as np
+        rgb = np.zeros((16, 16, 3), np.uint8)
+        for p, pal in enumerate(bpl.palettes):
+            rgb[p] = np.array(pal, np.uint8).reshape(16, 3)
+        out = np.zeros((bma.map_height_camera * 8, bma.map_width_camera * 8, 3), np.uint8)
+        for i, c in enumerate(bma.layer0):
+            for k, e in enumerate(bpc.layers[0].tilemap[c * 9:(c + 1) * 9]):
+                raw = np.frombuffer(bpc.layers[0].tiles[e.idx], np.uint8)
+                t = np.stack((raw & 15, raw >> 4), axis=1).reshape(8, 8)
+                t = t[:, ::-1] if e.flip_x else t
+                t = t[::-1] if e.flip_y else t
+                x = i % bma.map_width_chunks * 24 + k % 3 * 8
+                y = i // bma.map_width_chunks * 24 + k // 3 * 8
+                out[y:y + 8, x:x + 8][t != 0] = rgb[e.pal_idx][t[t != 0]]
+        return Image.fromarray(out)
     img = bma.to_pil(bpc, bpl, bpas, False, False, pal_ani=frame == 0, single_frame=frame == 0)
     if isinstance(img, list):
         img = img[frame % len(img)]
@@ -534,6 +624,9 @@ def main() -> int:
     ap.add_argument("--crop-chunks", type=int, nargs=4, metavar=("X", "Y", "W", "H"),
                     help="keep only the W x H chunks from chunk (X, Y) of the EoS map and the "
                          "tiles they use (also with --compare)")
+    ap.add_argument("--dungeon", metavar="LEVEL",
+                    help="a rest stop EoS draws with a dungeon tileset (level list name, e.g. "
+                         "D10P21A): NAME's BMA gives the layout only")
     ap.add_argument("--upper-only", action="store_true",
                     help="keep only EoS's upper layer (opaque everywhere), as a one-layer map")
     ap.add_argument("--no-stream-anim", action="store_true",
@@ -551,7 +644,7 @@ def main() -> int:
         import numpy as np
         ours = render_rt_image(args.bpl or args.stem, args.bpc or args.stem, args.bma or args.stem,
                                frame=args.frame)
-        eos = render_eos_image(args.rom, args.name, args.crop_chunks, args.frame)
+        eos = render_eos_image(args.rom, args.name, args.crop_chunks, args.frame, args.dungeon)
         a, b = np.asarray(ours), np.asarray(eos)
         if a.shape != b.shape:
             print(f"{args.name}: size {a.shape[1]}x{a.shape[0]} != EoS {b.shape[1]}x{b.shape[0]}")
@@ -563,7 +656,7 @@ def main() -> int:
         return 1 if diff else 0
     convert(args.rom, args.name, args.stem, args.render, not args.no_palette_animation,
             tuple(args.crop_chunks) if args.crop_chunks else None, args.upper_only,
-            not args.no_stream_anim)
+            not args.no_stream_anim, args.dungeon)
     return 0
 
 

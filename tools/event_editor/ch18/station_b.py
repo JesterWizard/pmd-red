@@ -145,6 +145,16 @@ def main():
     s, n = re.subn(r'    ASK2 [^\n]*Would you like to save your adventure\?"\n(?:(?!    RET\n).*\n)*?    RET\n(?=end\n\nscript g20_)',
                    "    # eos: CORO_HANYOU_SAVE_FUNC (the demo's end saves)\n    RET\n", s)
     assert n == 1, "m23a1008's save"
+    # m23a1003 ends in a white-out; a scene's FADE_IN does not lift it, so the next
+    # one (m23a1007) clears the white under its black first
+    a = s.index("script g19_s0_station ")
+    b = s.index("    FADE_OUT wait=TRUE frames=0\n", a) + len("    FADE_OUT wait=TRUE frames=0\n")
+    s = s[:b] + "    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)\n" + s[b:]
+    # m23a1007: EoS's station drives the beam and the swimmer itself; translated into the
+    # objects' own scripts, their commands must not sit behind the objects' `hold`
+    s, n = re.subn(r"(\nscript g19_s\d_obj0_v23p04a\d [^\n]*(?:\n(?!    HALT|end)[^\n]*)*)\n    HALT(?=\n    # eos: the station also sends)",
+                   r"\1", s)
+    assert n == 2, "m23a1007's objects"
     s = add_free_roams(s, sys.argv[1])
     lines = s.split("\n")
     for i, ln in enumerate(lines):

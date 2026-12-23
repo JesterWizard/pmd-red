@@ -1449,6 +1449,14 @@ def cmd_ornament(a):
     kept = [g for g, seqs in groups if seqs]
     model.anims = ornament_groups(groups, a.rest_first)
     src_pal = model.palette
+    if getattr(a, "additive", None):
+        # EoS adds a light to the picture behind it; the GBA's object palette
+        # holds the sum with that backdrop colour, and what adds next to
+        # nothing is transparent
+        faint = [i for i, c in enumerate(src_pal) if i and sum(c) < 64]
+        remap = [0 if i in faint else i for i in range(16)]
+        model.sprites = [remap_4bpp(s_, remap) for s_ in model.sprites]
+        src_pal = [src_pal[0]] + [tuple(min(255, v + b) for v, b in zip(c, a.additive)) for c in src_pal[1:]]
     N = c_name(a.name)
     gfx_dir = ROOT / "graphics" / "ornament" / N
     hdr = ROOT / "src" / "data" / "ornament" / f"{a.name}.h"
@@ -1592,6 +1600,8 @@ def main(argv=None):
     p.add_argument("rom")
     p.add_argument("wan", help="path inside the ROM, e.g. GROUND/xxx.wan")
     p.add_argument("name")
+    p.add_argument("--additive", metavar="R,G,B", type=lambda v: tuple(int(t) for t in v.split(",")),
+                   help="a light EoS blends additively: bake it over this backdrop colour")
     p.add_argument("--own-palette", action="store_true",
                    help="keep the EoS colours in graphics/ornament/pal/<name>.pal (needs an extend palette slot)")
     p.add_argument("--share-palette", metavar="ORNAMENT",

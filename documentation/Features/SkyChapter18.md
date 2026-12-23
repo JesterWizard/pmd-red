@@ -47,3 +47,13 @@ BRINE_CAVE.
 
 The guild members' talks at Brine Cave's way in are ported. EoS's humming noise
 at the carving has no converted song, so the music stops there instead.
+
+## Rooms, the pit's picture and the beam
+
+- The mid-dungeon rest stops (D10P21A, D12P21A, D15P21A, D21P21A, D26P21A)
+  are drawn by EoS with their dungeon's tileset; the level's own BPC is
+  placeholder art. `convert_eos_ground_map.py EOS.nds d26p21a ED2621A --dungeon D26P21A`.
+- Fixed-floor backgrounds with more than 12 palettes (dungeon_bg2, bg7) are
+  folded to Red's 12 by `convert_eos_dungeon_tileset.py`.
+- The beam of light is additive in EoS:
+  `convert_eos_wan_to_ax.py ornament EOS.nds GROUND/v23p04a1.wan pita --own-palette --additive 248,144,136`.
