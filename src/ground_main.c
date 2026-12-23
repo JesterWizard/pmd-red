@@ -546,6 +546,7 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
         SkyStorm_Stop();
         SkyScream_Stop();
         SkyFlood_Stop();
+        SkyGeyser_Stop();
         SkyWorldMap_Stop();
         SkyActorEffect_StopAll();
         SkyPaletteFade_SetVisionTint(0);

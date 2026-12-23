@@ -40,12 +40,16 @@ graphics/custom/sky_rain/rain_sheets.gbapal: graphics/custom/sky_rain/rain_sheet
 	$(GBAGFX) $< $@
 graphics/custom/sky_storm/bolts.gbapal: graphics/custom/sky_storm/bolts.png
 	$(GBAGFX) $< $@
+graphics/custom/sky_storm/cloud_bolts.gbapal: graphics/custom/sky_storm/cloud_bolts.png
+	$(GBAGFX) $< $@
 # The dimensional scream's sprites (tools/make_sky_scream_fx.py), the same way.
 graphics/custom/sky_scream/scream.gbapal: graphics/custom/sky_scream/scream.png
 	$(GBAGFX) $< $@
 # Chapter 5's flood and world map marks (tools/make_sky_flood_fx.py,
 # tools/make_sky_world_map_marks.py), the same way.
 graphics/custom/sky_flood/flood.gbapal: graphics/custom/sky_flood/flood.png
+	$(GBAGFX) $< $@
+graphics/custom/sky_geyser/geyser.gbapal: graphics/custom/sky_geyser/geyser.png
 	$(GBAGFX) $< $@
 graphics/custom/sky_world_map/marks.gbapal: graphics/custom/sky_world_map/marks.png
 	$(GBAGFX) $< $@

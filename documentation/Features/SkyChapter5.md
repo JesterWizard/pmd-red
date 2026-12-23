@@ -53,7 +53,8 @@ and _06_09.
 
    Not maps: S04P01A (a black screen) and S02P01A (the scream's red
    backdrop) are drawn as in chapter 3 (src/sky_scream.c); V02P06A (the night
-   sky) is EoS's top screen, left out as in chapters 1-4; S01P01A is EoS's
+   sky) is EoS's top screen: the night scene after dinner (m05a0802) shows it
+   as the story CG `NIGHT_SKY`; S01P01A is EoS's
    world map (`worldmap_*` commands: camera, mark, arrow), which needs a small
    viewer of its own (with the scenes).
    The maps' station is gs184, Red's Sinister Woods entrance slot
@@ -165,11 +166,13 @@ and _06_09.
      warm flashback tint, `SKY_VISION_TINT_WARM` (melonDS, m03d0312);
      after the scream the vision clears its white first.
    - **The flood** (m05d0615's vision and m05d0616, `supervision_SpecialActing(7)`,
-     3 ends it; `src/sky_flood.c`, `SKY_FLOOD`): a band of water, its foam
-     crest 55 px down EoS's screen (39 on the GBA), rushes in from the right
-     at 2.3 px a frame with a wall of foam in front and streaks every 64 px;
-     the pictures are cut from EoS's frames (`tools/make_sky_flood_fx.py`,
-     `graphics/custom/sky_flood/flood.png`). It goes in front of the actors
+     3 ends it; `src/sky_flood.c`, `SKY_FLOOD`): a band of water with foam
+     along its top and bottom, its top 54 px down EoS's screen (38 on the
+     GBA), rushes in from the right at 2.3 px a frame with a wall of foam in
+     front and streaks every 64 px; the pictures are its upper half (the
+     lower is the same flipped), cut from EoS's frames
+     (`tools/make_sky_flood_fx.py`, `graphics/custom/sky_flood/flood.png`).
+     It goes in front of the actors
      (`AddSpriteOnTop`): EoS's foam covers the fleeing team (melonDS).
    - **The Hot Spring's positions**: P02P01A's SSA uses full half-tile
      offsets (`x + xo/2`, `y + yo/2`), not Red's rounded half-tile; m05a0603 /
@@ -382,3 +385,13 @@ Debugging: `SKY_REG_EVENTS=1` prints the drivers' steps as they happen;
 to `$PMD_RED_ARTIFACTS/sky_tests/shots/` (`SKY_CH5_SNAP_MAPS=MAP_A,MAP_B`: one a second on
 those maps; `SKY_OAM_DUMP=FRAME` writes that frame's OAM, the patch tiles and
 OBJ palette 14 to `$PMD_RED_ARTIFACTS/oam_FRAME.bin`).
+
+## The team on the geyser (m05a0602)
+
+EoS draws the team riding the water column on its top screen
+(`supervision2_SpecialActing(8, 60, 0)`). On the GBA the scene's own sector
+spawns the two as actors, and `src/sky_geyser.c` draws the cap of foam under
+the hero's feet and the column below it (`SKY_GEYSER mode=1`; `mode=2` lets the
+cap sink as they are flung off). Art: `tools/make_sky_geyser_fx.py`, from DS
+captures. Only a rider's own script may send `mode=1`: the command reads the
+feet of whoever runs it.

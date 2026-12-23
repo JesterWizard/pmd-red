@@ -4347,7 +4347,7 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
             SkyAmbience_FadeOut((u16)r2);
             return 0;
         case 0x72:
-            SkyStorm_StartBolt();
+            SkyStorm_StartBolt((s16)r2 != 0);
             return 0;
         case 0x73:
             GroundMap_SkyRestartPaletteAnims();
@@ -4421,6 +4421,10 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
             return 0;
         case 0x7F:
             SkyFlood_Start((s16)r2);
+            return 0;
+        case 0x89:
+            /* only a rider's own script says whose feet the cap follows */
+            SkyGeyser_Set((s16)r2 == SKY_GEYSER_RIDE ? action->callbacks->getIndex(action->parentObject) : 0, (s16)r2);
             return 0;
         case 0x80:
             SkyWorldMap_Mark((s16)r2, (s32)r3 & 0xFFFF, ((s32)r3 >> 16) & 0xFFFF);

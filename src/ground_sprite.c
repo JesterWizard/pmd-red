@@ -764,6 +764,7 @@ void sub_80A6E80(void)
     sub_800E90C(&pos);
 #ifdef SKY_STORY
     SkyActorEffect_DrawWater(); /* sorted with the actors: before the flatten */
+    SkyGeyser_Draw();
 #endif
     sub_8005180();
     nullsub_12();

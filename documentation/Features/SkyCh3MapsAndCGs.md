@@ -157,7 +157,7 @@ Bidoof, Bibarel and Bidoof's brother and sister (p15p01a, m03a1002 layer 10).
 | v03p02a | top screen, m03a0502 / m03a0506 | CG `OUTLAW_BOARD_FLIPPED` (21) | a still picture |
 | v03p04a | top screen, m03a0506 | CG `DROWZEE_POSTER` (22) | a still picture |
 | v03p03a | main screen, m03a0505 | map `MAP_SKY_DUGTRIO_TUNNEL` | Dugtrio walks in and out, Swellow and Wurmple react, the panel object turns |
-| v03p05c | main screen, m03a1301 / 1303 / 1309 | map `MAP_SKY_STORM_CLOUDS` | the lightning object and EoS's heavy rain over it |
+| v03p05c | main screen, m03a1301 / 1303 / 1309 | map `MAP_SKY_STORM_CLOUDS` | the lightning object (`SKY_STORM_BOLT_CLOUDS`, art from `tools/make_sky_storm_clouds_fx.py`) and EoS's heavy rain over it |
 | v03p06a | main screen, m03a1305 / 1313 | map `MAP_SKY_TIME_GEAR_FOREST` | the Time Gear objects; Grovyle walks up and takes it (1313) |
 | v03p07a | main screen, m03a1306 | map `MAP_SKY_TIME_GEAR_LAKE` | the Time Gear objects; palette animation |
 | v03p08a | main screen, m03a1307 | map `MAP_SKY_TIME_GEAR_VOLCANO` | the Time Gear objects; palette animation |

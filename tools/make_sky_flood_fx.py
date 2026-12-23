@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """Explorers of Sky demake: the flood in Waterfall Cave's depths (src/sky_flood.c).
 
-    tools/make_sky_flood_fx.py FULL.png EDGE.png [--out graphics/custom/sky_flood/flood.png]
+    tools/make_sky_flood_fx.py FULL.png BASE.png [--out graphics/custom/sky_flood/flood.png]
 
-EoS's m05d0616 calls supervision_SpecialActing(7): a band of water with a
-foam crest rushes in from the right over the passage, its leading edge a wall
-of foam, white streaks every 64 px down its face (melonDS, chapter 5's
-cleared run: SkyChapter5.md). FULL.png and EDGE.png are two 256x192 frames
-of EoS's main screen (scripts/cloud/compare/rpc.py): FULL with the band
-across the whole screen, EDGE with its leading edge on screen. Cut from them:
+EoS's m05d0616 calls supervision_SpecialActing(7): a band of water with foam
+along its top and bottom rushes in from the right over the passage, its
+leading edge a wall of foam, white streaks every 64 px down its face
+(melonDS, chapter 5's cleared run: SkyChapter5.md). FULL.png and BASE.png are
+256x192 frames of EoS's main screen (scripts/cloud/compare/rpc.py): FULL with
+the band across the screen, its leading edge at x 18-49 and no text box over
+it; BASE the same view just before the flood. The band is mirrored about its
+middle, so only its upper half is cut (the GBA draws it again, flipped):
 
-  tiles   0- 63  the water, 64x64 (FULL x 128-191, y 80-143: one streak period)
-  tiles  64- 95  the leading edge, 32x64 (EDGE x 72-103, y 64-127; what is
-                 left of the foam on each row is transparent)
-  tiles  96-111  the crest, 64x16 (FULL x 128-191, y 52-67; the cave above it
-                 transparent)
+  tiles  0-63  the water, 64x64 (FULL x 142-205, y 54-117: one streak period;
+               the cave above the foam transparent)
+  tiles 64-95  the leading edge, 32x64 (FULL x 18-49, y 54-117)
 
 One 8-px-wide column of 8x8 tiles in OBJ 1D order, 15 colours + transparent
 (index 0). The png is committed; the build converts it (make/graphics.mk).
@@ -38,32 +38,21 @@ def tiles_1d(img: np.ndarray) -> list[np.ndarray]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("full")
-    ap.add_argument("edge")
+    ap.add_argument("base")
     ap.add_argument("--out", default=str(ROOT / "graphics/custom/sky_flood/flood.png"))
     a = ap.parse_args()
     full = np.asarray(Image.open(a.full).convert("RGB")).astype(int)
-    edge = np.asarray(Image.open(a.edge).convert("RGB")).astype(int)
+    base = np.asarray(Image.open(a.base).convert("RGB")).astype(int)
+    # foam: changed from the empty passage, and white or light blue
+    foam = (np.abs(full - base).max(axis=2) > 40) & (full[..., 2] > 170) & (full[..., 1] > 150)
 
-    water = full[80:144, 128:192]
-    crest = full[52:68, 128:192]
-    front = edge[64:128, 72:104]
-    # transparency: the cave around the foam (dark, or purple crystals: water and foam
-    # are bright, green-and-blue); for the edge only what is left of the foam
-    def wet(p):
-        return (p[..., 2] > 170) & (p[..., 1] > 120)
-    front_a = wet(front)
-    for y in range(front.shape[0]):
-        on = np.where(front_a[y])[0]
-        if len(on):
-            front_a[y, on[0]:] = True
-    crest_a = wet(crest)
-    for x in range(crest.shape[1]):
-        on = np.where(crest_a[:, x])[0]
-        if len(on):
-            crest_a[on[0]:, x] = True
+    water = full[54:118, 142:206]
+    water_a = np.maximum.accumulate(foam[54:118, 142:206], axis=0)  # opaque below the first foam
+    front = full[54:118, 18:50]
+    front_a = np.maximum.accumulate(foam[54:118, 18:50], axis=1)    # opaque right of the first foam
 
-    parts = [(water, np.ones(water.shape[:2], bool)), (front, front_a), (crest, crest_a)]
-    # one 15-colour palette for the three
+    parts = [(water, water_a), (front, front_a)]
+    # one 15-colour palette for both
     pix = np.concatenate([p[m] for p, m in parts]).astype(np.uint8)
     q = Image.fromarray(pix.reshape(1, -1, 3)).quantize(15, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     pal = q.getpalette()[:45]
