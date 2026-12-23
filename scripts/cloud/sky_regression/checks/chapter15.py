@@ -2,7 +2,7 @@
 Planet's Paralysis": documentation/Features/SkyChapter15.md): `ch15` plays the
 start to Dusk Forest's way in, its rock's save, Dusk Forest and Celebi;
 `ch15faint` fainting there; `ch15deep` fainting in Deep Dusk Forest, the forest,
-the Passage of Time to the save and the demo's end."""
+the Passage of Time to the save and chapter 16."""
 
 from harness import check, expect
 
@@ -93,11 +93,9 @@ def ch15_passage(t):
     return f"{r}; saved on {where} at {sc}"
 
 
-@check("ch15deep", "Continue after chapter 15's save is the demo's end: its note, then the free roam at the crossroads")
-def ch15_after_demo(t):
-    yield from t.wait_event("ch15_after_demo")
-    note = (t.run.data.get("ch15_demo_note") or "").replace("\n", " ")
-    expect("continue to play the game" in note and "until an update is released" in note, f"the note {note!r}")
-    sc, where = t.run.data["ch15_after_demo"]
-    expect(sc == (21, 0), f"scenario {sc} in the free roam")
-    return f"the note, then the free roam on {where} at {sc}"
+@check("ch15deep", "Continue after chapter 15's save goes on with chapter 16")
+def ch15_to_chapter16(t):
+    yield from t.wait_event("ch15_chapter16")
+    sc, where = t.run.data["ch15_chapter16"]
+    expect(sc in ((21, 0), (21, 1)), f"scenario {sc}")
+    return f"chapter 16's start on {where} at {sc}"

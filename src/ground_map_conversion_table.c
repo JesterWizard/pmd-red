@@ -2181,6 +2181,110 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Treasure Town"),
     },
+    [MAP_SKY_BRINE_CAVE_WAY_IN] = {
+        /* EoS D24P11A: chapter 16's D24P11A; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BRINE_CAVE_WAY_IN,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
+    },
+    [MAP_SKY_BRINE_CAVE_DEPTHS] = {
+        /* EoS D24P31B: chapter 16's D24P31B; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BRINE_CAVE_DEPTHS,
+        .unk6 = -1,
+        .text = _("Brine Cave Pit"),
+    },
+    [MAP_SKY_SHARPEDO_BLUFF_DUSK] = {
+        /* EoS H01P99D: chapter 16's H01P99D; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SHARPEDO_BLUFF_DUSK,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
+    },
+    [MAP_SKY_SHARPEDO_BLUFF_NIGHT] = {
+        /* EoS H01P99E: chapter 16's H01P99E; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SHARPEDO_BLUFF_NIGHT,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
+    },
+    [MAP_SKY_BLUFF_INSIDE] = {
+        /* EoS H02P99A: chapter 16's H02P99A; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BLUFF_INSIDE,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
+    },
+    [MAP_SKY_BLUFF_INSIDE_NIGHT] = {
+        /* EoS H02P99C: chapter 16's H02P99C; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BLUFF_INSIDE_NIGHT,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
+    },
+    [MAP_SKY_HOT_SPRING_CH16] = {
+        /* EoS P26P01A: chapter 16's P26P01A; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_HOT_SPRING_CH16,
+        .unk6 = -1,
+        .text = _("Time Gear"),
+    },
+    [MAP_SKY_BEACH_SKY_CH16] = {
+        /* EoS V01P03A: chapter 16's V01P03A; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BEACH_SKY_CH16,
+        .unk6 = -1,
+        .text = _("Beach"),
+    },
+    [MAP_SKY_GUILD_VIEW_CH16] = {
+        /* EoS V02P06A: chapter 16's V02P06A; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_VIEW_CH16,
+        .unk6 = -1,
+        .text = _("Guild"),
+    },
+    [MAP_SKY_BRINE_VIEW] = {
+        /* EoS V03P06B: chapter 16's V03P06B; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BRINE_VIEW,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
+    },
+    [MAP_SKY_BLUFF_VIEW_CH16] = {
+        /* EoS V21P01A: chapter 16's V21P01A; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BLUFF_VIEW_CH16,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
+    },
+    [MAP_SKY_BLUFF_VIEW_2] = {
+        /* EoS V21P02A: chapter 16's V21P02A; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BLUFF_VIEW_2,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
+    },
+    [MAP_SKY_BLUFF_VIEW_3] = {
+        /* EoS V21P02B: chapter 16's V21P02B; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BLUFF_VIEW_3,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
+    },
     [MAP_SKY_FUTURE_VIEW] = {
         /* EoS V17P03A: the dark future (m16a0103); unk0 6: dual BG layers */
         .unk0 = 6,
@@ -3356,6 +3460,78 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .mapFileTableId = MAP_FILE_ID_SKY_CAPTURE_VIEW,
         .unk6 = -1,
         .text = _("Treasure Town"),
+    },
+    [MAP_SKY_BEACH_CH16] = {
+        /* MAP_SKY_BEACH_DAY's files, on chapter 16's station (gs199) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BEACH_DAY,
+        .unk6 = -1,
+        .text = _("Beach"),
+    },
+    [MAP_SKY_DARK_HILL_WAY_IN_CH16] = {
+        /* MAP_SKY_DARK_HILL_WAY_IN's files, on chapter 16's station (gs199) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_DARK_HILL_WAY_IN,
+        .unk6 = -1,
+        .text = _("Dark Hill"),
+    },
+    [MAP_SKY_PASSAGE_CH16] = {
+        /* MAP_SKY_PASSAGE_OF_TIME's files, on chapter 16's station (gs199) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PASSAGE_OF_TIME,
+        .unk6 = -1,
+        .text = _("???"),
+    },
+    [MAP_SKY_STEAM_CAVE_CH16] = {
+        /* MAP_SKY_STEAM_CAVE_PEAK's files, on chapter 16's station (gs199) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_STEAM_CAVE_PEAK,
+        .unk6 = -1,
+        .text = _("Steam Cave Peak"),
+    },
+    [MAP_SKY_TREASURE_TOWN_SQUARE_CH16] = {
+        /* MAP_SKY_TREASURE_TOWN_SQUARE_CH14's files, on chapter 16's station (gs199) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_SQUARE,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_WATERFALL_VISION_CH16] = {
+        /* MAP_SKY_WATERFALL_VISION's files, on chapter 16's station (gs199) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WATERFALL_VISION,
+        .unk6 = -1,
+        .text = _("Waterfall Cave"),
+    },
+    [MAP_SKY_WATERFALL_VISION_2_CH16] = {
+        /* MAP_SKY_WATERFALL_VISION_2's files, on chapter 16's station (gs199) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WATERFALL_VISION_2,
+        .unk6 = -1,
+        .text = _("Waterfall Cave"),
+    },
+    [MAP_SKY_SHARPEDO_BLUFF_CH16] = {
+        /* MAP_SKY_SHARPEDO_BLUFF's files, on chapter 16's station (gs199) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SHARPEDO_BLUFF,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
+    },
+    [MAP_SKY_WATERFALL_CH16] = {
+        /* MAP_SKY_WATERFALL's files, on chapter 16's station (gs199) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WATERFALL,
+        .unk6 = -1,
+        .text = _("Waterfall Cave"),
     },
 #endif
 };

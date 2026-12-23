@@ -2313,5 +2313,96 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EV1906Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_BRINE_CAVE_WAY_IN] = {
+        /* d24p11a: chapter 16's D24P11A */
+        .bplFileName = "ED2411A",
+        .bpcFileName = "ED2411Ac",
+        .bmaFileName = "ED2411Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_BRINE_CAVE_DEPTHS] = {
+        /* d24p31b: chapter 16's D24P31B */
+        .bplFileName = "ED2431B",
+        .bpcFileName = "ED2431Bc",
+        .bmaFileName = "ED2431Bm",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_SHARPEDO_BLUFF_DUSK] = {
+        /* h01p99d: chapter 16's H01P99D */
+        .bplFileName = "EH0199D",
+        .bpcFileName = "EH0199Dc",
+        .bmaFileName = "EH0199Dm",
+        .bpaFileNames = {"EH0199D1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_SHARPEDO_BLUFF_NIGHT] = {
+        /* h01p99e: chapter 16's H01P99E */
+        .bplFileName = "EH0199E",
+        .bpcFileName = "EH0199Ec",
+        .bmaFileName = "EH0199Em",
+        .bpaFileNames = {"EH0199E1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_BLUFF_INSIDE] = {
+        /* h02p99a: chapter 16's H02P99A */
+        .bplFileName = "EH0299A",
+        .bpcFileName = "EH0299Ac",
+        .bmaFileName = "EH0299Am",
+        .bpaFileNames = {"EH0299A1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_BLUFF_INSIDE_NIGHT] = {
+        /* h02p99c: chapter 16's H02P99C */
+        .bplFileName = "EH0299C",
+        .bpcFileName = "EH0299Cc",
+        .bmaFileName = "EH0299Cm",
+        .bpaFileNames = {"EH0299C1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_HOT_SPRING_CH16] = {
+        /* p26p01a: chapter 16's P26P01A */
+        .bplFileName = "EP2601A",
+        .bpcFileName = "EP2601Ac",
+        .bmaFileName = "EP2601Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_BEACH_SKY_CH16] = {
+        /* v01p03a: chapter 16's V01P03A */
+        .bplFileName = "EV0103A",
+        .bpcFileName = "EV0103Ac",
+        .bmaFileName = "EV0103Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_GUILD_VIEW_CH16] = {
+        /* v02p06a: chapter 16's V02P06A */
+        .bplFileName = "EV0206A",
+        .bpcFileName = "EV0206Ac",
+        .bmaFileName = "EV0206Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_BRINE_VIEW] = {
+        /* v03p06b: chapter 16's V03P06B */
+        .bplFileName = "EV0306B",
+        .bpcFileName = "EV0306Bc",
+        .bmaFileName = "EV0306Bm",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_BLUFF_VIEW_CH16] = {
+        /* v21p01a: chapter 16's V21P01A */
+        .bplFileName = "EV2101A",
+        .bpcFileName = "EV2101Ac",
+        .bmaFileName = "EV2101Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_BLUFF_VIEW_2] = {
+        /* v21p02a: chapter 16's V21P02A */
+        .bplFileName = "EV2102A",
+        .bpcFileName = "EV2102Ac",
+        .bmaFileName = "EV2102Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_BLUFF_VIEW_3] = {
+        /* v21p02b: chapter 16's V21P02B */
+        .bplFileName = "EV2102B",
+        .bpcFileName = "EV2102Bc",
+        .bmaFileName = "EV2102Bm",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

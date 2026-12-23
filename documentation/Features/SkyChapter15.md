@@ -3,7 +3,7 @@
 EoS's chapter 15 is its m18b1401 (the card) and its M19 scripts. The team hides
 from the Sableye, goes back to Dusk Forest with Grovyle, meets Celebi, crosses
 Deep Dusk Forest to the Passage of Time, and travels back past Primal Dialga.
-The demo ends at (21, 0), after m19b1014's save.
+Chapter 16 ([SkyChapter16.md](SkyChapter16.md)) follows m19b1014's save at (21, 0).
 
 ## What plays
 
@@ -15,7 +15,7 @@ The demo ends at (21, 0), after m19b1014's save.
 | Dusk Forest cleared | m19a0601 (Celebi), m19b0701 ((20, 3)); free roam at Deep Dusk Forest's way in |
 | the way on | m19b0801; Deep Dusk Forest |
 | fainting there | m19b0901 ((20, 4)) |
-| Deep Dusk Forest cleared | m19b1001, the remembered scenes, m19b1007, m19b1008, m19b1009, m19b1014 ((21, 0)) and its save; the demo's end |
+| Deep Dusk Forest cleared | m19b1001, the remembered scenes, m19b1007, m19b1008, m19b1009, m19b1014 ((21, 0)) and its save; chapter 16 |
 
 ## Dungeons
 

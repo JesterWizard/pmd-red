@@ -99,6 +99,13 @@
 #define SKY_OBJ_DIALGA_SHADOW    132 /* EoS GROUND/v19p02a1.wan: Primal Dialga on the cliff, roaring (m19b1001) */
 #define SKY_OBJ_DIALGA_CHARGE    133 /* EoS GROUND/v19p05a1.wan: Primal Dialga's charge (m19b1007) */
 #define SKY_OBJ_PASSAGE_GLOW     134 /* the rings pulsing out of the Passage of Time (tools/make_sky_passage_glow.py) */
+#define SKY_OBJ_P26P01A1         135 /* EoS GROUND/p26p01a1.wan: the beach sparkle */
+#define SKY_OBJ_P26P01A2         136 /* EoS GROUND/p26p01a2.wan: the beach (m20a0101) */
+#define SKY_OBJ_P26P01A3         137 /* EoS GROUND/p26p01a3.wan: the beach (m20a0101) */
+#define SKY_OBJ_P20P01A2         138 /* EoS GROUND/p20p01a2.wan: the beach (m20a0101) */
+#define SKY_OBJ_H02P99C1         139 /* EoS GROUND/h02p99c1.wan: the bluff at night */
+#define SKY_OBJ_H02P99C2         140 /* EoS GROUND/h02p99c2.wan: the bluff at night */
+#define SKY_OBJ_V21P02A1         141 /* EoS GROUND/v21p02a1.wan: the view from the bluff */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -292,6 +299,7 @@ bool8 SkyStory_IsSpiritombRoom(u8 dungeonId);
 /* Chapter 15's (documentation/Features/SkyChapter15.md): Southern Cavern plays
  * Dusk Forest, Wyvern Hill Deep Dusk Forest (EoS 32, 33). */
 bool8 SkyStory_IsChapter15Dungeon(u8 dungeonId);
+bool8 SkyStory_IsChapter16Dungeon(u8 dungeonId);
 bool8 SkyStory_GoesUp(u8 dungeonId);
 /* The sprite slots (16 OBJ tiles each) a species' sprite takes: its body size,
  * or more for an EoS sprite converted uncropped whose poses outgrow it
@@ -391,6 +399,10 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 #define SKY_DUSK_FOREST_DEEP_TILESET 0x1C
 #define SKY_DEEP_DUSK_FOREST_TILESET 0x1E
 #define SKY_DEEP_DUSK_FOREST_DEEP_TILESET 0x1F
+/* Chapter 16's (documentation/Features/SkyChapter16.md): Brine Cave draws EoS
+ * tileset 37 (B1F-B8F) on Red id 0x20 and 38 (from B9F) on 0x21. */
+#define SKY_BRINE_CAVE_TILESET 0x20
+#define SKY_BRINE_CAVE_DEEP_TILESET 0x21
 /* Marowak Dojo: EoS's own dungeon.bin tilesets (the type mazes, Explorer and
  * Final Maze; src/sky_dungeon_tileset.c draws them, the Red id only keeps the
  * terrain/camouflage logic). */
@@ -499,6 +511,8 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_DUSK_FOREST                 983 /* EoS BGM_DUSK_FOREST (chapter 15) */
 #define MUS_SKY_DEEP_DUSK_FOREST            984 /* EoS BGM_DEEP_DUSK_FOREST (chapter 15) */
 #define MUS_SKY_THE_POWER_OF_DARKNESS       985 /* EoS BGM_THE_POWER_OF_DARKNESS (chapter 15) */
+#define MUS_SKY_TREESHROUD_FOREST           986 /* EoS BGM_TREESHROUD_FOREST (chapter 16) */
+#define MUS_SKY_BRINE_CAVE                  987 /* EoS BGM_BRINE_CAVE (chapter 16) */
 #define MUS_SKY_STRONG_BLAST_NOISE          88 /* EoS BGM_STRONG_BLAST_NOISE (bgm0113): Primal Dialga's blast (chapter 15) */
 #define MUS_SKY_ANOTHER_STATIC_NOISE        89 /* EoS BGM_ANOTHER_STATIC_NOISE (bgm0114): after Celebi's light (chapter 15) */
 #define MUS_SKY_RAIN1                       84 /* EoS BGM_RAIN1 (bgm0106): the rain at the base camp (m10a0904) */
@@ -532,6 +546,8 @@ extern u8 gSkyBossExp;
 #define SE_SKY_EVENT_MAIN18_MIKARUGE_04      386 /* SE_NUM_EVENT_MAIN18_MIKARUGE_04 (0x1D04) */
 #define SE_SKY_EVENT_MAIN18_MIKARUGE_05      387 /* SE_NUM_EVENT_MAIN18_MIKARUGE_05 (0x1D05) */
 #define SE_SKY_EVENT_MAIN18_MIKARUGE_08      388 /* SE_NUM_EVENT_MAIN18_MIKARUGE_08 (0x1D17) */
+#define SE_SKY_EVENT_MAIN20_LIGHT_01         427 /* SE_NUM_EVENT_MAIN20_LIGHT_01 (0x1D10), chapter 16 */
+#define SE_SKY_EVENT_MAIN20_KAKIWAKE         428 /* SE_NUM_EVENT_MAIN20_KAKIWAKE (0x1D1A), chapter 16 */
 #define SE_SKY_RELIC_FRAGMENT               522 /* SE_NUM_EVENT_MAIN02_HAKO_01 (0x190A) */
 #define SE_SKY_FRAGMENT_TOSS                523 /* SE_NUM_EVENT_MAIN01_KAKERA_03 (0x1906) */
 #define SE_SKY_FLEE                         524 /* SE_NUM_EVENT_MAIN18_MIKARUGE_06 (0x1D06) */
@@ -1219,6 +1235,8 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_SEALED_HALL_WAY_ON_EVENT     EVENT_S01E02A_L002
 /* Bit 8 (EoS's) at (18, 2): m17a0302's compulsory save was made. */
 #define SKY_CH14_FLAG_SAVED              8
+#define SKY_CH16_FLAG_SAVED              8   /* chapter 16: saved on the way (after its card) */
+#define SKY_CH16_FLAG_SAVED_LATER        4   /* ... at Sharpedo Bluff (m20a0207) */
 /* Chapter 15 (EoS's m18b1401 and M19 scripts, its chapter 15, "The Secret of
  * the Planet's Paralysis": documentation/Features/SkyChapter15.md),
  * src/data/ground/sky/sky_ch15_events.h:
@@ -1235,6 +1253,15 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_DEEP_DUSK_FOREST_WAY_ON_EVENT EVENT_S01E01A_L002
 #define SKY_CH15_GETOUT_EVENT            EVENT_S01E01A_L003
 #define SKY_CH15_PASSAGE_EVENT           EVENT_S01E01B_L001
+/* Chapter 16 (src/data/ground/sky/sky_ch16_events.h):
+ *   SKY_CH16_START: EVENT_M20_01_04: (21, 0), the card, to Brine Cave's way in;
+ *   SKY_CH16_AFTER_SAVE_EVENT: Continue after its two saves on the way;
+ *   SKY_CH16_GETOUT_EVENT: after Brine Cave (EVENT_M20_06 / _07_09);
+ *   SKY_BRINE_CAVE_WAY_ON_EVENT: the way on's "Yes" (EVENT_M20_05). */
+#define SKY_CH16_START                   EVENT_S02E01A_L001
+#define SKY_CH16_AFTER_SAVE_EVENT        EVENT_S02E01A_L002
+#define SKY_CH16_GETOUT_EVENT            EVENT_S02E01A_L003
+#define SKY_BRINE_CAVE_WAY_ON_EVENT      EVENT_S02E01A_L004
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
  * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending

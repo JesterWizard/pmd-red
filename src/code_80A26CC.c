@@ -563,12 +563,23 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_METEOR_CAVE] = {
+#ifdef SKY_STORY
+        /* Brine Cave (documentation/Features/SkyChapter16.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH16_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_BRINE_CAVE_WAY_IN,
+        .mapID2 = MAP_SKY_BRINE_CAVE_WAY_IN,
+        .mapID3 = MAP_SKY_BRINE_CAVE_WAY_IN,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH16_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S03E01A,
+#endif
         .dungeonID = DUNGEON_METEOR_CAVE,
         .rescueDungeonID = RESCUE_DUNGEON_METEOR_CAVE,
         .unk10 = 1,
