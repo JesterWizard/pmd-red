@@ -4767,8 +4767,8 @@ script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 68 0   # -> GROVYLE (waits until it is ready)
     WAIT 30
     # eos: screen2_WhiteChange(0, 30, 64, 0); (the top screen's: no GBA counterpart)
-    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
     # eos: back2_SetMode(0); (the top screen)
+    FADE_OUT wait=TRUE frames=30   # out of the white, so the next station's map loads unseen
     RET
 end
 
@@ -4888,7 +4888,7 @@ script g18_s3_obj0_p11p01a2   # EoS object P11P01A2_145, layer 3
     DEBUGINFO line=4888
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 72
-    SELECT_ANIMATION 4   # EoS SetAnimation(17): opens once and stays open (0x1001)
+    SELECT_ANIMATION 3   # EoS SetAnimation(17): the sparkle, orb and beam, once (0x1000)
     STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
     AWAIT_CUE_COND 73 0   # done: the station waits for this
     AWAIT_CUE 72
@@ -4910,7 +4910,7 @@ actors g18_s2_lives
 end
 
 objects g18_s3_objs
-    object kind=SKY_OBJ_P11P01A2 w=2 h=1 x=43.5 y=28.5 script=g18_s3_obj0_p11p01a2   # EoS P11P01A2_145
+    object kind=SKY_OBJ_P11P01A2 w=2 h=1 x=43.5 y=34 script=g18_s3_obj0_p11p01a2   # EoS P11P01A2_145; lower than EoS (y 28.5) so the flash shows on the GBA's shorter screen
 end
 
 # ------------------------------------------------------------------------
@@ -4921,7 +4921,6 @@ script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO line=4921
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     UPDATE_NAME kind=ACTOR_TYPE who=GROVYLE id=SKY_LIVES_GROVYLE   # the text names it
     BGM_STOP
