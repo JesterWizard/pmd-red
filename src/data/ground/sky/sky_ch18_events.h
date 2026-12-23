@@ -27,8 +27,11 @@ static const struct ScriptCommand s_script_SKY_CH18_START[] = {
 static const struct ScriptCommand s_script_SKY_CH18_CAVE[] = {
     DEBUGINFO_O(14441),
 #if defined(DEBUG_BOOT_SCENARIO) || defined(DEBUG_BOOT_RUNTIME)
-    /* the tests' boot (DEBUG_BOOT_SCENARIO=24,1): beaten back out of Brine Cave */
+    /* the tests' boot (DEBUG_BOOT_SCENARIO=24,1 .. 24,3): beaten back out of
+     * that part (SKY_CH18_GETOUT picks it by the scenario) */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 24, 1, /* to label */ 1),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 24, 2, /* to label */ 1),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 24, 3, /* to label */ 1),
     JUMP_LABEL(0),
   LABEL(1),
     UPDATE_VARINT(CALC_SET, DUNGEON_ENTER, SCRIPT_DUNGEON_GRAND_SEA),

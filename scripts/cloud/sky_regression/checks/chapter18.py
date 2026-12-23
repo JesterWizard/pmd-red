@@ -54,3 +54,23 @@ def ch18_faint(t):
     sc, loc = t.run.data["ch18_back"]
     expect(loc[0] == BRINE_CAVE, f"dungeon {loc}")
     return f"saved and continued at the rock; back into Brine Cave at {sc}"
+
+
+@check("ch18lowerfaint", "Beaten back out of Lower Brine Cave: the stop's free roam, then back in")
+def ch18_lower_faint(t):
+    yield from t.wait_event("ch18_lower_beaten")
+    sc, where = t.run.data["ch18_lower_beaten"]
+    expect(sc == (24, 2), f"scenario {sc} at the stop")
+    yield from t.wait_event("ch18_lower_back")
+    sc2, loc = t.run.data["ch18_lower_back"]
+    expect(loc[0] == LOWER_BRINE, f"dungeon {loc}")
+    return f"{where} at {sc}; back into Lower Brine Cave at {sc2}"
+
+
+@check("ch18pitloss", "Beaten in Brine Cave Pit: straight back into the fight")
+def ch18_pit_loss(t):
+    yield from t.wait_event("ch18_pit_back")
+    sc, loc = t.run.data["ch18_pit_back"]
+    expect(sc == (24, 3), f"scenario {sc}")
+    expect(loc[0] == PIT, f"dungeon {loc}")
+    return f"back in the pit at {sc}"

@@ -43,7 +43,8 @@ BRINE_CAVE.
   `python3 tools/event_editor/ch18/station_b.py EOS.nds`; its groups 21 and 22
   are the two free roams.
 * Event scripts: `src/data/ground/sky/sky_ch18_events.h`.
-* Tests: `ch17beach`, `ch18cave`, `ch18faint` (SkyTesting.md).
+* Tests: `ch17beach`, `ch18cave`, `ch18faint`, `ch18lowerfaint`, `ch18pitloss`
+  (SkyTesting.md).
 
 The guild members' talks at Brine Cave's way in are ported. EoS's humming noise
 at the carving has no converted song, so the music stops there instead.

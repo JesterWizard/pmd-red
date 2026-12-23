@@ -2159,6 +2159,35 @@ def ch18faint(run):
     yield from _ch15_dungeon(d, "ch18_back")
 
 
+def ch18lowerfaint(run):
+    """Beaten back out of Lower Brine Cave (DEBUG_BOOT_EVENT=SKY_CH18_CAVE
+    DEBUG_BOOT_SCENARIO=24,2): m23a0601 to the stop's free roam, then on into
+    Lower Brine Cave again. Posts "ch18_lower_beaten", "ch18_lower_back"."""
+    d = D(run)
+    game = run.game
+    stop = lambda f: game.map_name(f) == "MAP_SKY_LOWER_BRINE_STOP" and game.ground_free(f)  # noqa: E731
+    not_free = lambda f: not game.ground_free(f)  # noqa: E731
+    yield from ch3_story(d, stop, free_frames=None, limit=30000)
+    yield from ch3_settle(d)
+    d.post("ch18_lower_beaten", (game.scenario(d.f), game.map_name(d.f)))
+    yield from ch3_goto(d, 33, None)   # (round the rock)
+    yield from ch3_goto(d, None, 20)
+    yield from ch3_goto(d, 28.5, None)
+    yield from ch3_walk(d, "UP", 500, not_free)
+    yield from _ch15_dungeon(d, "ch18_lower_back")
+
+
+def ch18pitloss(run):
+    """Beaten by the pit's boss (DEBUG_BOOT_EVENT=SKY_CH18_CAVE
+    DEBUG_BOOT_SCENARIO=24,3): m23a0801 goes straight back into the fight.
+    Posts "ch18_pit_back"."""
+    d = D(run)
+    game = run.game
+    yield from ch3_story(d, lambda f: game.in_dungeon(f) and game.dungeon_location(f)[0] == 40
+                         and game.input_waits(f) > 0, free_frames=None, limit=90000)
+    d.post("ch18_pit_back", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(60)
+
 def ch17(run):
     """Chapter 17's start (DEBUG_BOOT_EVENT=SKY_CH17_START
     DEBUG_BOOT_SCENARIO=22,0): the card to the free roam on B2F at (22, 2). Posts
