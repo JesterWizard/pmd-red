@@ -167,6 +167,9 @@ static void ShowSkyChapterCard_Async(const ChapterCardAssets *card)
     u32 savedLayers = (REG_DISPCNT >> 8) & 0x1F;
 
     LoadFullscreenArt(card->at4px);
+    /* Black before the first frame: over a map that is still faded in, the
+     * card's tiles would show in the map's colours. */
+    SetFullscreenArtBrightness(pal, 0);
     for (frames = 0; frames < 30; frames++)
         RunFullscreenArtFrame();
     for (brightness = 0; brightness <= 32; brightness++) {
