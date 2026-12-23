@@ -151,6 +151,8 @@ const File gOrnamentFiles[ORNAMENT_FILES_COUNT] = {
     { "oddkeystonec", &gOddkeystonePal, },
     { "oddkeystonep", &gAxOddkeystone, },
     { "outlawpanelp", &gAxOutlawpanel, },
+    { "passageglowc", &gPassageglowPal, },
+    { "passageglowp", &gAxPassageglow, },
     { "passageoftimec", &gPassageoftimePal, },
     { "passageoftimep", &gAxPassageoftime, },
     { "pearlc", &gPearlPal, },

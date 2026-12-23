@@ -79,7 +79,7 @@ tilesets EoS's 26-31.
 - Spiritomb's floor uses the Sealed Ruin Pit's tileset (EoS shows a painted
   background).
 - Vile Seed and Gravelyrock are left out of the floor items.
-- m18d0112, a talk on one of Dark Hill's floors, is not ported.
+- m18d0112 belongs to chapter 20: EoS replays it there as a flashback.
 - m17a0103's camera is 12 pixels higher than EoS's, so that Dialga's head
   shows on the GBA's shorter screen.
 

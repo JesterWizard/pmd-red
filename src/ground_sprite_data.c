@@ -78,6 +78,7 @@ const char *const gUnknown_81178F4[] = {
     "celebilightc", /* 71: 0x147 */
     "dialgashadowc", /* 72: 0x148 */
     "dialgachargec", /* 73: 0x149 */
+    "passageglowc", /* 74: 0x14A */
 #endif
     NULL
 };
@@ -297,6 +298,8 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 13, 0x148, "dialgashadowp" },
     /* Primal Dialga's charge (m19b1007) (EoS GROUND/v19p05a1.wan) */
     { 2, 0x149, "dialgachargep" },
+    /* the rings pulsing out of the Passage of Time (EoS SetEffect 640) */
+    { 6, 0x14A, "passageglowp" },
 #endif
     { -1, 0x000, NULL }
 };

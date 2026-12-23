@@ -106,6 +106,8 @@ extern const SiroArchive gAxPassageoftime;
 extern const RGB_Struct gPassageoftimePal[];
 extern const SiroArchive gAxCelebilight;
 extern const RGB_Struct gCelebilightPal[];
+extern const SiroArchive gAxPassageglow;
+extern const RGB_Struct gPassageglowPal[];
 extern const SiroArchive gAxDialgashadow;
 extern const RGB_Struct gDialgashadowPal[];
 extern const SiroArchive gAxDialgacharge;

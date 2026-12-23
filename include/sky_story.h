@@ -98,6 +98,7 @@
 #define SKY_OBJ_CELEBI_LIGHT     131 /* EoS GROUND/p09p01a2.wan: Celebi's light round the team (m19b1007) */
 #define SKY_OBJ_DIALGA_SHADOW    132 /* EoS GROUND/v19p02a1.wan: Primal Dialga on the cliff, roaring (m19b1001) */
 #define SKY_OBJ_DIALGA_CHARGE    133 /* EoS GROUND/v19p05a1.wan: Primal Dialga's charge (m19b1007) */
+#define SKY_OBJ_PASSAGE_GLOW     134 /* the rings pulsing out of the Passage of Time (tools/make_sky_passage_glow.py) */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148

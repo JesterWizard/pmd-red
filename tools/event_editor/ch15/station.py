@@ -47,8 +47,8 @@ OUT = ROOT / "events/sky/scenes/sky_d09p03_scenes.scene"
 F.SCN[:] = [(20, n) for n in range(1, 5)]
 RETRY, DEEP, DUSK_ROAM, DEEP_ROAM = 5, 11, 21, 22
 NO_COUNTERPART = {
-    "SetEffect<performer 3>(640": "(the Passage's glow: no GBA counterpart)",
-    "SetEffect<performer 3>(645": "(the Passage's glow: no GBA counterpart)",
+    "SetEffect<performer 3>(640": "(the Passage's glow: the SKY_OBJ_PASSAGE_GLOW object)",
+    "SetEffect<performer 3>(645": "(the sparkle as Celebi appears: not ported)",
     "SetEffect<performer 4>(651": "(the light as it breaks: no GBA counterpart)",
     "WaitEffect<performer 3>(": "(no effect to wait for)",
     "supervision_SpecialActing(": "(the top screen's: no GBA counterpart)",
@@ -168,6 +168,20 @@ def deep_after_faint(s):
                      f"    sector actors=g{g}_s0_lives station={g}\n    sector actors=g{g}_s1_lives\n", 1)
 
 
+def passage_glow(s):
+    """EoS SetEffect 640: the rings pulsing out of the Passage, wherever its object
+    stands; in m19b1009 (group 19) they end as it breaks (SetEffect EFFECT_NONE)."""
+    for g in (13, 15, 16, 19):
+        end = "    AWAIT_CUE 90\n    END_DELETE   # EoS SetEffect(EFFECT_NONE)\n" if g == 19 else "    HALT\n"
+        script = (f"script g{g}_s0_glow   # EoS SetEffect<performer 3>(640)\n    DEBUGINFO\n"
+                  f"    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision\n{end}end\n\n")
+        a = s.index(f"\nobjects g{g}_s0_objs\n") + 1
+        b = s.index("\nend\n", a) + 1
+        row = f"    object kind=SKY_OBJ_PASSAGE_GLOW w=2 h=1 x=37.5 y=27 script=g{g}_s0_glow\n"
+        s = s[:a] + script + s[a:b] + row + s[b:]
+    return re.sub(r"(    # eos: SetEffect<performer 3>\(EFFECT_NONE[^\n]*)\n", r"\1\n    ALERT_CUE 90   # -> the glow\n", s)
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -176,6 +190,7 @@ def main():
     s = OUT.read_text()
     for call, why in NO_COUNTERPART.items():
         s = re.sub(rf"    # TODO eos: ({re.escape(call)}[^\n]*)", rf"    # eos: \1 {why}", s)
+    s = passage_glow(s)
     talk = F.Talk(E.Rom(sys.argv[1]))
     roams = [free_roam(talk, s, c) for c in ROAMS]
     s = after_yes(s, ROAMS[0], 'MSG_NPC who=GROVYLE text=" You seem')

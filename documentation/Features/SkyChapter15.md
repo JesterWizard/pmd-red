@@ -36,12 +36,22 @@ excepts them in `sub_80A2750` (src/code_80A26CC.c).
 - **Station**: gs197, `events/sky/scenes/sky_d09p03_scenes.scene`, made by
   `tools/event_editor/ch15/station.py EOS.nds`. Change the script, not the file.
 
+## The Passage's glow
+
+EoS's `SetEffect<performer 3>(640)` is a 3D texture effect. The rings it shows
+are cut from melonDS captures into the object `SKY_OBJ_PASSAGE_GLOW`
+(`tools/make_sky_passage_glow.py`), which stands with the Passage in m19b1001,
+m19b1007 and m19b1009 and goes as it breaks.
+
 ## Approximations
 
 - Primal Dialga's parts, on EoS's top screen, are scenes of their own.
-- The effects of the Passage of Time's glow and light are left out.
+- The sparkle as Celebi appears (m19a0601) and the light as the Passage breaks
+  (m19b1009) are left out.
 - EoS's team set-up menu before Deep Dusk Forest is left to Red's own.
-- m19d0612 and m19d1072, talks inside the dungeons, are not ported.
+
+m19d0612 and m19d1072 belong to later chapters: EoS replays them as flashbacks
+from chapters 25 and 20.
 
 ## Testing
 
