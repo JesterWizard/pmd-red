@@ -2,7 +2,8 @@
 documentation/Features/SkyChapter14.md): `ch14` plays EVENT_M17_01 to the
 jail's free roam, its doors, the stockade and its save, then Continue;
 `ch14way` the way out to Chasm Cave's way in at (18, 3), the Kangaskhan Rock's
-save and the demo's end."""
+save and the way into Chasm Cave; `ch14cave` the rest
+of the chapter's dungeons and Spiritomb, into chapter 15."""
 
 from harness import check, expect
 
@@ -44,14 +45,64 @@ def ch14_way_out(t):
 
 
 @check("ch14way", "Chasm Cave's way in: the Kangaskhan Rock's save and Continue; \"Not yet...\" gives control back; "
-                  "\"All set!\" is the demo's end: its note, then the free roam at the crossroads")
-def ch14_after_demo(t):
+                  "\"All set!\" enters Chasm Cave")
+def ch14_into_cave(t):
     yield from t.wait_event("ch14_rock_continued")
     yield from t.wait_event("ch14_not_yet")
-    yield from t.wait_event("ch14_after_demo")
+    yield from t.wait_event("ch14_cave")
     expect(t.run.data["ch14_rock_saved"] == (18, 3), f"scenario {t.run.data['ch14_rock_saved']} at the rock")
-    note = (t.run.data.get("ch14_demo_note") or "").replace("\n", " ")
-    expect("continue to play the game" in note and "until an update is released" in note, f"the note {note!r}")
-    sc, where = t.run.data["ch14_after_demo"]
-    expect(sc == (18, 3), f"scenario {sc} in the free roam")
-    return f"saved and continued at the rock; the note, then the free roam on {where} at {sc}"
+    sc, loc = t.run.data["ch14_cave"]
+    expect(loc[0] == CHASM_CAVE, f"dungeon {loc}")
+    return f"saved and continued at the rock; into Chasm Cave at {sc}"
+
+
+# Red's dungeon ids chapter 14's dungeons are on (src/sky_story.c)
+CHASM_CAVE, DARK_HILL, SEALED_RUIN, RUIN_PIT, SPIRITOMB_ROOM = 34, 35, 36, 37, 38
+
+
+def _ch14_place(t, name, dungeon):
+    yield from t.wait_event(name)
+    sc, loc = t.run.data[name]
+    expect(loc[0] == dungeon, f"dungeon {loc} (expected {dungeon})")
+    return sc
+
+
+@check("ch14cave", "Fainted in Chasm Cave: m17a0701 to its way in (18, 4); the way on into Chasm Cave")
+def ch14_chasm(t):
+    yield from t.wait_event("ch14c_fainted")
+    sc, where = t.run.data["ch14c_fainted"]
+    expect(sc == (18, 4), f"scenario {sc}")
+    yield from _ch14_place(t, "ch14c_chasm", CHASM_CAVE)
+    return f"the free roam on {where}, then Chasm Cave"
+
+
+@check("ch14cave", "Chasm Cave cleared: m18a0101 to the way up to Dark Hill (19, 1); Dark Hill cleared: m18a0401, "
+                   "m18b0501 to the Sealed Ruin's way in (19, 2); cleared: its hall")
+def ch14_dark_hill(t):
+    yield from t.wait_event("ch14c_dark_way")
+    sc, _ = t.run.data["ch14c_dark_way"]
+    expect(sc == (19, 1), f"scenario {sc}")
+    yield from _ch14_place(t, "ch14c_dark", DARK_HILL)
+    yield from t.wait_event("ch14c_ruin_way")
+    sc, _ = t.run.data["ch14c_ruin_way"]
+    expect(sc == (19, 2), f"scenario {sc}")
+    yield from _ch14_place(t, "ch14c_ruin", SEALED_RUIN)
+    yield from t.wait_event("ch14c_hall")
+    return f"the hall at {t.run.data['ch14c_hall'][0]}"
+
+
+@check("ch14cave", "The hall's way on: m18b0901, m18b0902 into the pit (19, 3); cleared: m18b1101 to Spiritomb (19, 4)")
+def ch14_pit(t):
+    sc = yield from _ch14_place(t, "ch14c_pit", RUIN_PIT)
+    expect(sc == (19, 3), f"scenario {sc}")
+    sc = yield from _ch14_place(t, "ch14c_spiritomb", SPIRITOMB_ROOM)
+    expect(sc == (19, 4), f"scenario {sc}")
+    return "the pit, then Spiritomb's floor"
+
+
+@check("ch14cave", "Spiritomb beaten: m18b1301 to its save; Continue: chapter 15 starts")
+def ch14_spiritomb(t):
+    yield from t.wait_event("ch14c_saved")
+    yield from t.wait_event("ch14c_chapter15")
+    sc, where = t.run.data["ch14c_chapter15"]
+    return f"saved; chapter 15 on {where} at {sc}"

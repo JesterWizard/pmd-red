@@ -79,4 +79,11 @@
 #include "data/ornament/primaldialga.h"
 #include "data/ornament/stockaderopes.h"
 #include "data/ornament/stockadeslash.h"
+#include "data/ornament/spiritswirl.h"
+#include "data/ornament/oddkeystone.h"
+#include "data/ornament/passageoftime.h"
+#include "data/ornament/celebilight.h"
+#include "data/ornament/passageglow.h"
+#include "data/ornament/dialgashadow.h"
+#include "data/ornament/dialgacharge.h"
 #endif

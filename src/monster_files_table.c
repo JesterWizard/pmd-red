@@ -454,7 +454,11 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     [MONSTER_TYRANITAR - 1] = { "ax273", &gAxTyranitar,},
     [MONSTER_LUGIA - 1] = { "ax274", &gAxLugia,},
     [MONSTER_HO_OH - 1] = { "ax275", &gAxHoOh,},
+#ifdef SKY_STORY
+    [MONSTER_CELEBI - 1] = { "ax276", &gAxCelebisky,}, /* EoS's pink Celebi (chapter 15) */
+#else
     [MONSTER_CELEBI - 1] = { "ax276", &gAxCelebi,},
+#endif
 #ifdef SKY_STORY
     [MONSTER_TREECKO - 1] = { "ax277", &gAxTreeckosky,}, /* Red sprite + EoS ground groups */
 #else

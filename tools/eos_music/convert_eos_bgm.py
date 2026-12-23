@@ -113,6 +113,11 @@ SONGS = [
     # chapter 14 (SkyChapter14.md): EoS bgm0127 "On the Ceiling" (the paralyzed
     # future's wind, m17a0101 / m17a0102).
     (87, 127, "sky_on_the_ceiling"),
+    # chapter 15 (SkyChapter15.md): EoS bgm0113 "Strong Blast Noise" (Primal
+    # Dialga's blast, m19b1007) and bgm0114 "Another Static Noise" (after
+    # Celebi's light, m19b1009).
+    (88, 113, "sky_strong_blast_noise"),
+    (89, 114, "sky_another_static_noise"),
 ]
 
 RENDER_SECONDS = 90

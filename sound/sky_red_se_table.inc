@@ -84,23 +84,23 @@ song sky_se_1c19,  5,  5    @ 379: SE_NUM_EVENT_MAIN17_ASHIOTO
 song sky_se_1c1a,  5,  5    @ 380: SE_NUM_EVENT_MAIN15_KAMAE_02
 song sky_se_1c1c,  5,  5    @ 381: SE_NUM_EVENT_MAIN17_YAMIRAMI_02_L
 song sky_se_1406,  5,  5    @ 382: SE_NUM_EVENT_EFF_FLASH_HEAVY_02
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
+song sky_se_1d01,  5,  5    @ 383: SE_NUM_EVENT_MAIN18_MIKARUGE_01
+song sky_se_1d02,  5,  5    @ 384: SE_NUM_EVENT_MAIN18_MIKARUGE_02
+song sky_se_1d03,  5,  5    @ 385: SE_NUM_EVENT_MAIN18_MIKARUGE_03
+song sky_se_1d04,  5,  5    @ 386: SE_NUM_EVENT_MAIN18_MIKARUGE_04
+song sky_se_1d05,  5,  5    @ 387: SE_NUM_EVENT_MAIN18_MIKARUGE_05
+song sky_se_1d17,  5,  5    @ 388: SE_NUM_EVENT_MAIN18_MIKARUGE_08
+song sky_se_1d07,  5,  5    @ 389: SE_NUM_EVENT_MAIN19_LIGHT_01
 song seq_390,  5,  5
 song seq_391,  5,  5
 song seq_392,  5,  5
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
+song sky_se_1d09,  5,  5    @ 393: SE_NUM_EVENT_MAIN19_LIGHT_03
+song sky_se_1d0a,  5,  5    @ 394: SE_NUM_EVENT_MAIN19_DARK
+song sky_se_1d0b,  5,  5    @ 395: SE_NUM_EVENT_MAIN19_LIGHT_04
+song sky_se_1d0d,  5,  5    @ 396: SE_NUM_EVENT_MAIN19_WING
+song sky_se_1d0e,  5,  5    @ 397: SE_NUM_EVENT_MAIN19_GLASS
+song sky_se_1d0f,  5,  5    @ 398: SE_NUM_EVENT_MAIN19_LIGHT_05
+song sky_se_1d18,  5,  5    @ 399: SE_NUM_EVENT_MAIN19_LIGHT_06
 song sky_se_130f,  3,  3    @ 400: SE_NUM_TRAP_TUMBLE
 song seq_401,  6,  6
 song sky_se_0309,  5,  5    @ 402: SE_NUM_TRAP_BETOBETA

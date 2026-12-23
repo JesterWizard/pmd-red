@@ -218,6 +218,8 @@ static const struct GroundLiveTypeData sSkyLivesTypeData[SKY_LIVES_KIND_COUNT] =
     [SKY_LIVES_SABLEYE4 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_SABLEYE, "", 2, 1 },
     [SKY_LIVES_SABLEYE5 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_SABLEYE, "", 2, 1 },
     [SKY_LIVES_SABLEYE6 - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_SABLEYE, "", 2, 1 },
+    [SKY_LIVES_SPIRITOMB - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_SPIRITOMB, "", 2, 1 },
+    [SKY_LIVES_CELEBI - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_CELEBI, "", 2, 1 },
     [SKY_LIVES_CHANSEY - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_CHANSEY, "", 2, 1 },
     [SKY_LIVES_XATU - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_XATU, "", 2, 1 },
     [SKY_LIVES_LUDICOLO - SKY_LIVES_KIND_FIRST] = { 5, MONSTER_LUDICOLO, "", 2, 1 },
@@ -307,6 +309,9 @@ static const s16 gUnknown_8117F64[] = {
     /* 54: EoS SetAnimation(78): group 29 looping, the hero and partner tied
      * up (chapter 14: the stockade, m17a0302). */
     0x81D,
+    /* 55: EoS SetAnimation(77): group 28 once, the hero and partner go into
+     * the light (chapter 15: the Passage of Time, m19b1009). */
+    0x101C,
 #endif
 };
 
@@ -1955,8 +1960,8 @@ static bool8 sub_80A9750(struct GroundLive *livesPtr, u16 a1)
             && (livesPtr->speciesId == MONSTER_PSYDUCK || livesPtr->speciesId == MONSTER_MACHOP
                 || livesPtr->speciesId == MONSTER_CUBONE))
             r2 = gUnknown_8117F64[4];
-        /* 54, tied up: no such group in those three: they stand held */
-        if (livesPtr->unk160 == 54
+        /* 54, 55 (tied up; into the light): no such groups in those three: they stand held */
+        if ((livesPtr->unk160 == 54 || livesPtr->unk160 == 55)
             && (livesPtr->speciesId == MONSTER_PSYDUCK || livesPtr->speciesId == MONSTER_MACHOP
                 || livesPtr->speciesId == MONSTER_CUBONE))
             r2 = gUnknown_8117F64[2];

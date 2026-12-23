@@ -60,10 +60,14 @@ EOS_TRIP_TRAP = 22
 # EoS item name -> Red item constant, where the names differ or Red has a
 # stand-in. None: Red has no such item (left out).
 ITEM_EOS_TO_RED = {
+    "Vile Seed": None,   # no Red counterpart: left out
+    "Gravelyrock": None,
     # EoS's own items (X-Eye Seed .. Foe-Seal Orb) are Red items 245-259 in the
     # sky build (documentation/Features/EosItems.md): no entry, same names.
     "Foe-Hold Orb": "ITEM_PETRIFY_ORB",   # EoS renamed Red's Petrify Orb
     "Poké": "ITEM_POKE",
+    "Vile Seed": None,
+    "Gravelyrock": None,
 }
 
 # Red fixedmap codes (PlaceFixedRoomTile) for EoS's fixed-floor tile rules.

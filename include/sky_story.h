@@ -92,6 +92,13 @@
 #define SKY_OBJ_PRIMAL_DIALGA    125 /* EoS GROUND/p05p01a1.wan: Primal Dialga in the dark (m17a0103) */
 #define SKY_OBJ_STOCKADE_ROPES   126 /* EoS GROUND/p05p03a1.wan: the stockade: the ropes round a prisoner (m17a0302) */
 #define SKY_OBJ_STOCKADE_SLASH   127 /* EoS GROUND/p05p03a2.wan: the stockade: the Sableye's Fury Swipes (m17a0302) */
+#define SKY_OBJ_SPIRIT_SWIRL     128 /* EoS GROUND/d21p41a1.wan: the spirits round the keystone (m18b1101) */
+#define SKY_OBJ_ODD_KEYSTONE     129 /* EoS GROUND/d21p41a2.wan: the Odd Keystone (m18b0902) */
+#define SKY_OBJ_PASSAGE_OF_TIME  130 /* EoS GROUND/p09p01a1.wan: the Passage of Time (m19b1001) */
+#define SKY_OBJ_CELEBI_LIGHT     131 /* EoS GROUND/p09p01a2.wan: Celebi's light round the team (m19b1007) */
+#define SKY_OBJ_DIALGA_SHADOW    132 /* EoS GROUND/v19p02a1.wan: Primal Dialga on the cliff, roaring (m19b1001) */
+#define SKY_OBJ_DIALGA_CHARGE    133 /* EoS GROUND/v19p05a1.wan: Primal Dialga's charge (m19b1007) */
+#define SKY_OBJ_PASSAGE_GLOW     134 /* the rings pulsing out of the Passage of Time (tools/make_sky_passage_glow.py) */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -222,7 +229,10 @@
 #define SKY_LIVES_SABLEYE4        246 /* NPC_YAMIRAMI4 */
 #define SKY_LIVES_SABLEYE5        247 /* NPC_YAMIRAMI5 */
 #define SKY_LIVES_SABLEYE6        248 /* NPC_YAMIRAMI6 */
-#define SKY_LIVES_KIND_COUNT 102
+#define SKY_LIVES_SPIRITOMB       249 /* NPC_MIKARUGE: the Sealed Ruin's Spiritomb */
+/* Chapter 15 (documentation/Features/SkyChapter15.md) */
+#define SKY_LIVES_CELEBI          250 /* NPC_SEREBII: the pink Celebi of the future */
+#define SKY_LIVES_KIND_COUNT 104
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -274,6 +284,14 @@ bool8 SkyStory_IsUndergroundLake(u8 dungeonId);
  * (Grovyle; EoS 24-26). */
 bool8 SkyStory_IsChapter12Dungeon(u8 dungeonId);
 bool8 SkyStory_IsCrystalLake(u8 dungeonId);
+/* Chapter 14's (SkyChapter14.md): Fiery Field plays Chasm Cave, Northwind Field
+ * Dark Hill, Solar Cave the Sealed Ruin, Lightning Field its pit, Darknight
+ * Relic Spiritomb's floor (EoS 27-31). */
+bool8 SkyStory_IsChapter14Dungeon(u8 dungeonId);
+bool8 SkyStory_IsSpiritombRoom(u8 dungeonId);
+/* Chapter 15's (documentation/Features/SkyChapter15.md): Southern Cavern plays
+ * Dusk Forest, Wyvern Hill Deep Dusk Forest (EoS 32, 33). */
+bool8 SkyStory_IsChapter15Dungeon(u8 dungeonId);
 bool8 SkyStory_GoesUp(u8 dungeonId);
 /* The sprite slots (16 OBJ tiles each) a species' sprite takes: its body size,
  * or more for an EoS sprite converted uncropped whose poses outgrow it
@@ -356,6 +374,23 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 #define SKY_CRYSTAL_CAVE_DEEP_TILESET 0x32
 #define SKY_CRYSTAL_CROSSING_TILESET 0x31
 #define SKY_CRYSTAL_LAKE_TILESET 0x47
+/* Chapter 14's (SkyChapter14.md): Chasm Cave, Dark Hill, the Sealed Ruin and
+ * its pit, which Spiritomb's floor also draws (EoS tilesets 26-31; EoS shows a
+ * painted background, dungeon_bg6, on that floor). */
+#define SKY_CHASM_CAVE_TILESET 0x24
+#define SKY_CHASM_CAVE_DEEP_TILESET 0x25
+#define SKY_DARK_HILL_TILESET 0x29
+#define SKY_DARK_HILL_DEEP_TILESET 0x2B
+#define SKY_SEALED_RUIN_TILESET 0x33
+#define SKY_SEALED_RUIN_PIT_TILESET 0x35
+/* Chapter 15's (documentation/Features/SkyChapter15.md): Dusk Forest draws EoS
+ * tileset 33 (1F-4F) on Red id 0x1B and 34 (5F-8F) on 0x1C, Deep Dusk Forest 35
+ * (1F-6F) on 0x1E and 36 (7F-12F) on 0x1F (all water: gDungeonWaterType's sky
+ * entries). */
+#define SKY_DUSK_FOREST_TILESET 0x1B
+#define SKY_DUSK_FOREST_DEEP_TILESET 0x1C
+#define SKY_DEEP_DUSK_FOREST_TILESET 0x1E
+#define SKY_DEEP_DUSK_FOREST_DEEP_TILESET 0x1F
 /* Marowak Dojo: EoS's own dungeon.bin tilesets (the type mazes, Explorer and
  * Final Maze; src/sky_dungeon_tileset.c draws them, the Red id only keeps the
  * terrain/camouflage logic). */
@@ -456,7 +491,16 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_AT_THE_END_OF_THE_DAY       976 /* EoS BGM_AT_THE_END_OF_THE_DAY (chapter 13) */
 #define MUS_SKY_IN_THE_FUTURE               977 /* EoS BGM_IN_THE_FUTURE (chapter 14) */
 #define MUS_SKY_PLANETS_PARALYSIS           978 /* EoS BGM_PLANETS_PARALYSIS (chapter 14) */
+#define MUS_SKY_IN_THE_HANDS_OF_FATE        994 /* EoS BGM_IN_THE_HANDS_OF_FATE */
 #define MUS_SKY_CHASM_CAVE                  979 /* EoS BGM_CHASM_CAVE (chapter 14) */
+#define MUS_SKY_DARK_HILL                   980 /* EoS BGM_DARK_HILL (chapter 14) */
+#define MUS_SKY_SEALED_RUIN                 981 /* EoS BGM_SEALED_RUIN (chapter 14) */
+#define MUS_SKY_SEALED_RUIN_PIT             982 /* EoS BGM_SEALED_RUIN_PIT (chapter 14) */
+#define MUS_SKY_DUSK_FOREST                 983 /* EoS BGM_DUSK_FOREST (chapter 15) */
+#define MUS_SKY_DEEP_DUSK_FOREST            984 /* EoS BGM_DEEP_DUSK_FOREST (chapter 15) */
+#define MUS_SKY_THE_POWER_OF_DARKNESS       985 /* EoS BGM_THE_POWER_OF_DARKNESS (chapter 15) */
+#define MUS_SKY_STRONG_BLAST_NOISE          88 /* EoS BGM_STRONG_BLAST_NOISE (bgm0113): Primal Dialga's blast (chapter 15) */
+#define MUS_SKY_ANOTHER_STATIC_NOISE        89 /* EoS BGM_ANOTHER_STATIC_NOISE (bgm0114): after Celebi's light (chapter 15) */
 #define MUS_SKY_RAIN1                       84 /* EoS BGM_RAIN1 (bgm0106): the rain at the base camp (m10a0904) */
 #define MUS_SKY_ON_THE_CEILING              87 /* EoS BGM_ON_THE_CEILING (bgm0127): the paralyzed future (chapter 14) */
 #define MUS_SKY_OCEAN3                      85 /* EoS BGM_OCEAN3 (bgm0182): the sea at night (m12a0102) */
@@ -482,6 +526,12 @@ extern u8 gSkyBossExp;
 #define SE_SKY_TACKLE                       519 /* SE_NUM_EVENT_MOTION_DAMEGE_01 (0x1401) */
 #define SE_SKY_SWEAT_DROP                   520 /* SE_NUM_EVENT_SIGN_ASE_01 (0x2301) */
 #define SE_SKY_FLUSTERED                    521 /* SE_NUM_EVENT_SIGN_HATENA_03 (0x2303) */
+#define SE_SKY_EVENT_MAIN18_MIKARUGE_01      383 /* SE_NUM_EVENT_MAIN18_MIKARUGE_01 (0x1D01) */
+#define SE_SKY_EVENT_MAIN18_MIKARUGE_02      384 /* SE_NUM_EVENT_MAIN18_MIKARUGE_02 (0x1D02) */
+#define SE_SKY_EVENT_MAIN18_MIKARUGE_03      385 /* SE_NUM_EVENT_MAIN18_MIKARUGE_03 (0x1D03) */
+#define SE_SKY_EVENT_MAIN18_MIKARUGE_04      386 /* SE_NUM_EVENT_MAIN18_MIKARUGE_04 (0x1D04) */
+#define SE_SKY_EVENT_MAIN18_MIKARUGE_05      387 /* SE_NUM_EVENT_MAIN18_MIKARUGE_05 (0x1D05) */
+#define SE_SKY_EVENT_MAIN18_MIKARUGE_08      388 /* SE_NUM_EVENT_MAIN18_MIKARUGE_08 (0x1D17) */
 #define SE_SKY_RELIC_FRAGMENT               522 /* SE_NUM_EVENT_MAIN02_HAKO_01 (0x190A) */
 #define SE_SKY_FRAGMENT_TOSS                523 /* SE_NUM_EVENT_MAIN01_KAKERA_03 (0x1906) */
 #define SE_SKY_FLEE                         524 /* SE_NUM_EVENT_MAIN18_MIKARUGE_06 (0x1D06) */
@@ -604,6 +654,14 @@ extern u8 gSkyBossExp;
 #define SE_SKY_STANCE_2                      380 /* SE_NUM_EVENT_MAIN15_KAMAE_02 (0x1C1A) */
 #define SE_SKY_SABLEYE_CLAWS                 381 /* SE_NUM_EVENT_MAIN17_YAMIRAMI_02_L (0x1C1C): loops */
 #define SE_SKY_FLASH_HEAVY_2                 382 /* SE_NUM_EVENT_EFF_FLASH_HEAVY_02 (0x1406) */
+#define SE_SKY_MAIN19_LIGHT_1                389 /* SE_NUM_EVENT_MAIN19_LIGHT_01 (0x1D07) */
+#define SE_SKY_MAIN19_LIGHT_3                393 /* SE_NUM_EVENT_MAIN19_LIGHT_03 (0x1D09) */
+#define SE_SKY_MAIN19_DARK                   394 /* SE_NUM_EVENT_MAIN19_DARK (0x1D0A) */
+#define SE_SKY_MAIN19_LIGHT_4                395 /* SE_NUM_EVENT_MAIN19_LIGHT_04 (0x1D0B) */
+#define SE_SKY_MAIN19_WING                   396 /* SE_NUM_EVENT_MAIN19_WING (0x1D0D) */
+#define SE_SKY_MAIN19_GLASS                  397 /* SE_NUM_EVENT_MAIN19_GLASS (0x1D0E) */
+#define SE_SKY_MAIN19_LIGHT_5                398 /* SE_NUM_EVENT_MAIN19_LIGHT_05 (0x1D0F) */
+#define SE_SKY_MAIN19_LIGHT_6                399 /* SE_NUM_EVENT_MAIN19_LIGHT_06 (0x1D18) */
 
 #ifndef __ASSEMBLER__
 s32 SkyStory_GetDungeonBgm(s32 defaultSong);
@@ -1152,14 +1210,31 @@ void GroundMap_SkyBackEffect(s32 effect);
  *     EVENT_M17_03_05 up to its save;
  *   SKY_CH14_AFTER_SAVE_EVENT: EVENT_M17_03_05 after its save (Continue goes
  *     on there: SKY_CH14_FLAG_SAVED): (18, 3), Chasm Cave's way in;
- *   SKY_CHASM_CAVE_WAY_ON_EVENT: "All set!" there. EoS enters Chasm Cave
- *     (dungeon 27); the demo ends for now. */
+ *   SKY_CH14_GETOUT_EVENT, SKY_SEALED_HALL_WAY_ON_EVENT: sky_ch14b_events.h.
+ */
 #define SKY_CH14_START                   EVENT_M02END_L001
 #define SKY_CH14_JAILERS_EVENT           EVENT_S00E01A_L003
 #define SKY_CH14_AFTER_SAVE_EVENT        EVENT_S00E01A_L004
-#define SKY_CHASM_CAVE_WAY_ON_EVENT      SKY_DEMO_END_EVENT
+#define SKY_CH14_GETOUT_EVENT            EVENT_S01E02A_L001
+#define SKY_SEALED_HALL_WAY_ON_EVENT     EVENT_S01E02A_L002
 /* Bit 8 (EoS's) at (18, 2): m17a0302's compulsory save was made. */
 #define SKY_CH14_FLAG_SAVED              8
+/* Chapter 15 (EoS's m18b1401 and M19 scripts, its chapter 15, "The Secret of
+ * the Planet's Paralysis": documentation/Features/SkyChapter15.md),
+ * src/data/ground/sky/sky_ch15_events.h:
+ *   SKY_CH15_START: EVENT_M18_13_14's card, EVENT_M19_01_02: (20, 1), Dusk
+ *     Forest's way in;
+ *   SKY_DUSK_FOREST_WAY_ON_EVENT: "Yes" there (EVENT_M19_03 / _04: (20, 2));
+ *   SKY_DEEP_DUSK_FOREST_WAY_ON_EVENT: "Yes" at Deep Dusk Forest's (EVENT_M19_08);
+ *   SKY_CH15_GETOUT_EVENT: after Dusk Forest (EVENT_M19_05 / _06_07) and Deep
+ *     Dusk Forest (EVENT_M19_09 / _10);
+ *   SKY_CH15_PASSAGE_EVENT: EVENT_M19_10, the Passage of Time ((21, 0)), the
+ *     demo's end (EoS's chapter 16 card next). */
+#define SKY_CH15_START                   EVENT_S00E01A_L001
+#define SKY_DUSK_FOREST_WAY_ON_EVENT     EVENT_S00E01A_L002
+#define SKY_DEEP_DUSK_FOREST_WAY_ON_EVENT EVENT_S01E01A_L002
+#define SKY_CH15_GETOUT_EVENT            EVENT_S01E01A_L003
+#define SKY_CH15_PASSAGE_EVENT           EVENT_S01E01B_L001
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
  * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending
@@ -1310,6 +1385,11 @@ void SkyStory_HandleUndergroundLakeBossFaint(u8 monsterBehavior);
 /* Crystal Lake (src/dungeon_cutscene_crystal_lake.c): the same for Grovyle. */
 bool8 SkyStory_TrySetCrystalLakeCutscene(void);
 void SkyStory_CrystalLakeSetup(void);
+/* Spiritomb's floor (src/dungeon_cutscene_spiritomb.c). */
+bool8 SkyStory_TrySetSpiritombCutscene(void);
+void SkyStory_SpiritombSetup(void);
+void SkyStory_SpiritombPreFightDialogue(void);
+void SkyStory_HandleSpiritombBossFaint(u8 monsterBehavior);
 void SkyStory_CrystalLakePreFightDialogue(void);
 void SkyStory_HandleCrystalLakeBossFaint(u8 monsterBehavior);
 #endif

@@ -2403,11 +2403,13 @@ bool8 IsStairDirectionUp(u8 dungeon)
      * Drenched Bluff, Waterfall Cave, Craggy Coast, Side Path and Rock Path go
      * down (B1F, B2F, ...); Mt. Bristle, Apple Woods, Mt. Horn, Foggy Forest,
      * Forest Path, chapter 9's Steam Caves, chapter 10b's Amp Plains and chapter 11's Northern
-     * Desert up. */
+     * Desert and chapter 15's two forests up. */
     if (SkyStory_IsBeachCave(dungeon) || SkyStory_IsWaterfallCave(dungeon) || SkyStory_IsDrenchedBluff(dungeon)
         || SkyStory_IsChapter7Dungeon(dungeon) || SkyStory_IsChapter8Dungeon(dungeon)
         || SkyStory_IsChapter9Dungeon(dungeon) || SkyStory_IsChapter10bDungeon(dungeon)
-        || SkyStory_IsChapter11Dungeon(dungeon) || SkyStory_IsChapter12Dungeon(dungeon))
+        || SkyStory_IsChapter11Dungeon(dungeon) || SkyStory_IsChapter12Dungeon(dungeon)
+        || SkyStory_IsChapter14Dungeon(dungeon)
+        || SkyStory_IsChapter15Dungeon(dungeon))
         return SkyStory_GoesUp(dungeon);
     if (SkyStory_IsAppleWoods(dungeon) || SkyStory_IsMtBristle(dungeon))
         return TRUE;

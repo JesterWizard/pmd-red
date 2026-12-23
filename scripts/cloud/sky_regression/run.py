@@ -251,6 +251,22 @@ ROMS = {
     "ch14way": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH14_AFTER_SAVE_EVENT", "DEBUG_BOOT_SCENARIO=18,2"],
                     driver=drivers.ch14way, frames=60000,
                     what="the way out to Chasm Cave's way in (18, 3): the rock's save, Continue, the demo's end"),
+    "ch14cave": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH14_GETOUT_EVENT", "DEBUG_BOOT_SCENARIO=18,4",
+                           f"DEBUG_BOOT_SEED={WATERFALL_SEED}", f"DEBUG_BOOT_LEVEL={GROUDON_LEVEL}"],
+                     driver=drivers.ch14cave, frames=200000,
+                     what="fainted in Chasm Cave, then on through chapter 14's dungeons and Spiritomb to m18b1301's "
+                          "save; Continue: chapter 15's start"),
+    "ch15": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH15_START", "DEBUG_BOOT_SCENARIO=20,0"],
+                 driver=drivers.ch15, frames=90000,
+                 what="chapter 15's start to Dusk Forest's way in (20, 1), the rock's save, Continue, into Dusk "
+                      "Forest; cleared: Celebi, Deep Dusk Forest's way in (20, 3)"),
+    "ch15faint": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH15_START", "DEBUG_BOOT_SCENARIO=20,1"],
+                      driver=drivers.ch15faint, frames=30000,
+                      what="fainted in Dusk Forest: EVENT_M19_05 to its way in (20, 2), the way on"),
+    "ch15deep": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH15_START", "DEBUG_BOOT_SCENARIO=20,3"],
+                     driver=drivers.ch15deep, frames=120000,
+                     what="fainted in Deep Dusk Forest: EVENT_M19_09 (20, 4), the way on; cleared: EVENT_M19_10 "
+                          "to its save (21, 0), Continue: the demo's end"),
     "items": dict(vars=["DEBUG_BOOT_EVENT=SKY_DRENCHED_BLUFF_DEBUG_EVENT", f"DEBUG_BOOT_SEED={BLUFF_SEED}",
                         f"DEBUG_BOOT_LEVEL={BLUFF_LEVEL}", "DEBUG_EOS_ITEMS=1"], driver=drivers.bluff, frames=9000,
                   what="Drenched Bluff B1F-B2F with the EoS items' self-test (src/sky_eos_items.c) at each "

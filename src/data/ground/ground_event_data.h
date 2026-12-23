@@ -1761,15 +1761,24 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_AFTER[] = { /* 0x8124268
 #ifdef SKY_STORY
     /* Explorers of Sky chapter 14 (src/data/ground/sky/sky_ch14_events.h):
      * (18, 0), after m16a0702, is EoS's EVENT_M17_01; after m17a0302's save
-     * (bit 8 at (18, 2)) Continue goes on with the way out; any other (18, x)
-     * is a map of the free roam (Chasm Cave's way in). */
+     * (bit 8 at (18, 2)) Continue goes on with the way out, and after
+     * m18b1301's (bit 8 at (19, 4)) with chapter 15; any other (18, x), (19, x)
+     * or (20, x) is a map of the free roam (the dungeons' ways in); (21, 0),
+     * after m19b1014's save, is the demo's end. */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 18, 0, /* to label */ 0),
     JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH14_FLAG_SAVED, /* to label */ 1),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 21, 0, /* to label */ 2),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 20, 0, /* to label */ 3),
     EXECUTE_MAP_VAR(GROUND_ENTER),
   LABEL(0),
     JUMP_SCRIPT(SKY_CH14_START),
   LABEL(1),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 19, 4, /* to label */ 3),   /* m18b1301's save: chapter 15 */
     JUMP_SCRIPT(SKY_CH14_AFTER_SAVE_EVENT),
+  LABEL(2),
+    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
+  LABEL(3),
+    JUMP_SCRIPT(SKY_CH15_START),
 #else
 #line 1603
     CJUMP_SCENARIO_0(SCENARIO_MAIN),
@@ -2103,6 +2112,8 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L002[] = { /* 0x8125270
 #include "sky/sky_ch12_events.h"
 #include "sky/sky_ch13_events.h"
 #include "sky/sky_ch14_events.h"
+#include "sky/sky_ch14b_events.h"
+#include "sky/sky_ch15_events.h"
 #include "sky/sky_cafe_events.h"
 
 static const struct ScriptCommand s_script_EVENT_M01E01A_L003[] = {
@@ -6173,8 +6184,16 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M02END_L001] =            { EVENT_M02END_L001,            SCRIPT_TYPE_10, _("EVENT_M02END_L001"),            s_script_EVENT_M02END_L001            },
 #endif
 #line 5543
+#ifdef SKY_STORY
+    /* Explorers of Sky chapter 15 (include/sky_story.h, src/data/ground/sky/sky_ch15_events.h) */
+    [EVENT_S00E01A_L001] =           { EVENT_S00E01A_L001,           SCRIPT_TYPE_10, _("EVENT_S00E01A_L001"),           s_script_SKY_CH15_START               },
+    [EVENT_S00E01A_L002] =           { EVENT_S00E01A_L002,           SCRIPT_TYPE_10, _("EVENT_S00E01A_L002"),           s_script_SKY_DUSK_FOREST_WAY_ON           },
+#else
+#line 5543
     [EVENT_S00E01A_L001] =           { EVENT_S00E01A_L001,           SCRIPT_TYPE_10, _("EVENT_S00E01A_L001"),           s_script_EVENT_S00E01A_L001           },
     [EVENT_S00E01A_L002] =           { EVENT_S00E01A_L002,           SCRIPT_TYPE_10, _("EVENT_S00E01A_L002"),           s_script_EVENT_S00E01A_L002           },
+#endif
+#line 5545
 #ifdef SKY_STORY
     /* Explorers of Sky chapter 14 (include/sky_story.h, src/data/ground/sky/sky_ch14_events.h) */
     [EVENT_S00E01A_L003] =           { EVENT_S00E01A_L003,           SCRIPT_TYPE_10, _("EVENT_S00E01A_L003"),           s_script_SKY_CH14_JAILERS             },
@@ -6189,15 +6208,32 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_S01E01A_CONTINUE] =       { EVENT_S01E01A_CONTINUE,       SCRIPT_TYPE_11, _("EVENT_S01E01A_CONTINUE"),       s_script_EVENT_S01E01A_CONTINUE       },
     [EVENT_S01E01A_END] =            { EVENT_S01E01A_END,            SCRIPT_TYPE_11, _("EVENT_S01E01A_END"),            s_script_EVENT_S01E01A_END            },
     [EVENT_S01E01A_L001] =           { EVENT_S01E01A_L001,           SCRIPT_TYPE_12, _("EVENT_S01E01A_L001"),           s_script_EVENT_S01E01A_L001           },
+#ifdef SKY_STORY
+    /* Explorers of Sky chapter 15 (include/sky_story.h, src/data/ground/sky/sky_ch15_events.h) */
+    [EVENT_S01E01A_L002] =           { EVENT_S01E01A_L002,           SCRIPT_TYPE_10, _("EVENT_S01E01A_L002"),           s_script_SKY_DEEP_DUSK_FOREST_WAY_ON           },
+    [EVENT_S01E01A_L003] =           { EVENT_S01E01A_L003,           SCRIPT_TYPE_10, _("EVENT_S01E01A_L003"),           s_script_SKY_CH15_GETOUT              },
+    [EVENT_S01E01B_L001] =           { EVENT_S01E01B_L001,           SCRIPT_TYPE_10, _("EVENT_S01E01B_L001"),           s_script_SKY_CH15_PASSAGE             },
+#else
+#line 5551
     [EVENT_S01E01A_L002] =           { EVENT_S01E01A_L002,           SCRIPT_TYPE_10, _("EVENT_S01E01A_L002"),           s_script_EVENT_S01E01A_L002           },
     [EVENT_S01E01A_L003] =           { EVENT_S01E01A_L003,           SCRIPT_TYPE_10, _("EVENT_S01E01A_L003"),           s_script_EVENT_S01E01A_L003           },
     [EVENT_S01E01B_L001] =           { EVENT_S01E01B_L001,           SCRIPT_TYPE_10, _("EVENT_S01E01B_L001"),           s_script_EVENT_S01E01B_L001           },
+#endif
+#line 5554
     [EVENT_S01E01B_L001L] =          { EVENT_S01E01B_L001L,          SCRIPT_TYPE_12, _("EVENT_S01E01B_L001L"),          s_script_EVENT_S01E01B_L001L          },
     [EVENT_S01E01C_L001] =           { EVENT_S01E01C_L001,           SCRIPT_TYPE_10, _("EVENT_S01E01C_L001"),           s_script_EVENT_S01E01C_L001           },
     [EVENT_S01E02A_START] =          { EVENT_S01E02A_START,          SCRIPT_TYPE_11, _("EVENT_S01E02A_START"),          s_script_EVENT_S01E02A_START          },
     [EVENT_S01E02A_END] =            { EVENT_S01E02A_END,            SCRIPT_TYPE_11, _("EVENT_S01E02A_END"),            s_script_EVENT_S01E02A_END            },
+#ifdef SKY_STORY
+    /* Explorers of Sky chapter 14 after Chasm Cave's way in (sky_ch14b_events.h) */
+    [EVENT_S01E02A_L001] =           { EVENT_S01E02A_L001,           SCRIPT_TYPE_10, _("EVENT_S01E02A_L001"),           s_script_SKY_CH14_GETOUT              },
+    [EVENT_S01E02A_L002] =           { EVENT_S01E02A_L002,           SCRIPT_TYPE_10, _("EVENT_S01E02A_L002"),           s_script_SKY_SEALED_HALL_WAY_ON       },
+#else
+#line 5558
     [EVENT_S01E02A_L001] =           { EVENT_S01E02A_L001,           SCRIPT_TYPE_10, _("EVENT_S01E02A_L001"),           s_script_EVENT_S01E02A_L001           },
     [EVENT_S01E02A_L002] =           { EVENT_S01E02A_L002,           SCRIPT_TYPE_10, _("EVENT_S01E02A_L002"),           s_script_EVENT_S01E02A_L002           },
+#endif
+#line 5560
     [EVENT_S01E02A_L002L] =          { EVENT_S01E02A_L002L,          SCRIPT_TYPE_12, _("EVENT_S01E02A_L002L"),          s_script_EVENT_S01E02A_L002L          },
     [EVENT_S01E02B_L001] =           { EVENT_S01E02B_L001,           SCRIPT_TYPE_12, _("EVENT_S01E02B_L001"),           s_script_EVENT_S01E02B_L001           },
     [EVENT_S01E02B_L002] =           { EVENT_S01E02B_L002,           SCRIPT_TYPE_12, _("EVENT_S01E02B_L002"),           s_script_EVENT_S01E02B_L002           },

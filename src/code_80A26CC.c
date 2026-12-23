@@ -587,37 +587,67 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_FIERY_FIELD] = {
+#ifdef SKY_STORY
+        /* chapter 14 (documentation/Features/SkyChapter14.md) */
+        .mapID1 = MAP_SKY_CHASM_CAVE_WAY_IN,
+        .mapID2 = MAP_SKY_CHASM_CAVE_WAY_IN,
+        .mapID3 = MAP_SKY_CHASM_CAVE_WAY_IN,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH14_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S04E01B,
-        .dungeonID = DUNGEON_FIERY_FIELD,
+        #endif
+.dungeonID = DUNGEON_FIERY_FIELD,
         .rescueDungeonID = RESCUE_DUNGEON_FIERY_FIELD,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_LIGHTNING_FIELD] = {
+#ifdef SKY_STORY
+        /* chapter 14 (documentation/Features/SkyChapter14.md) */
+        .mapID1 = MAP_SKY_SEALED_RUIN_HALL,
+        .mapID2 = MAP_SKY_SEALED_RUIN_HALL,
+        .mapID3 = MAP_SKY_SEALED_RUIN_HALL,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH14_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S04E01C,
-        .dungeonID = DUNGEON_LIGHTNING_FIELD,
+        #endif
+.dungeonID = DUNGEON_LIGHTNING_FIELD,
         .rescueDungeonID = RESCUE_DUNGEON_LIGHTNING_FIELD,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_NORTHWIND_FIELD] = {
+#ifdef SKY_STORY
+        /* chapter 14 (documentation/Features/SkyChapter14.md) */
+        .mapID1 = MAP_SKY_DARK_HILL_WAY_IN,
+        .mapID2 = MAP_SKY_DARK_HILL_WAY_IN,
+        .mapID3 = MAP_SKY_DARK_HILL_WAY_IN,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH14_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S04E01D,
-        .dungeonID = DUNGEON_NORTHWIND_FIELD,
+        #endif
+.dungeonID = DUNGEON_NORTHWIND_FIELD,
         .rescueDungeonID = RESCUE_DUNGEON_NORTHWIND_FIELD,
         .unk10 = 1,
         .unk11 = TRUE,
@@ -754,49 +784,93 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_SOUTHERN_CAVERN] = {
+#ifdef SKY_STORY
+        /* Dusk Forest (documentation/Features/SkyChapter15.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH15_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_DUSK_FOREST_WAY_IN,
+        .mapID2 = MAP_SKY_DUSK_FOREST_WAY_IN,
+        .mapID3 = MAP_SKY_DUSK_FOREST_WAY_IN,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH15_GETOUT_EVENT,
+        .rescueDungeonID = RESCUE_DUNGEON_SOUTHERN_CAVERN,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_R00E01A,
-        .dungeonID = DUNGEON_SOUTHERN_CAVERN,
         .rescueDungeonID = -1,
+#endif
+        .dungeonID = DUNGEON_SOUTHERN_CAVERN,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_WYVERN_HILL] = {
+#ifdef SKY_STORY
+        /* Deep Dusk Forest (documentation/Features/SkyChapter15.md): the story
+         * enters it with NEXT_DUNGEON; after it SKY_CH15_GETOUT_EVENT. */
+        .mapID1 = MAP_SKY_DEEP_DUSK_FOREST_WAY_IN,
+        .mapID2 = MAP_SKY_DEEP_DUSK_FOREST_WAY_IN,
+        .mapID3 = MAP_SKY_DEEP_DUSK_FOREST_WAY_IN,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH15_GETOUT_EVENT,
+        .rescueDungeonID = RESCUE_DUNGEON_WYVERN_HILL,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_R00E01A,
-        .dungeonID = DUNGEON_WYVERN_HILL,
         .rescueDungeonID = -1,
+#endif
+        .dungeonID = DUNGEON_WYVERN_HILL,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_SOLAR_CAVE] = {
+#ifdef SKY_STORY
+        /* chapter 14 (documentation/Features/SkyChapter14.md) */
+        .mapID1 = MAP_SKY_SEALED_RUIN_WAY_IN,
+        .mapID2 = MAP_SKY_SEALED_RUIN_WAY_IN,
+        .mapID3 = MAP_SKY_SEALED_RUIN_WAY_IN,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH14_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_R00E01A,
-        .dungeonID = DUNGEON_SOLAR_CAVE,
+        #endif
+.dungeonID = DUNGEON_SOLAR_CAVE,
         .rescueDungeonID = -1,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_DARKNIGHT_RELIC] = {
+#ifdef SKY_STORY
+        /* chapter 14 (documentation/Features/SkyChapter14.md) */
+        .mapID1 = MAP_SKY_SEALED_RUIN_HALL,
+        .mapID2 = MAP_SKY_SEALED_RUIN_HALL,
+        .mapID3 = MAP_SKY_SEALED_RUIN_HALL,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH14_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_R00E01A,
-        .dungeonID = DUNGEON_DARKNIGHT_RELIC,
+        #endif
+.dungeonID = DUNGEON_DARKNIGHT_RELIC,
         .rescueDungeonID = -1,
         .unk10 = 1,
         .unk11 = TRUE,
@@ -1451,6 +1525,14 @@ s16 sub_80A2750(s16 scriptDungeon)
         return 2;
     if (scriptDungeon == SCRIPT_DUNGEON_82)
         return 4;
+#ifdef SKY_STORY
+    /* chapter 14's Sealed Ruin and Spiritomb's floor and chapter 15's Dusk and
+     * Deep Dusk Forests are on slots of the range below; their results must
+     * name them (DUNGEON_ENTER), not SCRIPT_DUNGEON_81 */
+    if (scriptDungeon == SCRIPT_DUNGEON_SOLAR_CAVE || scriptDungeon == SCRIPT_DUNGEON_DARKNIGHT_RELIC
+        || scriptDungeon == SCRIPT_DUNGEON_SOUTHERN_CAVERN || scriptDungeon == SCRIPT_DUNGEON_WYVERN_HILL)
+        return 1;
+#endif
     if (scriptDungeon >= SCRIPT_DUNGEON_DESERT_REGION && scriptDungeon <= SCRIPT_DUNGEON_FANTASY_STRAIT)
         return 2;
     if (scriptDungeon >= SCRIPT_DUNGEON_NORMAL_MAZE_2 && scriptDungeon <= SCRIPT_DUNGEON_SNOW_PATH)

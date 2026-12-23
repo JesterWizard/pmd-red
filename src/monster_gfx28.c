@@ -20,8 +20,10 @@
 #ifndef SKY_DROP_ax_hooh
 #include "data/ax/hooh.h"
 #endif
+#ifndef SKY_STORY /* the sky build uses gAxCelebisky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_celebi
 #include "data/ax/celebi.h"
+#endif
 #endif
 #ifndef SKY_STORY /* the sky build uses gAxTreeckosky (monster_gfx_sky.c) */
 #ifndef SKY_DROP_ax_treecko

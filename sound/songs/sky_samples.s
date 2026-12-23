@@ -3334,6 +3334,33 @@ sky_wav_916_0:
 	.incbin	"sound/direct_sound_samples/sky/eos_916.bin"
 
 	.align	2
+	.global	sky_wav_917_0
+sky_wav_917_0:
+	.hword	0x0000, 0x4000
+	.word	18593814 @ 18158.02 Hz at key 60
+	.word	1453 @ loop start
+	.word	7200 @ size
+	.incbin	"sound/direct_sound_samples/sky/eos_917.bin"
+
+	.align	2
+	.global	sky_wav_918_0
+sky_wav_918_0:
+	.hword	0x0000, 0x0000
+	.word	18594089 @ 18158.29 Hz at key 60
+	.word	0 @ loop start
+	.word	7135 @ size
+	.incbin	"sound/direct_sound_samples/sky/eos_918.bin"
+
+	.align	2
+	.global	sky_wav_919_0
+sky_wav_919_0:
+	.hword	0x0000, 0x4000
+	.word	18430701 @ 17998.73 Hz at key 60
+	.word	736 @ loop start
+	.word	14368 @ size
+	.incbin	"sound/direct_sound_samples/sky/eos_919.bin"
+
+	.align	2
 	.global	sky_wav_920_0
 sky_wav_920_0:
 	.hword	0x0000, 0x0000
