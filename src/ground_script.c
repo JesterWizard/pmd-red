@@ -3011,20 +3011,6 @@ static s32 ExecuteScriptCommand(Action *action)
                 break;
             }
             case CMD_BYTE_B9: {
-#ifdef SKY_STORY
-                if (curCmd.argPtr != NULL) { // JUMPIF_SCENE_TABLE
-                    const struct SceneCase *cases = (const struct SceneCase *)curCmd.argPtr;
-                    s32 i;
-
-                    for (i = 0; i < curCmd.arg1; i++) {
-                        if (ScriptVarScenarioEqual(curCmd.argShort, cases[i].main, cases[i].sub)) {
-                            scriptData->script.ptr = FindLabel(action, cases[i].label);
-                            break;
-                        }
-                    }
-                }
-                else
-#endif
                 if (ScriptVarScenarioEqual(curCmd.argShort, curCmd.arg1, curCmd.arg2))
                     scriptData->script.ptr = FindLabel(action, (u8)curCmd.argByte);
 

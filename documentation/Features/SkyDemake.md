@@ -574,7 +574,7 @@ make -j$(nproc) STORY=vanilla   # Red's story, no EoS content
 
 - `STORY=sky` selects the ground-script pack `src/data/ground/sky/` and
   defines `SKY_STORY`. Everything EoS-specific is inside `#ifdef SKY_STORY`.
-- `MODERN=0` always uses the vanilla pack.
+- `MODERN=0` (retail-matching) always uses the vanilla pack.
 - `custom_story = TRUE` in `configs/runtime.c` still wins over `STORY`.
 - Flipping `STORY` rebuilds every C object (the pack stamp is a dependency of
   all C objects, because headers test `SKY_STORY`).

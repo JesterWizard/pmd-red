@@ -3,10 +3,8 @@
 %.gbapal: %.pal  ; $(GBAGFX) $< $@
 
 # Chunked LZ packs (tools/lz_chunks.py): one BIOS-LZ77 blob per piece the game
-# loads on its own: a species' level-up table (100 levels x 12 bytes), a scroll picture's tile row (30 8bpp tiles, 1920 bytes) and
+# loads on its own: a scroll picture's tile row (30 8bpp tiles, 1920 bytes) and
 # a sentry-duty footprint (64x64 4bpp, 2048 bytes).
-data/sky/level_data.bin.lzr: data/sky/level_data.bin tools/lz_chunks.py
-	GBAGFX=$(GBAGFX) python3 tools/lz_chunks.py $< $@ 1200
 %.tiles.lzr: %.tiles tools/lz_chunks.py
 	GBAGFX=$(GBAGFX) python3 tools/lz_chunks.py $< $@ 1920
 graphics/custom/sky_sentry/footprints.4bpp.lzr: graphics/custom/sky_sentry/footprints.4bpp tools/lz_chunks.py

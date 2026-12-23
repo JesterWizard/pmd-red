@@ -18,7 +18,7 @@
 #
 # Usage: scripts/cloud/setup.sh [--agbcc] [--emu] [--build] [-h|--help]
 #
-#   --agbcc   also install agbcc, needed only for MODERN=0 builds
+#   --agbcc   also install agbcc, needed only for `make MODERN=0 compare`
 #             (env: PMD_SETUP_AGBCC=1)
 #   --emu     also build the vendored emulators: build/tools/melonds_rpc,
 #             mgba_rpc_vendored, mgba_shot_vendored (~45 s from scratch)
@@ -57,7 +57,7 @@ usage() {
   cat <<'EOF'
 Usage: scripts/cloud/setup.sh [--agbcc] [--emu] [--build] [-h|--help]
 
-  --agbcc   also install agbcc into tools/agbcc (only needed for MODERN=0 builds)
+  --agbcc   also install agbcc into tools/agbcc (only needed for MODERN=0 compare)
   --emu     also build mGBA + melonDS from third_party/ and build/tools/melonds_rpc
   --build   also run the full ROM build (make -j"$(nproc)") at the end
   -h,--help show this help

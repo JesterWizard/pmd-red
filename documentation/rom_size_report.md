@@ -113,18 +113,6 @@ the Decoy doll (an audit counter and a regression check per story ROM make
 sure none is opened). ROM: 28,180,845 → **17,298,473 bytes** (51.6% of
 32 MiB; 16,255,959 bytes free). The vanilla build is unchanged.
 
-### 2026-12-22: chapter 3 talk checks and level-up tables: −797,756 bytes
-
-ROM: 28,115,873 → **27,318,117 bytes**.
-
-- The scene compiler (`tools/event_editor/scenes.py`) turns a run of 4 or more
-  `JUMPIF_SCENE_EQ` on one variable into one `JUMPIF_SCENE_TABLE` (3 bytes a
-  case, identical tables shared, same order and test). Chapter 3's station had
-  about 33,000 of these 16-byte commands. The `.scene` files are unchanged.
-- EoS's level-up tables are one LZ77 blob a species (`data/sky/level_data.bin`,
-  589,200 → 263,856 bytes), decompressed into the cache `GetLvlUpEntry` already
-  uses for Red's own tables.
-
 ## Current ROM by category
 
 Measured from `pmd_red.map` (ROM addresses only). Shares are of the full

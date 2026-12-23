@@ -84,7 +84,7 @@ Optional flags:
 
 - `--build` (or `PMD_SETUP_BUILD=1`) also runs `make -j$(nproc)` at the end.
 - `--agbcc` (or `PMD_SETUP_AGBCC=1`) clones `pret/agbcc` into `.cache/agbcc`
-  and installs it into `tools/agbcc`. Only a `MODERN=0` build needs this.
+  and installs it into `tools/agbcc`. Only `make MODERN=0 compare` needs this.
 - `--emu` (or `PMD_SETUP_EMU=1`) runs `scripts/cloud/build_emulators.sh`: builds
   mGBA and melonDS from `third_party/` and `build/tools/melonds_rpc`. See
   "Vendored emulators" below.
@@ -99,7 +99,7 @@ Run `make -j$(nproc)` yourself.
 To run setup by hand on a non-cloud Ubuntu 24.04 or WSL machine:
 
 ```bash
-scripts/cloud/setup.sh            # add --agbcc for MODERN=0, --build for the ROM
+scripts/cloud/setup.sh            # add --agbcc for MODERN=0 compare, --build for the ROM
 ```
 
 It uses `sudo` for apt when not running as root.
@@ -108,9 +108,12 @@ It uses `sudo` for apt when not running as root.
 
 - `make -j$(nproc)` builds `pmd_red.gba`, the modern hack build. This is the
   default (`MODERN=1`).
+- `make MODERN=0 compare` is the retail-matching gate. It needs agbcc, so run
+  `scripts/cloud/setup.sh --agbcc` first. It must print `pmd_red.gba: OK` to pass.
+  Whether it currently passes has not been checked yet.
 
-There is no retail sha1 gate: the hack's sources are compiled into every build,
-so no configuration reproduces the retail ROM.
+A `MODERN=1` build will not match the retail sha1. That is expected for hack
+changes.
 
 ## Smoke test
 

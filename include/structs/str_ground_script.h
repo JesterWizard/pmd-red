@@ -66,14 +66,6 @@ enum ScriptRefType
 };
 
 // size: 0x10
-// One case of JUMPIF_SCENE_TABLE: JUMPIF_SCENE_EQ's scenario and label.
-struct SceneCase
-{
-    u8 main;
-    s8 sub; // -1: any
-    u8 label;
-};
-
 typedef struct ScriptCommand
 {
     /* 0x0 */ u8  op; // See enum "ScriptOpID"
