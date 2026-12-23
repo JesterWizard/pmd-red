@@ -86,7 +86,9 @@ scripts/cloud/compare/side_by_side.py --eos-rom $SCRATCH/eos_chN.nds \
 
 Later runs start from `--eos-state` / `--gba-state` in a second or two.
 
-The personality quiz: `--eos-tap 128,80` without `--eos-jit` gets past the
+Skip the opening: `scripts/cloud/melonds/eos_skip.py --chapter N` (or
+`--scenario M S --event EVENT_X`) gives `--eos-rom` / `--eos-state` in seconds.
+By hand, the personality quiz: `--eos-tap 128,80` without `--eos-jit` gets past the
 bow; the nickname needs START, A, UP, A. Save a state right after the quiz
 and reuse it for every start point with
 `scripts/cloud/melonds/eos_state_repatch.py OLD.nds NEW.nds STATE OUT`

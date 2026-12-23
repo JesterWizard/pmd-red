@@ -227,6 +227,11 @@ The agent recipe is `.claude/skills/port-chapter/SKILL.md`.
   Keep OUT outside the repository and do not distribute it. This is an
   ephemeral local test-harness entrypoint override for automated regression
   comparisons.
+- To skip the quiz and opening: `python3 scripts/cloud/melonds/eos_skip.py
+  --chapter N` (or `--scenario M S --event EVENT_X`) writes `eos.nds` and
+  `eos.state` under `build/eos_skip/` for `side_by_side.py --eos-rom
+  --eos-state`. The first run plays the quiz (about 1 minute), later targets
+  take seconds. By hand, the steps it replaces:
 - New Game still runs the personality quiz. Pass it once:
   `side_by_side.py --only eos --eos-tap 128,80 --eos-goto ...` (the bow wants
   the stylus held about 420 frames; use the interpreter, touch does not
