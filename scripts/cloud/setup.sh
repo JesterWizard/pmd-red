@@ -12,17 +12,12 @@
 #   4. tools    make tools (host tools under tools/)
 #   5. shots    make -C scripts/cloud (build/tools/mgba_shot)
 #   6. agbcc    (optional) clone and install agbcc into tools/agbcc
-#   7. emu      (optional) build mGBA and melonDS from third_party/ and the
-#               headless drivers (scripts/cloud/build_emulators.sh)
-#   8. build    (optional) full ROM build: make -j$(nproc)
+#   7. build    (optional) full ROM build: make -j$(nproc)
 #
-# Usage: scripts/cloud/setup.sh [--agbcc] [--emu] [--build] [-h|--help]
+# Usage: scripts/cloud/setup.sh [--agbcc] [--build] [-h|--help]
 #
-#   --agbcc   also install agbcc, needed only for MODERN=0 builds
+#   --agbcc   also install agbcc, needed only for `make MODERN=0 compare`
 #             (env: PMD_SETUP_AGBCC=1)
-#   --emu     also build the vendored emulators: build/tools/melonds_rpc,
-#             mgba_rpc_vendored, mgba_shot_vendored (~45 s from scratch)
-#             (env: PMD_SETUP_EMU=1)
 #   --build   also run the full ROM build at the end
 #             (env: PMD_SETUP_BUILD=1)
 #   -h,--help show this help and exit
@@ -51,18 +46,16 @@ PY_PKGS=(skytemple-files tilequant pillow numpy)
 
 DO_AGBCC="${PMD_SETUP_AGBCC:-0}"
 DO_BUILD="${PMD_SETUP_BUILD:-0}"
-DO_EMU="${PMD_SETUP_EMU:-0}"
 
 usage() {
   cat <<'EOF'
-Usage: scripts/cloud/setup.sh [--agbcc] [--emu] [--build] [-h|--help]
+Usage: scripts/cloud/setup.sh [--agbcc] [--build] [-h|--help]
 
-  --agbcc   also install agbcc into tools/agbcc (only needed for MODERN=0 builds)
-  --emu     also build mGBA + melonDS from third_party/ and build/tools/melonds_rpc
+  --agbcc   also install agbcc into tools/agbcc (only needed for MODERN=0 compare)
   --build   also run the full ROM build (make -j"$(nproc)") at the end
   -h,--help show this help
 
-Environment equivalents: PMD_SETUP_AGBCC=1, PMD_SETUP_EMU=1, PMD_SETUP_BUILD=1
+Environment equivalents: PMD_SETUP_AGBCC=1, PMD_SETUP_BUILD=1
 EOF
 }
 
@@ -72,7 +65,6 @@ die() { echo "[setup] ERROR: $*" >&2; exit 1; }
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --agbcc) DO_AGBCC=1 ;;
-    --emu) DO_EMU=1 ;;
     --build) DO_BUILD=1 ;;
     -h|--help) usage; exit 0 ;;
     *)
@@ -102,9 +94,6 @@ for p in "${APT_PKGS[@]}"; do
 done
 
 if (( ${#missing_pkgs[@]} )); then
-  if [[ -n "$SUDO" ]] && ! $SUDO -n true 2>/dev/null; then
-    die "apt packages are missing (${missing_pkgs[*]}) and sudo needs a password. Run scripts/cloud/preflight.sh (it builds the headless emulator from third_party/ without apt), or install the packages as root."
-  fi
   log "apt: installing ${missing_pkgs[*]}"
   $SUDO apt-get update -qq
   $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends "${missing_pkgs[@]}"
@@ -196,16 +185,6 @@ if [[ "$DO_AGBCC" == 1 ]]; then
   fi
 else
   log "agbcc: skipped (pass --agbcc to install)"
-fi
-
-# ---------------------------------------------------------------- emulators (optional)
-if [[ "$DO_EMU" == 1 ]]; then
-  log "emu: scripts/cloud/build_emulators.sh"
-  scripts/cloud/build_emulators.sh | sed 's/^/[setup]   /' \
-    || die "building the vendored emulators failed (log: $LOG_DIR/emu.log)"
-  log "emu: done"
-else
-  log "emu: skipped (pass --emu to build melonds_rpc and the vendored mGBA)"
 fi
 
 # ---------------------------------------------------------------- full build (optional)

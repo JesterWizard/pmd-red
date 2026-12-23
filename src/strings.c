@@ -401,11 +401,7 @@ const u8 *const gTextStat = _("Stat");
 const u8 *const gTextPhysical = _("Physical");
 const u8 *const gTextSpecial = _("Special");
 const u8 *const gTextPower = _("Power");
-#ifdef SKY_STORY
-const u8 *const gStatusNames[91] = {
-#else
 const u8 *const gStatusNames[89] = {
-#endif
     [0] = _("-"),
     [1] = _("Asleep"),
     [2] = _("Won't get sleepy"),
@@ -495,18 +491,9 @@ const u8 *const gStatusNames[89] = {
     [86] = _("Heard Perish Song"),
     [87] = _("Sped up attacks"),
     [88] = _("Can locate stairs"),
-#ifdef SKY_STORY
-    /* EoS's statuses (its Slip / Dropeye Seeds) */
-    [89] = _("Can walk on water"),
-    [90] = _("Shrouded in darkness"),
-#endif
 };
 
-#ifdef SKY_STORY
-const u8 *const gFormattedStatusNames[91] = {
-#else
 const u8 *const gFormattedStatusNames[89] = {
-#endif
     [0] = _("- "),
     [1] = _("{color CYAN}Sleep{reset}  "),
     [2] = _("{color CYAN}Sleepless{reset}  "),
@@ -596,11 +583,6 @@ const u8 *const gFormattedStatusNames[89] = {
     [86] = _("{color CYAN}Perish Song{reset}  "),
     [87] = _("{color CYAN}Doubled Attack{reset}  "),
     [88] = _("{color CYAN}Stair Spotter{reset}  "),
-#ifdef SKY_STORY
-    /* EoS's statuses (its Slip / Dropeye Seeds): dungeon_misc.c maps them here */
-    [89] = _("{color CYAN}Slip{reset}  "),
-    [90] = _("{color CYAN}Dropeye{reset}  "),
-#endif
 };
 
 const u8 *const gUnknown_810DD58 = _("Status");
@@ -665,11 +647,7 @@ const u8 *const gUnknown_810E02C[6] = {
     [5] = _("{STAR_BULLET}{STAR_BULLET}{STAR_BULLET}{STAR_BULLET}{STAR_BULLET} "),
 };
 
-#ifdef SKY_STORY
-const StatusText gStatusDescriptions[101] = {
-#else
 const StatusText gStatusDescriptions[99] = {
-#endif
     [0] = { _("{color CYAN}Sleepless{reset}  "), _("The Pokémon becomes incapable of falling\nasleep.\nIts effect lasts a set amount of turns.")},
     [1] = { _("{color CYAN}Sleep{reset}  "), _("The Pokémon falls asleep and becomes\nincapable of any action.\nIts effect lasts a set amount of turns.")},
     [2] = { _("{color CYAN}Nightmare{reset}  "), _("The Pokémon falls asleep and becomes\nincapable of any action.\nIt also takes damage upon awakening.")},
@@ -768,83 +746,21 @@ const StatusText gStatusDescriptions[99] = {
     [95] = { _("{color CYAN}Stair Spotter{reset}  "), _("The Pokémon gains the ability to pinpoint\nthe location of the stairs on the map.\nThis effect wears off upon moving to the\nnext floor.")},
     [96] = { _("{color CYAN}Special Attack Moves{reset}  "), _("Special Attack moves are those based on\nthe stats {color YELLOW}Special Attack{reset} and\n{color YELLOW}Special Defense{reset}.\nSpecial Attack moves are of the types\nFire, Water, Grass, Electric, Ice, Psychic,\nDragon, and Dark.")},
     [97] = { _("{color CYAN}Physical Attack Moves{reset}  "), _("Physical Attack moves are those based on\nthe stats {color YELLOW}Attack{reset} and {color YELLOW}Defense{reset}.\nPhysical Attack moves are of the types\nNormal, Fighting, Poison, Ground, Flying,\nBug, Rock, Ghost, and Steel.")},
-#ifdef SKY_STORY
-    /* EoS's statuses (its Slip / Dropeye Seeds) */
-    [98] = { _("{color CYAN}Slip{reset}  "), _("The Pokémon can walk on water.\nThis effect wears off upon moving to the\nnext floor.")},
-    [99] = { _("{color CYAN}Dropeye{reset}  "), _("The Pokémon's surroundings become dark,\neven in rooms, so it can see only the\narea right around it.\nThis effect wears off upon moving to the\nnext floor.")},
-    [100] = { NULL, NULL}
-#else
     [98] = { NULL, NULL}
-#endif
 };
 
 const DungeonName gDungeonNames[NUM_DUNGEONS] = {
-#ifdef SKY_STORY
-    /* Explorers of Sky demake: Tiny Woods plays the part of Beach Cave. */
-    [DUNGEON_TINY_WOODS] = { _("Beach Cave"), _("Beach Cave")},
-#else
     [DUNGEON_TINY_WOODS] = { _("Tiny Woods"), _("Tiny Woods")},
-#endif
-#ifdef SKY_STORY
-    /* Chapter 2: Thunderwave Cave plays the part of Drenched Bluff. */
-    [DUNGEON_THUNDERWAVE_CAVE] = { _("Drenched Bluff"), _("Drenched Bluff")},
-#else
     [DUNGEON_THUNDERWAVE_CAVE] = { _("Thunderwave Cave"), _("Thunderwave Cave")},
-#endif
-#ifdef SKY_STORY
-    /* Chapter 3: Mt. Steel plays the part of Mt. Bristle (and its peak). */
-    [DUNGEON_MT_STEEL] = { _("Mt. Bristle"), _("Mt. Bristle")},
-#else
     [DUNGEON_MT_STEEL] = { _("Mt. Steel"), _("Mt. Steel")},
-#endif
-#ifdef SKY_STORY
-    /* Chapter 5: Sinister Woods plays the part of Waterfall Cave. */
-    [DUNGEON_SINISTER_WOODS] = { _("Waterfall Cave"), _("Waterfall Cave")},
-#else
     [DUNGEON_SINISTER_WOODS] = { _("Sinister Woods"), _("Sinister Woods")},
-#endif
-#ifdef SKY_STORY
-    /* Chapter 6b: Silent Chasm plays the part of Apple Woods. */
-    [DUNGEON_SILENT_CHASM] = { _("Apple Woods"), _("Apple Woods")},
-#else
     [DUNGEON_SILENT_CHASM] = { _("Silent Chasm"), _("Silent Chasm")},
-#endif
-#ifdef SKY_STORY
-    [DUNGEON_MT_THUNDER] = { _("Craggy Coast"), _("Craggy Coast")},   /* chapter 7 */
-#else
     [DUNGEON_MT_THUNDER] = { _("Mt. Thunder"), _("Mt. Thunder")},
-#endif
-#ifdef SKY_STORY
-    [DUNGEON_MT_THUNDER_PEAK] = { _("Side Path"), _("Side Path")},   /* chapter 7 */
-#else
     [DUNGEON_MT_THUNDER_PEAK] = { _("Mt. Thunder Peak"), _("Mt. Thunder Peak")},
-#endif
-#ifdef SKY_STORY
-    [DUNGEON_GREAT_CANYON] = { _("Mt. Horn"), _("Mt. Horn")},   /* chapter 7 */
-#else
     [DUNGEON_GREAT_CANYON] = { _("Great Canyon"), _("Great Canyon")},
-#endif
-#ifdef SKY_STORY
-    [DUNGEON_LAPIS_CAVE] = { _("Rock Path"), _("Rock Path")},   /* chapter 7 */
-#else
     [DUNGEON_LAPIS_CAVE] = { _("Lapis Cave"), _("Lapis Cave")},
-#endif
-#ifdef SKY_STORY
-    [DUNGEON_MT_BLAZE] = { _("Foggy Forest"), _("Foggy Forest")},   /* chapter 8 */
-    [DUNGEON_MT_BLAZE_PEAK] = { _("Forest Path"), _("Forest Path")},
-#else
     [DUNGEON_MT_BLAZE] = { _("Mt. Blaze"), _("Mt. Blaze")},
     [DUNGEON_MT_BLAZE_PEAK] = { _("Mt. Blaze Peak"), _("Mt. Blaze Peak")},
-#endif
-#ifdef SKY_STORY
-    [DUNGEON_FROSTY_FOREST] = { _("Steam Cave"), _("Steam Cave")},   /* chapter 9 */
-    [DUNGEON_FROSTY_GROTTO] = { _("Upper Steam Cave"), _("Upper Steam Cave")},
-    [DUNGEON_MT_FREEZE] = { _("Amp Plains"), _("Amp Plains")},   /* chapter 10b */
-    [DUNGEON_MT_FREEZE_PEAK] = { _("Far Amp Plains"), _("Far Amp Plains")},
-    [DUNGEON_MAGMA_CAVERN] = { _("Northern Desert"), _("Northern Desert")},   /* chapter 11 */
-    [DUNGEON_MAGMA_CAVERN_PIT] = { _("Steam Cave Peak"), _("Steam Cave Peak")},   /* chapter 9 */
-    [DUNGEON_SKY_TOWER] = { _("Amp Clearing"), _("Amp Clearing")},   /* chapter 10b */
-#else
     [DUNGEON_FROSTY_FOREST] = { _("Frosty Forest"), _("Frosty Forest")},
     [DUNGEON_FROSTY_GROTTO] = { _("Frosty Grotto"), _("Frosty Grotto")},
     [DUNGEON_MT_FREEZE] = { _("Mt. Freeze"), _("Mt. Freeze")},
@@ -852,22 +768,9 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_MAGMA_CAVERN] = { _("Magma Cavern"), _("Magma Cavern")},
     [DUNGEON_MAGMA_CAVERN_PIT] = { _("Magma Cavern Pit"), _("Magma Cavern Pit")},
     [DUNGEON_SKY_TOWER] = { _("Sky Tower"), _("Sky Tower")},
-#endif
-#ifdef SKY_STORY
-    [DUNGEON_SKY_TOWER_SUMMIT] = { _("Quicksand Cave"), _("Quicksand Cave")},   /* chapter 11 */
-#else
     [DUNGEON_SKY_TOWER_SUMMIT] = { _("Sky Tower Summit"), _("Sky Tower Summit")},
-#endif
-#ifdef SKY_STORY
-    [DUNGEON_STORMY_SEA] = { _("Crystal Cave"), _("Crystal Cave")},   /* chapter 12 */
-#else
     [DUNGEON_STORMY_SEA] = { _("Stormy Sea"), _("Stormy Sea")},
-#endif
-#ifdef SKY_STORY
-    [DUNGEON_SILVER_TRENCH] = { _("Crystal Crossing"), _("Crystal Crossing")},   /* chapter 12 */
-#else
     [DUNGEON_SILVER_TRENCH] = { _("Silver Trench"), _("Silver Trench")},
-#endif
     [DUNGEON_METEOR_CAVE] = { _("Meteor Cave"), _("Meteor Cave")},
     [DUNGEON_MT_FREEZE_PEAK_2] = { _("Mt. Freeze Peak"), _("Mt. Freeze Peak")},
     [DUNGEON_WESTERN_CAVE] = { _("Western Cave"), _("Western Cave")},
@@ -875,11 +778,7 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_BOSS_4] = { _("Boss 4"), _("Boss 4")},
     [DUNGEON_WISH_CAVE] = { _("Wish Cave"), _("Wish Cave")},
     [DUNGEON_BURIED_RELIC] = { _("Buried Relic"), _("Buried Relic")},
-#ifdef SKY_STORY
-    [DUNGEON_PITFALL_VALLEY] = { _("Crystal Lake"), _("Crystal Lake")},   /* chapter 12 */
-#else
     [DUNGEON_PITFALL_VALLEY] = { _("Pitfall Valley"), _("Pitfall Valley")},
-#endif
     [DUNGEON_NORTHERN_RANGE] = { _("Northern Range"), _("Northern Range")},
     [DUNGEON_BOSS_9] = { _("Boss 9"), _("Boss 9")},
     [DUNGEON_DESERT_REGION] = { _("Desert Region"), _("Desert Region")},
@@ -893,11 +792,7 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_WONDROUS_SEA] = { _("Wondrous Sea"), _("Wondrous Sea")},
     [DUNGEON_MURKY_CAVE] = { _("Murky Cave"), _("Murky Cave")},
     [DUNGEON_GRAND_SEA] = { _("Grand Sea"), _("Grand Sea")},
-#ifdef SKY_STORY
-    [DUNGEON_UPROAR_FOREST] = { _("Quicksand Pit"), _("Quicksand Pit")},   /* chapter 11 */
-#else
     [DUNGEON_UPROAR_FOREST] = { _("Uproar Forest"), _("Uproar Forest")},
-#endif
     [DUNGEON_ODDITY_CAVE] = { _("Oddity Cave"), _("Oddity Cave")},
     [DUNGEON_REMAINS_ISLAND] = { _("Remains Island"), _("Remains Island")},
     [DUNGEON_MARVELOUS_SEA] = { _("Marvelous Sea"), _("Marvelous Sea")},
@@ -908,11 +803,7 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_D50] = { _("D50"), _("D50")},
     [DUNGEON_D51] = { _("D51"), _("D51")},
     [DUNGEON_NORMAL_MAZE] = { _("Dojo Registration"), _("For the Dojo")},
-#ifdef SKY_STORY
-    [DUNGEON_HOWLING_FOREST] = { _("Underground Lake"), _("Underground Lake")},   /* chapter 11 */
-#else
     [DUNGEON_HOWLING_FOREST] = { _("Howling Forest"), _("Howling Forest")},
-#endif
     [DUNGEON_D54] = { _("D54"), _("D54")},
     [DUNGEON_POISON_MAZE] = { _("Fantasy Strait"), _("Fantasy Strait")},
     [DUNGEON_WATERFALL_POND] = { _("Waterfall Pond"), _("Waterfall Pond")},
@@ -955,13 +846,8 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_TEAM_CONSTRICTOR] = { _("Team Constrictor"), _("Team Constrictor")},
     [DUNGEON_TEAM_HYDRO] = { _("Team Hydro"), _("Team Hydro")},
     [DUNGEON_TEAM_RUMBLEROCK] = { _("Team Rumblerock"), _("Team Rumblerock")},
-#ifdef SKY_STORY
-    [DUNGEON_RESCUE_TEAM_2] = { _("Explorer Maze"), _("Explorer Maze")},
-    [DUNGEON_RESCUE_TEAM_MAZE] = { _("Final Maze"), _("Final Maze")},
-#else
     [DUNGEON_RESCUE_TEAM_2] = { _("Team ACT"), _("Team ACT")},
     [DUNGEON_RESCUE_TEAM_MAZE] = { _("Rescue Team Maze"), _("Rescue Team Maze")},
-#endif
 };
 
 const u8 *const gIQSkillNames[NUM_IQ_SKILLS] = {

@@ -1,7 +1,4 @@
 #include "global.h"
-#ifdef SKY_STORY
-#include "sky_recycle_shop.h"
-#else
 #include "globaldata.h"
 #include "constants/colors.h"
 #include "constants/item.h"
@@ -138,7 +135,7 @@ static void HandleRecItemPick(void);
 static void HandleRecLotteryMenu(void);
 static void HandleRecCardMenu(void);
 
-static bool8 CanRecycleItem(ItemId itemId)
+static bool8 CanRecycleItem(u8 itemId)
 {
     u8 cat;
 
@@ -201,7 +198,7 @@ static s32 CountRecyclableInventory(void)
 }
 
 /* Toolbox slots holding itemId (unequipped). Fills indices if non-NULL. */
-static s32 FindInventorySlotsOf(ItemId itemId, s32 *indices, s32 max)
+static s32 FindInventorySlotsOf(u8 itemId, s32 *indices, s32 max)
 {
     s32 i, n = 0;
 
@@ -223,7 +220,7 @@ static s32 CountTicketsOfTier(s32 tier)
 }
 
 /* Adds to the toolbox, or storage when full. Returns TRUE if it went in the bag. */
-static bool8 GiveRewardItem(ItemId itemId)
+static bool8 GiveRewardItem(u8 itemId)
 {
     Item slot;
 
@@ -240,7 +237,7 @@ static bool8 GiveRewardItem(ItemId itemId)
 }
 
 /* Shows the reward line next (or the "went to storage" note first). */
-static void ShowReward(ItemId itemId, u32 rewardState, u32 afterState)
+static void ShowReward(u8 itemId, u32 rewardState, u32 afterState)
 {
     sRecWork->afterRewardState = afterState;
     if (GiveRewardItem(itemId)) {
@@ -461,7 +458,7 @@ static void BuildRecLotteryMenu(void)
 
         if (count == 0)
             continue;
-        sprintf(sRecWork->menuLabels[tier], sRecTicketCountFmt,
+        sprintfStatic(sRecWork->menuLabels[tier], sRecTicketCountFmt,
                       gItemParametersData[sTicketTiers[tier].itemId].name, count);
         AddMenuItem(&n, sRecWork->menuLabels[tier], REC_TIER_BASE + tier, FALSE);
     }
@@ -820,5 +817,3 @@ static void HandleRecCardMenu(void)
         PlayFanfareSE(REC_WIN_JINGLE, 0x100);
     ShowReward(prize, REC_CARD_RESULT, REC_MAIN_PROMPT);
 }
-
-#endif /* SKY_STORY */

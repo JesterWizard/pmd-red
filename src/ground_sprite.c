@@ -1,5 +1,4 @@
 #include "global.h"
-#include "sky_story.h"
 #include "globaldata.h"
 #include "code_8099360.h"
 #include "ground_sprite.h"
@@ -9,7 +8,6 @@
 #include "def_filearchives.h"
 #include "file_system.h"
 #include "ground_map.h"
-#include "constants/ground_map.h"
 #include "ground_sprite_data.h"
 #include "ground_lives.h"
 #include "memory.h"
@@ -36,18 +34,7 @@ typedef struct unkStruct_3001B7C_sub108
     s16 unk2;
 } unkStruct_3001B7C_sub108;
 
-#ifdef SKY_STORY
-/* Chapter 13's town square (23 ground actors, Dusknoir three slots wide) and
- * the Dimensional Hole (five) need more than Red's 22 slots. Slot i draws at
- * OBJ tile i * 16 up to the shadows; the slots from SKY_HIGH_SLOT on use the
- * tiles from 0x200, which the ground scenes leave free. A sprite's slots are
- * not taken across the two ranges. */
-#define SKY_HIGH_SLOT 29
-#define UNK_3001B7C_SUB0_COUNT (SKY_HIGH_SLOT + 5)
-#define SKY_HIGH_SLOT_TILE 0x200
-#else
 #define UNK_3001B7C_SUB0_COUNT 22
-#endif
 #define UNK_3001B7C_SUB108_COUNT 2
 
 // size: 0x110
@@ -89,16 +76,12 @@ void sub_80A62F0(void)
     sub_800DAC0(1);
 
     sub0 = gUnknown_3001B7C->unk0;
-    gUnknown_2039DD4 = UNK_3001B7C_SUB0_COUNT;
+    gUnknown_2039DD4 = 22;
     gUnknown_2039DD0 = 1;
 
-    for (r0 = 0; r0 < UNK_3001B7C_SUB0_COUNT; r0 = (s16)(r0 + 1), sub0++) {
+    for (r0 = 0; r0 < 22; r0 = (s16)(r0 + 1), sub0++) {
         sub0->unk0 = 0;
         sub0->unk4 = r0 * 16;
-#ifdef SKY_STORY
-        if (r0 >= SKY_HIGH_SLOT)
-            sub0->unk4 = SKY_HIGH_SLOT_TILE + (r0 - SKY_HIGH_SLOT) * 16;
-#endif
         sub0->unk8 = 0;
     }
 
@@ -113,30 +96,6 @@ void sub_80A62F0(void)
     GroundSprite_Reset(-1);
 }
 
-#ifdef SKY_STORY
-/* Explorers of Sky draws its ground actors over both map layers (what covers
- * an actor is an object sprite): on the EoS maps the actors and their shadows
- * take BG2's priority, so the upper layer (ladders, shop counters, floor
- * patches) is behind them. Red's dual-layer maps (the café) keep priority 3.
- * Quicksand Cave's way in (D14P12A) is the exception: its upper layer is the
- * falling sand, which EoS draws over the team (m14a0103). */
-static bool8 GroundSprite_ActorsBehindFrontLayer(s16 map)
-{
-    /* EoS P03P01A / P03P02A: the waterfalls are its front layer, and m09a0701
-     * walks the team behind the right one (EoS's (66, 64), (68, 64)); the
-     * actors take priority 3, under the falls, as on Red's dual-layer maps.
-     * Actors with lives flag 0x80000 (EoS SetOutputAttribute) stay over it. */
-    if (map == MAP_SKY_FOGGY_FOREST_END || map == MAP_SKY_FOGGY_FOREST_END_CH9
-        || map == MAP_SKY_QUICKSAND_CAVE)
-        return TRUE;
-    if (map >= MAP_SKY_STORM_SEA && map < MAP_COUNT)
-        return FALSE;
-    return sub_80A4D48(map);
-}
-#else
-#define GroundSprite_ActorsBehindFrontLayer(map) sub_80A4D48(map)
-#endif
-
 void GroundSprite_Reset(s32 a0)
 {
     s32 uVar2 = (s16) a0;
@@ -145,7 +104,7 @@ void GroundSprite_Reset(s32 a0)
     gUnknown_2039DCC = 0;
     gUnknown_2039DCE = 0;
     sub_80A6460();
-    InitShadowSprites(496, GroundSprite_ActorsBehindFrontLayer(uVar2) ? 3 : 2);
+    InitShadowSprites(496, sub_80A4D48(uVar2) ? 3 : 2);
     sub_8004E8C(&gUnknown_2039DB0);
     sub_8004E8C(&gUnknown_2039DC0);
 
@@ -153,7 +112,7 @@ void GroundSprite_Reset(s32 a0)
     gUnknown_2039DC0.unkA &= ~(0x400 | 0x800);
     gUnknown_2039DC0.unkA |= 0x800;
 
-    if (GroundSprite_ActorsBehindFrontLayer(uVar2)) {
+    if (sub_80A4D48(a0)) {
         gUnknown_2039DB0.unk4 &= ~(0x400 | 0x800);
         gUnknown_2039DB0.unkA &= ~(0x400 | 0x800);
         gUnknown_2039DB0.unkA |= (0x400 | 0x800);
@@ -420,10 +379,6 @@ static bool8 sub_80A68F8(struct UnkGroundSpriteStruct *ptr, struct UnkGroundSpri
         a2 = a1->unk0;
         count = 0;
         for (id = 0; id < UNK_3001B7C_SUB0_COUNT; id = (s16)(id + 1), unkPtr++) {
-#ifdef SKY_STORY
-            if (id == SKY_HIGH_SLOT)
-                count = 0;
-#endif
             if (unkPtr->unk0 == 0) {
                 if (++count >= a2) {
                     unkPtr -= count - 1;
@@ -441,10 +396,6 @@ static bool8 sub_80A68F8(struct UnkGroundSpriteStruct *ptr, struct UnkGroundSpri
         id = UNK_3001B7C_SUB0_COUNT - 1;
         unkPtr = &gUnknown_3001B7C->unk0[UNK_3001B7C_SUB0_COUNT - 1];
         for (; id >= 0; id = (s16)(id - 1), unkPtr--) {
-#ifdef SKY_STORY
-            if (id == SKY_HIGH_SLOT - 1)
-                count = 0;
-#endif
             if (unkPtr->unk0 == 0) {
                 if (++count >= a2) {
                     break;
@@ -604,23 +555,6 @@ void GroundSprite_ExtendPaletteAdd(struct UnkGroundSpriteStruct *ptr, u16 a1)
     }
 }
 
-#ifdef SKY_STORY
-/* The extend palette slot (0 or 1: OBJ palette 13 or 14, palette buffer
- * 464 + 16 * slot) that holds ornament palette `id` (0x12B...), or -1. */
-s32 SkyGroundSprite_ExtendPaletteSlot(u16 id)
-{
-    s32 i;
-
-    if (gUnknown_3001B7C == NULL)
-        return -1;
-    for (i = 0; i < UNK_3001B7C_SUB108_COUNT; i++) {
-        if (gUnknown_3001B7C->unk108[i].unk0 == id && gUnknown_3001B7C->unk108[i].unk2 > 0)
-            return i;
-    }
-    return -1;
-}
-#endif
-
 void GroundSprite_ExtendPaletteDelete(struct UnkGroundSpriteStruct *ptr)
 {
     s32 r5;
@@ -764,19 +698,6 @@ void sub_80A6E80(void)
     nullsub_12();
 }
 
-#ifdef SKY_STORY
-/* Explorers of Sky demake: draw the ground actors with the view's top-left
- * at (x, y) in map pixels, outside the ground loop (the CG pans,
- * src/sky_cutaways.c). */
-void SkyGroundSprite_DrawActors(s32 x, s32 y)
-{
-    gUnknown_2039DD8.x = x;
-    gUnknown_2039DD8.y = y;
-    sub_80ABA7C();
-    sub_80ACAD4();
-}
-#endif
-
 void sub_80A6EC8(struct UnkGroundSpriteStruct *ptr, s32 a1)
 {
     if (ptr->unk52 > 0) {
@@ -862,22 +783,9 @@ void sub_80A7040(struct UnkGroundSpriteStruct *ptr, s32 a1_, s32 a2_, s32 a3)
         }
     }
     else {
-#ifdef SKY_STORY
-        /* EoS's SetEffect replaces the actor's running effect. Red only
-         * started the new one once the old had ended, so a looping effect
-         * (the laugh) dropped it and played on for good: Dusknoir's laugh
-         * in m11a0501 ("NONE" and "!" on one frame), Diglett's in m13a0101. */
-        if (ptr->unk5C != -1) {
-            sub_800DC14(ptr->unk5C);
-            ptr->unk5C = -1;
-        }
-#endif
         ptr->unk58 = a1;
         ptr->unk5A = a2;
         ptr->unk60 = a3;
-#ifdef SKY_STORY
-        ptr->effectTries = 0;
-#endif
     }
 }
 
@@ -913,20 +821,6 @@ bool8 sub_80A7094(struct UnkGroundSpriteStruct *ptr, PixelPos *r10, PixelPos *po
             unkStruct.unk18 = 0;
             unkStruct.spriteMasks = unkSubStruct;
             ptr->unk5C = sub_800E890(&unkStruct);
-#ifdef SKY_STORY
-            /* No free effect slot: retrying forever left WAIT_EFFECT hanging
-             * (the beach theft hung on "Yowch!" with a Charmander partner).
-             * Give up on the emote after ~2 s so the script carries on. */
-            if (ptr->unk5C == -1) {
-                if (++ptr->effectTries > 120) {
-                    ptr->unk58 = 0;
-                    ptr->effectTries = 0;
-                }
-            }
-            else {
-                ptr->effectTries = 0;
-            }
-#endif
         }
         else if (!sub_800E9E4(ptr->unk5C)) {
             ptr->unk5C = -1;

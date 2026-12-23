@@ -1,5 +1,3 @@
-/* Red's Mt. Blaze entrance (gs195). The sky build reuses the slot for
- * chapter 13's station (src/data/ground/sky/ground_data_d09p01_station.h). */
 #include "global.h"
 #include "data_script.h"
 

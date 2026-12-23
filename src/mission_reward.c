@@ -12,9 +12,6 @@
 #include "runtime.h"
 #include "string_format.h"
 #include "text_1.h"
-#ifdef SKY_STORY
-#include "sky_treasure.h"
-#endif
 
 enum MR_State
 {
@@ -31,9 +28,6 @@ enum MR_State
     MR_STATE_RANK_BAG_UPGRADE,
     MR_STATE_RANK_STORAGE_UPGRADE,
     MR_STATE_REWARD_EXIT,
-#ifdef SKY_STORY
-    MR_STATE_SKY_EGG_REWARD,
-#endif
 };
 
 // Size: 0x84
@@ -114,65 +108,6 @@ ALIGNED(4) static const u8 sRankBagUpgradeMsg[] = _(
 ALIGNED(4) static const u8 sRankStorageUpgradeMsg[] = _(
         "{CENTER_ALIGN}Kangaskhan storage increased from\n"
         "{CENTER_ALIGN}{COLOR CYAN}{VALUE_0}{RESET} -> {COLOR CYAN}{VALUE_1}{RESET}");
-
-#ifdef SKY_STORY
-/* Explorers of Sky's reward lines (MESSAGE/text_e.str 647, 649, 622, 660, 662,
- * 672, 673). The guild keeps nine tenths of the Poké until the team graduates:
- * the team receives "the team's share" (SKY_TEAM_SHARE). Officer Magnezone
- * pays an outlaw's bounty (src/thank_you_messages.c gives him the reward). */
-#define SKY_TEAM_SHARE(poke) ((poke) / 10)
-#define SKY_REWARD_FROM_MAGNEZONE() (sMRWork->rewards->clientSpecies == MONSTER_MAGNEZONE)
-
-ALIGNED(4) static const u8 sSkyClientMoneyMsg[] = _(
-        " Here's your reward of\n"
-        "{COLOR CYAN}{VALUE_1}{RESET} {POKE}!");
-
-ALIGNED(4) static const u8 sSkyBountyMsg[] = _(
-        " ZZZT! This is the bounty\n"
-        "on this outlaw's head! ZZZT!");
-
-ALIGNED(4) static const u8 sSkyTeamShareMsg[] = _(
-        "{CENTER_ALIGN}{COLOR YELLOW_N}{POKEMON_0}{RESET}'s team received\n"
-        "{CENTER_ALIGN}the team's share of {COLOR CYAN}{VALUE_0}{RESET} {POKE}.");
-
-ALIGNED(4) static const u8 sSkyClientItemMsg[] = _(
-        " Please have this\n"
-        "{COLOR GREEN}{MOVE_ITEM_1}{RESET} as your reward!");
-
-ALIGNED(4) static const u8 sSkyMagnezoneItemMsg[] = _(
-        " ZZZT! Take this item as your\n"
-        "reward! ZZZT!");
-
-/* text_e.str 657 and 625: an Egg, which goes to Chansey Day Care (src/sky_treasure.c) */
-ALIGNED(4) static const u8 sSkyClientEggMsg[] = _(
-        " As your reward,\n"
-        "please take this Egg!");
-
-ALIGNED(4) static const u8 sSkyEggReceivedMsg[] = _(
-        "{CENTER_ALIGN}{COLOR YELLOW_N}{POKEMON_0}{RESET}'s team\n"
-        "{CENTER_ALIGN}received an Egg!{EXTRA_MSG}"
-        "{CENTER_ALIGN}The Egg will be cared for\n"
-        "{CENTER_ALIGN}by {COLOR YELLOW_N}Chansey{RESET} Day Care.\n"
-        "{CENTER_ALIGN}Check on it every so often.");
-
-/* (Chansey already looks after an Egg: a box takes its place) */
-ALIGNED(4) static const u8 sSkyEggFullMsg[] = _(
-        "{CENTER_ALIGN}{COLOR YELLOW_N}Chansey{RESET} Day Care is already\n"
-        "{CENTER_ALIGN}caring for an Egg, so the reward\n"
-        "{CENTER_ALIGN}became a treasure box instead.");
-
-#define MR_REWARD_ITEM(i) SkyTreasure_RewardItem(sMRWork->rewards, (i))
-
-ALIGNED(4) static const u8 sSkyRankPtsMsg[] = _(
-        "{CENTER_ALIGN}Team {COLOR CYAN_G}$t{RESET} earned\n"
-        "{CENTER_ALIGN}{COLOR CYAN}{VALUE_0}{RESET} Explorer Rank Points!");
-
-ALIGNED(4) static const u8 sSkyNewRankMsg[] = _(
-        "{CENTER_ALIGN}Congratulations!{EXTRA_MSG}"
-        "{CENTER_ALIGN}Team {COLOR CYAN_G}$t{RESET} went up in rank\n"
-        "{CENTER_ALIGN}from the {POKEMON_2}\n"
-        "{CENTER_ALIGN}to the {POKEMON_3}!");
-#endif
 
 static void MR_InitStateDialogue(void);
 static void MR_InitStateWindows(void);
@@ -278,17 +213,9 @@ static void MR_InitStateDialogue(void)
             }
             else {
                 gFormatArgs[0] = moneyReward;
-#ifdef SKY_STORY
-                gFormatArgs[1] = moneyReward;
-#endif
 
                 if (sMRWork->displayClientDialogueSprite) {
-#ifdef SKY_STORY
-                    CreateDialogueBoxAndPortrait(SKY_REWARD_FROM_MAGNEZONE() ? sSkyBountyMsg : sSkyClientMoneyMsg,
-                                                 0, &sMRWork->monPortrait, 0x10d);
-#else
                     CreateDialogueBoxAndPortrait(gUnknown_80E0434, 0, &sMRWork->monPortrait, 0x10d);
-#endif
                     sMRWork->nextState = MR_STATE_MONEY_REWARD;
                 }
                 else {
@@ -299,29 +226,18 @@ static void MR_InitStateDialogue(void)
         }
         case MR_STATE_MONEY_REWARD: {
             PlaySound(203);
-#ifdef SKY_STORY
-            gFormatArgs[0] = SKY_TEAM_SHARE(sMRWork->rewards->moneyReward);
-            AddToTeamMoney(gFormatArgs[0]);
-            CreateDialogueBoxAndPortrait(sSkyTeamShareMsg, 0, 0, 0x101);
-#else
             AddToTeamMoney(sMRWork->rewards->moneyReward);
 
             if (GetUnitSum_808D544(0) < 2)
                 CreateDialogueBoxAndPortrait(gUnknown_80E045C, 0, 0, 0x101);
             else
                 CreateDialogueBoxAndPortrait(gUnknown_80E0484, 0, 0, 0x101);
-#endif
 
             sMRWork->nextState = MR_STATE_PREP_FRIEND_AREA_REWARD;
             break;
         }
         case MR_STATE_PREP_FRIEND_AREA_REWARD: {
-#ifdef SKY_STORY
-            /* no Friend Areas in Explorers of Sky */
-            if (TRUE) {
-#else
             if (sMRWork->rewards->friendAreaReward == 0) {
-#endif
                 MR_SetState(MR_STATE_PREP_ITEM_REWARD);
             }
             else {
@@ -361,22 +277,7 @@ static void MR_InitStateDialogue(void)
             break;
         }
         case MR_STATE_PREP_ITEM_REWARD: {
-#ifdef SKY_STORY
-            ItemId itemID = MR_REWARD_ITEM(0);
-
-            if (sMRWork->rewards->rewardType == SKY_MISSION_REWARD_EGG) {
-                if (sMRWork->displayClientDialogueSprite) {
-                    CreateDialogueBoxAndPortrait(sSkyClientEggMsg, 0, &sMRWork->monPortrait, 0x10d);
-                    sMRWork->nextState = MR_STATE_SKY_EGG_REWARD;
-                }
-                else {
-                    MR_SetState(MR_STATE_SKY_EGG_REWARD);
-                }
-                break;
-            }
-#else
             u8 itemID = sMRWork->rewards->itemRewards[0];
-#endif
 
             if (itemID != ITEM_NOTHING) {
                 if (sMRWork->rewards->moneyReward == 0) {
@@ -396,12 +297,7 @@ static void MR_InitStateDialogue(void)
                     sub_8090E14(gFormatBuffer_Items[1], &item, &local_20);
 
                     if (sMRWork->displayClientDialogueSprite) {
-#ifdef SKY_STORY
-                        CreateDialogueBoxAndPortrait(SKY_REWARD_FROM_MAGNEZONE() ? sSkyMagnezoneItemMsg : sSkyClientItemMsg,
-                                                     0, &sMRWork->monPortrait, 0x10d);
-#else
                         CreateDialogueBoxAndPortrait(gUnknown_80E0640, 0, &sMRWork->monPortrait, 0x10d);
-#endif
                         sMRWork->nextState = MR_STATE_GIVE_ITEM_REWARD;
                     }
                     else {
@@ -418,17 +314,6 @@ static void MR_InitStateDialogue(void)
             break;
         }
         case MR_STATE_GIVE_ITEM_REWARD: {
-#ifdef SKY_STORY
-            if (MR_REWARD_ITEM(sMRWork->itemRewardIndex) == ITEM_NOTHING) {
-                MR_SetState(MR_STATE_NEXT_ITEM);
-            }
-            else if (sMRWork->itemRewardIndex == 0 && sMRWork->rewards->moneyReward == 0) {
-                sub_801B60C(0, MR_REWARD_ITEM(0), sMRWork->rewards->quantity);
-            }
-            else {
-                sub_801B60C(1, MR_REWARD_ITEM(sMRWork->itemRewardIndex), sMRWork->rewards->quantity);
-            }
-#else
             if (sMRWork->rewards->itemRewards[sMRWork->itemRewardIndex] == ITEM_NOTHING) {
                 MR_SetState(MR_STATE_NEXT_ITEM);
             }
@@ -438,26 +323,8 @@ static void MR_InitStateDialogue(void)
             else {
                 sub_801B60C(1, sMRWork->rewards->itemRewards[sMRWork->itemRewardIndex], sMRWork->rewards->quantity);
             }
-#endif
             break;
         }
-#ifdef SKY_STORY
-        case MR_STATE_SKY_EGG_REWARD: {
-            PlaySound(0x137);
-            if (SkyTreasure_ReceiveEgg(sMRWork->rewards->itemRewards[0])) {
-                CreateDialogueBoxAndPortrait(sSkyEggReceivedMsg, 0, 0, 0x101);
-                sMRWork->nextState = MR_STATE_TEAM_PNTS_REWARD;
-            }
-            else {
-                /* the box of the Egg's kind number, given by the usual item step */
-                sMRWork->rewards->rewardType = SKY_MISSION_REWARD_BOX;
-                sMRWork->rewards->itemRewards[0] %= NUM_SKY_BOXES;
-                CreateDialogueBoxAndPortrait(sSkyEggFullMsg, 0, 0, 0x101);
-                sMRWork->nextState = MR_STATE_GIVE_ITEM_REWARD;
-            }
-            break;
-        }
-#endif
         case MR_STATE_NEXT_ITEM: {
             sMRWork->itemRewardIndex++;
 
@@ -482,11 +349,7 @@ static void MR_InitStateDialogue(void)
                     sMRWork->nextState = MR_STATE_REWARD_EXIT;
 
                 gFormatArgs[0] = sMRWork->rewards->teamRankPtsReward;
-#ifdef SKY_STORY
-                CreateDialogueBoxAndPortrait(sSkyRankPtsMsg, 0, 0, 0x101);
-#else
                 CreateDialogueBoxAndPortrait(gUnknown_80E0670, 0, 0, 0x101);
-#endif
             }
             break;
         }
@@ -504,11 +367,7 @@ static void MR_InitStateDialogue(void)
             rankString = GetTeamRankString(newRank);
             strcpy(gFormatBuffer_Monsters[3], rankString);
 
-#ifdef SKY_STORY
-            CreateDialogueBoxAndPortrait(sSkyNewRankMsg, 0, 0, 0x101);
-#else
             CreateDialogueBoxAndPortrait(gUnknown_80E06A8, 0, 0, 0x101);
-#endif
             break;
         }
         case MR_STATE_RANK_ITEM_REWARD: {

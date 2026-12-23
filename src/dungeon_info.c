@@ -14,7 +14,6 @@
 #include "strings.h"
 #include "dungeon_data.h"
 #include "runtime.h"
-#include "sky_story.h"
 
 static void AppendWithNewLines(u8 *dst, const u8 *src);
 static bool8 TeamMonWithMove(u16 moveID);
@@ -645,7 +644,7 @@ static const u8 *const sDungeonMissionDifficulty[] = {
 #define NEXT_CHANCE(categoryId, chance) chance
 #define SKIP_CATEGORY_TO_ITEM(prev, next) NUM_ITEM_CATEGORIES - 1 - prev + next + ITEM_SETS_SKIP_NUMBER
 #define SKIP(prev, next) next - prev - 1 + ITEM_SETS_SKIP_NUMBER
-#define SKIP_REMAINING_ITEMS(prev) NUMBER_OF_SPAWN_ITEM_IDS - prev - 1 + ITEM_SETS_SKIP_NUMBER
+#define SKIP_REMAINING_ITEMS(prev) NUMBER_OF_ITEM_IDS - prev - 1 + ITEM_SETS_SKIP_NUMBER
 
 // TODO: Find a way to automate building these tables, as right now modifying them is very error-prone(categories and items need to be in the order they're defined)
 static const u16 sRandomItemsSet1[] = {
@@ -2398,20 +2397,6 @@ const u8 *GetDungeonName2(u8 dungeon)
 
 bool8 IsStairDirectionUp(u8 dungeon)
 {
-#ifdef SKY_STORY
-    /* EoS's direction for its dungeons (SkyStory_GoesUp): Beach Cave,
-     * Drenched Bluff, Waterfall Cave, Craggy Coast, Side Path and Rock Path go
-     * down (B1F, B2F, ...); Mt. Bristle, Apple Woods, Mt. Horn, Foggy Forest,
-     * Forest Path, chapter 9's Steam Caves, chapter 10b's Amp Plains and chapter 11's Northern
-     * Desert up. */
-    if (SkyStory_IsBeachCave(dungeon) || SkyStory_IsWaterfallCave(dungeon) || SkyStory_IsDrenchedBluff(dungeon)
-        || SkyStory_IsChapter7Dungeon(dungeon) || SkyStory_IsChapter8Dungeon(dungeon)
-        || SkyStory_IsChapter9Dungeon(dungeon) || SkyStory_IsChapter10bDungeon(dungeon)
-        || SkyStory_IsChapter11Dungeon(dungeon) || SkyStory_IsChapter12Dungeon(dungeon))
-        return SkyStory_GoesUp(dungeon);
-    if (SkyStory_IsAppleWoods(dungeon) || SkyStory_IsMtBristle(dungeon))
-        return TRUE;
-#endif
     return gDungeons[dungeon].stairDirectionUp;
 }
 
@@ -2488,13 +2473,6 @@ bool8 sub_809017C(DungeonLocation* a1)
 // Treats all mazes as DUNGEON_NORMAL_MAZE
 void GeneralizeMazeDungeonLoc(DungeonLocation *dst, const DungeonLocation *src)
 {
-#ifdef SKY_STORY
-    if (src->id == DUNGEON_RESCUE_TEAM_2 || src->id == DUNGEON_RESCUE_TEAM_MAZE) {
-        *dst = *src;
-        dst->floor = SkyStory_RemapDataFloor(src->id, src->floor);
-        return;
-    }
-#endif
     if (DUNGEON_IS_MAZE(src->id)) {
         s32 floorInMaze = src->floor;
 
@@ -2511,9 +2489,6 @@ void GeneralizeMazeDungeonLoc(DungeonLocation *dst, const DungeonLocation *src)
     }
     else {
         *dst = *src;
-#ifdef SKY_STORY
-        dst->floor = SkyStory_RemapDataFloor(src->id, src->floor);
-#endif
     }
 }
 
@@ -2524,7 +2499,7 @@ void PrintYellowDungeonNametoBuffer(u8 *buffer, DungeonLocation *dungeonLocation
 
 void PrintDungeonLocationtoBuffer(u8 *buffer, DungeonLocation *dungeonLocation)
 {
-    if (IsStairDirectionUp(dungeonLocation->id)){
+    if (gDungeons[dungeonLocation->id].stairDirectionUp){
         sprintfStatic(buffer, _("{color YELLOW_D}%s{reset}　{color CYAN}%d{reset}F"), gDungeonNames[dungeonLocation->id].name1, dungeonLocation->floor); //_F
     }
     else {
@@ -2539,10 +2514,6 @@ void CopyDungeonName1toBuffer(u8 *buffer, DungeonLocation *dungeonLocation)
 
 s32 GetDungeonFloorCount(u8 dungeon)
 {
-#ifdef SKY_STORY
-    if (dungeon == DUNGEON_RESCUE_TEAM_2 || dungeon == DUNGEON_RESCUE_TEAM_MAZE)
-        return SkyStory_GetEosFloorCount(dungeon);   /* Explorer / Final Maze */
-#endif
     if (DUNGEON_IS_MAZE(dungeon)) {
         /* Vanilla: 3 playable floors + boss, exit at 4.
          * PMD2 training grounds: 5 playable floors, auto-exit at 6 (no boss). */
@@ -2554,12 +2525,6 @@ s32 GetDungeonFloorCount(u8 dungeon)
     }
     else if (dungeon > DUNGEON_PURITY_FOREST)
         return 1;
-#ifdef SKY_STORY
-    else if (SkyStory_IsBeachCave(dungeon))
-        return SkyStory_GetBeachCaveFloorCount();
-    else if (SkyStory_GetEosFloorCount(dungeon) != 0)
-        return SkyStory_GetEosFloorCount(dungeon); /* Drenched Bluff, Mt. Bristle and its peak, Waterfall Cave */
-#endif
     else
         return sDungeonFloorCount[dungeon];
 }
@@ -2843,21 +2808,12 @@ u8 GetRandomItemForValidDungeonLoc(DungeonLocation *dungeon, u32 setId)
 {
     s32 rand1 = RandInt(ITEM_SETS_RANDOM_CAP);
     s32 rand2 = RandInt(ITEM_SETS_RANDOM_CAP);
-#ifdef SKY_STORY
-    /* EoS's jobs may sit on floors past Red's per-dungeon tables (Drenched
-     * Bluff B4F-B6F in Thunderwave Cave's slot); their difficulty already
-     * fell back to 1, so draw from that set instead of paying a Plain Seed. */
-    if (dungeon->id < DUNGEON_OUT_ON_RESCUE)
-        return GetRandomItemForSet(setId, rand1, rand2);
-    return ITEM_ORAN_BERRY;
-#else
     if (dungeon->id < DUNGEON_OUT_ON_RESCUE && dungeon->floor < sDungeonFloorCount[dungeon->id]) {
         return GetRandomItemForSet(setId, rand1, rand2);
     }
     else {
         return ITEM_PLAIN_SEED;
     }
-#endif
 }
 
 bool8 IsNotValidDungeon(u8 dungeon)

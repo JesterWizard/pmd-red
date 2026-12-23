@@ -40,7 +40,6 @@
 #include "random.h"
 #include "sprite.h"
 #include "weather.h"
-#include "sky_story.h"
 
 extern OpenedFile *gDungeonPaletteFile;
 extern RGB_Struct gUnknown_202ECA4[33];
@@ -120,15 +119,6 @@ void sub_80847D4(void)
     gDungeon->unk1356C = FALSE;
     UpdateMinimap();
 
-#ifdef SKY_STORY
-    if (SkyStory_TrySetBeachCavePitCutscene() || SkyStory_TrySetMtBristlePeakCutscene()
-        || SkyStory_TrySetSteamCavePeakCutscene() || SkyStory_TrySetAmpClearingCutscene()
-        || SkyStory_TrySetUndergroundLakeCutscene() || SkyStory_TrySetCrystalLakeCutscene()) {
-        FlushTempCutsceneFlags();
-        return;
-    }
-#endif
-
     for (i = 0; i < 999 && sFixedRoomCutsceneLookup[i].fixedRoomNum != FIXED_ROOM_NONE; i++) {
         fixedRoomNumber = gDungeon->fixedRoomNumber;
 
@@ -169,12 +159,6 @@ static void sub_8084854(const FixedRoomCutsceneData *data)
 
 bool8 ShouldShowDungeonBanner(void)
 {
-#ifdef SKY_STORY
-    /* Mt. Bristle Peak: EoS shows the peak's banner before m03a0801 on the
-     * ground; the fight comes in without one. */
-    if (SkyStory_IsMtBristle(gDungeon->unk644.dungeonLocation.id) && SkyStory_IsMtBristlePeakRun())
-        return FALSE;
-#endif
     return TRUE;
 }
 
@@ -201,26 +185,6 @@ void sub_80848F0(void)
         case CUTSCENE_SINISTER_WOODS_POSTSTORY:
             sub_8086F00();
             break;
-#ifdef SKY_STORY
-        case CUTSCENE_BEACH_CAVE_PIT:
-            SkyStory_BeachCavePitSetup();
-            break;
-        case CUTSCENE_MT_BRISTLE_PEAK:
-            SkyStory_MtBristlePeakSetup();
-            break;
-        case CUTSCENE_STEAM_CAVE_PEAK:
-            SkyStory_SteamCavePeakSetup();
-            break;
-        case CUTSCENE_AMP_CLEARING:
-            SkyStory_AmpClearingSetup();
-            break;
-        case CUTSCENE_UNDERGROUND_LAKE:
-            SkyStory_UndergroundLakeSetup();
-            break;
-        case CUTSCENE_CRYSTAL_LAKE:
-            SkyStory_CrystalLakeSetup();
-            break;
-#endif
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT1:
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT2:
             sub_8087230();
@@ -395,26 +359,6 @@ void DisplayPreFightDialogue(void)
         case CUTSCENE_SINISTER_WOODS_POSTSTORY:
             sub_8087130();
             break;
-#ifdef SKY_STORY
-        case CUTSCENE_BEACH_CAVE_PIT:
-            SkyStory_BeachCavePitPreFightDialogue();
-            break;
-        case CUTSCENE_MT_BRISTLE_PEAK:
-            SkyStory_MtBristlePeakPreFightDialogue();
-            break;
-        case CUTSCENE_STEAM_CAVE_PEAK:
-            SkyStory_SteamCavePeakPreFightDialogue();
-            break;
-        case CUTSCENE_AMP_CLEARING:
-            SkyStory_AmpClearingPreFightDialogue();
-            break;
-        case CUTSCENE_UNDERGROUND_LAKE:
-            SkyStory_UndergroundLakePreFightDialogue();
-            break;
-        case CUTSCENE_CRYSTAL_LAKE:
-            SkyStory_CrystalLakePreFightDialogue();
-            break;
-#endif
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT1:
             ZapdosPreFightDialogue();
             break;
@@ -603,26 +547,6 @@ void HandleBossFaint_Async(Entity *entity, u8 monsterBehavior, bool8 transformed
         case CUTSCENE_SINISTER_WOODS_ATTEMPT2:
             HandleMeaniesBossFaint(monsterBehavior, gDungeon->cutscene);
             break;
-#ifdef SKY_STORY
-        case CUTSCENE_BEACH_CAVE_PIT:
-            SkyStory_HandleBeachCavePitBossFaint(monsterBehavior);
-            break;
-        case CUTSCENE_MT_BRISTLE_PEAK:
-            SkyStory_HandleMtBristlePeakBossFaint(monsterBehavior);
-            break;
-        case CUTSCENE_STEAM_CAVE_PEAK:
-            SkyStory_HandleSteamCavePeakBossFaint(monsterBehavior);
-            break;
-        case CUTSCENE_AMP_CLEARING:
-            SkyStory_HandleAmpClearingBossFaint(entity);
-            break;
-        case CUTSCENE_UNDERGROUND_LAKE:
-            SkyStory_HandleUndergroundLakeBossFaint(monsterBehavior);
-            break;
-        case CUTSCENE_CRYSTAL_LAKE:
-            SkyStory_HandleCrystalLakeBossFaint(monsterBehavior);
-            break;
-#endif
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT1:
         case CUTSCENE_MT_THUNDER_PEAK_ATTEMPT2:
         case CUTSCENE_MT_THUNDER_PEAK_POSTSTORY:
@@ -1460,7 +1384,7 @@ void sub_8085F78(void)
     }
 }
 
-bool8 ItemInInventoryOrHeld(ItemId id)
+bool8 ItemInInventoryOrHeld(u8 id)
 {
     s32 i;
 

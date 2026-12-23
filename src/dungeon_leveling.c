@@ -1,4 +1,3 @@
-#include "sky_exclusive.h"
 #include "global.h"
 #include "globaldata.h"
 #include "runtime.h"
@@ -29,9 +28,6 @@
 #include "structs/str_pokemon.h"
 #include "dungeon_pos_data.h"
 #include "dungeon_music.h"
-#ifdef SKY_STORY
-#include "sky_story.h"
-#endif
 #include "dungeon_mon_spawn.h"
 #include "move_orb_effects_3.h"
 
@@ -52,10 +48,6 @@ static void sub_8072778(Entity *pokemon, Entity *target, u8 param_2, u8 param_3)
 static void sub_8072B24(Entity *entity, Move *moves);
 static void sub_8072B78(Entity *pokemon, Entity *target, s16 id);
 
-#ifdef SKY_STORY
-#define SKY_EXCL_EXP_PERCENT 12 /* EoS's EXCLUSIVE_ITEM_EXP_BOOST */
-#endif
-
 void AddExpPoints(Entity *pokemon, Entity *target, s32 exp)
 {
   s32 newExp;
@@ -66,11 +58,6 @@ void AddExpPoints(Entity *pokemon, Entity *target, s32 exp)
     exp *= gRuntimeConfig.exp_multiplier;
   if (IqSkillIsEnabled(target, IQ_EXP_ELITE))
     exp = (exp * 6) / 5;
-
-#ifdef SKY_STORY
-  if (SkyExcl_Has(target, EXCL_EXP))
-    exp = (exp * (100 + SKY_EXCL_EXP_PERCENT)) / 100;
-#endif
 
   info = GetEntInfo(target);
   if (info->level != 100) {
@@ -264,13 +251,9 @@ static void sub_807218C(Entity *pokemon)
 {
     EntityInfo *info;
     u8 buffer [400];
-#ifndef SKY_STORY
     s32 r1;
-#endif
     s32 r6;
-#ifndef SKY_STORY
     s32 r3;
-#endif
     struct MonDialogueSpriteInfo dialogueInfo;
     struct MonDialogueSpriteInfo *dialogueInfoPtr = NULL;
 
@@ -286,14 +269,6 @@ static void sub_807218C(Entity *pokemon)
     }
     if(sub_8070BC0(pokemon))
     {
-#ifdef SKY_STORY
-        /* Explorers of Sky demake: EoS's level-up lines; the leader (hero)
-         * has none. */
-        if (SkyStory_HasLevelUpLine(info))
-            SkyStory_TalkLine(buffer, pokemon, SKY_TALK_LEVEL_UP);
-        else
-            buffer[0] = 0;
-#else
         r3 = 0;
         r1 = info->id;
         if(info->joinedAt.id == DUNGEON_JOIN_LOCATION_CLIENT_POKEMON)
@@ -310,15 +285,11 @@ static void sub_807218C(Entity *pokemon)
                 r3 = 1;
         }
         sub_806A3D4(buffer, r1, 3, r3);
-#endif
     }
     else
     {
         strcpy(buffer, gUnknown_80FCF18);
     }
-#ifdef SKY_STORY
-    if (buffer[0] != 0)
-#endif
     DisplayDungeonMessage_Async(dialogueInfoPtr, buffer, 1);
     buffer[0] = 0;
 

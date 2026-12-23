@@ -5,9 +5,6 @@
 #include "dungeon_info.h"
 #include "event_flag.h"
 #include "pokemon.h"
-#ifdef SKY_STORY
-#include "sky_treasure.h"
-#endif
 
 extern u8 *gMissionRankText[];
 extern s32 gUnknown_80E80A0[];
@@ -48,18 +45,6 @@ u32 GetDungeonTeamRankPts(DungeonLocation *dungeon, u8 r1)
     return gUnknown_80E80A0[index];
 }
 
-
-#ifdef SKY_STORY
-/* The demo's jobs can be on floors past what Red's tables know (Drenched Bluff
- * B4F-B6F in Thunderwave Cave's slot). They draw from the difficulty's set
- * (src/dungeon_info.c); "draw until the extra items differ" still gives up
- * after 32 draws, so the extra item may repeat. */
-static EWRAM_INIT s32 sSkyRewardTries = 0;
-#define SKY_REWARD_RETRY_CAP && (++sSkyRewardTries & 31) != 0
-#else
-#define SKY_REWARD_RETRY_CAP
-#endif
-
 void sub_803C21C(WonderMail *param_1, MissionRewards *rewards)
 {
     s32 index;
@@ -93,7 +78,7 @@ void sub_803C21C(WonderMail *param_1, MissionRewards *rewards)
             rewards->itemRewards[0] = param_1->itemReward;
             do {
                 sub_803C37C(&param_1->dungeonSeed.location, param_1->missionType, &rewards->itemRewards[1]);
-            } while (rewards->itemRewards[0] == rewards->itemRewards[1] SKY_REWARD_RETRY_CAP);
+            } while (rewards->itemRewards[0] == rewards->itemRewards[1]);
             break;
         case MONEY1:
             rewards->rewardType = 0;
@@ -113,38 +98,21 @@ void sub_803C21C(WonderMail *param_1, MissionRewards *rewards)
             rewards->itemRewards[0] = param_1->itemReward;
             do {
                 sub_803C37C(&param_1->dungeonSeed.location, param_1->missionType, &rewards->itemRewards[1]);
-            } while (rewards->itemRewards[0] == rewards->itemRewards[1] SKY_REWARD_RETRY_CAP);
+            } while (rewards->itemRewards[0] == rewards->itemRewards[1]);
             do {
                 do {
                     sub_803C37C(&param_1->dungeonSeed.location, param_1->missionType, &rewards->itemRewards[2]);
-                } while (rewards->itemRewards[0] == rewards->itemRewards[2] SKY_REWARD_RETRY_CAP);
-            } while (rewards->itemRewards[1] == rewards->itemRewards[2] SKY_REWARD_RETRY_CAP);
+                } while (rewards->itemRewards[0] == rewards->itemRewards[2]);
+            } while (rewards->itemRewards[1] == rewards->itemRewards[2]);
             break;
         case FRIEND_AREA:
             rewards->rewardType = 4;
             rewards->friendAreaReward = param_1->friendAreaReward;
             break;
-#ifdef SKY_STORY
-        /* EoS's treasure boxes and Eggs (src/sky_treasure.c): the box kind or the Egg's index */
-        case SKY_REWARD_TYPE_BOX:
-            rewards->rewardType = SKY_MISSION_REWARD_BOX;
-            rewards->itemRewards[0] = param_1->itemReward;
-            break;
-        case SKY_REWARD_TYPE_EGG:
-            rewards->rewardType = SKY_MISSION_REWARD_EGG;
-            rewards->itemRewards[0] = param_1->itemReward;
-            break;
-#endif
         default:
             rewards->rewardType = 5;
             break;
     }
-#ifdef SKY_STORY
-    /* EoS's jobs pay ten times Red's Poké (the boards and the reward show the
-     * whole amount); the guild keeps nine tenths, so the team's share is Red's
-     * amount (src/mission_reward.c, SKY_TEAM_SHARE). */
-    rewards->moneyReward *= 10;
-#endif
     CopyYellowMonsterNametoBuffer(rewards->clientName, param_1->clientSpecies);
     rewards->clientSpecies = param_1->clientSpecies;
     rewards->teamRankPtsReward = GetDungeonTeamRankPts(&param_1->dungeonSeed.location,param_1->missionType);

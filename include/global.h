@@ -9,14 +9,6 @@
 #include "config.h" // We need to define config before gba headers as print stuff needs the functions nulled before defines.
 #include "gba/gba.h"
 
-/* An item id. The sky build has Explorers of Sky's items past 255
- * (documentation/Features/EosItems.md); the vanilla build keeps Red's u8. */
-#ifdef SKY_STORY
-typedef u16 ItemId;
-#else
-typedef u8 ItemId;
-#endif
-
 #include "constants/global.h"
 #include "constants/monster.h"
 
@@ -72,15 +64,6 @@ static inline bool8 AreStringsDifferent(const u8 *str1, const u8 *str2)
 #ifndef UBFIX
 #define UBFIX
 #endif
-#endif
-
-// agbcc (the retail-matching build's compiler) predates C11's _Static_assert:
-// the same check as an extern array of size -1 when it fails (no storage, so
-// no bytes change).
-#if !defined(__STDC_VERSION__) || __STDC_VERSION__ < 201112L
-#define STATIC_ASSERT_CAT_(a, b) a##b
-#define STATIC_ASSERT_CAT(a, b) STATIC_ASSERT_CAT_(a, b)
-#define _Static_assert(cond, msg) extern char STATIC_ASSERT_CAT(gStaticAssert_, __LINE__)[(cond) ? 1 : -1]
 #endif
 
 #ifdef MODERN

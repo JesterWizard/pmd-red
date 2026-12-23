@@ -116,73 +116,6 @@ static const struct ScriptCommand gUnknown_8118350[] = {
     JUMP_LABEL(0),
 };
 
-/* Below the DEBUGINFO scripts: modern builds use __LINE__ there. */
-#ifdef SKY_STORY
-#include "sky_story.h"
-/* Object kinds the demake adds past the 70 vanilla gGroundObjectTypes
- * entries: type 1 (plain prop, no flags), hitbox from GroundObjectData. */
-static const struct GroundObjectTypeData sSkyGroundObjectTypes[] = {
-    [SKY_OBJ_TOTEM_POLE_1 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_TOTEM_POLE_2 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_GUILD_GATE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_EXPLORATION_KIT - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_DINNER - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_PEARL - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_OUTLAW_BOARD_PANEL - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_APPLE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_TOTEM_POLE_3 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_TOTEM_POLE_4 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_DOJO_WARP - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_BOARD_PANEL_BACK - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_DUGTRIO_HOLE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_TIME_GEAR - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_TIME_GEAR_GLOW - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_CRUMBLING_ROCK - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_SPLASH - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_LEAF - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_GEYSER - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_APPLE_TREE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_CAMP_SPARKLE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_RUNE_STONE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_RUNE_STONE_STILL - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    /* type 9 (flags 1 | 4): the team cannot walk through it, and A finds nothing (no 0x80 / 0x100); EoS H01P99A: DEC-169 */
-    [SKY_OBJ_SHARPEDO_BOULDER - SKY_OBJ_TOTEM_POLE_1] = { 9, 0, 0 },
-    [SKY_OBJ_LAKE_LIGHT_1 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_LAKE_LIGHT_2 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_LAKE_LIGHT_3 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_LAKE_WATER - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_SKULL_GAS - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_STEAM_2 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_STEAM_3 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_AMP_SPARKS - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_AMP_TIME_GEAR - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_LETTER - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_CRYSTAL_BLUE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_CRYSTAL_PURPLE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_CRYSTAL_RED - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_CRYSTAL_ORANGE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_CRYSTAL_YELLOW - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_CRYSTAL_GREEN - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_CRYSTAL_GLOW - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_CRYSTAL_WAY - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_CRYSTAL_VIEW_1 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_CRYSTAL_VIEW_2 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_CRYSTAL_VIEW_3 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_CRYSTAL_VIEW_4 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_KANGASKHAN_ROCK - SKY_OBJ_TOTEM_POLE_1] = { 5, 0, 0 }, /* as Red kind 15: solid, talked to */
-    [SKY_OBJ_S14P01A1 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_S14P01A2 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_S14P01A3 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_S14P01A4 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    /* the Assembly Post's sign in front of the crossroads' watering hole:
-     * solid and talked to (as EoS's NULL_6 hitbox there) */
-    [SKY_OBJ_ASSEMBLY_SIGN - SKY_OBJ_TOTEM_POLE_1] = { 5, 0, 0 },
-    [SKY_OBJ_BIDOOF_DIARY - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_SUNFLORA_DIARY - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_DIMENSION_HOLE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-};
-#endif
-
 static const s16 gUnknown_81183A0[] = {
 -1,
 0x800,
@@ -361,11 +294,7 @@ s32 GroundObject_Add(s32 id_, const GroundObjectData *objectData, s32 group_, s3
         else {
           sVar4 = GetScriptVarValue(NULL,FLAG_KIND);
           if (sVar4 == 0) {
-#ifdef SKY_STORY
-            sVar3 = 0x1c; /* one team base (see GetAdjustedGroundMap) */
-#else
             sVar3 = GetScriptVarValue(NULL,BASE_KIND) + 0x1c;
-#endif
           }
           else {
             sVar3 = sVar4 + 0x2b;
@@ -374,11 +303,6 @@ s32 GroundObject_Add(s32 id_, const GroundObjectData *objectData, s32 group_, s3
         }
       }
 
-#ifdef SKY_STORY
-      if (kind >= SKY_OBJ_TOTEM_POLE_1)
-          typeDataPtr = (struct GroundObjectTypeData *)&sSkyGroundObjectTypes[kind - SKY_OBJ_TOTEM_POLE_1];
-      else
-#endif
       typeDataPtr = &gGroundObjectTypes[kind];
 
       if (id < 0) {
@@ -489,13 +413,6 @@ s32 GroundObject_Add(s32 id_, const GroundObjectData *objectData, s32 group_, s3
         parent->unk13E = 0x800;
         parent->directionRelated = 1;
         parent->unk140 = 0;
-#ifdef SKY_STORY
-        /* The Dimensional Hole keeps its sprite slot while the camera is away
-         * (as the actors do): a sprite evicted for a newcomer only comes back
-         * on a new animation. */
-        if (parent->kind == SKY_OBJ_DIMENSION_HOLE)
-            parent->flags |= 0x20000000;
-#endif
         sub_80A75CC(&parent->unk144,id,parent->kind, parent->flags);
       }
 

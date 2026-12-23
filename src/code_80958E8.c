@@ -3,10 +3,6 @@
 #include "code_803C1B4.h"
 #include "code_803C1D0.h"
 #include "code_80958E8.h"
-#ifdef SKY_STORY
-#include "monster_files_table.h"
-#include "monster_gfx.h"
-#endif
 #include "code_80A26CC.h"
 #include "rescue_scenario.h"
 #include "constants/dungeon.h"
@@ -23,15 +19,7 @@
 #include "event_flag.h"
 #include "rescue_team_info.h"
 #include "runtime.h"
-#ifdef SKY_STORY
-#include "sky_story.h"
-#ifdef SKY_STORY
-#include "sky_treasure.h"
-#endif
-#endif
 
-/* The sky build generates jobs again for EoS's Job Bulletin Board and Outlaw
- * Notice Board (guild B1F); see SkyStory_JobDungeons for the dungeons. */
 static const u8 sPossibleMissionTypes[8] = {
     WONDER_MAIL_MISSION_TYPE_RESCUE_CLIENT,
     WONDER_MAIL_MISSION_TYPE_RESCUE_TARGET,
@@ -51,12 +39,7 @@ static EWRAM_DATA s16 sMailJobSpecies[MONSTER_MAX] = { 0 };
 static EWRAM_DATA s32 sMailJobSpeciesCount = { 0 };
 static EWRAM_DATA u8 sMailJobDungeons[64] = { 0 };
 static EWRAM_DATA s32 sMailJobDungeonCount = { 0 };
-#ifdef SKY_STORY
-/* jobs only ask for items below ITEM_FIRST_CUSTOM; EWRAM is nearly full */
-static EWRAM_DATA u8 sMailJobItemStack[ITEM_FIRST_CUSTOM] = { 0 };
-#else
 static EWRAM_DATA u8 sMailJobItemStack[NUMBER_OF_ITEM_IDS] = { 0 };
-#endif
 static EWRAM_DATA s32 sMailJobItemCount = { 0 };
 static EWRAM_DATA u8 sMailJobItemDungeon = { 0xFF };
 static EWRAM_DATA bool8 sMailJobGenActive = { 0 };
@@ -184,11 +167,6 @@ bool8 ValidateWonderMail(WonderMail *data)
         if(data->missionType == WONDER_MAIL_MISSION_TYPE_FIND_ITEM && xxx_bit_lut_lookup_8091E50(data->dungeonSeed.location.id, data->targetItem) == 0)
             return FALSE;
 
-#ifdef SKY_STORY
-        /* EoS's treasure boxes and Eggs (src/sky_treasure.c): itemReward is a box kind or an Egg index */
-        if (data->rewardType == SKY_REWARD_TYPE_BOX || data->rewardType == SKY_REWARD_TYPE_EGG)
-            return SkyTreasure_IsValidMailReward(data->rewardType, data->itemReward);
-#endif
         if(data->rewardType == BLANK_4 || data->rewardType == END_REWARDS || data->rewardType > END_REWARDS)
             return FALSE;
 
@@ -250,14 +228,8 @@ static bool8 GenerateMailJobInfo(WonderMail *mail)
         mail->targetSpecies = sMailJobSpecies[RandInt(sMailJobSpeciesCount)];
     }
     else {
-#ifdef SKY_STORY
-        /* species the sky build links (SkyJobSpeciesHasSprite) */
-        mail->clientSpecies = MONSTER_STARLY;
-        mail->targetSpecies = MONSTER_SHELLOS;
-#else
         mail->clientSpecies = 0x10;
         mail->targetSpecies = 0x122;
-#endif
     }
 
     if (mail->missionType != WONDER_MAIL_MISSION_TYPE_RESCUE_TARGET
@@ -505,55 +477,6 @@ static u8 sub_8095F28(u8 param_1)
   }
 }
 
-#ifdef SKY_STORY
-/* TRUE when the species' sprite is linked in the sky build: a sprite left out
- * by tools/sky_sprite_keep.py opens the Decoy doll (src/monster_files_table.c,
- * whose ax entries are by species: "ax%03d", species - 1). */
-static bool8 SkyJobSpeciesHasSprite(s32 species)
-{
-  if (species <= MONSTER_NONE || species > MONSTER_MAX - 1 || species == MONSTER_DECOY)
-    return FALSE;
-  return gMonsterFiles[species - 1].data != (const void *)&gAxDecoy;
-}
-
-#endif
-#ifdef SKY_STORY
-/* Test hook (SKY_DEBUG_JOBS_DONE, SKY_JOB_REWARD_DEBUG_EVENT): two jobs done
- * in Drenched Bluff (Red's Thunderwave Cave) as a job run leaves them: an
- * outlaw (Starly's request: Shellos, Poké) and a rescue (Bidoof's request for
- * Chingling, Poké and an Oran Berry). */
-void SkyJobs_DebugDone(void)
-{
-  static const struct { u8 missionType, rewardType, item; s16 client, target; } jobs[] = {
-    { WONDER_MAIL_MISSION_TYPE_OUTLAW_HUNT, MONEY, ITEM_NOTHING, MONSTER_STARLY, MONSTER_SHELLOS },
-    { WONDER_MAIL_MISSION_TYPE_RESCUE_TARGET, MONEY_EXTRA, ITEM_ORAN_BERRY, MONSTER_BIDOOF, MONSTER_CHINGLING },
-  };
-  s32 i;
-
-  for (i = 0; i < (s32)ARRAY_COUNT(jobs); i++) {
-    WonderMail *mail = &gUnknown_203B490->jobSlots[i];
-
-    memset(mail, 0, sizeof(*mail));
-    mail->mailType = MAIL_TYPE_UNK9;
-    mail->missionType = jobs[i].missionType;
-    mail->dungeonSeed.location.id = DUNGEON_THUNDERWAVE_CAVE;
-    mail->dungeonSeed.location.floor = 3 + i;
-    mail->dungeonSeed.seed = 7;
-    mail->clientSpecies = jobs[i].client;
-    mail->targetSpecies = jobs[i].target;
-    mail->rewardType = jobs[i].rewardType;
-    mail->itemReward = jobs[i].item;
-  }
-#if defined(DEBUG_SKY_TREASURE) && DEBUG_SKY_TREASURE == 2
-  /* (make DEBUG_SKY_TREASURE=2, the "jobtreasure" ROM): a Sinister Box and an Egg instead */
-  gUnknown_203B490->jobSlots[0].rewardType = SKY_REWARD_TYPE_BOX;
-  gUnknown_203B490->jobSlots[0].itemReward = ITEM_SINISTER_BOX - ITEM_FIRST_BOX;
-  gUnknown_203B490->jobSlots[1].rewardType = SKY_REWARD_TYPE_EGG;
-  gUnknown_203B490->jobSlots[1].itemReward = 0;
-#endif
-}
-#endif
-
 static void BeginMailJobGeneration(void)
 {
   s32 i;
@@ -563,30 +486,13 @@ static void BeginMailJobGeneration(void)
 
   sMailJobSpeciesCount = 0;
   for (i = 1; i < MONSTER_MAX; i++) {
-#ifdef SKY_STORY
-    /* Wonder Mail stores species in 9 bits (shared with rescue passwords). */
-    if (i >= (1 << 9))
-      break;
-#endif
-#ifdef SKY_STORY
-    /* a client, target or outlaw is drawn in the dungeon and at the guild's
-     * job rewards: only species whose sprite the sky build links
-     * (tools/sky_sprite_keep.py), not the Decoy doll the others open */
-    if (!SkyJobSpeciesHasSprite(i))
-      continue;
-#endif
     if (sub_803C110(i) != 0) {
       sMailJobSpecies[sMailJobSpeciesCount] = i;
       sMailJobSpeciesCount++;
     }
   }
 
-#ifdef SKY_STORY
-  /* EoS's: by the story, not by Red's conquered dungeons */
-  sMailJobDungeonCount = SkyStory_JobDungeons(sMailJobDungeons);
-#else
   sMailJobDungeonCount = sub_80A29B0(sMailJobDungeons);
-#endif
   if (sMailJobDungeonCount == 0) {
     sMailJobDungeons[0] = DUNGEON_TINY_WOODS;
     sMailJobDungeons[1] = DUNGEON_THUNDERWAVE_CAVE;
@@ -1026,12 +932,6 @@ void SortPelipperJobs(void)
     }
 }
 
-#ifdef SKY_STORY
-#define SKY_ROLL_TREASURE_REWARD(mail) SkyTreasure_RollJobReward(mail)
-#else
-#define SKY_ROLL_TREASURE_REWARD(mail)
-#endif
-
 void GeneratePelipperJobs(void)
 {
   s32 range;
@@ -1115,21 +1015,18 @@ void GeneratePelipperJobs(void)
                                     WONDER_MAIL_MISSION_TYPE_RESCUE_CLIENT))
         break;
       gUnknown_203B490->pelipperBoardJobs[index].rewardType = RandRange(MONEY, BLANK_4);
-      SKY_ROLL_TREASURE_REWARD(&gUnknown_203B490->pelipperBoardJobs[index]);
     }
     for (filled = 0; filled < outlawQuota && index <= range; filled++, index++) {
       if (!GenerateMailJobInfoForced(&gUnknown_203B490->pelipperBoardJobs[index],
                                     WONDER_MAIL_MISSION_TYPE_OUTLAW_HUNT))
         break;
       gUnknown_203B490->pelipperBoardJobs[index].rewardType = RandRange(MONEY, BLANK_4);
-      SKY_ROLL_TREASURE_REWARD(&gUnknown_203B490->pelipperBoardJobs[index]);
     }
   }
   else {
     for (; index <= range; index++) {
       if (!GenerateMailJobInfo(&gUnknown_203B490->pelipperBoardJobs[index])) break;
       gUnknown_203B490->pelipperBoardJobs[index].rewardType = RandRange(MONEY, BLANK_4);
-      SKY_ROLL_TREASURE_REWARD(&gUnknown_203B490->pelipperBoardJobs[index]);
     }
   }
   EndMailJobGeneration();

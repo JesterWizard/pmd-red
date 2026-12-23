@@ -126,7 +126,7 @@ static void ApplyPermanentJuiceEffect(Pokemon *mon, u8 itemId);
 static void ApplyMiracleBonus(Pokemon *mon);
 static void ShowNextStatSystemMessage(void);
 static void ShowNextIqSkillMessage(void);
-static bool8 IsJuiceFoodItem(ItemId itemId);
+static bool8 IsJuiceFoodItem(u8 itemId);
 static bool8 TeamHasJuiceFood(void);
 static void CollectTeamMons(void);
 
@@ -172,10 +172,6 @@ u32 SaveSpindaCafeData(u8 *buffer, u32 bufLen)
     WriteBits(&seri, &gSpindaCafeData.itemsRecycled, 16);
     WriteBits(&seri, &gSpindaCafeData.catalogTier, 8);
     WriteBits(&seri, &gSpindaCafeData.ticketType, 8);
-#ifdef SKY_STORY
-    WriteBits(&seri, &gSpindaCafeData.offer, 8);
-    WriteBits(&seri, &gSpindaCafeData.offerDay, 16);
-#endif
     FinishBitSerializer(&seri);
     return seri.count;
 }
@@ -189,17 +185,13 @@ u32 RestoreSpindaCafeData(u8 *buffer, u32 bufLen)
     ReadBits(&seri, &gSpindaCafeData.itemsRecycled, 16);
     ReadBits(&seri, &gSpindaCafeData.catalogTier, 8);
     ReadBits(&seri, &gSpindaCafeData.ticketType, 8);
-#ifdef SKY_STORY
-    ReadBits(&seri, &gSpindaCafeData.offer, 8);
-    ReadBits(&seri, &gSpindaCafeData.offerDay, 16);
-#endif
     FinishBitSerializer(&seri);
     if (gSpindaCafeData.catalogTier == 0)
         gSpindaCafeData.catalogTier = GetSpindaCafeCatalogTier();
     return seri.count;
 }
 
-static bool8 IsJuiceFoodItem(ItemId itemId)
+static bool8 IsJuiceFoodItem(u8 itemId)
 {
     u8 cat;
 
@@ -704,20 +696,20 @@ static void ApplyJuiceDrink(Pokemon *mon)
             sJuiceWork->reactEmotion = EMOTION_JOYOUS;
         }
         else if (sJuiceWork->wasGummi) {
-            sJuiceWork->reactEmotion = EMOTION_JOYOUS;
+            sJuiceWork->reactEmotion = EMOTION_HAPPY;
         }
         else if (sJuiceWork->msgCount > 0 || mon->IQ != iqBefore) {
-            sJuiceWork->reactEmotion = EMOTION_JOYOUS;
+            sJuiceWork->reactEmotion = EMOTION_HAPPY;
         }
         else {
-            sJuiceWork->reactEmotion = EMOTION_NORMAL;
+            sJuiceWork->reactEmotion = EMOTION_SAD;
         }
     }
     else if (sJuiceWork->msgCount > 0 || mon->IQ != iqBefore) {
-        sJuiceWork->reactEmotion = EMOTION_JOYOUS;
+        sJuiceWork->reactEmotion = EMOTION_HAPPY;
     }
     else {
-        sJuiceWork->reactEmotion = EMOTION_NORMAL;
+        sJuiceWork->reactEmotion = EMOTION_SAD;
     }
 
     if (mon->IQ < 1)
@@ -845,7 +837,7 @@ static void UpdateJuiceDialogue(void)
             CreateDialogueBoxAndPortrait(SPINDA_INFO, 0, sJuiceWork->monPortraitPtr, 0x10D);
             break;
         case JUICE_NO_FOOD:
-            SetSpindaEmotion(EMOTION_WORRIED);
+            SetSpindaEmotion(EMOTION_SAD);
             sJuiceWork->fallbackState = JUICE_MAIN_PROMPT;
             CreateDialogueBoxAndPortrait(SPINDA_NO_FOOD, 0, sJuiceWork->monPortraitPtr, 0x10D);
             break;
@@ -859,7 +851,7 @@ static void UpdateJuiceDialogue(void)
             sub_801A8D0(TRUE);
             break;
         case JUICE_NOT_FOOD:
-            SetSpindaEmotion(EMOTION_NORMAL);
+            SetSpindaEmotion(EMOTION_SAD);
             sJuiceWork->fallbackState = JUICE_MAIN_PROMPT;
             CreateDialogueBoxAndPortrait(SPINDA_NOT_FOOD, 0, sJuiceWork->monPortraitPtr, 0x10D);
             break;
@@ -870,14 +862,13 @@ static void UpdateJuiceDialogue(void)
                 sJuiceWork->menuItems, sJuiceWork->menuRestrict, 4, 0, sJuiceWork->monPortraitPtr, 0xC);
             break;
         case JUICE_MIXING:
-            /* The café script's Spinda dance shows EoS's Added/shake/stir lines. */
-            SetSpindaEmotion(EMOTION_JOYOUS);
+            SetSpindaEmotion(EMOTION_HAPPY);
             sJuiceWork->servePending = TRUE;
             sJuiceWork->fallbackState = JUICE_ORDERED;
-            sub_8090E14(gFormatBuffer_Items[0], &sJuiceWork->item, 0);
+            CreateDialogueBoxAndPortrait(SPINDA_MIXING, 0, sJuiceWork->monPortraitPtr, 0x10D);
             break;
         case JUICE_SERVING:
-            SetSpindaEmotion(EMOTION_JOYOUS);
+            SetSpindaEmotion(EMOTION_HAPPY);
             sJuiceWork->fallbackState = JUICE_DRANK_SYS;
             CreateDialogueBoxAndPortrait(SPINDA_SERVE, 0, sJuiceWork->monPortraitPtr, 0x10D);
             break;
@@ -911,7 +902,7 @@ static void UpdateJuiceDialogue(void)
             ShowNextIqSkillMessage();
             break;
         case JUICE_BYE:
-            SetSpindaEmotion(EMOTION_JOYOUS);
+            SetSpindaEmotion(EMOTION_HAPPY);
             sJuiceWork->fallbackState = JUICE_EXIT;
             CreateDialogueBoxAndPortrait(SPINDA_BYE, 0, sJuiceWork->monPortraitPtr, 0x10D);
             break;

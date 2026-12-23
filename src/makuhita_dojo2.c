@@ -156,12 +156,6 @@ static s32 sub_8030668(void)
             counter++;
         }
     }
-#ifdef SKY_STORY
-    /* EoS's two postgame courses; the Explorer Maze is a one-floor fixed room
-     * (the received team's place) and the Final Maze EoS's 48 floors. */
-    sMakuhitaDojoWork2->unk0[counter++] = SCRIPT_DUNGEON_EXPLORER_MAZE;
-    sMakuhitaDojoWork2->unk0[counter++] = SCRIPT_DUNGEON_FINAL_MAZE;
-#endif
     return counter;
 }
 

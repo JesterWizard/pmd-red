@@ -1,5 +1,3 @@
-/* Red's Sinister Woods end (gs185). The sky build reuses the slot for
- * chapter 6's station (src/data/ground/sky/ground_data_d04p02_station.h). */
 #include "global.h"
 #include "data_script.h"
 

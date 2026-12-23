@@ -155,9 +155,6 @@ static const u32 sStatusSpriteMasks_InvisibleClassStatus[] = {
     [STATUS_INVISIBLE] = 0,
     [STATUS_TRANSFORMED] = 0,
     [STATUS_MOBILE] = 0,
-#ifdef SKY_STORY
-    [STATUS_SLIP] = 0,
-#endif
 };
 
 static const u32 sStatusSpriteMasks_BlinkerClassStatus[] = {
@@ -165,9 +162,6 @@ static const u32 sStatusSpriteMasks_BlinkerClassStatus[] = {
     [STATUS_BLINKER] = STATUS_SPRITE_BLINKER,
     [STATUS_CROSS_EYED] = STATUS_SPRITE_CROSS_EYED,
     [STATUS_EYEDROPS] = STATUS_SPRITE_EYEDROPS,
-#ifdef SKY_STORY
-    [STATUS_DROPEYE] = STATUS_SPRITE_BLINKER,
-#endif
 };
 
 static const u32 sStatusSpriteMasks_MuzzledStatus[] = {

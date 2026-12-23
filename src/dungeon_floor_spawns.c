@@ -22,7 +22,6 @@
 #include "runtime.h"
 #include "constants/fixed_rooms.h"
 #include "structs/dungeon_mapparam.h"
-#include "sky_story.h"
 
 /* PMD2 Marowak Dojo enemy levels by floor (B1F-B5F). EXP scales with level. */
 static const u8 sPmd2TrainingGroundLevels[] = {0, 1, 10, 20, 25, 35};
@@ -87,7 +86,7 @@ void sub_803D4AC(void)
 
 void SetFloorItemMonsterSpawns(void)
 {
-    s16 spArray[NUM_ITEM_CATEGORIES + NUMBER_OF_SPAWN_ITEM_IDS];
+    s16 spArray[NUM_ITEM_CATEGORIES + NUMBER_OF_ITEM_IDS];
     s32 i, j, k;
     OpenedFile *file;
     struct DungeonMapParam1 *strPtr;
@@ -96,10 +95,6 @@ void SetFloorItemMonsterSpawns(void)
     if (gDungeon->unk1C570.id == gDungeon->unk644.dungeonLocation2.id && gDungeon->unk1C570.floor == gDungeon->unk644.dungeonLocation2.floor) {
         /* Floors 3-5 share remapped B2F data; still refresh per-floor levels. */
         ApplyPmd2TrainingGroundOverrides();
-#ifdef SKY_STORY
-        SkyStory_ApplyFloorOverrides();
-        SkyStory_ApplyFloorItemOverrides();
-#endif
         return;
     }
 
@@ -116,17 +111,7 @@ void SetFloorItemMonsterSpawns(void)
         gDungeon->trapSpawnChances[i] = ((struct DungeonMapParam2 *)(file->data))->trapSpawnChances[strPtr->unk4][i];
     }
     for (i = 0; i < MONSTER_SPAWNS_ARR_COUNT - 1; i++) {
-#ifdef SKY_STORY
-        {
-            const FileSpawnPokemonData *src = &((struct DungeonMapParam2 *)(file->data))->monsterSpawns[strPtr->unk2][i];
-            gDungeon->fileMonsterSpawns[i].bits = src->bits;
-            gDungeon->fileMonsterSpawns[i].randNum[0] = src->randNum[0];
-            gDungeon->fileMonsterSpawns[i].randNum[1] = src->randNum[1];
-            gDungeon->fileMonsterSpawns[i].speciesHi = 0;
-        }
-#else
         gDungeon->fileMonsterSpawns[i] = ((struct DungeonMapParam2 *)(file->data))->monsterSpawns[strPtr->unk2][i];
-#endif
         if (ExtractSpeciesIndex(&gDungeon->fileMonsterSpawns[i]) == 0)
             break;
     }
@@ -136,19 +121,16 @@ void SetFloorItemMonsterSpawns(void)
     }
 
     ApplyPmd2TrainingGroundOverrides();
-#ifdef SKY_STORY
-    SkyStory_ApplyFloorOverrides();
-#endif
 
     for (i = 0; i < ITEM_SPAWN_TYPES_COUNT; i++)
     {
         u16 *src = ((struct DungeonMapParam2 *)(file->data))->itemSpawns[strPtr->unk6[i]];
         s32 arrId = 0;
 
-        for (j = 0; j < NUM_ITEM_CATEGORIES + NUMBER_OF_SPAWN_ITEM_IDS; ) {
+        for (j = 0; j < NUM_ITEM_CATEGORIES + NUMBER_OF_ITEM_IDS; ) {
             if (src[arrId] >= ITEM_SETS_SKIP_NUMBER) {
                 /* Clamp: a set encoded for a different item count must not overrun spArray. */
-                for (k = src[arrId] - ITEM_SETS_SKIP_NUMBER; k != 0 && j < NUM_ITEM_CATEGORIES + NUMBER_OF_SPAWN_ITEM_IDS; k--) {
+                for (k = src[arrId] - ITEM_SETS_SKIP_NUMBER; k != 0 && j < NUM_ITEM_CATEGORIES + NUMBER_OF_ITEM_IDS; k--) {
                     spArray[j++] = 0;
                 }
             }
@@ -164,14 +146,11 @@ void SetFloorItemMonsterSpawns(void)
             arrId++;
         }
 
-        for (j = 0; j < NUMBER_OF_SPAWN_ITEM_IDS; j++) {
+        for (j = 0; j < NUMBER_OF_ITEM_IDS; j++) {
             gDungeon->itemSpawns[i].itemValues[j] = spArray[arrId];
             arrId++;
         }
     }
-#ifdef SKY_STORY
-    SkyStory_ApplyFloorItemOverrides();
-#endif
 
     CloseFile(file);
 }
@@ -188,7 +167,7 @@ u8 GetRandomFloorTrap(void)
     return TRAP_CHESTNUT_TRAP;
 }
 
-ItemId GetRandomFloorItem(s32 spawnType)
+u8 GetRandomFloorItem(s32 spawnType)
 {
     s32 i;
     s32 rand = DungeonRandInt(ITEM_SETS_RANDOM_CAP + 1);
@@ -203,7 +182,7 @@ ItemId GetRandomFloorItem(s32 spawnType)
         return ITEM_POKE;
 
     rand = DungeonRandInt(ITEM_SETS_RANDOM_CAP + 1);
-    for (i = 0; i < NUMBER_OF_SPAWN_ITEM_IDS; i++) {
+    for (i = 0; i < NUMBER_OF_ITEM_IDS; i++) {
         if (gDungeon->itemSpawns[spawnType].itemValues[i] != 0 && GetItemCategory(i) == category && gDungeon->itemSpawns[spawnType].itemValues[i] >= rand) {
             return i;
         }

@@ -161,7 +161,7 @@ enum {
 typedef struct ItemSpawns
 {
     s16 categoryValues[NUM_ITEM_CATEGORIES];
-    s16 itemValues[NUMBER_OF_SPAWN_ITEM_IDS];
+    s16 itemValues[NUMBER_OF_ITEM_IDS];
 } ItemSpawns;
 
 struct unkStruct_Dungeon134_sub

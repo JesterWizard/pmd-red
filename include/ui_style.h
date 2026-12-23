@@ -16,9 +16,6 @@ bool8 UiStyleIsSky(void);
 
 /* Patch the gFontPalette master copy (call after it is (re)loaded). */
 void ApplyUiStyleToFontPalette(void);
-#ifdef SKY_STORY
-void SetUiStyleFrameColorOverride(s32 color);
-#endif
 /* Upload the style's frame tiles over the font chrome sheet in VRAM. */
 void LoadUiStyleChromeTiles(void);
 /* Apply a style change immediately (reloads chrome tiles and palette). */
@@ -28,25 +25,6 @@ void ApplyUiStyle(void);
  * the last tile row) drawn into the window graphics. */
 void GetUiStyleDialogueTopRows(u32 rows[4]);
 void GetUiStyleDialogueBottomRows(u32 rows[3]);
-#ifdef SKY_STORY
-/* Sky style (UiStyleIsSky): EoS's 52 px dialogue box in a 7-row window. */
-#define SKY_DIALOGUE_INSET 2   /* transparent pixel rows above and below */
-#define SKY_DIALOGUE_FRAME 5   /* frame rows top and bottom */
-void GetSkyDialogueTopTileRows(u32 rows[8]);
-void GetSkyDialogueBottomTileRows(u32 rows[6]);
-
-/* EoS's titled menu windows (dungeon submenus, measured on DeSmuME): title
- * 8 px in, a separator 12 px below the title's top (white, black shadow
- * under it) from 2 px in to 2 px short of the right edge, the first option
- * 18 px down, options 13 px in with the cursor 1 px in. EoS spaces options
- * 14 px apart on its 192 px screen; the GBA keeps Red's 12 px. */
-#define SKY_MENU_TITLE_X 8
-#define SKY_MENU_SEPARATOR_Y 12
-#define SKY_MENU_SEPARATOR_INSET 2
-#define SKY_MENU_FIRST_ENTRY_Y 18
-#define SKY_MENU_ENTRY_X 13
-#define SKY_MENU_ENTRY_HEIGHT 12
-#endif
 /* Dialogue (WINDOW_TYPE_0) left corner tilemap entries; flip H for the right. */
 u16 GetUiStyleDialogueCornerTile(bool8 bottom);
 /* Swap flipped left-hand frame pieces for the Sky right-hand tiles inside

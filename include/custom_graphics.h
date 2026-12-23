@@ -31,30 +31,7 @@
 #define POWER_STAR_HALF_CHR 0x8754
 #define MOVE_POWER_STAR_MAX 60 /* PMD2 Giga Impact base power */
 
-#ifdef SKY_STORY
-/* src/custom_graphics.c: the sky build's icon glyphs: the crossroads' Destination
- * marks (charmap ICON_STORY_DUNGEON, JOB_MARK_*) and EoS's list buttons (SKY_ICON_*) */
-#define SKY_MARK_STORY_CHR 0x8755
-#define SKY_MARK_JOB_CHR 0x8756     /* + Red's dungeon id (DUNGEON_TINY_WOODS 0 ... DUNGEON_MT_STEEL 2) */
-#define SKY_MARK_JOB_COUNT 3
-/* The dungeons the story opens later: Waterfall Cave, Apple Woods, Amp Plains,
- * Northern Desert, Quicksand Cave, Crystal Cave (src/custom_graphics.c) */
-#define SKY_MARK_LATE_JOB_CHR 0x8760
-#define SKY_MARK_LATE_JOB_COUNT 6
-/* EoS's buttons under a list (charmap SKY_ICON_*): list, close, page left, page right */
-#define SKY_ICON_LIST_CHR 0x8759
-#define SKY_ICON_CLOSE_CHR 0x875A
-#define SKY_ICON_LEFT_CHR 0x875B
-#define SKY_ICON_RIGHT_CHR 0x875C
-/* a blank of the marks' width (charmap ICON_BLANK_MARK): the crossroads' other names */
-#define SKY_MARK_BLANK_CHR 0x875D
-const unkChar *GetSkyIconChar(s32 chr);
-#endif
-
 /* Returns a replacement glyph for {POKE} when custom_graphics is on, else NULL. */
-#ifdef SKY_STORY
-extern bool8 gSkyMapUsesCoinBank; /* the ground map's palettes reach the coin's portrait bank */
-#endif
 const unkChar *GetCustomPokeCoinChar(s32 chr);
 
 /* Half-star glyph matching IQ STAR_BULLET palette (not gated on custom_graphics). */
@@ -75,9 +52,6 @@ const unkChar *GetRemappedIconChar(s32 chr, const unkChar *src);
 
 /* Dungeon: item-pink @ font 11. Town coin golds load on draw. */
 void ApplyCustomPokeCoinPalette(void);
-#ifdef SKY_STORY
-void SetSkyExclusiveNameColor(bool32 on);
-#endif
 
 /* Ensure coin colors before a town {POKE} glyph blit (bank 14, or 13 with portrait). */
 void ApplyPokeCoinPaletteForDraw(void);

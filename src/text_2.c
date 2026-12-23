@@ -7,7 +7,6 @@
 #include "custom_graphics.h"
 #include "dungeon_vram.h"
 #include "pmd2_font.h"
-#include "runtime.h"
 #include "ui_style.h"
 
 static void AddUnderScoreHighlightInternal(Window *windows, u32 windowId, s32 x, s32 y, s32 width, u32 color);
@@ -117,14 +116,7 @@ u32 DrawCharOnWindowInternal(Window *windows, s32 x, s32 y, u32 chr, u32 color, 
                     visTop = 0;
                 if (visBot > 15)
                     visBot = 15;
-                if (visBot - visTop >= 5
-#ifdef SKY_STORY
-                 /* EoS's 13 px lines: the block where it is holds the whole
-                  * coin, and the shift would cut its top off (line 3). */
-                 && (oyAlign + (y & 7) + POKE_COIN_ART_TOP + POKE_COIN_ART_HEIGHT > POKE_COIN_SIZE
-                     || !UiStyleIsSky())
-#endif
-                ) {
+                if (visBot - visTop >= 5) {
                     blitY += 8;
                     oy = newOy;
                 }
@@ -176,13 +168,6 @@ u32 DrawCharOnWindowInternal(Window *windows, s32 x, s32 y, u32 chr, u32 color, 
         else if (chr == 0x8199)
             y -= 2;
     }
-#ifdef SKY_STORY
-    /* The PMD2 font has no accented letters, so é ("Pokémon") is Red's
-     * glyph, whose letter sits 1 px lower than the PMD2 lowercase: it hung
-     * below the line and lost its bottom row in one-line windows. */
-    if (gCurrentCharmap == 0 && chr >= 0xE0 && chr <= 0xFF && y > 0 && gRuntimeConfig.pmd2_font)
-        y -= 1;
-#endif
 
     sp0 = GetCharacter(chr);
     local_44 = sp0->unk0;
@@ -968,11 +953,6 @@ const unkChar *GetCharacter(s32 chr)
 
     if (custom != NULL)
         return custom;
-#ifdef SKY_STORY
-    custom = GetSkyIconChar(chr);
-    if (custom != NULL)
-        return custom;
-#endif
 
     custom = GetPowerStarChar(chr);
     if (custom != NULL)
@@ -1224,34 +1204,13 @@ static bool8 xxx_update_bg_vram(Window *windows)
             /* First 4 tile rows as-is (vanilla hardcoded 0xD00 for a 26-wide box;
              * the café's 8bpp dialogue is 25 wide), then the 5th row gets the
              * bottom frame rows. */
-#ifdef SKY_STORY
-            /* The Sky dialogue box is 6 tiles tall: frame the last one. */
-            s32 topBytes = window->width * (window->height - 1) * 32;
-#else
             s32 topBytes = window->width * 4 * 32;
-#endif
 
             CpuCopy(window->unk28, window->winGFX, topBytes);
             // The reason for the casts is because we want to add topBytes directly to pointers. Because pointers are u32, without the casts, it would multiply the value by 4.
             r2 = (u32 *)(((u8 *)window->winGFX) + topBytes);
             r1 = (u32 *)(((u8 *)window->unk28) + topBytes);
             GetUiStyleDialogueBottomRows(bottomRows);
-#ifdef SKY_STORY
-            if (UiStyleIsSky()) {
-                u32 skyRows[6];
-
-                GetSkyDialogueBottomTileRows(skyRows);
-                for (j = 0; j < window->width; j++) {
-                    s32 r;
-                    *(r1++) = *(r2++);
-                    for (r = 0; r < 6; r++)
-                        *(r1++) = skyRows[r];
-                    *(r1++) = 0;
-                    r2 += 7;
-                }
-            }
-            else
-#endif
             for (j = 0; j < window->width; j++) {
                 *(r1++) = *(r2++);
                 *(r1++) = *(r2++);
@@ -1439,13 +1398,6 @@ void DrawWindowBg(const WindowTemplate *window, DungeonPos *pos)
             if (window->type == WINDOW_TYPE_0) {
                 yStart += 8;
                 yEnd = ((window->pos.y + pos->y + window->height) * 8) - 3;
-#ifdef SKY_STORY
-                /* The fill starts 3 px inside the box, as Red's does. */
-                if (UiStyleIsSky()) {
-                    yStart += SKY_DIALOGUE_INSET;
-                    yEnd -= SKY_DIALOGUE_INSET;
-                }
-#endif
             }
             if (yStart < 0)
                 yStart = 0;
@@ -1506,19 +1458,6 @@ void PrepareTextbox_8008C6C(Window *windows, u32 windowId)
         u32 topRows[4];
 
         GetUiStyleDialogueTopRows(topRows);
-#ifdef SKY_STORY
-        if (UiStyleIsSky()) {
-            u32 skyRows[8];
-
-            GetSkyDialogueTopTileRows(skyRows);
-            for (i = 0; i < window->width; i++) {
-                s32 r;
-                for (r = 0; r < 8; r++)
-                    *(ptr++) = skyRows[r];
-            }
-        }
-        else
-#endif
         for (i = 0; i < window->width; i++) {
             *(ptr++) = topRows[0];
             *(ptr++) = topRows[1];
@@ -1540,20 +1479,8 @@ void PrepareTextbox_8008C6C(Window *windows, u32 windowId)
 
         GetUiStyleHeaderLineColors(&lineTop, &lineShadow);
         window->unk46 = TRUE;
-#ifdef SKY_STORY
-        if (UiStyleIsSky()) {
-            /* EoS's title separator (SKY_MENU_SEPARATOR_*). */
-            s32 w = window->width * 8 - 2 * SKY_MENU_SEPARATOR_INSET;
-
-            AddUnderScoreHighlightInternal(windows, windowId, SKY_MENU_SEPARATOR_INSET, SKY_MENU_SEPARATOR_Y, w, lineTop);
-            AddUnderScoreHighlightInternal(windows, windowId, SKY_MENU_SEPARATOR_INSET, SKY_MENU_SEPARATOR_Y + 1, w, lineShadow);
-        }
-        else
-#endif
-        {
-            AddUnderScoreHighlightInternal(windows, windowId, 0, 10, window->width * 8, lineTop);
-            AddUnderScoreHighlightInternal(windows, windowId, 0, 11, window->width * 8, lineShadow);
-        }
+        AddUnderScoreHighlightInternal(windows, windowId, 0, 10, window->width * 8, lineTop);
+        AddUnderScoreHighlightInternal(windows, windowId, 0, 11, window->width * 8, lineShadow);
         window->unk46 = FALSE;
     }
 

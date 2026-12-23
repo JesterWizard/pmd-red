@@ -185,100 +185,6 @@ void sub_8003810(u16 idx, RGB_Array param_2)
     sUpdatePaletteFade = TRUE;
 }
 
-#ifdef SKY_STORY
-RGB_Array SkyPaletteFade_GetColor(u16 idx)
-{
-    return sRGBPaletteBuffer[idx].asArr;
-}
-
-/* A palette row's brightness fade (0 black .. 256 as it is); 256 when the row
- * has another kind of fade. */
-s32 SkyPaletteFade_GetBrightness(u16 row)
-{
-    PaletteFadeEntry *e = &sPaletteFadeTable[row];
-
-    if (e->applyFadeToSingle != ApplySinglePaletteBrightness)
-        return MAX_FADE_AMOUNT;
-    return e->fadeAmount >= MAX_FADE_AMOUNT ? MAX_FADE_AMOUNT : (e->fadeAmount < 0 ? 0 : e->fadeAmount);
-}
-
-/* EoS screen_FlushOut in a dimensional scream's vision (m03d0812, m03d0313):
- * the map and the sprites half way to a deep violet, the text windows'
- * palettes (BG 14-15, OBJ 15) as they are. Measured in melonDS against
- * D03P41A's palette: each colour becomes (colour + (16, 0, 112)) / 2. Applied
- * under the fades (to the colours they start from), so fades to black or
- * white still end black or white. */
-/* The same call tints other scenes otherwise (measured in melonDS against the
- * levels' own colours, per channel): m14d0812's memory of Mesprit
- * (D15P41A) warm (R, G x3/4, B x1/2); m15b0904's vision of Crystal Lake
- * (D17P34A) blue (R x1/2, G x9/16, B). The call's third argument picks the
- * tint: 8 (every memory or flashback: m02d0112, m03d0312, m03d0812 sector 0,
- * m09d0212, ... the same warm on every level measured), 6 (the scream's
- * visions) violet or blue. Mode: 0 off, 1 violet, 2 warm, 3 blue;
- * SKY_TINT_STONE + k (k 0-16): k/16 of the way to a darkened grey, for the
- * Time Gear's theft (src/sky_scream.c's time stop). */
-static EWRAM_INIT u8 sSkyVisionTint = 0;
-
-void SkyPaletteFade_SetVisionTint(u8 mode)
-{
-    s32 i;
-
-    if (mode > 3 && (mode < SKY_TINT_STONE || mode > SKY_TINT_STONE + 16))
-        mode = 1;
-    if (sSkyVisionTint == mode)
-        return;
-    sSkyVisionTint = mode;
-    for (i = 0; i < PALETTE_FADE_ENTRY_COUNT - 1; i++)
-        sPaletteFadeTable[i].active = TRUE;
-    sUpdatePaletteFade = TRUE;
-}
-
-static bool8 SkyVisionTintRow(s32 row)
-{
-    return sSkyVisionTint != 0 && (row < 14 || (row >= 16 && row < 31));
-}
-
-static void SkyApplyRowTinted(PaletteFadeEntry *entry, s32 row)
-{
-    RGB_Array saved[16];
-    RGB_Array *rgb = &sRGBPaletteBuffer[row * 16].asArr;
-    s32 i;
-
-    for (i = 0; i < 16; i++) {
-        saved[i] = rgb[i];
-        switch (sSkyVisionTint) {
-            case 2: /* warm */
-                rgb[i].c[RGB_G] = rgb[i].c[RGB_G] * 3 / 4;
-                rgb[i].c[RGB_B] = rgb[i].c[RGB_B] / 2;
-                break;
-            case 3: /* blue */
-                rgb[i].c[RGB_R] = rgb[i].c[RGB_R] / 2;
-                rgb[i].c[RGB_G] = rgb[i].c[RGB_G] * 9 / 16;
-                break;
-            default:
-                if (sSkyVisionTint >= SKY_TINT_STONE) {
-                    s32 k = sSkyVisionTint - SKY_TINT_STONE;
-                    s32 grey = (rgb[i].c[RGB_R] * 77 + rgb[i].c[RGB_G] * 150 + rgb[i].c[RGB_B] * 29) >> 8;
-                    s32 c;
-
-                    grey = grey * 13 / 16;
-                    for (c = 0; c < 3; c++)
-                        rgb[i].c[c] = rgb[i].c[c] + (grey - rgb[i].c[c]) * k / 16;
-                    break;
-                }
-                /* violet */
-                rgb[i].c[RGB_R] = (rgb[i].c[RGB_R] + 16) / 2;
-                rgb[i].c[RGB_G] = rgb[i].c[RGB_G] / 2;
-                rgb[i].c[RGB_B] = (rgb[i].c[RGB_B] + 112) / 2;
-                break;
-        }
-    }
-    entry->applyFadeToRow(row);
-    for (i = 0; i < 16; i++)
-        rgb[i] = saved[i];
-}
-#endif
-
 static UNUSED void sub_8003844(u16 idx1, u16 idx2)
 {
     PaletteFadeEntry *a = &sPaletteFadeTable[idx1 / 16];
@@ -368,11 +274,6 @@ void RunPaletteFadeFunctions(void)
 
         for (i = 0; i < PALETTE_FADE_ENTRY_COUNT - 1; i++, ptr1++) {
             if (ptr1->active) {
-#ifdef SKY_STORY
-                if (SkyVisionTintRow(i))
-                    SkyApplyRowTinted(ptr1, i);
-                else
-#endif
                 ptr1->applyFadeToRow(i);
                 ptr1->active = FALSE;
             }

@@ -1,4 +1,3 @@
-#include "sky_exclusive.h"
 #include "global.h"
 #include "globaldata.h"
 #include "move_orb_actions_4.h"
@@ -227,10 +226,6 @@ bool8 DreamEaterMoveAction(Entity * pokemon, Entity * target, Move *move, s32 it
     if (iVar3 != 0) {
       flag = TRUE;
       newHP = iVar3 / 2;
-#ifdef SKY_STORY
-      if (SkyExcl_Has(pokemon, EXCL_DRAIN))
-        newHP = (iVar3 * 3) / 4;
-#endif
       if (newHP < 1) {
         newHP = 1;
       }

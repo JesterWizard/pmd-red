@@ -1,9 +1,5 @@
 	.align 2
 gSongTable:: @ 9E866BC
-#ifdef SKY_STORY
-/* Explorers of Sky demake: EoS tracks for Red's music (tools/eos_music/sky_red_bgm_map.py) */
-#include "../sound/sky_red_bgm_table.inc"
-#else
 song seq_000,  0,  0
 song seq_001,  0,  0
 song seq_002,  0,  0
@@ -65,46 +61,14 @@ song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0
-#ifdef SKY_STORY
-song seq_061,  0,  0
-#else
 song empty_song,  0,  0
-#endif
-#ifdef SKY_STORY
-song seq_062,  0,  0
-#else
 song empty_song,  0,  0
-#endif
-#ifdef SKY_STORY
-song seq_063,  0,  0
-#else
 song empty_song,  0,  0
-#endif
-#ifdef SKY_STORY
-song seq_064,  0,  0
-#else
 song empty_song,  0,  0
-#endif
-#ifdef SKY_STORY
-song seq_065,  0,  0
-#else
 song empty_song,  0,  0
-#endif
-#ifdef SKY_STORY
-song seq_066,  0,  0
-#else
 song empty_song,  0,  0
-#endif
-#ifdef SKY_STORY
-song seq_067,  0,  0
-#else
 song empty_song,  0,  0
-#endif
-#ifdef SKY_STORY
-song seq_068,  0,  0
-#else
 song empty_song,  0,  0
-#endif
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0
@@ -165,7 +129,6 @@ song seq_125,  0,  0
 song seq_126,  0,  0
 song seq_127,  0,  0
 song seq_128,  0,  0
-#endif
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0
@@ -237,30 +200,6 @@ song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0
-#ifdef SKY_STORY
-@ Fanfares 200..219: Explorers of Sky's own jingles (tools/eos_music/convert_eos_bgm.py;
-@ Red id -> EoS ME mapping and evidence: documentation/Features/SkyDemake.md).
-song sky_me_0001,  1,  1    @ 200: level up
-song sky_me_0002,  1,  1    @ 201: rescue rank up
-song sky_me_0003,  1,  1    @ 202: Pokemon farewell
-song sky_me_0004,  1,  1    @ 203: reward received
-song sky_me_0005,  1,  1    @ 204: joined the team
-song sky_me_0006,  1,  1    @ 205: new dungeon open
-song sky_me_0006,  1,  1    @ 206: friend area
-song sky_me_0007,  1,  1    @ 207: destination floor / notice
-song sky_me_0001,  1,  1    @ 208: level up (unused copy)
-song empty_song,  0,  0     @ 209: unused
-song sky_me_0008,  1,  1    @ 210: Luminous Cave evolution
-song sky_me_0008,  1,  1    @ 211: evolution in a dungeon
-song sky_me_0009,  1,  1    @ 212: important item
-song sky_me_0004,  1,  1    @ 213: items received
-song sky_me_0010,  1,  1    @ 214: unused
-song sky_me_0012,  1,  1    @ 215: unused
-song sky_me_0010,  1,  1    @ 216: unused
-song sky_me_0011,  1,  1    @ 217: unused
-song sky_me_0012,  1,  1    @ 218: unused
-song sky_me_0013,  1,  1    @ 219: unused
-#else
 song seq_200,  1,  1
 song seq_201,  1,  1
 song seq_202,  1,  1
@@ -281,7 +220,6 @@ song seq_216,  1,  1
 song seq_217,  1,  1
 song seq_218,  1,  1
 song seq_219,  1,  1
-#endif
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0
@@ -362,11 +300,6 @@ song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0
 song empty_song,  0,  0
-#ifdef SKY_STORY
-@ Sound effects 300..938: EoS SEs (tools/eos_music/convert_eos_se.py, mapping in
-@ tools/eos_music/sky_red_se_map.py), else the Red SE.
-#include "../sound/sky_red_se_table.inc"
-#else
 song empty_song,  0,  0
 song seq_301,  2,  2
 song seq_302,  2,  2
@@ -1006,11 +939,7 @@ song seq_935,  3,  3
 song seq_936,  2,  2
 song seq_937,  2,  2
 song seq_938,  6,  6
-#endif
 song seq_939,  6,  6
-#ifdef SKY_STORY
-#include "../sound/sky_jukebox_songs.inc"
-#endif
 
 .align 2
 empty_song:

@@ -9,7 +9,7 @@
 // size: 0xD0
 typedef struct MakuhitaDojoWork2
 {
-    s16 unk0[NUM_DUNGEON_MAZE + 2];   /* + EoS Explorer/Final Maze */
+    s16 unk0[NUM_DUNGEON_MAZE];
     /* 0x30 */ MenuHeaderWindow s30;
 } MakuhitaDojoWork2;
 

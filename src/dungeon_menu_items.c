@@ -32,9 +32,6 @@
 #include "dungeon_strings.h"
 #include "dungeon_8041AD0.h"
 #include "constants/global.h"
-#include "ui_style.h"
-#include "text_3.h"
-#include "text_2.h"
 
 #define DUNGEON_ITEM_PAGE_GROUND  8
 #define DUNGEON_ITEM_PAGE_HELD0   10
@@ -354,70 +351,7 @@ bool8 ShowDungeonItemsMenu(Entity * a0, struct UnkMenuBitsStruct *a1)
     return inputAction;
 }
 
-#ifndef SKY_STORY
 static const struct unkStruct_8090F58 gUnknown_8106B60 = {1, 1, 0, 80, 1};
-#endif
-
-#ifdef SKY_STORY
-#include "runtime.h"
-#include "constants/colors.h"
-
-/* EoS: "Treasure Bag" (its chapter 1 "One-Item Inventory" is Red's no-bag
- * state, where Items only shows held items), the page at the title's right,
- * its last pixel 2 px from the window's right edge as in EoS. */
-#define SKY_ITEM_ENTRY_X 21
-#define SKY_ITEM_PAGE_RIGHT 1
-/* EoS's list ends with a separator and its touch buttons (the list button,
- * the page arrows, close; src/custom_graphics.c's SKY_ICON_*): measured in
- * melonDS, the separator 12 px under the last entry's top, the buttons 3 px
- * under it, the list button 4 px in and close 3 px from the right. EoS's
- * item description box under the list is left out: the GBA screen has no
- * room for it, and the box gets its rows (SKY_BAG_HEIGHT tiles: the 8
- * entries 12 px apart from y 16, EoS 13 px). */
-#define SKY_BAG_HEIGHT 16
-#define SKY_BAG_FIRST_ENTRY_Y 16
-#define SKY_BAG_ENTRY_HEIGHT 12
-#define SKY_BAG_SEPARATOR_Y (SKY_BAG_FIRST_ENTRY_Y + 7 * SKY_BAG_ENTRY_HEIGHT + 12)
-#define SKY_BAG_BUTTONS_Y (SKY_BAG_SEPARATOR_Y + 3)
-#define SKY_BAG_LIST_BUTTON_X 4
-#define SKY_BAG_CLOSE_RIGHT 3
-#define SKY_BAG_BUTTON_WIDTH 11
-#define SKY_BAG_PAGE_BUTTONS_GAP 8
-static const u8 sSkyListButton[] = _("{SKY_ICON_LIST}");
-static const u8 sSkyCloseButton[] = _("{SKY_ICON_CLOSE}");
-static const u8 sSkyPageButtons[] = _("{SKY_ICON_LEFT}{SKY_ICON_RIGHT}");
-static const u8 sSkyTreasureBag[] = _("Treasure Bag");
-static const u8 sSkyPageFmt[] = _("(%d/%d)");
-/* EoS's list entries: "[CS:I]%s[CR][CS:V](%d)[CR]", the name in its item
- * colour (light pink, the font's slot 11 in the sky build) and a stack's
- * count in cyan right after it. */
-static const u8 sSkyItemNameFmt[] = _("{COLOR PINK}%s{RESET}");
-static const u8 sSkyItemCountFmt[] = _("{color CYAN}(%d){reset}");
-/* The name without Red's " 9" count (sub_8090E14's unk8). */
-static const struct unkStruct_8090F58 sSkyItemNameNoCount = {1, 1, 0, 80, 0};
-
-static void SkyFormatItemEntry(u8 *dst, Item *item)
-{
-    u8 name[80];
-    u8 category = GetItemCategory(item->id);
-
-    sub_8090E14(name, item, &sSkyItemNameNoCount);
-    if (gRuntimeConfig.pmd2_battle_info_colors)
-        sprintfStatic(dst, sSkyItemNameFmt, name);
-    else
-        strcpy(dst, name);
-    if (category == CATEGORY_THROWN_LINE || category == CATEGORY_THROWN_ARC) {
-        u8 count[16];
-
-        sprintfStatic(count, sSkyItemCountFmt, item->quantity);
-        strcat(dst, count);
-    }
-}
-
-#define FORMAT_ITEM_ENTRY(buf, item) SkyFormatItemEntry(buf, item)
-#else
-#define FORMAT_ITEM_ENTRY(buf, item) sub_8090E14(buf, item, &gUnknown_8106B60)
-#endif
 
 static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, bool8 a3, WindowTemplates *windows, WindowHeader *header)
 {
@@ -434,7 +368,6 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
         .header = NULL,
     };
     u8 txtBuff[80];
-    s32 entryX = 8;
 
     r10 = sub_8060800(header, a0);
     gDungeonMenu.menuIndex = sUnknown_202F240;
@@ -460,17 +393,11 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
             if (IsDungeonBagPage(sUnknown_202F248[a0])) {
                 s32 perPage = GetBagItemsPerPage();
                 s32 bagHeight = (perPage <= 8) ? 14 : 16;
-#ifdef SKY_STORY
-                bagHeight = SKY_BAG_HEIGHT;
-#endif
 
                 windows->id[0].totalHeight = bagHeight;
                 windows->id[0].height = bagHeight;
                 header->width = 14;
                 gDungeonMenu.firstEntryY = 16;
-#ifdef SKY_STORY
-                gDungeonMenu.firstEntryY = SKY_BAG_FIRST_ENTRY_Y;
-#endif
                 gDungeonMenu.entriesPerPage = perPage;
                 gDungeon->unk181e8.unk18212 = 1;
             }
@@ -503,16 +430,6 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
     sub_80137B0(&gDungeonMenu, 0);
     sub_80073B8(0);
     x = ((a0 - r10) * 8) + 0xC;
-#ifdef SKY_STORY
-    /* EoS's item list: one titled box (no tabs), names 21 px in, 12 px
-     * apart (EoS: 13 px on its taller screen). */
-    x = SKY_MENU_TITLE_X;
-    entryX = SKY_ITEM_ENTRY_X;
-    if (gDungeonMenu.firstEntryY == SKY_MENU_FIRST_ENTRY_Y)
-        sub_80137B0(&gDungeonMenu, gDungeonMenu.entriesPerPage * SKY_MENU_ENTRY_HEIGHT);
-    else if (gDungeonMenu.firstEntryY == SKY_BAG_FIRST_ENTRY_Y)
-        sub_80137B0(&gDungeonMenu, gDungeonMenu.entriesPerPage * SKY_BAG_ENTRY_HEIGHT);
-#endif
     switch (sUnknown_202F248[a0])
     {
     case DUNGEON_ITEM_PAGE_GROUND: {
@@ -521,9 +438,9 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
             PrintFormattedStringOnWindow(x, 0, gFieldItemMenuGroundTextPtr, 0, 0);
             if (item->flags & ITEM_FLAG_EXISTS) {
                 gDungeonMenu.currPageEntries++;
-                FORMAT_ITEM_ENTRY(txtBuff, item);
+                sub_8090E14(txtBuff, item, &gUnknown_8106B60);
                 y = GetMenuEntryYCoord(&gDungeonMenu, 0);
-                PrintFormattedStringOnWindow(entryX, y, txtBuff, 0, 0);
+                PrintFormattedStringOnWindow(8, y, txtBuff, 0, 0);
             }
             if (a3) {
                 gDungeonMenu.cursorArrowPos.x = gDungeonMenu.cursorArrowPos.y = 0;
@@ -537,18 +454,14 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
                 s32 perPage = GetBagItemsPerPage();
                 s32 base = pageId * perPage;
 
-#ifdef SKY_STORY
-                PrintFormattedStringOnWindow(x, 0, sSkyTreasureBag, 0, 0);
-#else
                 sprintfStatic(txtBuff, gTeamToolboxFmtPtr, pageId + 1, GetBagPageCount());
                 PrintFormattedStringOnWindow(x, 0, txtBuff, 0, 0);
-#endif
                 for (i = 0; i < perPage; i++) {
                     if (ItemExists(&gTeamInventoryRef->teamItems[base + i])) {
                         gDungeonMenu.currPageEntries++;
-                        FORMAT_ITEM_ENTRY(txtBuff, &gTeamInventoryRef->teamItems[base + i]);
+                        sub_8090E14(txtBuff, &gTeamInventoryRef->teamItems[base + i], &gUnknown_8106B60);
                         y = GetMenuEntryYCoord(&gDungeonMenu, i);
-                        PrintFormattedStringOnWindow(entryX, y, txtBuff, 0, 0);
+                        PrintFormattedStringOnWindow(8, y, txtBuff, 0, 0);
                     }
                     else {
                         break;
@@ -564,9 +477,9 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
                     PrintFormattedStringOnWindow(x, 0, gUnknown_80FE940, 0, 0);
                     if (item->flags & ITEM_FLAG_EXISTS) {
                         gDungeonMenu.currPageEntries++;
-                        FORMAT_ITEM_ENTRY(txtBuff, item);
+                        sub_8090E14(txtBuff, item, &gUnknown_8106B60);
                         y = GetMenuEntryYCoord(&gDungeonMenu, 0);
-                        PrintFormattedStringOnWindow(entryX, y, txtBuff, 0, 0);
+                        PrintFormattedStringOnWindow(8, y, txtBuff, 0, 0);
                     }
                 }
             }
@@ -574,29 +487,6 @@ static void PrintOnDungeonItemsMenu(s32 a0, Entity *a1, bool8 showWhichWindow, b
         break;
     }
 
-#ifdef SKY_STORY
-    /* EoS numbers the pages at the title's right instead of arrows; Red's
-     * held-item and Ground pages count as pages too. */
-    gDungeonMenu.leftRightArrowsPos.x = 0;
-    if (sUnknown_202F258 > 1) {
-        sprintfStatic(txtBuff, sSkyPageFmt, a0 + 1, sUnknown_202F258);
-        PrintFormattedStringOnWindow(windows->id[0].width * 8 - SKY_ITEM_PAGE_RIGHT - GetStringLineWidth(txtBuff), 0, txtBuff, 0, 0);
-    }
-    if (gDungeonMenu.firstEntryY == SKY_BAG_FIRST_ENTRY_Y) {
-        s32 w = windows->id[0].width * 8;
-        s32 closeX = w - SKY_BAG_CLOSE_RIGHT - SKY_BAG_BUTTON_WIDTH;
-        u8 lineTop, lineShadow;
-
-        /* the title's separator again (src/text_2.c) */
-        GetUiStyleHeaderLineColors(&lineTop, &lineShadow);
-        AddUnderScoreHighlight(0, SKY_MENU_SEPARATOR_INSET, SKY_BAG_SEPARATOR_Y, w - 2 * SKY_MENU_SEPARATOR_INSET, lineTop);
-        AddUnderScoreHighlight(0, SKY_MENU_SEPARATOR_INSET, SKY_BAG_SEPARATOR_Y + 1, w - 2 * SKY_MENU_SEPARATOR_INSET, lineShadow);
-        PrintFormattedStringOnWindow(SKY_BAG_LIST_BUTTON_X, SKY_BAG_BUTTONS_Y, sSkyListButton, 0, 0);
-        if (sUnknown_202F258 > 1)
-            PrintFormattedStringOnWindow(closeX - SKY_BAG_PAGE_BUTTONS_GAP - 2 * (SKY_BAG_BUTTON_WIDTH + 1), SKY_BAG_BUTTONS_Y, sSkyPageButtons, 0, 0);
-        PrintFormattedStringOnWindow(closeX, SKY_BAG_BUTTONS_Y, sSkyCloseButton, 0, 0);
-    }
-#endif
     if (gDungeonMenu.menuIndex >= gDungeonMenu.currPageEntries) {
         gDungeonMenu.menuIndex = 0;
     }
