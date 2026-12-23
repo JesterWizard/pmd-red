@@ -130,12 +130,12 @@ song seq_425,  5,  5
 song seq_426,  5,  5
 song sky_se_1d10,  5,  5    @ 427: SE_NUM_EVENT_MAIN20_LIGHT_01
 song sky_se_1d1a,  5,  5    @ 428: SE_NUM_EVENT_MAIN20_KAKIWAKE
-song empty_song,  5,  5
-song empty_song,  5,  5
-song empty_song,  5,  5
-song empty_song,  5,  5
-song empty_song,  5,  5
-song empty_song,  5,  5
+song sky_se_1c11,  5,  5    @ 429: SE_NUM_EVENT_MAIN17_GANKOU
+song sky_se_1d13,  5,  5    @ 430: SE_NUM_EVENT_MAIN23_CHAKUCHI
+song sky_se_1d14,  5,  5    @ 431: SE_NUM_EVENT_MAIN23_LIGHT_01_L
+song sky_se_1d15,  5,  5    @ 432: SE_NUM_EVENT_MAIN23_LIGHT_02_L
+song sky_se_1d19,  5,  5    @ 433: SE_NUM_EVENT_MAIN23_LIGHT_03_L
+song sky_se_2106,  5,  5    @ 434: SE_NUM_EVENT_MAIN26_LIGHT_03
 song empty_song,  5,  5
 song empty_song,  5,  5
 song empty_song,  5,  5

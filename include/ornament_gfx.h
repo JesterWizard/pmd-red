@@ -133,6 +133,14 @@ extern const SiroArchive gAxMoonseaa;
 extern const RGB_Struct gMoonseaaPal[];
 extern const SiroArchive gAxMoonseab;
 extern const RGB_Struct gMoonseabPal[];
+extern const SiroArchive gAxShipa;
+extern const RGB_Struct gShipaPal[];
+extern const SiroArchive gAxShipb;
+extern const RGB_Struct gShipbPal[];
+extern const SiroArchive gAxPita;
+extern const RGB_Struct gPitaPal[];
+extern const SiroArchive gAxPitb;
+extern const RGB_Struct gPitbPal[];
 #endif
 extern const SiroArchive gAxFlag00;
 extern const RGB_Struct gFlag01Pal[];

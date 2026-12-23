@@ -98,4 +98,8 @@
 #include "data/ornament/voyageb.h"
 #include "data/ornament/moonseaa.h"
 #include "data/ornament/moonseab.h"
+#include "data/ornament/shipa.h"
+#include "data/ornament/shipb.h"
+#include "data/ornament/pita.h"
+#include "data/ornament/pitb.h"
 #endif

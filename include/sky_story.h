@@ -111,6 +111,10 @@
 #define SKY_OBJ_V22P02A2         144 /* EoS GROUND/v22p02a2.wan: Chapter 18: v22p02a2 (the crossing) */
 #define SKY_OBJ_V22P03A1         145 /* EoS GROUND/v22p03a1.wan: Chapter 18: v22p03a1 (the crossing) */
 #define SKY_OBJ_V22P03A2         146 /* EoS GROUND/v22p03a2.wan: Chapter 18: v22p03a2 (the crossing) */
+#define SKY_OBJ_P11P01A2         147 /* EoS GROUND/p11p01a2.wan: Chapter 18: p11p01a2 */
+#define SKY_OBJ_P11P01A3         148 /* EoS GROUND/p11p01a3.wan: Chapter 18: p11p01a3 */
+#define SKY_OBJ_V23P04A1         149 /* EoS GROUND/v23p04a1.wan: Chapter 18: v23p04a1 */
+#define SKY_OBJ_V23P04A2         150 /* EoS GROUND/v23p04a2.wan: Chapter 18: v23p04a2 */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -245,7 +249,11 @@
 /* Chapter 15 (documentation/Features/SkyChapter15.md) */
 #define SKY_LIVES_CELEBI          250 /* NPC_SEREBII: the pink Celebi of the future */
 #define SKY_LIVES_LAPRAS          251 /* NPC_RAPURASU: the Lapras that carries the team to the Hidden Land */
-#define SKY_LIVES_KIND_COUNT 105
+/* Chapter 18's Brine Cave: Kabutops and its two Omastar */
+#define SKY_LIVES_KABUTOPS        252 /* NPC_KABUTOPUSU */
+#define SKY_LIVES_OMASTAR1        253 /* NPC_OMUSUTAA */
+#define SKY_LIVES_OMASTAR2        254 /* NPC_OMUSUTAA2 */
+#define SKY_LIVES_KIND_COUNT 108
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -519,6 +527,7 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_THE_POWER_OF_DARKNESS       985 /* EoS BGM_THE_POWER_OF_DARKNESS (chapter 15) */
 #define MUS_SKY_TREESHROUD_FOREST           986 /* EoS BGM_TREESHROUD_FOREST (chapter 16) */
 #define MUS_SKY_BRINE_CAVE                  987 /* EoS BGM_BRINE_CAVE (chapter 16) */
+#define MUS_SKY_LOWER_BRINE_CAVE            988 /* EoS BGM_LOWER_BRINE_CAVE (chapter 18) */
 #define MUS_SKY_STRONG_BLAST_NOISE          88 /* EoS BGM_STRONG_BLAST_NOISE (bgm0113): Primal Dialga's blast (chapter 15) */
 #define MUS_SKY_ANOTHER_STATIC_NOISE        89 /* EoS BGM_ANOTHER_STATIC_NOISE (bgm0114): after Celebi's light (chapter 15) */
 #define MUS_SKY_RAIN1                       84 /* EoS BGM_RAIN1 (bgm0106): the rain at the base camp (m10a0904) */
@@ -554,6 +563,12 @@ extern u8 gSkyBossExp;
 #define SE_SKY_EVENT_MAIN18_MIKARUGE_08      388 /* SE_NUM_EVENT_MAIN18_MIKARUGE_08 (0x1D17) */
 #define SE_SKY_EVENT_MAIN20_LIGHT_01         427 /* SE_NUM_EVENT_MAIN20_LIGHT_01 (0x1D10), chapter 16 */
 #define SE_SKY_EVENT_MAIN20_KAKIWAKE         428 /* SE_NUM_EVENT_MAIN20_KAKIWAKE (0x1D1A), chapter 16 */
+#define SE_SKY_EVENT_MAIN17_GANKOU            429 /* SE_NUM_EVENT_MAIN17_GANKOU (0x1C11), chapter 18 */
+#define SE_SKY_EVENT_MAIN23_CHAKUCHI          430 /* SE_NUM_EVENT_MAIN23_CHAKUCHI (0x1D13), chapter 18 */
+#define SE_SKY_EVENT_MAIN23_LIGHT_01_L        431 /* SE_NUM_EVENT_MAIN23_LIGHT_01_L (0x1D14), chapter 18 */
+#define SE_SKY_EVENT_MAIN23_LIGHT_02_L        432 /* SE_NUM_EVENT_MAIN23_LIGHT_02_L (0x1D15), chapter 18 */
+#define SE_SKY_EVENT_MAIN23_LIGHT_03_L        433 /* SE_NUM_EVENT_MAIN23_LIGHT_03_L (0x1D19), chapter 18 */
+#define SE_SKY_EVENT_MAIN26_LIGHT_03          434 /* SE_NUM_EVENT_MAIN26_LIGHT_03 (0x2106), chapter 18 */
 #define SE_SKY_RELIC_FRAGMENT               522 /* SE_NUM_EVENT_MAIN02_HAKO_01 (0x190A) */
 #define SE_SKY_FRAGMENT_TOSS                523 /* SE_NUM_EVENT_MAIN01_KAKERA_03 (0x1906) */
 #define SE_SKY_FLEE                         524 /* SE_NUM_EVENT_MAIN18_MIKARUGE_06 (0x1D06) */

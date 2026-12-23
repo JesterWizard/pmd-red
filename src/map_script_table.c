@@ -902,6 +902,13 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_THAT_SHAPE] = &gGroundScript_gs184,
     [MAP_SKY_MOONLIT_SEA] = &gGroundScript_gs202,
     [MAP_SKY_SHORE_NIGHT] = &gGroundScript_gs202,
+    [MAP_SKY_BRINE_PATTERN] = &gGroundScript_gs203,
+    [MAP_SKY_BRINE_ALTAR] = &gGroundScript_gs203,
+    [MAP_SKY_BRINE_CAVE_MOUTH] = &gGroundScript_gs203,
+    [MAP_SKY_LOWER_BRINE_STOP] = &gGroundScript_gs203,
+    [MAP_SKY_BRINE_PIT_WAY] = &gGroundScript_gs203,
+    [MAP_SKY_BRINE_PIT_ARENA] = &gGroundScript_gs203,
+    [MAP_SKY_LAPRAS_SHORE] = &gGroundScript_gs203,
     [MAP_SKY_GUILD_B2F_CH5] = &gGroundScript_gs184,
     [MAP_SKY_GUILD_CREW_ROOM_CH5] = &gGroundScript_gs184,
     [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH5] = &gGroundScript_gs184,
@@ -1080,5 +1087,6 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18] = &gGroundScript_gs201,
     [MAP_SKY_BEACH_DUSK_CH18B] = &gGroundScript_gs202,
     [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18B] = &gGroundScript_gs202,
+    [MAP_SKY_GUILD_B2F_CH18B] = &gGroundScript_gs203,
 #endif
 };

@@ -62,6 +62,9 @@ EOS_TRIP_TRAP = 22
 ITEM_EOS_TO_RED = {
     "Vile Seed": None,   # no Red counterpart: left out
     "Gravelyrock": None,
+    "No-Slip Cap": None,   # chapter 18: EoS equipment Red has no item for
+    "Gaggle Specs": None,
+    "Y-Ray Specs": None,
     # EoS's own items (X-Eye Seed .. Foe-Seal Orb) are Red items 245-259 in the
     # sky build (documentation/Features/EosItems.md): no entry, same names.
     "Foe-Hold Orb": "ITEM_PETRIFY_ORB",   # EoS renamed Red's Petrify Orb

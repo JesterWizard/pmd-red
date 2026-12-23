@@ -2509,6 +2509,62 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Shore at night"),
     },
+    [MAP_SKY_BRINE_PATTERN] = {
+        /* EoS V23P01A: Chapter 18: v23p01a; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BRINE_PATTERN,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
+    },
+    [MAP_SKY_BRINE_ALTAR] = {
+        /* EoS V23P04A: Chapter 18: v23p04a; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BRINE_ALTAR,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
+    },
+    [MAP_SKY_BRINE_CAVE_MOUTH] = {
+        /* EoS D25P11A: Chapter 18: d25p11a; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BRINE_CAVE_MOUTH,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
+    },
+    [MAP_SKY_LOWER_BRINE_STOP] = {
+        /* EoS D26P21A: Chapter 18: d26p21a; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_LOWER_BRINE_STOP,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
+    },
+    [MAP_SKY_BRINE_PIT_WAY] = {
+        /* EoS D26P31A: Chapter 18: d26p31a; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BRINE_PIT_WAY,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
+    },
+    [MAP_SKY_BRINE_PIT_ARENA] = {
+        /* EoS D26P43A: Chapter 18: d26p43a; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BRINE_PIT_ARENA,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
+    },
+    [MAP_SKY_LAPRAS_SHORE] = {
+        /* EoS P11P01A: Chapter 18: p11p01a; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_LAPRAS_SHORE,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
+    },
     [MAP_SKY_GUILD_B2F_CH5] = {
         /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
          * selects chapter 5's station (gs184) */
@@ -3674,6 +3730,14 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk0 = 1,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_STORM,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_B2F_CH18B] = {
+        /* MAP_SKY_GUILD_B2F_CH13's files, on chapter 18's station (gs203) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
