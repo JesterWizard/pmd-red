@@ -23,7 +23,12 @@ static const struct ScriptCommand s_script_SKY_CH14_GETOUT[] = {
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
     JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, /* to label */ 9),
 #if defined(DEBUG_BOOT_SCENARIO) || defined(DEBUG_BOOT_RUNTIME)
-    /* the tests' boots (DEBUG_BOOT_SCENARIO): out of a dungeon */
+    /* the tests' boots (DEBUG_BOOT_SCENARIO): as if out of a dungeon (not once one has been left) */
+    JUMPIF_EQUAL(DUNGEON_ENTER, SCRIPT_DUNGEON_FIERY_FIELD, /* to label */ 8),
+    JUMPIF_EQUAL(DUNGEON_ENTER, SCRIPT_DUNGEON_NORTHWIND_FIELD, /* to label */ 8),
+    JUMPIF_EQUAL(DUNGEON_ENTER, SCRIPT_DUNGEON_SOLAR_CAVE, /* to label */ 8),
+    JUMPIF_EQUAL(DUNGEON_ENTER, SCRIPT_DUNGEON_LIGHTNING_FIELD, /* to label */ 8),
+    JUMPIF_EQUAL(DUNGEON_ENTER, SCRIPT_DUNGEON_DARKNIGHT_RELIC, /* to label */ 8),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 18, 3, /* to label */ 100),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 18, 4, /* to label */ 101),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 19, 1, /* to label */ 102),

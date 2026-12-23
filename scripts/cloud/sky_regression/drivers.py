@@ -1815,12 +1815,66 @@ def ch14way(run):
     d.post("ch14_not_yet", (game.scenario(d.f), game.hero_tile(d.f)))
     yield from ch3_goto(d, None, 21)
     yield from ch3_walk(d, "UP", 400, not_free)
-    yield from d.mash_until(asks("demo ends here"))
-    d.post("ch14_demo_end", game.scenario(d.f))
-    yield from d.mash_until(asks("no new events"))
-    d.post("ch14_demo_note", d.f.text)
-    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
-    d.post("ch14_after_demo", (game.scenario(d.f), game.map_name(d.f)))
+    yield from _ch14_on_floor(d, "ch14_cave")
+
+
+def _ch14_on_floor(d, name):
+    """On the dungeon's floor with control: posts name (the scenario, the place)."""
+    game = d.run.game
+    yield from ch3_story(d, lambda f: game.in_dungeon(f) and game.dungeon_location(f)[1] >= 1
+                         and game.input_waits(f) > 0, free_frames=None, limit=30000)
+    d.post(name, (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(120)
+
+
+def _ch14_way_in(d, name, map_name):
+    """The free roam on map_name: posts name."""
+    game = d.run.game
+    yield from _story_to(d, map_name, limit=60000)
+    yield from ch3_settle(d)
+    d.post(name, (game.scenario(d.f), game.map_name(d.f)))
+
+
+def ch14cave(run):
+    """Fainted in Chasm Cave (DEBUG_BOOT_EVENT=SKY_CH14_GETOUT_EVENT
+    DEBUG_BOOT_SCENARIO=18,4): m17a0701 to the cave's way in, and on through
+    chapter 14's dungeons by their free roams' ways on and the debug menu's R+B
+    clear; Spiritomb is fought; m18b1301's save; reset and Continue: the demo's
+    end. Posts "ch14c_fainted", "ch14c_chasm", "ch14c_dark_way",
+    "ch14c_dark", "ch14c_ruin_way", "ch14c_ruin", "ch14c_hall", "ch14c_pit",
+    "ch14c_spiritomb", "ch14c_saved", "ch14c_demo_end"."""
+    d = D(run)
+    game = run.game
+    not_free = lambda f: not game.ground_free(f)  # noqa: E731
+    asks = lambda text: lambda f: text in (f.text or "")  # noqa: E731
+    yield from _ch14_way_in(d, "ch14c_fainted", "MAP_SKY_CHASM_CAVE_WAY_IN")
+    yield from ch3_goto(d, 48.5, 21)
+    yield from ch3_walk(d, "UP", 400, not_free)
+    yield from _ch14_on_floor(d, "ch14c_chasm")
+    yield from d.press("R+B", 4, 30)
+    yield from _ch14_way_in(d, "ch14c_dark_way", "MAP_SKY_DARK_HILL_WAY_IN")
+    yield from ch3_goto(d, None, 25.5)
+    yield from ch3_walk(d, "RIGHT", 900, not_free)
+    yield from _ch14_on_floor(d, "ch14c_dark")
+    yield from d.press("R+B", 4, 30)
+    yield from _ch14_way_in(d, "ch14c_ruin_way", "MAP_SKY_SEALED_RUIN_WAY_IN")
+    yield from ch3_goto(d, 46, None)
+    yield from ch3_walk(d, "UP", 400, not_free)
+    yield from _ch14_on_floor(d, "ch14c_ruin")
+    yield from d.press("R+B", 4, 30)
+    yield from _ch14_way_in(d, "ch14c_hall", "MAP_SKY_SEALED_RUIN_HALL")
+    yield from ch3_goto(d, 25, None)     # round the rock
+    yield from ch3_walk(d, "UP", 600, not_free)
+    yield from _ch14_on_floor(d, "ch14c_pit")
+    yield from d.press("R+B", 4, 30)
+    yield from ch3_story(d, lambda f: game.in_dungeon(f) is False, free_frames=None, limit=3000)
+    yield from _ch14_on_floor(d, "ch14c_spiritomb")
+    yield from _walk_run(d, "ch14c_fight_")
+    yield from d.mash_until(lambda f: game.print_state(f) in PRINT_WAITING and "adventure has been saved" in (f.text or ""))
+    d.post("ch14c_saved", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(120)
+    yield from d.reset_and_continue("ch14c_continued", asks("demo ends here"))
+    d.post("ch14c_demo_end", game.scenario(d.f))
     yield from d.idle(60)
 
 
