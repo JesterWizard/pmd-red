@@ -63,8 +63,8 @@ black).
   Boss Battle!, and wins the dungeon once all nine are down (Red's Sky Tower
   Summit cutscene flags).
 - **Maps**: `MAP_SKY_AMP_PLAINS` (D11P11A), `MAP_SKY_FAR_AMP_PLAINS` (D12P21A:
-  EoS's ED1221A is Upper Steam Cave's ED1021A byte for byte, so it uses those
-  files), `MAP_SKY_AMP_CLEARING` (D12P41A); the guild's B2F, B1F and gate,
+  the same layout as Upper Steam Cave's, drawn with its own dungeon's tileset,
+  files ED1221A), `MAP_SKY_AMP_CLEARING` (D12P41A); the guild's B2F, B1F and gate,
   Treasure Town's west side and the beach under gs191 ids
   (`MAP_SKY_*_CH12`); the free roam's `MAP_SKY_FAR_AMP_PLAINS_CH3` (gs181).
   Station: gs191 (Red's Great Canyon slot, `src/ground_data_d07p01_station.c`),

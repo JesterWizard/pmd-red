@@ -20,6 +20,7 @@ Red tileset files and their EoS counterparts (both engines share the layout):
 from __future__ import annotations
 
 import sys
+from types import SimpleNamespace
 
 import ndspy.rom
 from skytemple_files.common.types.file_types import FileType
@@ -49,6 +50,69 @@ def emit_common(w, name, tiles_list, chunks, palettes):
         pal = palettes[p]
         w("    " + ", ".join(f"{{{pal[c * 3]}, {pal[c * 3 + 1]}, {pal[c * 3 + 2]}}}" for c in range(16)) + ",")
     w("};")
+
+
+RED_PALETTES = 12   # 0-9 static, 10-11 from the canm
+
+
+def fold_palettes(tiles, chunks, weight, dpl, dpla):
+    """Red loads only BG palettes 0-11 for a dungeon; some EoS backgrounds
+    (dungeon_bg2, dungeon_bg7) draw with 14. Give up the palettes whose tiles
+    lose least by taking their nearest colours from another one (new tiles),
+    and move palettes 12+ into the freed slots. Returns (tiles, chunks,
+    palettes); `weight[c]` is how often the map draws chunk c."""
+    import copy
+    pals = [list(p) for p in dpl.palettes]
+    animated = {10 + i // 16 for i in range(32) if len(dpla.colors[i])}
+    tiles = [bytes(t) for t in tiles]
+    chunks = [list(c) for c in chunks]
+
+    def used():
+        return {e.pal_idx for c in chunks[1:] for e in c}
+
+    def nearest(src, dst):
+        """source colour index -> (dst index, squared error)"""
+        out = [(0, 0)]
+        for i in range(1, 16):
+            out.append(min(((j, sum((pals[src][i * 3 + k] - pals[dst][j * 3 + k]) ** 2 for k in range(3)))
+                            for j in range(1, 16)), key=lambda t: t[1]))
+        return out
+
+    while len(used()) > RED_PALETTES:
+        counts = {}   # (palette, tile) -> pixels per colour index, weighted
+        for ci, c in enumerate(chunks[1:], 1):
+            for e in c:
+                h = counts.setdefault(e.pal_idx, [0] * 16)
+                for b in tiles[e.idx]:
+                    h[b & 15] += weight[ci]
+                    h[b >> 4] += weight[ci]
+        movable = sorted(used() - animated)
+        _, src, dst = min((sum(n * m[i][1] for i, n in enumerate(counts[a])), a, b)
+                          for a in movable for b in movable if a != b
+                          for m in (nearest(a, b),))
+        table = [j for j, _ in nearest(src, dst)]
+        made = {}
+        for c in chunks[1:]:
+            for k, e in enumerate(c):
+                if e.pal_idx != src:
+                    continue
+                if e.idx not in made:
+                    t = bytes(table[b & 15] | (table[b >> 4] << 4) for b in tiles[e.idx])
+                    made[e.idx] = len(tiles)
+                    tiles.append(t)
+                e = c[k] = copy.copy(e)
+                e.idx, e.pal_idx = made[e.idx], dst
+    high = sorted(p for p in used() if p >= RED_PALETTES)
+    free = sorted(set(range(RED_PALETTES)) - used() - animated)
+    move = dict(zip(high, free))
+    for c in chunks[1:]:
+        for k, e in enumerate(c):
+            if e.pal_idx in move:
+                e = c[k] = copy.copy(e)
+                e.pal_idx = move[e.pal_idx]
+    for a, b in move.items():
+        pals[b] = pals[a]
+    return tiles, chunks, pals[:RED_PALETTES]
 
 
 def background(dbin, bg: int, name: str) -> list[str]:
@@ -119,6 +183,12 @@ def background(dbin, bg: int, name: str) -> list[str]:
     remap = {c: i + 1 for i, c in enumerate(used)}
     chunks = [[None] * 9] + [dpc.chunks[c] for c in used]
     tiles = list(dpci.tiles)
+    palettes = dpl.palettes
+    dpla = dbin.get(f"dungeon_bg{bg}.dpla")
+    if max(e.pal_idx for c in chunks[1:] for e in c) >= RED_PALETTES:
+        weight = Counter(remap[c] for row in grid for c in row)
+        tiles, chunks, palettes = fold_palettes(tiles, chunks, weight, dpl, dpla)
+        dpl = SimpleNamespace(palettes=palettes)
     if len(tiles) > 1024 - 18 - 1:
         # Red's grid tiles (SkyStory_RelocateGridTiles: 18) go after the
         # background's, and a tilemap entry reaches tile 1023: keep only the
@@ -142,7 +212,7 @@ def background(dbin, bg: int, name: str) -> list[str]:
         w("    " + ", ".join(str(remap[c]) for c in grid[y]) + ",")
     w("};")
     # palettes 10-11 are animated colours (the Pit's water), as in a tileset
-    emit_anim(w, name, dbin.get(f"dungeon_bg{bg}.dpla"), dpl, used_palettes(chunks))
+    emit_anim(w, name, dpla, dpl, used_palettes(chunks))
     return out
 
 

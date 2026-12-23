@@ -3417,20 +3417,18 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .text = _("Treasure Town"),
     },
     [MAP_SKY_QUICKSAND_REST_STOP] = {
-        /* MAP_SKY_UPPER_STEAM_CAVE's files; a map id of its own so that SELECT_MAP
-         * selects chapter 11's station (gs192): EoS D15P21A, Quicksand Pit's rest stop (EoS's files are D10P21A's) */
+        /* EoS D15P21A: Quicksand Pit's rest stop (gs192) */
         .unk0 = 1,
         .groundPlaceId = GROUND_PLACE_SCENE,
-        .mapFileTableId = MAP_FILE_ID_SKY_UPPER_STEAM_CAVE,
+        .mapFileTableId = MAP_FILE_ID_SKY_QUICKSAND_REST_STOP,
         .unk6 = -1,
         .text = _("Quicksand Pit"),
     },
     [MAP_SKY_QUICKSAND_REST_STOP_CH3] = {
-        /* MAP_SKY_UPPER_STEAM_CAVE's files; a map id of its own so that SELECT_MAP
-         * selects the free roam's station (gs181): Quicksand Pit's rest stop */
+        /* EoS D15P21A: Quicksand Pit's rest stop, the free roam (gs181) */
         .unk0 = 1,
         .groundPlaceId = GROUND_PLACE_SCENE,
-        .mapFileTableId = MAP_FILE_ID_SKY_UPPER_STEAM_CAVE,
+        .mapFileTableId = MAP_FILE_ID_SKY_QUICKSAND_REST_STOP,
         .unk6 = -1,
         .text = _("Quicksand Pit"),
     },

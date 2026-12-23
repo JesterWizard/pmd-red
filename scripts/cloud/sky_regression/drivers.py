@@ -2062,7 +2062,8 @@ def ch18cave(run):
     stop before Lower Brine Cave ("No", then "Yes"); cleared: into the pit;
     cleared: the carving, Lapras and the demo end's save; reset and Continue: the
     note, then the free roam. Posts "ch18_cave", "ch18_stop", "ch18_lower",
-    "ch18_pit", "ch18_saved", "ch18_demo_note", "ch18_after_demo"."""
+    "ch18_pit", "ch18_pit_art", "ch18_saved", "ch18_demo_note",
+    "ch18_after_demo"."""
     d = D(run)
     game = run.game
     stop = lambda f: game.map_name(f) == "MAP_SKY_LOWER_BRINE_STOP" and game.ground_free(f)  # noqa: E731
@@ -2094,6 +2095,8 @@ def ch18cave(run):
                          and game.input_waits(f) > 0, free_frames=None, limit=150000)
     d.post("ch18_pit", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from d.idle(120)
+    # the fight draws the Pit's own background (dungeon_bg7), not another boss room's
+    d.post("ch18_pit_art", d.f.emu.read(0x06008000, 4096) == d.f.emu.read(game.syms["sBrinePitBgTiles"], 4096))
     yield from d.press("R+B", 4, 30)
     saved = asks("adventure has been saved")
     yield from ch3_story(d, asks("Would you like to save"), free_frames=None, limit=200000)

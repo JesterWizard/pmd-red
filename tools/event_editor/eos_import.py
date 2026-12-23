@@ -697,6 +697,9 @@ OBJECT_ANIMS_KIND = {
     "SKY_OBJ_DIALGA_CHARGE": {9: 25, 17: 3},
     # m15a0602's sparkles: 17 once
     **{f"SKY_OBJ_CRYSTAL_VIEW_{n}": {17: 3} for n in (1, 2, 3, 4)},
+    # chapter 18's beam of light (v23p04a1): 17 it shoots down (once), 2 it holds (loop), 19 it
+    # thins away (once)
+    "SKY_OBJ_V23P04A1": {17: 3, 2: 2, 19: 5},
 }
 EFFECTS_NO_PICTURE = {"TWO_ARROWS_AT_SIDE_LEFT", "TWO_ARROWS_AT_SIDE_RIGHT"}
 # EoS effects drawn from EoS's own sprites (tools/make_sky_eos_effects.py)

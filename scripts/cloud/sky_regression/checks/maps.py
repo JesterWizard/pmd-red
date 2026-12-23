@@ -133,14 +133,14 @@ RENDER_SHA1 = {
     "MAP_SKY_BASE_CAMP_CH3": "60638c1cbd8dbbb622c9bcf756eb932bd51f4c49",  # MAP_SKY_BASE_CAMP's files, gs181 script (the camp)
     # chapter 9 (documentation/Features/SkyChapter9.md)
     "MAP_SKY_STEAM_CAVE": "574cf5a97a4dfae52c95a7eb9ab0f54758ccd0b3",  # EoS D09P11A, pixel-identical to EoS (--compare)
-    "MAP_SKY_UPPER_STEAM_CAVE": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # EoS D10P21A, pixel-identical to EoS (--compare)
+    "MAP_SKY_UPPER_STEAM_CAVE": "93d2e3fb53be2e4479cab43f1afaa6f523dd3d82",  # EoS D10P21A: rest stop, drawn with its dungeon tileset (--dungeon)
     "MAP_SKY_STEAM_CAVE_PEAK": "895c38b4caba014e2f22e039939d04a9abac1a1c",  # EoS D10P41A, pixel-identical to EoS (--compare)
     "MAP_SKY_FOGBOUND_LAKE": "e3b3967c94973e5511385d02b8b710fda10b3e59",  # EoS P04P01C, pixel-identical to EoS (--compare)
     "MAP_SKY_FOGBOUND_LAKE_GEYSERS": "89eb3b0f74bbc8dc3540c23380e10a0499f77ae8",  # EoS V10P01C, pixel-identical to EoS (--compare)
     "MAP_SKY_FOGBOUND_LAKE_TIME_GEAR": "4af3e7cca6d030e19b1df3216323d2bf59ced976",  # EoS V10P03C, pixel-identical to EoS (--compare)
     "MAP_SKY_FOGGY_FOREST_END_CH9": "8c956f7734f393a9842847e58ed24895f797c256",  # MAP_SKY_FOGGY_FOREST_END's files, gs189 script
     "MAP_SKY_STEAM_CAVE_CH3": "574cf5a97a4dfae52c95a7eb9ab0f54758ccd0b3",  # MAP_SKY_STEAM_CAVE's files, gs181 script (the free roam)
-    "MAP_SKY_UPPER_STEAM_CAVE_CH3": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # MAP_SKY_UPPER_STEAM_CAVE's files, gs181 script (the free roam)
+    "MAP_SKY_UPPER_STEAM_CAVE_CH3": "93d2e3fb53be2e4479cab43f1afaa6f523dd3d82",  # EoS D10P21A: rest stop, drawn with its dungeon tileset (--dungeon), the free roam
     # chapter 10 (documentation/Features/SkyChapter10.md)
     "MAP_SKY_GUILD_ENTRANCE_NIGHT": "f3116e65eee6df33633f2a77d95088ca54b11cd2",  # EoS G01P01C, pixel-identical to EoS (--compare)
     "MAP_SKY_GUILD_CREW_ROOM_CH10": "fc916132cd6ae20d776da4882b1184c4d45155d0",  # MAP_SKY_GUILD_CREW_ROOM's files, gs190 script
@@ -155,14 +155,14 @@ RENDER_SHA1 = {
     "MAP_SKY_TIME_FLOW_CH9": "603a05db6248ae0e445aae2a297440421dfe85bc",  # MAP_SKY_TIME_FLOW's files, gs189 script
     # chapter 10b (documentation/Features/SkyChapter10b.md)
     "MAP_SKY_AMP_PLAINS": "14d08f660c2dcad826b45963e79273f8ba293bd2",  # EoS D11P11A (ED1111A)
-    "MAP_SKY_FAR_AMP_PLAINS": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # EoS D12P21A: ED1221A is ED1021A, MAP_SKY_UPPER_STEAM_CAVE's files
+    "MAP_SKY_FAR_AMP_PLAINS": "96f53472893c04964d1f3c083899a349b25d6dfe",  # EoS D12P21A: rest stop, drawn with its dungeon tileset (--dungeon)
     "MAP_SKY_AMP_CLEARING": "46365846b3f80fd73fbe3d15e525014a1b448851",  # EoS D12P41A (ED1241A)
     "MAP_SKY_GUILD_B2F_CH10B": "eda0a70be4c3b31d4ac155d8cb7729725c0979eb",  # MAP_SKY_GUILD_B2F's files, gs191 script
     "MAP_SKY_GUILD_B1F_CH10B": "1ad9c2bad3bf2edd2c14d505526de3c3c05f4329",  # MAP_SKY_GUILD_B1F's files, gs191 script
     "MAP_SKY_GUILD_ENTRANCE_DAY_CH10B": "a151dc60957ebd7ba9e657310acd78b296880141",  # MAP_SKY_GUILD_ENTRANCE_DAY's files, gs191 script
     "MAP_SKY_TREASURE_TOWN_WEST_CH10B": "81af7d918c8e50932d55ec39108b37d91c6d2bc8",  # MAP_SKY_TREASURE_TOWN_WEST's files, gs191 script
     "MAP_SKY_BEACH_DAY_CH10B": "53315bf6d8248b1c1a8f9c384056ce18cc620e84",  # MAP_SKY_BEACH_DAY's files, gs191 script
-    "MAP_SKY_FAR_AMP_PLAINS_CH3": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # MAP_SKY_FAR_AMP_PLAINS's files, gs181 script (the free roam)
+    "MAP_SKY_FAR_AMP_PLAINS_CH3": "96f53472893c04964d1f3c083899a349b25d6dfe",  # EoS D12P21A: rest stop, drawn with its dungeon tileset (--dungeon), the free roam
     # chapter 11 (documentation/Features/SkyChapter11.md)
     "MAP_SKY_NORTHERN_DESERT": "9d177b6b59b8875cb02bea41803c3dd6d58938d4",  # EoS D13P11A (ED1311A)
     "MAP_SKY_QUICKSAND_CAVE_WAY_IN": "fc2e60b70a50a3ae3725c54b26715e09366c760d",  # EoS D14P11A (ED1411A), its palette animation kept
@@ -178,8 +178,8 @@ RENDER_SHA1 = {
     "MAP_SKY_UNDERGROUND_LAKE": "c0582dc7c39ee59aeee3cd5b76a126f70e185c09",  # EoS D15P41A (ED1541A)
     "MAP_SKY_UNDERGROUND_LAKE_VIEW": "fa498c9d0da7b267e1998eafd97f016904c3fd63",  # EoS V14P03A (EV1403A)
     "MAP_SKY_UNDERGROUND_LAKE_VIEW_2": "2f9a24ae41b8c0fcc6bcc4f01d20616cb24503e0",  # EoS V14P04A (EV1404A)
-    "MAP_SKY_QUICKSAND_REST_STOP": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # EoS D15P21A: ED1521A is ED1021A, MAP_SKY_UPPER_STEAM_CAVE's files
-    "MAP_SKY_QUICKSAND_REST_STOP_CH3": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # MAP_SKY_QUICKSAND_REST_STOP's files, gs181 script (the free roam)
+    "MAP_SKY_QUICKSAND_REST_STOP": "8928dc36e8e32d990b554e9635d4f8a29c3aba01",  # EoS D15P21A: rest stop, drawn with its dungeon tileset (--dungeon)
+    "MAP_SKY_QUICKSAND_REST_STOP_CH3": "8928dc36e8e32d990b554e9635d4f8a29c3aba01",  # EoS D15P21A: rest stop, drawn with its dungeon tileset (--dungeon), the free roam
     "MAP_SKY_WATERFALL_CH11": "cbb02831ed7544f33a342fd03c61c3ae5dc4b5fc",  # MAP_SKY_WATERFALL's files, gs192 script
     # chapter 12 (documentation/Features/SkyChapter12.md)
     "MAP_SKY_CRYSTAL_CAVE": "5e59033d8ccb69adb30d22d22505df36d9d65b25",  # EoS D16P11A (ED1611A), pixel-identical to EoS (--compare)
@@ -204,7 +204,7 @@ RENDER_SHA1 = {
     "MAP_SKY_CHASM_CAVE_WAY_IN": "094ee0b6695565f2a2fcdc5d5bea8d90f72f5e9e",  # ED1811A, gs196
     "MAP_SKY_DARK_HILL_WAY_IN": "db1c18f0b154c7ee0ff36dbb2920d011c3c3fd14",  # ED1911A, gs198
     "MAP_SKY_SEALED_RUIN_WAY_IN": "359d24abff030e8b7e183148183eabf52a42cbe0",  # ED2011A, gs198
-    "MAP_SKY_SEALED_RUIN_HALL": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # ED2121A, gs198
+    "MAP_SKY_SEALED_RUIN_HALL": "d3668611f3301eb47b64880eb8d7dbd179d357e2",  # EoS D21P21A: rest stop, drawn with its dungeon tileset (--dungeon)
     "MAP_SKY_SEALED_RUIN_PIT": "7b05d4c21670c0d2a9d04f5cd4d9dce5123aa5a4",  # ED2141A, gs198
     "MAP_SKY_FUTURE_CAPTIVES": "ce00f50bbe54dfd713b8f155b4d5a3d7c4ac73c0",  # EP0601A, gs198
     "MAP_SKY_FUTURE_HIDEOUT": "9e7f81ca15266a64679049f36574ffc20dfd240c",  # EP0701A, gs197
@@ -276,7 +276,7 @@ RENDER_SHA1 = {
     "MAP_SKY_BRINE_PATTERN": "5ce9237a59f5d33109e569c7995855d765620735",  # chapter 18
     "MAP_SKY_BRINE_ALTAR": "3c3330f7a4f6be69786c6b6c388a1055f1d1cdec",  # chapter 18
     "MAP_SKY_BRINE_CAVE_MOUTH": "6130c5a6f37e652b8065c7e123f468e6ace063a5",  # chapter 18
-    "MAP_SKY_LOWER_BRINE_STOP": "55f3e8cdfb9fc3d34771d816913a82fa5f453b3b",  # chapter 18
+    "MAP_SKY_LOWER_BRINE_STOP": "2fcc2d2ef407ebf76c71d9ce5e7218142d6dba24",  # EoS D26P21A: rest stop, drawn with its dungeon tileset (--dungeon)
     "MAP_SKY_BRINE_PIT_WAY": "58624be134f60032ee72b2a591378db4c40903c1",  # chapter 18
     "MAP_SKY_BRINE_PIT_ARENA": "ff0583cd5ea502735b639b753365080b81c44ccf",  # chapter 18
     "MAP_SKY_LAPRAS_SHORE": "afcebdb574cd69ae2e67d8d3955e66a19aa55f95",  # chapter 18

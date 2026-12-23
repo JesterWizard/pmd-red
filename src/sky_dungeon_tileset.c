@@ -340,6 +340,18 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         *animFile = (OpenedFile *)&sAmpClearingAnimFile;
         return;
     }
+    if (gDungeon->tileset == SKY_BRINE_PIT_TILESET) {
+        /* Brine Cave Pit: EoS fixed-floor background dungeon_bg7. Before the
+         * Beach Cave Pit's >= test, which would take its id. */
+        CpuCopy((void *)0x06008000, sBrinePitBgTiles, sizeof(sBrinePitBgTiles));
+        CpuCopy(cel, sBrinePitBgChunks, sizeof(sBrinePitBgChunks));
+        CpuCopy(cex, sBrinePitBgEmap, sizeof(sBrinePitBgEmap));
+        if (sizeof(sBrinePitBgTiles) > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sizeof(sBrinePitBgTiles) / 0x20);
+        *paletteFile = (OpenedFile *)&sBrinePitBgPaletteFile;
+        *animFile = (OpenedFile *)&sBrinePitBgAnimFile;
+        return;
+    }
     if (gDungeon->tileset >= SKY_BEACH_CAVE_PIT_TILESET) {
         /* Beach Cave Pit: EoS fixed-floor background (dungeon_bg0) as a
          * pre-drawn 24x24 map, like Red's boss backgrounds. */
@@ -585,17 +597,6 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         CpuCopy(cex, sLowerBrineTsCex, sizeof(sLowerBrineTsCex));
         *paletteFile = (OpenedFile *)&sLowerBrineTsPaletteFile;
         *animFile = (OpenedFile *)&sLowerBrineTsAnimFile;
-        return;
-    }
-    if (gDungeon->tileset == SKY_BRINE_PIT_TILESET) {
-        /* Brine Cave Pit: EoS fixed-floor background dungeon_bg7. */
-        CpuCopy((void *)0x06008000, sBrinePitBgTiles, sizeof(sBrinePitBgTiles));
-        CpuCopy(cel, sBrinePitBgChunks, sizeof(sBrinePitBgChunks));
-        CpuCopy(cex, sBrinePitBgEmap, sizeof(sBrinePitBgEmap));
-        if (sizeof(sBrinePitBgTiles) > 0x200 * 0x20)
-            SkyStory_RelocateGridTiles(sizeof(sBrinePitBgTiles) / 0x20);
-        *paletteFile = (OpenedFile *)&sBrinePitBgPaletteFile;
-        *animFile = (OpenedFile *)&sBrinePitBgAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_BRINE_CAVE_TILESET) {

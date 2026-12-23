@@ -27,6 +27,8 @@ def ch18_end(t):
     yield from t.wait_event("ch18_pit")
     sc, loc = t.run.data["ch18_pit"]
     expect(loc[0] == PIT, f"dungeon {loc}")
+    yield from t.wait_event("ch18_pit_art")
+    expect(t.run.data["ch18_pit_art"], "the fight's background is not the Brine Cave Pit's (dungeon_bg7)")
     yield from t.wait_event("ch18_saved")
     sc2, where = t.run.data["ch18_saved"]
     expect(sc2 == (23, 4), f"scenario {sc2} at the save")

@@ -4976,11 +4976,11 @@ script g19_s1_obj0_v23p04a1   # EoS object V23P04A1_281, layer 1
     HALT
     # eos: the station also sends this one commands (below), which its own coroutine never reaches (never reached)
     AWAIT_CUE 64
-    SELECT_ANIMATION 4   # EoS SetAnimation(17): opens once and stays open (0x1001)
+    SELECT_ANIMATION 3   # EoS SetAnimation(17)
     STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
-    SELECT_ANIMATION 2
+    SELECT_ANIMATION 2   # EoS SetAnimation(2)
     AWAIT_CUE 64
-    SELECT_ANIMATION 19
+    SELECT_ANIMATION 5   # EoS SetAnimation(19)
     STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
     END_DELETE   # EoS supervision_RemoveActing(1)
 end
