@@ -20,10 +20,6 @@
 #include "dungeon_pos_data.h"
 #include "dungeon_data.h"
 #include "dungeon_8041AD0.h"
-#include "sky_story.h"
-#ifdef SKY_STORY
-#include "sky_eos_items.h"
-#endif
 
 EWRAM_DATA OpenedFile *gDungeonPaletteFile = {0};
 EWRAM_DATA AnimatedColor gDungeonAnimatedColors[32] = {0};
@@ -85,13 +81,6 @@ void LoadDungeonTilesetAssets(void)
   OpenedFile *file_1;
   u8 fileName [12];
 
-#ifdef SKY_STORY
-  /* No Red dungeon tilesets in the sky ROM: every dungeon draws Beach Cave. */
-  SkyStory_LoadDungeonTileset(&gDungeonPaletteFile, &gDungeonAnimatedColorsFile,
-                              gDungeon->unk11884, gDungeon->unk12C24);
-  ReadAnimatedColorData(gDungeonAnimatedColors,gDungeonAnimatedColorsFile,0x20);
-  goto terrain;
-#endif
   sprintf(fileName,"b%02dfon",gUnknown_8108EC0[gDungeon->tileset]);
   file = OpenFileAndGetFileDataPtr(fileName,&gDungeonFileArchive);
   DecompressATGlobalFile((u32 *)0x06008000,0,file);
@@ -120,9 +109,6 @@ void LoadDungeonTilesetAssets(void)
   sprintf(fileName,"b%02dcanm",gDungeon->tileset);
   gDungeonAnimatedColorsFile = OpenFileAndGetFileDataPtr(fileName,&gDungeonFileArchive);
   ReadAnimatedColorData(gDungeonAnimatedColors,gDungeonAnimatedColorsFile,0x20);
-#ifdef SKY_STORY
-terrain:
-#endif
   gWalkableTileToCrossableTerrain[0] = CROSSABLE_TERRAIN_REGULAR;
   gWalkableTileToCrossableTerrain[1] = CROSSABLE_TERRAIN_LIQUID;
   gWalkableTileToCrossableTerrain[MOVEMENT_TYPE_CHASM] = CROSSABLE_TERRAIN_CREVICE;
@@ -142,13 +128,6 @@ terrain:
 
 void sub_8049820(void)
 {
-#ifdef SKY_STORY
-    if (SkyStory_IsSkyTilesetFile(gDungeonAnimatedColorsFile)) {
-        gDungeonAnimatedColorsFile = NULL;
-        gDungeonPaletteFile = NULL;
-        return;
-    }
-#endif
     CloseFile(gDungeonAnimatedColorsFile);
     CloseFile(gDungeonPaletteFile);
 }
@@ -206,18 +185,12 @@ void sub_80498A8(s32 x,s32 y)
   r7 = 0;
   sp_0x20 = GetTile(x, y)->terrainFlags & (TERRAIN_TYPE_NORMAL | TERRAIN_TYPE_SECONDARY);
   if (gDungeon->tileset >= 0x40) {
-#ifdef SKY_STORY
-    if (TRUE) {
-        GetTileMut(x,y)->unk8 = SkyStory_BackgroundChunk(gDungeon->unk12C24, x, y);
-    }
-#else
     if ((0x17 >= x) && (0x17 >= y)) {
         GetTileMut(x,y)->unk8 = gDungeon->unk12C24[y * 0x18 + x];
     }
     else {
       GetTileMut(x,y)->unk8 = 0;
     }
-#endif
   }
   else
   {
@@ -1071,13 +1044,7 @@ void DiscoverMinimap(DungeonPos *pos)
         if (visibilityRange == 0) {
             visibilityRange = 2;
         }
-#ifdef SKY_STORY
-        if (EosItems_CameraDropeye())
-            visibilityRange = 1;
-        if (roomIndex >= MAX_ROOM_COUNT || EosItems_CameraDropeye()) {
-#else
         if (roomIndex >= MAX_ROOM_COUNT) {
-#endif
             xMin = pos->x - visibilityRange;
             yMin = pos->y - visibilityRange;
             xMax = pos->x + visibilityRange;
@@ -1097,18 +1064,6 @@ void DiscoverMinimap(DungeonPos *pos)
         for (y = yMin; y <= yMax; y++) {
             for (x = xMin; x <= xMax; x++) {
                 tile = GetTileMut(x,y);
-#ifdef SKY_STORY
-                /* A step in a corridor comes here for the 5x5 tiles around
-                 * the leader, and 20 of them were seen on the step before.
-                 * A seen tile with no Pokémon on it draws as it did then
-                 * (a Pokémon's dot depends on where the leader is, so those
-                 * are drawn again). Skipping the others saves 7% of a frame
-                 * on every corridor turn. */
-                if ((tile->spawnOrVisibilityFlags.visibility & (VISIBILITY_FLAG_REVEALED | VISIBILITY_FLAG_VISITED))
-                        == (VISIBILITY_FLAG_REVEALED | VISIBILITY_FLAG_VISITED)
-                    && tile->monster == NULL)
-                    continue;
-#endif
                 tile->spawnOrVisibilityFlags.visibility |= (VISIBILITY_FLAG_REVEALED | VISIBILITY_FLAG_VISITED);
                 DrawMinimapTile(x,y);
             }

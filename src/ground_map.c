@@ -19,50 +19,6 @@
 IWRAM_INIT GroundMapAction *gGroundMapAction = {NULL};
 IWRAM_INIT GroundBg *gGroundMapDungeon_3001B70 = {NULL};
 
-#ifdef SKY_STORY
-/* CAMERA_MOVE_TO_PLAYER (EoS camera_MoveDefault in CORO_EVENT_END_MAPIN) marks
- * the map on screen as kept: the next SELECT_MAP of it does not reload it. Any
- * map load (GroundMap_Select) or the ground mode's end clears the mark. */
-static EWRAM_INIT bool8 sSkyKeepMap = FALSE;
-
-void SkyGroundMap_KeepNext(bool8 keep)
-{
-    sSkyKeepMap = keep;
-}
-
-s32 SkyGroundMap_KeptId(void)
-{
-    if (!sSkyKeepMap || gGroundMapAction == NULL || gGroundMapDungeon_3001B70 == NULL)
-        return -2;
-    return gGroundMapAction->groundMapId;
-}
-
-/* The next SELECT_MAP is another id of the map file on screen (the scenes run
- * on their own chapter map id, free roam on the chapter-3 one): keeping the
- * picture also keeps its tiles from loading in view. */
-bool8 SkyGroundMap_KeptSameFile(s32 mapId)
-{
-    s32 keptId;
-
-    if (!sSkyKeepMap || gGroundMapAction == NULL || gGroundMapDungeon_3001B70 == NULL)
-        return FALSE;
-    keptId = gGroundMapAction->groundMapId;
-    if (keptId < 0 || mapId < 0)
-        return FALSE;
-    return gGroundMapConversionTable[keptId].mapFileTableId
-        == gGroundMapConversionTable[mapId].mapFileTableId;
-}
-
-/* SELECT_MAP of the kept map: GroundMap_Select's work but the picture's */
-void SkyGroundMap_SelectKept(s32 mapId)
-{
-    sSkyKeepMap = FALSE;
-    gGroundMapAction->groundMapId = mapId;
-    ClearScriptVarArray(NULL, MAP_LOCAL);
-    ClearScriptVarArray(NULL, MAP_LOCAL_DOOR);
-}
-#endif
-
 static u8* sub_80A5204(void *, const u8 *, BmaHeader *, s32);
 static void sub_80A56D8(const PixelPos *pos);
 
@@ -287,9 +243,6 @@ void AllocGroundMapAction(void)
 
 void FreeGroundMapAction(void)
 {
-#ifdef SKY_STORY
-    sSkyKeepMap = FALSE;
-#endif
     GroundMap_Reset();
     sub_80A5EBC();
     InitAction2(&gGroundMapAction->action);
@@ -432,13 +385,7 @@ s16 GetAdjustedGroundMap(s32 mapId)
     switch (retMapId) {
         case MAP_TEAM_BASE:
         case MAP_TEAM_BASE_INSIDE:
-#ifdef SKY_STORY
-            /* Explorers of Sky demake: one team base for every starter (the
-             * other starters' base maps are not in the sky build). */
-            retMapId = (s16)(retMapId + GetScriptVarValue(NULL, BASE_LEVEL));
-#else
             retMapId = (s16)(retMapId + ((GetScriptVarValue(NULL, BASE_KIND) * TEAM_BASE_MAPS_PER_SPECIES) + GetScriptVarValue(NULL, BASE_LEVEL)));
-#endif
             break;
         case MAP_WHISCASH_POND:
             if (CheckQuest(QUEST_REACHED_POSTGAME)) {
@@ -450,65 +397,12 @@ s16 GetAdjustedGroundMap(s32 mapId)
     return retMapId;
 }
 
-#ifdef SKY_STORY
-#include "sky_story.h"
-#include "bg_control.h"
-#include "code_8099360.h"
-#include "palette_fade_util.h"
-
-/* SKY_BACK_EFFECT 2: v03p09a's BG2 (the grey swirl) hidden, BG3 (the glow) shown */
-static EWRAM_DATA bool8 sSkyUpperOnly = FALSE;
-
-static void GroundMap_SkyMapSelected(s32 mapId)
-{
-    if (sSkyUpperOnly) {
-        REG_DISPCNT |= DISPCNT_BG2_ON;
-        sSkyUpperOnly = FALSE;
-    }
-    switch (mapId) {
-        case MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH3:
-            /* the lightning plays only when a script starts it (SKY_BACK_EFFECT 3) */
-            sub_80A3B80(gGroundMapDungeon_3001B70, 0, 0);
-            break;
-        case MAP_SKY_GROVYLE_RUN:
-            /* v03p11a: the lower layer loops, scrolled by SKY_BACK_SCROLL */
-            sub_80A3BB0(gGroundMapDungeon_3001B70, 4);
-            break;
-    }
-}
-#endif
-
-#ifdef SKY_STORY
-/* Another panel of the same EoS level (the world map's cloud levels: one size
- * and one palette set) without GroundMap_Select's rebuild, which blanks the
- * screen for several frames: only the files are loaded over the old ones. */
-void GroundMap_SkySwapPanel(s32 mapId)
-{
-    gGroundMapAction->groundMapId = mapId;
-    gSkyKeepTilemaps = TRUE;
-    sub_80A2FBC(gGroundMapDungeon_3001B70, gGroundMapConversionTable[mapId].mapFileTableId);
-    gSkyKeepTilemaps = FALSE;
-}
-#endif
-
 void GroundMap_Select(s32 mapId_)
 {
     const GroundConversionStruct *ptr;
     s32 mapId = (s16) mapId_;
 
     Log(0, "GroundMap Select %3d", mapId);
-#ifdef SKY_STORY
-    sSkyKeepMap = FALSE;
-#endif
-#ifdef SKY_STORY
-    /* A chapter card's art needs the heap the previous map holds (chapter 8's
-     * forest, 3179 tiles, left no room for chapter 9's card): the scene is
-     * faded out, so let the map go first. */
-    if (ChapterTitles_IsPending() && gGroundMapDungeon_3001B70 != NULL) {
-        GroundBg_FreeAll(gGroundMapDungeon_3001B70);
-        FREE_AND_SET_NULL(gGroundMapDungeon_3001B70);
-    }
-#endif
     /* New story chapter: title card while the previous scene is faded out. */
     ShowPendingChapterTitle_Async();
     ClearScriptVarArray(NULL, MAP_LOCAL);
@@ -612,9 +506,6 @@ void GroundMap_Select(s32 mapId_)
             sub_80A3B80(gGroundMapDungeon_3001B70,0,0);
             break;
     }
-#ifdef SKY_STORY
-    GroundMap_SkyMapSelected(gGroundMapAction->groundMapId);
-#endif
 
     if (ptr->unk6 != -1) {
         GroundWeather_Select(ptr->unk6);
@@ -1550,23 +1441,6 @@ void sub_80A59DC(void)
                 SetCameraPositionForLayer(gGroundMapDungeon_3001B70, 0, &pixPos2);
                 break;
             }
-#ifdef SKY_STORY
-            case MAP_SKY_GROVYLE_RUN: {
-                PixelPos pixPos2;
-
-                gGroundMapAction->unkF0 += gGroundMapAction->unkE8.x;
-                gGroundMapAction->unkF8.x += gGroundMapAction->unkF0 / 8;
-                gGroundMapAction->unkF0 %= 8;
-                sub_80A4580(gGroundMapDungeon_3001B70, 0, &gGroundMapAction->unkF8);
-                pixPos2 = (PixelPos) { pixPos.x + gGroundMapAction->unkF8.x, pixPos.y };
-                sub_80A4580(gGroundMapDungeon_3001B70, 0, &pixPos2);
-                SetCameraPositionForLayer(gGroundMapDungeon_3001B70, 0, &pixPos2);
-                /* EoS scrolls the whole picture: both layers move together (the
-                 * upper layer's trees and flowers too), as on the DS */
-                SetCameraPositionForLayer(gGroundMapDungeon_3001B70, 1, &pixPos2);
-                break;
-            }
-#endif
             case MAP_NIGHTMARE: {
                 PixelPos pixPos2;
 
@@ -1668,10 +1542,6 @@ void sub_80A59DC(void)
                 SetCameraPositionForLayer(gGroundMapDungeon_3001B70, 0, &pixPos);
                 break;
         }
-#ifdef SKY_STORY
-        if (sSkyUpperOnly)
-            REG_DISPCNT &= ~DISPCNT_BG2_ON;   /* every frame: other code sets DISPCNT too */
-#endif
 
         sub_80A4764(gGroundMapDungeon_3001B70);
     }
@@ -1686,72 +1556,3 @@ void sub_80A5E70(void)
 
     sub_80A62D0();
 }
-
-#ifdef SKY_STORY
-#include "sky_story.h"
-
-/* Explorers of Sky demake: restart the map's palette animations from their
- * first frame on the next tick. The stormy sea (MAP_SKY_STORM_WAVES) does
- * this so that its sky flickers in step with the lightning, as in EoS. */
-void GroundMap_SkyRestartPaletteAnims(void)
-{
-    GroundBg *groundBg = gGroundMapDungeon_3001B70;
-    SubStruct_0 *sub0Ptr;
-    s32 i;
-
-    if (groundBg == NULL || !groundBg->bplHeader.hasPalAnimations)
-        return;
-    for (i = 0, sub0Ptr = groundBg->unk0; i < groundBg->bplHeader.numPalettes; i++, sub0Ptr++) {
-        if (sub0Ptr->unk4 != NULL) {
-            sub0Ptr->unk0 = 0;
-            sub0Ptr->unk2 = 1;
-        }
-    }
-}
-
-void GroundMap_SkyBackEffect(s32 effect)
-{
-    GroundBg *groundBg = gGroundMapDungeon_3001B70;
-
-    if (groundBg == NULL)
-        return;
-    switch (effect) {
-        case 3:
-            /* the palette animation, in a loop from its first frame */
-            sub_80A3B80(groundBg, 1, 1);
-            GroundMap_SkyRestartPaletteAnims();
-            break;
-        case 1:
-            /* stop it and put the base palettes back */
-            if (groundBg->animationSpecifications != NULL) {
-                const RGB_Array *base = (const RGB_Array *)((const u8 *)groundBg->animationSpecifications
-                                                            - groundBg->bplHeader.numPalettes * 60);
-                SubStruct_0 *sub0Ptr = groundBg->unk0;
-                u16 idx = groundBg->unk52C.unk0 * 16;
-                s32 i;
-
-                sub_80A3B80(groundBg, 0, 0);
-                for (i = 0; i < groundBg->bplHeader.numPalettes && i < groundBg->unk52C.unk2; i++, sub0Ptr++, idx += 16, base += 15) {
-                    RGB_Array empty = {0};
-
-                    sub0Ptr->unk0 = 0;
-                    sub0Ptr->unk2 = 0;
-                    sub0Ptr->unk8 = NULL;
-                    sub_8003810(idx, empty);
-                    sub_809971C(idx + 1, (RGB_Array *)base, 15);
-                }
-            }
-            break;
-        case 2:
-            /* EoS back_SetBackEffect(2) with back_SetEffect(5, 0) (m03a1308):
-             * melonDS's registers show BG2 off (the grey swirl) and a 3D
-             * effect layer over BG3 (the glow, the leaves and the gear); on
-             * screen the swirl is not seen at all. The GBA hides BG2 the same. */
-            sSkyUpperOnly = TRUE;
-            REG_DISPCNT &= ~DISPCNT_BG2_ON;
-            break;
-        default:
-            break;
-    }
-}
-#endif

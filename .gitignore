@@ -9,7 +9,6 @@
 *.gbapal
 *.pmdpal
 *.lz
-*.lzr
 !data/map_bg_lz/
 !data/map_bg_lz/*.lz
 !graphics/ax/anim_lz/**/*.lz
@@ -20,8 +19,6 @@
 *.fwjpnfont
 *.bat
 sound/**/*.bin
-# EoS instrument samples for the sky demake (tools/eos_music/convert_eos_bgm.py)
-!sound/direct_sound_samples/sky/*.bin
 tools/agbcc
 *.map
 *.id0
@@ -54,15 +51,3 @@ __pycache__/
 RescueEditor/cache/
 build-cmake-*
 compile_commands.json
-
-# Explorers of Sky demake: generated locally from your own EoS ROM, not committed
-# (tools/make_sky_shop_text.py; tools/make_sky_gen4_portraits.py SKY_RED_EXTRA_FACES)
-src/data/locale/sky_shops_usa.h
-graphics/portraits_sky/kecleon/Crying.*
-graphics/portraits_sky/wigglytuff/Special2.*
-
-# Your own Explorers of Sky (US) ROM: the sky build takes EoS text and faces from it
-baserom.nds
-
-# Nintendo DS ROMs (Explorers of Sky reference for melonds_rpc): never commit
-*.nds

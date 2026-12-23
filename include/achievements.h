@@ -75,7 +75,7 @@ void NoteAchievementTeamTookDamage(void);
 void FlushBossFightAchievementUnlocks(bool8 bossCleared);
 void PresentQueuedAchievementUnlocksInDungeon(void);
 void NoteAchievementDungeonVisited(u8 dungeonId);
-void NoteAchievementItemObtained(ItemId itemId);
+void NoteAchievementItemObtained(u8 itemId);
 
 u32 SaveAchievementsData(u8 *buffer, u32 bufLen);
 u32 RestoreAchievementsData(u8 *buffer, u32 bufLen);

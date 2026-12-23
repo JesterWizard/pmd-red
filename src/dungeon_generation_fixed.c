@@ -16,11 +16,10 @@
 #include "constants/item.h"
 #include "dungeon_mon_spawn.h"
 #include "dungeon_8041AD0.h"
-#include "sky_story.h"
 
-static bool8 sub_805210C(ItemId itemId);
+static bool8 sub_805210C(u8 itemId);
 
-static void SpawnItemAtPos(ItemId itemId, s32 x, s32 y, s32 quantity, u32 itemFlags)
+static void SpawnItemAtPos(u8 itemId, s32 x, s32 y, s32 quantity, u32 itemFlags)
 {
     Item item;
     DungeonPos pos = {x, y};
@@ -44,13 +43,8 @@ static void SpawnItemAtPos(ItemId itemId, s32 x, s32 y, s32 quantity, u32 itemFl
 static void SpawnSpeciesAtPos(s16 species_, s32 x, s32 y, u32 monsterBehav_, u32 UNUSED unused)
 {
     struct MonSpawnInfo unkStruct;
-    s32 species;
-    u8 monsterBehav;
-#ifdef SKY_STORY
-    species_ = SkyStory_RemapFixedRoomSpecies(species_);
-#endif
-    species = SpeciesId(species_);
-    monsterBehav = monsterBehav_;
+    s32 species = SpeciesId(species_);
+    u8 monsterBehav = monsterBehav_;
 
     if (species_ == MONSTER_DECOY) {
         unkStruct.species = MONSTER_POLIWAG;
@@ -70,11 +64,7 @@ static void SpawnSpeciesAtPos(s16 species_, s32 x, s32 y, u32 monsterBehav_, u32
         unkStruct.unk10 = 0;
         unkStruct.pos.x = x;
         unkStruct.pos.y = y;
-#ifdef SKY_STORY
-        SkyStory_ApplyFixedRoomBossStats(SpawnWildMon(&unkStruct, TRUE));
-#else
         SpawnWildMon(&unkStruct, TRUE);
-#endif
     }
 }
 
@@ -1089,7 +1079,7 @@ static inline bool8 MonHasItem(Pokemon *mon)
     return (mon->heldItem.id != 0);
 }
 
-static bool8 sub_805210C(ItemId itemId)
+static bool8 sub_805210C(u8 itemId)
 {
     s32 i;
 

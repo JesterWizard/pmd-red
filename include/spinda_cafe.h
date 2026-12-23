@@ -25,7 +25,7 @@ enum RecycleTicketTierId
     RECYCLE_TICKET_TIERS,
 };
 
-static inline bool8 IsRecycleTicket(ItemId itemId)
+static inline bool8 IsRecycleTicket(u8 itemId)
 {
     return itemId >= ITEM_PRIZE_TICKET && itemId <= ITEM_PRISM_TICKET;
 }
@@ -37,16 +37,7 @@ struct SpindaCafeData
     u16 itemsRecycled;
     u8 catalogTier; /* derived from itemsRecycled; kept for the save layout */
     u8 ticketType;
-#ifdef SKY_STORY
-    /* EoS's daily Offer (src/sky_recycle_shop.h): its trade + 1 (0 = none,
-     * sold out) and the day it was drawn. In the sky build itemsRecycled counts
-     * trades, as EoS's RECYCLE_COUNT does. */
-    u8 offer;
-    u16 offerDay;
-    u8 fill08[0x18];
-#else
     u8 fill04[0x1C];
-#endif
 };
 
 extern struct SpindaCafeData gSpindaCafeData;
@@ -65,9 +56,6 @@ void DestroySpindaJuiceBar(void);
 u32 SpindaJuiceBarCallback(void);
 
 bool8 CreateRecycleShop(s32 mode);
-#ifdef SKY_STORY
-bool8 ResumeRecycleShop(void); /* after the big-win dance */
-#endif
 void DestroyRecycleShop(void);
 u32 RecycleShopCallback(void);
 

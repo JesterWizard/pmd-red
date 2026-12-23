@@ -10,10 +10,6 @@
 #include "runtime.h"
 #include "sprite.h"
 #include "text_1.h"
-#ifdef SKY_STORY
-#include "sky_story.h"
-#include "sky_boss_wipe.h"
-#endif
 
 extern void (gUnknown_202DBB8)(void);
 
@@ -426,15 +422,6 @@ static void UpdateBGControlRegisters(void)
         BGCNT_Priority[BG2] = BGCNT_PRIORITY(2);
         BGCNT_Priority[BG3] = BGCNT_PRIORITY(3);
     }
-#ifdef SKY_STORY
-    /* The pan cover (src/sky_cutaways.c) shows the map's front / back layers
-     * on BG0 / BG1: give them BG2 / BG3's priorities so the actors stay in
-     * front of the back layer, as on the rebuilt map. */
-    if (gSkyCoverActive) {
-        BGCNT_Priority[BG0] = BGCNT_PRIORITY(2);
-        BGCNT_Priority[BG1] = BGCNT_PRIORITY(3);
-    }
-#endif
 
     REG_BG0HOFS = gBG0Control.hofs;
     REG_BG0VOFS = gBG0Control.vofs;
@@ -452,13 +439,6 @@ static void UpdateBGControlRegisters(void)
         REG_BG1CNT = BGCNT_Priority[BG1] | BGCNT_SCREENBASE(7) | BGCNT_CHARBASE(0) | BGCNT_WRAP;
         REG_BG2CNT = BGCNT_Priority[BG2] | BGCNT_SCREENBASE(8) | BGCNT_CHARBASE(0) | BGCNT_WRAP;
         REG_BG3CNT = BGCNT_Priority[BG3] | BGCNT_SCREENBASE(31) | BGCNT_CHARBASE(1) | BGCNT_256COLOR;
-#ifdef SKY_STORY
-        /* EoS's opening scenes (src/sky_opening.c): two 4bpp map layers */
-        if (gSkyOpeningBg4bpp) {
-            REG_BG2CNT = BGCNT_Priority[BG2] | BGCNT_SCREENBASE(8) | BGCNT_CHARBASE(2);
-            REG_BG3CNT = BGCNT_Priority[BG3] | BGCNT_SCREENBASE(31) | BGCNT_CHARBASE(1);
-        }
-#endif
     }
     else if (gGroundMap8bpp) {
         /* Spinda Café: dual-layer 8bpp art on BG2+BG3.
@@ -485,9 +465,4 @@ static void UpdateBGControlRegisters(void)
         REG_BG3CNT = BGCNT_Priority[BG3] | BGCNT_SCREENBASE(15) | BGCNT_CHARBASE(2) | BGCNT_WRAP;
     }
     REG_BLDCNT = gBldCnt;
-#ifdef SKY_STORY
-    /* EoS's boss-battle transition (src/sky_boss_wipe.c). */
-    if (gSkyBossWipeActive)
-        SkyBossWipe_UpdateRegs();
-#endif
 }

@@ -4,8 +4,6 @@
 #include "constants/main_menu.h"
 #include "adventure_log_menu.h"
 #include "achievements_menu.h"
-#include "sky_jukebox.h"
-#include "sky_cg_gallery.h"
 #include "code_8099360.h"
 #include "debug_menu1.h"
 #include "ds_menus.h"
@@ -21,7 +19,6 @@
 #include "rescue_password_menu.h"
 #include "save_menu.h"
 #include "text_1.h"
-#include "ui_style.h"
 #include "trade_items_menu.h"
 #include "unk_menu_203B360.h"
 #include "wonder_mail_main_menu.h"
@@ -62,16 +59,10 @@ void InitMainMenu(void)
     sMainMenu->sub.unk2D = 0;
     sub_8035DA0();
     sMainMenu->unk3A = 0;
-#ifdef SKY_STORY
-    SetUiStyleFrameColorOverride(WINDOW_COLOR_GREEN);
-#endif
 }
 
 void DeleteMainMenu(void)
 {
-#ifdef SKY_STORY
-    SetUiStyleFrameColorOverride(-1);
-#endif
     if (sMainMenu) {
         MemoryFree(sMainMenu);
         sMainMenu = NULL;
@@ -102,40 +93,28 @@ void SetUpMenu(void)
         case MENU_COMMUNICATION_2:
             sub_8036FDC(sub_8035DB4(sMainMenu->nextMenu));
             break;
-#ifndef SKY_STORY
         case MENU_FRIEND_RESCUE:
             CreateFriendRescueMenu();
             break;
         case MENU_WONDER_MAIL:
             CreateWonderMailMenu();
             break;
-#endif
         case MENU_DUAL_SLOT:
             CreateDualSlotMenu();
             break;
         case MENU_WIRELESS_COMMS:
             CreateWirelessCommsMenu();
             break;
-#ifndef SKY_STORY
         case MENU_DISPLAY_RESCUE_PASSWORD:
         case MENU_RESCUE_PASSWORD_ENTRY:
             CreateRescuePasswordMenu(sMainMenu->nextMenu);
             break;
-#endif
         case MENU_ADVENTURE_LOG:
             CreateAdventureLogMenu();
             break;
         case MENU_ACHIEVEMENTS:
             CreateAchievementsMenu();
             break;
-#ifdef SKY_STORY
-        case MENU_SKY_JUKEBOX:
-            CreateSkyJukeboxMenu();
-            break;
-        case MENU_SKY_CG_GALLERY:
-            CreateSkyCgGalleryMenu();
-            break;
-#endif
         case 0x29:
         case 0x2A:
         case 0x2B:
@@ -175,7 +154,6 @@ s32 UpdateMenu(void)
             if (nextMenu1 != 3)
                 nextMenu = MENU_NO_SCREEN_CHANGE;
             break;
-#ifndef SKY_STORY
         case MENU_FRIEND_RESCUE:
             nextMenu1 = UpdateFriendRescueMenu();
             nextMenu = MENU_MAIN_SCREEN;
@@ -188,7 +166,6 @@ s32 UpdateMenu(void)
             if (nextMenu1 != 3)
                 nextMenu = MENU_NO_SCREEN_CHANGE;
             break;
-#endif
         case MENU_DUAL_SLOT:
             nextMenu1 = UpdateDualSlotMenu();
             nextMenu = MENU_MAIN_SCREEN;
@@ -204,26 +181,16 @@ s32 UpdateMenu(void)
                     nextMenu = MENU_MAIN_SCREEN;
             }
             break;
-#ifndef SKY_STORY
         case MENU_DISPLAY_RESCUE_PASSWORD:
         case MENU_RESCUE_PASSWORD_ENTRY:
             nextMenu = UpdateRescuePasswordMenu();
             break;
-#endif
         case MENU_ADVENTURE_LOG:
             nextMenu = UpdateAdventureLogMenu();
             break;
         case MENU_ACHIEVEMENTS:
             nextMenu = UpdateAchievementsMenu();
             break;
-#ifdef SKY_STORY
-        case MENU_SKY_JUKEBOX:
-            nextMenu = UpdateSkyJukeboxMenu();
-            break;
-        case MENU_SKY_CG_GALLERY:
-            nextMenu = UpdateSkyCgGalleryMenu();
-            break;
-#endif
         case 0x24:
         case 0x25:
         case 0x26:
@@ -272,40 +239,28 @@ void CleanUpMenu(void)
         case MENU_COMMUNICATION_2:
             sub_80370D4();
             break;
-#ifndef SKY_STORY
         case MENU_FRIEND_RESCUE:
             CleanFriendRescueMenu();
             break;
         case MENU_WONDER_MAIL:
             CleanWonderMailMenu();
             break;
-#endif
         case MENU_DUAL_SLOT:
             CleanDualSlotMenu();
             break;
         case MENU_WIRELESS_COMMS:
             CleanWirelessCommsMenu();
             break;
-#ifndef SKY_STORY
         case MENU_DISPLAY_RESCUE_PASSWORD:
         case MENU_RESCUE_PASSWORD_ENTRY:
             CleanRescuePasswordMenu();
             break;
-#endif
         case MENU_ADVENTURE_LOG:
             CleanAdventureLogMenu();
             break;
         case MENU_ACHIEVEMENTS:
             CleanAchievementsMenu();
             break;
-#ifdef SKY_STORY
-        case MENU_SKY_JUKEBOX:
-            CleanSkyJukeboxMenu();
-            break;
-        case MENU_SKY_CG_GALLERY:
-            CleanSkyCgGalleryMenu();
-            break;
-#endif
         case 0x24:
         case 0x25:
         case 0x26:

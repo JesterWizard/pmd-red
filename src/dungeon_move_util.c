@@ -1,4 +1,3 @@
-#include "sky_exclusive.h"
 #include "global.h"
 #include "globaldata.h"
 #include "dungeon_move_util.h"
@@ -49,7 +48,7 @@
 
 static EWRAM_INIT Entity *gUnknown_203B438 = NULL;
 
-static ItemId ToItemID(u32 itemID);
+static u8 ToItemID(u32 itemID);
 
 bool32 sub_8055A00(Entity *attacker, s32 firstMoveId, s32 var_34, s32 itemId, s32 arg_0)
 {
@@ -1443,11 +1442,6 @@ void sub_8057588(Entity * pokemon, u8 param_2)
                     if (IqSkillIsEnabled(pokemon, IQ_PP_SAVER) && DungeonRandOutcome(10)) {
                         /* PP Saver: skip PP cost for this use. */
                     }
-#ifdef SKY_STORY
-                    else if (SkyExcl_Has(pokemon, EXCL_SAVE_PP) && DungeonRandOutcome(12)) {
-                        /* Exclusive Item: no PP this time */
-                    }
-#endif
                     else if(PPtoRemove != 0)
                     {
                         PPCounter = PPtoRemove;
@@ -1468,7 +1462,7 @@ s16 GetDungeonExitReasonFromMoveOrItem(Move *move, s32 itemID)
     return GetDungeonExitReasonFromMoveOrItemID(move->id, ToItemID(itemID));
 }
 
-static ItemId ToItemID(u32 itemID)
+static u8 ToItemID(u32 itemID)
 {
     if(itemID == ITEM_NOTHING)
         return ITEM_NOTHING;

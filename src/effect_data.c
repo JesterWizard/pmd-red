@@ -5,7 +5,6 @@
 #include "constants/move_id.h"
 #include "constants/trap.h"
 #include "effect_data.h"
-#include "sky_story.h"
 
 static const unkStruct_80B9CC4 gUnknown_80B9CC4[448] = {
     [0] = {.animType = 1, .effectId = 0, .unk8 = 0, .animId = 0, .unk10 = -1, .unk14 = 0, .unk18 = 0, .unk1c = -1, .unk20 = 0, .loop = 0},
@@ -5487,38 +5486,6 @@ static const unkStruct_80CE37C gUnknown_80CE37C[NUMBER_OF_ITEM_IDS] = {
     [ITEM_GOLD_TICKET    ] = { .unk0 =   0, .unk2 =   8 },
     [ITEM_PRISM_TICKET   ] = { .unk0 =   0, .unk2 =   8 },
     [ITEM_WONDER_GUMMI   ] = { .unk0 = 406, .unk2 = 406 },
-#ifdef SKY_STORY
-    /* EoS's items: seeds and the Berry as Red's, the Elixir as Max Elixir, the orbs as Petrify Orb */
-    [ITEM_X_EYE_SEED     ] = { .unk0 = 407, .unk2 = 407 },
-    [ITEM_PURE_SEED      ] = { .unk0 = 407, .unk2 = 407 },
-    [ITEM_VIOLENT_SEED   ] = { .unk0 = 407, .unk2 = 407 },
-    [ITEM_DROPEYE_SEED   ] = { .unk0 = 407, .unk2 = 407 },
-    [ITEM_REVISER_SEED   ] = { .unk0 = 407, .unk2 = 407 },
-    [ITEM_SLIP_SEED      ] = { .unk0 = 407, .unk2 = 407 },
-    [ITEM_VIA_SEED       ] = { .unk0 = 407, .unk2 = 407 },
-    [ITEM_DOUGH_SEED     ] = { .unk0 = 407, .unk2 = 407 },
-    [ITEM_MIX_ELIXIR     ] = { .unk0 = 408, .unk2 = 408 },
-    [ITEM_OREN_BERRY     ] = { .unk0 = 407, .unk2 = 407 },
-    [ITEM_SPURN_ORB      ] = { .unk0 = 412, .unk2 =   8 },
-    [ITEM_ALL_MACH_ORB   ] = { .unk0 = 412, .unk2 =   8 },
-    [ITEM_FOE_FEAR_ORB   ] = { .unk0 = 412, .unk2 =   8 },
-    [ITEM_ALL_HIT_ORB    ] = { .unk0 = 412, .unk2 =   8 },
-    [ITEM_FOE_SEAL_ORB   ] = { .unk0 = 412, .unk2 =   8 },
-    /* EoS's treasure boxes: as the Link Box */
-    [ITEM_EXCL_FIRST ... ITEM_EXCL_LAST] = { .unk0 = 21, .unk2 = 8 },
-    [ITEM_GORGEOUS_BOX] = { .unk0 =  21, .unk2 =   8 },
-    [ITEM_HEAVY_BOX] = { .unk0 =  21, .unk2 =   8 },
-    [ITEM_SHINY_BOX] = { .unk0 =  21, .unk2 =   8 },
-    [ITEM_NIFTY_BOX] = { .unk0 =  21, .unk2 =   8 },
-    [ITEM_DAINTY_BOX] = { .unk0 =  21, .unk2 =   8 },
-    [ITEM_GLITTERY_BOX] = { .unk0 =  21, .unk2 =   8 },
-    [ITEM_PRETTY_BOX] = { .unk0 =  21, .unk2 =   8 },
-    [ITEM_DELUXE_BOX] = { .unk0 =  21, .unk2 =   8 },
-    [ITEM_LIGHT_BOX] = { .unk0 =  21, .unk2 =   8 },
-    [ITEM_CUTE_BOX] = { .unk0 =  21, .unk2 =   8 },
-    [ITEM_HARD_BOX] = { .unk0 =  21, .unk2 =   8 },
-    [ITEM_SINISTER_BOX] = { .unk0 =  21, .unk2 =   8 },
-#endif
 };
 
 static const s16 sTrapEffectTable[NUM_TRAPS] = {
@@ -5551,9 +5518,6 @@ const unkStruct_80B9CC4 *sub_800ECA4(s32 param_1)
 
 const unkStruct_80BDBC4 *sub_800ECB8(u16 moveId)
 {
-#ifdef SKY_STORY
-    moveId = SkyStory_MoveAnimId(moveId);
-#endif
     return &gUnknown_80BDBC4[moveId];
 }
 
@@ -5567,20 +5531,17 @@ s16 GetTrapEffect(u8 trapID)
     return sTrapEffectTable[trapID];
 }
 
-s16 sub_800ECF8(ItemId param_1)
+s16 sub_800ECF8(u8 param_1)
 {
     return gUnknown_80CE37C[param_1].unk0;
 }
 
-s16 sub_800ED0C(ItemId param_1)
+s16 sub_800ED0C(u8 param_1)
 {
     return gUnknown_80CE37C[param_1].unk2;
 }
 
 s32 sub_800ED20(u16 moveId)
 {
-#ifdef SKY_STORY
-    moveId = SkyStory_MoveAnimId(moveId);
-#endif
     return gUnknown_80BDBC4[moveId].unkC;
 }

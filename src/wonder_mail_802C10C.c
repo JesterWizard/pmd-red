@@ -131,11 +131,7 @@ static void sub_802C328(void)
 {
     gUnknown_203B2E0->unk8.header.count = gUnknown_203B2E0->unk8.m.input.pagesCount;
     gUnknown_203B2E0->unk8.header.currId = gUnknown_203B2E0->unk8.m.input.currPage;
-#ifdef SKY_STORY
-    gUnknown_203B2E0->unk8.header.width = 14; /* EoS's longer names: Job Bulletin Board */
-#else
     gUnknown_203B2E0->unk8.header.width = 12;
-#endif
     gUnknown_203B2E0->unk8.header.f3 = 0;
 
     UPDATE_TWO_LINES_MENU_WINDOW_HEIGHT(gUnknown_203B2E0->unk8.m);
@@ -171,11 +167,7 @@ void DrawPelipperBoardJobMenu(void)
         sub_803B35C(mail, &local);
 
         if (IsMailinJobSlot(GetPelipperBoardSlotInfo(slotIndex)))
-#ifdef SKY_STORY
-            local.unk43 = 3;    /* a taken job (EoS's "Job Taken"): the open envelope, not Red's blank icon */
-#else
             local.unk43 = 2;
-#endif
 
         CreateRescueTitle(&local);
     }

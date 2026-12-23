@@ -25,7 +25,6 @@
 #include "dungeon_info.h"
 #include "dungeon_entity_movement.h"
 #include "dungeon_config.h"
-#include "debug_boot.h"
 #include "dungeon_engine.h"
 #include "dungeon_generation.h"
 #include "dungeon_items.h"
@@ -69,10 +68,6 @@
 #include "dungeon_mon_sprite_render.h"
 #include "adventure_info.h"
 #include "decompress_sir.h"
-#include "sky_story.h"
-#if defined(SKY_STORY) && defined(DEBUG_EOS_ITEMS)
-#include "sky_eos_items.h"
-#endif
 
 EWRAM_INIT struct UnkStruct_203B414 *gUnknown_203B414 = NULL;
 EWRAM_INIT Dungeon *gDungeon = NULL;
@@ -190,12 +185,6 @@ void RunDungeon_Async(DungeonSetupStruct *setupPtr)
         else {
             gDungeon->unk644.dungeonLocation = setupPtr->info.sub0.unk0;
         }
-#if defined(DEBUG_BOOT_FLOOR) || defined(DEBUG_BOOT_RUNTIME)
-        /* Test hook (make DEBUG_BOOT_FLOOR=n, or the runtime build's floor):
-         * start every run on floor n. */
-        if (DEBUG_BOOT_GET_FLOOR() != 0)
-            gDungeon->unk644.dungeonLocation.floor = DEBUG_BOOT_GET_FLOOR();
-#endif
 
         gDungeon->unk644.unk30 = 0;
         EnforceMaxItemsAndMoney();
@@ -266,13 +255,6 @@ void RunDungeon_Async(DungeonSetupStruct *setupPtr)
         gDungeon->unk0 = 0;
         if (!r6) {
             gDungeon->unk644.unk3C = GenerateDungeonRNGSeed();
-#if defined(DEBUG_BOOT_SEED) || defined(DEBUG_BOOT_RUNTIME)
-            /* Test hook (make DEBUG_BOOT_SEED=n, or the runtime build's seed):
-             * every floor is generated from this seed, so a test ROM always
-             * gets the same layout. */
-            if (DEBUG_BOOT_GET_SEED() != 0)
-                gDungeon->unk644.unk3C = DEBUG_BOOT_GET_SEED();
-#endif
             gDungeon->unk644.unk24 = 10;
             InitDungeonRNG(gDungeon->unk644.unk3C);
         }
@@ -347,11 +329,7 @@ void RunDungeon_Async(DungeonSetupStruct *setupPtr)
         sub_806AD3C();
 
         if (!r6) {
-#ifdef SKY_STORY
-            DungeonStartNewBGM(SkyStory_GetDungeonBgm(gDungeonMusic[gDungeon->unk3A10]));
-#else
             DungeonStartNewBGM(gDungeonMusic[gDungeon->unk3A10]);
-#endif
             sub_80847D4();
         }
         sub_8049840();
@@ -481,9 +459,6 @@ void RunDungeon_Async(DungeonSetupStruct *setupPtr)
             TryTriggerMonsterHouseWithMsg_Async(GetLeader(), gDungeon->forceMonsterHouse);
             sub_807EAA0(1, 0);
         }
-#if defined(SKY_STORY) && defined(DEBUG_EOS_ITEMS)
-        EosItems_DebugSelfTest_Async();
-#endif
 
         nullsub_16();
         if (gDungeon->unk5 == 0) {

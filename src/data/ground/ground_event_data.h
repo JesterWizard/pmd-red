@@ -1319,21 +1319,6 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_FIRST[] = { /* 0x8122eb8
     JUMP_SCRIPT(EVENT_M01E02A_L001),
   LABEL(13), /* = 0x0d */
     JUMP_SCRIPT(EVENT_M01E02A_L001C),
-#ifdef SKY_STORY
-  LABEL(2), /* = 0x02 */
-    /* Explorers of Sky chapter 3 (src/data/ground/sky/sky_ch3_events.h): (4, 0),
-     * chapter 2's good night, is EoS's EVENT_HA_KI (the card, the morning), unless
-     * that morning was saved (Continue goes on where it was); any other (4, x) is
-     * a map of chapter 3's free roam (a map change, the end of an event, Continue). */
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 4, 0, /* to label */ 14),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-  LABEL(14),
-    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, /* to label */ 15),
-    JUMP_SCRIPT(SKY_CH3_MORNING_EVENT),
-  LABEL(15),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-#else
-#line 1322
   LABEL(2), /* = 0x02 */
     CJUMP_SCENARIO_1(SCENARIO_MAIN),
     COND_EQUAL(0, /* to label */ 14),
@@ -1358,22 +1343,6 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_FIRST[] = { /* 0x8122eb8
     JUMP_SCRIPT(EVENT_M01E02B_L004),
     UPDATE_VARINT(CALC_SET, WARP_LOCK, 0),
     EXECUTE_MAP_VAR(GROUND_ENTER),
-#endif
-#line 1346
-#ifdef SKY_STORY
-  LABEL(3), /* = 0x03 */
-    /* Explorers of Sky chapter 4 (src/data/ground/sky/sky_ch4_events.h): (5, 0),
-     * the morning after the third job, is EoS's chapter 4 card and morning
-     * unless that morning was saved; any other (5, x) is a map of the free roam. */
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 5, 0, /* to label */ 20),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-  LABEL(20),
-    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, /* to label */ 21),
-    JUMP_SCRIPT(SKY_CH4_MORNING_EVENT),
-  LABEL(21),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-#else
-#line 1346
   LABEL(3), /* = 0x03 */
     CJUMP_SCENARIO_1(SCENARIO_MAIN),
     COND_EQUAL(0, /* to label */ 20),
@@ -1412,73 +1381,6 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_FIRST[] = { /* 0x8122eb8
   LABEL(25), /* = 0x19 */
     UPDATE_VARINT(CALC_SET, WARP_LOCK, 0),
     EXECUTE_MAP_VAR(GROUND_ENTER),
-#endif
-#line 1384
-#ifdef SKY_STORY
-  LABEL(4), /* = 0x04 */
-    /* Explorers of Sky chapter 5 (src/data/ground/sky/sky_ch5_events.h): (6, 0),
-     * chapter 4's last good night, is EoS's EVENT_HA_KI (chapter 5's card, the
-     * morning) unless that morning was saved; any other (6, x) is a map of the
-     * free roam. */
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 6, 0, /* to label */ 29),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-  LABEL(29),
-    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, /* to label */ 30),
-    JUMP_SCRIPT(SKY_CH5_MORNING_EVENT),
-  LABEL(30),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-  LABEL(5), /* = 0x05 */
-    /* Explorers of Sky chapter 6 (src/data/ground/sky/sky_ch6_events.h): (7, 0),
-     * chapter 5's night, is EoS's EVENT_HA_KI (chapter 6's card, the morning)
-     * unless that morning was saved; any other (7, x) is a map of the free
-     * roam. */
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 7, 0, /* to label */ 32),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-  LABEL(32),
-    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, /* to label */ 33),
-    JUMP_SCRIPT(SKY_CH6_MORNING_EVENT),
-  LABEL(33),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-  LABEL(6), /* = 0x06 */
-    /* Explorers of Sky chapter 6b (src/data/ground/sky/sky_ch6b_events.h): (8, 0),
-     * chapter 6's last day, is EoS's EVENT_M07_01_02 (dinner with Team Skull,
-     * the night, the morning) unless its morning was saved; any other (8, x)
-     * is a map of the free roam. */
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 8, 0, /* to label */ 34),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-  LABEL(34),
-    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, /* to label */ 35),
-    JUMP_SCRIPT(SKY_CH6B_EVENING_EVENT),
-  LABEL(35),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-  LABEL(7), /* = 0x07 */
-    /* Explorers of Sky chapter 7 (src/data/ground/sky/sky_ch7_events.h): (9, 0),
-     * chapter 6b's last day, is EoS's EVENT_M08_01_02 unless its morning was
-     * saved; (9, 1) after m08a0503's save goes on with the setting out; any
-     * other (9, x) is a map of the free roam (the guild, the camps). */
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 9, 0, /* to label */ 36),
-    JUMPIF_SCENE_GT(SCENARIO_MAIN, 9, 1, /* to label */ 37),
-    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH7_FLAG_SET_OUT, /* to label */ 38),
-  LABEL(37),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-  LABEL(38),
-    JUMP_SCRIPT(SKY_CH7_SET_OUT_EVENT),
-  LABEL(36),
-    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH3_FLAG_MORNING, /* to label */ 37),
-    JUMP_SCRIPT(SKY_CH7_EVENING_EVENT),
-  LABEL(8), /* = 0x08 */
-    /* Explorers of Sky chapter 8 (src/data/ground/sky/sky_ch8_events.h): (10, 0),
-     * Mt. Horn cleared, is EoS's EVENT_M09_01; after m09a0608's save Continue
-     * goes on with m09a0701; any other (10, x) is the base camp's free roam. */
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 10, 0, /* to label */ 39),
-    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH8_FLAG_SAVED, /* to label */ 40),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-  LABEL(39),
-    JUMP_SCRIPT(SKY_CH8_ARRIVAL_EVENT),
-  LABEL(40),
-    JUMP_SCRIPT(SKY_CH8_AFTER_SAVE_EVENT),
-#else
-#line 1384
   LABEL(4), /* = 0x04 */
     CLEAR_ARRAY(WARP_LIST),
     UPDATE_VARINT(CALC_SET, WARP_LOCK, 0),
@@ -1515,8 +1417,6 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_FIRST[] = { /* 0x8122eb8
     EXECUTE_MAP_VAR(GROUND_ENTER),
   LABEL(34), /* = 0x22 */
     JUMP_SCRIPT(EVENT_M01E04B_L001),
-#endif
-#line 1420
   LABEL(6), /* = 0x06 */
     CJUMP_SCENARIO_1(SCENARIO_MAIN),
     COND_EQUAL(0, /* to label */ 35),
@@ -1564,62 +1464,6 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_FIRST[] = { /* 0x8122eb8
 
 static const struct ScriptCommand s_script_EVENT_DIVIDE_SECOND[] = { /* 0x8123a18 */
     DEBUGINFO_O(1466),
-#ifdef SKY_STORY
-    /* Explorers of Sky (EVENT_DIVIDE sends (11, x) .. (17, x) here):
-     * chapter 9 (src/data/ground/sky/sky_ch9_events.h): (11, 0), after
-     * m09a0701, is EoS's EVENT_M10_01; after m10a1101's save Continue goes on
-     * with Fogbound Lake; any other (11, x) is a map of the free roam (Steam
-     * Cave's way in, the rest stop). */
-    CJUMP_SCENARIO_0(SCENARIO_MAIN),
-    COND(JUDGE_EQ, 11, /* to label */ 0),
-    COND(JUDGE_EQ, 12, /* to label */ 3),
-    COND(JUDGE_EQ, 13, /* to label */ 5),
-    COND(JUDGE_EQ, 14, /* to label */ 7),
-    /* (15, x) / (16, x): chapter 11's M14 part, chapter 12: after m14a0804's
-     * save (bit 8 at (15, 3)) Continue goes on with chapter 12's card, after
-     * m15b1001's (bit 8 at (16, x)) with the guild (sky_ch12_events.h); any
-     * other is a map of the free roam (a faint is played by the GETOUT
-     * events, not by EoS's retry flag) */
-    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH11_FLAG_SAVED, /* to label */ 9),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-  LABEL(9),
-    JUMPIF_SCENE_LT(SCENARIO_MAIN, 16, 0, /* to label */ 10),
-    JUMP_SCRIPT(SKY_CH12_AFTER_SAVE_EVENT),
-  LABEL(10),
-    JUMP_SCRIPT(SKY_CH12_MORNING_EVENT),
-  LABEL(5),
-    /* chapter 10b (sky_ch10b_events.h): after m12a1001's save Continue goes on
-     * with Treasure Town and the beach; any other (13, x) is a map of the free
-     * roam ((13, 0)'s morning is set before: chapter 10's day end) */
-    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH10B_FLAG_SAVED, /* to label */ 6),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-  LABEL(6),
-    JUMP_SCRIPT(SKY_CH10B_AFTER_SAVE_EVENT),
-  LABEL(7),
-    /* chapter 11 (sky_ch11_events.h): (14, 0) is EoS EVENT_M13_01 (after the
-     * beach); any other (14, x) is a map of the free roam */
-    CJUMP_SCENARIO_1(SCENARIO_MAIN),
-    COND_EQUAL(0, /* to label */ 8),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-  LABEL(8),
-    JUMP_SCRIPT(SKY_CH11_ARRIVAL_EVENT),
-  LABEL(3),
-    /* chapter 10 (sky_ch10_events.h): (12, 0), after m10a1213, is EoS's
-     * EVENT_M11_01; any other (12, x) is a map of the free roam */
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 12, 0, /* to label */ 4),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-  LABEL(4),
-    JUMP_SCRIPT(SKY_CH10_ARRIVAL_EVENT),
-  LABEL(0),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 11, 0, /* to label */ 1),
-    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH9_FLAG_SAVED, /* to label */ 2),
-    EXECUTE_MAP_VAR(GROUND_ENTER),
-  LABEL(1),
-    JUMP_SCRIPT(SKY_CH9_ARRIVAL_EVENT),
-  LABEL(2),
-    JUMP_SCRIPT(SKY_CH9_AFTER_SAVE_EVENT),
-#else
-#line 1467
     CJUMP_SCENARIO_0(SCENARIO_MAIN),
     COND(JUDGE_EQ, 11, /* to label */ 0),
     COND(JUDGE_EQ, 12, /* to label */ 1),
@@ -1752,8 +1596,6 @@ static const struct ScriptCommand s_script_EVENT_DIVIDE_SECOND[] = { /* 0x8123a1
     UPDATE_VARINT(CALC_SET, GROUND_ENTER, 1),
     UPDATE_VARINT(CALC_SET, GROUND_GETOUT, 1),
     JUMP_SCRIPT(EVENT_M01END_L001),
-#endif
-#line 1599
 };
 
 static const struct ScriptCommand s_script_EVENT_DIVIDE_AFTER[] = { /* 0x8124268 */
@@ -1990,47 +1832,24 @@ static const struct ScriptCommand s_script_DEMO_01[] = { /* 0x8125090 */
 
 static const struct ScriptCommand s_script_DEMO_02[] = { /* 0x81250d0 */
     DEBUGINFO_O(1834),
-#ifdef SKY_STORY
-    /* Explorers of Sky boot screens: Nintendo logo, ESRB notice. */
-    SKY_CUTAWAY(SKY_CUTAWAY_BOOT_SCREENS, 0),
-#endif
     EXECUTE_SUBSTATION(226, 1, 0),
-#ifdef SKY_STORY
-    /* gs226 (Red's company logos) ends before its 2006 notice: EoS's 2009 one. */
-    SKY_CUTAWAY(SKY_CUTAWAY_COPYRIGHT, 90),
-#endif
-#line 1840
     REQUEST_GAME_END(60),
     HALT,
 };
 
 static const struct ScriptCommand s_script_DEMO_03[] = { /* 0x8125110 */
     DEBUGINFO_O(1841),
-#ifdef SKY_STORY
-    /* EoS's opening (all of it) and title instead of Red's intro and logo (same line count: #line). */
-    SKY_CUTAWAY(SKY_CUTAWAY_OPENING, 0), /* EoS's song plays on; its title has no other */
-    SKY_CUTAWAY(SKY_CUTAWAY_TITLE_SCREEN, 2000),
-    UPDATE_VARINT(CALC_SET, EVENT_LOCAL, 1), /* as Red's title (gs224 g3): no DEMO_04 */
-    BGM_FADEOUT(30),
-#else
     EXECUTE_SUBSTATION(MAP_PELIPPER_POST_OFFICE_INSIDE, 5, 0),
     EXECUTE_SUBSTATION(MAP_PELIPPER_POST_OFFICE, 29, 0),
     EXECUTE_SUBSTATION(225, 1, 0),
     EXECUTE_SUBSTATION(224, 3, 0),
-#endif
     REQUEST_GAME_END(60),
     HALT,
 };
 
 static const struct ScriptCommand s_script_DEMO_04[] = { /* 0x8125180 */
     DEBUGINFO_O(1851),
-#ifdef SKY_STORY
-    BGM_SWITCH(MUS_SKY_TITLE_THEME),
-    SKY_CUTAWAY(SKY_CUTAWAY_TITLE_SCREEN, 2000),
-    BGM_FADEOUT(30),
-#else
     EXECUTE_SUBSTATION(224, 4, 0),
-#endif
     REQUEST_GAME_END(60),
     HALT,
 };
@@ -2047,16 +1866,6 @@ static const struct ScriptCommand s_script_EVENT_M00E01A_L001[] = { /* 0x81251c0
 
 static const struct ScriptCommand s_script_EVENT_M01E01A_L001[] = { /* 0x8125230 */
     DEBUGINFO_O(1868),
-#ifdef SKY_STORY
-    /* Explorers of Sky demake: the opening scenes (see
-     * src/data/ground/sky/sky_d01p01_scenes.h), all on the Tiny Woods entrance
-     * script file; group 1 ends by entering Beach Cave (Tiny Woods). */
-    EXECUTE_SUBSTATION(MAP_TINY_WOODS_ENTRY, 4, 0), /* storm at sea */
-    EXECUTE_SUBSTATION(MAP_TINY_WOODS_ENTRY, 5, 0), /* washed ashore */
-    EXECUTE_SUBSTATION(MAP_TINY_WOODS_ENTRY, 6, 0), /* the guild's sentry grate */
-    EXECUTE_SUBSTATION(MAP_TINY_WOODS_ENTRY, 7, 0), /* Krabby bubbles */
-    EXECUTE_SUBSTATION(MAP_TINY_WOODS_ENTRY, 8, 0), /* Krabby at sunset */
-#endif
     EXECUTE_SUBSTATION(MAP_TINY_WOODS_ENTRY, 1, 0),
     CMD_UNK_AF(RESCUE_DUNGEON_TINY_WOODS, TRUE),
     RET,
@@ -2068,43 +1877,6 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L002[] = { /* 0x8125270
     RET,
 };
 
-#ifdef SKY_STORY
-/* Explorers of Sky demake: chapter 1 ends with the save prompt (EoS asks it
- * after m01a0702's interlude, T01P0801, which is left out), then EVENT_DIVIDE
- * takes scenario (3, 0) to chapter 2 (src/data/ground/sky/sky_ch2_events.h). */
-#include "sky/sky_ch2_events.h"
-#include "sky/sky_ch3_events.h"
-#include "sky/sky_ch4_events.h"
-#include "sky/sky_ch5_events.h"
-#include "sky/sky_ch6_events.h"
-#include "sky/sky_ch6b_events.h"
-#include "sky/sky_ch7_events.h"
-#include "sky/sky_ch8_events.h"
-#include "sky/sky_ch9_events.h"
-#include "sky/sky_ch10_events.h"
-#include "sky/sky_ch10b_events.h"
-#include "sky/sky_ch11_events.h"
-#include "sky/sky_ch12_events.h"
-#include "sky/sky_cafe_events.h"
-
-static const struct ScriptCommand s_script_EVENT_M01E01A_L003[] = {
-    DEBUGINFO_O(1881),
-    SET_PLACE_MODE(4),
-    EXECUTE_SUBSTATION(MAP_TINY_WOODS_END, 1, 0),
-    EXECUTE_SUBSTATION(MAP_TINY_WOODS_ENTRY, 3, 0),
-    SET_RESCUE_CONQUERED(RESCUE_DUNGEON_TINY_WOODS),
-    SCENARIO_CALC(SCENARIO_MAIN,  3,  0), /* chapter 1 done: a save made here starts chapter 2 */
-    SET_PLACE_MODE(1),
-    BGM_STOP,
-    FADE_OUT(TRUE, 0),
-    FADE2_IN(TRUE, 0),
-    WAIT(30),
-    SKY_SAVE_PROMPT(1),
-    WAIT(20),
-    JUMP_SCRIPT(EVENT_DIVIDE),
-};
-#else
-#line 1908
 static const struct ScriptCommand s_script_EVENT_M01E01A_L003[] = { /* 0x81252a0 */
     DEBUGINFO_O(1881),
     SET_PLACE_MODE(4),
@@ -2118,8 +1890,6 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L003[] = { /* 0x81252a0
     SCENARIO_CALC(SCENARIO_MAIN,  3,  0),
     JUMP_SCRIPT(EVENT_DIVIDE),
 };
-#endif
-#line 1921
 
 static const struct ScriptCommand s_script_EVENT_M01E02A_L001[] = { /* 0x8125350 */
     DEBUGINFO_O(1895),
@@ -4198,7 +3968,7 @@ static const struct ScriptCommand s_script_GETOUT_M01E01A[] = { /* 0x812a8d4 */
     DEBUGINFO_O(3968),
     CJUMP_VAR(DUNGEON_ENTER),
     COND_EQUAL(0, /* to label */ 0),
-    COND_EQUAL(81, /* to label */ GETOUT_JOB_RUN_LABEL),
+    COND_EQUAL(81, /* to label */ 1),
     JUMP_LABEL(2),
   LABEL(0), /* = 0x00 */
     JUMPIF_EQUAL(SCENARIO_MAIN, 2, /* to label */ 3),
@@ -4214,162 +3984,30 @@ static const struct ScriptCommand s_script_GETOUT_M01E01A[] = { /* 0x812a8d4 */
   LABEL(1), /* = 0x01 */
     JUMP_SCRIPT(GETOUT_R00E01A),
   LABEL(2), /* = 0x02 */
-    JUMP_SCRIPT(GETOUT_DUNGEON_NEXT), /* sky: after chapter 3's dream a dungeon ends the day (SKY_DAY_END_EVENT) */
+    JUMP_SCRIPT(EVENT_DIVIDE),
 };
 
 static const struct ScriptCommand s_script_GETOUT_M01E02A[] = { /* 0x812aa14 */
     DEBUGINFO_O(3991),
     CJUMP_VAR(DUNGEON_ENTER),
     COND_EQUAL(1, /* to label */ 0),
-    COND_EQUAL(81, /* to label */ GETOUT_JOB_RUN_LABEL),
+    COND_EQUAL(81, /* to label */ 1),
     JUMP_LABEL(2),
   LABEL(0), /* = 0x00 */
     JUMPIF_EQUAL(SCENARIO_MAIN, 3, /* to label */ 3),
     JUMP_LABEL(2),
   LABEL(3), /* = 0x03 */
     JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 4),
-#ifdef SKY_STORY
-    /* Drenched Bluff: leaving early (an Escape Orb) goes back to the guild as
-     * fainting does, as in EoS: STARTMODE_10 falls through to the fainted event. */
-    JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 4),
-#else
     JUMPIF_EQUAL(START_MODE, STARTMODE_10, /* to label */ 2),
-#endif
-#line 4030
     JUMP_SCRIPT(EVENT_M01E02A_L004),
   LABEL(4), /* = 0x04 */
     JUMP_SCRIPT(EVENT_M01E02A_L006),
   LABEL(1), /* = 0x01 */
     JUMP_SCRIPT(GETOUT_R00E01A),
   LABEL(2), /* = 0x02 */
-    JUMP_SCRIPT(GETOUT_DUNGEON_NEXT), /* sky: after chapter 3's dream a dungeon ends the day (SKY_DAY_END_EVENT) */
+    JUMP_SCRIPT(EVENT_DIVIDE),
 };
 
-#ifdef SKY_STORY
-/* Chapter 3: Mt. Bristle (Red's Mt. Steel run, SCRIPT_DUNGEON_MT_STEEL,
- * DUNGEON_ENTER 2) and Mt. Bristle Peak (Red's second Mt. Steel entry,
- * SCRIPT_DUNGEON_3, DUNGEON_ENTER 3). After either run GETOUT_M01E02B (the
- * sky version below; Red's sets SCENARIO_MAIN (4,7) / (4,8) on its own) runs:
- * Mt. Bristle cleared -> EVENT_M01E02B_L005 (SKY_MT_BRISTLE_CLEARED_EVENT);
- * the peak won -> EVENT_M01E02B_L008 (SKY_MT_BRISTLE_PEAK_CLEARED_EVENT);
- * fainted, or left early (STARTMODE_10: EoS counts that as a failure too),
- * in either -> EVENT_M01E02B_L006 (SKY_MT_BRISTLE_FAINTED_EVENT). The
- * three play chapter 3's scenes
- * (documentation/Features/SkyChapter3.md, "What plays", "Mt. Bristle"). */
-static const struct ScriptCommand s_script_SKY_MT_BRISTLE_DEBUG[] = {
-    DEBUGINFO_O(4039),
-    /* m03a0601 (d03p11a): $SCENARIO_MAIN = scn[4, 5]; main_EnterDungeon(4, 0) */
-    SCENARIO_CALC(SCENARIO_MAIN,  4,  5),
-    CMD_UNK_AF(RESCUE_DUNGEON_MT_STEEL, TRUE),
-    NEXT_DUNGEON(0, SCRIPT_DUNGEON_MT_STEEL),
-    RET,
-};
-
-static const struct ScriptCommand s_script_SKY_MT_BRISTLE_PEAK_DEBUG[] = {
-    DEBUGINFO_O(4040),
-    /* the end of m03a0801 (d03p41a): $SCENARIO_MAIN = scn[4, 6]; main_EnterDungeon(5, 30) */
-    SCENARIO_CALC(SCENARIO_MAIN,  4,  6),
-    CMD_UNK_AF(RESCUE_DUNGEON_MT_STEEL, TRUE),
-    NEXT_DUNGEON(0, SCRIPT_DUNGEON_3),
-    RET,
-};
-
-/* EoS EVENT_M03_08: after 9F, m03a0801 at D03P41A (scn[4, 5]: Azurill and
- * Drowzee; it sets scn[4, 6]) or m03a0901 (scn[4, 6]: the re-fight), each
- * ending with Drowzee's closing speech, the boss transition and
- * main_EnterDungeon(5, 30). On the GBA the scene stops before Drowzee's
- * closing speech (gs181 groups 44 / 45): the peak's cutscene plays it, then
- * the transition (src/dungeon_cutscene_mt_bristle.c). */
-static const struct ScriptCommand s_script_SKY_MT_BRISTLE_CLEARED[] = {
-    DEBUGINFO_O(4041),
-    SET_PLACE_MODE(1),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 4, 6, /* to label */ 1),
-    EXECUTE_SUBSTATION(MAP_SKY_MT_BRISTLE_PEAK, 44, 0),   /* m03a0801 (4, 6): Azurill, Drowzee */
-    JUMP_LABEL(2),
-  LABEL(1),
-    EXECUTE_SUBSTATION(MAP_SKY_MT_BRISTLE_PEAK, 45, 0),   /* m03a0901: the re-fight */
-  LABEL(2),
-    SCENARIO_CALC(SCENARIO_MAIN,  4,  6),
-    NEXT_DUNGEON(-1, SCRIPT_DUNGEON_3),
-    HALT,
-};
-
-/* EoS EVENT_M03_10_13 (Drowzee beaten): Azurill saved (scn[4, 7]), Officer
- * Magnezone, the reward, dinner (chapter 2's c00a0501 and c00a0601 on gs180),
- * the night: the storm, the dream (the Time Gears, Grovyle); then the next
- * morning (EoS: $SCENARIO_MAIN_BIT_FLAG[10], EVENT_HA_KI), the days before
- * chapter 4 (src/data/ground/sky/sky_ch4_events.h). */
-static const struct ScriptCommand s_script_SKY_MT_BRISTLE_PEAK_CLEARED[] = {
-    DEBUGINFO_O(4042),
-    SET_RESCUE_CONQUERED(RESCUE_DUNGEON_MT_STEEL),
-    SET_PLACE_MODE(1),
-    EXECUTE_SUBSTATION(MAP_SKY_MT_BRISTLE_PEAK, 46, 0),           /* m03a1001 (4, 7): Azurill saved */
-    EXECUTE_SUBSTATION(MAP_SKY_MT_BRISTLE_ENTRANCE, 47, 0),       /* m03a1002: Officer Magnezone */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B1F_CH3, 48, 0),             /* m03a1201: the reward */
-    EXECUTE_SUBSTATION(MAP_SKY_MT_BRISTLE_PEAK, 49, 0),           /* m03d0812 (sector 0): the vision again */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B1F_CH3, 50, 0),             /* m03a1203 */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F, 17, 0),                 /* c00a0501: "Dinner's on!" (gs180) */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_MESS_HALL, 18, 0),           /* c00a0601: dinner (gs180) */
-    EXECUTE_SUBSTATION(MAP_SKY_STORM_CLOUDS, 51, 0),              /* m03a1301: the storm */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH3, 52, 0), /* m03a1302 */
-    EXECUTE_SUBSTATION(MAP_SKY_STORM_CLOUDS, 53, 0),              /* m03a1303 */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH3, 54, 0), /* m03a1304: the Time Gears */
-    EXECUTE_SUBSTATION(MAP_SKY_TIME_GEAR_FOREST, 55, 0),          /* m03a1305 */
-    EXECUTE_SUBSTATION(MAP_SKY_TIME_GEAR_LAKE, 56, 0),            /* m03a1306 */
-    EXECUTE_SUBSTATION(MAP_SKY_TIME_GEAR_VOLCANO, 57, 0),         /* m03a1307 */
-    EXECUTE_SUBSTATION(MAP_SKY_TIME_FLOW, 58, 0),                 /* m03a1308 */
-    EXECUTE_SUBSTATION(MAP_SKY_STORM_CLOUDS, 59, 0),              /* m03a1309 */
-    EXECUTE_SUBSTATION(MAP_SKY_GROVYLE_RUN, 60, 0),               /* m03a1310: the dream */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH3, 61, 0), /* m03a1311 */
-    EXECUTE_SUBSTATION(MAP_SKY_GROVYLE_RUN, 62, 0),               /* m03a1312 */
-    EXECUTE_SUBSTATION(MAP_SKY_TIME_GEAR_FOREST, 63, 0),          /* m03a1313: Grovyle takes the Time Gear */
-    EXECUTE_SUBSTATION(MAP_SKY_GROVYLE_CLOSEUP, 64, 0),           /* m03a1314 */
-    JUMP_SCRIPT(SKY_NEXT_MORNING_EVENT),                          /* EoS EVENT_HA_KI: the next morning (sky_ch4_events.h) */
-};
-
-/* EoS EVENT_M03_07A (fainted, or left early, in Mt. Bristle or at the peak):
- * m03a0701 ("That didn't end well..."), c00a0201 (the next morning, the save);
- * then free roam in the crew room: leaving it runs EVENT_M03_07B
- * (SKY_CH3_ADDRESS_EVENT: the address, m03a0702). */
-static const struct ScriptCommand s_script_SKY_MT_BRISTLE_FAINTED[] = {
-    DEBUGINFO_O(4043),
-    SET_PLACE_MODE(1),
-    UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_GUILD_CREW_ROOM_CH3),
-    UPDATE_VARINT(CALC_SET, GROUND_ENTER_LINK, 2),
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B1F_CH3, 65, 0),             /* m03a0701 */
-    EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_CH3, 20, 0),       /* c00a0201: the next morning (the save) */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_CREW_ROOM_CH3, 2),
-};
-
-static const struct ScriptCommand s_script_GETOUT_M01E02B[] = {
-    DEBUGINFO_O(4012),
-    /* after chapter 3's dream Mt. Bristle is a job's dungeon: the day ends */
-    JUMPIF_SCENE_GT(SCENARIO_MAIN, 4, 6, /* to label */ 2),
-    CJUMP_VAR(DUNGEON_ENTER),
-    COND_EQUAL(2, /* to label */ 0),
-    COND_EQUAL(3, /* to label */ 1),
-    JUMP_LABEL(2),
-  LABEL(0), /* Mt. Bristle */
-    JUMPIF_EQUAL(SCENARIO_MAIN, 4, /* to label */ 3),
-    JUMP_LABEL(2),
-  LABEL(3),
-    JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 4),
-    JUMP_SCRIPT(SKY_MT_BRISTLE_FAINTED_EVENT),
-  LABEL(4),
-    JUMP_SCRIPT(SKY_MT_BRISTLE_CLEARED_EVENT),
-  LABEL(1), /* Mt. Bristle Peak */
-    JUMPIF_EQUAL(SCENARIO_MAIN, 4, /* to label */ 5),
-    JUMP_LABEL(2),
-  LABEL(5),
-    JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 6),
-    JUMP_SCRIPT(SKY_MT_BRISTLE_FAINTED_EVENT),
-  LABEL(6),
-    JUMP_SCRIPT(SKY_MT_BRISTLE_PEAK_CLEARED_EVENT),
-  LABEL(2),
-    JUMP_SCRIPT(SKY_DAY_END_EVENT),
-};
-#else
-#line 4039
 static const struct ScriptCommand s_script_GETOUT_M01E02B[] = { /* 0x812ab34 */
     DEBUGINFO_O(4012),
     CJUMP_VAR(DUNGEON_ENTER),
@@ -4417,32 +4055,7 @@ static const struct ScriptCommand s_script_GETOUT_M01E02B[] = { /* 0x812ab34 */
   LABEL(3), /* = 0x03 */
     JUMP_SCRIPT(EVENT_DIVIDE),
 };
-#endif
-#line 4086
 
-#ifdef SKY_STORY
-/* Chapter 5: Waterfall Cave (Red's Sinister Woods, DUNGEON_ENTER 4) at
- * scenario (6, x): cleared -> SKY_WATERFALL_CAVE_CLEARED_EVENT, fainted or
- * left early -> SKY_WATERFALL_CAVE_FAINTED_EVENT (sky_ch5_events.h); else
- * (a job's dungeon) the day ends. */
-static const struct ScriptCommand s_script_GETOUT_M01E03A[] = {
-    DEBUGINFO_O(4060),
-    CJUMP_VAR(DUNGEON_ENTER),
-    COND_EQUAL(4, /* to label */ 0),
-    JUMP_LABEL(2),
-  LABEL(0),
-    JUMPIF_EQUAL(SCENARIO_MAIN, 6, /* to label */ 1),
-    JUMP_LABEL(2),
-  LABEL(1),
-    JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 3),
-    JUMP_SCRIPT(SKY_WATERFALL_CAVE_FAINTED_EVENT),
-  LABEL(3),
-    JUMP_SCRIPT(SKY_WATERFALL_CAVE_CLEARED_EVENT),
-  LABEL(2),
-    JUMP_SCRIPT(SKY_DAY_END_EVENT),
-};
-#else
-#line 4087
 static const struct ScriptCommand s_script_GETOUT_M01E03A[] = { /* 0x812ae04 */
     DEBUGINFO_O(4060),
     CJUMP_VAR(DUNGEON_ENTER),
@@ -4490,31 +4103,7 @@ static const struct ScriptCommand s_script_GETOUT_M01E03A[] = { /* 0x812ae04 */
   LABEL(3), /* = 0x03 */
     JUMP_SCRIPT(EVENT_DIVIDE),
 };
-#endif
-#line 4134
 
-#ifdef SKY_STORY
-/* Chapter 6b: Apple Woods (Red's Silent Chasm, DUNGEON_ENTER 6) at scenario
- * (8, 1)-(8, 2): cleared -> SKY_APPLE_WOODS_CLEARED_EVENT, fainted or left
- * early -> SKY_APPLE_WOODS_FAINTED_EVENT (sky_ch6b_events.h); else (a job's
- * dungeon, or Apple Woods again later) the day ends. */
-static const struct ScriptCommand s_script_GETOUT_M01E04A[] = {
-    DEBUGINFO_O(4108),
-    CJUMP_VAR(DUNGEON_ENTER),
-    COND_EQUAL(6, /* to label */ 0),
-    JUMP_LABEL(2),
-  LABEL(0),
-    JUMPIF_SCENE_LT(SCENARIO_MAIN, 8, 1, /* to label */ 2),
-    JUMPIF_SCENE_GT(SCENARIO_MAIN, 8, 2, /* to label */ 2),
-    JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 1),
-    JUMP_SCRIPT(SKY_APPLE_WOODS_FAINTED_EVENT),
-  LABEL(1),
-    JUMP_SCRIPT(SKY_APPLE_WOODS_CLEARED_EVENT),
-  LABEL(2),
-    JUMP_SCRIPT(SKY_DAY_END_EVENT),
-};
-#else
-#line 4135
 static const struct ScriptCommand s_script_GETOUT_M01E04A[] = { /* 0x812b0d4 */
     DEBUGINFO_O(4108),
     CJUMP_VAR(DUNGEON_ENTER),
@@ -4538,8 +4127,6 @@ static const struct ScriptCommand s_script_GETOUT_M01E04A[] = { /* 0x812b0d4 */
   LABEL(2), /* = 0x02 */
     JUMP_SCRIPT(EVENT_DIVIDE),
 };
-#endif
-#line 4158
 
 static const struct ScriptCommand s_script_GETOUT_M01E04B[] = { /* 0x812b224 */
     DEBUGINFO_O(4132),
@@ -5799,44 +5386,14 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E01A_L001] =           { EVENT_M01E01A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E01A_L001"),           s_script_EVENT_M01E01A_L001           },
     [EVENT_M01E01A_L002] =           { EVENT_M01E01A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E01A_L002"),           s_script_EVENT_M01E01A_L002           },
     [EVENT_M01E01A_L003] =           { EVENT_M01E01A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E01A_L003"),           s_script_EVENT_M01E01A_L003           },
-#ifdef SKY_STORY
-    /* Explorers of Sky chapter 2 (include/sky_story.h, src/data/ground/sky/sky_ch2_events.h) */
-    [EVENT_M01E02A_L001] =           { EVENT_M01E02A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E02A_L001"),           s_script_SKY_CH2                      },
-    [EVENT_M01E02A_L001B] =          { EVENT_M01E02A_L001B,          SCRIPT_TYPE_10, _("EVENT_M01E02A_L001B"),          s_script_SKY_CH2_JOB                  },
-    [EVENT_M01E02A_L001C] =          { EVENT_M01E02A_L001C,          SCRIPT_TYPE_10, _("EVENT_M01E02A_L001C"),          s_script_SKY_DRENCHED_BLUFF_FAINTED   },
-#else
-#line 5417
     [EVENT_M01E02A_L001] =           { EVENT_M01E02A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E02A_L001"),           s_script_EVENT_M01E02A_L001           },
     [EVENT_M01E02A_L001B] =          { EVENT_M01E02A_L001B,          SCRIPT_TYPE_12, _("EVENT_M01E02A_L001B"),          s_script_EVENT_M01E02A_L001B          },
     [EVENT_M01E02A_L001C] =          { EVENT_M01E02A_L001C,          SCRIPT_TYPE_10, _("EVENT_M01E02A_L001C"),          s_script_EVENT_M01E02A_L001C          },
-#endif
-#ifdef SKY_STORY
-    [EVENT_M01E02A_L002] =           { EVENT_M01E02A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E02A_L002"),           s_script_SKY_DRENCHED_BLUFF_DEBUG     },
-    [EVENT_M01E02A_L003] =           { EVENT_M01E02A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E02A_L003"),           s_script_SKY_CH2_START                },
-    [EVENT_M01E02A_L004] =           { EVENT_M01E02A_L004,           SCRIPT_TYPE_10, _("EVENT_M01E02A_L004"),           s_script_SKY_DRENCHED_BLUFF_FAINTED   },
-    [EVENT_M01E02A_L005] =           { EVENT_M01E02A_L005,           SCRIPT_TYPE_10, _("EVENT_M01E02A_L005"),           s_script_SKY_DEMO_END                 },
-    [EVENT_M01E02A_L006] =           { EVENT_M01E02A_L006,           SCRIPT_TYPE_10, _("EVENT_M01E02A_L006"),           s_script_SKY_DRENCHED_BLUFF_CLEARED   },
-#else
-#line 5420
     [EVENT_M01E02A_L002] =           { EVENT_M01E02A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E02A_L002"),           s_script_EVENT_M01E02A_L002           },
     [EVENT_M01E02A_L003] =           { EVENT_M01E02A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E02A_L003"),           s_script_EVENT_M01E02A_L003           },
     [EVENT_M01E02A_L004] =           { EVENT_M01E02A_L004,           SCRIPT_TYPE_10, _("EVENT_M01E02A_L004"),           s_script_EVENT_M01E02A_L004           },
     [EVENT_M01E02A_L005] =           { EVENT_M01E02A_L005,           SCRIPT_TYPE_10, _("EVENT_M01E02A_L005"),           s_script_EVENT_M01E02A_L005           },
     [EVENT_M01E02A_L006] =           { EVENT_M01E02A_L006,           SCRIPT_TYPE_10, _("EVENT_M01E02A_L006"),           s_script_EVENT_M01E02A_L006           },
-#endif
-#line 5425
-#ifdef SKY_STORY
-    [EVENT_M01E02B_L001] =           { EVENT_M01E02B_L001,           SCRIPT_TYPE_10, _("EVENT_M01E02B_L001"),           s_script_SKY_MT_BRISTLE_DEBUG         },
-    [EVENT_M01E02B_L002] =           { EVENT_M01E02B_L002,           SCRIPT_TYPE_10, _("EVENT_M01E02B_L002"),           s_script_SKY_MT_BRISTLE_PEAK_DEBUG    },
-    [EVENT_M01E02B_L003] =           { EVENT_M01E02B_L003,           SCRIPT_TYPE_10, _("EVENT_M01E02B_L003"),           s_script_EVENT_M01E02B_L003           },
-    [EVENT_M01E02B_L004] =           { EVENT_M01E02B_L004,           SCRIPT_TYPE_10, _("EVENT_M01E02B_L004"),           s_script_EVENT_M01E02B_L004           },
-    [EVENT_M01E02B_L004B] =          { EVENT_M01E02B_L004B,          SCRIPT_TYPE_10, _("EVENT_M01E02B_L004B"),          s_script_EVENT_M01E02B_L004B          },
-    [EVENT_M01E02B_L005] =           { EVENT_M01E02B_L005,           SCRIPT_TYPE_10, _("EVENT_M01E02B_L005"),           s_script_SKY_MT_BRISTLE_CLEARED       },
-    [EVENT_M01E02B_L006] =           { EVENT_M01E02B_L006,           SCRIPT_TYPE_10, _("EVENT_M01E02B_L006"),           s_script_SKY_MT_BRISTLE_FAINTED       },
-    [EVENT_M01E02B_L007] =           { EVENT_M01E02B_L007,           SCRIPT_TYPE_10, _("EVENT_M01E02B_L007"),           s_script_EVENT_M01E02B_L007           },
-    [EVENT_M01E02B_L008] =           { EVENT_M01E02B_L008,           SCRIPT_TYPE_10, _("EVENT_M01E02B_L008"),           s_script_SKY_MT_BRISTLE_PEAK_CLEARED  },
-#else
-#line 5425
     [EVENT_M01E02B_L001] =           { EVENT_M01E02B_L001,           SCRIPT_TYPE_10, _("EVENT_M01E02B_L001"),           s_script_EVENT_M01E02B_L001           },
     [EVENT_M01E02B_L002] =           { EVENT_M01E02B_L002,           SCRIPT_TYPE_10, _("EVENT_M01E02B_L002"),           s_script_EVENT_M01E02B_L002           },
     [EVENT_M01E02B_L003] =           { EVENT_M01E02B_L003,           SCRIPT_TYPE_10, _("EVENT_M01E02B_L003"),           s_script_EVENT_M01E02B_L003           },
@@ -5846,20 +5403,6 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E02B_L006] =           { EVENT_M01E02B_L006,           SCRIPT_TYPE_10, _("EVENT_M01E02B_L006"),           s_script_EVENT_M01E02B_L006           },
     [EVENT_M01E02B_L007] =           { EVENT_M01E02B_L007,           SCRIPT_TYPE_10, _("EVENT_M01E02B_L007"),           s_script_EVENT_M01E02B_L007           },
     [EVENT_M01E02B_L008] =           { EVENT_M01E02B_L008,           SCRIPT_TYPE_10, _("EVENT_M01E02B_L008"),           s_script_EVENT_M01E02B_L008           },
-#endif
-#line 5434
-#ifdef SKY_STORY
-    /* Explorers of Sky chapter 3 (include/sky_story.h, src/data/ground/sky/sky_ch3_events.h) */
-    [EVENT_M01E03A_L000] =           { EVENT_M01E03A_L000,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L000"),           s_script_SKY_CH3_MORNING           },
-    [EVENT_M01E03A_L001] =           { EVENT_M01E03A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L001"),           s_script_SKY_CH3_ADDRESS           },
-    [EVENT_M01E03A_L002] =           { EVENT_M01E03A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L002"),           s_script_SKY_CH3_TOWN              },
-    [EVENT_M01E03A_L003] =           { EVENT_M01E03A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L003"),           s_script_SKY_CH3_DETOUR            },
-    [EVENT_M01E03A_L004] =           { EVENT_M01E03A_L004,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L004"),           s_script_SKY_CH3_KECLEON           },
-    [EVENT_M01E03A_L005] =           { EVENT_M01E03A_L005,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L005"),           s_script_SKY_CH3_VISION            },
-    [EVENT_M01E03A_L006] =           { EVENT_M01E03A_L006,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L006"),           s_script_SKY_CH3_OUTLAW            },
-    [EVENT_M01E03A_L007] =           { EVENT_M01E03A_L007,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L007"),           s_script_SKY_CH3_START             },
-#else
-#line 5434
     [EVENT_M01E03A_L000] =           { EVENT_M01E03A_L000,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L000"),           s_script_EVENT_M01E03A_L000           },
     [EVENT_M01E03A_L001] =           { EVENT_M01E03A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L001"),           s_script_EVENT_M01E03A_L001           },
     [EVENT_M01E03A_L002] =           { EVENT_M01E03A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L002"),           s_script_EVENT_M01E03A_L002           },
@@ -5868,23 +5411,10 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E03A_L005] =           { EVENT_M01E03A_L005,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L005"),           s_script_EVENT_M01E03A_L005           },
     [EVENT_M01E03A_L006] =           { EVENT_M01E03A_L006,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L006"),           s_script_EVENT_M01E03A_L006           },
     [EVENT_M01E03A_L007] =           { EVENT_M01E03A_L007,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L007"),           s_script_EVENT_M01E03A_L007           },
-#endif
-#line 5442
     [EVENT_M01E03A_L008] =           { EVENT_M01E03A_L008,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L008"),           s_script_EVENT_M01E03A_L008           },
     [EVENT_M01E03A_L009] =           { EVENT_M01E03A_L009,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L009"),           s_script_EVENT_M01E03A_L009           },
     [EVENT_M01E03A_L010] =           { EVENT_M01E03A_L010,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L010"),           s_script_EVENT_M01E03A_L010           },
     [EVENT_M01E03A_L011] =           { EVENT_M01E03A_L011,           SCRIPT_TYPE_10, _("EVENT_M01E03A_L011"),           s_script_EVENT_M01E03A_L011           },
-#ifdef SKY_STORY
-    /* Explorers of Sky chapter 4 (include/sky_story.h, src/data/ground/sky/sky_ch4_events.h) */
-    [EVENT_M01E04A_L000] =           { EVENT_M01E04A_L000,           SCRIPT_TYPE_10, _("EVENT_M01E04A_L000"),           s_script_SKY_NEXT_MORNING              },
-    [EVENT_M01E04A_L001] =           { EVENT_M01E04A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E04A_L001"),           s_script_SKY_DAY_END                   },
-    [EVENT_M01E04A_L002] =           { EVENT_M01E04A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E04A_L002"),           s_script_SKY_CH4_MORNING               },
-    [EVENT_M01E04A_L003] =           { EVENT_M01E04A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E04A_L003"),           s_script_SKY_CH4_SENTRY                },
-    [EVENT_M01E04A_L004] =           { EVENT_M01E04A_L004,           SCRIPT_TYPE_10, _("EVENT_M01E04A_L004"),           s_script_SKY_SENTRY_DUTY               },
-    [EVENT_M01E04A_L005] =           { EVENT_M01E04A_L005,           SCRIPT_TYPE_10, _("EVENT_M01E04A_L005"),           s_script_SKY_CH4_START                 },
-    [EVENT_M01E04A_L006] =           { EVENT_M01E04A_L006,           SCRIPT_TYPE_10, _("EVENT_M01E04A_L006"),           s_script_SKY_CH4_DAYS_START            },
-#else
-#line 5446
     [EVENT_M01E04A_L000] =           { EVENT_M01E04A_L000,           SCRIPT_TYPE_10, _("EVENT_M01E04A_L000"),           s_script_EVENT_M01E04A_L000           },
     [EVENT_M01E04A_L001] =           { EVENT_M01E04A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E04A_L001"),           s_script_EVENT_M01E04A_L001           },
     [EVENT_M01E04A_L002] =           { EVENT_M01E04A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E04A_L002"),           s_script_EVENT_M01E04A_L002           },
@@ -5892,20 +5422,6 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E04A_L004] =           { EVENT_M01E04A_L004,           SCRIPT_TYPE_10, _("EVENT_M01E04A_L004"),           s_script_EVENT_M01E04A_L004           },
     [EVENT_M01E04A_L005] =           { EVENT_M01E04A_L005,           SCRIPT_TYPE_12, _("EVENT_M01E04A_L005"),           s_script_EVENT_M01E04A_L005           },
     [EVENT_M01E04A_L006] =           { EVENT_M01E04A_L006,           SCRIPT_TYPE_10, _("EVENT_M01E04A_L006"),           s_script_EVENT_M01E04A_L006           },
-#endif
-#line 5453
-#ifdef SKY_STORY
-    /* Explorers of Sky chapter 11 (include/sky_story.h, src/data/ground/sky/sky_ch11_events.h) */
-    [EVENT_M01E04B_L000] =           { EVENT_M01E04B_L000,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L000"),            s_script_SKY_CH11_ARRIVAL          },
-    [EVENT_M01E04B_L001] =           { EVENT_M01E04B_L001,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L001"),            s_script_SKY_CH11_GUILD            },
-    [EVENT_M01E04B_L002] =           { EVENT_M01E04B_L002,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L002"),            s_script_SKY_NORTHERN_DESERT_ENTER },
-    [EVENT_M01E04B_L003] =           { EVENT_M01E04B_L003,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L003"),            s_script_SKY_CH11_GETOUT           },
-    [EVENT_M01E04B_L004] =           { EVENT_M01E04B_L004,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L004"),            s_script_SKY_CH11_VISION           },
-    [EVENT_M01E04B_L005] =           { EVENT_M01E04B_L005,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L005"),            s_script_SKY_CH11_START            },
-    [EVENT_M01E04B_L006] =           { EVENT_M01E04B_L006,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L006"),            s_script_SKY_QUICKSAND_CAVE_ENTER  },
-    [EVENT_M01E04B_L007] =           { EVENT_M01E04B_L007,          SCRIPT_TYPE_10, _("EVENT_M01E04B_L007"),            s_script_SKY_QUICKSAND_WAY_ON      },
-#else
-#line 5453
     [EVENT_M01E04B_L000] =           { EVENT_M01E04B_L000,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L000"),           s_script_EVENT_M01E04B_L000           },
     [EVENT_M01E04B_L001] =           { EVENT_M01E04B_L001,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L001"),           s_script_EVENT_M01E04B_L001           },
     [EVENT_M01E04B_L002] =           { EVENT_M01E04B_L002,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L002"),           s_script_EVENT_M01E04B_L002           },
@@ -5914,29 +5430,6 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E04B_L005] =           { EVENT_M01E04B_L005,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L005"),           s_script_EVENT_M01E04B_L005           },
     [EVENT_M01E04B_L006] =           { EVENT_M01E04B_L006,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L006"),           s_script_EVENT_M01E04B_L006           },
     [EVENT_M01E04B_L007] =           { EVENT_M01E04B_L007,           SCRIPT_TYPE_10, _("EVENT_M01E04B_L007"),           s_script_EVENT_M01E04B_L007           },
-#endif
-#line 5461
-#ifdef SKY_STORY
-    /* Explorers of Sky chapter 5 (include/sky_story.h, src/data/ground/sky/sky_ch5_events.h) */
-    [EVENT_M01E05A_L000] =           { EVENT_M01E05A_L000,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L000"),           s_script_SKY_WATERFALL_CAVE_DEBUG     },
-    [EVENT_M01E05A_L001] =           { EVENT_M01E05A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L001"),           s_script_SKY_WATERFALL_CAVE_CLEARED   },
-    [EVENT_M01E05A_L002] =           { EVENT_M01E05A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L002"),           s_script_SKY_WATERFALL_CAVE_FAINTED   },
-    [EVENT_M01E05A_L003] =           { EVENT_M01E05A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L003"),           s_script_SKY_CH5_MORNING              },
-    [EVENT_M01E05A_L004] =           { EVENT_M01E05A_L004,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L004"),           s_script_SKY_CH5_BRIEFING             },
-    [EVENT_M01E05A_L005] =           { EVENT_M01E05A_L005,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L005"),           s_script_SKY_WATERFALL_CAVE_ENTER     },
-    [EVENT_M01E05A_L006] =           { EVENT_M01E05A_L006,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L006"),           s_script_SKY_CH5_START                },
-    [EVENT_M01E05B_L000] =           { EVENT_M01E05B_L000,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L000"),           s_script_SKY_CH5_NIGHT                },
-    [EVENT_M01E05B_L001] =           { EVENT_M01E05B_L001,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L001"),           s_script_SKY_BOARDS_DEBUG             },
-    [EVENT_M01E05B_L002] =           { EVENT_M01E05B_L002,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L002"),           s_script_SKY_DOJO_DEBUG               },
-    [EVENT_M01E05B_L003] =           { EVENT_M01E05B_L003,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L003"),           s_script_SKY_JOB_REWARD_DEBUG         },
-    /* Explorers of Sky chapter 6 (include/sky_story.h, src/data/ground/sky/sky_ch6_events.h) */
-    [EVENT_M01E05B_L004] =           { EVENT_M01E05B_L004,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L004"),           s_script_SKY_CH6_MORNING              },
-    [EVENT_M01E05B_L005] =           { EVENT_M01E05B_L005,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L005"),           s_script_SKY_CH6_ADDRESS              },
-    [EVENT_M01E06A_L001] =           { EVENT_M01E06A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E06A_L001"),           s_script_SKY_CH6_B1F                  },
-    [EVENT_M01E06A_L002] =           { EVENT_M01E06A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E06A_L002"),           s_script_SKY_CH6_START                },
-    [EVENT_M01E06A_L003] =           { EVENT_M01E06A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E06A_L003"),           s_script_SKY_CH6_SENTRY_START         },
-#else
-#line 5461
     [EVENT_M01E05A_L000] =           { EVENT_M01E05A_L000,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L000"),           s_script_EVENT_M01E05A_L000           },
     [EVENT_M01E05A_L001] =           { EVENT_M01E05A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L001"),           s_script_EVENT_M01E05A_L001           },
     [EVENT_M01E05A_L002] =           { EVENT_M01E05A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L002"),           s_script_EVENT_M01E05A_L002           },
@@ -5946,28 +5439,13 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E05A_L006] =           { EVENT_M01E05A_L006,           SCRIPT_TYPE_10, _("EVENT_M01E05A_L006"),           s_script_EVENT_M01E05A_L006           },
     [EVENT_M01E05B_L000] =           { EVENT_M01E05B_L000,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L000"),           s_script_EVENT_M01E05B_L000           },
     [EVENT_M01E05B_L001] =           { EVENT_M01E05B_L001,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L001"),           s_script_EVENT_M01E05B_L001           },
-#line 5470
     [EVENT_M01E05B_L002] =           { EVENT_M01E05B_L002,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L002"),           s_script_EVENT_M01E05B_L002           },
-#line 5471
     [EVENT_M01E05B_L003] =           { EVENT_M01E05B_L003,           SCRIPT_TYPE_12, _("EVENT_M01E05B_L003"),           s_script_EVENT_M01E05B_L003           },
     [EVENT_M01E05B_L004] =           { EVENT_M01E05B_L004,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L004"),           s_script_EVENT_M01E05B_L004           },
     [EVENT_M01E05B_L005] =           { EVENT_M01E05B_L005,           SCRIPT_TYPE_10, _("EVENT_M01E05B_L005"),           s_script_EVENT_M01E05B_L005           },
     [EVENT_M01E06A_L001] =           { EVENT_M01E06A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E06A_L001"),           s_script_EVENT_M01E06A_L001           },
     [EVENT_M01E06A_L002] =           { EVENT_M01E06A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E06A_L002"),           s_script_EVENT_M01E06A_L002           },
     [EVENT_M01E06A_L003] =           { EVENT_M01E06A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E06A_L003"),           s_script_EVENT_M01E06A_L003           },
-#endif
-#line 5477
-#ifdef SKY_STORY
-    /* Explorers of Sky chapter 6b (include/sky_story.h, src/data/ground/sky/sky_ch6b_events.h) */
-    [EVENT_M01E07A_L001] =           { EVENT_M01E07A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L001"),           s_script_SKY_CH6B_EVENING              },
-    [EVENT_M01E07A_L002] =           { EVENT_M01E07A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L002"),           s_script_SKY_CH6B_ADDRESS              },
-    [EVENT_M01E07A_L003] =           { EVENT_M01E07A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L003"),           s_script_SKY_APPLE_WOODS_ENTER        },
-    [EVENT_M01E07A_L004] =           { EVENT_M01E07A_L004,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L004"),           s_script_SKY_APPLE_WOODS_CLEARED      },
-    [EVENT_M01E07A_L005] =           { EVENT_M01E07A_L005,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L005"),           s_script_SKY_APPLE_WOODS_FAINTED      },
-    [EVENT_M01E07A_T001] =           { EVENT_M01E07A_T001,           SCRIPT_TYPE_10, _("EVENT_M01E07A_T001"),           s_script_SKY_CH6B_START                },
-    [EVENT_M01E07A_T002] =           { EVENT_M01E07A_T002,           SCRIPT_TYPE_10, _("EVENT_M01E07A_T002"),           s_script_SKY_APPLE_WOODS_DEBUG        },
-#else
-#line 5477
     [EVENT_M01E07A_L001] =           { EVENT_M01E07A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L001"),           s_script_EVENT_M01E07A_L001           },
     [EVENT_M01E07A_L002] =           { EVENT_M01E07A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L002"),           s_script_EVENT_M01E07A_L002           },
     [EVENT_M01E07A_L003] =           { EVENT_M01E07A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L003"),           s_script_EVENT_M01E07A_L003           },
@@ -5975,38 +5453,8 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E07A_L005] =           { EVENT_M01E07A_L005,           SCRIPT_TYPE_10, _("EVENT_M01E07A_L005"),           s_script_EVENT_M01E07A_L005           },
     [EVENT_M01E07A_T001] =           { EVENT_M01E07A_T001,           SCRIPT_TYPE_10, _("EVENT_M01E07A_T001"),           s_script_EVENT_M01E07A_T001           },
     [EVENT_M01E07A_T002] =           { EVENT_M01E07A_T002,           SCRIPT_TYPE_10, _("EVENT_M01E07A_T002"),           s_script_EVENT_M01E07A_T002           },
-#endif
-#line 5484
-#ifdef SKY_STORY
-    [EVENT_M01E07B_L001] =           { EVENT_M01E07B_L001,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L001"),           s_script_SKY_CH6B_RETURN               },
-#else
-#line 5484
     [EVENT_M01E07B_L001] =           { EVENT_M01E07B_L001,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L001"),           s_script_EVENT_M01E07B_L001           },
-#endif
-#line 5485
-#ifdef SKY_STORY
-    [EVENT_M01E07B_L002] =           { EVENT_M01E07B_L002,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L002"),           s_script_SKY_FREE_ROAM_DEBUG          },
-#else
-#line 5485
     [EVENT_M01E07B_L002] =           { EVENT_M01E07B_L002,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L002"),           s_script_EVENT_M01E07B_L002           },
-#endif
-#line 5486
-#ifdef SKY_STORY
-    /* Explorers of Sky chapter 7 (include/sky_story.h, src/data/ground/sky/sky_ch7_events.h) */
-    [EVENT_M01E07B_L003] =           { EVENT_M01E07B_L003,          SCRIPT_TYPE_10, _("EVENT_M01E07B_L003"),            s_script_SKY_CH7_EVENING              },
-    [EVENT_M01E07B_L004] =           { EVENT_M01E07B_L004,          SCRIPT_TYPE_10, _("EVENT_M01E07B_L004"),            s_script_SKY_CH7_ADDRESS              },
-    [EVENT_M01E07B_L005] =           { EVENT_M01E07B_L005,          SCRIPT_TYPE_10, _("EVENT_M01E07B_L005"),            s_script_SKY_CH7_DEPART               },
-    [EVENT_M01E07B_T001] =           { EVENT_M01E07B_T001,          SCRIPT_TYPE_10, _("EVENT_M01E07B_T001"),            s_script_SKY_CH7_SET_OUT              },
-    [EVENT_M01E07B_T002] =           { EVENT_M01E07B_T002,          SCRIPT_TYPE_10, _("EVENT_M01E07B_T002"),            s_script_SKY_COAST_CHOICE             },
-    [EVENT_M01E08A_L001] =           { EVENT_M01E08A_L001,          SCRIPT_TYPE_10, _("EVENT_M01E08A_L001"),            s_script_SKY_HORN_CHOICE              },
-    [EVENT_M01E08A_L002] =           { EVENT_M01E08A_L002,          SCRIPT_TYPE_10, _("EVENT_M01E08A_L002"),            s_script_SKY_CH7_GETOUT               },
-    [EVENT_M01E08A_L003] =           { EVENT_M01E08A_L003,          SCRIPT_TYPE_10, _("EVENT_M01E08A_L003"),            s_script_SKY_CH7_START                },
-    [EVENT_M01E08A_L004] =           { EVENT_M01E08A_L004,          SCRIPT_TYPE_10, _("EVENT_M01E08A_L004"),            s_script_SKY_COAST_CAMP_DEBUG         },
-    [EVENT_M01E08A_L005] =           { EVENT_M01E08A_L005,          SCRIPT_TYPE_10, _("EVENT_M01E08A_L005"),            s_script_SKY_HORN_CAMP_DEBUG          },
-    [EVENT_M01E08A_T001] =           { EVENT_M01E08A_T001,           SCRIPT_TYPE_10, _("EVENT_M01E08A_T001"),           s_script_EVENT_M01E08A_T001           },
-    [EVENT_M01E08A_T002] =           { EVENT_M01E08A_T002,           SCRIPT_TYPE_10, _("EVENT_M01E08A_T002"),           s_script_EVENT_M01E08A_T002           },
-#else
-#line 5486
     [EVENT_M01E07B_L003] =           { EVENT_M01E07B_L003,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L003"),           s_script_EVENT_M01E07B_L003           },
     [EVENT_M01E07B_L004] =           { EVENT_M01E07B_L004,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L004"),           s_script_EVENT_M01E07B_L004           },
     [EVENT_M01E07B_L005] =           { EVENT_M01E07B_L005,           SCRIPT_TYPE_10, _("EVENT_M01E07B_L005"),           s_script_EVENT_M01E07B_L005           },
@@ -6019,20 +5467,6 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E08A_L005] =           { EVENT_M01E08A_L005,           SCRIPT_TYPE_10, _("EVENT_M01E08A_L005"),           s_script_EVENT_M01E08A_L005           },
     [EVENT_M01E08A_T001] =           { EVENT_M01E08A_T001,           SCRIPT_TYPE_10, _("EVENT_M01E08A_T001"),           s_script_EVENT_M01E08A_T001           },
     [EVENT_M01E08A_T002] =           { EVENT_M01E08A_T002,           SCRIPT_TYPE_10, _("EVENT_M01E08A_T002"),           s_script_EVENT_M01E08A_T002           },
-#endif
-#line 5498
-#ifdef SKY_STORY
-    /* Explorers of Sky chapter 8 (include/sky_story.h, src/data/ground/sky/sky_ch8_events.h) */
-    [EVENT_M01E08B_L001] =           { EVENT_M01E08B_L001,          SCRIPT_TYPE_10, _("EVENT_M01E08B_L001"),            s_script_SKY_CH8_ARRIVAL              },
-    [EVENT_M01E08B_L002] =           { EVENT_M01E08B_L002,          SCRIPT_TYPE_10, _("EVENT_M01E08B_L002"),            s_script_SKY_BASE_CAMP_WAY_ON         },
-    [EVENT_M01E08B_L003] =           { EVENT_M01E08B_L003,          SCRIPT_TYPE_10, _("EVENT_M01E08B_L003"),            s_script_SKY_CH8_GETOUT               },
-    [EVENT_M01E08B_L004] =           { EVENT_M01E08B_L004,          SCRIPT_TYPE_10, _("EVENT_M01E08B_L004"),            s_script_SKY_FOGGY_FOREST_CLEARED     },
-    [EVENT_M01E08B_L005] =           { EVENT_M01E08B_L005,          SCRIPT_TYPE_10, _("EVENT_M01E08B_L005"),            s_script_SKY_CH8_AFTER_SAVE           },
-    [EVENT_M01E08B_L006] =           { EVENT_M01E08B_L006,          SCRIPT_TYPE_10, _("EVENT_M01E08B_L006"),            s_script_SKY_CH8_START                },
-    [EVENT_M01E08B_T001] =           { EVENT_M01E08B_T001,          SCRIPT_TYPE_10, _("EVENT_M01E08B_T001"),            s_script_SKY_BASE_CAMP_DEBUG          },
-    [EVENT_M01E08B_T002] =           { EVENT_M01E08B_T002,          SCRIPT_TYPE_10, _("EVENT_M01E08B_T002"),            s_script_SKY_FOGGY_FOREST_DEBUG       },
-#else
-#line 5498
     [EVENT_M01E08B_L001] =           { EVENT_M01E08B_L001,           SCRIPT_TYPE_10, _("EVENT_M01E08B_L001"),           s_script_EVENT_M01E08B_L001           },
     [EVENT_M01E08B_L002] =           { EVENT_M01E08B_L002,           SCRIPT_TYPE_10, _("EVENT_M01E08B_L002"),           s_script_EVENT_M01E08B_L002           },
     [EVENT_M01E08B_L003] =           { EVENT_M01E08B_L003,           SCRIPT_TYPE_10, _("EVENT_M01E08B_L003"),           s_script_EVENT_M01E08B_L003           },
@@ -6041,27 +5475,6 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E08B_L006] =           { EVENT_M01E08B_L006,           SCRIPT_TYPE_10, _("EVENT_M01E08B_L006"),           s_script_EVENT_M01E08B_L006           },
     [EVENT_M01E08B_T001] =           { EVENT_M01E08B_T001,           SCRIPT_TYPE_10, _("EVENT_M01E08B_T001"),           s_script_EVENT_M01E08B_T001           },
     [EVENT_M01E08B_T002] =           { EVENT_M01E08B_T002,           SCRIPT_TYPE_10, _("EVENT_M01E08B_T002"),           s_script_EVENT_M01E08B_T002           },
-#endif
-#line 5506
-#ifdef SKY_STORY
-    /* Explorers of Sky chapter 9 (include/sky_story.h, src/data/ground/sky/sky_ch9_events.h) */
-    [EVENT_M01E09A_L001] =           { EVENT_M01E09A_L001,          SCRIPT_TYPE_10, _("EVENT_M01E09A_L001"),            s_script_SKY_CH9_ARRIVAL          },
-    [EVENT_M01E09A_L002] =           { EVENT_M01E09A_L002,          SCRIPT_TYPE_10, _("EVENT_M01E09A_L002"),            s_script_SKY_STEAM_CAVE_WAY_ON     },
-    [EVENT_M01E09A_L003] =           { EVENT_M01E09A_L003,          SCRIPT_TYPE_10, _("EVENT_M01E09A_L003"),            s_script_SKY_CH9_LAKESHORE        },
-    [EVENT_M01E09A_L004] =           { EVENT_M01E09A_L004,          SCRIPT_TYPE_10, _("EVENT_M01E09A_L004"),            s_script_SKY_REST_STOP_WAY_ON      },
-    [EVENT_M01E09A_L005] =           { EVENT_M01E09A_L005,          SCRIPT_TYPE_10, _("EVENT_M01E09A_L005"),            s_script_SKY_CH9_VISION           },
-    [EVENT_M01E09A_L006] =           { EVENT_M01E09A_L006,          SCRIPT_TYPE_10, _("EVENT_M01E09A_L006"),            s_script_SKY_CH9_GETOUT           },
-    [EVENT_M01E09A_L007] =           { EVENT_M01E09A_L007,          SCRIPT_TYPE_10, _("EVENT_M01E09A_L007"),            s_script_SKY_STEAM_CAVE_PEAK       },
-    [EVENT_M01E09A_L008] =           { EVENT_M01E09A_L008,          SCRIPT_TYPE_10, _("EVENT_M01E09A_L008"),            s_script_SKY_GROUDON_BEATEN        },
-    [EVENT_M01E09A_L009] =           { EVENT_M01E09A_L009,          SCRIPT_TYPE_10, _("EVENT_M01E09A_L009"),            s_script_SKY_CH9_AFTER_SAVE       },
-    [EVENT_M01E09A_L010] =           { EVENT_M01E09A_L010,          SCRIPT_TYPE_10, _("EVENT_M01E09A_L010"),            s_script_SKY_CH9_START            },
-    [EVENT_M01E09A_L011] =           { EVENT_M01E09A_L011,          SCRIPT_TYPE_10, _("EVENT_M01E09A_L011"),            s_script_SKY_REST_STOP_DEBUG       },
-    [EVENT_M01E09A_L012] =           { EVENT_M01E09A_L012,          SCRIPT_TYPE_10, _("EVENT_M01E09A_L012"),            s_script_SKY_STEAM_CAVE_PEAK_DEBUG },
-    [EVENT_M01E09A_L013] =           { EVENT_M01E09A_L013,          SCRIPT_TYPE_10, _("EVENT_M01E09A_L013"),            s_script_SKY_CH10_ARRIVAL          },   /* chapter 10 */
-    [EVENT_M01E09A_L014] =           { EVENT_M01E09A_L014,          SCRIPT_TYPE_10, _("EVENT_M01E09A_L014"),            s_script_SKY_CH10_ADDRESS          },   /* chapter 10 */
-    [EVENT_M01E09A_L015] =           { EVENT_M01E09A_L015,          SCRIPT_TYPE_10, _("EVENT_M01E09A_L015"),            s_script_SKY_CH10_TOWN             },   /* chapter 10 */
-#else
-#line 5506
     [EVENT_M01E09A_L001] =           { EVENT_M01E09A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E09A_L001"),           s_script_EVENT_M01E09A_L001           },
     [EVENT_M01E09A_L002] =           { EVENT_M01E09A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E09A_L002"),           s_script_EVENT_M01E09A_L002           },
     [EVENT_M01E09A_L003] =           { EVENT_M01E09A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E09A_L003"),           s_script_EVENT_M01E09A_L003           },
@@ -6077,49 +5490,16 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E09A_L013] =           { EVENT_M01E09A_L013,           SCRIPT_TYPE_10, _("EVENT_M01E09A_L013"),           s_script_EVENT_M01E09A_L013           },
     [EVENT_M01E09A_L014] =           { EVENT_M01E09A_L014,           SCRIPT_TYPE_10, _("EVENT_M01E09A_L014"),           s_script_EVENT_M01E09A_L014           },
     [EVENT_M01E09A_L015] =           { EVENT_M01E09A_L015,           SCRIPT_TYPE_10, _("EVENT_M01E09A_L015"),           s_script_EVENT_M01E09A_L015           },
-#endif
-#line 5521
-#ifdef SKY_STORY
-    /* Explorers of Sky chapter 10 (include/sky_story.h, src/data/ground/sky/sky_ch10_events.h) */
-    [EVENT_M01E10A_L001] =           { EVENT_M01E10A_L001,          SCRIPT_TYPE_10, _("EVENT_M01E10A_L001"),            s_script_SKY_CH10_DAY_END           },
-    [EVENT_M01E10A_L002] =           { EVENT_M01E10A_L002,          SCRIPT_TYPE_10, _("EVENT_M01E10A_L002"),            s_script_SKY_CH10_START             },
-#else
-#line 5521
     [EVENT_M01E10A_L001] =           { EVENT_M01E10A_L001,           SCRIPT_TYPE_10, _("EVENT_M01E10A_L001"),           s_script_EVENT_M01E10A_L001           },
     [EVENT_M01E10A_L002] =           { EVENT_M01E10A_L002,           SCRIPT_TYPE_10, _("EVENT_M01E10A_L002"),           s_script_EVENT_M01E10A_L002           },
-#endif
-#line 5523
-#ifdef SKY_STORY
-    /* Explorers of Sky chapter 10b (include/sky_story.h, src/data/ground/sky/sky_ch10b_events.h) */
-    [EVENT_M01E10A_L003] =           { EVENT_M01E10A_L003,          SCRIPT_TYPE_10, _("EVENT_M01E10A_L003"),            s_script_SKY_AMP_PLAINS_ENTER      },
-    [EVENT_M01E10A_L004] =           { EVENT_M01E10A_L004,          SCRIPT_TYPE_10, _("EVENT_M01E10A_L004"),            s_script_SKY_FAR_AMP_WAY_ON        },
-    [EVENT_M01E10A_L005] =           { EVENT_M01E10A_L005,          SCRIPT_TYPE_10, _("EVENT_M01E10A_L005"),            s_script_SKY_CH10B_TOWN             },
-    [EVENT_M01E10A_L006] =           { EVENT_M01E10A_L006,          SCRIPT_TYPE_10, _("EVENT_M01E10A_L006"),            s_script_SKY_CH10B_GETOUT           },
-    [EVENT_M01E10A_L007] =           { EVENT_M01E10A_L007,          SCRIPT_TYPE_10, _("EVENT_M01E10A_L007"),            s_script_SKY_CH10B_AFTER_SAVE       },
-    [EVENT_M01E10A_L008] =           { EVENT_M01E10A_L008,          SCRIPT_TYPE_10, _("EVENT_M01E10A_L008"),            s_script_SKY_CH10B_START            },
-#else
-#line 5523
     [EVENT_M01E10A_L003] =           { EVENT_M01E10A_L003,           SCRIPT_TYPE_10, _("EVENT_M01E10A_L003"),           s_script_EVENT_M01E10A_L003           },
     [EVENT_M01E10A_L004] =           { EVENT_M01E10A_L004,           SCRIPT_TYPE_10, _("EVENT_M01E10A_L004"),           s_script_EVENT_M01E10A_L004           },
     [EVENT_M01E10A_L005] =           { EVENT_M01E10A_L005,           SCRIPT_TYPE_10, _("EVENT_M01E10A_L005"),           s_script_EVENT_M01E10A_L005           },
     [EVENT_M01E10A_L006] =           { EVENT_M01E10A_L006,           SCRIPT_TYPE_10, _("EVENT_M01E10A_L006"),           s_script_EVENT_M01E10A_L006           },
     [EVENT_M01E10A_L007] =           { EVENT_M01E10A_L007,           SCRIPT_TYPE_10, _("EVENT_M01E10A_L007"),           s_script_EVENT_M01E10A_L007           },
     [EVENT_M01E10A_L008] =           { EVENT_M01E10A_L008,           SCRIPT_TYPE_10, _("EVENT_M01E10A_L008"),           s_script_EVENT_M01E10A_L008           },
-#endif
-#line 5529
     [EVENT_M01END_L001] =            { EVENT_M01END_L001,            SCRIPT_TYPE_10, _("EVENT_M01END_L001"),            s_script_EVENT_M01END_L001            },
     [EVENT_M01END_L002] =            { EVENT_M01END_L002,            SCRIPT_TYPE_10, _("EVENT_M01END_L002"),            s_script_EVENT_M01END_L002            },
-#ifdef SKY_STORY
-    /* Explorers of Sky chapter 12 (include/sky_story.h, src/data/ground/sky/sky_ch12_events.h) */
-    [EVENT_M02E01A_L001] =           { EVENT_M02E01A_L001,           SCRIPT_TYPE_10, _("EVENT_M02E01A_L001"),           s_script_SKY_CH12_MORNING             },
-    [EVENT_M02E01A_L002] =           { EVENT_M02E01A_L002,           SCRIPT_TYPE_10, _("EVENT_M02E01A_L002"),           s_script_SKY_CRYSTAL_CAVE_ENTER       },
-    [EVENT_M02E01A_L003] =           { EVENT_M02E01A_L003,           SCRIPT_TYPE_10, _("EVENT_M02E01A_L003"),           s_script_SKY_CH12_GETOUT              },
-    [EVENT_M02E02A_L001] =           { EVENT_M02E02A_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02A_L001"),           s_script_SKY_CRYSTALS_SOLVED          },
-    [EVENT_M02E02B_L001] =           { EVENT_M02E02B_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02B_L001"),           s_script_SKY_CH12_AFTER_SAVE          },
-    [EVENT_M02E02C_L001] =           { EVENT_M02E02C_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02C_L001"),           s_script_SKY_CH12_START               },
-    [EVENT_M02E02D_L001] =           { EVENT_M02E02D_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02D_L001"),           s_script_SKY_CRYSTAL_HINT             },
-#else
-#line 5531
     [EVENT_M02E01A_L001] =           { EVENT_M02E01A_L001,           SCRIPT_TYPE_10, _("EVENT_M02E01A_L001"),           s_script_EVENT_M02E01A_L001           },
     [EVENT_M02E01A_L002] =           { EVENT_M02E01A_L002,           SCRIPT_TYPE_10, _("EVENT_M02E01A_L002"),           s_script_EVENT_M02E01A_L002           },
     [EVENT_M02E01A_L003] =           { EVENT_M02E01A_L003,           SCRIPT_TYPE_10, _("EVENT_M02E01A_L003"),           s_script_EVENT_M02E01A_L003           },
@@ -6127,15 +5507,7 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M02E02B_L001] =           { EVENT_M02E02B_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02B_L001"),           s_script_EVENT_M02E02B_L001           },
     [EVENT_M02E02C_L001] =           { EVENT_M02E02C_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02C_L001"),           s_script_EVENT_M02E02C_L001           },
     [EVENT_M02E02D_L001] =           { EVENT_M02E02D_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02D_L001"),           s_script_EVENT_M02E02D_L001           },
-#endif
-#ifdef SKY_STORY
-    /* Explorers of Sky: Spinda's Café's story (include/sky_story.h, src/data/ground/sky/sky_cafe_events.h) */
-    [EVENT_M02E02E_L001] =           { EVENT_M02E02E_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02E_L001"),           s_script_SKY_CAFE_STORY               },
-#else
-#line 5538
     [EVENT_M02E02E_L001] =           { EVENT_M02E02E_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02E_L001"),           s_script_EVENT_M02E02E_L001           },
-#endif
-#line 5539
     [EVENT_M02E02F_L001] =           { EVENT_M02E02F_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02F_L001"),           s_script_EVENT_M02E02F_L001           },
     [EVENT_M02E02G_L001] =           { EVENT_M02E02G_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02G_L001"),           s_script_EVENT_M02E02G_L001           },
     [EVENT_M02E02H_L001] =           { EVENT_M02E02H_L001,           SCRIPT_TYPE_10, _("EVENT_M02E02H_L001"),           s_script_EVENT_M02E02H_L001           },

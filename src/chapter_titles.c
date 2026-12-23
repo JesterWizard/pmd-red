@@ -39,65 +39,16 @@ typedef struct ChapterTitle
 
 /* One entry per story episode (EVENT_M01ExxA); B halves continue a chapter. */
 static const ChapterTitle sChapterTitles[CHAPTER_TITLE_COUNT] = {
-#ifdef SKY_STORY
-    /* Explorers of Sky demake: EoS chapter 1 title, over a beach-side area. */
-    {  2, FRIEND_AREA_SHALLOW_BEACH,    _("Chapter 1"),  _("A Storm at Sea") },            /* Beach Cave */
-#else
     {  2, FRIEND_AREA_OVERGROWN_FOREST, _("Chapter 1"),  _("A Pokémon Awakens") },         /* Tiny Woods */
-#endif
-#ifdef SKY_STORY
-    /* EoS m02a0101: chapter 2 starts as $SCENARIO_MAIN becomes scn[3, 1]. */
-    {  3, FRIEND_AREA_MT_CLEFT,         _("Chapter 2"),  _("The New Guild Recruits") },
-#else
     {  3, FRIEND_AREA_MT_CLEFT,         _("Chapter 2"),  _("The Rescue Team Begins") },    /* Thunderwave Cave, Mt. Steel */
-#endif
-#ifdef SKY_STORY
-    /* EoS c00a0201: chapter 3's card shows on the morning at scenario (4, 0)
-     * (SKY_CHAPTER_CARD 3); no scenario change queues it (0: never). */
-    {  0, FRIEND_AREA_SECRETIVE_FOREST, _("Chapter 3"),  _("The Scream") },
-#else
     {  5, FRIEND_AREA_SECRETIVE_FOREST, _("Chapter 3"),  _("Into Sinister Woods") },       /* Sinister Woods */
-#endif
-#ifdef SKY_STORY
-    /* EoS c00a0201: chapter 4's card shows on the morning at scenario (5, 0)
-     * (SKY_CHAPTER_CARD 4); chapters 5 and 6 are EoS's next titles (not played). */
-    {  0, FRIEND_AREA_THUNDER_MEADOW,   _("Chapter 4"),  _("The Gatekeepers") },
-    {  0, FRIEND_AREA_RAINBOW_PEAK,     _("Chapter 5"),  _("The First Official Exploration") },
-    {  0, FRIEND_AREA_MT_MOONVIEW,      _("Chapter 6"),  _("Team Skull") },
-    /* EoS m08a0601 (chapter 7: SkyChapter7.md) shows EoS's chapter 7 card
-     * (SKY_CHAPTER_CARD 7) */
-    {  0, FRIEND_AREA_SCORCHED_PLAINS,  _("Chapter 7"),  _("The Guild's Big Expedition") },
-#else
     {  6, FRIEND_AREA_THUNDER_MEADOW,   _("Chapter 4"),  _("Thunder on the Mountain") },   /* Silent Chasm, Mt. Thunder */
     {  8, FRIEND_AREA_RAINBOW_PEAK,     _("Chapter 5"),  _("The Hill of the Ancients") },  /* Great Canyon */
     { 10, FRIEND_AREA_MT_MOONVIEW,      _("Chapter 6"),  _("The Ninetales Legend") },
-#endif
-#ifndef SKY_STORY
     { 11, FRIEND_AREA_SCORCHED_PLAINS,  _("Chapter 7"),  _("On the Run") },                /* Lapis Cave, Mt. Blaze */
-#endif
-#ifdef SKY_STORY
-    /* EoS m09a0101 (chapter 8: SkyChapter8.md) shows EoS's chapter 8 card
-     * (SKY_CHAPTER_CARD 8) */
-    {  0, FRIEND_AREA_ICE_FLOE_BEACH,   _("Chapter 8"),  _("Groudon's Heart") },
-#else
     { 13, FRIEND_AREA_ICE_FLOE_BEACH,   _("Chapter 8"),  _("The Frozen North") },          /* Frosty Forest, Mt. Freeze */
-#endif
-#ifdef SKY_STORY
-    /* EoS m10a0101 / m11a0101 (chapters 9 and 10: SkyChapter9.md,
-     * SkyChapter10.md) show EoS's chapter 9 and 10 cards (SKY_CHAPTER_CARD 9,
-     * 10); chapter 10b goes on with chapter 10 (no card) */
-    {  0, FRIEND_AREA_CRATER,           _("Chapter 9"),  _("The Mystery of Fogbound Lake") },
-    {  0, FRIEND_AREA_STRATOS_LOOKOUT,  _("Chapter 10"), _("Dusknoir") },
-    /* EoS m13a0101 (chapter 11: SkyChapter11.md) shows EoS's chapter 11
-     * card (SKY_CHAPTER_CARD 11) */
-    {  0, FRIEND_AREA_NONE,             _("Chapter 11"), _("Grovyle the Thief") },
-    /* EoS m14a0901 (chapter 12: SkyChapter12.md) shows EoS's chapter 12
-     * card (SKY_CHAPTER_CARD 12) */
-    {  0, FRIEND_AREA_NONE,             _("Chapter 12"), _("The Only Option") },
-#else
     { 15, FRIEND_AREA_CRATER,           _("Chapter 9"),  _("Heart of the Volcano") },      /* Magma Cavern */
     { 16, FRIEND_AREA_STRATOS_LOOKOUT,  _("Chapter 10"), _("Toward the Sky") },            /* Sky Tower */
-#endif
 };
 
 static const WindowTemplates sChapterTitleWindows = {
@@ -132,14 +83,6 @@ void ChapterTitles_NotifyScenarioMain(s32 oldMain, s32 oldSub, s32 newMain, s32 
     }
 }
 
-#ifdef SKY_STORY
-void ChapterTitles_QueueCard(s32 chapter)
-{
-    if (chapter >= 1 && chapter <= CHAPTER_TITLE_COUNT)
-        sPendingChapter = chapter;
-}
-#endif
-
 /* Text (BG0) alpha-blends over the art (BG3): 0 = invisible, 16 = opaque.
  * ToggleWindowBgBuffer reloads BLDALPHA from gUnknown_2026E4E every frame. */
 static void SetChapterTextAlpha(s32 alpha)
@@ -151,46 +94,6 @@ static void PrintCentered(s32 y, const u8 *str)
 {
     PrintStringOnWindow((CHAPTER_WIN_WIDTH * 8 - GetStringLineWidth(str)) / 2, y, str, 0, 0);
 }
-
-#ifdef SKY_STORY
-/* EoS: the title fades in on black and fades back out. */
-static void ShowSkyChapterCard_Async(const ChapterCardAssets *card)
-{
-    const RGB_Struct *pal = (const RGB_Struct *)card->pal;
-    s32 brightness, frames;
-    u32 savedLayers = (REG_DISPCNT >> 8) & 0x1F;
-
-    LoadFullscreenArt(card->at4px);
-    for (frames = 0; frames < 30; frames++)
-        RunFullscreenArtFrame();
-    for (brightness = 0; brightness <= 32; brightness++) {
-        SetFullscreenArtBrightness(pal, brightness);
-        for (frames = 0; frames < CHAPTER_ART_FADE_FRAMES; frames++)
-            RunFullscreenArtFrame();
-    }
-    for (frames = 0; frames < CHAPTER_HOLD_FRAMES; frames++) {
-        RunFullscreenArtFrame();
-        if (frames >= CHAPTER_HOLD_MIN_FRAMES && (gRealInputs.pressed & (A_BUTTON | B_BUTTON)))
-            break;
-    }
-    for (brightness = 32; brightness >= 0; brightness--) {
-        SetFullscreenArtBrightness(pal, brightness);
-        for (frames = 0; frames < CHAPTER_ART_FADE_FRAMES; frames++)
-            RunFullscreenArtFrame();
-    }
-    for (frames = 0; frames < 20; frames++)
-        RunFullscreenArtFrame();
-    UnloadFullscreenArt();
-    SetBGOBJEnableFlags(~savedLayers & 0x1F);
-}
-#endif
-
-#ifdef SKY_STORY
-bool8 ChapterTitles_IsPending(void)
-{
-    return sPendingChapter != 0 && gRuntimeConfig.chapter_titles;
-}
-#endif
 
 void ShowPendingChapterTitle_Async(void)
 {
@@ -205,16 +108,6 @@ void ShowPendingChapterTitle_Async(void)
     if (sPendingChapter == 0)
         return;
     chapter = &sChapterTitles[sPendingChapter - 1];
-#ifdef SKY_STORY
-    {
-        const ChapterCardAssets *card = &gChapterCards[sPendingChapter - 1];
-        sPendingChapter = 0;
-        if (!gRuntimeConfig.chapter_titles)
-            return;
-        ShowSkyChapterCard_Async(card);
-        return;
-    }
-#endif
     sPendingChapter = 0;
     if (!gRuntimeConfig.chapter_titles)
         return;

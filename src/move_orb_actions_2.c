@@ -1,4 +1,3 @@
-#include "sky_exclusive.h"
 #include "global.h"
 #include "globaldata.h"
 #include "constants/ability.h"
@@ -398,10 +397,6 @@ bool8 AbsorbMoveAction(Entity *pokemon, Entity *target, Move *move, s32 itemId)
   iVar3 = HandleDamagingMove(pokemon,target,move,IntToF248(1),itemId);
   if (iVar3 != 0) {
     iVar4 = iVar3 / 2;
-#ifdef SKY_STORY
-    if (SkyExcl_Has(pokemon, EXCL_DRAIN))
-      iVar4 = (iVar3 * 3) / 4;
-#endif
     if (iVar4 < 1) {
       iVar4 = 1;
     }

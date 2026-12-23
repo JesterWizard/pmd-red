@@ -26,15 +26,6 @@ Makefile text eol=lf
 graphics/custom/backgrounds/*.pal binary
 graphics/portraits/**/*.pal binary
 graphics/title_screen_backgrounds/*.pal binary
-graphics/custom/sky_title/*.pal binary
-graphics/custom/sky_cutaways/*.pal binary
-graphics/custom/chapter_cards/*.pal binary
 
 *.h linguist-language=C
 *.inc linguist-language=Assembly
-graphics/custom/sky_scrolls/*.pal binary
-graphics/custom/sky_scrolls/*.tiles binary
-graphics/custom/sky_scrolls/*.tilemap binary
-graphics/custom/sky_storm_cliff/*.pal binary
-graphics/custom/sky_storm_cliff/*.tiles binary
-graphics/custom/sky_storm_cliff/*.tilemap binary

@@ -10,36 +10,12 @@
  * loads: background art fades in, then "Chapter N" and the title.
  */
 
-#ifdef SKY_STORY
-/* EoS's chapter 11 and 12 cards ("Grovyle the Thief", "The Only Option") too */
-#define CHAPTER_TITLE_COUNT 12
-#else
 #define CHAPTER_TITLE_COUNT 10
-#endif
-
-#ifdef SKY_STORY
-/* Explorers of Sky look: black card with the title in the EoS banner font
- * (graphics/custom/chapter_cards, tools/make_sky_chapter_cards.py). */
-typedef struct ChapterCardAssets
-{
-    const u8 *at4px;
-    const u8 *pal;
-} ChapterCardAssets;
-
-extern const ChapterCardAssets gChapterCards[CHAPTER_TITLE_COUNT];
-
-/* SKY_CHAPTER_CARD(n) (EoS back_SetBanner2): queue chapter n (1-based) for
- * the next map load. */
-void ChapterTitles_QueueCard(s32 chapter);
-#endif
 
 /* Called by ScenarioCalc for SCENARIO_MAIN changes. */
 void ChapterTitles_NotifyScenarioMain(s32 oldMain, s32 oldSub, s32 newMain, s32 newSub);
 
 /* Shows the queued chapter card, if any (no-op when the toggle is off). */
 void ShowPendingChapterTitle_Async(void);
-#ifdef SKY_STORY
-bool8 ChapterTitles_IsPending(void);
-#endif
 
 #endif /* GUARD_CHAPTER_TITLES_H */

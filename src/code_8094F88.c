@@ -341,7 +341,7 @@ u32 sub_80954CC(u8 *buffer, u32 size)
     ReadBits(&backup, &mon->isTeamLeader, 1);
     ReadBits(&backup, &mon->level, 7);
     ReadDungeonLocationBits(&backup, &mon->dungeonLocation);
-    ReadBits(&backup, &mon->speciesNum, SPECIES_SAVE_BITS);
+    ReadBits(&backup, &mon->speciesNum, 9);
     ReadPoke1LevelBits(&backup, &mon->unkC[0]);
     ReadPoke1LevelBits(&backup, &mon->unkC[1]);
     ReadBits(&backup, &mon->IQ, 10);
@@ -386,7 +386,7 @@ u32 sub_8095624(u8 *buffer, u32 b)
     WriteBits(&backup, &mon->isTeamLeader, 1);
     WriteBits(&backup, &mon->level, 7);
     WriteDungeonLocationBits(&backup, &mon->dungeonLocation);
-    WriteBits(&backup, &mon->speciesNum, SPECIES_SAVE_BITS);
+    WriteBits(&backup, &mon->speciesNum, 9);
     WritePoke1LevelBits(&backup, &mon->unkC[0]);
     WritePoke1LevelBits(&backup, &mon->unkC[1]);
     WriteBits(&backup, &mon->IQ, 10);
@@ -422,25 +422,9 @@ void sub_8095774(DataSerializer * a, unkStruct_203B480 *b)
     ReadBits(a, &b->clientSpecies, 9);
     ReadBits(a, &b->unk10.unk10, 32);
     ReadBits(a, &b->playerName, 10 * 8);
-#ifdef SKY_STORY
-    {
-        /* the id's bit 8 in the flags (ITEM_FLAG_ID_HIGH): the mail keeps its layout */
-        u8 id = 0;
-
-        ReadBits(a, &b->item.flags, 8);
-        ReadBits(a, &b->item.quantity, 8);
-        ReadBits(a, &id, 8);
-        b->item.id = id;
-        if (b->item.flags & ITEM_FLAG_ID_HIGH) {
-            b->item.id |= 0x100;
-            b->item.flags &= ~ITEM_FLAG_ID_HIGH;
-        }
-    }
-#else
     ReadBits(a, &b->item.flags, 8);
     ReadBits(a, &b->item.quantity, 8);
     ReadBits(a, &b->item.id, 8);
-#endif
     ReadBits(a, &b->unk24, 32);
     ReadBits(a, &b->unk28, 32);
     ReadBits(a, &b->rescuesAllowed, 8);
@@ -464,20 +448,9 @@ void sub_8095824(DataSerializer * a, unkStruct_203B480 *b)
     WriteBits(a, &b->clientSpecies, 9);
     WriteBits(a, &b->unk10.unk10, 32);
     WriteBits(a, &b->playerName, 10 * 8);
-#ifdef SKY_STORY
-    {
-        u8 flags = b->item.flags | ((b->item.id > 0xFF) ? ITEM_FLAG_ID_HIGH : 0);
-        u8 id = b->item.id;
-
-        WriteBits(a, &flags, 8);
-        WriteBits(a, &b->item.quantity, 8);
-        WriteBits(a, &id, 8);
-    }
-#else
     WriteBits(a, &b->item.flags, 8);
     WriteBits(a, &b->item.quantity, 8);
     WriteBits(a, &b->item.id, 8);
-#endif
     WriteBits(a, &b->unk24, 32);
     WriteBits(a, &b->unk28, 32);
     WriteBits(a, &b->rescuesAllowed, 8);

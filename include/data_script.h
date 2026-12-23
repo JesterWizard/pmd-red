@@ -41,11 +41,6 @@
 // TODO: CMD_BYTE_06
 
 // TODO: CMD_BYTE_07
-#ifdef SKY_STORY
-// Enter the dungeon in DUNGEON_ENTER (Red's maze command with -1), after f frames.
-// A COND_EQUAL(-1, label) after it catches a dungeon that cannot be entered.
-#define DUNGEON_ENTER_VAR(f)            { CMD_BYTE_07, 0, f, -1, 0, NULL }
-#endif
 
 // m: enum "GroundMapID".
 #define SELECT_MAP(m)                   { CMD_BYTE_08, 0, 0, m, 0, NULL }
@@ -197,108 +192,6 @@
 // run side effects (return 0). Prefer the named macros below over raw forms.
 #define SPECIAL_PROCESS_EX(kind, a, b)  { CMD_BYTE_3B, kind, a, b, 0, NULL }
 #define SPECIAL_PROCESS(kind, a)        SPECIAL_PROCESS_EX(kind, a, 0)
-// Explorers of Sky demake (SKY_STORY): full-screen cutaway, see sky_story.h.
-#define SKY_CUTAWAY(id, frames)         SPECIAL_PROCESS_EX(0x60, id, frames)
-#define SKY_BUBBLES(mode)               SPECIAL_PROCESS_EX(0x61, mode, 0)
-#define SKY_SAVE_GAME                   SPECIAL_PROCESS(0x62, 0)
-#define SKY_DEMO_TO_TITLE               SPECIAL_PROCESS(0x63, 0)
-/* Hide (0) or show (1) the ground map and its sprites; text boxes stay. */
-#define SKY_SHOW_MAP(on)                SPECIAL_PROCESS(0x64, on)
-/* SKY_SHOW_MAP(SKY_MAP_ONLY_HIDDEN): hide the map but not the sprites */
-#define SKY_MAP_ONLY_HIDDEN             2
-/* Move the fixed camera dy pixels at spd/256 pixels a frame (no wait). */
-#define SKY_CAMERA_MOVE(dy, spd)        SPECIAL_PROCESS_EX(0x65, dy, spd)
-/* Put the fixed camera's view (top-left) at map pixel (x, y) at once. */
-#define SKY_CAMERA_SET(x, y)            SPECIAL_PROCESS_EX(0x66, x, y)
-/* Pan the camera from where it is to view top-left (x, y), 2.5 pixels a frame
- * (no wait). */
-#define SKY_CAMERA_PAN_TO(x, y)         SPECIAL_PROCESS_EX(0x88, x, y)
-/* Move the fixed camera dx pixels at spd/256 pixels a frame (no wait). */
-#define SKY_CAMERA_MOVE_X(dx, spd)      SPECIAL_PROCESS_EX(0x67, dx, spd)
-/* EoS's second BGM player (bgm2_*): an ambience under the music. Start song
- * with a fade in of frames (0: at once; no-op if it is already playing). */
-#define SKY_AMBIENCE(song, frames)      SPECIAL_PROCESS_EX(0x70, song, frames)
-/* Fade the ambience out over frames (0: stop at once). */
-#define SKY_AMBIENCE_FADEOUT(frames)    SPECIAL_PROCESS_EX(0x71, frames, 0)
-/* The stormy sea: EoS's lit clouds and lightning bolt, once (no wait). */
-#define SKY_STORM_BOLT                  SPECIAL_PROCESS(0x72, 0)
-/* Restart the map's palette animations from their first frame. */
-#define SKY_MAP_PAL_RESTART             SPECIAL_PROCESS(0x73, 0)
-/* Give an item (ITEM_*): into the bag, or the storage when the bag is full
- * (EoS item_Set + message_Menu(MENU_GIVE_ITEM): the Exploration Team kit). */
-#define SKY_GIVE_ITEM(item)             SPECIAL_PROCESS(0x74, item)
-/* EoS back_ChangeGround: show another map's picture under the actors and
- * objects on the map (SELECT_MAP deletes them); the camera stays. */
-#define SKY_CHANGE_GROUND(map)          SPECIAL_PROCESS(0x75, map)
-/* EoS worldmap_ChangeLevel(level): the clouds of the world map's level - 1
- * dissolve (40 frames); after SKY_CHANGE_GROUND to the level's panel the
- * changed edges form (40 frames). Keep the camera still. No wait. */
-#define SKY_CLOUDS_PART(level)          SPECIAL_PROCESS(0x87, level)
-/* EoS back_SetBanner2: queue chapter n's card (src/chapter_titles.c); the next
- * map load (SELECT_MAP) shows it, as EVENT_DIVIDE's (N, 0) -> (N, 1) does. */
-#define SKY_CHAPTER_CARD(n)             SPECIAL_PROCESS(0x76, n)
-/* EoS back_SetBackEffect (src/sky_back_effect.c): 3 the lightning in the crew
- * room at night (one run of EoS's g01p07c palette animation), 1 the plain
- * map again, 2 v03p09a's glow alone, its grey swirl (BG2) hidden (with back_SetEffect(5, 0)). */
-#define SKY_BACK_EFFECT(n)              SPECIAL_PROCESS(0x77, n)
-/* EoS back_SetBackScrollSpeed: scroll the map's background by (dx, dy)/256
- * pixels a frame until it is set to (0, 0) or the map changes. */
-#define SKY_BACK_SCROLL(dx, dy)         SPECIAL_PROCESS_EX(0x78, dx, dy)
-/* EoS bgm2_ChangeVolume: the ambience's volume (0-255) over frames. */
-#define SKY_AMBIENCE_VOLUME(frames, volume) SPECIAL_PROCESS_EX(0x79, frames, volume)
-/* EoS screen_FadeChange to a brightness under 256 on a map that is not dark itself:
- * the map and sprites darkened by level/16 (BLDY), the text layers not; with the rain */
-#define SKY_DIM(level)                  SPECIAL_PROCESS_EX(0x7A, level, 0)
-/* The dimensional scream (src/sky_scream.c, EoS effects 621 / 635): 1 the line,
- * the sparkle and the burst to white (60 frames), 2 from white back to black
- * (24 frames), 0 stop. No wait. */
-#define SKY_SCREAM(mode)                SPECIAL_PROCESS(0x7B, mode)
-/* The Time Gear taken (EoS SpecialActing(17) / (18), m14a0802 / m14a0803;
- * src/sky_scream.c): a lightning bolt sweeps across the screen, 1 leftwards,
- * 2 rightwards, and the picture turns to stone (grey) behind it; 0 stops it
- * and the grey (EoS SpecialActing(3)). No wait. */
-#define SKY_TIME_STOP(dir)              SPECIAL_PROCESS(0x7B, (dir) ? 2 + (dir) : 0)
-/* EoS screen_FlushOut / FlushIn in a scream's vision: the map and sprites
- * tinted (TRUE: violet, or one of the SKY_VISION_TINT_* below), or not
- * (FALSE); text windows untouched. */
-#define SKY_VISION_TINT(on)             SPECIAL_PROCESS(0x7C, on)
-#define SKY_VISION_TINT_VIOLET          1   /* chapters 3 and 5 (D03P41A) */
-#define SKY_VISION_TINT_WARM            2   /* every screen_FlushOut(.., 8, 0, 0, 0): R, G x3/4, B x1/2 */
-#define SKY_VISION_TINT_BLUE            3   /* m15b0904's vision: R x1/2, G x9/16, B */
-/* Chapter 5's flood (src/sky_flood.c, EoS SpecialActing(7)): the band's crest
- * `top` px down the screen, rushing in from the right; 0 stops it. No wait. */
-#define SKY_FLOOD(top)                  SPECIAL_PROCESS(0x7F, top)
-/* The hero and the partner where the player left them: 1 keep their places
- * (free roam, before a scene / the end of a scene), 2 put them back (the
- * actors of this map), 3 put them back and centre the view on the hero
- * (EoS camera_SetMyPosition<PLAYER>). */
-#define SKY_TEAM_POS(mode)              SPECIAL_PROCESS(0x81, mode)
-/* Put the hero (who 0) or the partner (who 1) at tile (x, y) (halves allowed,
- * e.g. 28.5), facing dir (DIRECTION_*): EoS SetPositionMark<actor>. */
-#define SKY_SET_LIVES_POS(who, x, y, dir) SPECIAL_PROCESS_EX(0x86, (who) | ((dir) << 8), \
-    ((int)((x) * 2)) | (((int)((y) * 2)) << 16))
-/* EoS's world map marks (src/sky_world_map.c): 1 the mark, 2 the arrow at map
- * pixel (x, y) of MAP_SKY_WORLD_MAP; 3 the arrow off; 0 all off. */
-#define SKY_WORLD_MARK(what, x, y)      SPECIAL_PROCESS_EX(0x80, what, (x) | ((y) << 16))
-// EoS EFFECT_CONFETTI: a burst of confetti at map pixel (x, y) (src/sky_confetti.c)
-#define SKY_CONFETTI(x, y)              SPECIAL_PROCESS_EX(0x82, x, y)
-#define SKY_GAS(x, y)                   SPECIAL_PROCESS_EX(0x83, x, y)
-#define SKY_GAS_MOVE(dx, dy)            SPECIAL_PROCESS_EX(0x84, dx, dy)
-/* Test hook (SKY_JOB_REWARD_DEBUG_EVENT): two jobs done in Drenched Bluff,
- * an outlaw and a rescue (SkyJobs_DebugDone, src/code_80958E8.c). */
-#define SKY_DEBUG_JOBS_DONE()           SPECIAL_PROCESS(0x85, 0)
-/* In an actor's script: loop EoS's effect (SKY_EFFECT_*) over this actor, its
- * attach point dy pixels above the actor's centre; SKY_EFFECT_NONE stops it
- * (EoS SetEffect<actor>(EFFECT_..., 3)). No wait. */
-#define SKY_ACTOR_EFFECT(effect, dy)    SPECIAL_PROCESS_EX(0x7D, effect, dy)
-/* EoS QUIZ01 (src/sky_sentry_duty.c): the sentry-duty mini-game; sets
- * EVENT_LOCAL to the result (0 failed, 1 decent, 2 good, 3 perfect). mode 0:
- * chapter 4's first sentry duty, 1: a later one (Loudred's offer). */
-#define SKY_SENTRY_DUTY(mode)           SPECIAL_PROCESS(0x7E, mode)
-/* Go to another ground map (CMD_BYTE_01, Red's "ground select": the walk off
- * a map's edge): the map's enter script then runs with GROUND_ENTER = map,
- * GROUND_GETOUT = the map left and GROUND_ENTER_LINK = link (the entry). */
-#define SKY_GOTO_MAP(map, link)         { CMD_BYTE_01, link, -1, map, 0, NULL }
 
 /* --- SPECIAL_PROCESS kinds (CMD_BYTE_3B) --- */
 
@@ -664,10 +557,7 @@
 
 // TODO: CMD_BYTE_9C
 
-// Glide the camera to lives index 0 (the player) at spd/256 pixels a frame and
-// follow it; waits until it is there (EoS camera_MoveDefault). Sky build: the
-// next SELECT_MAP of the map on screen then keeps it (EoS CORO_EVENT_END_MAPIN).
-#define CAMERA_MOVE_TO_PLAYER(spd)      { CMD_BYTE_9D, 0, spd, 0, 0, NULL }
+// TODO: CMD_BYTE_9D
 
 // TODO: CMD_BYTE_9E
 

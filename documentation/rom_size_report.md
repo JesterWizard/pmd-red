@@ -3,7 +3,7 @@
 Measured size report for the ROM size pass that ran on 2026-10-28, from master
 `c334a10fd` to `188fe7e3e`. Background and the full timeline are in
 [`rom_asset_sizes.md`](rom_asset_sizes.md). Session entries are in
-`SessionHistory.md`.
+`SESSION_HISTORY.md`.
 
 ## Summary
 
@@ -42,8 +42,8 @@ The custom art was linked as **AT4PN**, an uncompressed container.
 | Friend-area intro art (57 files, `graphics/custom/backgrounds/*.png`, also used by chapter title cards) | 2,422,607 | 1,685,039 | −737,568 |
 | Title-screen art (6 files, `graphics/title_screen_backgrounds/*.png`) | 251,434 | 145,242 | −106,192 |
 
-- The converters `tools/convert_friend_area_backgrounds.py` and
-  `tools/convert_title_backgrounds.py` now write **AT4PX** (PX compression, via
+- The converters `convert_friend_area_backgrounds.py` and
+  `convert_title_backgrounds.py` now write **AT4PX** (PX compression, via
   skytemple-files). The retail decompressor `DecompressAT` already handles
   AT4PX, so no new decoder was added.
 - The loaders used to size their buffer from header bytes 5..6. For AT4PX,
@@ -82,36 +82,6 @@ The custom art was linked as **AT4PN**, an uncompressed container.
 - Verified: the check passes with 117 aliases. Maps that use aliased files
   render in-game (the Squirtle-construction team base room and the
   Thunderwave Cave end). The smoke test passes.
-
-### 2026-11-30: per-chunk LZ for the sky story's streamed art: −390,384 bytes
-
-By then the sky story had grown the ROM to 28,571,229 bytes (85.1% of 32 MiB,
-4,983,203 bytes free). Data the game loads a piece at a time is now one BIOS
-LZ77 blob per piece (`tools/lz_chunks.py`, rules in `make/graphics.mk`, packs built
-from the committed `.tiles` / `.4bpp`):
-
-| Data | Piece | Before | After | Loaded by |
-| --- | --- | ---: | ---: | --- |
-| `sky_opening/sky.tiles` | a tile row (1920 B) | 126,720 | 46,656 | `SkyCutaway_LoadScrollRow` (`LZ77UnCompWram` to a row buffer) |
-| `sky_scrolls/beach.tiles` | a tile row | 97,920 | 25,012 | same |
-| `sky_scrolls/guild.tiles` | a tile row | 103,680 | 39,000 | same |
-| `sky_sentry/footprints.4bpp` | a footprint (2048 B) | 206,848 | 34,108 | `LoadRound` (`LZ77UnCompVram`) |
-
-ROM: 28,571,229 → **28,180,845 bytes** (84.0%; 5,373,587 free). Checked by
-comparing framebuffers with the previous build for 8,400 frames: identical,
-except that the opening's sky scene (and its music, which starts after the
-first rows load) begins 2 frames later; one row a frame while scrolling costs
-no frames. Not done: the opening's scene blobs (`sOpBlob_*`, ~0.66 MB, ~45%
-under LZ) are read cell by cell from anywhere in the blob, so they need a
-streaming format first.
-
-### 2026-11-30: link only the monster sprites the sky story can show: −10,882,372 bytes
-
-[`sky_sprite_reachability.md`](sky_sprite_reachability.md): of the 528 monster
-sprites, the sky build links the 86 its story can show; the other 442 open
-the Decoy doll (an audit counter and a regression check per story ROM make
-sure none is opened). ROM: 28,180,845 → **17,298,473 bytes** (51.6% of
-32 MiB; 16,255,959 bytes free). The vanilla build is unchanged.
 
 ## Current ROM by category
 

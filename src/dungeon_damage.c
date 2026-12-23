@@ -1,8 +1,6 @@
-#include "sky_exclusive.h"
 #include "global.h"
 #include "globaldata.h"
 #include "runtime.h"
-#include "sky_story.h"
 #include "dungeon_damage.h"
 #include "constants/ability.h"
 #include "constants/dungeon_modifiers.h"
@@ -59,9 +57,6 @@
 #include "achievements.h"
 #include "effect_main.h"
 #include "moves.h"
-
-#define SKY_EXCL_HP 10
-#define SKY_EXCL_TREASURE_PERCENT 15
 
 static bool8 HandleDealingDamageInternal_Async(Entity *attacker, Entity *target, struct DamageStruct *r5, bool32 isFalseSwipe, bool32 giveExp, s16 dungeonExitReason_, s32 arg8);
 static bool8 sub_806E100(s48_16 *param_1, Entity *pokemon, Entity *target, u8 type, DamageStruct *dmgStruct);
@@ -158,11 +153,6 @@ void HandleDealingDamage_Async(Entity *attacker, Entity *target, struct DamageSt
             && !AbilityIsActive(attacker, ABILITY_MOLD_BREAKER))
             returnDmg += 2;
 
-#ifdef SKY_STORY
-        if (isPhysical && SkyExcl_Has(target, EXCL_COUNTER))
-            returnDmg += 1;
-#endif
-
         if (returnDmg
             && IqSkillIsEnabled(attacker, IQ_HIT_AND_RUNNER)
             && DungeonRandOutcome(50))
@@ -215,16 +205,6 @@ void HandleDealingDamage_Async(Entity *attacker, Entity *target, struct DamageSt
         {
             attackerInfo->abilityEffectFlags |= ABILITY_FLAG_MAGNET_PULL;
         }
-
-#ifdef SKY_STORY
-        /* Exclusive Items: the same flags the contact abilities set */
-        if (SkyExcl_Has(target, EXCL_BURN_FOE) && DungeonRandInt(100) < gFlameBodyActivateChance)
-            attackerInfo->abilityEffectFlags |= ABILITY_FLAG_FLAME_BODY;
-        if (SkyExcl_Has(target, EXCL_PARALYZE_FOE) && DungeonRandInt(100) < gStaticActivateChance)
-            attackerInfo->abilityEffectFlags |= ABILITY_FLAG_STATIC;
-        if (SkyExcl_Has(target, EXCL_HOLD_FOE) && DungeonRandInt(100) < gArenaTrapActivateChance)
-            attackerInfo->abilityEffectFlags |= ABILITY_FLAG_ARENA_TRAP;
-#endif
 
         if (AbilityIsActive(target, ABILITY_STATIC)
             && isPhysical
@@ -288,14 +268,7 @@ void HandleDealingDamage_Async(Entity *attacker, Entity *target, struct DamageSt
     }
 }
 
-/* The seeds Item Master revives with: EoS's Reviser Seed too in the sky build. */
-#ifdef SKY_STORY
-#define IS_ITEM_MASTER_REVIVER(id) ((id) == ITEM_REVIVER_SEED || (id) == ITEM_REVISER_SEED)
-#else
-#define IS_ITEM_MASTER_REVIVER(id) ((id) == ITEM_REVIVER_SEED)
-#endif
-
-static inline u32 GetItemId(Item *item)
+static inline u32 ItemId(Item *item)
 {
     return item->id;
 }
@@ -371,20 +344,6 @@ static bool8 HandleDealingDamageInternal_Async(Entity *attacker, Entity *target,
         dmgStruct->tookNoDamage = TRUE;
         return FALSE;
     }
-
-#ifdef SKY_STORY
-    else if (dmgStruct->dmg > 0 && SkyExcl_Absorbs(target, dmgStruct->type)) {
-        HealTargetHP(attacker, target, dmgStruct->dmg, 0, 0);
-        dmgStruct->tookNoDamage = TRUE;
-        return FALSE;
-    }
-    /* in place of EoS's extra maximum HP: the same staying power */
-    if (dmgStruct->dmg > 1 && SkyExcl_Has(target, EXCL_TOUGH)) {
-        dmgStruct->dmg = (dmgStruct->dmg * targetData->maxHPStat) / (targetData->maxHPStat + SKY_EXCL_HP);
-        if (dmgStruct->dmg < 1)
-            dmgStruct->dmg = 1;
-    }
-#endif
 
     if (targetData->unk152 == 0) {
         if (dmgStruct->isCrit) {
@@ -622,7 +581,7 @@ static bool8 HandleDealingDamageInternal_Async(Entity *attacker, Entity *target,
         // This do/while 0 loop has no effect other than matching asm, and can be removed.
         do
         {
-            if (!(ItemSticky(&targetData->heldItem)) && !(ItemInShop(&targetData->heldItem)) && GetItemId(&targetData->heldItem) == ITEM_REVIVER_ORB) {
+            if (!(ItemSticky(&targetData->heldItem)) && !(ItemInShop(&targetData->heldItem)) && ItemId(&targetData->heldItem) == ITEM_REVIVER_ORB) {
                 sub_8042148(target);
                 target->unk22 = 0;
                 targetData->HP = targetData->maxHPStat;
@@ -657,7 +616,7 @@ static bool8 HandleDealingDamageInternal_Async(Entity *attacker, Entity *target,
     if (targetData->isTeamLeader)
     {
         Item *heldItem = &targetData->heldItem;
-        if (ItemExists(heldItem) && !(ItemSticky(heldItem)) && GetItemId(heldItem) == ITEM_POSSESS_ORB ) {
+        if (ItemExists(heldItem) && !(ItemSticky(heldItem)) && ItemId(heldItem) == ITEM_POSSESS_ORB ) {
             s32 i;
             Entity *teamMember;
 
@@ -717,7 +676,7 @@ static bool8 HandleDealingDamageInternal_Async(Entity *attacker, Entity *target,
     if (IqSkillIsEnabled(target, IQ_ITEM_MASTER)) {
         s32 i; // r3
         Item *reviverSeed = NULL; // r4
-        if (ItemExists(&targetData->heldItem) && !ItemSticky(&targetData->heldItem) && IS_ITEM_MASTER_REVIVER(GetItemId(&targetData->heldItem)))
+        if (ItemExists(&targetData->heldItem) && !ItemSticky(&targetData->heldItem) && ItemId(&targetData->heldItem) == ITEM_REVIVER_SEED)
             reviverSeed = &targetData->heldItem;
         if (reviverSeed == NULL && !targetData->isNotTeamMember) {
             for (i = 0; i < INVENTORY_SIZE; i++) {
@@ -726,7 +685,7 @@ static bool8 HandleDealingDamageInternal_Async(Entity *attacker, Entity *target,
                     continue;
                 if (bagItem->flags & ITEM_FLAG_STICKY)
                     continue;
-                if (IS_ITEM_MASTER_REVIVER(bagItem->id)) {
+                if (bagItem->id == ITEM_REVIVER_SEED) {
                     reviverSeed = bagItem;
                     break;
                 }
@@ -768,15 +727,6 @@ static bool8 HandleDealingDamageInternal_Async(Entity *attacker, Entity *target,
         SpawnDroppedItemWrapper(target, &target->pos, &targetData->heldItem);
         ZeroOutItem(&targetData->heldItem);
     }
-#ifdef SKY_STORY
-    else if (targetData->isNotTeamMember && SkyExcl_Has(attacker, EXCL_TREASURE)
-             && DungeonRandInt(100) < SKY_EXCL_TREASURE_PERCENT) {
-        Item drop;
-
-        ItemIdToItem(&drop, DungeonRandInt(2) ? ITEM_ORAN_BERRY : ITEM_APPLE, FALSE);
-        SpawnDroppedItemWrapper(target, &target->pos, &drop);
-    }
-#endif
     if (targetData->bossFlag) {
         gDungeon->unk644.bossSongIndex = STOP_BGM;
     }
@@ -823,20 +773,12 @@ static bool8 HandleDealingDamageInternal_Async(Entity *attacker, Entity *target,
                         }
                     }
 
-#ifdef SKY_STORY
-                    /* Explorers of Sky: bosses grant no EXP (gSkyBossExp). */
-                    if (targetData->bossFlag && !gSkyBossExp)
-                        exp = 0;
-                    if (exp != 0)
-#endif
-                    {
                     AddExpPoints(attacker, attacker, exp);
                     for (i = 0; i < MAX_TEAM_MEMBERS; i++) {
                         Entity *teamMember = gDungeon->teamPokemon[i];
                         if (EntityIsValid(teamMember) && teamMember != attacker) {
                             AddExpPoints(attacker, teamMember, exp);
                         }
-                    }
                     }
                     r10 = TRUE;
                     NoteAchievementEnemyDefeated();
@@ -930,11 +872,7 @@ static bool8 sub_806E100(s48_16 *param_1, Entity *pokemon, Entity *target, u8 ty
     for (index = 0; index < 2; index++) {
       const s48_16 *local_48[] = {&gUnknown_8106F3C, &gUnknown_8106F44, &gUnknown_8106F04, &gUnknown_8106F4C};
       if (F48_16_IsZero(param_1)) break;
-      if (((normalOrFightingType) && (targetInfo->types[index] == TYPE_GHOST)) && (targetInfo->exposed == FALSE)
-#ifdef SKY_STORY
-        && !SkyExcl_Has(pokemon, EXCL_GHOST_HIT)
-#endif
-        ) {
+      if (((normalOrFightingType) && (targetInfo->types[index] == TYPE_GHOST)) && (targetInfo->exposed == FALSE)) {
             effectiveness = EFFECTIVENESS_IMMUNE;
             gDungeon->unk134.pokemonExposed = TRUE;
       }
@@ -1125,19 +1063,11 @@ s32 WeightWeakTypePicker(Entity *user, Entity *target, u8 moveType)
         return 0;
     if (moveType == TYPE_GROUND && AbilityIsActiveOnDefense(user, target, ABILITY_LEVITATE))
         return 1;
-#ifdef SKY_STORY
-    if (SkyExcl_Absorbs(target, moveType))
-        return 0;
-#endif
 
     for (i = 0; i < 2; i++) {
         s32 effectiveness;
         u32 typeEffectivenessMultipliers[NUM_EFFECTIVENESS] = {0, 1, 2, 4};
-        if (checkExposed && targetData->types[i] == TYPE_GHOST && !targetData->exposed
-#ifdef SKY_STORY
-            && !SkyExcl_Has(user, EXCL_GHOST_HIT)
-#endif
-            ) {
+        if (checkExposed && targetData->types[i] == TYPE_GHOST && !targetData->exposed) {
             effectiveness = 0;
             gDungeon->unk134.pokemonExposed = TRUE;
         }
@@ -1443,9 +1373,6 @@ void CalcDamage(Entity *attacker, Entity *target, u8 moveType, s32 movePower, s3
             rand = 0; /* Huge/Pure Power on if ability present */
         else
             rand = DungeonRandInt(100);
-#ifdef SKY_STORY
-        SkyExcl_AddStats(attacker, target, splitIndex, &atkStat, &defStat, arg_10);
-#endif
         if (splitIndex == 0) {
             if (HasHeldItem(attacker, ITEM_POWER_BAND)) {
                 atkStat += gPowerBandBoost;
@@ -1540,13 +1467,7 @@ void CalcDamage(Entity *attacker, Entity *target, u8 moveType, s32 movePower, s3
                 }
             }
         }
-#ifdef SKY_STORY
-        if (arg_10 && splitIndex == 1 && SkyExcl_Has(target, EXCL_SPECIAL_GUARD))
-            F48_16_SMul(&unkSp9, &unkSp9, &gUnknown_8106F1C); /* halved */
-        if (arg_10 && !SkyExcl_Has(attacker, EXCL_BYPASS_SCREENS)) {
-#else
         if (arg_10) {
-#endif
             if (splitIndex == 0 && targetInfo->reflectClassStatus.status == STATUS_REFLECT) {
                 if (gCalcDamagePreviewMode == CALC_DAMAGE_NORMAL)
                     sub_8041B74(target);
@@ -1702,9 +1623,6 @@ void DealDamageToEntity_Async(Entity *entity, s32 dmg, s32 residualDmgType, s32 
     s16 statusKoId = 0;
     s32 statusKoLevel = 0;
     u8 statusKoExpMult = EXP_REGULAR;
-#ifdef SKY_STORY
-    bool8 statusKoBoss = FALSE;
-#endif
 
     if (AbilityIsActive(entity, ABILITY_MAGIC_GUARD))
         return;
@@ -1725,9 +1643,6 @@ void DealDamageToEntity_Async(Entity *entity, s32 dmg, s32 residualDmgType, s32 
                 statusKoId = info->id;
                 statusKoLevel = info->level;
                 statusKoExpMult = info->expMultiplier;
-#ifdef SKY_STORY
-                statusKoBoss = info->bossFlag;
-#endif
                 break;
         }
     }
@@ -1746,11 +1661,7 @@ void DealDamageToEntity_Async(Entity *entity, s32 dmg, s32 residualDmgType, s32 
         NoteAchievementStatusKO();
         /* Vanilla residual damage uses a dummy attacker, so no EXP. Optionally
          * award the normal team share after a real status faint. */
-        if (gRuntimeConfig.status_condition_exp && !EntityIsValid(entity)
-#ifdef SKY_STORY
-            && !(statusKoBoss && !gSkyBossExp)
-#endif
-            ) {
+        if (gRuntimeConfig.status_condition_exp && !EntityIsValid(entity)) {
             Entity *leader = GetLeader();
             if (EntityIsValid(leader)) {
                 s32 i;

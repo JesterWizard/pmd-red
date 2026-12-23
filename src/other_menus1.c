@@ -202,7 +202,7 @@ static void sub_80371B8(void)
             item = sub_8035D94();
             if (item->itemIndex != ITEM_NOTHING && item->numItems != 0) {
                 s32 add = item->numItems;
-                s32 max = GetMaxStorageQuantityOf(item->itemIndex);
+                s32 max = GetMaxStorageQuantity();
                 s32 qty = gTeamInventoryRef->teamStorage[item->itemIndex];
 
                 if (qty + add > max)
