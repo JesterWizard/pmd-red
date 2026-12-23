@@ -432,6 +432,19 @@ enum GroundMapID
     MAP_SKY_SPINDA_CAFE_EV,
     /* chapter 13's (gs195) */
     MAP_SKY_CAPTURE_VIEW,  /* EoS V16P02A: the capture's sky (m16a0702) */
+    MAP_SKY_BRINE_CAVE_WAY_IN,  /* EoS D24P11A: chapter 16's D24P11A */
+    MAP_SKY_BRINE_CAVE_DEPTHS,  /* EoS D24P31B: chapter 16's D24P31B */
+    MAP_SKY_SHARPEDO_BLUFF_DUSK,  /* EoS H01P99D: chapter 16's H01P99D */
+    MAP_SKY_SHARPEDO_BLUFF_NIGHT,  /* EoS H01P99E: chapter 16's H01P99E */
+    MAP_SKY_BLUFF_INSIDE,  /* EoS H02P99A: chapter 16's H02P99A */
+    MAP_SKY_BLUFF_INSIDE_NIGHT,  /* EoS H02P99C: chapter 16's H02P99C */
+    MAP_SKY_HOT_SPRING_CH16,  /* EoS P26P01A: chapter 16's P26P01A */
+    MAP_SKY_BEACH_SKY_CH16,  /* EoS V01P03A: chapter 16's V01P03A */
+    MAP_SKY_GUILD_VIEW_CH16,  /* EoS V02P06A: chapter 16's V02P06A */
+    MAP_SKY_BRINE_VIEW,  /* EoS V03P06B: chapter 16's V03P06B */
+    MAP_SKY_BLUFF_VIEW_CH16,  /* EoS V21P01A: chapter 16's V21P01A */
+    MAP_SKY_BLUFF_VIEW_2,  /* EoS V21P02A: chapter 16's V21P02A */
+    MAP_SKY_BLUFF_VIEW_3,  /* EoS V21P02B: chapter 16's V21P02B */
     MAP_SKY_FUTURE_VIEW,  /* EoS V17P03A: the dark future (m16a0103) */
     MAP_SKY_GUILD_B2F_CH13,  /* MAP_SKY_GUILD_B2F's files, on chapter 13's station (gs195) */
     MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13,  /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH3's files, on chapter 13's station (gs195) */
