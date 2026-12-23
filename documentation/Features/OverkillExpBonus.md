@@ -1,4 +1,4 @@
-# Excess-Damage ("Overkill") EXP Bonus
+# Overkill EXP Bonus
 
 ---
 

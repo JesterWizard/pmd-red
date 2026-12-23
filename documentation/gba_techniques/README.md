@@ -1,6 +1,6 @@
 # GBA techniques
 
-Reusable engine patterns for this decomp / demake. Prefer linking feature docs here instead of re-explaining the same machinery.
+Reusable engine patterns for this decomp / hack. Prefer linking feature docs here instead of re-explaining the same machinery.
 
 | Technique | Summary |
 |-----------|---------|

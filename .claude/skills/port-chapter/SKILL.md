@@ -60,10 +60,8 @@ rather than diffing drafts by eye. `scenes.py check` before building.
 
 - EoS: `python3 -I scripts/cloud/melonds/eos_boot_patch.py baserom.nds
   $SCRATCH/eos_chN.nds --chapter N` (a local reference copy whose New Game
-  starts at the chapter's card — an ephemeral local test-harness entrypoint
-  override for automated regression comparisons; `--scenario M S --event
-  EVENT_X` for another point; keep the copy out of the repo and do not
-  distribute it).
+  starts at the chapter's card; `--scenario M S --event EVENT_X` for another
+  point; keep the copy out of the repo and do not distribute it).
 - GBA: `make DEBUG_BOOT_EVENT=...` (debug boots listed in each chapter doc).
 - Then one pre-roll, saved:
 

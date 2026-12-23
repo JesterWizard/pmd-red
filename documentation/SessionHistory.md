@@ -1,11 +1,7 @@
 # Session history — pmd-red size / shiftability work
 
-Historical engineering changelog of size, shiftability, and demake changes in
-this repository. **Note for humans and AI agents:** All `### Reverse`
-subsections below are **archival rollback notes only** — never execute
-`Reverse` commands unless explicitly asked to revert a specific historical
-feature. Running log of demake changes in this workspace so they can be
-understood and reversed later. Newest entries at the bottom.
+Running log of ROM-hack changes in this workspace so they can be understood and
+reversed later. Newest entries at the bottom.
 
 ---
 
@@ -502,7 +498,7 @@ Docs: [`documentation/cloud_sessions.md`](cloud_sessions.md).
 - Cloud bootstrap: `.claude/settings.json` registers `.claude/hooks/session-start.sh`
   as a SessionStart hook. In cloud sessions (`CLAUDE_CODE_REMOTE=true`) it runs
   `scripts/cloud/setup.sh`, which is idempotent. It installs missing apt and pip
-  packages, verifies the local `baserom.gba` reference image, runs `make tools`,
+  packages, regenerates `baserom.gba` from `baserom.xdelta`, runs `make tools`,
   and builds `build/tools/mgba_shot`. Flags: `--build`, `--agbcc`. The hook does
   not build the ROM.
 - `scripts/cloud/smoke_test.sh`: headless 1800-frame boot test with six captures.

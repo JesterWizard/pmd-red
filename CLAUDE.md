@@ -2,9 +2,8 @@
 
 ## What this is
 
-- Decompilation of Pokémon Mystery Dungeon: Red Rescue Team (GBA), plus an
-  Explorers of Sky GBA demake mod.
-- Default build (`MODERN=1`) is the **modern demake build** → `pmd_red.gba`.
+- Decompilation of Pokémon Mystery Dungeon: Red Rescue Team (GBA), plus a ROM hack.
+- Default build (`MODERN=1`) is the **modern hack build** → `pmd_red.gba`.
 - This branch: the modern build plays the **Explorers of Sky demake, chapters 1–13**
   (`STORY=sky`, default; `make STORY=vanilla` for Red's story). See
   `documentation/Features/SkyDemake.md` (chapters 5-13, numbered as EoS's own chapters, 6b / 10b their second halves:
@@ -15,7 +14,7 @@
 
 ```bash
 scripts/cloud/preflight.sh      # tools + ROM, <1 s warm, no sudo (do this first)
-make -j$(nproc)                 # build pmd_red.gba (modern demake build)
+make -j$(nproc)                 # build pmd_red.gba (modern hack build)
 scripts/cloud/setup.sh          # toolchain, baserom.gba, mgba_shot (--agbcc, --build)
 scripts/cloud/smoke_test.sh     # headless boot check (prints SMOKE TEST PASSED)
 scripts/cloud/screenshot.sh     # PNGs -> $PMD_RED_ARTIFACTS/screenshots (default /tmp/pmd-red)
@@ -28,8 +27,7 @@ tools/event_editor/chapter_status.py EOS.nds --chapter N   # static: what of EoS
 - Fast loop after a sky change: `scripts/cloud/fast_loop.sh` (preflight +
   `--changed`) or `scripts/cloud/preflight.sh` then
   `scripts/cloud/sky_regression.sh --changed`; use `scripts/cloud/sky_repro.py`
-  for a boot/emulated-RAM-write/button-press/PNG repro. Test ROMs share one
-  runtime debug boot
+  for a boot/poke/PNG repro. Test ROMs share one runtime debug boot
   (`DEBUG_BOOT_RUNTIME=1`) and focused runs keep savestates, so this is a
   seconds-to-minutes loop. Run the **full** suite before pushing/merging
   (`scripts/cloud/fast_loop.sh --full` or `sky_regression.sh`).
@@ -38,17 +36,13 @@ tools/event_editor/chapter_status.py EOS.nds --chapter N   # static: what of EoS
   SkyDemake.md, "Testing".
 
 - In cloud sessions `setup.sh` runs automatically from a SessionStart hook.
-  The hook is a no-op on local machines (it exits immediately unless
-  `CLAUDE_CODE_REMOTE=true`, i.e. inside ephemeral cloud containers) and never
-  modifies local workstation packages automatically.
   The hook does not build the ROM.
 - Screenshot details, key presses and troubleshooting:
   `documentation/cloud_sessions.md`.
 
 ## Rules
 
-- Never modify the user-provided `baserom.gba` reference image (or any local
-  workspace base-image cache artifacts).
+- Never edit `baserom.*` (`baserom.gba` is generated from `baserom.xdelta`).
 - Never edit the sha1 in `red.sha1`: `setup.sh` checks `baserom.gba` against it.
 
 ## Agent workflow

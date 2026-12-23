@@ -1,12 +1,6 @@
 
 # Instructions
 
-> **Note for automated / cloud coding agents:** Do **not** run the interactive
-> workstation setup steps in this file (`sudo apt upgrade`, `umount`, etc.).
-> Use `scripts/cloud/preflight.sh` (or `scripts/cloud/setup.sh` in Ubuntu
-> cloud containers) as documented in `CLAUDE.md` and
-> `documentation/cloud_sessions.md`.
-
 These instructions explain how to set up the tools required to build **pmd-red**, which assembles the source files into a ROM.
 
 These instructions come with notes which can be expanded by clicking the "<i>Note...</i>" text.
@@ -16,7 +10,7 @@ If you run into trouble, ask for help on Discord or IRC (see [README.md](README.
 
 ## Prerequisites 
 
-First, supply your own legally obtained dump of *Pokémon Mystery Dungeon: Red Rescue Team* 1.0 (US) from an original cartridge you own (never distributed with this project), place it in the root directory of the repository as `baserom.gba`, and verify that its SHA-1 checksum matches `9f4cfc5b5f4859d17169a485462e977c7aac2b89`. Then, follow the OS-specific instructions below:
+First, you must put a Pokémon Mystery Dungeon Red Rescue Team 1.0 (US) ROM in the root directory of the repository and name it `baserom.gba`. It should have a SHA1 checksum of `9f4cfc5b5f4859d17169a485462e977c7aac2b89`. Then, follow the OS-specific instructions below:
 
 - [Windows](#windows)
 - [macOS](#macos)
@@ -85,7 +79,7 @@ Some tips before proceeding:
 3. Update WSL/Ubuntu before continuing. Do this by running the following command. These commands will likely take a long time to finish:
 
     ```bash
-    sudo apt update
+    sudo apt update && sudo apt upgrade
     ```
 
 > Note: If the repository you plan to build has an **older revision of the INSTALL.md**, then follow the legacy WSL1 instructions from that revision.
@@ -191,23 +185,23 @@ If this works, then proceed to [Installation](#installation). Otherwise, ask for
 ## Installation
 
 <details>
-    <summary><i>Note on Windows build performance...</i></summary>
+    <summary><i>Note for Windows users...</i></summary>
 
->   Building under `/mnt/c/` crosses the Windows–WSL filesystem boundary and can be slow on large asset
->   builds. For significantly faster I/O without changing Windows Security settings, use WSL2 and store
->   the repository inside the native Linux filesystem (for example `~/decomps/pmd-red`).
+>   Consider adding an exception for the `pmd-red` and/or `decomps` folder in Windows Security using
+>   [these instructions](https://support.microsoft.com/help/4028485). This prevents Microsoft Defender from
+>   scanning them which might improve performance while building.
 </details>
 
 1. If pmd-red is not already downloaded (some users may prefer to download pmd-red via a git client like GitHub Desktop), run:
 
     ```bash
-    git clone https://github.com/JesterWizard/pmd-red
+    git clone https://github.com/pret/pmd-red
     ```
 
     <details>
         <summary><i>Note for WSL1...</i></summary>
 
-    >   If you get an error stating `fatal: could not set 'core.filemode' to 'false'`, then run the following commands (workstation-only troubleshooting; automated/cloud agents must not run these):
+    >   If you get an error stating `fatal: could not set 'core.filemode' to 'false'`, then run the following commands:
     >   ```bash
     >   cd
     >   sudo umount /mnt/c
@@ -237,7 +231,7 @@ You can fix this by installing it via homebrew: <code>brew install arm-none-eabi
 
     ```bash
     cd agbcc
-    git clean -fX   # discards ignored build outputs inside agbcc/ only
+    git clean -fX
     ./build.sh
     ./install.sh ../pmd-red
     ```

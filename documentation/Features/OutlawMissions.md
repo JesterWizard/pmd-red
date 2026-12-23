@@ -1,4 +1,4 @@
-# Pelipper Board: Outlaw Mission Jobs (PMD2 Backport)
+# Outlaw Hunt Missions
 
 ---
 

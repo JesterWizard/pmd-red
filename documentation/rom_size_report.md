@@ -170,11 +170,11 @@ Investigated in this pass and **not done**. Estimates are approximate.
 | # | Candidate | Estimate | Why not done |
 | --- | --- | ---: | --- |
 | 1 | Effect data duplicates | ~105 KiB (184 blobs in 67 groups) | Not safe as is. Each effect tilemap is reached as the bytes right after its 10-entry header, not through a pointer. Pointing a duplicate at another copy breaks the layout. The effect format and loader need to store tilemap pointers first. |
-| 2 | Effect graphics LZ | ~0.4 MiB (earlier estimate) | Raw effect data LZ to about 67%. Needs a decompress-on-load path in the effect code. |
+| 2 | Effect graphics LZ | ~0.4 MiB (earlier estimate) | Raw effect payloads LZ to about 67%. Needs a decompress-on-load path in the effect code. |
 | 3 | Ground BPL/BPA LZ | ~0.4 MiB (earlier estimate) | Palettes and tile animations are read memory-mapped every frame. An earlier heap-decompress attempt hung boot. |
 | 4 | AX position/pose table packing | ~0.8 MiB (earlier estimate) | Needs a runtime format change. |
 | 5 | Linker garbage collection of unreferenced sections | ~18 KiB (trial link with `--gc-sections`) | Not worth the risk for the gain. |
-| 6 | Remove or build-exclude demake assets | Custom portraits 590,572 bytes; intro/title backgrounds 1,892,031 bytes | Not compression. A feature decision for the owner. |
+| 6 | Remove or build-exclude hack assets | Custom portraits 590,572 bytes; intro/title backgrounds 1,892,031 bytes | Not compression. A feature decision for the owner. |
 | 7 | Sound downsampling or culling | Not estimated | A quality trade-off. No byte-identical duplicates were found among the waves. |
 
 ## How to reproduce the numbers

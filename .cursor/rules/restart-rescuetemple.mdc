@@ -1,33 +1,19 @@
 ---
-description: Restart RescueTemple when finishing an interactive RescueEditor UI ticket
-globs: RescueEditor/**
-alwaysApply: false
+description: Restart RescueTemple after finishing a ticket
+alwaysApply: true
 ---
 
-# Restart RescueTemple after a RescueEditor UI change (local interactive sessions only)
+# Restart RescueTemple after a ticket
 
-When completing an interactive UI change under `RescueEditor/` on a local
-developer machine where RescueTemple is already being previewed (skip in
-headless, CI, or read-only sessions, and ask first if the user may have
-unsaved editor changes), close the running RescueTemple instance and open it
-again before ending the turn, so the user sees the new build rather than a
-hot-reloaded one.
+When you **finish implementing a ticket** (Linear/GitHub issue work is done, tests green, UI wired), **close the running RescueTemple instance and open it again** before ending the turn, so the user sees the new build rather than a hot-reloaded one. Do this even if hot reload is already running.
 
 ## How
 
-1. Close the running `RescueTemple` window cleanly if it is open. Only if a
-   hung instance holding the old binary locked prevents rebuilding, stop it
-   with `/mnt/c/Windows/System32/taskkill.exe /IM RescueTemple.exe`
-   (ignore failure if it is not running).
-2. Also stop any leftover `dotnet watch` for RescueTemple if it would keep
-   the old binary locked.
-3. Relaunch with `./RescueEditor/dev.sh` from the repo root (background it).
-   Note: Windows mode mirrors outside the repository to
-   `%USERPROFILE%\Github\pmd-red-win`; in automated/sandboxed sessions use
-   `./RescueEditor/dev.sh --linux` (stays inside the workspace) instead,
-   unless the user explicitly asked for the Windows mirror.
-4. If Windows .NET / the `pmd-red-win` mirror is unavailable, use
-   `./RescueEditor/dev.sh --linux`.
+1. Close the current Windows editor instance before relaunching (ignore failure if it is not running):
+   `/mnt/c/Windows/System32/taskkill.exe /F /IM RescueTemple.exe`
+   The `/F` flag is only so a hung instance holding the old binary locked can still be closed; if RescueTemple is responsive, closing its window beforehand is enough and this step can be skipped.
+2. Also stop any leftover `dotnet watch` for RescueTemple if it would keep the old binary locked.
+3. Relaunch with `./RescueEditor/dev.sh` from the repo root (background it; that script already closes any running `RescueTemple.exe` and starts Windows hot reload).
+4. If Windows .NET / the `pmd-red-win` mirror is unavailable, use `./RescueEditor/dev.sh --linux`.
 
-Do not skip this in an interactive preview session because "watch should pick
-up the change" — the user wants a full restart so they see the new build.
+Do **not** skip this because “watch should pick up the change.” The user wants a full process restart so they see the new build.

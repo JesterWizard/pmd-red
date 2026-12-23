@@ -15,8 +15,7 @@
 
 If the game gets stuck in a loop that never reaches its per-frame wait (a hard hang: frozen screen, no input), a watchdog in the VBlank interrupt notices after **300 frames (~5 seconds)** and soft resets to the title screen. Save data is untouched, so you continue from your last save instead of power-cycling.
 
-Toggle: `gRuntimeConfig.softlock_recovery` in [`configs/runtime.c`](../../configs/runtime.c) (default `TRUE`). It can also be switched at runtime from the in-game debug menu (**Softlock**, takes effect immediately) and in RescueTemple (**Softlock Recovery**, under the "QoL / Cheats" tab —
-gameplay modifiers).
+Toggle: `gRuntimeConfig.softlock_recovery` in [`configs/runtime.c`](../../configs/runtime.c) (default `TRUE`). It can also be switched at runtime from the in-game debug menu (**Softlock**, takes effect immediately) and in RescueTemple (**Softlock Recovery**, QoL / Cheats).
 
 ---
 

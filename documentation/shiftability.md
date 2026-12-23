@@ -25,9 +25,9 @@ decompress into a heap anim-cache pool). See `SessionHistory.md`.
 
 Runtime (`src/ground_assets.c`):
 
-- Large BPC LZ blocks decompress into existing `GroundBg.unk544` scratch (no
+- Large BPC LZ payloads decompress into existing `GroundBg.unk544` scratch (no
   main-heap spike), then are discarded before BPL/BMA open.
-- Small BMA LZ blocks use the normal heap-backed open path.
+- Small BMA LZ payloads use the normal heap-backed open path.
 - `GMLZ` magic avoids false-positive LZ detection on raw BPA headers that start
   with `0x10`.
 

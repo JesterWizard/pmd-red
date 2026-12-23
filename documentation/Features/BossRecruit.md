@@ -16,8 +16,7 @@
 
 After the main story, every defeated boss Pokémon offers to join the team: legendaries, story bosses, rescue-team bosses and maze bosses. Vanilla rolls the normal recruit rate for them, which is 0.1% for the legendary dogs and Regis and needs a high-level leader for Groudon, Rayquaza and Deoxys.
 
-Toggle: `gRuntimeConfig.boss_recruit` in [`configs/runtime.c`](../../configs/runtime.c) (default `FALSE`). It can also be switched from the in-game debug menu (**Boss Join**, takes effect immediately) and in RescueTemple (**Boss Recruit**, under the "QoL / Cheats" tab —
-gameplay modifiers).
+Toggle: `gRuntimeConfig.boss_recruit` in [`configs/runtime.c`](../../configs/runtime.c) (default `FALSE`). It can also be switched from the in-game debug menu (**Boss Join**, takes effect immediately) and in RescueTemple (**Boss Recruit**, QoL / Cheats).
 
 ---
 

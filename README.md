@@ -1,10 +1,10 @@
 # Pokémon Mystery Dungeon: Red Rescue Team
 
 Decompilation of *Pokémon Mystery Dungeon: Red Rescue Team* (GBA), plus the
-**Explorers of Sky demake** mod. The default modern build plays EoS chapters
-1–13; `make STORY=vanilla` plays Red's story.
+**Explorers of Sky demake** hack. The default modern build plays EoS chapters
+1–12; `make STORY=vanilla` plays Red's story.
 
-`pmd_red.gba` is the modern demake build. The retail ROM is
+`pmd_red.gba` is the modern hack build. The retail ROM is
 `sha1 9f4cfc5b5f4859d17169a485462e977c7aac2b89` (never edit that).
 
 ## Start here (fresh task)
@@ -20,9 +20,8 @@ Then:
 - **Find the code**: grep the player-visible string first
   (`grep -rn 'Just go!' src include`). Screens have their own data/strings;
   most bugs are one `#ifdef SKY_STORY` or one table away.
-- **Reproduce** with `scripts/cloud/sky_repro.py` (headless mGBA: boot,
-  emulated RAM state write, button press, PNG) or a focused regression check.
-  Do not read upstream sources
+- **Reproduce** with `scripts/cloud/sky_repro.py` (headless mGBA: boot, poke,
+  press, PNG) or a focused regression check. Do not read upstream sources
   until the local repro is clear; timebox upstream research to minutes.
 - **Fast check**: `scripts/cloud/sky_regression.sh --changed`.
 - **Before pushing / merging**: `scripts/cloud/sky_regression.sh` (full).
@@ -38,11 +37,9 @@ make STORY=vanilla       # Red's story (the pre-demake build)
 make tools               # host tools under tools/
 ```
 
-A user-supplied US 1.0 retail base image (`baserom.gba`, SHA-1
-`9f4cfc5b5f4859d17169a485462e977c7aac2b89`, dumped from your own legally owned
-cartridge) is required at the repository root for retail-matching verification
-and palette validation. Never modify `baserom.gba` or the expected checksum in
-`red.sha1`.
+`baserom.gba` (the retail ROM) is required and is regenerated from the tracked
+`baserom.xdelta` by `scripts/cloud/setup.sh`. Never edit `baserom.*` or the
+expected sha1 in `red.sha1`.
 
 ## Repository map
 
@@ -130,7 +127,7 @@ scripts/cloud/sky_regression.sh --list
 
 ```bash
 scripts/cloud/screenshot.sh                    # boot/title frames
-scripts/cloud/sky_repro.py --help              # boot/RAM-write/press/PNG
+scripts/cloud/sky_repro.py --help              # boot/poke/press/PNG
 scripts/cloud/sky_repro.py --load-state build/sky_tests/states/*/beach_b1f.state \
     --frames 200 --shot 200
 ```

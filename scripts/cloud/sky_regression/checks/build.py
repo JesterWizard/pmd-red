@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 
-from harness import check, expect, fail, tree_stamp
+from harness import check, expect, fail
 
 
 def make(root, log, *args):
@@ -63,30 +63,11 @@ def vanilla_sha1(t):
     root, logs = t.env["root"], t.env["logs"]
     # where this branch left master: what its changes are measured against
     base = git(root, "merge-base", "HEAD", os.environ.get("VANILLA_BASE", "origin/master"))
-    # Cache this tree's vanilla ROM by content hash: an unchanged tree skips
-    # the vanilla build (and the sky restore after it) entirely. The base
-    # ROM is cached separately, per base commit + compiler, above.
-    roms = os.path.join(t.env["out"], "roms")
-    stamp = tree_stamp(root, "STORY=vanilla+" + base)
-    stamp_path = os.path.join(roms, "vanilla.stamp")
-    cached = os.path.join(roms, "vanilla.gba")
-    if os.path.exists(cached) and os.path.exists(stamp_path) \
-            and open(stamp_path).read().strip() == stamp:
-        sha = hashlib.sha1(open(cached, "rb").read()).hexdigest()
-        want = base_vanilla_sha1(root, logs, base)
-        expect(sha == want, f"STORY=vanilla sha1 {sha}, but {base[:9]} builds {want}: this change alters "
-                            "Red's story build (fine only if that is meant)")
-        return f"STORY=vanilla sha1 {sha} (cached, tree unchanged), as {base[:9]}"
     for p in ("pmd_red.elf", "pmd_red.gba"):
         if os.path.exists(os.path.join(root, p)):
             os.remove(os.path.join(root, p))
     make(root, os.path.join(logs, "make_vanilla.log"), "STORY=vanilla")
     sha = rom_sha1(root)
-    # Cache the vanilla ROM before restoring the sky build over it.
-    os.makedirs(roms, exist_ok=True)
-    shutil.copy(os.path.join(root, "pmd_red.gba"), cached)
-    with open(stamp_path, "w") as fh:
-        fh.write(stamp + "\n")
     make(root, os.path.join(logs, "make_sky_restore.log"))
     want = base_vanilla_sha1(root, logs, base)
     expect(sha == want, f"STORY=vanilla sha1 {sha}, but {base[:9]} builds {want}: this change alters "

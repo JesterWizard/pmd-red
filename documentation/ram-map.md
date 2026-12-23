@@ -43,7 +43,7 @@ Save layout changes (IQ flag bits, storage size, achievements blob, etc.) must k
 - **IWRAM:** data through `0x03001B56`, init through `0x03002078`, then `0x2090` reserved for libc (`gUnknown_3004000` @ `0x03004108`). The free band is currently unallocated; `gBgTilemaps` was moved back to EWRAM because it collided with the deep stack.
 - **Save bus `0x0E000000`:** flash sectors via `ReadFlashData` / `WriteFlashData` — not cart SRAM/EEPROM.
 
-Vanilla symbols already linked from C are documented with `REF_DATA` / pool comments only (not re-exported). Only `Free*` markers and `_kernel_malloc*` allocations are new globals for demake features.
+Vanilla symbols already linked from C are documented with `REF_DATA` / pool comments only (not re-exported). Only `Free*` markers and `_kernel_malloc*` allocations are new globals for hacks.
 
 ## EWRAM savings idea: shared menu work pointers
 

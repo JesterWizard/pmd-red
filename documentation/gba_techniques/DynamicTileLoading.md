@@ -60,7 +60,7 @@ ROM/EWRAM source tiles (N can be > VRAM slots)
 Install paths (extra `bppMode` arg: `GROUND_STREAM_4BPP` / `GROUND_STREAM_8BPP`):
 
 - `GroundBgTileStream_InstallRom` — ROM pointer (café).
-- `GroundBgTileStream_InstallOwned` — take ownership of heap LZ buffer (avoid a second copy).
+- `GroundBgTileStream_InstallOwned` — steal heap LZ buffer (avoid a second copy).
 - `GroundBgTileStream_Install` — alloc + copy (last resort).
 
 Activation: `layerSpecs->numTiles > groundBg->unk52C.unk6`.
@@ -86,7 +86,7 @@ Eviction: free bits first; else clock-hand on slots **not** stamped for the curr
 
 ## Pitfalls (do not skip)
 
-1. **Heap OOM** — Do not keep a decompressed ~60KB+ BPC on the heap while GroundBg already holds scratch + mappings. Prefer ROM tiles or adopt the existing buffer.
+1. **Heap OOM** — Do not keep a decompressed ~60KB+ BPC on the heap while GroundBg already holds scratch + mappings. Prefer ROM tiles or steal-one-buffer.
 2. **Mid-frame VRAM uploads** — Writing charblocks while the old tilemap is still displayed causes sparkle / wrong tiles. Queue uploads; flush with tilemap DMA after VBlank.
 3. **Evicting on-screen slots** — Never overwrite gfx for slots still in the displayed tilemap until the new map is committed (`sOnScreenClock`).
 4. **Remap without clear** — Remap mutates CPU tilemaps in place (source → slot). Next rebuild must clear (or rewrite every cell) before render, or stale slot IDs are treated as source IDs.
@@ -115,7 +115,7 @@ Poor fit when:
 | Piece | Path |
 |-------|------|
 | Streamer | [`src/ground_bg_tile_stream.c`](../../src/ground_bg_tile_stream.c), [`include/ground_bg_tile_stream.h`](../../include/ground_bg_tile_stream.h) |
-| Load / adopt / ROM | [`src/ground_bg.c`](../../src/ground_bg.c) (`sub_80A2FBC`), [`src/ground_assets.c`](../../src/ground_assets.c) |
+| Load / steal / ROM | [`src/ground_bg.c`](../../src/ground_bg.c) (`sub_80A2FBC`), [`src/ground_assets.c`](../../src/ground_assets.c) |
 | VBlank flush + tilemap DMA | [`src/graphics_memory.c`](../../src/graphics_memory.c) (`DoScheduledMemCopies`) |
 | Map→BPC tool | [`tools/convert_ground_map_png.py`](../../tools/convert_ground_map_png.py) |
 | Skip LZ for streamed BPC | [`tools/compress_ground_assets.py`](../../tools/compress_ground_assets.py) (`T01P08c.bpc` excluded), raw `INCBIN` in map file tables |
