@@ -8,7 +8,7 @@
 - This branch: the modern build plays the **Explorers of Sky demake, chapters 1–14**
   (`STORY=sky`, default; `make STORY=vanilla` for Red's story). See
   `documentation/Features/SkyDemake.md` (chapters 5-14, numbered as EoS's own chapters, 6b / 10b their second halves:
-  `SkyChapter5.md` .. `SkyChapter14.md`; chapter 14 stops at Chasm Cave's way in).
+  `SkyChapter5.md` .. `SkyChapter14.md`; chapter 14 ends after Spiritomb).
 - `RescueEditor/` is a separate C# tool with its own tests.
 
 ## Commands
