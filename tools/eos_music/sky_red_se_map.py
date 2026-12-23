@@ -196,11 +196,6 @@ SE_MAP = {
     326: (0x1C0E, "SE_NUM_EVENT_MAIN15_SIREN_L: the siren, looped (EoS m15b0901 se_Play(7182))"),
     327: (0x1C1D, "SE_NUM_EVENT_MAIN15_GAKON: a clunk (EoS m15a0601 se_Play(7197))"),
     328: (0x1E0A, "SE_NUM_EVENT_MAIN25_THUNDER_01: thunder (EoS m15b1001 se_Play(7690))"),
-    # 345, 347, 349, 350 (Red's empty song slots): chapter 13 (documentation/Features/SkyChapter13.md).
-    345: (0x1C0F, "SE_NUM_EVENT_MAIN16_HOLE_01: the Dimensional Hole opens (EoS m16a0701 se_Play(7183))"),
-    347: (0x1C10, "SE_NUM_EVENT_MAIN16_HOLE_02: the Dimensional Hole (EoS m16a0701 se_Play(7184))"),
-    349: (0x1C1B, "SE_NUM_EVENT_MAIN16_HOLE_03: the Dimensional Hole closes (EoS se_Play(7195))"),
-    350: (0x1F07, "SE_NUM_EVENT_SUB01_TAKARABAKO: a treasure box (EoS se_Play(7943))"),
     600: (0x101C, "SE_NUM_EFF_NIGHTMARE: effect animation #1 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     601: (0x0705, "SE_NUM_EFF_DIVE: effect animation #2 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     602: (0x0704, "SE_NUM_EFF_DIG: effect animation #3 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
@@ -534,7 +529,7 @@ SE_MAP = {
 # Music player (song table player fields) for the SEs put in slots that are
 # empty in Red (empty_song, player 0 = the BGM player): SE player 5, the one
 # Red's own ground-scene sounds (464, 466, 473, 482, ...) use.
-SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *range(314, 329), 345, 347, 349, 350]}
+SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *range(314, 329)]}
 # Team Skull's apples repeat under the whole of m09a0701 (SCENE_SE_REPEAT) while
 # the scene's other SEs play: on player 5 the next one (525, an actor's motion)
 # took its place (on player 4, an actor's motion sound did), so it has player 7

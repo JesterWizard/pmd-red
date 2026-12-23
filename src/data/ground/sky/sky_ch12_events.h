@@ -65,7 +65,6 @@ static const struct ScriptCommand s_script_SKY_CRYSTAL_CAVE_ENTER[] = {
     DEBUGINFO_O(14001),
     SET_PLACE_MODE(1),
     BGM_FADEOUT(60),
-    JUMPIF_SCENE_GT(SCENARIO_MAIN, 16, 9, /* to label */ 4),
     JUMPIF_SCENE_GT(SCENARIO_MAIN, 16, 1, /* to label */ 3),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 16, 1, /* to label */ 2),
     JUMP_LABEL(1),
@@ -78,9 +77,6 @@ static const struct ScriptCommand s_script_SKY_CRYSTAL_CAVE_ENTER[] = {
   LABEL(2),   /* EoS EVENT_M15_03 */
     EXECUTE_SUBSTATION(MAP_SKY_CRYSTAL_CAVE, 8, 0),             /* m15a0301: into Crystal Cave */
     HALT,
-  LABEL(4),   /* (17, x): EoS EVENT_M16_02, then the crossroads again */
-    EXECUTE_SUBSTATION(MAP_SKY_CRYSTAL_CAVE_CH13, 6, 0),        /* m16a0201 */
-    SKY_CH3_FREE_ROAM(MAP_SKY_CROSSROADS, 1),
 };
 
 /* After chapter 12's dungeons (Crystal Cave, Crystal Crossing, Crystal Lake;
@@ -171,7 +167,7 @@ static const struct ScriptCommand s_script_SKY_CRYSTAL_HINT[] = {
 
 /* EoS EVENT_M15_10_12 after its save (bit 8 at (16, x): Continue goes on
  * here too): the crew room (m15b1101), B2F (m15b1201: (17, 0)); then EoS's
- * EVENT_DIVIDE: chapter 13 (sky_ch13_events.h). */
+ * EVENT_DIVIDE: its chapter 13's card (m16a0101), past the demo's end. */
 static const struct ScriptCommand s_script_SKY_CH12_AFTER_SAVE[] = {
     DEBUGINFO_O(14005),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH12_FLAG_SAVED, 0),
@@ -180,7 +176,7 @@ static const struct ScriptCommand s_script_SKY_CH12_AFTER_SAVE[] = {
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH12, 31, 0),          /* m15b1201 (17, 0) */
     SCENARIO_CALC(SCENARIO_MAIN, 17, 0),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
-    JUMP_SCRIPT(SKY_CH13_START),                               /* EoS's chapter 13 */
+    JUMP_SCRIPT(SKY_DEMO_END_EVENT),                            /* EoS's chapter 13 next */
 };
 
 /* make DEBUG_BOOT_EVENT=SKY_CH12_START: chapter 12 from its card ((15, 3),
@@ -188,13 +184,12 @@ static const struct ScriptCommand s_script_SKY_CH12_AFTER_SAVE[] = {
  * after (15, 4)'s address) the crossroads (Crystal Cave); 16,1 Crystal Cave just cleared (EVENT_M15_04); 16,2 the
  * crystal room (the colours EoS sets: green, orange, red); 16,3 Crystal
  * Crossing just cleared (EVENT_M15_09); 16,4 Crystal Lake fought
- * (EVENT_M15_10_12); 17,1 the crossroads again (chapter 13). */
+ * (EVENT_M15_10_12). */
 static const struct ScriptCommand s_script_SKY_CH12_START[] = {
     DEBUGINFO_O(14006),
 #if defined(DEBUG_BOOT_SCENARIO) || defined(DEBUG_BOOT_RUNTIME)
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 15, 4, /* to label */ 1),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 16, 0, /* to label */ 1),
-    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 17, 1, /* to label */ 1), /* chapter 13's Crystal Cave */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 16, 1, /* to label */ 2),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 16, 2, /* to label */ 3),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 16, 3, /* to label */ 4),

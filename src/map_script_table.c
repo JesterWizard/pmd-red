@@ -834,7 +834,6 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_GUILD_1F] = &gGroundScript_gs180,
     [MAP_SKY_GUILD_B1F] = &gGroundScript_gs180,
     [MAP_SKY_GUILD_B2F] = &gGroundScript_gs180,
-    [MAP_SKY_GUILD_B2F_CH13] = &gGroundScript_gs195,
     [MAP_SKY_GUILD_B2F_DOOR] = &gGroundScript_gs180,
     [MAP_SKY_GUILD_B2F_NIGHT] = &gGroundScript_gs180,
     [MAP_SKY_GUILD_WIGGLYTUFF] = &gGroundScript_gs180,
@@ -847,10 +846,8 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     /* chapter 3: one station file, gs181 (Red's Thunderwave Cave end
      * slot; documentation/Features/SkyChapter3.md) */
     [MAP_SKY_TREASURE_TOWN_SQUARE] = &gGroundScript_gs181,
-    [MAP_SKY_TREASURE_TOWN_SQUARE_CH13] = &gGroundScript_gs195,
     [MAP_SKY_TREASURE_TOWN_WEST] = &gGroundScript_gs181,
     [MAP_SKY_CROSSROADS] = &gGroundScript_gs181,
-    [MAP_SKY_CROSSROADS_CH13] = &gGroundScript_gs195,
     [MAP_SKY_BEACH_PATH] = &gGroundScript_gs181,
     [MAP_SKY_GUILD_ENTRANCE_DAY] = &gGroundScript_gs181,
     [MAP_SKY_MT_BRISTLE_ENTRANCE] = &gGroundScript_gs181,
@@ -874,12 +871,10 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_GUILD_MESS_HALL_CH3] = &gGroundScript_gs181,
     [MAP_SKY_GUILD_CREW_ROOM_CH3] = &gGroundScript_gs181,
     [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH3] = &gGroundScript_gs181,
-    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13] = &gGroundScript_gs195,
     [MAP_SKY_BEACH_DAY_CH3] = &gGroundScript_gs181,
     [MAP_SKY_SHARPEDO_BLUFF] = &gGroundScript_gs181,
     [MAP_SKY_GUILD_CREW_HALL] = &gGroundScript_gs181,
     [MAP_SKY_GUILD_SUNFLORA_ROOM] = &gGroundScript_gs181,
-    [MAP_SKY_GUILD_SUNFLORA_ROOM_CH13] = &gGroundScript_gs195,
     [MAP_SKY_GUILD_BIDOOF_ROOM] = &gGroundScript_gs181,
     /* chapter 4: one station file, gs182 (Red's Mt. Steel entrance slot;
      * documentation/Features/SkyChapter4.md) */
@@ -923,8 +918,6 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_GUILD_WIGGLYTUFF_NIGHT_CH6B] = &gGroundScript_gs186,
     /* the free roam's café and Hot Spring (gs181) */
     [MAP_SKY_SPINDA_CAFE] = &gGroundScript_gs181,
-    [MAP_SKY_CAPTURE_VIEW] = &gGroundScript_gs195,
-    [MAP_SKY_FUTURE_VIEW] = &gGroundScript_gs195,
     [MAP_SKY_HOT_SPRING_CH3] = &gGroundScript_gs181,
     /* chapter 7: one station file, gs187 (Red's Silent Chasm end slot) */
     [MAP_SKY_CRAGGY_COAST] = &gGroundScript_gs187,
@@ -952,7 +945,6 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_UNDERGROUND_LAKE_VIEW] = &gGroundScript_gs192,
     [MAP_SKY_UNDERGROUND_LAKE_VIEW_2] = &gGroundScript_gs192,
     [MAP_SKY_CRYSTAL_CAVE] = &gGroundScript_gs193,
-    [MAP_SKY_CRYSTAL_CAVE_CH13] = &gGroundScript_gs195,
     [MAP_SKY_CRYSTAL_CAVE_DEPTHS] = &gGroundScript_gs193,
     [MAP_SKY_CRYSTAL_CROSSING] = &gGroundScript_gs193,
     [MAP_SKY_CRYSTAL_LAKE_PATH] = &gGroundScript_gs193,

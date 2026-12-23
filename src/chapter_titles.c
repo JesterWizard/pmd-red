@@ -94,7 +94,6 @@ static const ChapterTitle sChapterTitles[CHAPTER_TITLE_COUNT] = {
     /* EoS m14a0901 (chapter 12: SkyChapter12.md) shows EoS's chapter 12
      * card (SKY_CHAPTER_CARD 12) */
     {  0, FRIEND_AREA_NONE,             _("Chapter 12"), _("The Only Option") },
-    {  0, FRIEND_AREA_RAINBOW_PEAK,     _("Chapter 13"), _("Dusknoir's Secret") },         /* EoS m16a0101 */
 #else
     { 15, FRIEND_AREA_CRATER,           _("Chapter 9"),  _("Heart of the Volcano") },      /* Magma Cavern */
     { 16, FRIEND_AREA_STRATOS_LOOKOUT,  _("Chapter 10"), _("Toward the Sky") },            /* Sky Tower */

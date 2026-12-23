@@ -75,5 +75,4 @@
 #include "data/ornament/projp4.h"
 #include "data/ornament/bidoofdiary.h"
 #include "data/ornament/sunfloradiary.h"
-#include "data/ornament/dimensionalhole.h"
 #endif

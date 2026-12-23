@@ -231,7 +231,7 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                 break;
 #if defined(SKY_STORY) && !defined(DEBUG_BOOT_MAP)
             case STARTMODE_CONTINUE_GAME:
-                /* The demo ends at (18, 0), at EoS's chapter 13's end (m16a0702): a finished save
+                /* The demo ends at (17, 0), at EoS's chapter 12's end (m15b1201): a finished save
                  * (SKY_DEMO_FLAG_DONE) goes back to the demo-end message, or (SKY_DEMO_FLAG_ROAM,
                  * a save made after it) straight to the free roam that follows it. A
                  * save made at chapter 3's old demo end ($SCENARIO_MAIN_BIT_FLAG[10]
@@ -300,10 +300,6 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                              * chapter 11's save) */
                             SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
                             scriptID = SKY_CH12_MORNING_EVENT;
-                        }
-                        else if (ScriptVarScenarioBefore(SCENARIO_MAIN, 18, 0)) {
-                            /* ... or (17, 0): chapter 13 */
-                            scriptID = SKY_CH13_START;
                         }
                         else
                             scriptID = SKY_DEMO_END_EVENT;

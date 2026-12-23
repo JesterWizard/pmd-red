@@ -4,7 +4,7 @@ Option": documentation/Features/SkyChapter12.md): `ch11lake` goes on from chapte
 crossroads' Crystal Cave (EVENT_M15_01); `ch12crystals` plays the crystal room's
 hint and puzzle (EVENT_M15_05, _06) into Crystal Crossing; `ch12lake` plays
 EVENT_M15_09, the Grovyle fight, EVENT_M15_10_12's save and, Continued, the
-guild into chapter 13."""
+guild to the demo's end at (17, 0)."""
 
 from harness import check, expect
 
@@ -80,17 +80,27 @@ def ch12_lake(t):
 
 
 @check("ch12lake", "The Grovyle fight; EVENT_M15_10_12 (m15b1001, the world map's clouds parting over Crystal "
-                   "Crossing) to its save; Continued: the crew room (m15b1101), B2F (m15b1201), then chapter 13's "
-                   "card (m16a0101) at (17, 0)")
+                   "Crossing) to its save; Continued: the crew room (m15b1101), B2F (m15b1201) to the demo's end "
+                   "at (17, 0)")
 def ch12_grovyle(t):
     yield from t.wait_event("ch12_lake_left")
     expect("ch12lake_fight" in t.events, "no fight on the lake's floor")
     r = yield from maps_in_order(t, [("m15b1001", "MAP_SKY_CRYSTAL_LAKE"), ("the world map", "MAP_SKY_WORLD_MAP_4"),
                                      ("the clouds part", "MAP_SKY_WORLD_MAP_5")],
                                  lambda f: t.events.get("ch12_saved") == f.n)
-    r2 = yield from maps_in_order(t, [("m15b1101", "MAP_SKY_GUILD_CREW_ROOM_CH12"),
-                                      ("m15b1201", "MAP_SKY_GUILD_B2F_CH12"), ("m16a0101", "MAP_SKY_CROSSROADS_CH13")],
-                                  lambda f: t.events.get("ch12_chapter13") == f.n)
-    sc = t.run.data["ch12_chapter13"]
+    r2 = yield from maps_in_order(t, [("m15b1101", "MAP_SKY_GUILD_CREW_ROOM_CH12"), ("m15b1201", "MAP_SKY_GUILD_B2F_CH12")],
+                                  lambda f: t.events.get("ch12_demo_end") == f.n)
+    sc = t.run.data["ch12_demo_end"]
     expect(sc == (17, 0), f"scenario {sc}")
-    return f"{r}; saved; {r2}; chapter 13 at {sc}"
+    return f"{r}; saved; {r2}; the demo's end at {sc}"
+
+
+@check("ch12lake", "After the demo's end: its note (\"You may continue to play the game normally, but no new events "
+                   "will occur until an update is released\"), then the free roam at the crossroads at (17, 0)")
+def ch12_after_demo(t):
+    yield from t.wait_event("ch12_after_demo")
+    note = (t.run.data.get("ch12_demo_note") or "").replace("\n", " ")
+    expect("continue to play the game" in note and "until an update is released" in note, f"the note {note!r}")
+    sc, where = t.run.data["ch12_after_demo"]
+    expect(sc == (17, 0), f"scenario {sc} in the free roam")
+    return f"the note, then the free roam on {where} at {sc}"

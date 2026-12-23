@@ -179,7 +179,6 @@ static const struct GroundObjectTypeData sSkyGroundObjectTypes[] = {
     [SKY_OBJ_ASSEMBLY_SIGN - SKY_OBJ_TOTEM_POLE_1] = { 5, 0, 0 },
     [SKY_OBJ_BIDOOF_DIARY - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
     [SKY_OBJ_SUNFLORA_DIARY - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_DIMENSION_HOLE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
 };
 #endif
 

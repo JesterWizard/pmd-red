@@ -1704,9 +1704,9 @@ def ch12lake(run):
     DEBUG_BOOT_SCENARIO=16,3): EVENT_M15_09 (m15b0901 .. m15b0909: to Crystal
     Lake, Azelf, Grovyle) into Crystal Lake; the fight (as `_walk_run`); EVENT_M15_10_12
     (m15b1001, the world map) to its save; reset and Continue: the crew room
-    (m15b1101), B2F (m15b1201: (17, 0)), then chapter 13's card (m16a0101).
-    Posts "ch12_lake", "ch12_lake_left", "ch12_saved", "ch12_continued",
-    "ch12_chapter13"."""
+    (m15b1101), B2F (m15b1201: (17, 0)), the demo's end and its note, then the free roam at
+    the crossroads. Posts "ch12_lake", "ch12_lake_left", "ch12_saved", "ch12_continued",
+    "ch12_demo_end", "ch12_demo_note", "ch12_after_demo"."""
     d = D(run)
     game = run.game
     yield from d.mash_until(lambda f: game.in_dungeon(f) and game.dungeon_location(f)[1] >= 1
@@ -1718,54 +1718,12 @@ def ch12lake(run):
     d.post("ch12_saved", (game.scenario(d.f), game.map_name(d.f)))
     yield from d.idle(120)
     yield from d.reset_and_continue("ch12_continued", lambda f: game.map_name(f) == "MAP_SKY_GUILD_CREW_ROOM_CH12")
-    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS_CH13")
-    yield from d.idle(5)
-    d.post("ch12_chapter13", game.scenario(d.f))
-    yield from d.idle(60)
-
-
-def ch13(run):
-    """Chapter 13's start (DEBUG_BOOT_EVENT=SKY_CH13_START
-    DEBUG_BOOT_SCENARIO=17,0): EVENT_M16_01 to the free roam on B2F at
-    (17, 1); also the night (SKY_CH13_NIGHT_EVENT at (17, 1)) to the free roam
-    at (17, 3). Posts "ch13_b2f"."""
-    d = D(run)
-    game = run.game
-    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_GUILD_B2F_CH3" and game.ground_free(f))
-    d.post("ch13_b2f", (game.scenario(d.f), game.map_name(d.f)))
-    yield from d.idle(60)
-
-
-def ch13capture(run):
-    """(17, 3)'s day end (DEBUG_BOOT_EVENT=SKY_CH13_CAPTURE_EVENT
-    DEBUG_BOOT_SCENARIO=17,3): dinner, the night, the morning, Grovyle's
-    capture, the demo's end and its note, then the free roam at the crossroads.
-    Posts "ch13_demo_end", "ch13_demo_note", "ch13_after_demo"."""
-    d = D(run)
-    game = run.game
     yield from d.mash_until(lambda f: "demo ends here" in (f.text or ""))
-    d.post("ch13_demo_end", game.scenario(d.f))
+    d.post("ch12_demo_end", game.scenario(d.f))
     yield from d.mash_until(lambda f: "no new events" in (f.text or ""))
-    d.post("ch13_demo_note", d.f.text)
+    d.post("ch12_demo_note", d.f.text)
     yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
-    d.post("ch13_after_demo", (game.scenario(d.f), game.map_name(d.f)))
-    yield from d.idle(60)
-
-
-def ch13cave(run):
-    """(17, 1) at the crossroads (DEBUG_BOOT_EVENT=SKY_CH12_START
-    DEBUG_BOOT_SCENARIO=17,1): "Crystal Cave" plays EVENT_M16_02 (m16a0201),
-    then the crossroads again. Posts "ch13_cave_back"."""
-    d = D(run)
-    game = run.game
-    not_free = lambda f: not game.ground_free(f)  # noqa: E731
-    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
-    yield from ch3_settle(d)
-    yield from ch3_goto(d, None, 24.5)
-    yield from ch3_walk(d, "RIGHT", 400, not_free)
-    yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_CRYSTAL_CAVE_CH13")
-    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
-    d.post("ch13_cave_back", (game.scenario(d.f), game.map_name(d.f)))
+    d.post("ch12_after_demo", (game.scenario(d.f), game.map_name(d.f)))
     yield from d.idle(60)
 
 

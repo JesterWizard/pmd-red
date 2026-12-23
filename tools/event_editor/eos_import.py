@@ -158,10 +158,6 @@ ACTORS = {
     "NPC_RAKURAI8": ("ELECTRIKE8", "SKY_LIVES_ELECTRIKE8"),
     "NPC_EMURITTO": ("MESPRIT", "SKY_LIVES_MESPRIT"),
     "NPC_AGUNOMU": ("AZELF", "SKY_LIVES_AZELF"),
-    # chapter 13 (SkyChapter13.md): Dusknoir's Sableye
-    "NPC_YAMIRAMI1": ("SABLEYE1", "SKY_LIVES_SABLEYE1"),
-    "NPC_YAMIRAMI2": ("SABLEYE2", "SKY_LIVES_SABLEYE2"),
-    "NPC_YAMIRAMI3": ("SABLEYE3", "SKY_LIVES_SABLEYE3"),
     # Treasure Town's Chansey Day Care and Xatu Appraisal (T01P01A / T01P02A layer 99, from (12, 0))
     "NPC_RAKKII": ("CHANSEY", "SKY_LIVES_CHANSEY"),
     "NPC_NEITYIO": ("XATU", "SKY_LIVES_XATU"),
@@ -220,7 +216,6 @@ OBJECTS = {
     "s14p01a4": "SKY_OBJ_S14P01A4",
     "g01p10a1": "SKY_OBJ_BIDOOF_DIARY",
     "g01p09a1": "SKY_OBJ_SUNFLORA_DIARY",
-    "t01p01a5": "SKY_OBJ_DIMENSION_HOLE",
 }
 
 # script actor -> the SSA actor standing in for it (m03d0312 places NPC_TEST001 for Kecleon)
@@ -293,7 +288,7 @@ CARDS = {3: "The Scream", 4: "The Gatekeepers", 5: "The First Official Explorati
          # EoS's M08 (our chapter 7) shows EoS's chapter 7 card: SKY_CHAPTER_CARD takes the card's own number
          8: "The Guild's Big Expedition", 9: "Groudon's Heart",
          10: "The Mystery of Fogbound Lake", 11: "Dusknoir", 13: "Grovyle the Thief",
-         14: "The Only Option", 15: "Dusknoir's Secret"}
+         14: "The Only Option"}
 # chapter 6 (SkyChapter6.md): its scenes are on gs185 (Red's Sinister Woods end slot),
 # the guild's maps (and chapter 1's Beach Cave pit, the sentry cross-section) under map
 # ids of their own
@@ -350,21 +345,15 @@ LEVELS.update({"D16P11A": "SKY_CRYSTAL_CAVE", "D16P31A": "SKY_CRYSTAL_CAVE_DEPTH
                "V15P03A": "SKY_CRYSTAL_LAKE_VIEW_2"})
 LEVELS_CH12 = {"G01P04A": "SKY_GUILD_B2F_CH12", "G01P03A": "SKY_GUILD_B1F_CH12",
                "G01P07A": "SKY_GUILD_CREW_ROOM_CH12", "D15P41A": "SKY_UNDERGROUND_LAKE_CH12"}
-# chapter 13 (SkyChapter13.md: EoS's M16 scripts; internally 15): its scenes are on gs195 (Red's
-# slot d09p01)
-LEVELS_CH13 = {"G01P04A": "SKY_GUILD_B2F_CH13", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH13",
-               "T01P01A": "SKY_TREASURE_TOWN_SQUARE_CH13", "P01P01A": "SKY_CROSSROADS_CH13",
-               "D16P11A": "SKY_CRYSTAL_CAVE_CH13", "G01P09A": "SKY_GUILD_SUNFLORA_ROOM_CH13", "V16P02A": "SKY_CAPTURE_VIEW",
-               "V17P03A": "SKY_FUTURE_VIEW"}
 # Spinda's Café's story (EoS's S30 scripts, EVENT_S30_01 .. _03; SpindaCafe.md, "Explorers of
 # Sky demake"): its scenes are on gs194 (Red's Lapis Cave end slot), "chapter" 30 (EoS's
 # sub-scenario number), the crossroads and the café under gs194 ids of their own
 CAFE_CHAPTER = 30
 LEVELS_CAFE = {"P01P01A": "SKY_CROSSROADS_CAFE", "P01P03A": "SKY_CROSSROADS_CAFE", "P01P04A": "SKY_SPINDA_CAFE_EV"}
-LEVELS_CHAPTER = {10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11, 14: LEVELS_CH12, 15: LEVELS_CH13,
+LEVELS_CHAPTER = {10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11, 14: LEVELS_CH12,
                   CAFE_CHAPTER: LEVELS_CAFE}
 BLACK_MAPS = {10: "SKY_UPPER_STEAM_CAVE", 11: "SKY_GUILD_B2F_CH10", 12: "SKY_FAR_AMP_PLAINS",
-              13: "SKY_QUICKSAND_CAVE_WAY_IN", 14: "SKY_CRYSTAL_LAKE_PATH", 15: "SKY_CRYSTAL_CAVE_CH13", CAFE_CHAPTER: "SKY_SPINDA_CAFE_EV"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
+              13: "SKY_QUICKSAND_CAVE_WAY_IN", 14: "SKY_CRYSTAL_LAKE_PATH", CAFE_CHAPTER: "SKY_SPINDA_CAFE_EV"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
 LEVELS_CH6B = {"G01P03A": "SKY_GUILD_B1F_CH6B", "G01P04A": "SKY_GUILD_B2F_CH6B",
               "G01P07A": "SKY_GUILD_CREW_ROOM_CH6B", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH6B",
               "G01P06B": "SKY_GUILD_MESS_HALL_CH6B", "G01P05C": "SKY_GUILD_WIGGLYTUFF_NIGHT_CH6B"}
@@ -781,8 +770,7 @@ class Entity:
             self.npc = None
             self.sname = f"g{tr.group}_s{layer}_obj{idx}_{base}"
         else:
-            base = self.eos.replace("NPC_S_", "NPC_")
-            npc, self.kind = ACTORS.get(base, (re.sub(r"^NPC_", "", base), f"SKY_LIVES_{re.sub(r'^NPC_', '', base)}"))
+            npc, self.kind = ACTORS.get(self.eos, (re.sub(r"^NPC_", "", self.eos), f"SKY_LIVES_{re.sub(r'^NPC_', '', self.eos)}"))
             self.npc = tr.npc_slot(npc)
             self.sname = f"g{tr.group}_s{layer}_{npc.lower()}"
         # walks are worked out from the SSA tile without its half-tile offset (as chapter 1 did)
@@ -900,7 +888,7 @@ class Translator:
         self.chapter6b = self.chapter_n == 7
         self.chapter7 = self.chapter_n == 8
         self.chapter8 = self.chapter_n == 9
-        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, CAFE_CHAPTER)
+        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, CAFE_CHAPTER)
         self.chapter2 = self.name.startswith(("m02", "c00")) and not self.chapter3
         self.main_cg = None        # [CG, frames, rows, index]: a main-screen level shown as a CG
         self.banner = False        # back_SetBanner2's fade in / wait / fade out follow
@@ -936,7 +924,7 @@ class Translator:
         rows.append(f"# TODO eos: {s.src}" + (f"   ({why})" if why else ""))
 
     def lives_kind(self, name):
-        nm = re.sub(r"^ACTOR_", "", str(name)).replace("NPC_S_", "NPC_")   # NPC_S_*: the same Pokémon
+        nm = re.sub(r"^ACTOR_", "", str(name))
         if nm in ("PLAYER", "PLAYER_HERO"):   # EoS ACTOR_PLAYER_HERO (m14a0903): the hero
             return "LIVES_KIND_PLAYER"
         if nm == "ATTENDANT1":
@@ -946,7 +934,7 @@ class Translator:
         return ACTORS.get(nm, (None, f"SKY_LIVES_{re.sub(r'^NPC_', '', nm)}"))[1]
 
     def who(self, name):
-        nm = re.sub(r"^ACTOR_", "", str(name)).replace("NPC_S_", "NPC_")
+        nm = re.sub(r"^ACTOR_", "", str(name))
         if nm in ("TALK_MAIN", "TALK_SUB"):
             return None
         npc = ACTORS.get(nm, (re.sub(r"^NPC_", "", nm), None))[0]
@@ -2456,7 +2444,7 @@ class Translator:
             # violet, and m15b0904's vision of Crystal Lake blue (R x1/2, G x9/16).
             if f == 8:
                 tint = "SKY_VISION_TINT_WARM"
-            elif self.chapter_n in (13, 14, 15) and not self.name.startswith("m05"):
+            elif self.chapter_n in (13, 14) and not self.name.startswith("m05"):
                 tint = "SKY_VISION_TINT_BLUE"
             else:
                 tint = "TRUE"
@@ -2467,7 +2455,7 @@ class Translator:
                 rows.append("FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)")
             rows.append(f"SKY_VISION_TINT on={tint}   # EoS {s.src}")
             self.vision_tint = True
-            if self.chapter_n in (13, 14, 15) and self.screen.startswith("white"):
+            if self.chapter_n in (13, 14) and self.screen.startswith("white"):
                 # a sector-1 vision right after the scream (c00a0701 leaves every palette
                 # white, the text windows' too): the fade in clears them all
                 self.screen = "white_all"
@@ -3824,39 +3812,6 @@ CHAPTER12_STATION = [
 ]
 
 
-CHAPTER13_FIRST_GROUP = 1
-CHAPTER13_STATION = [
-    # EVENT_M16_01: the card (m16a0101), the town's news, the guild's meeting ((17, 1))
-    ("P01P01A", "m16a0101", 0), ("T01P01A", "m16a0102", 0), ("V17P03A", "m16a0103", 0),
-    ("T01P01A", "m16a0104", 0), ("G01P04A", "m16a0105", 0),
-    # EVENT_M16_02: Crystal Cave chosen at the crossroads
-    ("D16P11A", "m16a0201", 0),
-    # EVENT_M16_03 (that night, (17, 2)), _04 (the morning, (17, 3)), _05 (the night, (17, 4))
-    ("G01P07C", "m16a0302", 0), ("G01P04A", "m16a0401", 0), ("G01P07C", "m16a0502", 0),
-    # EVENT_M16_06_07: the capture ((18, 0): chapter 14 next)
-    ("G01P04A", "m16a0601", 0), ("T01P01A", "m16a0701", 0), ("V16P02A", "m16a0702", 0),
-]
-
-
-def chapter13_station(rom, out: Path) -> int:
-    """All of chapter 13 as one draft of gs195's scene file (groups CHAPTER13_FIRST_GROUP.., in play order)."""
-    if rom is None:
-        raise SystemExit("--chapter13-station needs the EoS ROM")
-    sf = SceneFile("D09P01", rom, prefix="s_gs195_", debug_file="src/data/ground/sky/ground_data_d09p01_station.h",
-                   first_group=CHAPTER13_FIRST_GROUP, chapter=15)
-    load_items(rom, sf)
-    for level, name, sector in CHAPTER13_STATION:
-        sf.add(*rom.load(f"SCRIPT/{level}/{name}"), sector=sector)
-    out.write_text(sf.text(["Explorers of Sky chapter 13 (EoS's M16 scripts) on its station gs195",
-                            "(SkyChapter13.md), in play order. Translated by tools/event_editor/eos_import.py",
-                            "--chapter13-station; group 0 is a placeholder."]))
-    st = sf.stats()
-    print(f"{out}: {len(sf.groups)} groups, {st['translated']} commands translated, {st['todo']} TODO")
-    for n in sf.notes:
-        print(f"note: {n}", file=sys.stderr)
-    return 0
-
-
 def chapter12_station(rom, out: Path) -> int:
     """All of chapter 12 as one draft of gs193's scene file (groups CHAPTER12_FIRST_GROUP.., in play order)."""
     if rom is None:
@@ -4056,8 +4011,6 @@ def main(argv=None) -> int:
                     help="all of chapter 9 in play order as one draft of gs189's scene file (CHAPTER9_STATION)")
     ap.add_argument("--chapter10-station", metavar="FILE",
                     help="all of chapter 10 in play order as one draft of gs190's scene file (CHAPTER10_STATION)")
-    ap.add_argument("--chapter13-station", metavar="FILE",
-                    help="all of chapter 13 in play order as one draft of gs195's scene file (CHAPTER13_STATION)")
     ap.add_argument("--chapter12-station", metavar="FILE",
                     help="all of chapter 12 in play order as one draft of gs193's scene file (CHAPTER12_STATION)")
     ap.add_argument("--chapter11-station", metavar="FILE",
@@ -4088,8 +4041,6 @@ def main(argv=None) -> int:
         return chapter9_station(rom, Path(args.chapter9_station))
     if args.chapter10_station:
         return chapter10_station(rom, Path(args.chapter10_station))
-    if args.chapter13_station:
-        return chapter13_station(rom, Path(args.chapter13_station))
     if args.chapter12_station:
         return chapter12_station(rom, Path(args.chapter12_station))
     if args.chapter11_station:

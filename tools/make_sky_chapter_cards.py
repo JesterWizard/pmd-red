@@ -42,7 +42,6 @@ CHAPTERS = [
     "Dusknoir",  # EoS m11a0101
     "Grovyle\nthe Thief",  # EoS m13a0101 (two lines, as EoS's)
     "The Only\nOption",  # EoS m14a0901 (two lines, as EoS's)
-    "Dusknoir's\nSecret",  # EoS m16a0101
 ]
 
 
@@ -90,8 +89,7 @@ BACKGROUNDS = {1: ("v01p02a", 0.44, (120, 96)), 2: ("g01p07c", 0.44, (148, 168))
                9: ("v09p04a", 0.44, (156, 140)),  # m10a0101: back_SetBanner2(LEVEL_V09P04A, 0, 156, 140, 9)
                10: ("v02p02a", 0.44, (156, 140)),  # m11a0101: back_SetBanner2(LEVEL_V02P02A, 0, 156, 140, 10)
                11: ("v03p12a", 0.44, (168, 128)),  # m13a0101: back_SetBanner2(LEVEL_V03P12A, 0, 168, 128, 11)
-               12: ("v03p09a", 0.44, (156, 140), 0),  # m14a0901: back_SetBanner2(LEVEL_V03P09A, 0, 156, 140, 12)
-               13: ("v05p02a", 0.44, (156, 144))}  # m16a0101: back_SetBanner2(LEVEL_V05P02A, 0, 156, 144, 13)
+               12: ("v03p09a", 0.44, (156, 140), 0)}  # m14a0901: back_SetBanner2(LEVEL_V03P09A, 0, 156, 140, 12)
 # An entry's 4th value: draw only that BMA layer of the level. V03P09A's
 # layer 0 is the Time Gear in its green glow, layer 1 a grey swirl over it
 # (blended in later by m14a0901's back_SetEffect); EoS's chapter 12 card

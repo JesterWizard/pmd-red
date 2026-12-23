@@ -75,9 +75,6 @@ def main():
     a = ap.parse_args()
     name = a.map[len("MAP_"):] if a.map.startswith("MAP_") else a.map
     mp, fid, stem, lv = "MAP_" + name, "MAP_FILE_ID_" + name, a.stem, a.level.upper()
-    # ground_files_table.c keeps its sky rows as one sorted block of E* names
-    if not stem.startswith("E"):
-        sys.exit(f"add_sky_ground_map.py: the stem {stem} must start with E (e.g. EX1602A)")
     # (an animated BPA the converter kept is in data/map_bg_anim)
     files = sorted((p for d in ("data/map_bg", "data/map_bg_anim") for p in (ROOT / d).glob(stem + "*")
                     if re.fullmatch(re.escape(stem) + r"(c\.bpc|m\.bma|\.bpl|\d+\.bpa)", p.name)), key=lambda p: p.name)

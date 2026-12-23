@@ -72,10 +72,8 @@ Time Gear: [SkyChapter9.md](SkyChapter9.md)), and chapter 10, "Dusknoir"
 Mesprit at the Underground Lake: [SkyChapter11.md](SkyChapter11.md)), and
 chapter 12, "The Only Option" (the rest of M14 and EoS's M15 scripts: Crystal
 Cave and its crystals, Crystal Crossing, Azelf, Grovyle at Crystal Lake:
-[SkyChapter12.md](SkyChapter12.md)), and chapter 13, "Dusknoir's Secret"
-(EoS's M16 scripts: the paralyzed future, Grovyle's capture, the Dimensional
-Hole: [SkyChapter13.md](SkyChapter13.md)). At scenario (18, 0), after the
-capture, where EoS's chapter 14 would begin, it asks whether to save, shows "The demo
+[SkyChapter12.md](SkyChapter12.md)). At scenario (17, 0), after the guild
+brings the team home, where EoS's chapter 13 card would show, it asks whether to save, shows "The demo
 ends here. Look forward to updates!", then "You may continue to play the
 game normally, but no new events will occur until an update is released."
 and leaves the team in free roam at the crossroads (bit 9 of

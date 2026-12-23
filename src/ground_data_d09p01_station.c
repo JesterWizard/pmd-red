@@ -1,5 +1,5 @@
-/* Red's Mt. Blaze entrance (gs195). The sky build reuses the slot for
- * chapter 13's station (src/data/ground/sky/ground_data_d09p01_station.h). */
+/* Red's story: not in the sky build (the demo ends after chapter 1). */
+#ifndef SKY_STORY
 #include "global.h"
 #include "data_script.h"
 
@@ -7,3 +7,4 @@
 
 #include "globaldata.h"
 #include "ground_data_d09p01_station.h"
+#endif
