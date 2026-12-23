@@ -90,7 +90,7 @@ song sky_se_1d03,  5,  5    @ 385: SE_NUM_EVENT_MAIN18_MIKARUGE_03
 song sky_se_1d04,  5,  5    @ 386: SE_NUM_EVENT_MAIN18_MIKARUGE_04
 song sky_se_1d05,  5,  5    @ 387: SE_NUM_EVENT_MAIN18_MIKARUGE_05
 song sky_se_1d17,  5,  5    @ 388: SE_NUM_EVENT_MAIN18_MIKARUGE_08
-song sky_se_1d10,  5,  5    @ 389: SE_NUM_EVENT_MAIN20_LIGHT_01
+song sky_se_1d07,  5,  5    @ 389: SE_NUM_EVENT_MAIN19_LIGHT_01
 song seq_390,  5,  5
 song seq_391,  5,  5
 song seq_392,  5,  5
@@ -128,29 +128,29 @@ song sky_se_021f,  5,  5    @ 423: SE_NUM_STATE_REVIVE
 song seq_424,  5,  5
 song seq_425,  5,  5
 song seq_426,  5,  5
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
-song empty_song,  0,  0
+song sky_se_1d10,  5,  5    @ 427: SE_NUM_EVENT_MAIN20_LIGHT_01
+song sky_se_1d1a,  5,  5    @ 428: SE_NUM_EVENT_MAIN20_KAKIWAKE
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
+song empty_song,  5,  5
 song seq_450,  3,  3
 song seq_451,  3,  3
 song seq_452,  3,  3
