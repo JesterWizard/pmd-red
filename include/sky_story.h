@@ -106,6 +106,11 @@
 #define SKY_OBJ_H02P99C1         139 /* EoS GROUND/h02p99c1.wan: the bluff at night */
 #define SKY_OBJ_H02P99C2         140 /* EoS GROUND/h02p99c2.wan: the bluff at night */
 #define SKY_OBJ_V21P02A1         141 /* EoS GROUND/v21p02a1.wan: the view from the bluff */
+#define SKY_OBJ_V22P01A1         142 /* EoS GROUND/v22p01a1.wan: Chapter 18: v22p01a1 (the crossing) */
+#define SKY_OBJ_V22P02A1         143 /* EoS GROUND/v22p02a1.wan: Chapter 18: v22p02a1 (the crossing) */
+#define SKY_OBJ_V22P02A2         144 /* EoS GROUND/v22p02a2.wan: Chapter 18: v22p02a2 (the crossing) */
+#define SKY_OBJ_V22P03A1         145 /* EoS GROUND/v22p03a1.wan: Chapter 18: v22p03a1 (the crossing) */
+#define SKY_OBJ_V22P03A2         146 /* EoS GROUND/v22p03a2.wan: Chapter 18: v22p03a2 (the crossing) */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -239,7 +244,8 @@
 #define SKY_LIVES_SPIRITOMB       249 /* NPC_MIKARUGE: the Sealed Ruin's Spiritomb */
 /* Chapter 15 (documentation/Features/SkyChapter15.md) */
 #define SKY_LIVES_CELEBI          250 /* NPC_SEREBII: the pink Celebi of the future */
-#define SKY_LIVES_KIND_COUNT 104
+#define SKY_LIVES_LAPRAS          251 /* NPC_RAPURASU: the Lapras that carries the team to the Hidden Land */
+#define SKY_LIVES_KIND_COUNT 105
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -1278,6 +1284,7 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH17B_BLUFF_EVENT            EVENT_S07E01A_L001
 #define SKY_CH17B_ROADS_EVENT            EVENT_S07E01A_L002
 #define SKY_CH17B_BEACH_EVENT            EVENT_S07E01A_L003
+#define SKY_CH18_START                   EVENT_S09E01A_L001
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
  * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending

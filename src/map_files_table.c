@@ -2404,5 +2404,19 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EV2102Bm",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_MOONLIT_SEA] = {
+        /* v22p03a: The sea under the moon (chapter 18) */
+        .bplFileName = "EV2203A",
+        .bpcFileName = "EV2203Ac",
+        .bmaFileName = "EV2203Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_SHORE_NIGHT] = {
+        /* p10p01a: The shore at night (chapter 18) */
+        .bplFileName = "EP1001A",
+        .bpcFileName = "EP1001Ac",
+        .bmaFileName = "EP1001Am",
+        .bpaFileNames = {"EP1001A1", NULL, NULL, NULL},
+    },
 #endif
 };

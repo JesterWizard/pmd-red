@@ -287,8 +287,8 @@ ROMS = {
                   driver=drivers.ch17b, frames=200000,
                   what="chapter 17's second half: the guild, the crossroads (23, 2), Sharpedo Bluff (23, 3)"),
     "ch17beach": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH12_START", "DEBUG_BOOT_SCENARIO=23,3"],
-                      driver=drivers.ch17beach, frames=60000,
-                      what="the path to the beach at (23, 3): the demo's end, its save, Continue"),
+                      driver=drivers.ch17beach, frames=250000,
+                      what="the path to the beach at (23, 3): chapter 18 to the Hidden Land's shore, the demo's end"),
     "items": dict(vars=["DEBUG_BOOT_EVENT=SKY_DRENCHED_BLUFF_DEBUG_EVENT", f"DEBUG_BOOT_SEED={BLUFF_SEED}",
                         f"DEBUG_BOOT_LEVEL={BLUFF_LEVEL}", "DEBUG_EOS_ITEMS=1"], driver=drivers.bluff, frames=9000,
                   what="Drenched Bluff B1F-B2F with the EoS items' self-test (src/sky_eos_items.c) at each "

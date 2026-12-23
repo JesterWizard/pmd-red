@@ -309,6 +309,8 @@ enum GroundMapID
     MAP_SKY_HOT_SPRING_SKY,  /* EoS V05P03A: the sky over the Hot Spring */
     MAP_SKY_WORLD_MAP,  /* EoS S01P01A: the world map (Chatot's map) */
     MAP_SKY_THAT_SHAPE,  /* EoS S02P01A: "That shape...": the red backdrop */
+    MAP_SKY_MOONLIT_SEA,  /* EoS V22P03A: The sea under the moon (chapter 18) */
+    MAP_SKY_SHORE_NIGHT,  /* EoS P10P01A: The shore at night (chapter 18) */
     MAP_SKY_GUILD_B2F_CH5,
     MAP_SKY_GUILD_CREW_ROOM_CH5,
     MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH5,
@@ -503,6 +505,8 @@ enum GroundMapID
     MAP_SKY_SHARPEDO_BLUFF_CH18,  /* MAP_SKY_SHARPEDO_BLUFF's files, on chapter 17's station (gs201) */
     MAP_SKY_BLUFF_INSIDE_CH18,  /* MAP_SKY_BLUFF_INSIDE's files, on chapter 17's station (gs201) */
     MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18,  /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13's files, on chapter 17's station (gs201) */
+    MAP_SKY_BEACH_DUSK_CH18B,  /* MAP_SKY_BEACH_DUSK's files, on chapter 18's station (gs202) */
+    MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18B,  /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13's files, on chapter 18's station (gs202) */
 #endif
     MAP_COUNT,
 };

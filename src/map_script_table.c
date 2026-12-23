@@ -900,6 +900,8 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_MAROWAK_DOJO] = &gGroundScript_gs6,
     [MAP_SKY_WORLD_MAP] = &gGroundScript_gs184,
     [MAP_SKY_THAT_SHAPE] = &gGroundScript_gs184,
+    [MAP_SKY_MOONLIT_SEA] = &gGroundScript_gs202,
+    [MAP_SKY_SHORE_NIGHT] = &gGroundScript_gs202,
     [MAP_SKY_GUILD_B2F_CH5] = &gGroundScript_gs184,
     [MAP_SKY_GUILD_CREW_ROOM_CH5] = &gGroundScript_gs184,
     [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH5] = &gGroundScript_gs184,
@@ -1076,5 +1078,7 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_SHARPEDO_BLUFF_CH18] = &gGroundScript_gs201,
     [MAP_SKY_BLUFF_INSIDE_CH18] = &gGroundScript_gs201,
     [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18] = &gGroundScript_gs201,
+    [MAP_SKY_BEACH_DUSK_CH18B] = &gGroundScript_gs202,
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18B] = &gGroundScript_gs202,
 #endif
 };

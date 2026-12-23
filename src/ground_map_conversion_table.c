@@ -2493,6 +2493,22 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
+    [MAP_SKY_MOONLIT_SEA] = {
+        /* EoS V22P03A: The sea under the moon (chapter 18); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_MOONLIT_SEA,
+        .unk6 = -1,
+        .text = _("Moonlit sea"),
+    },
+    [MAP_SKY_SHORE_NIGHT] = {
+        /* EoS P10P01A: The shore at night (chapter 18); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SHORE_NIGHT,
+        .unk6 = -1,
+        .text = _("Shore at night"),
+    },
     [MAP_SKY_GUILD_B2F_CH5] = {
         /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
          * selects chapter 5's station (gs184) */
@@ -3639,6 +3655,22 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
     },
     [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18] = {
         /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13's files, on chapter 17's station (gs201) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_STORM,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_BEACH_DUSK_CH18B] = {
+        /* MAP_SKY_BEACH_DUSK's files, on chapter 18's station (gs202) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BEACH_DUSK,
+        .unk6 = -1,
+        .text = _("Beach"),
+    },
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18B] = {
+        /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13's files, on chapter 18's station (gs202) */
         .unk0 = 1,
         .groundPlaceId = GROUND_PLACE_SCENE,
         .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_STORM,

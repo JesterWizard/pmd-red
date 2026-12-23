@@ -59,10 +59,13 @@ def ch17_second_half(t):
     return f"{r}; then the free roam on the bluff"
 
 
-@check("ch17beach", "The path to the beach at (23, 3) is the demo's end (23, 4); Continue shows the note, then "
-                    "the free roam")
+@check("ch17beach", "The path to the beach at (23, 3) starts chapter 18: the beach, the night, the crossing, to "
+                    "the demo's end (23, 4); Continue shows the note, then the free roam")
 def ch17_beach(t):
-    yield from t.wait_event("ch17_saved")
+    yield from maps_in_order(t, [("m22a0901", "MAP_SKY_BEACH_DUSK_CH18B"), ("c00a0601", "MAP_SKY_GUILD_MESS_HALL"),
+                                 ("m22a1002", "MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18B"),
+                                 ("m22a1003", "MAP_SKY_MOONLIT_SEA"), ("m22a1004", "MAP_SKY_SHORE_NIGHT")],
+                             lambda f: t.events.get("ch17_saved") == f.n)
     sc, where = t.run.data["ch17_saved"]
     expect(sc == (23, 4), f"scenario {sc} at the save")
     yield from t.wait_event("ch17_after_demo")

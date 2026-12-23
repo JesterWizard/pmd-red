@@ -52,6 +52,8 @@ TILE_BUDGET = {"outlaw_board": BOARD_TILES, "outlaw_board_flipped": BOARD_TILES,
                # over the streamed beach (D01P11A, 1651 tiles)
                "sky_flash": 240,
                **{f"sky_flash{i}": 240 for i in range(1, 8)},
+               # over the streamed beach at dusk (chapter 18, m22a0903)
+               "crossing_sea": 240, "crossing_islet": 240,
                # over the guild's B1F, as the board pictures
                "grovyle_picture": BOARD_TILES}
 
@@ -127,6 +129,9 @@ CUTAWAYS = [
 ] + [
     # chapter 11: Grovyle's picture at the guild's meeting (m13a0101 camera2 m16)
     ("grovyle_picture", "v13p01a", 19.5 * 8, 17.5 * 8),
+    # chapter 18: the night the Lapras crosses (m22a0903 camera2 marks)
+    ("crossing_sea",  "v22p01a", 19 * 8, 9.5 * 8),
+    ("crossing_islet", "v22p02a", 25 * 8, 9.5 * 8),
     # chapter 16: the sunrise from the bluff (m20a0205 camera2 m2)
     ("bluff_sunrise", "v21p02a", 20 * 8, 18.5 * 8),
     # chapter 11's M14 part: the underground lake at Quicksand Pit's depths (m14a0601 camera2 m4)

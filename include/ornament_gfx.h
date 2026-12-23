@@ -123,6 +123,16 @@ extern const RGB_Struct gBluffaPal[];
 extern const SiroArchive gAxBluffb;
 extern const SiroArchive gAxBluffview;
 extern const RGB_Struct gBluffviewPal[];
+extern const SiroArchive gAxLapraswake;
+extern const RGB_Struct gLapraswakePal[];
+extern const SiroArchive gAxVoyagea;
+extern const RGB_Struct gVoyageaPal[];
+extern const SiroArchive gAxVoyageb;
+extern const RGB_Struct gVoyagebPal[];
+extern const SiroArchive gAxMoonseaa;
+extern const RGB_Struct gMoonseaaPal[];
+extern const SiroArchive gAxMoonseab;
+extern const RGB_Struct gMoonseabPal[];
 #endif
 extern const SiroArchive gAxFlag00;
 extern const RGB_Struct gFlag01Pal[];

@@ -2163,7 +2163,7 @@ def ch17beach(run):
     yield from ch3_settle(d)
     yield from ch3_goto(d, 27, None)
     yield from ch3_walk(d, "DOWN", 900, lambda f: game.scenario(f) == (23, 4))
-    yield from ch3_story(d, asks("Would you like to save"), free_frames=None, limit=30000)
+    yield from ch3_story(d, asks("Would you like to save"), free_frames=None, limit=200000)
     yield from ch3_story(d, asks("adventure has been saved"), free_frames=None, limit=2000)
     d.post("ch17_saved", (game.scenario(d.f), game.map_name(d.f)))
     yield from d.idle(120)

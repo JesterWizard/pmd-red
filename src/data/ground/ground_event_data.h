@@ -2124,6 +2124,7 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L002[] = { /* 0x8125270
 #include "sky/sky_ch16_events.h"
 #include "sky/sky_ch17_events.h"
 #include "sky/sky_ch17b_events.h"
+#include "sky/sky_ch18_events.h"
 #include "sky/sky_cafe_events.h"
 
 static const struct ScriptCommand s_script_EVENT_M01E01A_L003[] = {
@@ -6376,7 +6377,11 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_S08E01A_L008C] =          { EVENT_S08E01A_L008C,          SCRIPT_TYPE_10, _("EVENT_S08E01A_L008C"),          s_script_EVENT_S08E01A_L008C          },
     [EVENT_S09E01A_START] =          { EVENT_S09E01A_START,          SCRIPT_TYPE_11, _("EVENT_S09E01A_START"),          s_script_EVENT_S09E01A_START          },
     [EVENT_S09E01A_END] =            { EVENT_S09E01A_END,            SCRIPT_TYPE_11, _("EVENT_S09E01A_END"),            s_script_EVENT_S09E01A_END            },
+#ifdef SKY_STORY
+    [EVENT_S09E01A_L001] =           { EVENT_S09E01A_L001,           SCRIPT_TYPE_10, _("EVENT_S09E01A_L001"),           s_script_SKY_CH18_START      },
+#else
     [EVENT_S09E01A_L001] =           { EVENT_S09E01A_L001,           SCRIPT_TYPE_12, _("EVENT_S09E01A_L001"),           s_script_EVENT_S09E01A_L001           },
+#endif
     [EVENT_S09E01A_L002] =           { EVENT_S09E01A_L002,           SCRIPT_TYPE_12, _("EVENT_S09E01A_L002"),           s_script_EVENT_S09E01A_L002           },
     [EVENT_S09E01A_L003] =           { EVENT_S09E01A_L003,           SCRIPT_TYPE_12, _("EVENT_S09E01A_L003"),           s_script_EVENT_S09E01A_L003           },
     [EVENT_S09E01A_L004] =           { EVENT_S09E01A_L004,           SCRIPT_TYPE_10, _("EVENT_S09E01A_L004"),           s_script_EVENT_S09E01A_L004           },

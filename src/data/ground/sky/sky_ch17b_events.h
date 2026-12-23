@@ -78,11 +78,11 @@ static const struct ScriptCommand s_script_SKY_CH17B_ROADS[] = {
     SKY_CH3_FREE_ROAM(MAP_SKY_CROSSROADS, 1),
 };
 
-/* The path down to the beach at (23, 3): EoS EVENT_M22_09_10 opens with chapter
- * 18's card, so the demo ends here ((23, 4): the exits no longer run events). */
+/* The path down to the beach at (23, 3): EoS EVENT_M22_09_10, chapter 18
+ * ((23, 4): the exits no longer run events). */
 static const struct ScriptCommand s_script_SKY_CH17B_BEACH[] = {
     DEBUGINFO_O(14426),
     SET_PLACE_MODE(1),
     SCENARIO_CALC(SCENARIO_MAIN, 23, 4),
-    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
+    JUMP_SCRIPT(SKY_CH18_START),
 };

@@ -1,0 +1,965 @@
+prefix s_gs202_
+debug_file src/data/ground/sky/ground_data_d11p02_station.h
+
+# Explorers of Sky chapter 18, from the beach to the Hidden Land's shore (EoS's m22a0901-1004) on its station gs202
+# (SkyChapter18.md), in play order. Translated by tools/event_editor/eos_import.py
+# --chapter18-station; group 0 is a placeholder (the event scripts,
+# src/data/ground/sky/sky_ch18_events.h, select the scenes' maps).
+# Made by tools/event_editor/ch18/station.py.
+#
+#   group 1  m22a0901  (EoS SCRIPT/D01P11B/m22a0901.ssb)
+#   group 2  m01d0284  (EoS SCRIPT/D01P11B/m01d0284.ssb)
+#   group 3  m22a0903  (EoS SCRIPT/D01P11B/m22a0903.ssb)
+#   group 4  m22a1002  (EoS SCRIPT/G01P07C/m22a1002.ssb)
+#   group 5  m22a1003  (EoS SCRIPT/V22P03A/m22a1003.ssb)
+#   group 6  m22a1004  (EoS SCRIPT/P10P01A/m22a1004.ssb)
+
+```c
+#include "sky_story.h"
+```
+
+```c
+#define NPC_PLAYER 0
+#define NPC_PARTNER 1
+#define NPC_KOFFING 2
+#define NPC_LAPRAS 2
+#define NPC_WIGGLYTUFF 3
+#define NPC_ZUBAT 3
+#define NPC_SKUNTANK 4
+```
+
+# ROTATE_TO_LIVES takes a lives kind, not an NPC slot.
+```c
+#define LIVES_KIND_PLAYER 0
+#define LIVES_KIND_PARTNER 34
+```
+
+script g0_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # placeholder (made by hand)
+    DEBUGINFO line=38
+    SELECT_MAP SKY_GUILD_B2F
+    JUMP_SCRIPT COMMON_ENTER
+end
+
+# ------------------------------------------------------------------------
+# group 1: EoS m22a0901 (D01P11B)
+# ------------------------------------------------------------------------
+
+script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=48
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    BGM_STOP
+    SKY_CHAPTER_CARD 18   # EoS chapter card "Lapras" (back_SetBanner2(LEVEL_V22P01A, 0, 160, 72, 18,)
+    SELECT_MAP SKY_BEACH_DUSK_CH18B   # the chapter card shows at this map load
+    # eos: screen_FadeIn(1, 45); (the chapter card's)
+    # eos: Wait(160); (the chapter card's)
+    # eos: screen_FadeOut(1, 45); (the chapter card's)
+    # eos: Wait(15); (the chapter card's)
+    # eos: back2_SetMode(4); (the top screen)
+    # eos: back2_SetGround(LEVEL_V01P03C); (the top screen's picture: V01P03C; left out as in chapter 1)
+    SELECT_MAP SKY_BEACH_DUSK_CH18B
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    # eos: camera2_SetPositionMark(Position<'m0', 33, 9.5>); (the top screen's view)
+    SKY_CAMERA_SET x=528 y=104   # EoS camera_SetMyself<performer 0>
+    WAIT 1
+    SKY_CAMERA_MOVE dy=4 speed=256   # EoS MovePositionMark<performer 0>(1, Position<'m1', 54, 22.5>);
+    SKY_CAMERA_MOVE_X dx=-208 speed=256
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    # eos: screen2_FadeIn(0, 30); (the top screen)
+    BGM_FADEIN frames=90 song=SKY_OCEAN
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 65   # <- PARTNER done
+    WAIT 20
+    PORTRAIT place=LEFT_BOTTOM_FLIP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" I was hoping to see Grovyle\nhere."
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" I guess he's not here after all..."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 465   # EoS se_Play(8964)
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    WAIT 30
+    MSG_NPC who=PARTNER text=" Speaking of not being here...{WAIT_PRESS}\nThe Krabby aren't here, either."
+    MSG_NPC who=PARTNER text=" They always come out to blow\nbubbles here in the evening."
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    WAIT 15
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    WAIT 30
+    PORTRAIT place=LEFT_BOTTOM_FLIP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" I love seeing their bubbles go\nfloating away in the evening sky."
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Well, that's too bad.{WAIT_PRESS} It's a\nletdown, but..."
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    WAIT 30
+    PORTRAIT place=KEEP who=PARTNER emotion=INSPIRED
+    MSG_NPC who=PARTNER text=" ...Look, {NAME_0}..."
+    MSG_NPC who=PARTNER text=" The sunset is sure pretty."
+    TEXTBOX_CLEAR
+    WAIT 20
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    PORTRAIT place=KEEP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" You know..."
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    WAIT 15
+    FANFARE_PLAY2 SE_SKY_RELIC_FRAGMENT   # EoS se_Play(6410)
+    SELECT_OBJECTS group=-1 sector=1   # EoS supervision_Acting(1)
+    AWAIT_CUE_COND 68 0   # -> G01P01A1_93 (waits until it is ready)
+    WAIT 15
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    ALERT_CUE 64   # -> PARTNER
+    WAIT 20
+    MSG_NPC who=PARTNER text=" It was my dream to solve the\nsecret of my Relic Fragment."
+    MSG_NPC who=PARTNER text=" But I would have never guessed\nthat the Relic Fragment was connected to the\nHidden Land."
+    MSG_NPC who=PARTNER text=" That reminds me..."
+    MSG_NPC who=PARTNER text=" It was here, wasn't it? Where\nKoffing and his sidekick stole my Relic\nFragment?"
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 60
+    # eos: screen2_FadeOut(0, 30); (the top screen)
+    FADE_OUT wait=TRUE frames=30
+    # eos: back2_SetMode(0); (the top screen)
+    RET
+end
+
+script g1_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=150
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=-116 dy=4   # EoS MovePositionMark to Position<'m3', 66.5, 24.5>
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=-76 dy=0   # EoS MovePositionMark to Position<'m5', 57, 24.5>
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    HALT
+end
+
+script g1_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=168
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=-92 dy=4   # EoS MovePositionMark to Position<'m2', 66.5, 24.5>
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=-120 dy=-24   # EoS MovePositionMark to Position<'m4', 51.5, 21.5>
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT LOOK_AROUND_FUNC   # EoS CORO_LOOK_AROUND_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHWEST
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT LOOK_AROUND_FUNC   # EoS CORO_LOOK_AROUND_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=8 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=128 dx=8 dy=8
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=128 dx=-8 dy=-8
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    SELECT_ANIMATION 2
+    HALT
+end
+
+script g1_s1_obj0_g01p01a1   # EoS object G01P01A1_93, layer 1
+    DEBUGINFO line=214
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2): drawn over the map's front layer
+    HALT
+end
+
+actors g1_s0_lives
+    actor kind=0 facing=WEST x=81 y=24.5 script=g1_s0_player   # EoS PLAYER
+    actor kind=34 facing=WEST x=78 y=24.5 script=g1_s0_partner   # EoS ATTENDANT1
+end
+
+objects g1_s1_objs
+    object kind=SKY_OBJ_RELIC_FRAGMENT w=2 h=1 x=54 y=23 script=g1_s1_obj0_g01p01a1   # EoS G01P01A1_93
+end
+
+# ------------------------------------------------------------------------
+# group 2: EoS m01d0284 (D01P11B)
+# ------------------------------------------------------------------------
+
+script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=235
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=ZUBAT id=SKY_LIVES_ZUBAT   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    UPDATE_NAME kind=ACTOR_TYPE who=KOFFING id=SKY_LIVES_KOFFING   # the text names it
+    # eos: back2_SetMode(4); (the top screen)
+    # eos: back2_SetGround(LEVEL_V01P03B); (the top screen's picture: SKY_DUSK; left out as in chapter 1)
+    SELECT_MAP SKY_BEACH_DUSK_CH18B
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    # eos: camera2_SetPositionMark(Position<'m0', 33, 9.5>); (the top screen's view)
+    SKY_CAMERA_SET x=192 y=100   # EoS camera_SetMyself<performer 0>
+    WAIT 1
+    # eos: supervision_SpecialActing(21, 600, 0); (EoS's special effect: not ported)
+    # eos: supervision2_SpecialActing(21, 600, 0); (the top screen)
+    AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> ZUBAT (waits until it is ready)
+    AWAIT_CUE_COND 70 0   # -> KOFFING (waits until it is ready)
+    AWAIT_CUE_COND 72 0   # -> G01P01A1_93 (waits until it is ready)
+    # eos: screen2_FlushOut(1, 0, 8, 0, 0, 0); (the top screen)
+    SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0);
+    # eos: screen2_FadeIn(0, 30); (the top screen)
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    PORTRAIT place=MIDRIGHT_TOP_FLIP who=ZUBAT emotion=NORMAL
+    MSG_NPC who=ZUBAT text=" Sorry, kiddo. We'll take that!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 68 0   # -> ZUBAT (waits until it is ready)
+    AWAIT_CUE 69   # <- ZUBAT done
+    AWAIT_CUE_COND 72 0   # -> G01P01A1_93 (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    PORTRAIT place=MIDLEFT_TOP who=PARTNER emotion=SUPRISED
+    # eos: message_FacePositionOffset(2, 1); (the face stays at its place on the GBA)
+    MSG_NPC who=PARTNER text=" Aaaah!"
+    WAIT 10
+    ALERT_CUE 68   # -> ZUBAT
+    AWAIT_CUE 69   # <- ZUBAT done
+    ALERT_CUE 68   # -> ZUBAT
+    AWAIT_CUE 69   # <- ZUBAT done
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=KOFFING emotion=NORMAL
+    MSG_NPC who=KOFFING text=" Whoa-ho-ho!{WAIT_PRESS} Not gonna make a\nmove to get that back?{WAIT_PRESS} What's the matter?{WAIT_PRESS}\nToo scared?"
+    MSG_NPC who=KOFFING text=" I didn't expect that you'd be such\na big coward!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 70 0   # -> KOFFING (waits until it is ready)
+    AWAIT_CUE 71   # <- KOFFING done
+    ALERT_CUE 68   # -> ZUBAT
+    AWAIT_CUE 69   # <- ZUBAT done
+    MSG_NPC who=KOFFING text=" Come on. Let's get out of here."
+    TEXTBOX_CLEAR
+    ALERT_CUE 70   # -> KOFFING
+    AWAIT_CUE 71   # <- KOFFING done
+    ALERT_CUE 68   # -> ZUBAT
+    AWAIT_CUE 69   # <- ZUBAT done
+    MSG_NPC who=ZUBAT text=" See you around, chicken.{WAIT_PRESS}\nHeh-heh-heh."
+    TEXTBOX_CLEAR
+    ALERT_CUE 70   # -> KOFFING
+    ALERT_CUE 68   # -> ZUBAT
+    # eos: screen2_FadeOut(0, 30); (the top screen)
+    FADE_OUT wait=TRUE frames=30
+    # eos: back2_SetMode(0); (the top screen)
+    # eos: screen2_FlushIn(1, 0, 1, 0, 0, 0); (the top screen)
+    SKY_VISION_TINT on=FALSE   # EoS screen_FlushIn(1, 0, 1, 0, 0, 0);
+    # eos: supervision_SpecialActing(3, 0, 0); (EoS's special effect: not ported)
+    # eos: supervision2_SpecialActing(3, 0, 0); (the top screen)
+    RET
+end
+
+script g2_s0_zubat   # EoS actor NPC_ZUBATTO, layer 0
+    DEBUGINFO line=307
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=ZUBAT id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2): drawn over the map's front layer
+    SELECT_ANIMATION 5
+    AWAIT_CUE 68
+    WALK_RELATIVE speed=256 dx=-28 dy=24
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    MOVE_RELATIVE speed=256 dx=28 dy=-24
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_KOFFING
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHWEST
+    HALT
+end
+
+script g2_s0_koffing   # EoS actor NPC_DOGAASU, layer 0
+    DEBUGINFO line=335
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=KOFFING id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 70
+    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2): drawn over the map's front layer
+    AWAIT_CUE 70
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_ZUBAT
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    WALK_RELATIVE speed=256 dx=-248 dy=20   # EoS MovePositionMark to Position<'m1', 12, 26.5>
+    HALT
+end
+
+script g2_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=353
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2): drawn over the map's front layer
+    AWAIT_CUE 66
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_ZUBAT
+    HALT
+end
+
+script g2_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=367
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2): drawn over the map's front layer
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_ZUBAT
+    HALT
+end
+
+script g2_s0_obj0_g01p01a1   # EoS object G01P01A1_93, layer 0
+    DEBUGINFO line=378
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 72
+    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2): drawn over the map's front layer
+    AWAIT_CUE 72
+    END_DELETE
+end
+
+actors g2_s0_lives
+    actor kind=SKY_LIVES_ZUBAT facing=SOUTHWEST x=43.5 y=21.5 script=g2_s0_zubat   # EoS NPC_ZUBATTO
+    actor kind=SKY_LIVES_KOFFING facing=WEST x=43.5 y=24.5 script=g2_s0_koffing   # EoS NPC_DOGAASU
+    actor kind=34 facing=SOUTHEAST x=35 y=21.5 script=g2_s0_partner   # EoS ATTENDANT1
+    actor kind=0 facing=SOUTHEAST x=31 y=21.5 script=g2_s0_player   # EoS PLAYER
+end
+
+objects g2_s0_objs
+    object kind=SKY_OBJ_RELIC_FRAGMENT w=2 h=1 x=39.5 y=23.5 script=g2_s0_obj0_g01p01a1   # EoS G01P01A1_93
+end
+
+# ------------------------------------------------------------------------
+# group 3: EoS m22a0903 (D01P11B)
+# ------------------------------------------------------------------------
+
+script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=402
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=ZUBAT id=SKY_LIVES_ZUBAT   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SKUNTANK id=SKY_LIVES_SKUNTANK   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    UPDATE_NAME kind=ACTOR_TYPE who=KOFFING id=SKY_LIVES_KOFFING   # the text names it
+    BGM_STOP
+    # eos: back2_SetMode(4); (the top screen)
+    # eos: back2_SetGround(LEVEL_V01P03C); (the top screen's picture: V01P03C; left out as in chapter 1)
+    SELECT_MAP SKY_BEACH_DUSK_CH18B
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    # eos: camera2_SetPositionMark(Position<'m0', 33, 9.5>); (the top screen's view)
+    SKY_CAMERA_SET x=316 y=104   # EoS camera_SetMyself<performer 0>
+    # eos: screen2_FadeIn(0, 30); (the top screen)
+    SKY_AMBIENCE song=SKY_OCEAN frames=90
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    BGM_SWITCH SKY_ON_THE_BEACH_AT_DUSK
+    WAIT 30
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" I remember...{WAIT_PRESS} I was too scared\nto go get it back."
+    MSG_NPC who=PARTNER text=" You gave me courage then,\n{NAME_0}."
+    MSG_NPC who=PARTNER text=" You know, that was how we\nreally started as a team."
+    MSG_NPC who=PARTNER text=" Getting back this Relic Fragment\nwas Team {TEAM_NAME}'s first adventure."
+    MSG_NPC who=PARTNER text=" And now, we're using the same\nRelic Fragment so we can go to the Hidden\nLand."
+    MSG_NPC who=PARTNER text=" If you think about it, it's kind\nof strange."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=PLAYER emotion=NORMAL
+    MSG_QUIET who=PLAYER text="(That's true!)"
+    MSG_QUIET who=PLAYER text="(My adventures with {NAME_1}...)"
+    MSG_QUIET who=PLAYER text="(and searching for the Hidden Land...)"
+    MSG_QUIET who=PLAYER text="(The Relic Fragment was the start of both!)"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 65   # <- PARTNER done
+    WAIT 20
+    MSG_NPC who=PARTNER text=" This pretty sunset..."
+    MSG_NPC who=PARTNER text=" It will be lost if the planet's\nparalysis can't be stopped."
+    MSG_NPC who=PARTNER text=" We have to stop that!{WAIT_PRESS} We can't\nwaste any time finding the Hidden Land."
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    WAIT 30
+    AWAIT_CUE_COND 68 0   # -> G01P01A1_93 (waits until it is ready)
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    WAIT 10
+    FANFARE_PLAY2 SE_SKY_PICK_UP   # EoS se_Play(8710)
+    AWAIT_CUE_COND 68 0   # -> G01P01A1_93 (waits until it is ready)
+    WAIT 10
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    ALERT_CUE 64   # -> PARTNER
+    WAIT 20
+    MSG_NPC who=PARTNER text=" We have to do good tomorrow,\n{NAME_0}!"
+    TEXTBOX_CLEAR
+    WAIT 15
+    AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 65   # <- PARTNER done
+    WAIT 30
+    MSG_QUIET who=PLAYER text="(That's right. We have to try hard.)"
+    MSG_QUIET who=PLAYER text="(I must fulfill the mission that I had before\nlosing my memory.)"
+    MSG_QUIET who=PLAYER text="(My mission with Grovyle...)"
+    MSG_QUIET who=PLAYER text="(A mission to help the Pokémon of this world\nand those of the future...)"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 465   # EoS se_Play(8964)
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    BGM_FADEOUT 120
+    MSG_NPC who=PARTNER text=" What? Say, {NAME_0}..."
+    MSG_NPC who=PARTNER text=" That...{WAIT_PRESS} What is that?"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 67   # <- PLAYER done
+    WAIT 30
+    # eos: screen2_FadeOut(1, 30); (the top screen)
+    FADE_OUT wait=TRUE frames=20   # fade the scene out and back in around the CG
+    SKY_CUTAWAY cg=CROSSING_SEA frames=60   # EoS: the top screen's picture
+    FADE_IN wait=TRUE frames=20
+    # eos: back2_SetBackEffect(2); (the top screen's: no GBA counterpart)
+    # eos: supervision_Acting(1); (the top screen's layer: not shown)
+    # eos: camera2_SetPositionMark(Position<'m2', 19, 9.5>); (the top screen's view)
+    # eos: screen2_FadeIn(1, 30); (the top screen)
+    # eos: screen2_FadeOut(1, 15); (the top screen)
+    FADE_OUT wait=TRUE frames=20   # fade the scene out and back in around the CG
+    SKY_CUTAWAY cg=CROSSING_ISLET frames=60   # EoS: the top screen's picture
+    FADE_IN wait=TRUE frames=20
+    # eos: supervision_RemoveActing(1);
+    # eos: supervision_Acting(2); (the top screen's layer: not shown)
+    # eos: supervision_Acting(3); (the top screen's layer: not shown)
+    # eos: camera2_SetPositionMark(Position<'m5', 25, 9.5>); (the top screen's view)
+    # eos: back2_SetBackEffect(2); (the top screen's: no GBA counterpart)
+    # eos: screen2_FadeIn(1, 15); (the top screen)
+    # eos: screen2_FadeOut(1, 15); (the top screen)
+    FADE_OUT wait=TRUE frames=20   # fade the scene out and back in around the CG
+    SKY_CUTAWAY cg=CROSSING_SEA frames=60   # EoS: the top screen's picture
+    FADE_IN wait=TRUE frames=20
+    # eos: camera2_SetPositionMark(Position<'m6', 19, 9.5>); (the top screen's view)
+    # eos: back2_SetBackEffect(2); (the top screen's: no GBA counterpart)
+    # eos: supervision_RemoveActing(2);
+    # eos: supervision_RemoveActing(3);
+    # eos: supervision_Acting(1); (the top screen's layer: not shown)
+    # eos: screen2_FadeIn(1, 15); (the top screen)
+    # eos: screen2_FadeOut(1, 30); (the top screen)
+    # eos: supervision_RemoveActing(1);
+    # eos: back2_SetGround(LEVEL_V01P03C); (the top screen's picture again)
+    # eos: camera2_SetPositionMark(Position<'m9', 33, 9.5>); (the top screen's view)
+    # eos: screen2_FadeIn(1, 30); (the top screen)
+    WAIT 30
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    MSG_NPC who=PARTNER text=" What could it be...?"
+    MSG_NPC who=PARTNER text=" It looks like it's swimming\nacross the sunset..."
+    MSG_NPC who=PARTNER text=" I think it's a Pokémon..."
+    MSG_NPC who=PARTNER text=" Well...{WAIT_PRESS}that's a little strange..."
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    WAIT 30
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    ALERT_CUE 66   # -> PLAYER
+    MSG_NPC who=PARTNER text=" The sun's almost gone."
+    MSG_NPC who=PARTNER text=" We should go back to the\nguild soon."
+    TEXTBOX_CLEAR
+    WAIT 15
+    AWAIT_CUE_COND 66 0   # -> PLAYER (waits until it is ready)
+    WAIT 15
+    ALERT_CUE 64   # -> PARTNER
+    AWAIT_CUE 65   # <- PARTNER done
+    WAIT 90
+    SKY_CAMERA_MOVE dy=4 speed=256   # EoS MovePositionMark<performer 0>(1, Position<'m10', 31.5, 22.5>);
+    SKY_CAMERA_MOVE_X dx=-176 speed=256
+    WAIT 177   # EoS WaitExecutePerformer(0): the rest of the camera's move
+    SKY_AMBIENCE_FADEOUT 120
+    AWAIT_CUE_COND 76 0   # -> SKUNTANK (waits until it is ready)
+    WAIT 10
+    AWAIT_CUE_COND 78 0   # -> ZUBAT (waits until it is ready)
+    WAIT 15
+    AWAIT_CUE_COND 80 0   # -> KOFFING (waits until it is ready)
+    AWAIT_CUE_COND 76 0   # -> SKUNTANK (waits until it is ready)
+    AWAIT_CUE_COND 78 0   # -> ZUBAT (waits until it is ready)
+    AWAIT_CUE 81   # <- KOFFING done
+    PORTRAIT place=RIGHT_BOTTOM who=SKUNTANK emotion=NORMAL
+    MSG_NPC who=SKUNTANK text=" Chaw-haw-haw!"
+    MSG_NPC who=SKUNTANK text=" The Krabby weren't around\nfor a good reason!"
+    MSG_NPC who=SKUNTANK text=" They ran off! Scared of us!\nChaw-haw!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=CENTERLEFT_CENTER who=KOFFING emotion=NORMAL
+    MSG_NPC who=KOFFING text=" Whoa-ho-ho!{WAIT_PRESS} But, Chief!"
+    MSG_NPC who=KOFFING text=" That old-timer Torkoal wasn't\nlying to us, after all."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=LEFT_BOTTOM_2 who=ZUBAT emotion=NORMAL
+    MSG_NPC who=ZUBAT text=" Heh-heh!{WAIT_PRESS} That junk we stole\nback then..."
+    MSG_NPC who=ZUBAT text=" I didn't know it was going to\nbe something that valuable."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=SKUNTANK text=" So what? We'll get that Relic\nFragment from them one way or another."
+    MSG_NPC who=SKUNTANK text=" That means the Hidden Land is\ngoing to be explored by..."
+    MSG_NPC who=SKUNTANK text=" None other than us, Team Skull!\nChaw-haw-haw!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=KOFFING text=" Whoa-ho-ho!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=ZUBAT text=" Heh-heh-heh!"
+    TEXTBOX_CLEAR
+    # eos: screen2_FadeOut(0, 90); (the top screen)
+    FADE_OUT wait=TRUE frames=90
+    # eos: back2_SetMode(0); (the top screen)
+    WAIT 60
+    RET
+end
+
+script g3_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=578
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHEAST
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=128 dx=8 dy=8
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=128 dx=-8 dy=-8
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    SELECT_ANIMATION 2
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT QUESTION_FUNC
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT LOOK_AROUND_FUNC   # EoS CORO_LOOK_AROUND_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=24 dy=24
+    WALK_RELATIVE speed=256 dx=136 dy=0
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    HALT
+end
+
+script g3_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=620
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PARTNER
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=160 dy=0
+    HALT
+end
+
+script g3_s0_zubat   # EoS actor NPC_ZUBATTO, layer 0
+    DEBUGINFO line=637
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=ZUBAT id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 78
+    WALK_RELATIVE speed=256 dx=32 dy=-32
+    AWAIT_CUE 78
+    WALK_RELATIVE speed=256 dx=32 dy=-44   # EoS MovePositionMark to Position<'m12', 28, 22.5>
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    HALT
+end
+
+script g3_s0_koffing   # EoS actor NPC_DOGAASU, layer 0
+    DEBUGINFO line=650
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=KOFFING id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 80
+    WALK_RELATIVE speed=256 dx=0 dy=-32
+    WALK_RELATIVE speed=256 dx=76 dy=-32   # EoS MovePositionMark to Position<'m13', 31.5, 25>
+    AWAIT_CUE_COND 81 0   # done: the station waits for this
+    HALT
+end
+
+script g3_s0_skuntank   # EoS actor NPC_SUKATANKU, layer 0
+    DEBUGINFO line=662
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=SKUNTANK id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 76
+    WALK_RELATIVE speed=256 dx=32 dy=-32
+    AWAIT_CUE 76
+    WALK_RELATIVE speed=256 dx=64 dy=-36   # EoS MovePositionMark to Position<'m11', 35, 22.5>
+    HALT
+end
+
+script g3_s0_obj0_g01p01a1   # EoS object G01P01A1_93, layer 0
+    DEBUGINFO line=674
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2): drawn over the map's front layer
+    AWAIT_CUE 68
+    END_DELETE
+end
+
+script g3_s1_obj0_v22p01a1   # EoS object V22P01A1_273, layer 1
+    DEBUGINFO line=683
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 70
+    WALK_RELATIVE speed=38 dx=32 dy=4   # EoS MovePositionMark to Position<'m1', 12, 16.5>
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    WALK_RELATIVE speed=38 dx=100 dy=0
+    END_DELETE   # EoS supervision_RemoveActing(1)
+end
+
+script g3_s2_obj0_v22p02a1   # EoS object V22P02A1_274, layer 2
+    DEBUGINFO line=694
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 72
+    SELECT_ANIMATION 1
+    WALK_RELATIVE speed=102 dx=168 dy=4   # EoS MovePositionMark to Position<'m3', 34, 18.5>
+    AWAIT_CUE_COND 73 0   # done: the station waits for this
+    AWAIT_CUE 72
+    WALK_RELATIVE speed=38 dx=100 dy=0
+    END_DELETE   # EoS supervision_RemoveActing(2)
+end
+
+script g3_s3_obj0_v22p02a2   # EoS object V22P02A2_278, layer 3
+    DEBUGINFO line=706
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 74
+    WALK_RELATIVE speed=102 dx=168 dy=4   # EoS MovePositionMark to Position<'m4', 34, 18.5>
+    AWAIT_CUE 74
+    WALK_RELATIVE speed=38 dx=100 dy=0
+    END_DELETE   # EoS supervision_RemoveActing(3)
+end
+
+actors g3_s0_lives
+    actor kind=34 facing=SOUTHEAST x=51.5 y=21.5 script=g3_s0_partner   # EoS ATTENDANT1
+    actor kind=0 facing=NORTHWEST x=57 y=24.5 script=g3_s0_player   # EoS PLAYER
+    actor kind=SKY_LIVES_ZUBAT facing=NORTHEAST x=20 y=32.5 script=g3_s0_zubat   # EoS NPC_ZUBATTO
+    actor kind=SKY_LIVES_KOFFING facing=NORTHEAST x=22 y=33.5 script=g3_s0_koffing   # EoS NPC_DOGAASU
+    actor kind=SKY_LIVES_SKUNTANK facing=NORTHEAST x=23 y=31.5 script=g3_s0_skuntank   # EoS NPC_SUKATANKU
+end
+
+objects g3_s0_objs
+    object kind=SKY_OBJ_RELIC_FRAGMENT w=2 h=1 x=54 y=23 script=g3_s0_obj0_g01p01a1   # EoS G01P01A1_93
+end
+
+objects g3_s1_objs
+    object kind=SKY_OBJ_V22P01A1 w=2 h=1 x=8 y=16.5 script=g3_s1_obj0_v22p01a1   # EoS V22P01A1_273
+end
+
+objects g3_s2_objs
+    object kind=SKY_OBJ_V22P02A1 w=2 h=1 x=13 y=18.5 script=g3_s2_obj0_v22p02a1   # EoS V22P02A1_274
+end
+
+objects g3_s3_objs
+    object kind=SKY_OBJ_V22P02A2 w=2 h=1 x=13 y=18.5 script=g3_s3_obj0_v22p02a2   # EoS V22P02A2_278
+end
+
+# ------------------------------------------------------------------------
+# group 4: EoS m22a1002 (G01P07C)
+# ------------------------------------------------------------------------
+
+script g4_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=744
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    BGM_STOP
+    # eos: back2_SetMode(4); (the top screen)
+    # eos: back2_SetGround(LEVEL_V02P06A); (the top screen's picture: NIGHT_SKY; left out as in chapter 1)
+    # eos: camera2_SetPositionMark(Position<'m0', 19.5, 15.5>); (the top screen's view)
+    # eos: screen2_FadeIn(1, 60); (the top screen)
+    WAIT 150
+    # eos: screen2_FadeOut(1, 60); (the top screen)
+    # eos: back2_SetMode(0); (the top screen)
+    SELECT_MAP SKY_GUILD_CREW_ROOM_NIGHT_CH18B
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=64 y=108   # EoS camera_SetMyself<performer 0>
+    AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    WAIT 30
+    FADE_IN wait=TRUE frames=60   # EoS screen_FadeChange(1, 60, 0, 192); (to full brightness)
+    SET_PLACE_MODE 4
+    WAIT 180
+    FADE_OUT wait=TRUE frames=60
+    WAIT 30
+    RET
+end
+
+script g4_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=770
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    SELECT_ANIMATION 30   # EoS SetAnimation(62): asleep
+    HALT
+end
+
+script g4_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=779
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    SELECT_ANIMATION 30   # EoS SetAnimation(62): asleep
+    HALT
+end
+
+actors g4_s0_lives
+    actor kind=0 facing=EAST x=25.5 y=23 script=g4_s0_player   # EoS PLAYER
+    actor kind=34 facing=WEST x=19.5 y=23 script=g4_s0_partner   # EoS ATTENDANT1
+end
+
+# ------------------------------------------------------------------------
+# group 5: EoS m22a1003 (V22P03A)
+# ------------------------------------------------------------------------
+
+script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=797
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    BGM_STOP
+    SELECT_MAP SKY_MOONLIT_SEA
+    SELECT_OBJECTS group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=36 y=40   # EoS camera_SetMyself<performer 0>
+    AWAIT_CUE_COND 64 0   # -> V22P03A1_279 (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> V22P03A2_280 (waits until it is ready)
+    BGM_FADEIN frames=90 song=SKY_OCEAN
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    AWAIT_CUE_COND 66 0   # -> V22P03A2_280 (waits until it is ready)
+    SKY_CAMERA_MOVE dy=4 speed=76   # EoS MovePositionMark<performer 0>(0.2969, Position<'m1', 38, 14.5>);
+    SKY_CAMERA_MOVE_X dx=156 speed=76
+    WAIT 360
+    FADE_OUT wait=TRUE frames=60
+    RET
+end
+
+script g5_s0_obj0_v22p03a1   # EoS object V22P03A1_279, layer 0
+    DEBUGINFO line=818
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(1024): drawn over the map's front layer
+    HALT
+end
+
+script g5_s0_obj1_v22p03a2   # EoS object V22P03A2_280, layer 0
+    DEBUGINFO line=826
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(8): drawn over the map's front layer
+    WALK_RELATIVE speed=76 dx=48 dy=4   # EoS MovePositionMark to Position<'m0', 19, 15.5>
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=76 dx=160 dy=0
+    HALT
+end
+
+objects g5_s0_objs
+    object kind=SKY_OBJ_V22P03A1 w=2 h=1 x=47 y=23.5 script=g5_s0_obj0_v22p03a1   # EoS V22P03A1_279
+    object kind=SKY_OBJ_V22P03A2 w=2 h=1 x=13 y=15.5 script=g5_s0_obj1_v22p03a2   # EoS V22P03A2_280
+end
+
+# ------------------------------------------------------------------------
+# group 6: EoS m22a1004 (P10P01A)
+# ------------------------------------------------------------------------
+
+script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=846
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=WIGGLYTUFF id=SKY_LIVES_WIGGLYTUFF   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=LAPRAS id=SKY_LIVES_LAPRAS   # the text names it
+    BGM_SWITCH SKY_OCEAN
+    SELECT_MAP SKY_SHORE_NIGHT
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=68 y=56   # EoS camera_SetMyself<performer 0>
+    WAIT 1
+    AWAIT_CUE_COND 64 0   # -> LAPRAS (waits until it is ready)
+    # eos: SetEffect<actor ACTOR_NPC_RAPURASU>(646, 4); (an emote with no counterpart here)
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    AWAIT_CUE_COND 64 0   # -> LAPRAS (waits until it is ready)
+    AWAIT_CUE 65   # <- LAPRAS done
+    WAIT 30
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=WIGGLYTUFF emotion=NORMAL
+    MSG_NPC who=WIGGLYTUFF text=" Lapras!{WAIT_PRESS} Long time no see! ♪"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=LEFT_BOTTOM_2 who=LAPRAS emotion=NORMAL
+    MSG_NPC who=LAPRAS text=" It's been too long, Wigglytuff.{WAIT_PRESS}\nYou look well."
+    MSG_NPC who=LAPRAS text=" Is Chatot doing well too?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=WIGGLYTUFF text=" Yes!{WAIT_PRESS} Very well! ♪"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=LAPRAS text=" I'm glad to hear that!"
+    MSG_NPC who=LAPRAS text=" I've always meant to thank you."
+    MSG_NPC who=LAPRAS text=" I deeply appreciate the promise\nyou made...and upheld for all this time."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=WIGGLYTUFF text=" No problem! ♪ No big deal! ♪"
+    MSG_NPC who=WIGGLYTUFF text=" But today...{WAIT_PRESS} I am here to see\nyou about that promise."
+    MSG_NPC who=WIGGLYTUFF text=" We find ourselves in a situation\nwhere we can't afford to uphold that promise.\nI suspect that you know why."
+    MSG_NPC who=WIGGLYTUFF text=" So please tell me..."
+    MSG_NPC who=WIGGLYTUFF text=" about that...{WAIT_PRESS}strange pattern we\nonce saw."
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 120
+    FADE_OUT wait=TRUE frames=90
+    WAIT 60
+    SCENARIO_CALC SCENARIO_MAIN 24 0   # EoS scenario numbers
+    RET
+end
+
+script g6_s0_wigglytuff   # EoS actor NPC_PUKURIN, layer 0
+    DEBUGINFO line=890
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=WIGGLYTUFF id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g6_s0_lapras   # EoS actor NPC_RAPURASU, layer 0
+    DEBUGINFO line=898
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=LAPRAS id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    CLEAR_OBJ_FLAGS 0x1000000   # EoS ResetOutputAttribute<actor ACTOR_NPC_RAPURASU>(256);: no shadow
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=128 dx=132 dy=4   # EoS MovePositionMark to Position<'m0', 20.5, 15.5>
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    HALT
+end
+
+actors g6_s0_lives
+    actor kind=SKY_LIVES_WIGGLYTUFF facing=WEST x=27 y=15.5 script=g6_s0_wigglytuff   # EoS NPC_PUKURIN
+    actor kind=SKY_LIVES_LAPRAS facing=EAST x=4 y=15.5 script=g6_s0_lapras   # EoS NPC_RAPURASU
+end
+
+stations
+    g0_s0_station
+    g1_s0_station
+    g2_s0_station
+    g3_s0_station
+    g4_s0_station
+    g5_s0_station
+    g6_s0_station
+end
+
+sectors g0
+    sector station=0
+end
+
+sectors g1
+    sector actors=g1_s0_lives station=1
+    sector objects=g1_s1_objs
+end
+
+sectors g2
+    sector actors=g2_s0_lives objects=g2_s0_objs station=2
+end
+
+sectors g3
+    sector actors=g3_s0_lives objects=g3_s0_objs station=3
+    sector objects=g3_s1_objs
+    sector objects=g3_s2_objs
+    sector objects=g3_s3_objs
+end
+
+sectors g4
+    sector actors=g4_s0_lives station=4
+end
+
+sectors g5
+    sector objects=g5_s0_objs station=5
+end
+
+sectors g6
+    sector actors=g6_s0_lives station=6
+end
+
+groups
+    g0
+    g1
+    g2
+    g3
+    g4
+    g5
+    g6
+end
