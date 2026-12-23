@@ -145,6 +145,11 @@ def main():
     s, n = re.subn(r'    ASK2 [^\n]*Would you like to save your adventure\?"\n(?:(?!    RET\n).*\n)*?    RET\n(?=end\n\nscript g20_)',
                    "    # eos: CORO_HANYOU_SAVE_FUNC (the demo's end saves)\n    RET\n", s)
     assert n == 1, "m23a1008's save"
+    # m23a1003 ends in a white-out; a scene's FADE_IN does not lift it, so the next
+    # one (m23a1007) clears the white under its black first
+    a = s.index("script g19_s0_station ")
+    b = s.index("    FADE_OUT wait=TRUE frames=0\n", a) + len("    FADE_OUT wait=TRUE frames=0\n")
+    s = s[:b] + "    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)\n" + s[b:]
     s = add_free_roams(s, sys.argv[1])
     lines = s.split("\n")
     for i, ln in enumerate(lines):

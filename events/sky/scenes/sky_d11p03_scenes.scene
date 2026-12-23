@@ -4921,6 +4921,7 @@ script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO line=4921
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     UPDATE_NAME kind=ACTOR_TYPE who=GROVYLE id=SKY_LIVES_GROVYLE   # the text names it
     BGM_STOP
@@ -4967,7 +4968,7 @@ script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g19_s1_obj0_v23p04a1   # EoS object V23P04A1_281, layer 1
-    DEBUGINFO line=4970
+    DEBUGINFO line=4971
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V23P04A1_281)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(64): drawn over the map's front layer
@@ -4985,7 +4986,7 @@ script g19_s1_obj0_v23p04a1   # EoS object V23P04A1_281, layer 1
 end
 
 script g19_s2_obj0_v23p04a2   # EoS object V23P04A2_284, layer 2
-    DEBUGINFO line=4988
+    DEBUGINFO line=4989
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object V23P04A2_284)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(128): drawn over the map's front layer
@@ -5011,7 +5012,7 @@ end
 # ------------------------------------------------------------------------
 
 script g20_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5014
+    DEBUGINFO line=5015
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -5108,7 +5109,7 @@ script g20_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g20_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=5111
+    DEBUGINFO line=5112
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5126,7 +5127,7 @@ script g20_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g20_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=5129
+    DEBUGINFO line=5130
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5153,7 +5154,7 @@ script g20_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g20_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
-    DEBUGINFO line=5156
+    DEBUGINFO line=5157
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=GROVYLE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5169,7 +5170,7 @@ script g20_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
 end
 
 script g20_s0_lapras   # EoS actor NPC_RAPURASU, layer 0
-    DEBUGINFO line=5172
+    DEBUGINFO line=5173
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=LAPRAS id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5182,7 +5183,7 @@ script g20_s0_lapras   # EoS actor NPC_RAPURASU, layer 0
 end
 
 script g20_s0_obj0_p11p01a3   # EoS object P11P01A3_146, layer 0
-    DEBUGINFO line=5185
+    DEBUGINFO line=5186
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
@@ -5203,13 +5204,13 @@ end
 # ------------------------------------------------------------------------
 
 script g21_way_on control=GETOUT_NORMAL type=SCRIPT_TYPE_07   # EoS D25P11A: the way on
-    DEBUGINFO line=5206
+    DEBUGINFO line=5207
     EXECUTE_FUNCTION SKY_CH18_CAVE_ON_EVENT   # the event asks, under the scene's actors
     HALT
 end
 
 script g21_rock   # EoS D25P11A enter06
-    DEBUGINFO line=5212
+    DEBUGINFO line=5213
     WAIT 1
     FANFARE_PLAY2 302   # EoS se_Play(16130)
     ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}What would you like to do?"
@@ -5251,7 +5252,7 @@ script g21_rock   # EoS D25P11A enter06
 end
 
 script g21_talk_um2301   # EoS D25P11A um2301 (NPC_DIGUDA)
-    DEBUGINFO line=5254
+    DEBUGINFO line=5255
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_DIGLETT
     WAIT 1
     SELECT_ANIMATION 2
@@ -5262,7 +5263,7 @@ script g21_talk_um2301   # EoS D25P11A um2301 (NPC_DIGUDA)
 end
 
 script g21_talk_um2302   # EoS D25P11A um2302 (NPC_PERAPPU)
-    DEBUGINFO line=5265
+    DEBUGINFO line=5266
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_CHATOT
     WAIT 1
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
@@ -5273,7 +5274,7 @@ script g21_talk_um2302   # EoS D25P11A um2302 (NPC_PERAPPU)
 end
 
 script g21_talk_um2303   # EoS D25P11A um2303 (NPC_BIPPA)
-    DEBUGINFO line=5276
+    DEBUGINFO line=5277
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_BIDOOF
     WAIT 1
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=NORMAL
@@ -5283,7 +5284,7 @@ script g21_talk_um2303   # EoS D25P11A um2303 (NPC_BIPPA)
 end
 
 script g21_talk_um2304   # EoS D25P11A um2304 (NPC_DAGUTORIO)
-    DEBUGINFO line=5286
+    DEBUGINFO line=5287
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_DUGTRIO
     WAIT 1
     JUMP_SCRIPT END_TALK
@@ -5327,7 +5328,7 @@ actors g21_s11_lives   # by the rock (Continue)
 end
 
 script g21_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # Brine Cave's way in (EoS D25P11A)
-    DEBUGINFO line=5330
+    DEBUGINFO line=5331
     SELECT_MAP SKY_BRINE_CAVE_MOUTH
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     SELECT_OBJECTS group=-1 sector=1   # the Kangaskhan Rock
@@ -5360,13 +5361,13 @@ end
 # ------------------------------------------------------------------------
 
 script g22_way_on control=GETOUT_NORMAL type=SCRIPT_TYPE_07   # EoS D26P21A: the way on
-    DEBUGINFO line=5363
+    DEBUGINFO line=5364
     EXECUTE_FUNCTION SKY_CH18_LOWER_ON_EVENT   # the event asks, under the scene's actors
     HALT
 end
 
 script g22_rock   # EoS D26P21A enter02
-    DEBUGINFO line=5369
+    DEBUGINFO line=5370
     WAIT 1
     FANFARE_PLAY2 302   # EoS se_Play(16130)
     ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Would you like to save your adventure?"
@@ -5408,7 +5409,7 @@ actors g22_s11_lives   # by the rock (Continue)
 end
 
 script g22_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the stop before Lower Brine Cave (EoS D26P21A)
-    DEBUGINFO line=5411
+    DEBUGINFO line=5412
     SELECT_MAP SKY_LOWER_BRINE_STOP
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     SELECT_OBJECTS group=-1 sector=1   # the Kangaskhan Rock
