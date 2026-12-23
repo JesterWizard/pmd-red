@@ -700,6 +700,7 @@ OBJECT_ANIMS_KIND = {
     # chapter 18's beam of light (v23p04a1): 17 it shoots down (once), 2 it holds (loop), 19 it
     # thins away (once)
     "SKY_OBJ_V23P04A1": {17: 3, 2: 2, 19: 5},
+    "SKY_OBJ_V23P04A2": {19: 5},   # the swimmer, nearer
 }
 EFFECTS_NO_PICTURE = {"TWO_ARROWS_AT_SIDE_LEFT", "TWO_ARROWS_AT_SIDE_RIGHT"}
 # EoS effects drawn from EoS's own sprites (tools/make_sky_eos_effects.py)
