@@ -62,28 +62,6 @@ static u32 GetAxGfxByteCount(const u8 *gfx, u32 storedCount)
     return storedCount;
 }
 
-#ifdef SKY_STORY
-/* A crowded ground scene animates more sprites than there are cache lines. One
- * that loses its line is noted here, to decompress its anim again before it
- * reads it (its activeAnimData still points into the line). */
-#define AX_ANIM_VICTIMS 12
-static EWRAM_DATA const u8 *sAxAnimCacheSrc[AX_ANIM_CACHE_SLOTS] = {0};
-static EWRAM_DATA struct { axdata *ax; const u8 *src; } sAxAnimVictims[AX_ANIM_VICTIMS] = {0};
-static EWRAM_DATA u32 sAxAnimVictimCursor = 0;
-#endif
-
-#ifdef SKY_STORY
-static void ForgetAxAnimVictim(axdata *ax)
-{
-    u32 i;
-
-    for (i = 0; i < AX_ANIM_VICTIMS; i++) {
-        if (sAxAnimVictims[i].ax == ax)
-            sAxAnimVictims[i].ax = NULL;
-    }
-}
-#endif
-
 static u8 *ClaimAxAnimCache(axdata *ax)
 {
     s32 i;
@@ -103,13 +81,6 @@ static u8 *ClaimAxAnimCache(axdata *ax)
 
     // All slots busy: steal round-robin (busy ground scenes).
     slot = sAxAnimCacheCursor++ % AX_ANIM_CACHE_SLOTS;
-#ifdef SKY_STORY
-    {
-        u32 v = sAxAnimVictimCursor++ % AX_ANIM_VICTIMS;
-        sAxAnimVictims[v].ax = sAxAnimCacheOwner[slot];
-        sAxAnimVictims[v].src = sAxAnimCacheSrc[slot];
-    }
-#endif
     sAxAnimCacheOwner[slot] = ax;
     return sAxAnimCacheData[slot];
 }
@@ -129,35 +100,10 @@ static const ax_anim *ResolveAxAnimData(axdata *ax, const ax_anim *anim)
         return sAxAnimFallback;
 
     cache = ClaimAxAnimCache(ax);
-#ifdef SKY_STORY
-    sAxAnimCacheSrc[(cache - sAxAnimCacheData[0]) / AX_ANIM_CACHE_SIZE] = data;
-#endif
     // Skip GMLZ tag; BIOS wants a standard 0x10 LZ77 stream (4-byte aligned).
     LZ77UnCompWram(data + 4, cache);
     return (const ax_anim *)cache;
 }
-
-#ifdef SKY_STORY
-static void RestoreAxAnim(axdata *ax)
-{
-    const u8 *ptr = (const u8 *)ax->activeAnimData;
-    u32 offset = ptr - sAxAnimCacheData[0];
-    u32 i;
-
-    if (offset >= sizeof(sAxAnimCacheData) || sAxAnimCacheOwner[offset / AX_ANIM_CACHE_SIZE] == ax)
-        return;
-
-    for (i = 0; i < AX_ANIM_VICTIMS; i++) {
-        if (sAxAnimVictims[i].ax == ax) {
-            const u8 *anim = (const u8 *)ResolveAxAnimData(ax, (const ax_anim *)sAxAnimVictims[i].src);
-            sAxAnimVictims[i].ax = NULL;
-            ax->nextAnimData = (const ax_anim *)anim;
-            ax->activeAnimData = (const ax_anim *)(anim + offset % AX_ANIM_CACHE_SIZE);
-            return;
-        }
-    }
-}
-#endif
 
 static void sub_800561C(const EfoFileData *, s32 vramIdx, s32 brightness, const RGB_Struct *ramp);
 
@@ -684,9 +630,6 @@ void AxResInit(axdata *a0, axmain *a1, u32 a2, u32 direction, u32 a4, u32 sprite
     if (a2 >= a1->animCount)
         a2 = (a2 == 13 && a1->animCount > 5) ? 5 : (a1->animCount > 7 ? 7 : 0);
 #endif
-#ifdef SKY_STORY
-    ForgetAxAnimVictim(a0);
-#endif
     a0->nextAnimData = ResolveAxAnimData(a0, a1->animations[a2][direction]);
     a0->activeAnimData = a0->nextAnimData;
     a0->poseData = a1->poses;
@@ -717,9 +660,6 @@ static void AxResInitUnoriented(axdata *a0, EfoFileData *a1, u32 a2, u32 a3, u32
     a0->sub1.unkC = 0;
     a0->sub1.unk10 = 0;
     a0->totalFrames = 0;
-#ifdef SKY_STORY
-    ForgetAxAnimVictim(a0);
-#endif
     a0->nextAnimData = ResolveAxAnimData(a0, a1->animations[a2][0]);
     a0->activeAnimData = a0->nextAnimData;
     a0->poseData = a1->poses;
@@ -750,9 +690,6 @@ void RunAxAnimationFrame(axdata *a0)
             return;
     }
 
-#ifdef SKY_STORY
-    RestoreAxAnim(a0);
-#endif
     if (a0->activeAnimData->frames == 0) {
         if (!(a0->flags & 0x1000)) {
             a0->flags |= 0x2000;
@@ -765,9 +702,6 @@ void RunAxAnimationFrame(axdata *a0)
 
     a0->flags |= 0x800;
 
-#ifdef SKY_STORY
-    RestoreAxAnim(a0);
-#endif
     aData = a0->activeAnimData;
     a0->animFrames = aData->frames;
     a0->sub1.poseId = aData->poseId;

@@ -489,13 +489,6 @@ s32 GroundObject_Add(s32 id_, const GroundObjectData *objectData, s32 group_, s3
         parent->unk13E = 0x800;
         parent->directionRelated = 1;
         parent->unk140 = 0;
-#ifdef SKY_STORY
-        /* The Dimensional Hole keeps its sprite slot while the camera is away
-         * (as the actors do): a sprite evicted for a newcomer only comes back
-         * on a new animation. */
-        if (parent->kind == SKY_OBJ_DIMENSION_HOLE)
-            parent->flags |= 0x20000000;
-#endif
         sub_80A75CC(&parent->unk144,id,parent->kind, parent->flags);
       }
 

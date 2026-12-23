@@ -9,7 +9,7 @@ ROM faints at the peak and plays the faint path (EVENT_M03_07A / 07B)."""
 import numpy as np
 from PIL import Image
 
-from game import GROUND_LIVES, ROOT
+from game import ROOT
 from harness import check, expect, fail
 from probes import dialogue_ready
 
@@ -106,7 +106,7 @@ def ch3_npc_idle(t):
     f = yield from t.wait_event("square_idle")
     base = f.u32(t.game.syms["gGroundLives"])
     still, idle = [], 0
-    for i in range(GROUND_LIVES):
+    for i in range(24):
         e = f.read(base + i * 0x1F4, 0x1F4)
         idn, kind, _, _, species = struct.unpack_from("<hhhhh", e, 0)
         if idn == -1 or kind < 150:   # the team and Red's kinds; the sky townsfolk are 150+

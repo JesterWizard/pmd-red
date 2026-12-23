@@ -32,31 +32,17 @@ team into the Dimensional Hole. There are no new dungeons. The demo ends at
   file stem must start with `E`: the sky rows of `ground_files_table.c` are
   one sorted block). The others are gs195 ids of maps already there
   (`MAP_SKY_*_CH13`).
-- **Crowds**: the town square holds more than Red does. In the sky build
-  there are 25 ground actor slots (src/ground_lives.c) and 34 sprite slots,
-  the last five on the OBJ tiles from 0x200 (src/ground_sprite.c). More
-  sprites animate than the 24-line anim cache holds, so a sprite that loses
-  its line decompresses it again (src/sprite.c).
-- **The Dimensional Hole** uses Red's overworld palette 9: the totem poles
-  hold both extend palettes, and a third is a fatal error. It keeps its
-  sprite slots while off screen (src/ground_object.c).
-- **Dusknoir's grab** (SetAnimation 27, 28, 50) is his EoS ground groups 18,
-  19 and 25: `tools/convert_eos_wan_to_ax.py convert EOS.nds 519 dusknoir
-  --palette 6 --max-tiles 0 --ground-groups 18,19,25`, then
-  `tools/compress_ax_anims.py`.
-- **Staging**: `station.py`'s `SCRIPT_FIXES` keeps the capture's walk-out
-  actors apart.
-- **The pull** (m16a0702): EoS's MoveSpecial paths as `station.py`'s `PULLS`,
-  measured on the DS. Dusknoir, the partner and the hero drift in from outside
-  the view to its centre 16 frames apart, turning a quarter every 2 frames,
-  and vanish there.
+- **Crowds**: m16a0102's town square holds more actors than the 21 NPC
+  slots; in the sky build the team's two slots are used when they are free
+  (src/ground_lives.c).
 - **Free roam**: EoS's um16 sectors 1 ((17, 1)) and 3 ((17, 3)) in chapter
   3's station file: `tools/event_editor/ch3/free_roam.py EOS.nds`, then
   `tools/event_editor/ch13/free_roam_splice.py EOS.nds`.
 
 ## Approximations
 
-- Grovyle's bound pose is not drawn.
+- The Dimensional Hole's pull (EoS's special actor path) and Grovyle's bound
+  pose are not drawn; the Dimensional Hole is an object from `t01p01a5.wan`.
 - Talk commands with no GBA counterpart are left as `TODO eos` comments in
   the free roam's talk scripts, as in earlier chapters.
 - EoS also opens Crystal Cave and Crystal Crossing for jobs in this chapter;

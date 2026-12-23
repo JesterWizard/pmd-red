@@ -4,7 +4,6 @@ gSkySpriteMissCount; the Decoy doll stands in for them)."""
 
 import struct
 
-from game import GROUND_LIVES
 from harness import check, fail
 
 # every sky ROM the suite plays (run.py's ROMS)
@@ -71,7 +70,7 @@ def diglett_head_out(t):
     f = yield from t.wait(lambda f: "HOORAY" in (f.text or ""), "the address's 'HOORAY!'")
     base = f.u32(t.game.syms["gGroundLives"])   # GroundLive: stride 0x1F4, kind at 2
     kinds = {}
-    for i in range(GROUND_LIVES):
+    for i in range(24):
         e = f.read(base + i * 0x1F4, 0x1F4)
         if struct.unpack_from("<h", e, 0)[0] != -1:
             kinds[struct.unpack_from("<h", e, 2)[0]] = e

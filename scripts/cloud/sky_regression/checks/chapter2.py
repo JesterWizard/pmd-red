@@ -10,7 +10,7 @@ import os
 import numpy as np
 from PIL import Image
 
-from game import GROUND_LIVES, ROOT, decode_text
+from game import ROOT, decode_text
 from harness import check, expect, fail
 from probes import CYAN, TEXT_Y0, YELLOW, count_color, dialogue_ready, speaker
 
@@ -343,7 +343,7 @@ def ch2_handback_smooth(t):
     lives = t.game.syms["gGroundLives"]
     base = f.u32(lives)
     still = []
-    for i in range(GROUND_LIVES):
+    for i in range(24):
         e = f.read(base + i * 0x1F4, 0x1F4)
         idn, kind = int.from_bytes(e[0:2], "little", signed=True), int.from_bytes(e[2:4], "little", signed=True)
         anim = int.from_bytes(e[0x168:0x16A], "little", signed=True)
