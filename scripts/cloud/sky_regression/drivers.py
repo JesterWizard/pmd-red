@@ -2122,6 +2122,47 @@ def ch19_start(run):
     yield from d.idle(60)
 
 
+def ch20_start(run):
+    """Chapter 20's start (DEBUG_BOOT_EVENT=SKY_CH20_START
+    DEBUG_BOOT_SCENARIO=26,0): the summit confrontation, the card, the climb
+    pictures, ashore on the Rainbow Stoneship (m25a0501) and its free roam.
+    Posts "ch20_stoneship"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    yield from ch3_story(d, lambda f: game.map_name(f) == "MAP_SKY_RAINBOW_STONESHIP" and game.ground_free(f),
+                         free_frames=None, limit=400000)
+    yield from ch3_settle(d)
+    d.post("ch20_stoneship", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
+def ch20_tower(run):
+    """EoS 41 cleared (DEBUG_BOOT_EVENT=SKY_CH20_GETOUT_EVENT
+    DEBUG_BOOT_SCENARIO=26,3): the arrival (m25a0801) and the approach's free
+    roam. Posts "ch20_arrival"."""
+    d = D(run)
+    game = run.game
+    yield from ch3_story(d, lambda f: game.map_name(f) == "MAP_SKY_TEMPORAL_APPROACH" and game.ground_free(f),
+                         free_frames=None, limit=150000)
+    yield from ch3_settle(d)
+    d.post("ch20_arrival", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
+def ch20_faint(run):
+    """Beaten back out of EoS 41 (DEBUG_BOOT_EVENT=SKY_CH20_GETOUT_EVENT
+    DEBUG_BOOT_SCENARIO=26,2): m25a0701 to the Stoneship's free roam.
+    Posts "ch20_beaten"."""
+    d = D(run)
+    game = run.game
+    yield from ch3_story(d, lambda f: game.map_name(f) == "MAP_SKY_RAINBOW_STONESHIP" and game.ground_free(f),
+                         free_frames=None, limit=150000)
+    yield from ch3_settle(d)
+    d.post("ch20_beaten", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
 def ch19_tower(run):
     """EoS 39 cleared (DEBUG_BOOT_EVENT=SKY_CH19_GETOUT_EVENT
     DEBUG_BOOT_SCENARIO=25,3): the ascent (m24a0801 .. 0804) on to EoS 40.

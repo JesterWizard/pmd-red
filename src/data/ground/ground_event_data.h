@@ -2126,6 +2126,7 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L002[] = { /* 0x8125270
 #include "sky/sky_ch17b_events.h"
 #include "sky/sky_ch18_events.h"
 #include "sky/sky_ch19_events.h"
+#include "sky/sky_ch20_events.h"
 #include "sky/sky_cafe_events.h"
 
 static const struct ScriptCommand s_script_EVENT_M01E01A_L003[] = {
@@ -6344,8 +6345,13 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_S06E01A_START] =          { EVENT_S06E01A_START,          SCRIPT_TYPE_11, _("EVENT_S06E01A_START"),          s_script_EVENT_S06E01A_START          },
     [EVENT_S06E01A_CONTINUE] =       { EVENT_S06E01A_CONTINUE,       SCRIPT_TYPE_11, _("EVENT_S06E01A_CONTINUE"),       s_script_EVENT_S06E01A_CONTINUE       },
     [EVENT_S06E01A_END] =            { EVENT_S06E01A_END,            SCRIPT_TYPE_11, _("EVENT_S06E01A_END"),            s_script_EVENT_S06E01A_END            },
+#ifdef SKY_STORY
+    [EVENT_S06E01A_L001] =           { EVENT_S06E01A_L001,           SCRIPT_TYPE_10, _("EVENT_S06E01A_L001"),           s_script_SKY_CH20_START      },
+    [EVENT_S06E01A_L002] =           { EVENT_S06E01A_L002,           SCRIPT_TYPE_10, _("EVENT_S06E01A_L002"),           s_script_SKY_CH20_GETOUT      },
+#else
     [EVENT_S06E01A_L001] =           { EVENT_S06E01A_L001,           SCRIPT_TYPE_10, _("EVENT_S06E01A_L001"),           s_script_EVENT_S06E01A_L001           },
     [EVENT_S06E01A_L002] =           { EVENT_S06E01A_L002,           SCRIPT_TYPE_10, _("EVENT_S06E01A_L002"),           s_script_EVENT_S06E01A_L002           },
+#endif
     [EVENT_S06E01A_L002L] =          { EVENT_S06E01A_L002L,          SCRIPT_TYPE_12, _("EVENT_S06E01A_L002L"),          s_script_EVENT_S06E01A_L002L          },
 #ifdef SKY_STORY
     [EVENT_S06E01B_L001] =           { EVENT_S06E01B_L001,           SCRIPT_TYPE_10, _("EVENT_S06E01B_L001"),           s_script_SKY_CH17B_DUNGEONS   },
@@ -6378,8 +6384,13 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_S07E01A_L003L] =          { EVENT_S07E01A_L003L,          SCRIPT_TYPE_12, _("EVENT_S07E01A_L003L"),          s_script_EVENT_S07E01A_L003L          },
     [EVENT_S08E01A_START] =          { EVENT_S08E01A_START,          SCRIPT_TYPE_11, _("EVENT_S08E01A_START"),          s_script_EVENT_S08E01A_START          },
     [EVENT_S08E01A_END] =            { EVENT_S08E01A_END,            SCRIPT_TYPE_11, _("EVENT_S08E01A_END"),            s_script_EVENT_S08E01A_END            },
+#ifdef SKY_STORY
+    [EVENT_S08E01A_L001] =           { EVENT_S08E01A_L001,           SCRIPT_TYPE_10, _("EVENT_S08E01A_L001"),           s_script_SKY_CH20_ON      },
+    [EVENT_S08E01A_L002] =           { EVENT_S08E01A_L002,           SCRIPT_TYPE_10, _("EVENT_S08E01A_L002"),           s_script_SKY_CH20_TOWER_ON      },
+#else
     [EVENT_S08E01A_L001] =           { EVENT_S08E01A_L001,           SCRIPT_TYPE_12, _("EVENT_S08E01A_L001"),           s_script_EVENT_S08E01A_L001           },
     [EVENT_S08E01A_L002] =           { EVENT_S08E01A_L002,           SCRIPT_TYPE_12, _("EVENT_S08E01A_L002"),           s_script_EVENT_S08E01A_L002           },
+#endif
     [EVENT_S08E01A_L003] =           { EVENT_S08E01A_L003,           SCRIPT_TYPE_12, _("EVENT_S08E01A_L003"),           s_script_EVENT_S08E01A_L003           },
     [EVENT_S08E01A_L004] =           { EVENT_S08E01A_L004,           SCRIPT_TYPE_12, _("EVENT_S08E01A_L004"),           s_script_EVENT_S08E01A_L004           },
     [EVENT_S08E01A_L005] =           { EVENT_S08E01A_L005,           SCRIPT_TYPE_12, _("EVENT_S08E01A_L005"),           s_script_EVENT_S08E01A_L005           },

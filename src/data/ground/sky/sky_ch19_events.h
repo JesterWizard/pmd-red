@@ -96,9 +96,10 @@ static const struct ScriptCommand s_script_SKY_CH19_GETOUT[] = {
     JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 7),
     EXECUTE_SUBSTATION(MAP_SKY_TEMPORAL_TOWER, 26, 0),           /* m24a0901: beaten back */
     SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_TEMPORAL_TOWER),
-  LABEL(7),   /* EoS 40 cleared: chapter 20 (not yet: the demo's end) */
+  LABEL(7),   /* EoS 40 cleared: chapter 20 (EoS EVENT_M25_01_05 at (26, 0)) */
     SET_RESCUE_CONQUERED(RESCUE_DUNGEON_WESTERN_CAVE),
-    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
+    SCENARIO_CALC(SCENARIO_MAIN, 26, 0),
+    JUMP_SCRIPT(SKY_CH20_START),
   LABEL(5),   /* debug boot only: (25, 3) */
     JUMP_LABEL(4),
 };

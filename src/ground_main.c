@@ -330,6 +330,11 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                             /* ... or (23, 4): at chapter 18's end, chapter 19 */
                             scriptID = SKY_CH19_START;
                         }
+                        else if (!ScriptVarScenarioBefore(SCENARIO_MAIN, 26, 0)
+                                 && ScriptVarScenarioBefore(SCENARIO_MAIN, 27, 0)) {
+                            /* ... or (26, 0): at EoS 40's end, chapter 20 */
+                            scriptID = SKY_CH20_START;
+                        }
                         else
                             scriptID = SKY_DEMO_END_EVENT;
                     }

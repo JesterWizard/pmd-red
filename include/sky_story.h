@@ -1402,6 +1402,13 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH19_GETOUT_EVENT            EVENT_S03E01A_L002
 #define SKY_CH19_ON_EVENT                EVENT_S03E01A_L002L   /* the Hidden Land shore's free roam, going on */
 #define SKY_CH19_TOWER_ON_EVENT          EVENT_S05E01A_L001   /* the Temporal Tower entrance's, going on */
+/* Chapter 20 (src/data/ground/sky/sky_ch20_events.h): EoS EVENT_M25_01_05
+ * .. _12. SKY_CH20_FLAG_INTRO is EoS's bit 8 (the summit intro seen). */
+#define SKY_CH20_FLAG_INTRO              8
+#define SKY_CH20_START                   EVENT_S06E01A_L001
+#define SKY_CH20_GETOUT_EVENT            EVENT_S06E01A_L002
+#define SKY_CH20_ON_EVENT                EVENT_S08E01A_L001   /* the Rainbow Stoneship's free roam, going on */
+#define SKY_CH20_TOWER_ON_EVENT          EVENT_S08E01A_L002   /* the tower approach's, going on */
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
  * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending

@@ -698,12 +698,23 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_NORTHERN_RANGE] = {
+#ifdef SKY_STORY
+        /* chapter 20 (documentation/Features/SkyChapter20.md): the Temporal
+         * Spire (EoS 42) */
+        .mapID1 = MAP_SKY_TEMPORAL_APPROACH,
+        .mapID2 = MAP_SKY_TEMPORAL_APPROACH,
+        .mapID3 = MAP_SKY_TEMPORAL_APPROACH,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH20_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S06E01A,
+#endif
         .dungeonID = DUNGEON_NORTHERN_RANGE,
         .rescueDungeonID = RESCUE_DUNGEON_NORTHERN_RANGE,
         .unk10 = 1,
@@ -733,12 +744,22 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_BURIED_RELIC] = {
+#ifdef SKY_STORY
+        /* chapter 20: the Temporal Tower (EoS 41) */
+        .mapID1 = MAP_SKY_RAINBOW_STONESHIP,
+        .mapID2 = MAP_SKY_RAINBOW_STONESHIP,
+        .mapID3 = MAP_SKY_RAINBOW_STONESHIP,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH20_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S07E01A,
+#endif
         .dungeonID = DUNGEON_BURIED_RELIC,
         .rescueDungeonID = RESCUE_DUNGEON_BURIED_RELIC,
         .unk10 = 1,
@@ -1044,12 +1065,22 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MARVELOUS_SEA] = {
+#ifdef SKY_STORY
+        /* chapter 20: the Temporal Pinnacle (EoS 43) */
+        .mapID1 = MAP_SKY_TEMPORAL_APPROACH,
+        .mapID2 = MAP_SKY_TEMPORAL_APPROACH,
+        .mapID3 = MAP_SKY_TEMPORAL_APPROACH,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH20_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_D45E01A,
+#endif
         .dungeonID = DUNGEON_MARVELOUS_SEA,
         .rescueDungeonID = -1,
         .unk10 = 1,

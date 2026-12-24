@@ -69,7 +69,12 @@ Music: MUS_SKY_TEMPORAL_TOWER / _SPIRE / _PINNACLE (995/996/997).
 ## Files and tests
 
 * Station gs205: `eos_import.py --chapter20-station`,
-  `tools/event_editor/ch20/station.py` (22 groups; the D29/D30 free
-  roams are groups 30/31 once made, as in chapter 19).
-* Event scripts, free roams and checks (`chapter20.py`) come next
-  (slice 2), then the debug scenes list and a full-suite run.
+  `tools/event_editor/ch20/station.py` (22 scene groups; the D29/D30
+  free roams are groups 23/24: way-on and rock, no talks — EoS has none
+  on either level in this chapter).
+* Event scripts: `src/data/ground/sky/sky_ch20_events.h`. Chapter 19's
+  EoS 40-cleared return jumps to `SKY_CH20_START` at (26, 0); EoS 43
+  cleared sets (27, 0) and goes to the demo end (chapter 21).
+* Tests: `ch20_stoneship` (the start to the Stoneship's free roam),
+  `ch20_arrival` (Tower cleared: m25a0801), `ch20_beaten` (beaten in 41:
+  m25a0701), plus the ROMs' `sprites_linked` checks.
