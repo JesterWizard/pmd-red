@@ -20,6 +20,7 @@
 #include "weather.h"
 #include "constants/cutscenes.h"
 #include "constants/direction.h"
+#include "constants/dungeon.h"
 #include "constants/emotions.h"
 #include "constants/fixed_rooms.h"
 #include "constants/monster.h"
@@ -33,7 +34,11 @@
  * own entry would run Skarmory's cutscene). */
 bool8 SkyStory_TrySetBrinePitCutscene(void)
 {
-    if (!SkyStory_IsBrinePit(gDungeon->unk644.dungeonLocation.id))
+    /* (chapter 19's summit, EoS 40 on Red's Western Cave, is set up the same
+     * way: without this the Skarmory room runs Skarmory's cutscene and the
+     * game resets) */
+    if (!SkyStory_IsBrinePit(gDungeon->unk644.dungeonLocation.id)
+        && gDungeon->unk644.dungeonLocation.id != DUNGEON_WESTERN_CAVE)
         return FALSE;
     if (gDungeon->fixedRoomNumber != FIXED_ROOM_MT_STEEL_SKARMORY)
         return FALSE;
@@ -77,14 +82,15 @@ void SkyStory_BrinePitPreFightDialogue(void)
 /* The dungeon is won once all three are down. */
 void SkyStory_HandleBrinePitBossFaint(u8 monsterBehavior)
 {
-    s32 i;
+    s32 i, standing = 0;
 
+    /* (counted, not told apart by behavior: the summit's Sableye share theirs) */
     for (i = 0; i < DUNGEON_MAX_WILD_POKEMON; i++) {
-        Entity *entity = gDungeon->wildPokemon[i];
-        if (EntityIsValid(entity) && GetEntInfo(entity)->monsterBehavior != monsterBehavior)
-            return;
+        if (EntityIsValid(gDungeon->wildPokemon[i]))
+            standing++;
     }
-    gDungeon->unk2 = DUNGEON_UNK2_1;
+    if (standing <= 1) /* the one fainting */
+        gDungeon->unk2 = DUNGEON_UNK2_1;
 }
 
 #endif /* SKY_STORY */

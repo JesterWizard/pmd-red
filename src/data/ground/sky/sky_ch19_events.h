@@ -69,8 +69,11 @@ static const struct ScriptCommand s_script_SKY_CH19_GETOUT[] = {
     /* the tests' boot (DEBUG_BOOT_SCENARIO=25,3): EoS 39 cleared, the ascent */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 25, 3, /* to label */ 5),
 #endif
+    /* (which dungeon: DUNGEON_ENTER, or DUNGEON_ENTER_INDEX when that holds 81) */
     JUMPIF_EQUAL(DUNGEON_ENTER, SCRIPT_DUNGEON_FAR_OFF_SEA, /* to label */ 1),
+    JUMPIF_EQUAL(DUNGEON_ENTER_INDEX, SCRIPT_DUNGEON_FAR_OFF_SEA, /* to label */ 1),
     JUMPIF_EQUAL(DUNGEON_ENTER, SCRIPT_DUNGEON_WESTERN_CAVE, /* to label */ 6),
+    JUMPIF_EQUAL(DUNGEON_ENTER_INDEX, SCRIPT_DUNGEON_WESTERN_CAVE, /* to label */ 6),
     /* the Hidden Highland (39, on Joyous Tower) */
     JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 4),
     EXECUTE_SUBSTATION(MAP_SKY_TEMPORAL_TOWER, 21, 0),           /* m24a0701: beaten back */
