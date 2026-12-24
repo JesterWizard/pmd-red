@@ -31,6 +31,15 @@ def ch19_beaten(t):
     return f"back at the tower entrance at {sc}"
 
 
+@check("ch19highland", "Into the Hidden Highland: the team keeps its levels (not Joyous Tower's Lv. 1)")
+def ch19_levels(t):
+    yield from t.wait_event("ch19_highland")
+    loc, levels = t.run.data["ch19_highland"]
+    expect(loc[0] != 23 and levels, f"dungeon {loc}, levels {levels}")
+    expect(all(v == 50 for v in levels), f"levels {levels}, not 50")
+    return f"in the Hidden Highland at Lv. {levels}"
+
+
 @check("tools", "Chapter 19's floors: generated ones on tileset ids below 64, the summit room's one leader slot")
 def ch19_floors(t):
     root = Path(t.env["root"])
@@ -48,4 +57,9 @@ def ch19_floors(t):
     cells = [int(x, 16) for x in re.findall(r"0x([0-9a-f]{2})", room)][3:]
     leaders = sum(1 for i, v in enumerate(cells) if v == 22 and cells[i - 1] == 0x0E)
     expect(leaders == 1, f"{leaders} leader slots in the summit room")
-    return "leader slot 1, generated floors below id 64"
+    # room code 17 is Red's Diglett slot: nothing can hit a boss spawned on it
+    stuck = [f.name for f in (root / "src" / "data").glob("sky_*_floors.h")
+             for block in re.findall(r"struct SkyBoss \w+\[\] = \{(.*?)\n\};", f.read_text(), re.S)
+             if re.search(r"\{ MONSTER_\w+, 17,", block)]
+    expect(not stuck, f"bosses on the Diglett room code: {stuck}")
+    return "leader slot 1, generated floors below id 64, no boss on code 17"

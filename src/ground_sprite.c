@@ -131,6 +131,10 @@ static bool8 GroundSprite_ActorsBehindFrontLayer(s16 map)
         || map == MAP_SKY_QUICKSAND_CAVE || map == MAP_SKY_FUTURE_THRONE
         || map == MAP_SKY_FUTURE_THRONE_CH15)
         return TRUE;
+    /* EoS V24P03A: Lapras is its front layer, over the shadow (V24P03A3); the
+     * splashes take lives flag 0x80000. */
+    if (map == MAP_SKY_LAPRAS_SIDE_CH19)
+        return TRUE;
     if (map >= MAP_SKY_STORM_SEA && map < MAP_COUNT)
         return FALSE;
     return sub_80A4D48(map);

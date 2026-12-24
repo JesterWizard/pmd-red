@@ -344,6 +344,7 @@ s32 SkyStory_SpriteUnits(s32 species, s32 bodySize);
 /* GetDungeonFloorCount for a dungeon that plays an EoS dungeon (floors + 1),
  * 0 for any other. */
 s32 SkyStory_GetEosFloorCount(u8 dungeonId);
+void SkyStory_AddGuestMember(u8 dungeonId);
 /* Called after the floor's item lists are loaded (SetFloorItemMonsterSpawns). */
 void SkyStory_ApplyFloorItemOverrides(void);
 /* Floor item placement: EoS's guaranteed items take the first normal spots. */
@@ -900,6 +901,11 @@ void SkyScream_Draw(void);
 void SkyFlood_Start(s32 top);
 void SkyFlood_Stop(void);
 void SkyFlood_Draw(void);
+/* src/sky_portal_glow.c: the gap in time's glow on the sea (EoS m24a0204's
+ * back_SetEffect(13)): SKY_PORTAL_GLOW(top), its tip `top` px down; 0 stops. */
+void SkyPortalGlow_Start(s32 top);
+void SkyPortalGlow_Stop(void);
+void SkyPortalGlow_Draw(void);
 /* The geyser's foam cap and column (src/sky_geyser.c): SKY_GEYSER(mode). */
 #define SKY_GEYSER_OFF    0
 #define SKY_GEYSER_RIDE   1

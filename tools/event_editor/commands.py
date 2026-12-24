@@ -147,6 +147,8 @@ _C = [
      "Put the hero (who 0) or the partner (who 1) at tile (x, y) facing dir (EoS SetPositionMark<actor>)."),
     ("SKY_FLOOD", [("top", "int")], "Screen",
      "Chapter 5's flood: a band of water rushing in from the right, its crest top px down the screen (EoS SpecialActing(7)); 0 stops it."),
+    ("SKY_PORTAL_GLOW", [("top", "int")], "Screen",
+     "Chapter 19's gap in time on the sea: a wavy glow spreading down from top px down the screen (EoS back_SetEffect(13)); 0 stops it."),
     ("SKY_GEYSER", [("mode", "int")], "Screen",
      "The geyser under the team (EoS SpecialActing(8)): 1 in the hero's script (the cap follows), 2 the cap sinks, 0 off."),
     ("SKY_CONFETTI", [("x", "int"), ("y", "int")], "Screen",

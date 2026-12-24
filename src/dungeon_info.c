@@ -2435,6 +2435,12 @@ u8 HasCheckpoint(u8 dungeon)
 
 bool8 IsLevelResetDungeon(u8 dungeon)
 {
+#ifdef SKY_STORY
+    /* EoS's dungeons keep the team's levels; Red's slot under one may not
+     * (the Hidden Highland is on Joyous Tower). */
+    if (SkyStory_GetEosFloorCount(dungeon) != 0)
+        return FALSE;
+#endif
     return gDungeons[dungeon].levelResetTo1;
 }
 
@@ -2449,6 +2455,10 @@ u32 GetMaxItemsAllowed(u8 dungeon)
 
 bool8 IsMoneyAllowed(u8 dungeon)
 {
+#ifdef SKY_STORY
+    if (SkyStory_GetEosFloorCount(dungeon) != 0)
+        return TRUE;
+#endif
     return gDungeons[dungeon].keepMoney;
 }
 

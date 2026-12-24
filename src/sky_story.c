@@ -44,6 +44,9 @@
 #include "save.h"
 #include "random.h"
 #include "pokemon_3.h"
+#include "pokemon.h"
+#include "moves.h"
+#include "text_util.h"
 #include "structs/str_dungeon.h"
 #include "structs/str_file_system.h"
 
@@ -831,6 +834,49 @@ static void ApplyEosFloor(const struct SkyDungeon *d, const struct SkyFloor *fl)
     else {
         LoadSpawns(fl->spawns, fl->spawnCount);
     }
+}
+
+/* EoS chapter 19: Grovyle goes with the team through the Hidden Land, the
+ * Hidden Highland and into the summit fight, as a guest: not recruited, not
+ * saved, gone when the dungeon ends (Red's client slot, 0x55AA). His level and
+ * stats are the partner's. Called once, as a new run sets up the team. */
+void SkyStory_AddGuestMember(u8 dungeonId)
+{
+    static const u16 sMoves[MAX_MON_MOVES] = {MOVE_LEAF_BLADE, MOVE_QUICK_ATTACK, MOVE_FURY_CUTTER, MOVE_DETECT};
+    Pokemon *partner = GetPartnerMon();
+    Pokemon guest;
+    s32 i, slot = -1, bodySize = GetBodySize(MONSTER_GROVYLE);
+
+    if (dungeonId != DUNGEON_FAR_OFF_SEA && dungeonId != DUNGEON_JOYOUS_TOWER
+        && dungeonId != DUNGEON_WESTERN_CAVE)
+        return;
+    if (partner == NULL)
+        return;
+
+    for (i = 0; i < MAX_TEAM_MEMBERS; i++) {
+        DungeonMon *mon = &gRecruitedPokemonRef->dungeonTeam[i];
+
+        if (DungeonMonExists(mon))
+            bodySize += GetBodySize(mon->speciesNum);
+        else if (slot < 0)
+            slot = i;
+    }
+    if (slot < 0 || bodySize > 6)
+        return;
+
+    guest = *partner;
+    guest.speciesNum = MONSTER_GROVYLE;
+    guest.isTeamLeader = FALSE;
+    guest.dungeonLocation.id = dungeonId;   /* not "partner" or "client" */
+    guest.dungeonLocation.floor = 0;
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        InitPokemonMove(&guest.moves[i], sMoves[i]);
+    BoundedCopyStringtoBuffer(guest.name, GetMonSpecies(MONSTER_GROVYLE), POKEMON_NAME_LENGTH);
+
+    PokemonToDungeonMon(&gRecruitedPokemonRef->dungeonTeam[slot], &guest, UNK_RECRUITED_POKEMON_ID_55AA);
+    gRecruitedPokemonRef->dungeonTeam[slot].flags = POKEMON_FLAG_EXISTS | POKEMON_FLAG_ON_TEAM;
+    gRecruitedPokemonRef->dungeonTeam[slot].unkC = slot;
+    ZeroOutItem(&gRecruitedPokemonRef->dungeonTeam[slot].itemSlot);
 }
 
 void SkyStory_ApplyFloorItemOverrides(void)

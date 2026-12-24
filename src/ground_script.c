@@ -4422,6 +4422,9 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
         case 0x7F:
             SkyFlood_Start((s16)r2);
             return 0;
+        case 0x8A:
+            SkyPortalGlow_Start((s16)r2);
+            return 0;
         case 0x89:
             /* only a rider's own script says whose feet the cap follows */
             SkyGeyser_Set((s16)r2 == SKY_GEYSER_RIDE ? action->callbacks->getIndex(action->parentObject) : 0, (s16)r2);

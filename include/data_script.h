@@ -269,6 +269,7 @@
 /* Chapter 5's flood (src/sky_flood.c, EoS SpecialActing(7)): the band's crest
  * `top` px down the screen, rushing in from the right; 0 stops it. No wait. */
 #define SKY_FLOOD(top)                  SPECIAL_PROCESS(0x7F, top)
+#define SKY_PORTAL_GLOW(top)            SPECIAL_PROCESS(0x8A, top)
 /* The geyser under the team (src/sky_geyser.c, EoS SpecialActing(8)): in the
  * hero's script, SKY_GEYSER_RIDE (the cap follows this actor), _LET_GO (the
  * cap sinks), _OFF. No wait. */

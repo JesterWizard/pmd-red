@@ -216,6 +216,9 @@ void RunDungeon_Async(DungeonSetupStruct *setupPtr)
         if (!IsLevelResetDungeon(gDungeon->unk644.dungeonLocation.id))
             ApplyMaxLevelStatsToTeam();
         SetDungeonMonsFromTeam();
+#ifdef SKY_STORY
+        SkyStory_AddGuestMember(gDungeon->unk644.dungeonLocation.id);
+#endif
     }
 
     if (r9) {

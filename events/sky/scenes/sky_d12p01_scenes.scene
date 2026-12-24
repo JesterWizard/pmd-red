@@ -1556,9 +1556,9 @@ script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_OBJECTS group=-1 sector=0   # EoS supervision_Acting(0)
     AWAIT_CUE_COND 64 0   # -> V24P04A1_300 (waits until it is ready)
     AWAIT_CUE_COND 66 0   # -> V24P04A3_302 (waits until it is ready)
-    # eos: back_SetEffect(13, 0); (a screen effect: not ported)
     SKY_CAMERA_SET x=52 y=48   # EoS camera_SetMyself<performer 0>
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
+    SKY_PORTAL_GLOW top=36   # EoS back_SetEffect(13, 0): the glow on the water
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     FADE2_IN wait=TRUE frames=0
@@ -1578,6 +1578,7 @@ script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     TEXTBOX_CLEAR
     FADE_OUT wait=TRUE frames=30
     FADE2_OUT wait=TRUE frames=0
+    SKY_PORTAL_GLOW top=0
     # eos: supervision_SpecialActing(3, 0, 0); (EoS's special effect: not ported)
     # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
     FADE2_IN wait=TRUE frames=0   # the text layer back for the next scene
@@ -1619,11 +1620,11 @@ script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=GROVYLE id=SKY_LIVES_GROVYLE   # the text names it
     BGM_SWITCH SKY_THROUGH_THE_SEA_OF_TIME
     SELECT_MAP SKY_LAPRAS_SIDE_CH19
+    SELECT_OBJECTS group=-1 sector=0   # EoS supervision_Acting(0)
     SELECT_OBJECTS group=-1 sector=1   # EoS supervision_Acting(1)
     SKY_CAMERA_SET x=68 y=40   # EoS camera_SetMyself<performer 0>
     SKY_BACK_SCROLL -2560 0   # EoS back_SetBackScrollSpeed(-10.0, 0.0);
-    # m24a0205's shadow (V24P03A3) is left out: EoS draws it behind Lapras, and on
-    # this one-layer map it covered the body
+    AWAIT_CUE_COND 64 0   # -> V24P03A3_299 (waits until it is ready)
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
@@ -1718,9 +1719,25 @@ script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 
+script g14_s0_obj0_v24p03a3   # EoS object V24P03A3_299, layer 0
+    DEBUGINFO line=1706
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    # no SET_OBJ_FLAGS 0x80000 (EoS SetOutputAttribute(2048)): behind the front layer, Lapras
+    HALT
+end
+
+# The shadow holds its place on the screen on the DS: one more at each of the camera's marks.
+script g14_s0_shadow_copy
+    DEBUGINFO line=1706
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g14_s1_obj0_v24p03a1   # EoS object V24P03A1_295, layer 1
     DEBUGINFO line=1714
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     AWAIT_CUE 66
     END_DELETE   # EoS supervision_RemoveActing(1)
 end
@@ -1728,6 +1745,7 @@ end
 script g14_s1_obj1_v24p03a1   # EoS object V24P03A1_296, layer 1
     DEBUGINFO line=1721
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     AWAIT_CUE 68
     END_DELETE   # EoS supervision_RemoveActing(1)
 end
@@ -1735,6 +1753,7 @@ end
 script g14_s1_obj2_v24p03a2   # EoS object V24P03A2_297, layer 1
     DEBUGINFO line=1728
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     AWAIT_CUE 70
     END_DELETE   # EoS supervision_RemoveActing(1)
 end
@@ -1742,6 +1761,7 @@ end
 script g14_s1_obj3_v24p03a2   # EoS object V24P03A2_297, layer 1
     DEBUGINFO line=1735
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     AWAIT_CUE 72
     END_DELETE   # EoS supervision_RemoveActing(1)
 end
@@ -1749,6 +1769,7 @@ end
 script g14_s1_obj4_v24p03a2   # EoS object V24P03A2_297, layer 1
     DEBUGINFO line=1742
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     AWAIT_CUE 74
     END_DELETE   # EoS supervision_RemoveActing(1)
 end
@@ -1756,6 +1777,7 @@ end
 script g14_s2_obj0_v24p03a1   # EoS object V24P03A1_295, layer 2
     DEBUGINFO line=1749
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     AWAIT_CUE 76
     END_DELETE   # EoS supervision_RemoveActing(2)
 end
@@ -1763,6 +1785,7 @@ end
 script g14_s2_obj1_v24p03a1   # EoS object V24P03A1_295, layer 2
     DEBUGINFO line=1756
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     AWAIT_CUE 78
     END_DELETE   # EoS supervision_RemoveActing(2)
 end
@@ -1770,6 +1793,7 @@ end
 script g14_s2_obj2_v24p03a2   # EoS object V24P03A2_297, layer 2
     DEBUGINFO line=1763
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     AWAIT_CUE 80
     END_DELETE   # EoS supervision_RemoveActing(2)
 end
@@ -1777,6 +1801,7 @@ end
 script g14_s2_obj3_v24p03a2   # EoS object V24P03A2_297, layer 2
     DEBUGINFO line=1770
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     AWAIT_CUE 82
     END_DELETE   # EoS supervision_RemoveActing(2)
 end
@@ -1784,6 +1809,7 @@ end
 script g14_s2_obj4_v24p03a2   # EoS object V24P03A2_297, layer 2
     DEBUGINFO line=1777
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     AWAIT_CUE 84
     END_DELETE   # EoS supervision_RemoveActing(2)
 end
@@ -1791,6 +1817,7 @@ end
 script g14_s3_obj0_v24p03a1   # EoS object V24P03A1_295, layer 3
     DEBUGINFO line=1784
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     AWAIT_CUE 86
     END_DELETE   # EoS supervision_RemoveActing(3)
 end
@@ -1798,6 +1825,7 @@ end
 script g14_s3_obj1_v24p03a1   # EoS object V24P03A1_295, layer 3
     DEBUGINFO line=1791
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     # EoS: its own coroutine (def ... for object V24P03A1_295)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(8): drawn over the map's front layer
     HALT
@@ -1809,6 +1837,7 @@ end
 script g14_s3_obj2_v24p03a2   # EoS object V24P03A2_297, layer 3
     DEBUGINFO line=1802
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     AWAIT_CUE 90
     END_DELETE   # EoS supervision_RemoveActing(3)
 end
@@ -1816,6 +1845,7 @@ end
 script g14_s3_obj3_v24p03a2   # EoS object V24P03A2_297, layer 3
     DEBUGINFO line=1809
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     AWAIT_CUE 92
     END_DELETE   # EoS supervision_RemoveActing(3)
 end
@@ -1823,6 +1853,7 @@ end
 script g14_s4_obj0_v24p03a1   # EoS object V24P03A1_296, layer 4
     DEBUGINFO line=1816
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     AWAIT_CUE 94
     END_DELETE   # EoS supervision_RemoveActing(4)
 end
@@ -1830,6 +1861,7 @@ end
 script g14_s4_obj1_v24p03a2   # EoS object V24P03A2_297, layer 4
     DEBUGINFO line=1823
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     AWAIT_CUE 96
     END_DELETE   # EoS supervision_RemoveActing(4)
 end
@@ -1837,24 +1869,28 @@ end
 script g14_s5_obj0_v24p03a1   # EoS object V24P03A1_296, layer 5
     DEBUGINFO line=1830
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     HALT
 end
 
 script g14_s5_obj1_v24p03a1   # EoS object V24P03A1_296, layer 5
     DEBUGINFO line=1836
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     HALT
 end
 
 script g14_s5_obj2_v24p03a1   # EoS object V24P03A1_296, layer 5
     DEBUGINFO line=1842
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     HALT
 end
 
 script g14_s5_obj3_v24p03a1   # EoS object V24P03A1_296, layer 5
     DEBUGINFO line=1848
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     # EoS: its own coroutine (def ... for object V24P03A1_296)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(8): drawn over the map's front layer
     HALT
@@ -1863,23 +1899,30 @@ end
 script g14_s5_obj4_v24p03a2   # EoS object V24P03A2_297, layer 5
     DEBUGINFO line=1856
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     HALT
 end
 
 script g14_s5_obj5_v24p03a2   # EoS object V24P03A2_297, layer 5
     DEBUGINFO line=1862
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     HALT
 end
 
 script g14_s5_obj6_v24p03a2   # EoS object V24P03A2_297, layer 5
     DEBUGINFO line=1868
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x80000   # over the front layer (Lapras)
     # EoS: its own coroutine (def ... for object V24P03A2_297)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(8): drawn over the map's front layer
     HALT
 end
 
+
+objects g14_s0_objs
+    object kind=SKY_OBJ_V24P03A3 w=2 h=1 x=36 y=9.5 script=g14_s0_obj0_v24p03a3   # EoS V24P03A3_299
+end
 
 objects g14_s1_objs
     object kind=SKY_OBJ_V24P03A1 w=2 h=1 x=18 y=11.5 script=g14_s1_obj0_v24p03a1   # EoS V24P03A1_295
@@ -1895,6 +1938,7 @@ objects g14_s2_objs
     object kind=SKY_OBJ_V24P03A2 w=2 h=1 x=68 y=14.5 script=g14_s2_obj2_v24p03a2   # EoS V24P03A2_297
     object kind=SKY_OBJ_V24P03A2 w=2 h=1 x=76 y=15.5 script=g14_s2_obj3_v24p03a2   # EoS V24P03A2_297
     object kind=SKY_OBJ_V24P03A2 w=2 h=1 x=63 y=15.5 script=g14_s2_obj4_v24p03a2   # EoS V24P03A2_297
+    object kind=SKY_OBJ_V24P03A3 w=2 h=1 x=75 y=9.5 script=g14_s0_shadow_copy   # the shadow at this camera mark
 end
 
 objects g14_s3_objs
@@ -1902,11 +1946,13 @@ objects g14_s3_objs
     object kind=SKY_OBJ_V24P03A1 w=2 h=1 x=98 y=13.5 script=g14_s3_obj1_v24p03a1   # EoS V24P03A1_295
     object kind=SKY_OBJ_V24P03A2 w=2 h=1 x=110 y=14.5 script=g14_s3_obj2_v24p03a2   # EoS V24P03A2_297
     object kind=SKY_OBJ_V24P03A2 w=2 h=1 x=101 y=15.5 script=g14_s3_obj3_v24p03a2   # EoS V24P03A2_297
+    object kind=SKY_OBJ_V24P03A3 w=2 h=1 x=114 y=9.5 script=g14_s0_shadow_copy   # the shadow at this camera mark
 end
 
 objects g14_s4_objs
     object kind=SKY_OBJ_V24P03A1 w=2 h=1 x=19 y=44.5 script=g14_s4_obj0_v24p03a1   # EoS V24P03A1_296
     object kind=SKY_OBJ_V24P03A2 w=2 h=1 x=22 y=46.5 script=g14_s4_obj1_v24p03a2   # EoS V24P03A2_297
+    object kind=SKY_OBJ_V24P03A3 w=2 h=1 x=36 y=39.5 script=g14_s0_shadow_copy   # the shadow at this camera mark
 end
 
 objects g14_s5_objs
@@ -1917,6 +1963,8 @@ objects g14_s5_objs
     object kind=SKY_OBJ_V24P03A2 w=2 h=1 x=61 y=46.5 script=g14_s5_obj4_v24p03a2   # EoS V24P03A2_297
     object kind=SKY_OBJ_V24P03A2 w=2 h=1 x=99 y=46.5 script=g14_s5_obj5_v24p03a2   # EoS V24P03A2_297
     object kind=SKY_OBJ_V24P03A2 w=2 h=1 x=21 y=77.5 script=g14_s5_obj6_v24p03a2   # EoS V24P03A2_297
+    object kind=SKY_OBJ_V24P03A3 w=2 h=1 x=75 y=39.5 script=g14_s0_shadow_copy   # the shadow at this camera mark
+    object kind=SKY_OBJ_V24P03A3 w=2 h=1 x=114 y=69.5 script=g14_s0_shadow_copy   # the shadow at this camera mark
 end
 
 # ------------------------------------------------------------------------
@@ -5397,7 +5445,7 @@ sectors g13
 end
 
 sectors g14
-    sector station=14
+    sector objects=g14_s0_objs station=14
     sector objects=g14_s1_objs
     sector objects=g14_s2_objs
     sector objects=g14_s3_objs

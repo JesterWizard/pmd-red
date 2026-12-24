@@ -79,14 +79,24 @@ The GBA names them "Hidden Land", "Hidden Highland" and "Old Ruins"
 
 ## Compared with EoS
 
-Every M24 scene was played on both games and compared. Known differences:
+Every M24 scene was played on both games and compared.
 
-* The team in the dungeons and the summit fight is the hero and partner;
-  EoS has Grovyle with them.
-* m24a0204: EoS's gap in time is a tall wavy glow below the horizon; the GBA
-  shows the dome glow only.
-* m24a0205: EoS's shadow under Lapras is left out (on the GBA's one-layer map
-  it covered the body).
+* Grovyle is with the team in the three dungeons, as a guest
+  (`SkyStory_AddGuestMember`, src/sky_story.c): the partner's level and stats,
+  Leaf Blade, Quick Attack, Fury Cutter and Detect. Grovyle is never added to
+  the recruited list.
+* The dungeons borrow Red's entries, but not their rules: the team keeps its
+  level and money (`src/dungeon_info.c`; Joyous Tower resets to Lv. 1).
+* The summit fight's bosses use fixed-room codes 16 and 18. Code 17 is Red's
+  Diglett slot, which cannot be hit, so a boss on it leaves the fight
+  unwinnable (`ch19_floors`).
+* m24a0204: the gap in time's glow is `src/sky_portal_glow.c`
+  (`SKY_PORTAL_GLOW`), a checkerboard drawn from code; EoS blends it and it
+  runs to the bottom of the screen.
+* m24a0205: the shadow under Lapras holds its place on the screen on the DS,
+  so there is a copy at each camera mark. It goes behind Lapras (the map's
+  front layer) and the splashes take `SET_OBJ_FLAGS 0x80000`. Its navy is
+  colour 1 of `v24p03a1.pal`.
 * EoS's two-screen pictures play as GBA cutaways.
 
 ## Files and tests
@@ -104,7 +114,9 @@ Every M24 scene was played on both games and compared. Known differences:
 * Tests: `ch19_shore` (the crossing ashore), `ch19_ascent` (Highland
   cleared: the ascent into EoS 40), `ch19_beaten` (0701 back to the tower
   entrance's free roam).
-* `ch19_floors` (static): the two floor rules above.
+* `ch19_floors` (static): the two floor rules above, and no summit boss on
+  code 17.
+* `ch19_levels`: the team enters the Highland at its own level.
 * The scene file has hand fixes from the EoS comparison (each commented or
   noted in its commit): rerunning `tools/event_editor/ch19/station.py`
   would drop them.

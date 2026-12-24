@@ -2134,6 +2134,19 @@ def ch19_tower(run):
     yield from d.idle(60)
 
 
+def ch19_highland(run):
+    """Into EoS 39 (DEBUG_BOOT_EVENT=EVENT_S05E01A_L001, the tower entrance's
+    way on; DEBUG_BOOT_SCENARIO=25,1 DEBUG_BOOT_LEVEL=50). Posts
+    "ch19_highland" with the dungeon and the team's levels."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
+    yield from d.wait_control(10, nudge=90)
+    d.post("ch19_highland", (game.dungeon_location(d.f),
+                             [p["level"] for p in game.pokemon(d.f, wild=False)]))
+    yield from d.idle(2)
+
+
 def ch19_faint(run):
     """Beaten back out of EoS 39 (DEBUG_BOOT_EVENT=SKY_CH19_GETOUT_EVENT
     DEBUG_BOOT_SCENARIO=25,2): m24a0701 to the tower entrance's free roam.
