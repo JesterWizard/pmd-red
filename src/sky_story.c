@@ -119,6 +119,9 @@ struct SkyFloor {
 #include "data/sky_hidden_land_floors.h"
 #include "data/sky_temporal_tower_floors.h"
 #include "data/sky_temporal_summit_floors.h"
+#include "data/sky_temporal_main_floors.h"
+#include "data/sky_temporal_spire_floors.h"
+#include "data/sky_temporal_pinnacle_floors.h"
 #include "data/sky_drenched_bluff_floors.h"
 #include "data/sky_mt_bristle_floors.h"
 #include "data/sky_mt_bristle_peak_floors.h"
@@ -414,6 +417,26 @@ static const struct SkyDungeon sTemporalSummit = {
     MUS_SKY_TEMPORAL_TOWER,
 };
 
+/* Chapter 20 (documentation/Features/SkyChapter20.md): the Temporal Tower
+ * (EoS 41, tileset 45) on Red's Buried Relic, the Temporal Spire (EoS 42,
+ * tileset 46) on Red's Northern Range, and EoS 43's summit floor (Dialga,
+ * dungeon_bg9) on Red's Marvelous Sea. */
+static const struct SkyDungeon sTemporalMain = {
+    sTemporalMainFloors, sTemporalMainFloorCount, SKY_TEMPORAL_MAIN_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_TEMPORAL_TOWER,
+};
+
+static const struct SkyDungeon sTemporalSpire = {
+    sTemporalSpireFloors, sTemporalSpireFloorCount, SKY_TEMPORAL_SPIRE_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_TEMPORAL_SPIRE,
+};
+
+static const struct SkyDungeon sTemporalPinnacle = {
+    sTemporalPinnacleFloors, sTemporalPinnacleFloorCount, SKY_TEMPORAL_PINNACLE_TILESET,
+    FIXED_ROOM_MT_STEEL_SKARMORY, 0,
+    MUS_SKY_TEMPORAL_PINNACLE,
+};
+
 /* Marowak Dojo's training mazes (DEC-150): EoS's ten mazes (dungeons 180-189,
  * mappa_s.bin floor list 0x35, 5 floors each: their species at levels 1, 10,
  * 20, 25 and 35, Oran Berries, Poké and Escape Orbs) under Red's 17 mazes,
@@ -687,6 +710,12 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sTemporalTower;
     if (dungeonId == DUNGEON_WESTERN_CAVE)
         return &sTemporalSummit;
+    if (dungeonId == DUNGEON_BURIED_RELIC)
+        return &sTemporalMain;
+    if (dungeonId == DUNGEON_NORTHERN_RANGE)
+        return &sTemporalSpire;
+    if (dungeonId == DUNGEON_MARVELOUS_SEA)
+        return &sTemporalPinnacle;
     if (dungeonId == DUNGEON_METEOR_CAVE)
         return &sBrineCave;
     if (dungeonId == DUNGEON_SOUTHERN_CAVERN)

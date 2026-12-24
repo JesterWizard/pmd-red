@@ -134,6 +134,17 @@
 #define SKY_OBJ_D28P32A1         167 /* EoS GROUND/d28p32a1.wan: chapter 19: a Temporal Tower object */
 #define SKY_OBJ_D28P33A4         168 /* EoS GROUND/d28p33a4.wan: chapter 19: a Temporal Tower object */
 #define SKY_OBJ_D28P33A5         169 /* EoS GROUND/d28p33a5.wan: chapter 19: a Temporal Tower object */
+#define SKY_OBJ_D30P33A4         170 /* EoS GROUND/d30p33a4.wan: chapter 20: a Temporal Pinnacle object */
+#define SKY_OBJ_D28P33A2         171 /* EoS GROUND/d28p33a2.wan: chapter 20: a Temporal Tower/Pinnacle object */
+#define SKY_OBJ_D28P33A3         172 /* EoS GROUND/d28p33a3.wan: chapter 20: a Temporal Tower/Pinnacle object */
+#define SKY_OBJ_D28P33A6         173 /* EoS GROUND/d28p33a6.wan: chapter 20: a Temporal Tower/Pinnacle object */
+#define SKY_OBJ_D28P33A7         174 /* EoS GROUND/d28p33a7.wan: chapter 20: a Temporal Tower/Pinnacle object */
+#define SKY_OBJ_D28P33A8         175 /* EoS GROUND/d28p33a8.wan: chapter 20: a Temporal Tower/Pinnacle object */
+#define SKY_OBJ_D28P34A1         176 /* EoS GROUND/d28p34a1.wan: chapter 20: a Temporal Tower/Pinnacle object */
+#define SKY_OBJ_D28P34A2         177 /* EoS GROUND/d28p34a2.wan: chapter 20: a Temporal Tower/Pinnacle object */
+#define SKY_OBJ_D28P34A3         178 /* EoS GROUND/d28p34a3.wan: chapter 20: a Temporal Tower/Pinnacle object */
+#define SKY_OBJ_P12P01A1         179 /* EoS GROUND/p12p01a1.wan: chapter 20: a Temporal Tower/Pinnacle object */
+#define SKY_OBJ_V25P03A1         180 /* EoS GROUND/v25p03a1.wan: chapter 20: a Temporal Tower/Pinnacle object */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -272,7 +283,9 @@
 #define SKY_LIVES_KABUTOPS        252 /* NPC_KABUTOPUSU */
 #define SKY_LIVES_OMASTAR1        253 /* NPC_OMUSUTAA */
 #define SKY_LIVES_OMASTAR2        254 /* NPC_OMUSUTAA2 */
-#define SKY_LIVES_KIND_COUNT 108
+/* Chapter 20 (documentation/Features/SkyChapter20.md): Primal Dialga */
+#define SKY_LIVES_DARK_DIARUGA    255 /* NPC_DARK_DIARUGA */
+#define SKY_LIVES_KIND_COUNT 109
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -448,6 +461,12 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 #define SKY_HIDDEN_LAND_TILESET 0x38   /* below 64: ids from 64 up are pre-drawn boss floors */
 #define SKY_TEMPORAL_TOWER_TILESET 0x39
 #define SKY_TEMPORAL_SUMMIT_TILESET 0x4A   /* EoS 40's fixed-floor background dungeon_bg8 */
+/* Chapter 20's (documentation/Features/SkyChapter20.md): EoS tileset 45 on
+ * Red id 0x40, EoS tileset 46 on 0x41, EoS 43's fixed-floor background
+ * dungeon_bg9 on 0x4B. */
+#define SKY_TEMPORAL_MAIN_TILESET 0x40
+#define SKY_TEMPORAL_SPIRE_TILESET 0x41
+#define SKY_TEMPORAL_PINNACLE_TILESET 0x4B
 #define SKY_BRINE_CAVE_DEEP_TILESET 0x21
 /* Marowak Dojo: EoS's own dungeon.bin tilesets (the type mazes, Explorer and
  * Final Maze; src/sky_dungeon_tileset.c draws them, the Red id only keeps the
@@ -614,6 +633,21 @@ extern u8 gSkyBossExp;
 #define SE_SKY_EVENT_MAIN26_HOUKOU            435 /* SE_NUM_EVENT_MAIN26_HOUKOU (0x210F), chapter 19 */
 #define SE_SKY_EVENT_EFF_FLASH_DUB            436 /* SE_NUM_EVENT_EFF_FLASH_DUB (0x1414), chapter 19 */
 #define SE_SKY_EVENT_SUB04_SEKIHI_02          437 /* SE_NUM_EVENT_SUB04_SEKIHI_02 (0x1F0D), chapter 19 */
+/* chapter 20 (documentation/Features/SkyChapter20.md) */
+#define SE_SKY_EVENT_MAIN25_HADOU_01_L        438 /* SE_NUM_EVENT_MAIN25_HADOU_01_L (0x1E01), loops */
+#define SE_SKY_EVENT_MAIN11_FLASH_01          439 /* SE_NUM_EVENT_MAIN11_FLASH_01 (0x1B0C) */
+#define SE_SKY_EVENT_MAIN25_3ATTACK_01        440 /* SE_NUM_EVENT_MAIN25_3ATTACK_01 (0x1E02) */
+#define SE_SKY_EVENT_MAIN25_3ATTACK_02        441 /* SE_NUM_EVENT_MAIN25_3ATTACK_02 (0x1E03) */
+#define SE_SKY_EVENT_MAIN25_DOWN              442 /* SE_NUM_EVENT_MAIN25_DOWN (0x1E04) */
+#define SE_SKY_EV_S08_STANDUP                 443 /* SE_NUM_EV_S08_STANDUP (0x2901) */
+#define SE_SKY_EVENT_MAIN25_ATTACK_01         444 /* SE_NUM_EVENT_MAIN25_ATTACK_01 (0x1E06) */
+#define SE_SKY_EVENT_MAIN25_HAGURUMA_01       445 /* SE_NUM_EVENT_MAIN25_HAGURUMA_01 (0x1E07) */
+#define SE_SKY_EVENT_MAIN25_DISAPPEAR         446 /* SE_NUM_EVENT_MAIN25_DISAPPEAR (0x1E08) */
+#define SE_SKY_EVENT_MAIN25_ISHIBUNE          447 /* SE_NUM_EVENT_MAIN25_ISHIBUNE (0x1E09) */
+#define SE_SKY_EVENT_MAIN26_ISHIBUNE          448 /* SE_NUM_EVENT_MAIN26_ISHIBUNE (0x2102) */
+#define SE_SKY_EVENT_MAIN25_THUNDER_02        449 /* SE_NUM_EVENT_MAIN25_THUNDER_02 (0x1E0B) */
+#define SE_SKY_EVENT_MAIN25_GAREKI            450 /* SE_NUM_EVENT_MAIN25_GAREKI (0x1E0C), loops */
+#define SE_SKY_EVENT_MAIN25_THUNDER_03        451 /* SE_NUM_EVENT_MAIN25_THUNDER_03 (0x1E0D) */
 #define SE_SKY_RELIC_FRAGMENT               522 /* SE_NUM_EVENT_MAIN02_HAKO_01 (0x190A) */
 #define SE_SKY_FRAGMENT_TOSS                523 /* SE_NUM_EVENT_MAIN01_KAKERA_03 (0x1906) */
 #define SE_SKY_FLEE                         524 /* SE_NUM_EVENT_MAIN18_MIKARUGE_06 (0x1D06) */

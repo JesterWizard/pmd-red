@@ -2565,5 +2565,47 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "ED2844Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_RAINBOW_STONESHIP] = {
+        /* d29p11a: the Rainbow Stoneship (EoS D29P11A) */
+        .bplFileName = "ED2911A",
+        .bpcFileName = "ED2911Ac",
+        .bmaFileName = "ED2911Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_TEMPORAL_APPROACH] = {
+        /* d30p21a: the Temporal Tower approach (EoS D30P21A) */
+        .bplFileName = "ED3021A",
+        .bpcFileName = "ED3021Ac",
+        .bmaFileName = "ED3021Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_PINNACLE_APPROACH] = {
+        /* d30p41a: the pinnacle approach (EoS D30P41A) */
+        .bplFileName = "ED3041A",
+        .bpcFileName = "ED3041Ac",
+        .bmaFileName = "ED3041Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_CLOUD_SEA_CH20_1] = {
+        /* p12p01a: the golden cloud sea (EoS P12P01A) */
+        .bplFileName = "EP1201A",
+        .bpcFileName = "EP1201Ac",
+        .bmaFileName = "EP1201Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_CLOUD_SEA_CH20_2] = {
+        /* p12p02a: the golden cloud sea, far (EoS P12P02A) */
+        .bplFileName = "EP1202A",
+        .bpcFileName = "EP1202Ac",
+        .bmaFileName = "EP1202Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_TOWER_CLOUDS_CH20] = {
+        /* p13p01a: the tower in the clouds (EoS P13P01A) */
+        .bplFileName = "EP1301A",
+        .bpcFileName = "EP1301Ac",
+        .bmaFileName = "EP1301Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

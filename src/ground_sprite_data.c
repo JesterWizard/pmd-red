@@ -100,6 +100,17 @@ const char *const gUnknown_81178F4[] = {
     "v24p06a1c", /* 93: 0x15D */
     "d28p32a1c", /* 94: 0x15E */
     "d28p33a4c", /* 95: 0x15F */
+    "d30p33a4c", /* 96: 0x160 */
+    "d28p33a2c", /* 97: 0x161 */
+    "d28p33a3c", /* 98: 0x162 */
+    "d28p33a6c", /* 99: 0x163 */
+    "d28p33a7c", /* 100: 0x164 */
+    "d28p33a8c", /* 101: 0x165 */
+    "d28p34a1c", /* 102: 0x166 */
+    "d28p34a2c", /* 103: 0x167 */
+    "d28p34a3c", /* 104: 0x168 */
+    "p12p01a1c", /* 105: 0x169 */
+    "v25p03a1c", /* 106: 0x16A */
 #endif
     NULL
 };
@@ -391,6 +402,28 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 1, 0x15F, "d28p33a4p" },
     /* chapter 19: a Temporal Tower object (EoS GROUND/d28p33a5.wan) */
     { 1, 0x15F, "d28p33a5p" },
+    /* chapter 20: a Temporal Pinnacle object (EoS GROUND/d30p33a4.wan) */
+    { 6, 0x160, "d30p33a4p" },
+    /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/d28p33a2.wan) */
+    { 9, 0x161, "d28p33a2p" },
+    /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/d28p33a3.wan) */
+    { 9, 0x162, "d28p33a3p" },
+    /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/d28p33a6.wan) */
+    { 10, 0x163, "d28p33a6p" },
+    /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/d28p33a7.wan) */
+    { 6, 0x164, "d28p33a7p" },
+    /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/d28p33a8.wan) */
+    { 4, 0x165, "d28p33a8p" },
+    /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/d28p34a1.wan) */
+    { 2, 0x166, "d28p34a1p" },
+    /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/d28p34a2.wan) */
+    { 1, 0x167, "d28p34a2p" },
+    /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/d28p34a3.wan) */
+    { 9, 0x168, "d28p34a3p" },
+    /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/p12p01a1.wan) */
+    { 5, 0x169, "p12p01a1p" },
+    /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/v25p03a1.wan) */
+    { 3, 0x16A, "v25p03a1p" },
 #endif
     { -1, 0x000, NULL }
 };

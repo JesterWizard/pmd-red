@@ -139,20 +139,20 @@ song sky_se_2106,  5,  5    @ 434: SE_NUM_EVENT_MAIN26_LIGHT_03
 song sky_se_210f,  5,  5    @ 435: SE_NUM_EVENT_MAIN26_HOUKOU
 song sky_se_1414,  5,  5    @ 436: SE_NUM_EVENT_EFF_FLASH_DUB
 song sky_se_1f0d,  5,  5    @ 437: SE_NUM_EVENT_SUB04_SEKIHI_02
-song empty_song,  5,  5
-song empty_song,  5,  5
-song empty_song,  5,  5
-song empty_song,  5,  5
-song empty_song,  5,  5
-song empty_song,  5,  5
-song empty_song,  5,  5
-song empty_song,  5,  5
-song empty_song,  5,  5
-song empty_song,  5,  5
-song empty_song,  5,  5
-song empty_song,  5,  5
-song seq_450,  3,  3
-song seq_451,  3,  3
+song sky_se_1e01,  5,  5    @ 438: SE_NUM_EVENT_MAIN25_HADOU_01_L
+song sky_se_1b0c,  5,  5    @ 439: SE_NUM_EVENT_MAIN11_FLASH_01
+song sky_se_1e02,  5,  5    @ 440: SE_NUM_EVENT_MAIN25_3ATTACK_01
+song sky_se_1e03,  5,  5    @ 441: SE_NUM_EVENT_MAIN25_3ATTACK_02
+song sky_se_1e04,  5,  5    @ 442: SE_NUM_EVENT_MAIN25_DOWN
+song sky_se_2901,  5,  5    @ 443: SE_NUM_EV_S08_STANDUP
+song sky_se_1e06,  5,  5    @ 444: SE_NUM_EVENT_MAIN25_ATTACK_01
+song sky_se_1e07,  5,  5    @ 445: SE_NUM_EVENT_MAIN25_HAGURUMA_01
+song sky_se_1e08,  5,  5    @ 446: SE_NUM_EVENT_MAIN25_DISAPPEAR
+song sky_se_1e09,  5,  5    @ 447: SE_NUM_EVENT_MAIN25_ISHIBUNE
+song sky_se_2102,  5,  5    @ 448: SE_NUM_EVENT_MAIN26_ISHIBUNE
+song sky_se_1e0b,  5,  5    @ 449: SE_NUM_EVENT_MAIN25_THUNDER_02
+song sky_se_1e0c,  5,  5    @ 450: SE_NUM_EVENT_MAIN25_GAREKI
+song sky_se_1e0d,  5,  5    @ 451: SE_NUM_EVENT_MAIN25_THUNDER_03
 song seq_452,  3,  3
 song seq_453,  3,  3
 song seq_454,  4,  4

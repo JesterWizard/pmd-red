@@ -259,6 +259,8 @@ def main() -> int:
     def species(md):
         n = text("Pokemon Names", md)
         c = const_name(n, "MONSTER_")
+        if c == "MONSTER_DEOXYS":   # EoS names the species; Red its Normal form
+            c = "MONSTER_DEOXYS_NORMAL"
         if c not in monsters:
             raise SystemExit(f"no species constant {c} for EoS md {md} ({n})")
         return c

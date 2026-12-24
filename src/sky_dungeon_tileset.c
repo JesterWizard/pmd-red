@@ -73,6 +73,9 @@
 #include "lz_tilesets/sky_hidden_land_tileset.h"
 #include "lz_tilesets/sky_temporal_tower_tileset.h"
 #include "lz_tilesets/sky_temporal_summit_tileset.h"
+#include "lz_tilesets/sky_temporal_main_tileset.h"
+#include "lz_tilesets/sky_temporal_spire_tileset.h"
+#include "lz_tilesets/sky_temporal_pinnacle_tileset.h"
 #include "lz_tilesets/sky_dusk_forest_tileset.h"
 #include "lz_tilesets/sky_dusk_forest_deep_tileset.h"
 #include "lz_tilesets/sky_deep_dusk_forest_tileset.h"
@@ -170,6 +173,12 @@ static const OpenedFile sTemporalTowerPaletteFile = { NULL, sTemporalTowerPalett
 static const OpenedFile sTemporalTowerAnimFile = { NULL, sTemporalTowerAnim };
 static const OpenedFile sTemporalSummitPaletteFile = { NULL, sTemporalSummitPalette };
 static const OpenedFile sTemporalSummitAnimFile = { NULL, sTemporalSummitAnim };
+static const OpenedFile sTemporalMainPaletteFile = { NULL, sTemporalMainPalette };
+static const OpenedFile sTemporalMainAnimFile = { NULL, sTemporalMainAnim };
+static const OpenedFile sTemporalSpirePaletteFile = { NULL, sTemporalSpirePalette };
+static const OpenedFile sTemporalSpireAnimFile = { NULL, sTemporalSpireAnim };
+static const OpenedFile sTemporalPinnaclePaletteFile = { NULL, sTemporalPinnaclePalette };
+static const OpenedFile sTemporalPinnacleAnimFile = { NULL, sTemporalPinnacleAnim };
 static const OpenedFile sBrinePitBgPaletteFile = { NULL, sBrinePitBgPalette };
 static const OpenedFile sBrinePitBgAnimFile = { NULL, sBrinePitBgAnim };
 static const OpenedFile sDuskForestPaletteFile = { NULL, sDuskForestPalette };
@@ -249,6 +258,9 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sHiddenLandPaletteFile || file == &sHiddenLandAnimFile
         || file == &sTemporalTowerPaletteFile || file == &sTemporalTowerAnimFile
         || file == &sTemporalSummitPaletteFile || file == &sTemporalSummitAnimFile
+        || file == &sTemporalMainPaletteFile || file == &sTemporalMainAnimFile
+        || file == &sTemporalSpirePaletteFile || file == &sTemporalSpireAnimFile
+        || file == &sTemporalPinnaclePaletteFile || file == &sTemporalPinnacleAnimFile
         || file == &sBrinePitBgPaletteFile || file == &sBrinePitBgAnimFile
         || file == &sDuskForestPaletteFile || file == &sDuskForestAnimFile
         || file == &sDuskForestDeepPaletteFile || file == &sDuskForestDeepAnimFile
@@ -643,6 +655,36 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         *animFile = (OpenedFile *)&sTemporalSummitAnimFile;
         return;
     }
+    if (gDungeon->tileset == SKY_TEMPORAL_MAIN_TILESET) {
+        /* The Temporal Tower (EoS 41): EoS dungeon.bin #45. */
+        LZ77UnCompVram(sTemporalMainTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sTemporalMainChunksLz, cel);
+        LZ77UnCompVram(sTemporalMainCexLz, cex);
+        *paletteFile = (OpenedFile *)&sTemporalMainPaletteFile;
+        *animFile = (OpenedFile *)&sTemporalMainAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_TEMPORAL_SPIRE_TILESET) {
+        /* The Temporal Spire (EoS 42): EoS dungeon.bin #46. */
+        LZ77UnCompVram(sTemporalSpireTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sTemporalSpireChunksLz, cel);
+        LZ77UnCompVram(sTemporalSpireCexLz, cex);
+        *paletteFile = (OpenedFile *)&sTemporalSpirePaletteFile;
+        *animFile = (OpenedFile *)&sTemporalSpireAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_TEMPORAL_PINNACLE_TILESET) {
+        /* EoS 43's floor: fixed-floor background dungeon_bg9 (the grid
+         * tiles move after them, as for the Summit). */
+        LZ77UnCompVram(sTemporalPinnacleTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sTemporalPinnacleChunksLz, cel);
+        LZ77UnCompVram(sTemporalPinnacleEmapLz, cex);
+        if (sTemporalPinnacleTilesSize > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sTemporalPinnacleTilesSize / 0x20);
+        *paletteFile = (OpenedFile *)&sTemporalPinnaclePaletteFile;
+        *animFile = (OpenedFile *)&sTemporalPinnacleAnimFile;
+        return;
+    }
     if (gDungeon->tileset == SKY_BRINE_CAVE_TILESET) {
         /* Brine Cave B1F-B8F: EoS dungeon.bin #37. */
         LZ77UnCompVram(sBrineCaveTilesLz, (void *)0x06008000);
@@ -725,7 +767,7 @@ u8 SkyStory_BackgroundChunk(const u8 *emap, s32 x, s32 y)
 {
     if (gDungeon->tileset == SKY_MT_BRISTLE_PEAK_TILESET || gDungeon->tileset == SKY_STEAM_CAVE_PEAK_TILESET
         || gDungeon->tileset == SKY_UNDERGROUND_LAKE_TILESET || gDungeon->tileset == SKY_CRYSTAL_LAKE_TILESET
-        || gDungeon->tileset == SKY_TEMPORAL_SUMMIT_TILESET
+        || gDungeon->tileset == SKY_TEMPORAL_SUMMIT_TILESET || gDungeon->tileset == SKY_TEMPORAL_PINNACLE_TILESET
         || gDungeon->tileset == SKY_BRINE_PIT_TILESET) {
         if (x > 23)
             x = 21 + (x - 21) % 3;

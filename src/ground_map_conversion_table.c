@@ -2788,6 +2788,54 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
+    [MAP_SKY_RAINBOW_STONESHIP] = {
+        /* EoS D29P11A: the Rainbow Stoneship (EoS D29P11A); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_RAINBOW_STONESHIP,
+        .unk6 = -1,
+        .text = _("Rainbow Stoneship"),
+    },
+    [MAP_SKY_TEMPORAL_APPROACH] = {
+        /* EoS D30P21A: the Temporal Tower approach (EoS D30P21A) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TEMPORAL_APPROACH,
+        .unk6 = -1,
+        .text = _("Temporal Tower"),
+    },
+    [MAP_SKY_PINNACLE_APPROACH] = {
+        /* EoS D30P41A: the pinnacle approach (EoS D30P41A) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PINNACLE_APPROACH,
+        .unk6 = -1,
+        .text = _("Temporal Pinnacle"),
+    },
+    [MAP_SKY_CLOUD_SEA_CH20_1] = {
+        /* EoS P12P01A: the golden cloud sea (EoS P12P01A); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CLOUD_SEA_CH20_1,
+        .unk6 = -1,
+        .text = _("Cloud Sea"),
+    },
+    [MAP_SKY_CLOUD_SEA_CH20_2] = {
+        /* EoS P12P02A: the golden cloud sea, far (EoS P12P02A); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CLOUD_SEA_CH20_2,
+        .unk6 = -1,
+        .text = _("Cloud Sea"),
+    },
+    [MAP_SKY_TOWER_CLOUDS_CH20] = {
+        /* EoS P13P01A: the tower in the clouds (EoS P13P01A); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TOWER_CLOUDS_CH20,
+        .unk6 = -1,
+        .text = _("Temporal Tower"),
+    },
     [MAP_SKY_GUILD_WIGGLYTUFF] = {
         /* unk0 6: dual BG layers (EoS upper layer in front of sprites) */
         .unk0 = 6,

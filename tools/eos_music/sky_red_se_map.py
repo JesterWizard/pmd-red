@@ -568,12 +568,27 @@ SE_MAP = {
     435: (0x210F, "SE_NUM_EVENT_MAIN26_HOUKOU: chapter 19 (EoS se_Play(8463))"),
     436: (0x1414, "SE_NUM_EVENT_EFF_FLASH_DUB: chapter 19 (EoS se_Play(5140))"),
     437: (0x1F0D, "SE_NUM_EVENT_SUB04_SEKIHI_02: chapter 19 (EoS se_Play(7949))"),
+    # 438-451 (Red's empty song slots): chapter 20's scene sounds (SkyChapter20.md)
+    438: (0x1E01, "SE_NUM_EVENT_MAIN25_HADOU_01_L: Dialga's spheres of destruction, looped (EoS m25a0101 se_Play(7681))"),
+    439: (0x1B0C, "SE_NUM_EVENT_MAIN11_FLASH_01: a flash (EoS m25a0101 se_Play(6924))"),
+    440: (0x1E02, "SE_NUM_EVENT_MAIN25_3ATTACK_01: (EoS m25a0101 se_Play(7682))"),
+    441: (0x1E03, "SE_NUM_EVENT_MAIN25_3ATTACK_02: (EoS m25a0101 se_Play(7683))"),
+    442: (0x1E04, "SE_NUM_EVENT_MAIN25_DOWN: (EoS m25a0203 se_Play(7684))"),
+    443: (0x2901, "SE_NUM_EV_S08_STANDUP: standing up (EoS m25a0203 se_Play(10497))"),
+    444: (0x1E06, "SE_NUM_EVENT_MAIN25_ATTACK_01: Dialga attacks (EoS se_Play(7686))"),
+    445: (0x1E07, "SE_NUM_EVENT_MAIN25_HAGURUMA_01: the gear turns (EoS se_Play(7687))"),
+    446: (0x1E08, "SE_NUM_EVENT_MAIN25_DISAPPEAR: Dialga vanishes (EoS se_Play(7688))"),
+    447: (0x1E09, "SE_NUM_EVENT_MAIN25_ISHIBUNE: the Rainbow Stoneship (EoS m25a0501 se_Play(7689))"),
+    448: (0x2102, "SE_NUM_EVENT_MAIN26_ISHIBUNE: the Rainbow Stoneship lands (EoS m25a1001 se_Play(8450))"),
+    449: (0x1E0B, "SE_NUM_EVENT_MAIN25_THUNDER_02: thunder (EoS m25a1101 se_Play(7691))"),
+    450: (0x1E0C, "SE_NUM_EVENT_MAIN25_GAREKI: rubble, looped (EoS m25a1101 se_Play(7692))"),
+    451: (0x1E0D, "SE_NUM_EVENT_MAIN25_THUNDER_03: thunder (EoS m25a1101 se_Play(7693))"),
 }
 
 # Music player (song table player fields) for the SEs put in slots that are
 # empty in Red (empty_song, player 0 = the BGM player): SE player 5, the one
 # Red's own ground-scene sounds (464, 466, 473, 482, ...) use.
-SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *range(314, 329), 345, 347, 349, 350, *range(373, 390), *range(393, 400), *range(427, 450)]}
+SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *range(314, 329), 345, 347, 349, 350, *range(373, 390), *range(393, 400), *range(427, 452)]}
 # Team Skull's apples repeat under the whole of m09a0701 (SCENE_SE_REPEAT) while
 # the scene's other SEs play: on player 5 the next one (525, an actor's motion)
 # took its place (on player 4, an actor's motion sound did), so it has player 7
@@ -581,7 +596,7 @@ SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *rang
 # own. m09a0701 stops it by its id (FANFARE_STOP2).
 SCENE_SE_PLAYERS[576] = 7
 # Scene SEs in those slots that loop as EoS's do (the script stops them: se_FadeOut / se_Stop)
-SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571, 572, 579, 591, 322, 326, 373, 381}
+SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571, 572, 579, 591, 322, 326, 373, 381, 438, 450}
 # Scene SEs EoS repeats whole until the scene stops it: their sequence has no
 # loop point of its own (EoS's _L name), so it loops from its first tick.
 SCENE_SE_REPEAT = {576}

@@ -146,6 +146,11 @@ CUTAWAYS = [
     ("underground_lake", "v14p01a", 34.5 * 8, 17.5 * 8),
     # chapter 19: the hidden island revealed (m24a0301 camera2 m0)
     ("hidden_land_reveal", "v24p07a", 19 * 8, 15.5 * 8),
+    # chapter 20: the climb's top-screen pictures (camera2 marks)
+    ("v25p01a", "v25p01a", 22.5 * 8, 18.5 * 8),   # m25a0402 m0
+    ("v25p02a", "v25p02a", 20 * 8, 12.5 * 8),     # m25a0405 m0
+    ("v25p03a", "v25p03a", 19.5 * 8, 16.5 * 8),   # m25a1101 m2
+    ("v25p04a", "v25p04a", 19.5 * 8, 16.5 * 8),   # m25a1101 m9
 ] + [
     (f"sunset_sea{i}", "v26p05a", (19.5 + 39 * (i % 3)) * 8, (13.5 + 30 * (i // 3)) * 8)
     for i in range(8)

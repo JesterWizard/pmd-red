@@ -530,6 +530,12 @@ enum GroundMapID
     MAP_SKY_GUILD_B2F_CH18B,  /* MAP_SKY_GUILD_B2F_CH13's files, on chapter 18's station (gs203) */
     MAP_SKY_GUILD_ENTRANCE_NIGHT_CH19,  /* MAP_SKY_GUILD_ENTRANCE_NIGHT's files, on chapter 19's station (gs204) */
     MAP_SKY_GUILD_B2F_NIGHT_CH19,  /* MAP_SKY_GUILD_B2F_NIGHT's files, on chapter 19's station (gs204) */
+    MAP_SKY_RAINBOW_STONESHIP,  /* EoS D29P11A: the Rainbow Stoneship (EoS D29P11A) */
+    MAP_SKY_TEMPORAL_APPROACH,  /* EoS D30P21A: the Temporal Tower approach (EoS D30P21A) */
+    MAP_SKY_PINNACLE_APPROACH,  /* EoS D30P41A: the pinnacle approach (EoS D30P41A) */
+    MAP_SKY_CLOUD_SEA_CH20_1,  /* EoS P12P01A: the golden cloud sea (EoS P12P01A) */
+    MAP_SKY_CLOUD_SEA_CH20_2,  /* EoS P12P02A: the golden cloud sea, far (EoS P12P02A) */
+    MAP_SKY_TOWER_CLOUDS_CH20,  /* EoS P13P01A: the tower in the clouds (EoS P13P01A) */
     MAP_SKY_BRINE_PATTERN_CH19,  /* MAP_SKY_BRINE_PATTERN's files, on chapter 19's station (gs204) */
     MAP_SKY_SHORE_NIGHT_CH19,  /* MAP_SKY_SHORE_NIGHT's files, on chapter 19's station (gs204) */
 #endif
