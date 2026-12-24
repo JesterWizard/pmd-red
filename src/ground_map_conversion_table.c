@@ -3859,5 +3859,21 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Wigglytuff's Guild"),
     },
+    [MAP_SKY_BRINE_PATTERN_CH19] = {
+        /* MAP_SKY_BRINE_PATTERN's files, on chapter 19's station (gs204) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BRINE_PATTERN,
+        .unk6 = -1,
+        .text = _("Brine Cave"),
+    },
+    [MAP_SKY_SHORE_NIGHT_CH19] = {
+        /* MAP_SKY_SHORE_NIGHT's files, on chapter 19's station (gs204) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SHORE_NIGHT,
+        .unk6 = -1,
+        .text = _("Shore at night"),
+    },
 #endif
 };

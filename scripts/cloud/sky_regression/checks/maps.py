@@ -273,7 +273,9 @@ RENDER_SHA1 = {
     "MAP_SKY_WORLD_MAP_CH9": "6c4591e801207dd8aad810c6e2534d531ba78044",  # MAP_SKY_WORLD_MAP's files, gs189 script
     "MAP_SKY_MOONLIT_SEA": "a48461208fb1cc88f15c361f9299444459dd2fe2",  # chapter 18
     "MAP_SKY_SHORE_NIGHT": "2f570dbfed549be7a1facd5027c66da3b5bae4e1",  # chapter 18
+    "MAP_SKY_SHORE_NIGHT_CH19": "2f570dbfed549be7a1facd5027c66da3b5bae4e1",  # chapter 19
     "MAP_SKY_BRINE_PATTERN": "5ce9237a59f5d33109e569c7995855d765620735",  # chapter 18
+    "MAP_SKY_BRINE_PATTERN_CH19": "5ce9237a59f5d33109e569c7995855d765620735",  # chapter 19
     "MAP_SKY_BRINE_ALTAR": "3c3330f7a4f6be69786c6b6c388a1055f1d1cdec",  # chapter 18
     "MAP_SKY_BRINE_CAVE_MOUTH": "6130c5a6f37e652b8065c7e123f468e6ace063a5",  # chapter 18
     "MAP_SKY_LOWER_BRINE_STOP": "2fcc2d2ef407ebf76c71d9ce5e7218142d6dba24",  # EoS D26P21A: rest stop, drawn with its dungeon tileset (--dungeon)

@@ -473,7 +473,7 @@ script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=CHATOT id=SKY_LIVES_CHATOT   # the text names it
     BGM_SWITCH SKY_GOODNIGHT
     # eos: back2_SetMode(5); (the top screen)
-    SELECT_MAP SKY_BRINE_PATTERN
+    SELECT_MAP SKY_BRINE_PATTERN_CH19
     # eos: supervision_Acting(0); (only the camera's performer)
     SKY_CAMERA_SET x=40 y=552   # EoS camera_SetMyself<performer 0>
     # eos: screen2_FlushOut(1, 0, 8, 0, 0, 0); (the top screen)
@@ -1140,7 +1140,7 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     BGM_STOP
-    SELECT_MAP SKY_SHORE_NIGHT
+    SELECT_MAP SKY_SHORE_NIGHT_CH19
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=68 y=56   # EoS camera_SetMyself<performer 0>
     WAIT 1

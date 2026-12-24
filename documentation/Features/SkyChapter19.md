@@ -85,3 +85,11 @@ checking first.
 * Tests: `ch19_shore` (the crossing ashore), `ch19_ascent` (Highland
   cleared: the ascent into EoS 40), `ch19_beaten` (0701 back to the tower
   entrance's free roam).
+
+## A scene's map must be on its own station
+
+`SELECT_ENTITIES` loads actors from the station of the map the scene selected
+(`src/map_script_table.c`), and `EXECUTE_SUBSTATION` runs the group on that
+map's station. A map borrowed from another chapter's station needs an alias
+(same files, this station), as `MAP_SKY_SHORE_NIGHT_CH19` and
+`MAP_SKY_BRINE_PATTERN_CH19` do; without it the crossing reset the game.
