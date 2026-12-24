@@ -2290,6 +2290,15 @@ sky_wav_300_0:
 	.incbin	"sound/direct_sound_samples/sky/eos_300.bin"
 
 	.align	2
+	.global	sky_wav_350_0
+sky_wav_350_0:
+	.hword	0x0000, 0x4000
+	.word	18591240 @ 18155.51 Hz at key 60
+	.word	0 @ loop start
+	.word	13234 @ size
+	.incbin	"sound/direct_sound_samples/sky/eos_350.bin"
+
+	.align	2
 	.global	sky_wav_351_0
 sky_wav_351_0:
 	.hword	0x0000, 0x4000
@@ -2324,6 +2333,24 @@ sky_wav_401_0:
 	.word	2936 @ loop start
 	.word	5819 @ size
 	.incbin	"sound/direct_sound_samples/sky/eos_401.bin"
+
+	.align	2
+	.global	sky_wav_520_0
+sky_wav_520_0:
+	.hword	0x0000, 0x4000
+	.word	18592529 @ 18156.77 Hz at key 60
+	.word	20 @ loop start
+	.word	16053 @ size
+	.incbin	"sound/direct_sound_samples/sky/eos_520.bin"
+
+	.align	2
+	.global	sky_wav_522_0
+sky_wav_522_0:
+	.hword	0x0000, 0x4000
+	.word	18592076 @ 18156.32 Hz at key 60
+	.word	835 @ loop start
+	.word	10976 @ size
+	.incbin	"sound/direct_sound_samples/sky/eos_522.bin"
 
 	.align	2
 	.global	sky_wav_600_0
@@ -3085,7 +3112,7 @@ sky_wav_705_0:
 	.global	sky_wav_706_0
 sky_wav_706_0:
 	.hword	0x0000, 0x0000
-	.word	8191440 @ 7999.45 Hz at key 60
+	.word	16382881 @ 15998.91 Hz at key 60
 	.word	0 @ loop start
 	.word	975 @ size
 	.incbin	"sound/direct_sound_samples/sky/eos_706.bin"
@@ -3093,6 +3120,15 @@ sky_wav_706_0:
 	.align	2
 	.global	sky_wav_706_1
 sky_wav_706_1:
+	.hword	0x0000, 0x0000
+	.word	8191440 @ 7999.45 Hz at key 60
+	.word	0 @ loop start
+	.word	975 @ size
+	.incbin	"sound/direct_sound_samples/sky/eos_706.bin"
+
+	.align	2
+	.global	sky_wav_706_2
+sky_wav_706_2:
 	.hword	0x0000, 0x0000
 	.word	6136647 @ 5992.82 Hz at key 60
 	.word	0 @ loop start
@@ -3386,6 +3422,15 @@ sky_wav_923_0:
 	.word	171 @ loop start
 	.word	3581 @ size
 	.incbin	"sound/direct_sound_samples/sky/eos_923.bin"
+
+	.align	2
+	.global	sky_wav_924_0
+sky_wav_924_0:
+	.hword	0x0000, 0x4000
+	.word	18591399 @ 18155.66 Hz at key 60
+	.word	48 @ loop start
+	.word	9883 @ size
+	.incbin	"sound/direct_sound_samples/sky/eos_924.bin"
 
 	.align	2
 	.global	sky_wav_925_0

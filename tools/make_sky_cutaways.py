@@ -144,6 +144,8 @@ CUTAWAYS = [
     ("bluff_sunrise", "v21p02a", 20 * 8, 18.5 * 8),
     # chapter 11's M14 part: the underground lake at Quicksand Pit's depths (m14a0601 camera2 m4)
     ("underground_lake", "v14p01a", 34.5 * 8, 17.5 * 8),
+    # chapter 19: the hidden island revealed (m24a0301 camera2 m0)
+    ("hidden_land_reveal", "v24p07a", 19 * 8, 15.5 * 8),
 ] + [
     (f"sunset_sea{i}", "v26p05a", (19.5 + 39 * (i % 3)) * 8, (13.5 + 30 * (i // 3)) * 8)
     for i in range(8)

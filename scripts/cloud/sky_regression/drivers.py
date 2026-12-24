@@ -2061,10 +2061,9 @@ def ch18cave(run):
     """Chapter 18's Brine Cave expedition (DEBUG_BOOT_EVENT=SKY_CH18_CAVE
     DEBUG_BOOT_SCENARIO=24,0): m23a0101, 0201 into Brine Cave; cleared (R+B): the
     stop before Lower Brine Cave ("No", then "Yes"); cleared: into the pit;
-    cleared: the carving, Lapras and the demo end's save; reset and Continue: the
-    note, then the free roam. Posts "ch18_cave", "ch18_stop", "ch18_lower",
-    "ch18_pit", "ch18_pit_art", "ch18_saved", "ch18_demo_note",
-    "ch18_after_demo"."""
+    cleared: the carving and Lapras, then chapter 19's card at the guild gate.
+    Posts "ch18_cave", "ch18_stop", "ch18_lower", "ch18_pit", "ch18_pit_art",
+    "ch18_saved", "ch18_demo_note", "ch18_after_demo"."""
     d = D(run)
     game = run.game
     stop = lambda f: game.map_name(f) == "MAP_SKY_LOWER_BRINE_STOP" and game.ground_free(f)  # noqa: E731
@@ -2099,16 +2098,52 @@ def ch18cave(run):
     # the fight draws the Pit's own background (dungeon_bg7), not another boss room's
     d.post("ch18_pit_art", d.f.emu.read(0x06008000, 4096) == d.f.emu.read(game.syms["sBrinePitBgTiles"], 4096))
     yield from d.press("R+B", 4, 30)
-    saved = asks("adventure has been saved")
-    yield from ch3_story(d, asks("Would you like to save"), free_frames=None, limit=200000)
-    yield from ch3_story(d, saved, free_frames=None, limit=2000)
+    # the carving and Lapras (m23a0901 .. 1008), then chapter 19's card
+    yield from ch3_story(d, lambda f: game.map_name(f) == "MAP_SKY_GUILD_ENTRANCE_NIGHT_CH19",
+                         free_frames=None, limit=200000)
     d.post("ch18_saved", (game.scenario(d.f), game.map_name(d.f)))
+    d.post("ch18_demo_note", game.map_name(d.f))
     yield from d.idle(120)
-    yield from d.reset_and_continue("ch18_demo_end", asks("demo ends here"))
-    yield from d.mash_until(asks("no new events"))
-    d.post("ch18_demo_note", d.f.text)
-    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
     d.post("ch18_after_demo", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
+def ch19_start(run):
+    """Chapter 19's start (DEBUG_BOOT_EVENT=SKY_CH19_START
+    DEBUG_BOOT_SCENARIO=25,0): the guild farewell, the sea crossing views,
+    ashore on the Hidden Land (m24a0301). Posts "ch19_shore"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    yield from ch3_story(d, lambda f: game.map_name(f) == "MAP_SKY_HIDDEN_LAND",
+                         free_frames=None, limit=400000)
+    d.post("ch19_shore", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
+def ch19_tower(run):
+    """EoS 39 cleared (DEBUG_BOOT_EVENT=SKY_CH19_GETOUT_EVENT
+    DEBUG_BOOT_SCENARIO=25,3): the ascent (m24a0801 .. 0804) on to EoS 40.
+    Posts "ch19_summit"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    yield from ch3_story(d, lambda f: game.in_dungeon(f) and game.dungeon_location(f)[0] == 23,
+                         free_frames=None, limit=300000)
+    d.post("ch19_summit", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(60)
+
+
+def ch19_faint(run):
+    """Beaten back out of EoS 39 (DEBUG_BOOT_EVENT=SKY_CH19_GETOUT_EVENT
+    DEBUG_BOOT_SCENARIO=25,2): m24a0701 to the tower entrance's free roam.
+    Posts "ch19_beaten"."""
+    d = D(run)
+    game = run.game
+    yield from ch3_story(d, lambda f: game.map_name(f) == "MAP_SKY_TEMPORAL_TOWER" and game.ground_free(f),
+                         free_frames=None, limit=150000)
+    yield from ch3_settle(d)
+    d.post("ch19_beaten", (game.scenario(d.f), game.map_name(d.f)))
     yield from d.idle(60)
 
 

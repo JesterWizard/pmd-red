@@ -267,10 +267,10 @@ SONG_SRCS := $(wildcard sound/songs/*.s)
 # (seq_069: EoS Storm, seq_070: EoS Ocean1, seq_071: EoS Fire Crackling, seq_072: EoS Eating, seq_073: EoS Storm (Inside),
 # seq_074: EoS Earthquake1, seq_075-078: EoS the sentry-duty results, seq_079-081: chapter 5's That Shape, Rain2,
 # Stormy Ocean1, seq_082-083: chapter 6's Earthquake2, Earthquake3, seq_084-086: chapters 9 and 10b's Rain1, Ocean3,
-# Static Noise, seq_087: chapter 14's On the Ceiling, seq_088-089: chapter 15's noises, seq_090: chapter 18's Glowing Noise) are sky-only; leaving their (empty) objects out of the other links keeps
+# Static Noise, seq_087: chapter 14's On the Ceiling, seq_088-089: chapter 15's noises, seq_090: chapter 18's Glowing Noise, seq_091-093: chapter 20's noises and Heavy Feeling) are sky-only; leaving their (empty) objects out of the other links keeps
 # those builds byte-identical (a new object reorders the linker's long-call stubs).
 ifneq ($(GROUND_STORY_DIR),sky)
-  SONG_SRCS := $(filter-out sound/songs/sky_me_%.s sound/songs/sky_se_%.s sound/songs/seq_069.s sound/songs/seq_070.s sound/songs/seq_071.s sound/songs/seq_072.s sound/songs/seq_073.s sound/songs/seq_074.s sound/songs/seq_075.s sound/songs/seq_076.s sound/songs/seq_077.s sound/songs/seq_078.s sound/songs/seq_079.s sound/songs/seq_080.s sound/songs/seq_081.s sound/songs/seq_082.s sound/songs/seq_083.s sound/songs/seq_084.s sound/songs/seq_085.s sound/songs/seq_086.s sound/songs/seq_087.s sound/songs/seq_088.s sound/songs/seq_089.s sound/songs/seq_090.s,$(SONG_SRCS))
+  SONG_SRCS := $(filter-out sound/songs/sky_me_%.s sound/songs/sky_se_%.s sound/songs/seq_069.s sound/songs/seq_070.s sound/songs/seq_071.s sound/songs/seq_072.s sound/songs/seq_073.s sound/songs/seq_074.s sound/songs/seq_075.s sound/songs/seq_076.s sound/songs/seq_077.s sound/songs/seq_078.s sound/songs/seq_079.s sound/songs/seq_080.s sound/songs/seq_081.s sound/songs/seq_082.s sound/songs/seq_083.s sound/songs/seq_084.s sound/songs/seq_085.s sound/songs/seq_086.s sound/songs/seq_087.s sound/songs/seq_088.s sound/songs/seq_089.s sound/songs/seq_090.s sound/songs/seq_091.s sound/songs/seq_092.s sound/songs/seq_093.s,$(SONG_SRCS))
 endif
 # The sky build's song table plays EoS SEs for most of Red's SE ids
 # (sound/sky_red_se_table.inc); the Red SE sequences it no longer names are

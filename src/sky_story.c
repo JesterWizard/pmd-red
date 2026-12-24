@@ -113,6 +113,9 @@ struct SkyFloor {
 #include "data/sky_brine_cave2_floors.h"
 #include "data/sky_lower_brine_floors.h"
 #include "data/sky_brine_pit_floors.h"
+#include "data/sky_hidden_land_floors.h"
+#include "data/sky_temporal_tower_floors.h"
+#include "data/sky_temporal_summit_floors.h"
 #include "data/sky_drenched_bluff_floors.h"
 #include "data/sky_mt_bristle_floors.h"
 #include "data/sky_mt_bristle_peak_floors.h"
@@ -387,6 +390,27 @@ static const struct SkyDungeon sBrinePit = {
     MUS_SKY_BOSS_BATTLE,
 };
 
+/* Chapter 19 (documentation/Features/SkyChapter19.md): the Hidden Land
+ * (EoS 38, tileset 42, mappa music 28) on Red's Far-Off Sea, the Temporal
+ * Tower (EoS 39, tileset 43, mappa music 29) on Red's Joyous Tower. */
+static const struct SkyDungeon sHiddenLand = {
+    sHiddenLandFloors, sHiddenLandFloorCount, SKY_HIDDEN_LAND_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_HIDDEN_LAND,
+};
+
+static const struct SkyDungeon sTemporalTower = {
+    sTemporalTowerFloors, sTemporalTowerFloorCount, SKY_TEMPORAL_TOWER_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_TEMPORAL_TOWER,
+};
+
+/* EoS 40 (the Old Ruins floor at the summit: Dusknoir and six Sableye,
+ * dungeon_bg8) on Red's Western Cave. */
+static const struct SkyDungeon sTemporalSummit = {
+    sTemporalSummitFloors, sTemporalSummitFloorCount, SKY_TEMPORAL_SUMMIT_TILESET,
+    FIXED_ROOM_MT_STEEL_SKARMORY, 0,
+    MUS_SKY_TEMPORAL_TOWER,
+};
+
 /* Marowak Dojo's training mazes (DEC-150): EoS's ten mazes (dungeons 180-189,
  * mappa_s.bin floor list 0x35, 5 floors each: their species at levels 1, 10,
  * 20, 25 and 35, Oran Berries, Poké and Escape Orbs) under Red's 17 mazes,
@@ -654,6 +678,12 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sLowerBrine;
     if (dungeonId == DUNGEON_MURKY_CAVE)
         return &sBrinePit;
+    if (dungeonId == DUNGEON_FAR_OFF_SEA)
+        return &sHiddenLand;
+    if (dungeonId == DUNGEON_JOYOUS_TOWER)
+        return &sTemporalTower;
+    if (dungeonId == DUNGEON_WESTERN_CAVE)
+        return &sTemporalSummit;
     if (dungeonId == DUNGEON_METEOR_CAVE)
         return &sBrineCave;
     if (dungeonId == DUNGEON_SOUTHERN_CAVERN)
