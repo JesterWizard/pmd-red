@@ -1086,8 +1086,15 @@ static void LoadAndRunQuickSaveDungeon_Async(DungeonSetupStruct *setupStr)
     ResetDialogueBox();
     sub_8043D50(&local_1c, &dungeonStructSize);
 
+#ifdef SKY_STORY
+    /* the save buffer: only to read a saved run here; RunDungeon_Async
+     * allocates it at a run's end */
+    setupStr->info.dungeon = MemoryAlloc(dungeonStructSize, MEMALLOC_GROUP_7);
+    setupStr->info.unk74 = setupStr->info.sub0.unk4 ? MemoryAlloc(local_1c, MEMALLOC_GROUP_7) : NULL;
+#else
     setupStr->info.unk74 = MemoryAlloc(local_1c, MEMALLOC_GROUP_7); // size: 0x4800
     setupStr->info.dungeon = MemoryAlloc(dungeonStructSize, MEMALLOC_GROUP_7); // size: sizeof(Dungeon)
+#endif
 
     if (setupStr->info.sub0.unk4) {
         PrepareQuickSaveRead(setupStr->info.unk74, local_1c);

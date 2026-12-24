@@ -1,5 +1,6 @@
 #include "global.h"
 #include "globaldata.h"
+#include "memory.h"
 #include "run_dungeon.h"
 #include "constants/dungeon.h"
 #include "constants/dungeon_exit.h"
@@ -109,6 +110,21 @@ static void sub_8043FD0(void);
 
 // This functions is the main 'loop' when the player is in a Dungeon. It runs from the moment the player enters a dungeon, until they leave(by completing or by fainting).
 // arm9.bin::0206A848
+/* The quick save's bytes, for main_loops.c to write. The sky build allocates
+ * the 18 KB only here, at the run's end with the floor's graphics freed, and
+ * while a saved run is being read back: through the run they would be the
+ * heap's last spare room. */
+static void SaveDungeon(DungeonSetupStruct *setupPtr)
+{
+#ifdef SKY_STORY
+    if (setupPtr->info.unk74 == NULL) {
+        setupPtr->info.unk74 = MemoryAlloc(0x4800, MEMALLOC_GROUP_7);
+        gSerializedData_203B41C = setupPtr->info.unk74;
+    }
+#endif
+    SaveDungeonState(gSerializedData_203B41C, 0x4800);
+}
+
 void RunDungeon_Async(DungeonSetupStruct *setupPtr)
 {
     bool8 check;
@@ -127,9 +143,11 @@ void RunDungeon_Async(DungeonSetupStruct *setupPtr)
     r10 = setupPtr->info.sub0.unkC;
     gSerializedData_203B41C = setupPtr->info.unk74;
     gDungeon = setupPtr->info.dungeon;
+#ifndef SKY_STORY
     if (!r6) {
         *gSerializedData_203B41C = 0;
     }
+#endif
 
     // Why not use memset?
     dungeonPtr = (u8 *)(gDungeon);
@@ -174,6 +192,11 @@ void RunDungeon_Async(DungeonSetupStruct *setupPtr)
     gUnknown_202F32C = 0;
     if (r6) {
         ReadDungeonState(gSerializedData_203B41C, 0x4800);
+#ifdef SKY_STORY
+        MemoryFree(setupPtr->info.unk74);
+        setupPtr->info.unk74 = NULL;
+        gSerializedData_203B41C = NULL;
+#endif
         sub_8049840();
     }
     if (r9) {
@@ -559,7 +582,7 @@ void RunDungeon_Async(DungeonSetupStruct *setupPtr)
         gUnknown_203B40C = 0;
 
         if (gDungeon->unk3 != 0) {
-            SaveDungeonState(gSerializedData_203B41C, 0x4800);
+            SaveDungeon(setupPtr);
             setupPtr->info.unk7C = 3;
             setupPtr->info.unk80 = gDungeon->unk644.dungeonLocation;
             check = FALSE;
@@ -569,7 +592,7 @@ void RunDungeon_Async(DungeonSetupStruct *setupPtr)
             s16 var;
 
             if (gDungeon->unk6 != 0) {
-                SaveDungeonState(gSerializedData_203B41C, 0x4800);
+                SaveDungeon(setupPtr);
             }
             else {
                 ClearAllItemsWithFlag(ITEM_FLAG_IN_SHOP);
