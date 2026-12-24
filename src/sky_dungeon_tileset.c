@@ -67,6 +67,8 @@
 #include "data/sky_brine_sea_cave_tileset.h"
 #include "data/sky_lower_brine_tileset.h"
 #include "data/sky_brine_pit_tileset.h"
+#include "data/sky_hidden_land_tileset.h"
+#include "data/sky_temporal_tower_tileset.h"
 #include "data/sky_dusk_forest_tileset.h"
 #include "data/sky_dusk_forest_deep_tileset.h"
 #include "data/sky_deep_dusk_forest_tileset.h"
@@ -158,6 +160,10 @@ static const OpenedFile sBrineSeaCavePaletteFile = { NULL, sBrineSeaCavePalette 
 static const OpenedFile sBrineSeaCaveAnimFile = { NULL, sBrineSeaCaveAnim };
 static const OpenedFile sLowerBrineTsPaletteFile = { NULL, sLowerBrineTsPalette };
 static const OpenedFile sLowerBrineTsAnimFile = { NULL, sLowerBrineTsAnim };
+static const OpenedFile sHiddenLandPaletteFile = { NULL, sHiddenLandPalette };
+static const OpenedFile sHiddenLandAnimFile = { NULL, sHiddenLandAnim };
+static const OpenedFile sTemporalTowerPaletteFile = { NULL, sTemporalTowerPalette };
+static const OpenedFile sTemporalTowerAnimFile = { NULL, sTemporalTowerAnim };
 static const OpenedFile sBrinePitBgPaletteFile = { NULL, sBrinePitBgPalette };
 static const OpenedFile sBrinePitBgAnimFile = { NULL, sBrinePitBgAnim };
 static const OpenedFile sDuskForestPaletteFile = { NULL, sDuskForestPalette };
@@ -234,6 +240,8 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sBrineCaveDeepPaletteFile || file == &sBrineCaveDeepAnimFile
         || file == &sBrineSeaCavePaletteFile || file == &sBrineSeaCaveAnimFile
         || file == &sLowerBrineTsPaletteFile || file == &sLowerBrineTsAnimFile
+        || file == &sHiddenLandPaletteFile || file == &sHiddenLandAnimFile
+        || file == &sTemporalTowerPaletteFile || file == &sTemporalTowerAnimFile
         || file == &sBrinePitBgPaletteFile || file == &sBrinePitBgAnimFile
         || file == &sDuskForestPaletteFile || file == &sDuskForestAnimFile
         || file == &sDuskForestDeepPaletteFile || file == &sDuskForestDeepAnimFile
@@ -597,6 +605,24 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         CpuCopy(cex, sLowerBrineTsCex, sizeof(sLowerBrineTsCex));
         *paletteFile = (OpenedFile *)&sLowerBrineTsPaletteFile;
         *animFile = (OpenedFile *)&sLowerBrineTsAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_HIDDEN_LAND_TILESET) {
+        /* The Hidden Land: EoS dungeon.bin #42. */
+        CpuCopy((void *)0x06008000, sHiddenLandTiles, sizeof(sHiddenLandTiles));
+        CpuCopy(cel, sHiddenLandChunks, sizeof(sHiddenLandChunks));
+        CpuCopy(cex, sHiddenLandCex, sizeof(sHiddenLandCex));
+        *paletteFile = (OpenedFile *)&sHiddenLandPaletteFile;
+        *animFile = (OpenedFile *)&sHiddenLandAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_TEMPORAL_TOWER_TILESET) {
+        /* The Temporal Tower: EoS dungeon.bin #43. */
+        CpuCopy((void *)0x06008000, sTemporalTowerTiles, sizeof(sTemporalTowerTiles));
+        CpuCopy(cel, sTemporalTowerChunks, sizeof(sTemporalTowerChunks));
+        CpuCopy(cex, sTemporalTowerCex, sizeof(sTemporalTowerCex));
+        *paletteFile = (OpenedFile *)&sTemporalTowerPaletteFile;
+        *animFile = (OpenedFile *)&sTemporalTowerAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_BRINE_CAVE_TILESET) {
