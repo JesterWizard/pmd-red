@@ -353,8 +353,7 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         return;
     }
     if (gDungeon->tileset == SKY_BRINE_PIT_TILESET) {
-        /* Brine Cave Pit: EoS fixed-floor background dungeon_bg7. Before the
-         * Beach Cave Pit's >= test, which would take its id. */
+        /* Brine Cave Pit: EoS fixed-floor background dungeon_bg7. */
         CpuCopy((void *)0x06008000, sBrinePitBgTiles, sizeof(sBrinePitBgTiles));
         CpuCopy(cel, sBrinePitBgChunks, sizeof(sBrinePitBgChunks));
         CpuCopy(cex, sBrinePitBgEmap, sizeof(sBrinePitBgEmap));
@@ -364,7 +363,7 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         *animFile = (OpenedFile *)&sBrinePitBgAnimFile;
         return;
     }
-    if (gDungeon->tileset >= SKY_BEACH_CAVE_PIT_TILESET) {
+    if (gDungeon->tileset == SKY_BEACH_CAVE_PIT_TILESET) {   /* (==: chapter 19's ids are higher) */
         /* Beach Cave Pit: EoS fixed-floor background (dungeon_bg0) as a
          * pre-drawn 24x24 map, like Red's boss backgrounds. */
         CpuCopy((void *)0x06008000, sBeachCavePitTiles, sizeof(sBeachCavePitTiles));

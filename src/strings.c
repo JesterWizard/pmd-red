@@ -874,7 +874,11 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_METEOR_CAVE] = { _("Meteor Cave"), _("Meteor Cave")},
 #endif
     [DUNGEON_MT_FREEZE_PEAK_2] = { _("Mt. Freeze Peak"), _("Mt. Freeze Peak")},
+#ifdef SKY_STORY
+    [DUNGEON_WESTERN_CAVE] = { _("Old Ruins"), _("Old Ruins")},   /* chapter 19: EoS 40 */
+#else
     [DUNGEON_WESTERN_CAVE] = { _("Western Cave"), _("Western Cave")},
+#endif
     [DUNGEON_BOSS_3] = { _("Boss 3"), _("Boss 3")},
     [DUNGEON_BOSS_4] = { _("Boss 4"), _("Boss 4")},
     [DUNGEON_WISH_CAVE] = { _("Wish Cave"), _("Wish Cave")},
@@ -961,8 +965,16 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_POISON_MAZE] = { _("Fantasy Strait"), _("Fantasy Strait")},
     [DUNGEON_WATERFALL_POND] = { _("Waterfall Pond"), _("Waterfall Pond")},
     [DUNGEON_UNOWN_RELIC] = { _("Unown Relic"), _("Unown Relic")},
+#ifdef SKY_STORY
+    [DUNGEON_JOYOUS_TOWER] = { _("Hidden Highland"), _("Hidden Highland")},   /* chapter 19: EoS 39 */
+#else
     [DUNGEON_JOYOUS_TOWER] = { _("Joyous Tower"), _("Joyous Tower")},
+#endif
+#ifdef SKY_STORY
+    [DUNGEON_FAR_OFF_SEA] = { _("Hidden Land"), _("Hidden Land")},   /* chapter 19: EoS 38 */
+#else
     [DUNGEON_FAR_OFF_SEA] = { _("Far-off Sea"), _("Far-off Sea")},
+#endif
     [DUNGEON_MT_FARAWAY] = { _("Mt. Faraway"), _("Mt. Faraway")},
     [DUNGEON_D61] = { _("D61"), _("D61")},
     [DUNGEON_PURITY_FOREST] = { _("Purity Forest"), _("Purity Forest")},

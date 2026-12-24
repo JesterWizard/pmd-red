@@ -8,9 +8,8 @@ the Hidden Land (EoS dungeon 38, 15 floors), the Hidden Highland (dungeon
 end from chapter 18's last scene ([SkyChapter18.md](SkyChapter18.md));
 the demo's end now sits after EoS 40.
 
-Remaining (tracked in the PR): the suite's `ch19_shore` boot race (passes
-via manual/pool runs, fails in the suite process at the quiz), the updated
-`ch18cave` checks still to run, and chapter 20 (not started).
+Remaining: chapter 20 (not started), and the differences listed under
+"Compared with EoS".
 
 ## What plays (EoS `unionall.ssb`, EVENT_M24_*)
 
@@ -25,7 +24,9 @@ via manual/pool runs, fails in the suite process at the quiz), the updated
 | EVENT_M24_08 | m24a0801 (D28P31A), m24a0802 (D28P32A), m24a0803 (D28P33A), m24a0804 (D28P44A) | |
 | EVENT_M24_09 | m24a0901 (D28P21A) | free roam on D28P21A |
 | EVENT_M24_10 | m24a1001 (D28P44A) | |
-| EVENT_M24_11 | m24a1201 (D27P11A, fainted in dungeon 38) / m24p1101 (D01P11A, fainted elsewhere) | free roam |
+| EVENT_M24_11 | m24a1201 (D27P11A) / m24p1101 (D01P11A), EoS's rescue path | free roam |
+
+A defeat in the Hidden Land plays EVENT_M24_05 (m24a0501).
 
 `chapter_status.py --chapter 19` covers the M24 set (84 scripts incl. the
 um24 station talk; `--chapter 19` is registered in `CHAPTER_SCRIPTS`).
@@ -65,10 +66,28 @@ From EoS's arm9 dungeon list (`mappa_s.bin`):
 | 39 | Hidden Highland | 8 | 25, from 15 |
 | 40 | Old Ruins (the summit floor: Dusknoir and six Sableye) | 1 (fixed) | 25, from 23 |
 
-Red slots, floors (`tools/make_sky_dungeon_floors.py`), tilesets
-(`tools/convert_eos_dungeon_tileset.py`) and music to be chosen as in
-chapter 18; the ROM has ~1.3 MB free, so tileset/floor budgets need
-checking first.
+The GBA names them "Hidden Land", "Hidden Highland" and "Old Ruins"
+(`src/strings.c`). Two rules the floors depend on (checked by `ch19_floors`):
+
+* A generated floor needs a tileset id below 64: from 64 up the game draws a
+  pre-drawn boss room, so the floor comes out black. The Hidden Land and the
+  Highland use 0x38 and 0x39.
+* In a fixed room, code 22 is the leader's team slot. A boss on it moves the
+  slot, and the leader starts outside the room
+  (`sky_temporal_summit_floors.h` is hand-adjusted; rerunning
+  `make_sky_dungeon_floors.py` would bring the clash back).
+
+## Compared with EoS
+
+Every M24 scene was played on both games and compared. Known differences:
+
+* The team in the dungeons and the summit fight is the hero and partner;
+  EoS has Grovyle with them.
+* m24a0204: EoS's gap in time is a tall wavy glow below the horizon; the GBA
+  shows the dome glow only.
+* m24a0205: EoS's shadow under Lapras is left out (on the GBA's one-layer map
+  it covered the body).
+* EoS's two-screen pictures play as GBA cutaways.
 
 ## Files and tests
 

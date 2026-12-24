@@ -442,9 +442,10 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 #define SKY_LOWER_BRINE_TILESET 0x37
 #define SKY_BRINE_PIT_TILESET 0x46
 /* Chapter 19's (documentation/Features/SkyChapter19.md): the Hidden Land draws
- * EoS tileset 42 on Red id 0x48, the Temporal Tower EoS tileset 43 on 0x49. */
-#define SKY_HIDDEN_LAND_TILESET 0x48
-#define SKY_TEMPORAL_TOWER_TILESET 0x49
+ * EoS tileset 42 on Red id 0x38, the Temporal Tower (Hidden Highland) EoS
+ * tileset 43 on 0x39. */
+#define SKY_HIDDEN_LAND_TILESET 0x38   /* below 64: ids from 64 up are pre-drawn boss floors */
+#define SKY_TEMPORAL_TOWER_TILESET 0x39
 #define SKY_TEMPORAL_SUMMIT_TILESET 0x4A   /* EoS 40's fixed-floor background dungeon_bg8 */
 #define SKY_BRINE_CAVE_DEEP_TILESET 0x21
 /* Marowak Dojo: EoS's own dungeon.bin tilesets (the type mazes, Explorer and

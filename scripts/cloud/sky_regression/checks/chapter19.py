@@ -1,6 +1,9 @@
 """Chapter 19 (EoS's M24 scripts: documentation/Features/SkyChapter19.md):
 `ch19` plays the guild farewell and the crossing to the Hidden Land's shore."""
 
+import re
+from pathlib import Path
+
 from harness import check, expect
 
 
@@ -26,3 +29,23 @@ def ch19_beaten(t):
     sc, where = t.run.data["ch19_beaten"]
     expect(where == "MAP_SKY_TEMPORAL_TOWER", f"map {where}")
     return f"back at the tower entrance at {sc}"
+
+
+@check("tools", "Chapter 19's floors: generated ones on tileset ids below 64, the summit room's one leader slot")
+def ch19_floors(t):
+    root = Path(t.env["root"])
+    ids = dict(re.findall(r"#define (SKY_\w+_TILESET) (0x[0-9A-Fa-f]+|\d+)",
+                          (root / "include" / "sky_story.h").read_text()))
+    # ids from 64 up are drawn as pre-drawn boss rooms: a generated floor there is black
+    story = (root / "src" / "sky_story.c").read_text()
+    high = [name for name, ts in re.findall(
+        r"struct SkyDungeon (\w+) = \{\s*\w+, \w+, (SKY_\w+_TILESET), FIXED_ROOM_NONE", story)
+        if int(ids[ts], 0) >= 64]
+    expect(not high, f"generated floors on pre-drawn ids: {high}")
+    # room code 22 is the leader's team slot (a boss on it moves the leader out of the room)
+    text = (root / "src" / "data" / "sky_temporal_summit_floors.h").read_text()
+    room = re.search(r"sTemporalSummitRoom1\[\] = \{(.*?)\};", text, re.S).group(1)
+    cells = [int(x, 16) for x in re.findall(r"0x([0-9a-f]{2})", room)][3:]
+    leaders = sum(1 for i, v in enumerate(cells) if v == 22 and cells[i - 1] == 0x0E)
+    expect(leaders == 1, f"{leaders} leader slots in the summit room")
+    return "leader slot 1, generated floors below id 64"

@@ -85,9 +85,9 @@ static const struct ScriptCommand s_script_SKY_CH19_GETOUT[] = {
     EXECUTE_SUBSTATION(MAP_SKY_TEMPORAL_TOWER_PEAK, 24, 0),      /* m24a0803 */
     EXECUTE_SUBSTATION(MAP_SKY_TEMPORAL_SUMMIT, 25, 0),          /* m24a0804: into EoS 40 */
     HALT,
-  LABEL(1),   /* the Hidden Land (38) */
+  LABEL(1),   /* the Hidden Land (38); EoS keeps m24a1201 for a rescue */
     JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 2),
-    EXECUTE_SUBSTATION(MAP_SKY_HIDDEN_LAND, 28, 0),              /* m24a1201: beaten back */
+    EXECUTE_SUBSTATION(MAP_SKY_HIDDEN_LAND, 19, 0),              /* m24a0501: beaten back */
     SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_HIDDEN_LAND),
   LABEL(2),   /* Hidden Land cleared: on to the tower entrance (no scene) */
     SET_RESCUE_CONQUERED(RESCUE_DUNGEON_FAR_OFF_SEA),

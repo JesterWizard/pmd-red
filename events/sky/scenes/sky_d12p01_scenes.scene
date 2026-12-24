@@ -675,6 +675,7 @@ script g5_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO line=675
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     AWAIT_CUE 66
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(4): drawn over the map's front layer
     SELECT_ANIMATION 2
@@ -686,6 +687,7 @@ script g5_s0_partner   # EoS actor ATTENDANT1, layer 0
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     AWAIT_CUE 68
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(4): drawn over the map's front layer
     SELECT_ANIMATION 2
@@ -719,6 +721,7 @@ script g5_s1_player   # EoS actor PLAYER, layer 1
     DEBUGINFO line=719
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     HALT
 end
 
@@ -727,6 +730,7 @@ script g5_s1_partner   # EoS actor ATTENDANT1, layer 1
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     HALT
 end
 
@@ -734,6 +738,7 @@ script g5_s1_grovyle   # EoS actor NPC_JUPUTORU, layer 1
     DEBUGINFO line=734
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     HALT
 end
 
@@ -946,6 +951,7 @@ script g7_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO line=946
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     AWAIT_CUE 66
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(4): drawn over the map's front layer
     SELECT_ANIMATION 2
@@ -957,6 +963,7 @@ script g7_s0_partner   # EoS actor ATTENDANT1, layer 0
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     AWAIT_CUE 68
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(4): drawn over the map's front layer
     SELECT_ANIMATION 2
@@ -992,6 +999,7 @@ script g7_s1_player   # EoS actor PLAYER, layer 1
     DEBUGINFO line=992
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     HALT
 end
 
@@ -1000,6 +1008,7 @@ script g7_s1_partner   # EoS actor ATTENDANT1, layer 1
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     HALT
 end
 
@@ -1008,6 +1017,7 @@ script g7_s1_grovyle   # EoS actor NPC_JUPUTORU, layer 1
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=GROVYLE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     HALT
 end
 
@@ -1444,6 +1454,7 @@ script g12_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO line=1444
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     AWAIT_CUE 66
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(4): drawn over the map's front layer
     SELECT_ANIMATION 2
@@ -1455,6 +1466,7 @@ script g12_s0_partner   # EoS actor ATTENDANT1, layer 0
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     AWAIT_CUE 68
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(4): drawn over the map's front layer
     SELECT_ANIMATION 2
@@ -1489,6 +1501,7 @@ script g12_s1_player   # EoS actor PLAYER, layer 1
     DEBUGINFO line=1489
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     HALT
 end
 
@@ -1497,6 +1510,7 @@ script g12_s1_partner   # EoS actor ATTENDANT1, layer 1
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     HALT
 end
 
@@ -1504,6 +1518,7 @@ script g12_s1_grovyle   # EoS actor NPC_JUPUTORU, layer 1
     DEBUGINFO line=1504
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     HALT
 end
 
@@ -1604,11 +1619,11 @@ script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=GROVYLE id=SKY_LIVES_GROVYLE   # the text names it
     BGM_SWITCH SKY_THROUGH_THE_SEA_OF_TIME
     SELECT_MAP SKY_LAPRAS_SIDE_CH19
-    SELECT_OBJECTS group=-1 sector=0   # EoS supervision_Acting(0)
     SELECT_OBJECTS group=-1 sector=1   # EoS supervision_Acting(1)
     SKY_CAMERA_SET x=68 y=40   # EoS camera_SetMyself<performer 0>
     SKY_BACK_SCROLL -2560 0   # EoS back_SetBackScrollSpeed(-10.0, 0.0);
-    AWAIT_CUE_COND 64 0   # -> V24P03A3_299 (waits until it is ready)
+    # m24a0205's shadow (V24P03A3) is left out: EoS draws it behind Lapras, and on
+    # this one-layer map it covered the body
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
@@ -1702,13 +1717,6 @@ script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
-script g14_s0_obj0_v24p03a3   # EoS object V24P03A3_299, layer 0
-    DEBUGINFO line=1706
-    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
-    AWAIT_CUE 64
-    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2048): drawn over the map's front layer
-    HALT
-end
 
 script g14_s1_obj0_v24p03a1   # EoS object V24P03A1_295, layer 1
     DEBUGINFO line=1714
@@ -1872,9 +1880,6 @@ script g14_s5_obj6_v24p03a2   # EoS object V24P03A2_297, layer 5
     HALT
 end
 
-objects g14_s0_objs
-    object kind=SKY_OBJ_V24P03A3 w=2 h=1 x=26 y=7.5 script=g14_s0_obj0_v24p03a3   # EoS V24P03A3_299
-end
 
 objects g14_s1_objs
     object kind=SKY_OBJ_V24P03A1 w=2 h=1 x=18 y=11.5 script=g14_s1_obj0_v24p03a1   # EoS V24P03A1_295
@@ -1930,6 +1935,7 @@ script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 1
     SKY_CAMERA_SET x=36 y=160   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=15
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=15 color=RGB_U32(0xFF, 0xFF, 0xFF)   # (out of the last scene\'s white-out)
     SET_PLACE_MODE 4
     SKY_CAMERA_SET x=352 y=188   # EoS SetPositionMark<performer 0>(Position<'m0', 58.5, 33>);
     WAIT 2
@@ -1974,38 +1980,34 @@ script g15_s0_player   # EoS actor PLAYER, layer 0
     DEBUGINFO line=1974
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     # EoS: its own coroutine (def ... for actor PLAYER)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(8): drawn over the map's front layer
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(4): drawn over the map's front layer
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2048): drawn over the map's front layer
     SELECT_ANIMATION 2
-    WAIT 50
-  LABEL 0
-  LABEL 1
-    MOVE_RELATIVE speed=256 dx=0 dy=1
-    WAIT 30
-    MOVE_RELATIVE speed=256 dx=0 dy=-1
-    WAIT 80
-    WAIT 1   # (a forever loop)
-    JUMP_LABEL 1
-  LABEL 2
+    # EoS fixes them to the screen (attribute 2048, bobbing a pixel): here they
+    # follow the camera's slow rise instead
+    WAIT 16
+    MOVE_RELATIVE speed=12 dx=0 dy=-300
+    HALT
 end
 
 script g15_s0_partner   # EoS actor ATTENDANT1, layer 0
     DEBUGINFO line=1995
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     # EoS: its own coroutine (def ... for actor ATTENDANT1)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(8): drawn over the map's front layer
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(4): drawn over the map's front layer
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2048): drawn over the map's front layer
     SELECT_ANIMATION 2
-    WAIT 50
-    MOVE_RELATIVE speed=256 dx=0 dy=1
-    WAIT 30
-    MOVE_RELATIVE speed=256 dx=0 dy=-1
-    WAIT 80
-    JUMP_LABEL 0
+    # EoS fixes them to the screen (attribute 2048, bobbing a pixel): here they
+    # follow the camera's slow rise instead
+    WAIT 16
+    MOVE_RELATIVE speed=12 dx=0 dy=-300
+    HALT
 end
 
 script g15_s0_obj0_v24p05a1   # EoS object V24P05A1_303, layer 0
@@ -2015,12 +2017,11 @@ script g15_s0_obj0_v24p05a1   # EoS object V24P05A1_303, layer 0
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(8): drawn over the map's front layer
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2): drawn over the map's front layer
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2048): drawn over the map's front layer
-    WAIT 50
-    MOVE_RELATIVE speed=256 dx=0 dy=1
-    WAIT 30
-    MOVE_RELATIVE speed=256 dx=0 dy=-1
-    WAIT 80
-    JUMP_LABEL 0
+    # EoS fixes them to the screen (attribute 2048, bobbing a pixel): here they
+    # follow the camera's slow rise instead
+    WAIT 16
+    MOVE_RELATIVE speed=12 dx=0 dy=-300
+    HALT
 end
 
 script g15_s0_obj1_v24p05a2   # EoS object V24P05A2_304, layer 0
@@ -2071,12 +2072,11 @@ script g15_s0_obj8_v24p01a3   # EoS object V24P01A3_291, layer 0
     # EoS: its own coroutine (def ... for object V24P01A3_291)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(8): drawn over the map's front layer
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2048): drawn over the map's front layer
-    WAIT 50
-    MOVE_RELATIVE speed=256 dx=0 dy=1
-    WAIT 30
-    MOVE_RELATIVE speed=256 dx=0 dy=-1
-    WAIT 80
-    JUMP_LABEL 0
+    # EoS fixes them to the screen (attribute 2048, bobbing a pixel): here they
+    # follow the camera's slow rise instead
+    WAIT 16
+    MOVE_RELATIVE speed=12 dx=0 dy=-300
+    HALT
 end
 
 script g15_s0_obj9_v24p05a3   # EoS object V24P05A3_305, layer 0
@@ -2191,6 +2191,7 @@ script g15_s1_player   # EoS actor PLAYER, layer 1
     DEBUGINFO line=2191
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     HALT
 end
 
@@ -2198,6 +2199,7 @@ script g15_s1_partner   # EoS actor ATTENDANT1, layer 1
     DEBUGINFO line=2198
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     HALT
 end
 
@@ -2206,6 +2208,7 @@ script g15_s1_grovyle   # EoS actor NPC_JUPUTORU, layer 1
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=GROVYLE id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SET_OBJ_FLAGS 0x40000   # sorts in front of Lapras, whom they ride
     HALT
 end
 
@@ -2227,12 +2230,12 @@ script g15_s1_grovyle2   # EoS actor NPC_JUPUTORU, layer 1
 end
 
 actors g15_s0_lives
-    actor kind=0 facing=NORTHWEST x=24 y=15 script=g15_s0_player   # EoS PLAYER
-    actor kind=34 facing=NORTHWEST x=23 y=16.5 script=g15_s0_partner   # EoS ATTENDANT1
+    actor kind=0 facing=NORTHWEST x=106 y=141.5 script=g15_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTHWEST x=105 y=143 script=g15_s0_partner   # EoS ATTENDANT1
 end
 
 objects g15_s0_objs
-    object kind=SKY_OBJ_V24P05A1 w=2 h=1 x=23 y=15.5 script=g15_s0_obj0_v24p05a1   # EoS V24P05A1_303
+    object kind=SKY_OBJ_V24P05A1 w=2 h=1 x=105 y=142 script=g15_s0_obj0_v24p05a1   # EoS V24P05A1_303
     object kind=SKY_OBJ_V24P05A2 w=2 h=1 x=98.5 y=22.5 script=g15_s0_obj1_v24p05a2   # EoS V24P05A2_304
     object kind=SKY_OBJ_V24P05A2 w=2 h=1 x=20.5 y=77 script=g15_s0_obj2_v24p05a2   # EoS V24P05A2_304
     object kind=SKY_OBJ_V24P05A2 w=2 h=1 x=59.5 y=76.5 script=g15_s0_obj3_v24p05a2   # EoS V24P05A2_304
@@ -2240,7 +2243,7 @@ objects g15_s0_objs
     object kind=SKY_OBJ_V24P05A2 w=2 h=1 x=20.5 y=130.5 script=g15_s0_obj5_v24p05a2   # EoS V24P05A2_304
     object kind=SKY_OBJ_V24P05A2 w=2 h=1 x=59.5 y=130.5 script=g15_s0_obj6_v24p05a2   # EoS V24P05A2_304
     object kind=SKY_OBJ_V24P05A2 w=2 h=1 x=98.5 y=130.5 script=g15_s0_obj7_v24p05a2   # EoS V24P05A2_304
-    object kind=SKY_OBJ_V24P01A3 w=2 h=1 x=22.5 y=14 script=g15_s0_obj8_v24p01a3   # EoS V24P01A3_291
+    object kind=SKY_OBJ_V24P01A3 w=2 h=1 x=104.5 y=140.5 script=g15_s0_obj8_v24p01a3   # EoS V24P01A3_291
     object kind=SKY_OBJ_V24P05A3 w=2 h=1 x=110 y=128.5 script=g15_s0_obj9_v24p05a3   # EoS V24P05A3_305
     object kind=SKY_OBJ_V24P05A3 w=2 h=1 x=85 y=128.5 script=g15_s0_obj10_v24p05a3   # EoS V24P05A3_306
     object kind=SKY_OBJ_V24P05A4 w=2 h=1 x=113 y=133.5 script=g15_s0_obj11_v24p05a4   # EoS V24P05A4_307
@@ -2270,6 +2273,7 @@ script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SKY_CAMERA_SET x=44 y=56   # EoS camera_SetMyself<performer 0>
     AWAIT_CUE_COND 64 0   # -> V24P06A1_311 (waits until it is ready)
     FADE_IN wait=TRUE frames=30
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=15 color=RGB_U32(0xFF, 0xFF, 0xFF)   # (out of the last scene\'s white-out)
     SET_PLACE_MODE 4
     WAIT 330
     FANFARE_PLAY2 SE_SKY_WHITEOUT   # EoS se_Play(5125)
@@ -2307,6 +2311,11 @@ end
 
 objects g16_s0_objs
     object kind=SKY_OBJ_V24P06A1 w=2 h=1 x=38 y=18.5 script=g16_s0_obj0_v24p06a1   # EoS V24P06A1_311
+end
+
+script ch19_rock_still   # the level's Kangaskhan Rock, there through the scene
+    CLEAR_OBJ_FLAGS INTERACT_MASK
+    HALT
 end
 
 # ------------------------------------------------------------------------
@@ -2506,6 +2515,10 @@ actors g17_s0_lives
     actor kind=34 facing=WEST x=24 y=43.5 script=g17_s0_partner   # EoS ATTENDANT1
     actor kind=SKY_LIVES_GROVYLE facing=SOUTHEAST x=33 y=42.5 script=g17_s0_grovyle   # EoS NPC_JUPUTORU
     actor kind=SKY_LIVES_LAPRAS facing=NORTH x=28.5 y=50.5 script=g17_s0_lapras   # EoS NPC_RAPURASU
+end
+
+objects g17_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=25 y=31.5 script=ch19_rock_still
 end
 
 # ------------------------------------------------------------------------
@@ -2710,6 +2723,11 @@ actors g19_s0_lives
     actor kind=0 facing=SOUTH x=30.5 y=43.5 script=g19_s0_player   # EoS PLAYER
     actor kind=34 facing=SOUTH x=26.5 y=43.5 script=g19_s0_partner   # EoS ATTENDANT1
     actor kind=SKY_LIVES_GROVYLE facing=SOUTH x=28.5 y=39.5 script=g19_s0_grovyle   # EoS NPC_JUPUTORU
+    actor kind=SKY_LIVES_LAPRAS facing=NORTH x=28.5 y=50.5 script=ch19_stand   # waiting on the shore
+end
+
+objects g19_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=25 y=31.5 script=ch19_rock_still
 end
 
 # ------------------------------------------------------------------------
@@ -2900,6 +2918,10 @@ actors g21_s0_lives
     actor kind=SKY_LIVES_GROVYLE facing=SOUTH x=28.5 y=20.5 script=g21_s0_grovyle   # EoS NPC_JUPUTORU
 end
 
+objects g21_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=28.5 y=28.5 script=ch19_rock_still
+end
+
 # ------------------------------------------------------------------------
 # group 22: EoS m24a0801 (D28P31A)
 # ------------------------------------------------------------------------
@@ -2986,7 +3008,7 @@ script g22_s0_player   # EoS actor PLAYER, layer 0
     WAIT 30
     ALERT_CUE 3   # EoS Unlock(3)
     AWAIT_CUE 6   # EoS Lock(6)
-    WALK_RELATIVE speed=307 dx=-8 dy=0   # EoS MovePositionMark(1.1992, Position to Position<'m2', 25, 26>
+    WALK_RELATIVE speed=307 dx=108 dy=0   # EoS MovePositionMark(1.1992, Position to Position<'m2', 25, 26>
     ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
     WAIT 15
     CALL_SCRIPT LOOK_AROUND_FUNC   # EoS CORO_LOOK_AROUND_FUNC
@@ -3017,7 +3039,7 @@ script g22_s0_partner   # EoS actor ATTENDANT1, layer 0
     CALL_SCRIPT LOOK_AROUND_FUNC   # EoS CORO_LOOK_AROUND_FUNC
     WAIT 30
     AWAIT_CUE 10   # EoS Lock(10)
-    WALK_RELATIVE speed=307 dx=-32 dy=0   # EoS MovePositionMark(1.1992, Position to Position<'m5', 27, 24>
+    WALK_RELATIVE speed=307 dx=88 dy=0   # EoS MovePositionMark(1.1992, Position to Position<'m5', 27, 24>
     ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
     CALL_SCRIPT LOOK_AROUND_FUNC   # EoS CORO_LOOK_AROUND_FUNC
     WAIT 15
@@ -3049,7 +3071,7 @@ script g22_s0_grovyle   # EoS actor NPC_JUPUTORU, layer 0
     AWAIT_CUE 13   # EoS Lock(13)
     CALL_SCRIPT LOOK_AROUND_RIGHT_FUNC   # EoS CORO_LOOK_AROUND_RIGHT_FUNC
     AWAIT_CUE 14   # EoS Lock(14)
-    WALK_RELATIVE speed=307 dx=-24 dy=0   # EoS MovePositionMark(1.1992, Position to Position<'m8', 32, 26>
+    WALK_RELATIVE speed=307 dx=92 dy=0   # EoS MovePositionMark(1.1992, Position to Position<'m8', 32, 26>
     ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
     CALL_SCRIPT LOOK_AROUND_FUNC   # EoS CORO_LOOK_AROUND_FUNC
     WAIT 15
@@ -4585,6 +4607,10 @@ actors g26_s0_lives
     actor kind=SKY_LIVES_GROVYLE facing=SOUTH x=28.5 y=20.5 script=g26_s0_grovyle   # EoS NPC_JUPUTORU
 end
 
+objects g26_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=28.5 y=28.5 script=ch19_rock_still
+end
+
 # ------------------------------------------------------------------------
 # group 27: EoS m24a1001 (D28P44A)
 # ------------------------------------------------------------------------
@@ -4604,7 +4630,8 @@ script g27_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 15
     SELECT_MAP SKY_TEMPORAL_SUMMIT
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
-    SKY_CAMERA_SET x=140 y=160   # EoS camera_SetMyself<performer 0>
+    SKY_CAMERA_SET x=140 y=140   # EoS camera_SetMyself<performer 0>, 20 px up: the GBA screen is shorter
+                                  # and cut the dimension hole off
     FADE_IN wait=TRUE frames=30
     BGM_SWITCH SKY_THE_POWER_OF_DARKNESS
     WAIT 30
@@ -4787,6 +4814,11 @@ end
 actors g28_s0_lives
     actor kind=0 facing=WEST x=30.5 y=43.5 script=g28_s0_player   # EoS PLAYER
     actor kind=34 facing=EAST x=26.5 y=43.5 script=g28_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_LAPRAS facing=NORTH x=28.5 y=50.5 script=ch19_stand   # waiting on the shore
+end
+
+objects g28_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=25 y=31.5 script=ch19_rock_still
 end
 
 # ------------------------------------------------------------------------
@@ -5364,7 +5396,7 @@ sectors g13
 end
 
 sectors g14
-    sector objects=g14_s0_objs station=14
+    sector station=14
     sector objects=g14_s1_objs
     sector objects=g14_s2_objs
     sector objects=g14_s3_objs
@@ -5382,7 +5414,7 @@ sectors g16
 end
 
 sectors g17
-    sector actors=g17_s0_lives station=17
+    sector actors=g17_s0_lives objects=g17_s0_objs station=17
 end
 
 sectors g18
@@ -5390,7 +5422,7 @@ sectors g18
 end
 
 sectors g19
-    sector actors=g19_s0_lives station=19
+    sector actors=g19_s0_lives objects=g19_s0_objs station=19
 end
 
 sectors g20
@@ -5398,7 +5430,7 @@ sectors g20
 end
 
 sectors g21
-    sector actors=g21_s0_lives station=21
+    sector actors=g21_s0_lives objects=g21_s0_objs station=21
 end
 
 sectors g22
@@ -5420,7 +5452,7 @@ sectors g25
 end
 
 sectors g26
-    sector actors=g26_s0_lives station=26
+    sector actors=g26_s0_lives objects=g26_s0_objs station=26
 end
 
 sectors g27
@@ -5428,7 +5460,7 @@ sectors g27
 end
 
 sectors g28
-    sector actors=g28_s0_lives station=28
+    sector actors=g28_s0_lives objects=g28_s0_objs station=28
 end
 
 sectors g29
