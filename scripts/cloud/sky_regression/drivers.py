@@ -2986,6 +2986,53 @@ def ch3(run):
     yield from ch3_story(d, lambda f: game.in_dungeon(f))
     d.post("bristle_entered")
     yield from d.idle(600)
+    yield from _quicksave_and_resume(d)
+
+
+def _quicksave(d):
+    """Quicksave from the dungeon's menu: Rest (the sixth entry) > Quicksave >
+    Yes, then on to the save's last message."""
+    game = d.game
+    yield from d.press("B", 4, 60)
+    for _ in range(5):
+        yield from d.press("DOWN", 4, 20)
+    yield from d.press("A", 4, 50)          # Rest
+    yield from d.press("A", 4, 90)          # Quicksave: the question
+    yield from d.press("UP", 4, 20)         # (the cursor starts on No)
+    yield from d.press("A", 4, 20)
+    yield from d.mash_until(lambda f: not game.in_dungeon(f) and "has been saved" in (f.text or ""),
+                            limit=3000)
+    yield from d.idle(60)
+
+
+def _quicksave_snapshot(d):
+    """What a quicksave has to bring back, and the heap in use."""
+    game, f = d.game, d.f
+    mons = lambda wild: [(m["species"], m["level"], m["hp"], m["pos"])  # noqa: E731
+                         for m in game.pokemon(f, wild=wild)]
+    return dict(place=game.dungeon_location(f), team=mons(False), wild=mons(True),
+                items=sorted(game.floor_items(f)),
+                heap=f.u32(game.syms["sHeapUsedBytes"]))
+
+
+def _quicksave_and_resume(d):
+    """Quicksave on the floor, reset, resume it and quicksave again. Posts
+    "quicksave_start" (run.data: the snapshot), "quicksaved",
+    "quicksave_resumed" (the snapshot), "quicksaved_again"."""
+    game = d.game
+    playing = lambda f: game.in_dungeon(f) and game.input_waits(f) > 0  # noqa: E731
+    yield from d.wait_control(nudge=60)
+    d.post("quicksave_start", _quicksave_snapshot(d))
+    yield from _quicksave(d)
+    d.post("quicksaved")
+    d.run.emu.reset()
+    d.base = d.n
+    yield from d.mash_until(playing)
+    yield from d.wait_control(nudge=60)
+    d.post("quicksave_resumed", _quicksave_snapshot(d))
+    yield from _quicksave(d)
+    d.post("quicksaved_again")
+    yield from d.idle(30)
 
 
 JUKEBOX_PER_PAGE = 6

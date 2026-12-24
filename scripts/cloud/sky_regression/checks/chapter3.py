@@ -496,3 +496,24 @@ def debug_scene_jumps(t):
                f"{name}: the story did not go on to {next_map} (maps {maps})")
         done.append(f"{name}: {' > '.join(m[8:] for m in maps)}")
     return "; ".join(done)
+
+
+@check("ch3", "Quicksave on Mt. Bristle 1F (Rest > Quicksave), reset, resume: the same floor, team, "
+              "wild Pokémon and items; the save buffer is not held in play; a second quicksave works")
+def ch3_quicksave(t):
+    f = yield from t.wait_event("quicksave_start")
+    before = t.run.data["quicksave_start"]
+    f = yield from t.wait_event("quicksaved")
+    t.snap(f, "saved")
+    f = yield from t.wait_event("quicksave_resumed")
+    t.snap(f, "resumed")
+    after = t.run.data["quicksave_resumed"]
+    for key in ("place", "team", "wild", "items"):
+        expect(after[key] == before[key], f"{key} after resuming: {after[key]}, saved {before[key]}")
+    # Dungeon and the 18 KB (0x4800) save buffer would be this much together
+    for when, snap in (("before the save", before), ("after resuming", after)):
+        expect(snap["heap"] < 119436 + 0x4800, f"{when}: {snap['heap']} bytes of heap in use: "
+                                               "is the quick save buffer held through the floor?")
+    yield from t.wait_event("quicksaved_again")
+    return (f"saved and resumed floor {before['place']}: {len(before['team'])} team, "
+            f"{len(before['wild'])} wild, {len(before['items'])} items; heap in play {after['heap']} B")

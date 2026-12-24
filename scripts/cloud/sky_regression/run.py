@@ -349,9 +349,9 @@ ROMS = {
                          "list shows its page and SELECT sorts it"),
     "ch2": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH2_START", f"DEBUG_BOOT_SEED={CH2_SEED}"], driver=drivers.ch2,
                 frames=66000, what="chapter 2 from its card to Drenched Bluff, fainting, the faint path back; Continue from both saves"),
-    "ch3": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.ch3, frames=48000,
+    "ch3": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH3_START"], driver=drivers.ch3, frames=52000,
                 what="chapter 3 from its card: the morning, Continue, Treasure Town, the free roam's story "
-                     "triggers (the shop, the visions), Bidoof, into Mt. Bristle"),
+                     "triggers (the shop, the visions), Bidoof, into Mt. Bristle; quicksave and resume there"),
     "ch4": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH4_START"], driver=drivers.ch4, frames=37000,
                 what="chapter 4 from its card: the morning, Continue, EVENT_M04_01 to the sentry post, "
                      "the sentry-duty mini-game, Chatot's results, the next morning (5, 5)"),
@@ -403,6 +403,7 @@ def paint(status, use):
 # `--changed`: which runs a changed file can affect. A path that matches no
 # rule runs everything (safe); documentation changes run nothing.
 CHANGE_RULES = [
+    (("src/quick_save_", "src/dungeon_serializer.c"), {"ch3"}),
     (("src/post_office_guide2.c",), {"objectives"}),
     (("src/dungeon_menu_others.c", "src/dungeon_main.c", "include/ui_style.h",
       "src/text_2.c", "src/text_3.c"),
@@ -413,7 +414,7 @@ CHANGE_RULES = [
       "include/constants/mailbox.h", "include/constants/wonder_mail.h"),
      {"objectives", "divide", "jobreward", "jobtreasure", "boards", "treasure"}),
     (("src/dungeon_", "src/run_dungeon.c", "include/structs/str_dungeon.h"),
-     {"divide", "pit", "perf", "objectives"}),
+     {"divide", "pit", "perf", "objectives", "ch3"}),
     (("scripts/cloud/sky_regression/checks/jobs.py", "scripts/cloud/sky_regression/checks/dungeon.py"),
      {"objectives", "jobreward", "divide"}),
     # Marowak Dojo (EoS mazes/tilesets/floors) and the hall scene that ends them.
