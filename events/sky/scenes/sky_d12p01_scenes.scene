@@ -2282,6 +2282,7 @@ script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 30
     # eos: worldmap_SetMode(3); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
     SKY_CHANGE_GROUND map=SKY_WORLD_MAP_5   # EoS worldmap_SetLevel(5);: S01P01A's level-5 panel
+    SKY_SHOW_MAP TRUE   # (hidden for the black screen: the clouds part on this panel, then the line)
     # eos: back2_SetMode(3); (the top screen)
     # eos: WaitSubScreen(); (the top screen)
     # eos: worldmap_ChangeLevel(6); (no panel of the GBA's for level 6)
