@@ -4751,7 +4751,8 @@ script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SKY_AMBIENCE_FADEOUT 10
     FANFARE_PLAY2 SE_SKY_EVENT_MAIN23_LIGHT_03_L   # EoS se_Play(7449)
     # eos: screen2_WhiteChange(0, 5, 256, 64); (the top screen's: no GBA counterpart)
-    # eos: screen_WhiteChange(1, 5, 256, 64); (a white-out: not ported)
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)   # EoS screen_WhiteChange(1, 5, 256, 64)
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=15 color=RGB_U32(0xFF, 0xFF, 0xFF)
     # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
     ALERT_CUE 66   # -> PARTNER
     PORTRAIT place=KEEP who=PARTNER emotion=SHOUTING
