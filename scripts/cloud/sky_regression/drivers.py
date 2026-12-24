@@ -2112,6 +2112,18 @@ def ch18cave(run):
     yield from d.idle(60)
 
 
+def ch19_start(run):
+    """Chapter 19's start (DEBUG_BOOT_EVENT=SKY_CH19_START
+    DEBUG_BOOT_SCENARIO=24,0): the guild farewell, the sea crossing views,
+    ashore on the Hidden Land (m24a0301). Posts "ch19_shore"."""
+    d = D(run)
+    game = run.game
+    yield from ch3_story(d, lambda f: game.map_name(f) == "MAP_SKY_HIDDEN_LAND",
+                         free_frames=None, limit=300000)
+    d.post("ch19_shore", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
 def ch18faint(run):
     """Beaten back out of Brine Cave (DEBUG_BOOT_EVENT=SKY_CH18_CAVE
     DEBUG_BOOT_SCENARIO=24,1): m23a0301 to the way in's free roam; a save at the

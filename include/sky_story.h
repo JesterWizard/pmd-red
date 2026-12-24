@@ -1356,6 +1356,8 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH18_GETOUT_EVENT            EVENT_S09E01A_L003
 #define SKY_CH18_CAVE_ON_EVENT           EVENT_S09E01A_L004   /* the way in's free roam, going on */
 #define SKY_CH18_LOWER_ON_EVENT          EVENT_S09E01A_L005   /* the stop's */
+#define SKY_CH19_START                   EVENT_S03E01A_L001
+#define SKY_CH19_GETOUT_EVENT            EVENT_S03E01A_L002
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
  * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending
