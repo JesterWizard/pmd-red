@@ -528,6 +528,8 @@ enum GroundMapID
     MAP_SKY_BEACH_DUSK_CH18B,  /* MAP_SKY_BEACH_DUSK's files, on chapter 18's station (gs202) */
     MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH18B,  /* MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH13's files, on chapter 18's station (gs202) */
     MAP_SKY_GUILD_B2F_CH18B,  /* MAP_SKY_GUILD_B2F_CH13's files, on chapter 18's station (gs203) */
+    MAP_SKY_GUILD_ENTRANCE_NIGHT_CH19,  /* MAP_SKY_GUILD_ENTRANCE_NIGHT's files, on chapter 19's station (gs204) */
+    MAP_SKY_GUILD_B2F_NIGHT_CH19,  /* MAP_SKY_GUILD_B2F_NIGHT's files, on chapter 19's station (gs204) */
 #endif
     MAP_COUNT,
 };

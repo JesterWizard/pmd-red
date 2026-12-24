@@ -469,7 +469,8 @@ LEVELS_CH18 = {"D01P11B": "SKY_BEACH_DUSK_CH18B", "G01P07C": "SKY_GUILD_CREW_ROO
 LEVELS_CH18B = {"G01P04A": "SKY_GUILD_B2F_CH18B", "D25P11A": "SKY_BRINE_CAVE_MOUTH", "D26P21A": "SKY_LOWER_BRINE_STOP",
                 "D26P31A": "SKY_BRINE_PIT_WAY", "D26P43A": "SKY_BRINE_PIT_ARENA", "P11P01A": "SKY_LAPRAS_SHORE",
                 "V23P01A": "SKY_BRINE_PATTERN", "V23P04A": "SKY_BRINE_ALTAR"}
-LEVELS_CH19 = {"V23P01A": "SKY_BRINE_PATTERN", "P10P01A": "SKY_SHORE_NIGHT",
+LEVELS_CH19 = {"G01P01C": "SKY_GUILD_ENTRANCE_NIGHT_CH19", "G01P04C": "SKY_GUILD_B2F_NIGHT_CH19",
+               "V23P01A": "SKY_BRINE_PATTERN", "P10P01A": "SKY_SHORE_NIGHT",
                "V24P01A": "SKY_NIGHT_SEA_CH19", "V24P02A": "SKY_DAY_SEA_CH19",
                "V24P03A": "SKY_LAPRAS_SIDE_CH19", "V24P04A": "SKY_CALM_SEA_CH19",
                "V24P05A": "SKY_HIDDEN_LAND_FAR_CH19", "V24P06A": "SKY_HIDDEN_LAND_CLIFF_CH19",
@@ -553,7 +554,11 @@ DUNGEON_OPEN = {3: "RESCUE_DUNGEON_THUNDERWAVE_CAVE", 34: "RESCUE_DUNGEON_METEOR
                 27: "RESCUE_DUNGEON_FIERY_FIELD", 28: "RESCUE_DUNGEON_NORTHWIND_FIELD",
                 29: "RESCUE_DUNGEON_SOLAR_CAVE",
                 # chapter 15: Dusk Forest, Deep Dusk Forest (Red's Southern Cavern, Wyvern Hill)
-                32: "RESCUE_DUNGEON_SOUTHERN_CAVERN", 33: "RESCUE_DUNGEON_WYVERN_HILL"}
+                32: "RESCUE_DUNGEON_SOUTHERN_CAVERN", 33: "RESCUE_DUNGEON_WYVERN_HILL",
+                # chapter 19: the Hidden Land, the Hidden Highland, EoS 40
+                # (Red's Far-Off Sea, Joyous Tower, Western Cave)
+                38: "RESCUE_DUNGEON_FAR_OFF_SEA", 39: "RESCUE_DUNGEON_JOYOUS_TOWER",
+                40: "RESCUE_DUNGEON_WESTERN_CAVE"}
 # chapter 3: the event scripts (sky_ch3_events.h) enter Mt. Bristle (Red's Mt. Steel run)
 # and its peak (SCRIPT_DUNGEON_3), SkyChapter3.md "Mt. Bristle": the scene ends there
 DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3",
@@ -585,7 +590,11 @@ DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3",
                 27: "FIERY_FIELD", 28: "NORTHWIND_FIELD", 29: "SOLAR_CAVE", 30: "LIGHTNING_FIELD",
                 31: "DARKNIGHT_RELIC",
                 # chapter 15 (SkyChapter15.md): Dusk Forest, Deep Dusk Forest
-                32: "SOUTHERN_CAVERN", 33: "WYVERN_HILL"}
+                32: "SOUTHERN_CAVERN", 33: "WYVERN_HILL",
+                # chapter 19 (SkyChapter19.md): the Hidden Land, the Hidden
+                # Highland (Red's Far-Off Sea, Joyous Tower), EoS 40's summit
+                # floor (Red's Western Cave)
+                38: "FAR_OFF_SEA", 39: "JOYOUS_TOWER", 40: "WESTERN_CAVE"}
 # EoS's guild boards -> Red's job board (Pelipper's, re-skinned), each straight
 # to its own list (B closes it, as EoS's): the usual jobs on the Job Bulletin
 # Board, the outlaws on the Outlaw Notice Board (src/textbox.c, src/pelipper_board.c)

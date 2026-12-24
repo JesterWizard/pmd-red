@@ -1,11 +1,16 @@
-# Sky demake: chapter 19 (in progress)
+# Sky demake: chapter 19
 
 EoS's chapter 19 (its card is in `m24a0102`; internally chapter 23) is its
 M24 scripts: the guild's farewell, the sea crossing past the hidden island,
-the Hidden Land (EoS dungeon 38, 15 floors) and the approach up the
-Temporal Tower (dungeon 39, 8 floors; its summit floor is dungeon 40,
-played from M25). Nothing of it is in the game yet; the demo ends at
-(23, 4) ([SkyChapter18.md](SkyChapter18.md)). This is the port's plan.
+the Hidden Land (EoS dungeon 38, 15 floors), the Hidden Highland (dungeon
+39, 8 floors) and the climb to the summit, where EoS 40's floor waits
+(Dusknoir's ambush; clearing it is chapter 20's start). It plays end to
+end from chapter 18's last scene ([SkyChapter18.md](SkyChapter18.md));
+the demo's end now sits after EoS 40.
+
+Remaining (tracked in the PR): the suite's `ch19_shore` boot race (passes
+via manual/pool runs, fails in the suite process at the quiz), the updated
+`ch18cave` checks still to run, and chapter 20 (not started).
 
 ## What plays (EoS `unionall.ssb`, EVENT_M24_*)
 
@@ -57,21 +62,26 @@ From EoS's arm9 dungeon list (`mappa_s.bin`):
 | EoS | Name | Floors | Mappa list |
 |---|---|---:|---|
 | 38 | Hidden Land | 15 | 25, from 0 |
-| 39 | Temporal Tower | 8 | 25, from 15 |
-| 40 | (the tower's summit floor; M25) | 1 | 25, from 23 |
+| 39 | Hidden Highland | 8 | 25, from 15 |
+| 40 | Old Ruins (the summit floor: Dusknoir and six Sableye) | 1 (fixed) | 25, from 23 |
 
 Red slots, floors (`tools/make_sky_dungeon_floors.py`), tilesets
 (`tools/convert_eos_dungeon_tileset.py`) and music to be chosen as in
 chapter 18; the ROM has ~1.3 MB free, so tileset/floor budgets need
 checking first.
 
-## To do
+## Files and tests
 
-1. Register the V24 views and D27/D28 grounds (above); station gs204:
-   `eos_import.py --chapter19-station` and `tools/event_editor/ch19/station.py`,
-   following chapter 18's (placeholder group 0, hand touches in the wrapper).
-2. Event scripts (`sky_ch19_events.h`) hooking EVENT_M24_* after chapter
-   18's save handover, Continue, and the demo's end move.
-3. Dungeons 38/39 (floors, tilesets, music; boss/fixed floors if any in
-   M24's scenes), actors/sounds the scenes name, regression checks
-   (`chapter19.py`), debug scenes list, and this doc's Tests section.
+* Station gs204: `eos_import.py --chapter19-station`,
+  `tools/event_editor/ch19/station.py` (groups 30/31 are the D27/D28 free
+  roams). Event scripts: `src/data/ground/sky/sky_ch19_events.h`. Chapter
+  18's end jumps to `SKY_CH19_START`; EoS 40 cleared goes to the demo end
+  for now.
+* Dungeons 38/39/40: floors `sky_hidden_land_floors.h`,
+  `sky_temporal_tower_floors.h`, `sky_temporal_summit_floors.h`; EoS
+  tilesets 42/43 and fixed-floor background `dungeon_bg8`
+  (`sky_temporal_summit_tileset.h`), on Red's Far-Off Sea, Joyous Tower
+  and Western Cave.
+* Tests: `ch19_shore` (the crossing ashore), `ch19_ascent` (Highland
+  cleared: the ascent into EoS 40), `ch19_beaten` (0701 back to the tower
+  entrance's free roam).

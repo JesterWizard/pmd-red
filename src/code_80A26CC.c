@@ -676,12 +676,22 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_WESTERN_CAVE] = {
+#ifdef SKY_STORY
+        /* chapter 19: EoS 40, the summit floor (Dusknoir's ambush) */
+        .mapID1 = MAP_SKY_TEMPORAL_SUMMIT,
+        .mapID2 = MAP_SKY_TEMPORAL_SUMMIT,
+        .mapID3 = MAP_SKY_TEMPORAL_SUMMIT,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH19_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_S05E01A,
+#endif
         .dungeonID = DUNGEON_WESTERN_CAVE,
         .rescueDungeonID = RESCUE_DUNGEON_WESTERN_CAVE,
         .unk10 = 1,
@@ -943,24 +953,45 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_JOYOUS_TOWER] = {
+#ifdef SKY_STORY
+        /* chapter 19 (documentation/Features/SkyChapter19.md): returns run
+         * SKY_CH19_GETOUT_EVENT (EoS 39, the Hidden Highland, plays here) */
+        .mapID1 = MAP_SKY_TEMPORAL_TOWER,
+        .mapID2 = MAP_SKY_TEMPORAL_TOWER,
+        .mapID3 = MAP_SKY_TEMPORAL_TOWER,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH19_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_R00E01A,
+#endif
         .dungeonID = DUNGEON_JOYOUS_TOWER,
         .rescueDungeonID = -1,
         .unk10 = 1,
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_FAR_OFF_SEA] = {
+#ifdef SKY_STORY
+        /* chapter 19: the Hidden Land (EoS 38) */
+        .mapID1 = MAP_SKY_HIDDEN_LAND,
+        .mapID2 = MAP_SKY_HIDDEN_LAND,
+        .mapID3 = MAP_SKY_HIDDEN_LAND,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_CH19_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_R00E01A,
+#endif
         .dungeonID = DUNGEON_FAR_OFF_SEA,
         .rescueDungeonID = -1,
         .unk10 = 1,

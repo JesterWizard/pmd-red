@@ -22,7 +22,7 @@ def ch18_stop(t):
     return f"Brine Cave at {sc}, {where} at {sc2}, Lower Brine Cave at {sc3}"
 
 
-@check("ch18cave", "Lower Brine Cave cleared: the carving, the pit's fight; won: Lapras and the demo end's save")
+@check("ch18cave", "Lower Brine Cave cleared: the carving, the pit's fight; won: Lapras, then chapter 19's card")
 def ch18_end(t):
     yield from t.wait_event("ch18_pit")
     sc, loc = t.run.data["ch18_pit"]
@@ -31,18 +31,18 @@ def ch18_end(t):
     expect(t.run.data["ch18_pit_art"], "the fight's background is not the Brine Cave Pit's (dungeon_bg7)")
     yield from t.wait_event("ch18_saved")
     sc2, where = t.run.data["ch18_saved"]
-    expect(sc2 == (23, 4), f"scenario {sc2} at the save")
-    return f"the fight at {sc}; saved at {sc2} on {where}"
+    expect(where == "MAP_SKY_GUILD_ENTRANCE_NIGHT_CH19", f"map {where}")
+    return f"the fight at {sc}; chapter 19's card at {sc2} on {where}"
 
 
-@check("ch18cave", "Continue from the demo end's save shows the note, then the free roam")
+@check("ch18cave", "Chapter 19 begins at the guild gate the night of the farewell")
 def ch18_demo(t):
     yield from t.wait_event("ch18_after_demo")
-    note = (t.run.data.get("ch18_demo_note") or "").replace("\n", " ")
-    expect("continue to play the game" in note and "until an update is released" in note, f"the note {note!r}")
+    expect(t.run.data.get("ch18_demo_note") == "MAP_SKY_GUILD_ENTRANCE_NIGHT_CH19",
+           f"map {t.run.data.get('ch18_demo_note')!r}")
     sc, where = t.run.data["ch18_after_demo"]
-    expect(sc == (23, 4), f"scenario {sc} in the free roam")
-    return f"the demo's note, then the free roam on {where} at {sc}"
+    expect(sc == (25, 1), f"scenario {sc} at the gate")
+    return f"at the guild gate at {sc} on {where}"
 
 
 @check("ch18faint", "Beaten back: the way in's free roam, the rock's save and Continue, \"Not yet\", then back in")

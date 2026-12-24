@@ -445,6 +445,7 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
  * EoS tileset 42 on Red id 0x48, the Temporal Tower EoS tileset 43 on 0x49. */
 #define SKY_HIDDEN_LAND_TILESET 0x48
 #define SKY_TEMPORAL_TOWER_TILESET 0x49
+#define SKY_TEMPORAL_SUMMIT_TILESET 0x4A   /* EoS 40's fixed-floor background dungeon_bg8 */
 #define SKY_BRINE_CAVE_DEEP_TILESET 0x21
 /* Marowak Dojo: EoS's own dungeon.bin tilesets (the type mazes, Explorer and
  * Final Maze; src/sky_dungeon_tileset.c draws them, the Red id only keeps the
@@ -1358,6 +1359,8 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH18_LOWER_ON_EVENT          EVENT_S09E01A_L005   /* the stop's */
 #define SKY_CH19_START                   EVENT_S03E01A_L001
 #define SKY_CH19_GETOUT_EVENT            EVENT_S03E01A_L002
+#define SKY_CH19_ON_EVENT                EVENT_S03E01A_L002L   /* the Hidden Land shore's free roam, going on */
+#define SKY_CH19_TOWER_ON_EVENT          EVENT_S05E01A_L001   /* the Temporal Tower entrance's, going on */
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
  * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending

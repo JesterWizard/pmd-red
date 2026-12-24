@@ -103,8 +103,7 @@ static const struct ScriptCommand s_script_SKY_CH18_GETOUT[] = {
     EXECUTE_SUBSTATION(MAP_SKY_LAPRAS_SHORE, 18, 0),             /* m23a1003 */
     EXECUTE_SUBSTATION(MAP_SKY_BRINE_ALTAR, 19, 0),              /* m23a1007 */
     EXECUTE_SUBSTATION(MAP_SKY_LAPRAS_SHORE, 20, 0),             /* m23a1008 (25, 0) */
-    /* the free roam past the demo's end is chapter 17's (the crossroads' station
-     * knows no later scenario) */
+    /* chapter 19 (EoS EVENT_M24_01_03): the guild's farewell */
     SCENARIO_CALC(SCENARIO_MAIN, 23, 4),
-    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
+    JUMP_SCRIPT(SKY_CH19_START),
 };

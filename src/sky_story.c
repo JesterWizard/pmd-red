@@ -115,6 +115,7 @@ struct SkyFloor {
 #include "data/sky_brine_pit_floors.h"
 #include "data/sky_hidden_land_floors.h"
 #include "data/sky_temporal_tower_floors.h"
+#include "data/sky_temporal_summit_floors.h"
 #include "data/sky_drenched_bluff_floors.h"
 #include "data/sky_mt_bristle_floors.h"
 #include "data/sky_mt_bristle_peak_floors.h"
@@ -402,6 +403,14 @@ static const struct SkyDungeon sTemporalTower = {
     MUS_SKY_TEMPORAL_TOWER,
 };
 
+/* EoS 40 (the Old Ruins floor at the summit: Dusknoir and six Sableye,
+ * dungeon_bg8) on Red's Western Cave. */
+static const struct SkyDungeon sTemporalSummit = {
+    sTemporalSummitFloors, sTemporalSummitFloorCount, SKY_TEMPORAL_SUMMIT_TILESET,
+    FIXED_ROOM_MT_STEEL_SKARMORY, 0,
+    MUS_SKY_TEMPORAL_TOWER,
+};
+
 /* Marowak Dojo's training mazes (DEC-150): EoS's ten mazes (dungeons 180-189,
  * mappa_s.bin floor list 0x35, 5 floors each: their species at levels 1, 10,
  * 20, 25 and 35, Oran Berries, Poké and Escape Orbs) under Red's 17 mazes,
@@ -673,6 +682,8 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sHiddenLand;
     if (dungeonId == DUNGEON_JOYOUS_TOWER)
         return &sTemporalTower;
+    if (dungeonId == DUNGEON_WESTERN_CAVE)
+        return &sTemporalSummit;
     if (dungeonId == DUNGEON_METEOR_CAVE)
         return &sBrineCave;
     if (dungeonId == DUNGEON_SOUTHERN_CAVERN)
