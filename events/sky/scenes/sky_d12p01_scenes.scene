@@ -2314,6 +2314,7 @@ objects g16_s0_objs
 end
 
 script ch19_rock_still   # the level's Kangaskhan Rock, there through the scene
+    DEBUGINFO
     CLEAR_OBJ_FLAGS INTERACT_MASK
     HALT
 end
