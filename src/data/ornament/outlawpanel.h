@@ -54,52 +54,52 @@ static const ax_anim sOutlawpanelAnims_1_4[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sOutlawpanelGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_1.4bpp");
+static const u8 sOutlawpanelGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_1.4bpp.lz");
 static const ax_sprite sOutlawpanelSprites1[] = {
 	{sOutlawpanelGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sOutlawpanelGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_2.4bpp");
+static const u8 sOutlawpanelGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_2.4bpp.lz");
 static const ax_sprite sOutlawpanelSprites2[] = {
 	{sOutlawpanelGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sOutlawpanelGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_3.4bpp");
+static const u8 sOutlawpanelGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_3.4bpp.lz");
 static const ax_sprite sOutlawpanelSprites3[] = {
 	{sOutlawpanelGfx3, 512}, 
 	{NULL, 0}
 };
-static const u8 sOutlawpanelGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_4.4bpp");
+static const u8 sOutlawpanelGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_4.4bpp.lz");
 static const ax_sprite sOutlawpanelSprites4[] = {
 	{sOutlawpanelGfx4, 128}, 
 	{NULL, 0}
 };
-static const u8 sOutlawpanelGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_5.4bpp");
+static const u8 sOutlawpanelGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_5.4bpp.lz");
 static const ax_sprite sOutlawpanelSprites5[] = {
 	{sOutlawpanelGfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sOutlawpanelGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_6.4bpp");
+static const u8 sOutlawpanelGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_6.4bpp.lz");
 static const ax_sprite sOutlawpanelSprites6[] = {
 	{sOutlawpanelGfx6, 128}, 
 	{NULL, 0}
 };
-static const u8 sOutlawpanelGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_7.4bpp");
+static const u8 sOutlawpanelGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_7.4bpp.lz");
 static const ax_sprite sOutlawpanelSprites7[] = {
 	{sOutlawpanelGfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sOutlawpanelGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_8.4bpp");
+static const u8 sOutlawpanelGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_8.4bpp.lz");
 static const ax_sprite sOutlawpanelSprites8[] = {
 	{sOutlawpanelGfx8, 128}, 
 	{NULL, 0}
 };
-static const u8 sOutlawpanelGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_9.4bpp");
+static const u8 sOutlawpanelGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_9.4bpp.lz");
 static const ax_sprite sOutlawpanelSprites9[] = {
 	{sOutlawpanelGfx9, 512}, 
 	{NULL, 0}
 };
-static const u8 sOutlawpanelGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_10.4bpp");
+static const u8 sOutlawpanelGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Outlawpanel/sprite_10.4bpp.lz");
 static const ax_sprite sOutlawpanelSprites10[] = {
 	{sOutlawpanelGfx10, 128}, 
 	{NULL, 0}

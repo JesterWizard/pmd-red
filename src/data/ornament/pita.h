@@ -97,162 +97,162 @@ static const ax_anim sPitaAnims_1_3[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sPitaGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_1.4bpp");
+static const u8 sPitaGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_1.4bpp.lz");
 static const ax_sprite sPitaSprites1[] = {
 	{sPitaGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_2.4bpp");
+static const u8 sPitaGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_2.4bpp.lz");
 static const ax_sprite sPitaSprites2[] = {
 	{sPitaGfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_3.4bpp");
+static const u8 sPitaGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_3.4bpp.lz");
 static const ax_sprite sPitaSprites3[] = {
 	{sPitaGfx3, 256}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_4.4bpp");
+static const u8 sPitaGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_4.4bpp.lz");
 static const ax_sprite sPitaSprites4[] = {
 	{sPitaGfx4, 256}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_5.4bpp");
+static const u8 sPitaGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_5.4bpp.lz");
 static const ax_sprite sPitaSprites5[] = {
 	{sPitaGfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_6.4bpp");
+static const u8 sPitaGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_6.4bpp.lz");
 static const ax_sprite sPitaSprites6[] = {
 	{sPitaGfx6, 512}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_7.4bpp");
+static const u8 sPitaGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_7.4bpp.lz");
 static const ax_sprite sPitaSprites7[] = {
 	{sPitaGfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_8.4bpp");
+static const u8 sPitaGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_8.4bpp.lz");
 static const ax_sprite sPitaSprites8[] = {
 	{sPitaGfx8, 256}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_9.4bpp");
+static const u8 sPitaGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_9.4bpp.lz");
 static const ax_sprite sPitaSprites9[] = {
 	{sPitaGfx9, 512}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_10.4bpp");
+static const u8 sPitaGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_10.4bpp.lz");
 static const ax_sprite sPitaSprites10[] = {
 	{sPitaGfx10, 512}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_11.4bpp");
+static const u8 sPitaGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_11.4bpp.lz");
 static const ax_sprite sPitaSprites11[] = {
 	{sPitaGfx11, 512}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_12.4bpp");
+static const u8 sPitaGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_12.4bpp.lz");
 static const ax_sprite sPitaSprites12[] = {
 	{sPitaGfx12, 256}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_13.4bpp");
+static const u8 sPitaGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_13.4bpp.lz");
 static const ax_sprite sPitaSprites13[] = {
 	{sPitaGfx13, 256}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_14.4bpp");
+static const u8 sPitaGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_14.4bpp.lz");
 static const ax_sprite sPitaSprites14[] = {
 	{sPitaGfx14, 512}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_15.4bpp");
+static const u8 sPitaGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_15.4bpp.lz");
 static const ax_sprite sPitaSprites15[] = {
 	{sPitaGfx15, 512}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_16.4bpp");
+static const u8 sPitaGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_16.4bpp.lz");
 static const ax_sprite sPitaSprites16[] = {
 	{sPitaGfx16, 512}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_17.4bpp");
+static const u8 sPitaGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_17.4bpp.lz");
 static const ax_sprite sPitaSprites17[] = {
 	{sPitaGfx17, 256}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_18.4bpp");
+static const u8 sPitaGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_18.4bpp.lz");
 static const ax_sprite sPitaSprites18[] = {
 	{sPitaGfx18, 128}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_19.4bpp");
+static const u8 sPitaGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_19.4bpp.lz");
 static const ax_sprite sPitaSprites19[] = {
 	{sPitaGfx19, 256}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_20.4bpp");
+static const u8 sPitaGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_20.4bpp.lz");
 static const ax_sprite sPitaSprites20[] = {
 	{sPitaGfx20, 256}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_21.4bpp");
+static const u8 sPitaGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_21.4bpp.lz");
 static const ax_sprite sPitaSprites21[] = {
 	{sPitaGfx21, 256}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_22.4bpp");
+static const u8 sPitaGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_22.4bpp.lz");
 static const ax_sprite sPitaSprites22[] = {
 	{sPitaGfx22, 256}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_23.4bpp");
+static const u8 sPitaGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_23.4bpp.lz");
 static const ax_sprite sPitaSprites23[] = {
 	{sPitaGfx23, 128}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_24.4bpp");
+static const u8 sPitaGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_24.4bpp.lz");
 static const ax_sprite sPitaSprites24[] = {
 	{sPitaGfx24, 256}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_25.4bpp");
+static const u8 sPitaGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_25.4bpp.lz");
 static const ax_sprite sPitaSprites25[] = {
 	{sPitaGfx25, 256}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_26.4bpp");
+static const u8 sPitaGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_26.4bpp.lz");
 static const ax_sprite sPitaSprites26[] = {
 	{sPitaGfx26, 256}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_27.4bpp");
+static const u8 sPitaGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_27.4bpp.lz");
 static const ax_sprite sPitaSprites27[] = {
 	{sPitaGfx27, 256}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_28.4bpp");
+static const u8 sPitaGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_28.4bpp.lz");
 static const ax_sprite sPitaSprites28[] = {
 	{sPitaGfx28, 128}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_29.4bpp");
+static const u8 sPitaGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_29.4bpp.lz");
 static const ax_sprite sPitaSprites29[] = {
 	{sPitaGfx29, 256}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_30.4bpp");
+static const u8 sPitaGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_30.4bpp.lz");
 static const ax_sprite sPitaSprites30[] = {
 	{sPitaGfx30, 256}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_31.4bpp");
+static const u8 sPitaGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_31.4bpp.lz");
 static const ax_sprite sPitaSprites31[] = {
 	{sPitaGfx31, 128}, 
 	{NULL, 0}
 };
-static const u8 sPitaGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_32.4bpp");
+static const u8 sPitaGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pita/sprite_32.4bpp.lz");
 static const ax_sprite sPitaSprites32[] = {
 	{sPitaGfx32, 256}, 
 	{NULL, 0}

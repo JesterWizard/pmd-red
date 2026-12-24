@@ -73,207 +73,207 @@ static const ax_anim sDojowarpAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sDojowarpGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_1.4bpp");
+static const u8 sDojowarpGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_1.4bpp.lz");
 static const ax_sprite sDojowarpSprites1[] = {
 	{sDojowarpGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_2.4bpp");
+static const u8 sDojowarpGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_2.4bpp.lz");
 static const ax_sprite sDojowarpSprites2[] = {
 	{sDojowarpGfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_3.4bpp");
+static const u8 sDojowarpGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_3.4bpp.lz");
 static const ax_sprite sDojowarpSprites3[] = {
 	{sDojowarpGfx3, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_4.4bpp");
+static const u8 sDojowarpGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_4.4bpp.lz");
 static const ax_sprite sDojowarpSprites4[] = {
 	{sDojowarpGfx4, 256}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_5.4bpp");
+static const u8 sDojowarpGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_5.4bpp.lz");
 static const ax_sprite sDojowarpSprites5[] = {
 	{sDojowarpGfx5, 128}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_6.4bpp");
+static const u8 sDojowarpGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_6.4bpp.lz");
 static const ax_sprite sDojowarpSprites6[] = {
 	{sDojowarpGfx6, 256}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_7.4bpp");
+static const u8 sDojowarpGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_7.4bpp.lz");
 static const ax_sprite sDojowarpSprites7[] = {
 	{sDojowarpGfx7, 128}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_8.4bpp");
+static const u8 sDojowarpGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_8.4bpp.lz");
 static const ax_sprite sDojowarpSprites8[] = {
 	{sDojowarpGfx8, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_9.4bpp");
+static const u8 sDojowarpGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_9.4bpp.lz");
 static const ax_sprite sDojowarpSprites9[] = {
 	{sDojowarpGfx9, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_10.4bpp");
+static const u8 sDojowarpGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_10.4bpp.lz");
 static const ax_sprite sDojowarpSprites10[] = {
 	{sDojowarpGfx10, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_11.4bpp");
+static const u8 sDojowarpGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_11.4bpp.lz");
 static const ax_sprite sDojowarpSprites11[] = {
 	{sDojowarpGfx11, 256}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_12.4bpp");
+static const u8 sDojowarpGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_12.4bpp.lz");
 static const ax_sprite sDojowarpSprites12[] = {
 	{sDojowarpGfx12, 128}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_13.4bpp");
+static const u8 sDojowarpGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_13.4bpp.lz");
 static const ax_sprite sDojowarpSprites13[] = {
 	{sDojowarpGfx13, 256}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_14.4bpp");
+static const u8 sDojowarpGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_14.4bpp.lz");
 static const ax_sprite sDojowarpSprites14[] = {
 	{sDojowarpGfx14, 128}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_15.4bpp");
+static const u8 sDojowarpGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_15.4bpp.lz");
 static const ax_sprite sDojowarpSprites15[] = {
 	{sDojowarpGfx15, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_16.4bpp");
+static const u8 sDojowarpGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_16.4bpp.lz");
 static const ax_sprite sDojowarpSprites16[] = {
 	{sDojowarpGfx16, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_17.4bpp");
+static const u8 sDojowarpGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_17.4bpp.lz");
 static const ax_sprite sDojowarpSprites17[] = {
 	{sDojowarpGfx17, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_18.4bpp");
+static const u8 sDojowarpGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_18.4bpp.lz");
 static const ax_sprite sDojowarpSprites18[] = {
 	{sDojowarpGfx18, 256}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_19.4bpp");
+static const u8 sDojowarpGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_19.4bpp.lz");
 static const ax_sprite sDojowarpSprites19[] = {
 	{sDojowarpGfx19, 256}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_20.4bpp");
+static const u8 sDojowarpGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_20.4bpp.lz");
 static const ax_sprite sDojowarpSprites20[] = {
 	{sDojowarpGfx20, 128}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_21.4bpp");
+static const u8 sDojowarpGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_21.4bpp.lz");
 static const ax_sprite sDojowarpSprites21[] = {
 	{sDojowarpGfx21, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_22.4bpp");
+static const u8 sDojowarpGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_22.4bpp.lz");
 static const ax_sprite sDojowarpSprites22[] = {
 	{sDojowarpGfx22, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_23.4bpp");
+static const u8 sDojowarpGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_23.4bpp.lz");
 static const ax_sprite sDojowarpSprites23[] = {
 	{sDojowarpGfx23, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_24.4bpp");
+static const u8 sDojowarpGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_24.4bpp.lz");
 static const ax_sprite sDojowarpSprites24[] = {
 	{sDojowarpGfx24, 256}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_25.4bpp");
+static const u8 sDojowarpGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_25.4bpp.lz");
 static const ax_sprite sDojowarpSprites25[] = {
 	{sDojowarpGfx25, 128}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_26.4bpp");
+static const u8 sDojowarpGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_26.4bpp.lz");
 static const ax_sprite sDojowarpSprites26[] = {
 	{sDojowarpGfx26, 256}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_27.4bpp");
+static const u8 sDojowarpGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_27.4bpp.lz");
 static const ax_sprite sDojowarpSprites27[] = {
 	{sDojowarpGfx27, 128}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_28.4bpp");
+static const u8 sDojowarpGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_28.4bpp.lz");
 static const ax_sprite sDojowarpSprites28[] = {
 	{sDojowarpGfx28, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_29.4bpp");
+static const u8 sDojowarpGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_29.4bpp.lz");
 static const ax_sprite sDojowarpSprites29[] = {
 	{sDojowarpGfx29, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_30.4bpp");
+static const u8 sDojowarpGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_30.4bpp.lz");
 static const ax_sprite sDojowarpSprites30[] = {
 	{sDojowarpGfx30, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_31.4bpp");
+static const u8 sDojowarpGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_31.4bpp.lz");
 static const ax_sprite sDojowarpSprites31[] = {
 	{sDojowarpGfx31, 256}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_32.4bpp");
+static const u8 sDojowarpGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_32.4bpp.lz");
 static const ax_sprite sDojowarpSprites32[] = {
 	{sDojowarpGfx32, 128}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_33.4bpp");
+static const u8 sDojowarpGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_33.4bpp.lz");
 static const ax_sprite sDojowarpSprites33[] = {
 	{sDojowarpGfx33, 256}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_34.4bpp");
+static const u8 sDojowarpGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_34.4bpp.lz");
 static const ax_sprite sDojowarpSprites34[] = {
 	{sDojowarpGfx34, 128}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_35.4bpp");
+static const u8 sDojowarpGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_35.4bpp.lz");
 static const ax_sprite sDojowarpSprites35[] = {
 	{sDojowarpGfx35, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_36.4bpp");
+static const u8 sDojowarpGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_36.4bpp.lz");
 static const ax_sprite sDojowarpSprites36[] = {
 	{sDojowarpGfx36, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_37.4bpp");
+static const u8 sDojowarpGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_37.4bpp.lz");
 static const ax_sprite sDojowarpSprites37[] = {
 	{sDojowarpGfx37, 512}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_38.4bpp");
+static const u8 sDojowarpGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_38.4bpp.lz");
 static const ax_sprite sDojowarpSprites38[] = {
 	{sDojowarpGfx38, 256}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_39.4bpp");
+static const u8 sDojowarpGfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_39.4bpp.lz");
 static const ax_sprite sDojowarpSprites39[] = {
 	{sDojowarpGfx39, 128}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_40.4bpp");
+static const u8 sDojowarpGfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_40.4bpp.lz");
 static const ax_sprite sDojowarpSprites40[] = {
 	{sDojowarpGfx40, 256}, 
 	{NULL, 0}
 };
-static const u8 sDojowarpGfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_41.4bpp");
+static const u8 sDojowarpGfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dojowarp/sprite_41.4bpp.lz");
 static const ax_sprite sDojowarpSprites41[] = {
 	{sDojowarpGfx41, 128}, 
 	{NULL, 0}

@@ -45,7 +45,7 @@ static const ax_anim sKangaskhanrockAnims_5_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sKangaskhanrockGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Kangaskhanrock/sprite_1.4bpp");
+static const u8 sKangaskhanrockGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Kangaskhanrock/sprite_1.4bpp.lz");
 static const ax_sprite sKangaskhanrockSprites1[] = {
 	{sKangaskhanrockGfx1, 512}, 
 	{NULL, 0}

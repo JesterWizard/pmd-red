@@ -313,6 +313,15 @@ struct SkyOpVersion
 
 #define OP_VER_TILESET 4
 
+/* A piece of a scene's blob: an array of it, or a run of them. Some are stored
+ * LZ77-compressed and unpacked to the heap as the scene starts. */
+struct SkyOpSection
+{
+    u32 start;         /* its offset in the blob as baked */
+    u32 at;            /* its offset in sOpBlob_* */
+    s32 dest;          /* its offset in the unpack buffer; -1: stored as it is */
+};
+
 struct SkyOpScene
 {
     const u32 *blob;
@@ -321,7 +330,9 @@ struct SkyOpScene
     s16 startTick;     /* the song's m4a clock to start at; -1: right after the scene before */
     u8 numVer[2];
     u16 pad;
-    u32 framesOff, objsOff, bgSetsOff, objSetsOff, objTilesOff;
+    u32 framesOff, objsOff, bgSetsOff, objSetsOff, objTilesOff;   /* in the blob as baked */
+    const struct SkyOpSection *sections;
+    u16 numSections;
 };
 
 #include "sky_opening_scenes.h"
@@ -375,6 +386,27 @@ struct OpWork
     s16 animHeld[2];
 };
 static EWRAM_DATA struct OpWork *sOp = NULL;
+static EWRAM_DATA u8 *sOpUnpacked = NULL;   /* the scene's unpacked sections */
+
+/* Where byte `off` of the scene's blob is now. */
+static const u8 *OpPtr(const struct SkyOpScene *sc, u32 off)
+{
+    const struct SkyOpSection *s = &sc->sections[sc->numSections - 1];
+
+    while (s->start > off)
+        s--;
+    return (s->dest >= 0 ? sOpUnpacked + s->dest : (const u8 *)sc->blob + s->at) + (off - s->start);
+}
+
+static void OpUnpack(const struct SkyOpScene *sc)
+{
+    s32 i;
+
+    for (i = 0; i < sc->numSections; i++) {
+        if (sc->sections[i].dest >= 0)
+            LZ77UnCompWram((const u8 *)sc->blob + sc->sections[i].at, sOpUnpacked + sc->sections[i].dest);
+    }
+}
 
 struct OpRing
 {
@@ -464,12 +496,12 @@ static void OpFrame(void)
 /* Loads cells c0..c1-1 of ring row cy: tile data into the ring's slots,
  * tilemap entries (EoS's flips and palette) pointing at them. `shown` is
  * the view on screen now (NULL: none of this layer). */
-static void OpLoadCells(const u8 *blob, const struct SkyOpVersion *v, s32 l, s32 cy, s32 c0, s32 c1, const struct OpRing *shown)
+static void OpLoadCells(const struct SkyOpScene *sc, const struct SkyOpVersion *v, s32 l, s32 cy, s32 c0, s32 c1, const struct OpRing *shown)
 {
     u16 *tmRow = gBgTilemaps[l == 0 ? 2 : 3][cy & 31];
     u32 *chr = (u32 *)OpChar(l);
-    const u32 *map = (const u32 *)(blob + v->mapOff);
-    const u32 *tiles = (const u32 *)(blob + v->tilesOff);
+    const u32 *map = (const u32 *)OpPtr(sc, v->mapOff);
+    const u32 *tiles = (const u32 *)OpPtr(sc, v->tilesOff);
     s32 slotRow = OpMod(cy, OP_RING_H) * OP_RING_W;
     u16 *heldRow = &sOp->held[l][slotRow];
     s32 y = (v->flags & 2) ? OpMod(cy, v->h) : cy;
@@ -526,7 +558,6 @@ static void OpLoadCells(const u8 *blob, const struct SkyOpVersion *v, s32 l, s32
 /* Streams the cells the view needs that the ring does not hold yet. */
 static void OpUpdateLayer(const struct SkyOpScene *sc, s32 l, s32 ver, s32 x, s32 y, struct OpRing *r)
 {
-    const u8 *blob = (const u8 *)sc->blob;
     const struct SkyOpVersion *v = &sc->ver[l == 1 ? sc->numVer[0] : 0];
     s32 nx = x >> 3, ny = y >> 3, cy;
     bool8 all;
@@ -534,7 +565,7 @@ static void OpUpdateLayer(const struct SkyOpScene *sc, s32 l, s32 ver, s32 x, s3
     if (v->flags & OP_VER_TILESET) {
         /* one version; `ver` is the frame of its animated tiles */
         if (v->animCount != 0 && ver != sOp->animHeld[l]) {
-            sOp->animSrc[l] = blob + v->animOff + ver * v->animCount * 32;
+            sOp->animSrc[l] = OpPtr(sc, v->animOff) + ver * v->animCount * 32;
             sOp->animDst[l] = OpChar(l) + (sOpRingBase[l] + v->animFirst) * 32;
             sOp->animSize[l] = v->animCount * 32;
             sOp->animHeld[l] = ver;
@@ -559,7 +590,7 @@ static void OpUpdateLayer(const struct SkyOpScene *sc, s32 l, s32 ver, s32 x, s3
                     c1 = r->cx;
             }
             if (c0 < c1)
-                OpLoadCells(blob, v, l, cy, c0, c1, shown);
+                OpLoadCells(sc, v, l, cy, c0, c1, shown);
         }
         r->cx = nx;
         r->cy = ny;
@@ -626,10 +657,10 @@ static void OpSetPalettes(const struct SkyOpPalSet *set, s32 base, s32 fadeA, s3
 
 /* The frame's OBJs: OAM entries, and their tiles into the OBJ buffer half
  * not on screen (tiles 0-511 / 512-1007: the font's OBJ tiles follow). */
-static void OpDrawObjs(const u8 *blob, const struct SkyOpScene *sc, const struct SkyOpFrame *fr, s32 half)
+static void OpDrawObjs(const struct SkyOpScene *sc, const struct SkyOpFrame *fr, s32 half)
 {
-    const struct SkyOpObj *objs = (const struct SkyOpObj *)(blob + sc->objsOff);
-    const u8 *gfx = blob + sc->objTilesOff;
+    const struct SkyOpObj *objs = (const struct SkyOpObj *)OpPtr(sc, sc->objsOff);
+    const u8 *gfx = OpPtr(sc, sc->objTilesOff);
     s32 first = half * OBJ_BUF_TILES, tile = first, k;
     s32 limit = first + (half ? OBJ_BUF_TILES - 16 : OBJ_BUF_TILES);
     u16 *src = sOp->objSrc[half], *dst = sOp->objDst[half];
@@ -721,6 +752,7 @@ static bool8 OpPlayScenes(void)
 
     gSkyOpeningBg4bpp = TRUE;
     sOp = MemoryAlloc(sizeof(struct OpWork), MEMALLOC_GROUP_0);
+    sOpUnpacked = MemoryAlloc(SKY_OP_UNPACK_MAX, MEMALLOC_GROUP_0);
     sOp->numDefer = 0;
     sOp->hide = sOp->hidden = 0;
     sOp->white = FALSE;
@@ -728,7 +760,6 @@ static bool8 OpPlayScenes(void)
     for (s = 0; s < SKY_OP_SCENE_COUNT && !skip; s++) {
         struct OpRing ring[2] = { { 0, 0, -1 }, { 0, 0, -1 } };
         const struct SkyOpScene *next = &sOpScenes[s];
-        const u8 *blob = (const u8 *)next->blob;
 
         gSkyOpeningScene = s + 2;
         gSkyOpeningFrame = 0;   /* not the scene before's while this one waits */
@@ -737,6 +768,7 @@ static bool8 OpPlayScenes(void)
             break;
         }
         sc = next;
+        OpUnpack(sc);
         CpuFill16(0, sOp->held, sizeof(sOp->held));
         CpuFill16(0, sOp->objSrc, sizeof(sOp->objSrc));
         for (l = 0; l < 2; l++) {
@@ -748,13 +780,14 @@ static bool8 OpPlayScenes(void)
                 OpClearLayer(l);
             else if (v->flags & OP_VER_TILESET)
                 /* (the screen is one colour between two scenes) */
-                CpuCopy(OpChar(l) + sOpRingBase[l] * 32, blob + v->tilesOff, v->numTiles * 32);
+                CpuCopy(OpChar(l) + sOpRingBase[l] * 32, OpPtr(sc, v->tilesOff), v->numTiles * 32);
         }
-        clock0 = gMPlayInfo_BGM.clock;
+        /* (unpacking took some frames: keep to the song's tick) */
+        clock0 = sc->startTick >= 0 ? sc->startTick : gMPlayInfo_BGM.clock;
         for (t = 0; t < sc->numFrames; ) {
             s32 nextT, due;
 
-            fr = &((const struct SkyOpFrame *)(blob + sc->framesOff))[t];
+            fr = &((const struct SkyOpFrame *)OpPtr(sc, sc->framesOff))[t];
             gSkyOpeningFrame = t;
             for (l = 0; l < 2; l++)
                 if (sc->numVer[l] != 0)
@@ -771,16 +804,16 @@ static bool8 OpPlayScenes(void)
             else {
                 key = (fr->bgPal << 16) | ((u8)fr->fadeA << 8) | (u8)fr->fadeB;
                 if (t == 0 || key != lastKey)
-                    OpSetPalettes(&((const struct SkyOpPalSet *)(blob + sc->bgSetsOff))[fr->bgPal], 0, fr->fadeA, fr->fadeB, 16);
+                    OpSetPalettes(&((const struct SkyOpPalSet *)OpPtr(sc, sc->bgSetsOff))[fr->bgPal], 0, fr->fadeA, fr->fadeB, 16);
                 lastKey = key;
                 key = (fr->objPal << 16) | ((u8)fr->fadeA << 8) | (u8)fr->fadeB;
                 if (t == 0 || key != lastObjKey)
-                    OpSetPalettes(&((const struct SkyOpPalSet *)(blob + sc->objSetsOff))[fr->objPal], 16, fr->fadeA, fr->fadeB, 16);
+                    OpSetPalettes(&((const struct SkyOpPalSet *)OpPtr(sc, sc->objSetsOff))[fr->objPal], 16, fr->fadeA, fr->fadeB, 16);
                 lastObjKey = key;
             }
             /* (not t & 1: a dropped frame would draw into the half on screen) */
             half ^= 1;
-            OpDrawObjs(blob, sc, fr, half);
+            OpDrawObjs(sc, fr, half);
             /* semi-transparent OBJs, and BG2 when EoS blends it (light, haze) */
             gBldCnt = (gBldCnt & ~(BLDCNT_TGT1_ALL | BLDCNT_EFFECT_MASK)) | BLDCNT_EFFECT_BLEND
                     | ((fr->flags & 1) ? BLDCNT_TGT1_BG2 | BLDCNT_TGT2_OBJ : 0)
@@ -813,10 +846,10 @@ static bool8 OpPlayScenes(void)
                 OpOneColor(RGB2(c, c, c));
             }
             else if (fr != NULL) {
-                OpSetPalettes(&((const struct SkyOpPalSet *)((const u8 *)sc->blob + sc->bgSetsOff))[fr->bgPal], 0, fr->fadeA, fr->fadeB, dim);
-                OpSetPalettes(&((const struct SkyOpPalSet *)((const u8 *)sc->blob + sc->objSetsOff))[fr->objPal], 16, fr->fadeA, fr->fadeB, dim);
+                OpSetPalettes(&((const struct SkyOpPalSet *)OpPtr(sc, sc->bgSetsOff))[fr->bgPal], 0, fr->fadeA, fr->fadeB, dim);
+                OpSetPalettes(&((const struct SkyOpPalSet *)OpPtr(sc, sc->objSetsOff))[fr->objPal], 16, fr->fadeA, fr->fadeB, dim);
                 half ^= 1;
-                OpDrawObjs((const u8 *)sc->blob, sc, fr, half);
+                OpDrawObjs(sc, fr, half);
             }
             OpFrame();
         }
@@ -852,6 +885,8 @@ static void OpEnd(bool8 white)
     sOp->hide = 0;
     OpFrame(); /* no sprites: clears the OAM */
     gSkyOpeningBg4bpp = FALSE;
+    MemoryFree(sOpUnpacked);
+    sOpUnpacked = NULL;
     MemoryFree(sOp);
     sOp = NULL;
     ReloadFontSheet();

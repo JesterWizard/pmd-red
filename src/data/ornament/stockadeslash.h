@@ -113,67 +113,67 @@ static const ax_anim sStockadeslashAnims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sStockadeslashGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_1.4bpp");
+static const u8 sStockadeslashGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_1.4bpp.lz");
 static const ax_sprite sStockadeslashSprites1[] = {
 	{sStockadeslashGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockadeslashGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_2.4bpp");
+static const u8 sStockadeslashGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_2.4bpp.lz");
 static const ax_sprite sStockadeslashSprites2[] = {
 	{sStockadeslashGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockadeslashGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_3.4bpp");
+static const u8 sStockadeslashGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_3.4bpp.lz");
 static const ax_sprite sStockadeslashSprites3[] = {
 	{sStockadeslashGfx3, 256}, 
 	{NULL, 0}
 };
-static const u8 sStockadeslashGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_4.4bpp");
+static const u8 sStockadeslashGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_4.4bpp.lz");
 static const ax_sprite sStockadeslashSprites4[] = {
 	{sStockadeslashGfx4, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockadeslashGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_5.4bpp");
+static const u8 sStockadeslashGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_5.4bpp.lz");
 static const ax_sprite sStockadeslashSprites5[] = {
 	{sStockadeslashGfx5, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockadeslashGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_6.4bpp");
+static const u8 sStockadeslashGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_6.4bpp.lz");
 static const ax_sprite sStockadeslashSprites6[] = {
 	{sStockadeslashGfx6, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockadeslashGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_7.4bpp");
+static const u8 sStockadeslashGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_7.4bpp.lz");
 static const ax_sprite sStockadeslashSprites7[] = {
 	{sStockadeslashGfx7, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockadeslashGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_8.4bpp");
+static const u8 sStockadeslashGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_8.4bpp.lz");
 static const ax_sprite sStockadeslashSprites8[] = {
 	{sStockadeslashGfx8, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockadeslashGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_9.4bpp");
+static const u8 sStockadeslashGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_9.4bpp.lz");
 static const ax_sprite sStockadeslashSprites9[] = {
 	{sStockadeslashGfx9, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockadeslashGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_10.4bpp");
+static const u8 sStockadeslashGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_10.4bpp.lz");
 static const ax_sprite sStockadeslashSprites10[] = {
 	{sStockadeslashGfx10, 256}, 
 	{NULL, 0}
 };
-static const u8 sStockadeslashGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_11.4bpp");
+static const u8 sStockadeslashGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_11.4bpp.lz");
 static const ax_sprite sStockadeslashSprites11[] = {
 	{sStockadeslashGfx11, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockadeslashGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_12.4bpp");
+static const u8 sStockadeslashGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_12.4bpp.lz");
 static const ax_sprite sStockadeslashSprites12[] = {
 	{sStockadeslashGfx12, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockadeslashGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_13.4bpp");
+static const u8 sStockadeslashGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockadeslash/sprite_13.4bpp.lz");
 static const ax_sprite sStockadeslashSprites13[] = {
 	{sStockadeslashGfx13, 128}, 
 	{NULL, 0}

@@ -104,12 +104,12 @@ static const ax_anim sDinnerAnims_1_5[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sDinnerGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dinner/sprite_1.4bpp");
+static const u8 sDinnerGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dinner/sprite_1.4bpp.lz");
 static const ax_sprite sDinnerSprites1[] = {
 	{sDinnerGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sDinnerGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dinner/sprite_2.4bpp");
+static const u8 sDinnerGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dinner/sprite_2.4bpp.lz");
 static const ax_sprite sDinnerSprites2[] = {
 	{sDinnerGfx2, 256}, 
 	{NULL, 0}

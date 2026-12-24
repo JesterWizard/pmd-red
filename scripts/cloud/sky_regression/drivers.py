@@ -13,6 +13,7 @@ import numpy as np
 
 from emu import keymask
 from game import PRINT_WAITING
+from tileset import unpacked
 
 
 # The boot presses the other tools use: skip the logos, START at the title,
@@ -2096,7 +2097,7 @@ def ch18cave(run):
     d.post("ch18_pit", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from d.idle(120)
     # the fight draws the Pit's own background (dungeon_bg7), not another boss room's
-    d.post("ch18_pit_art", d.f.emu.read(0x06008000, 4096) == d.f.emu.read(game.syms["sBrinePitBgTiles"], 4096))
+    d.post("ch18_pit_art", d.f.emu.read(0x06008000, 4096) == unpacked(d.f.emu, game.syms, "sBrinePitBgTiles")[:4096])
     yield from d.press("R+B", 4, 30)
     # the carving and Lapras (m23a0901 .. 1008), then chapter 19's card
     yield from ch3_story(d, lambda f: game.map_name(f) == "MAP_SKY_GUILD_ENTRANCE_NIGHT_CH19",

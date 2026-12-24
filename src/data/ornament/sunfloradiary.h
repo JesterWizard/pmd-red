@@ -56,22 +56,22 @@ static const ax_anim sSunfloradiaryAnims_1_5[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sSunfloradiaryGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Sunfloradiary/sprite_1.4bpp");
+static const u8 sSunfloradiaryGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Sunfloradiary/sprite_1.4bpp.lz");
 static const ax_sprite sSunfloradiarySprites1[] = {
 	{sSunfloradiaryGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sSunfloradiaryGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Sunfloradiary/sprite_2.4bpp");
+static const u8 sSunfloradiaryGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Sunfloradiary/sprite_2.4bpp.lz");
 static const ax_sprite sSunfloradiarySprites2[] = {
 	{sSunfloradiaryGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sSunfloradiaryGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Sunfloradiary/sprite_3.4bpp");
+static const u8 sSunfloradiaryGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Sunfloradiary/sprite_3.4bpp.lz");
 static const ax_sprite sSunfloradiarySprites3[] = {
 	{sSunfloradiaryGfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sSunfloradiaryGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Sunfloradiary/sprite_4.4bpp");
+static const u8 sSunfloradiaryGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Sunfloradiary/sprite_4.4bpp.lz");
 static const ax_sprite sSunfloradiarySprites4[] = {
 	{sSunfloradiaryGfx4, 128}, 
 	{NULL, 0}

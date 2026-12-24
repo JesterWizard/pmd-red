@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build GMLZ+LZ77 copies of AX monster .4bpp tiles for the hack ROM.
+"""Build GMLZ+LZ77 copies of AX .4bpp tiles for the hack ROM: the monsters', and
+the ground objects' whose src/data/ornament header INCBINs a .4bpp.lz.
 
 Incremental runs only re-compress tiles whose .lz is missing or older than the
 .4bpp source. Pass --stamp PATH so make can skip rebuilding monster_gfx when
@@ -8,6 +9,7 @@ nothing changed (stamp mtime is only refreshed when a .lz is rewritten).
 
 from pathlib import Path
 import argparse
+import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parent.parent  # the repository root (this file lives in tools/)
@@ -55,6 +57,14 @@ def lz77_decompress(data: bytes) -> bytes:
     return bytes(output[:output_size])
 
 
+def ornament_tiles() -> list[Path]:
+    """The ornament tiles the headers INCBIN compressed."""
+    found = set()
+    for header in (ROOT / "src" / "data" / "ornament").glob("*.h"):
+        found.update(re.findall(r'"(graphics/ornament/[^"]+\.4bpp)\.lz"', header.read_text()))
+    return [ROOT / f for f in sorted(found)]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true")
@@ -79,7 +89,7 @@ def main() -> None:
     if not GBAGFX.exists():
         raise SystemExit(f"{GBAGFX} is missing; run `make -C tools/gbagfx` first")
 
-    raw_files = sorted(AX_MON_DIR.rglob("*.4bpp"))
+    raw_files = sorted(AX_MON_DIR.rglob("*.4bpp")) + ornament_tiles()
     if not raw_files:
         raise SystemExit(
             f"no .4bpp tiles under {AX_MON_DIR}; build graphics first "

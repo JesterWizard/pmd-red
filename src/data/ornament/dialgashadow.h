@@ -101,247 +101,247 @@ static const ax_anim sDialgashadowAnims_1_4[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sDialgashadowGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_1.4bpp");
+static const u8 sDialgashadowGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_1.4bpp.lz");
 static const ax_sprite sDialgashadowSprites1[] = {
 	{sDialgashadowGfx1, 1024}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_2.4bpp");
+static const u8 sDialgashadowGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_2.4bpp.lz");
 static const ax_sprite sDialgashadowSprites2[] = {
 	{sDialgashadowGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_3.4bpp");
+static const u8 sDialgashadowGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_3.4bpp.lz");
 static const ax_sprite sDialgashadowSprites3[] = {
 	{sDialgashadowGfx3, 512}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_4.4bpp");
+static const u8 sDialgashadowGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_4.4bpp.lz");
 static const ax_sprite sDialgashadowSprites4[] = {
 	{sDialgashadowGfx4, 2048}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_5.4bpp");
+static const u8 sDialgashadowGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_5.4bpp.lz");
 static const ax_sprite sDialgashadowSprites5[] = {
 	{sDialgashadowGfx5, 128}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_6.4bpp");
+static const u8 sDialgashadowGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_6.4bpp.lz");
 static const ax_sprite sDialgashadowSprites6[] = {
 	{sDialgashadowGfx6, 512}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_7.4bpp");
+static const u8 sDialgashadowGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_7.4bpp.lz");
 static const ax_sprite sDialgashadowSprites7[] = {
 	{sDialgashadowGfx7, 1024}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_8.4bpp");
+static const u8 sDialgashadowGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_8.4bpp.lz");
 static const ax_sprite sDialgashadowSprites8[] = {
 	{sDialgashadowGfx8, 1024}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_9.4bpp");
+static const u8 sDialgashadowGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_9.4bpp.lz");
 static const ax_sprite sDialgashadowSprites9[] = {
 	{sDialgashadowGfx9, 128}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_10.4bpp");
+static const u8 sDialgashadowGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_10.4bpp.lz");
 static const ax_sprite sDialgashadowSprites10[] = {
 	{sDialgashadowGfx10, 512}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_11.4bpp");
+static const u8 sDialgashadowGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_11.4bpp.lz");
 static const ax_sprite sDialgashadowSprites11[] = {
 	{sDialgashadowGfx11, 512}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_12.4bpp");
+static const u8 sDialgashadowGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_12.4bpp.lz");
 static const ax_sprite sDialgashadowSprites12[] = {
 	{sDialgashadowGfx12, 256}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_13.4bpp");
+static const u8 sDialgashadowGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_13.4bpp.lz");
 static const ax_sprite sDialgashadowSprites13[] = {
 	{sDialgashadowGfx13, 512}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_14.4bpp");
+static const u8 sDialgashadowGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_14.4bpp.lz");
 static const ax_sprite sDialgashadowSprites14[] = {
 	{sDialgashadowGfx14, 512}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_15.4bpp");
+static const u8 sDialgashadowGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_15.4bpp.lz");
 static const ax_sprite sDialgashadowSprites15[] = {
 	{sDialgashadowGfx15, 2048}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_16.4bpp");
+static const u8 sDialgashadowGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_16.4bpp.lz");
 static const ax_sprite sDialgashadowSprites16[] = {
 	{sDialgashadowGfx16, 128}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_17.4bpp");
+static const u8 sDialgashadowGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_17.4bpp.lz");
 static const ax_sprite sDialgashadowSprites17[] = {
 	{sDialgashadowGfx17, 1024}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_18.4bpp");
+static const u8 sDialgashadowGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_18.4bpp.lz");
 static const ax_sprite sDialgashadowSprites18[] = {
 	{sDialgashadowGfx18, 1024}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_19.4bpp");
+static const u8 sDialgashadowGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_19.4bpp.lz");
 static const ax_sprite sDialgashadowSprites19[] = {
 	{sDialgashadowGfx19, 2048}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_20.4bpp");
+static const u8 sDialgashadowGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_20.4bpp.lz");
 static const ax_sprite sDialgashadowSprites20[] = {
 	{sDialgashadowGfx20, 2048}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_21.4bpp");
+static const u8 sDialgashadowGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_21.4bpp.lz");
 static const ax_sprite sDialgashadowSprites21[] = {
 	{sDialgashadowGfx21, 128}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_22.4bpp");
+static const u8 sDialgashadowGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_22.4bpp.lz");
 static const ax_sprite sDialgashadowSprites22[] = {
 	{sDialgashadowGfx22, 128}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_23.4bpp");
+static const u8 sDialgashadowGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_23.4bpp.lz");
 static const ax_sprite sDialgashadowSprites23[] = {
 	{sDialgashadowGfx23, 1024}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_24.4bpp");
+static const u8 sDialgashadowGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_24.4bpp.lz");
 static const ax_sprite sDialgashadowSprites24[] = {
 	{sDialgashadowGfx24, 1024}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_25.4bpp");
+static const u8 sDialgashadowGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_25.4bpp.lz");
 static const ax_sprite sDialgashadowSprites25[] = {
 	{sDialgashadowGfx25, 2048}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_26.4bpp");
+static const u8 sDialgashadowGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_26.4bpp.lz");
 static const ax_sprite sDialgashadowSprites26[] = {
 	{sDialgashadowGfx26, 2048}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_27.4bpp");
+static const u8 sDialgashadowGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_27.4bpp.lz");
 static const ax_sprite sDialgashadowSprites27[] = {
 	{sDialgashadowGfx27, 128}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_28.4bpp");
+static const u8 sDialgashadowGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_28.4bpp.lz");
 static const ax_sprite sDialgashadowSprites28[] = {
 	{sDialgashadowGfx28, 128}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_29.4bpp");
+static const u8 sDialgashadowGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_29.4bpp.lz");
 static const ax_sprite sDialgashadowSprites29[] = {
 	{sDialgashadowGfx29, 1024}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_30.4bpp");
+static const u8 sDialgashadowGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_30.4bpp.lz");
 static const ax_sprite sDialgashadowSprites30[] = {
 	{sDialgashadowGfx30, 128}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_31.4bpp");
+static const u8 sDialgashadowGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_31.4bpp.lz");
 static const ax_sprite sDialgashadowSprites31[] = {
 	{sDialgashadowGfx31, 512}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_32.4bpp");
+static const u8 sDialgashadowGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_32.4bpp.lz");
 static const ax_sprite sDialgashadowSprites32[] = {
 	{sDialgashadowGfx32, 2048}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_33.4bpp");
+static const u8 sDialgashadowGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_33.4bpp.lz");
 static const ax_sprite sDialgashadowSprites33[] = {
 	{sDialgashadowGfx33, 128}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_34.4bpp");
+static const u8 sDialgashadowGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_34.4bpp.lz");
 static const ax_sprite sDialgashadowSprites34[] = {
 	{sDialgashadowGfx34, 512}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_35.4bpp");
+static const u8 sDialgashadowGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_35.4bpp.lz");
 static const ax_sprite sDialgashadowSprites35[] = {
 	{sDialgashadowGfx35, 1024}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_36.4bpp");
+static const u8 sDialgashadowGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_36.4bpp.lz");
 static const ax_sprite sDialgashadowSprites36[] = {
 	{sDialgashadowGfx36, 1024}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_37.4bpp");
+static const u8 sDialgashadowGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_37.4bpp.lz");
 static const ax_sprite sDialgashadowSprites37[] = {
 	{sDialgashadowGfx37, 128}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_38.4bpp");
+static const u8 sDialgashadowGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_38.4bpp.lz");
 static const ax_sprite sDialgashadowSprites38[] = {
 	{sDialgashadowGfx38, 512}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_39.4bpp");
+static const u8 sDialgashadowGfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_39.4bpp.lz");
 static const ax_sprite sDialgashadowSprites39[] = {
 	{sDialgashadowGfx39, 2048}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_40.4bpp");
+static const u8 sDialgashadowGfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_40.4bpp.lz");
 static const ax_sprite sDialgashadowSprites40[] = {
 	{sDialgashadowGfx40, 128}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_41.4bpp");
+static const u8 sDialgashadowGfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_41.4bpp.lz");
 static const ax_sprite sDialgashadowSprites41[] = {
 	{sDialgashadowGfx41, 512}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx42[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_42.4bpp");
+static const u8 sDialgashadowGfx42[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_42.4bpp.lz");
 static const ax_sprite sDialgashadowSprites42[] = {
 	{sDialgashadowGfx42, 1024}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx43[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_43.4bpp");
+static const u8 sDialgashadowGfx43[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_43.4bpp.lz");
 static const ax_sprite sDialgashadowSprites43[] = {
 	{sDialgashadowGfx43, 1024}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx44[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_44.4bpp");
+static const u8 sDialgashadowGfx44[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_44.4bpp.lz");
 static const ax_sprite sDialgashadowSprites44[] = {
 	{sDialgashadowGfx44, 128}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx45[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_45.4bpp");
+static const u8 sDialgashadowGfx45[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_45.4bpp.lz");
 static const ax_sprite sDialgashadowSprites45[] = {
 	{sDialgashadowGfx45, 512}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx46[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_46.4bpp");
+static const u8 sDialgashadowGfx46[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_46.4bpp.lz");
 static const ax_sprite sDialgashadowSprites46[] = {
 	{sDialgashadowGfx46, 2048}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx47[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_47.4bpp");
+static const u8 sDialgashadowGfx47[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_47.4bpp.lz");
 static const ax_sprite sDialgashadowSprites47[] = {
 	{sDialgashadowGfx47, 128}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx48[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_48.4bpp");
+static const u8 sDialgashadowGfx48[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_48.4bpp.lz");
 static const ax_sprite sDialgashadowSprites48[] = {
 	{sDialgashadowGfx48, 512}, 
 	{NULL, 0}
 };
-static const u8 sDialgashadowGfx49[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_49.4bpp");
+static const u8 sDialgashadowGfx49[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgashadow/sprite_49.4bpp.lz");
 static const ax_sprite sDialgashadowSprites49[] = {
 	{sDialgashadowGfx49, 1024}, 
 	{NULL, 0}

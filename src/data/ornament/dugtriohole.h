@@ -14,12 +14,12 @@ static const ax_anim sDugtrioholeAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sDugtrioholeGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dugtriohole/sprite_1.4bpp");
+static const u8 sDugtrioholeGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dugtriohole/sprite_1.4bpp.lz");
 static const ax_sprite sDugtrioholeSprites1[] = {
 	{sDugtrioholeGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sDugtrioholeGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dugtriohole/sprite_2.4bpp");
+static const u8 sDugtrioholeGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dugtriohole/sprite_2.4bpp.lz");
 static const ax_sprite sDugtrioholeSprites2[] = {
 	{sDugtrioholeGfx2, 512}, 
 	{NULL, 0}

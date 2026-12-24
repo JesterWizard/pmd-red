@@ -141,362 +141,362 @@ static const ax_anim sPrimaldialgaAnims_1_5[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sPrimaldialgaGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_1.4bpp");
+static const u8 sPrimaldialgaGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_1.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites1[] = {
 	{sPrimaldialgaGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_2.4bpp");
+static const u8 sPrimaldialgaGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_2.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites2[] = {
 	{sPrimaldialgaGfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_3.4bpp");
+static const u8 sPrimaldialgaGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_3.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites3[] = {
 	{sPrimaldialgaGfx3, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_4.4bpp");
+static const u8 sPrimaldialgaGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_4.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites4[] = {
 	{sPrimaldialgaGfx4, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_5.4bpp");
+static const u8 sPrimaldialgaGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_5.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites5[] = {
 	{sPrimaldialgaGfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_6.4bpp");
+static const u8 sPrimaldialgaGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_6.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites6[] = {
 	{sPrimaldialgaGfx6, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_7.4bpp");
+static const u8 sPrimaldialgaGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_7.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites7[] = {
 	{sPrimaldialgaGfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_8.4bpp");
+static const u8 sPrimaldialgaGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_8.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites8[] = {
 	{sPrimaldialgaGfx8, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_9.4bpp");
+static const u8 sPrimaldialgaGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_9.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites9[] = {
 	{sPrimaldialgaGfx9, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_10.4bpp");
+static const u8 sPrimaldialgaGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_10.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites10[] = {
 	{sPrimaldialgaGfx10, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_11.4bpp");
+static const u8 sPrimaldialgaGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_11.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites11[] = {
 	{sPrimaldialgaGfx11, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_12.4bpp");
+static const u8 sPrimaldialgaGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_12.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites12[] = {
 	{sPrimaldialgaGfx12, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_13.4bpp");
+static const u8 sPrimaldialgaGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_13.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites13[] = {
 	{sPrimaldialgaGfx13, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_14.4bpp");
+static const u8 sPrimaldialgaGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_14.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites14[] = {
 	{sPrimaldialgaGfx14, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_15.4bpp");
+static const u8 sPrimaldialgaGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_15.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites15[] = {
 	{sPrimaldialgaGfx15, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_16.4bpp");
+static const u8 sPrimaldialgaGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_16.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites16[] = {
 	{sPrimaldialgaGfx16, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_17.4bpp");
+static const u8 sPrimaldialgaGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_17.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites17[] = {
 	{sPrimaldialgaGfx17, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_18.4bpp");
+static const u8 sPrimaldialgaGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_18.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites18[] = {
 	{sPrimaldialgaGfx18, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_19.4bpp");
+static const u8 sPrimaldialgaGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_19.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites19[] = {
 	{sPrimaldialgaGfx19, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_20.4bpp");
+static const u8 sPrimaldialgaGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_20.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites20[] = {
 	{sPrimaldialgaGfx20, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_21.4bpp");
+static const u8 sPrimaldialgaGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_21.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites21[] = {
 	{sPrimaldialgaGfx21, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_22.4bpp");
+static const u8 sPrimaldialgaGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_22.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites22[] = {
 	{sPrimaldialgaGfx22, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_23.4bpp");
+static const u8 sPrimaldialgaGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_23.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites23[] = {
 	{sPrimaldialgaGfx23, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_24.4bpp");
+static const u8 sPrimaldialgaGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_24.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites24[] = {
 	{sPrimaldialgaGfx24, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_25.4bpp");
+static const u8 sPrimaldialgaGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_25.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites25[] = {
 	{sPrimaldialgaGfx25, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_26.4bpp");
+static const u8 sPrimaldialgaGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_26.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites26[] = {
 	{sPrimaldialgaGfx26, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_27.4bpp");
+static const u8 sPrimaldialgaGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_27.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites27[] = {
 	{sPrimaldialgaGfx27, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_28.4bpp");
+static const u8 sPrimaldialgaGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_28.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites28[] = {
 	{sPrimaldialgaGfx28, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_29.4bpp");
+static const u8 sPrimaldialgaGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_29.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites29[] = {
 	{sPrimaldialgaGfx29, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_30.4bpp");
+static const u8 sPrimaldialgaGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_30.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites30[] = {
 	{sPrimaldialgaGfx30, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_31.4bpp");
+static const u8 sPrimaldialgaGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_31.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites31[] = {
 	{sPrimaldialgaGfx31, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_32.4bpp");
+static const u8 sPrimaldialgaGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_32.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites32[] = {
 	{sPrimaldialgaGfx32, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_33.4bpp");
+static const u8 sPrimaldialgaGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_33.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites33[] = {
 	{sPrimaldialgaGfx33, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_34.4bpp");
+static const u8 sPrimaldialgaGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_34.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites34[] = {
 	{sPrimaldialgaGfx34, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_35.4bpp");
+static const u8 sPrimaldialgaGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_35.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites35[] = {
 	{sPrimaldialgaGfx35, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_36.4bpp");
+static const u8 sPrimaldialgaGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_36.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites36[] = {
 	{sPrimaldialgaGfx36, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_37.4bpp");
+static const u8 sPrimaldialgaGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_37.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites37[] = {
 	{sPrimaldialgaGfx37, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_38.4bpp");
+static const u8 sPrimaldialgaGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_38.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites38[] = {
 	{sPrimaldialgaGfx38, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_39.4bpp");
+static const u8 sPrimaldialgaGfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_39.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites39[] = {
 	{sPrimaldialgaGfx39, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_40.4bpp");
+static const u8 sPrimaldialgaGfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_40.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites40[] = {
 	{sPrimaldialgaGfx40, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_41.4bpp");
+static const u8 sPrimaldialgaGfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_41.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites41[] = {
 	{sPrimaldialgaGfx41, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx42[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_42.4bpp");
+static const u8 sPrimaldialgaGfx42[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_42.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites42[] = {
 	{sPrimaldialgaGfx42, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx43[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_43.4bpp");
+static const u8 sPrimaldialgaGfx43[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_43.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites43[] = {
 	{sPrimaldialgaGfx43, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx44[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_44.4bpp");
+static const u8 sPrimaldialgaGfx44[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_44.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites44[] = {
 	{sPrimaldialgaGfx44, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx45[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_45.4bpp");
+static const u8 sPrimaldialgaGfx45[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_45.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites45[] = {
 	{sPrimaldialgaGfx45, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx46[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_46.4bpp");
+static const u8 sPrimaldialgaGfx46[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_46.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites46[] = {
 	{sPrimaldialgaGfx46, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx47[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_47.4bpp");
+static const u8 sPrimaldialgaGfx47[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_47.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites47[] = {
 	{sPrimaldialgaGfx47, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx48[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_48.4bpp");
+static const u8 sPrimaldialgaGfx48[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_48.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites48[] = {
 	{sPrimaldialgaGfx48, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx49[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_49.4bpp");
+static const u8 sPrimaldialgaGfx49[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_49.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites49[] = {
 	{sPrimaldialgaGfx49, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx50[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_50.4bpp");
+static const u8 sPrimaldialgaGfx50[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_50.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites50[] = {
 	{sPrimaldialgaGfx50, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx51[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_51.4bpp");
+static const u8 sPrimaldialgaGfx51[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_51.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites51[] = {
 	{sPrimaldialgaGfx51, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx52[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_52.4bpp");
+static const u8 sPrimaldialgaGfx52[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_52.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites52[] = {
 	{sPrimaldialgaGfx52, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx53[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_53.4bpp");
+static const u8 sPrimaldialgaGfx53[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_53.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites53[] = {
 	{sPrimaldialgaGfx53, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx54[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_54.4bpp");
+static const u8 sPrimaldialgaGfx54[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_54.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites54[] = {
 	{sPrimaldialgaGfx54, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx55[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_55.4bpp");
+static const u8 sPrimaldialgaGfx55[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_55.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites55[] = {
 	{sPrimaldialgaGfx55, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx56[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_56.4bpp");
+static const u8 sPrimaldialgaGfx56[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_56.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites56[] = {
 	{sPrimaldialgaGfx56, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx57[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_57.4bpp");
+static const u8 sPrimaldialgaGfx57[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_57.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites57[] = {
 	{sPrimaldialgaGfx57, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx58[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_58.4bpp");
+static const u8 sPrimaldialgaGfx58[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_58.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites58[] = {
 	{sPrimaldialgaGfx58, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx59[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_59.4bpp");
+static const u8 sPrimaldialgaGfx59[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_59.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites59[] = {
 	{sPrimaldialgaGfx59, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx60[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_60.4bpp");
+static const u8 sPrimaldialgaGfx60[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_60.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites60[] = {
 	{sPrimaldialgaGfx60, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx61[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_61.4bpp");
+static const u8 sPrimaldialgaGfx61[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_61.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites61[] = {
 	{sPrimaldialgaGfx61, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx62[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_62.4bpp");
+static const u8 sPrimaldialgaGfx62[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_62.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites62[] = {
 	{sPrimaldialgaGfx62, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx63[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_63.4bpp");
+static const u8 sPrimaldialgaGfx63[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_63.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites63[] = {
 	{sPrimaldialgaGfx63, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx64[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_64.4bpp");
+static const u8 sPrimaldialgaGfx64[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_64.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites64[] = {
 	{sPrimaldialgaGfx64, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx65[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_65.4bpp");
+static const u8 sPrimaldialgaGfx65[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_65.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites65[] = {
 	{sPrimaldialgaGfx65, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx66[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_66.4bpp");
+static const u8 sPrimaldialgaGfx66[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_66.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites66[] = {
 	{sPrimaldialgaGfx66, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx67[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_67.4bpp");
+static const u8 sPrimaldialgaGfx67[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_67.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites67[] = {
 	{sPrimaldialgaGfx67, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx68[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_68.4bpp");
+static const u8 sPrimaldialgaGfx68[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_68.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites68[] = {
 	{sPrimaldialgaGfx68, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx69[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_69.4bpp");
+static const u8 sPrimaldialgaGfx69[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_69.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites69[] = {
 	{sPrimaldialgaGfx69, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx70[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_70.4bpp");
+static const u8 sPrimaldialgaGfx70[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_70.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites70[] = {
 	{sPrimaldialgaGfx70, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx71[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_71.4bpp");
+static const u8 sPrimaldialgaGfx71[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_71.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites71[] = {
 	{sPrimaldialgaGfx71, 512}, 
 	{NULL, 0}
 };
-static const u8 sPrimaldialgaGfx72[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_72.4bpp");
+static const u8 sPrimaldialgaGfx72[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Primaldialga/sprite_72.4bpp.lz");
 static const ax_sprite sPrimaldialgaSprites72[] = {
 	{sPrimaldialgaGfx72, 512}, 
 	{NULL, 0}

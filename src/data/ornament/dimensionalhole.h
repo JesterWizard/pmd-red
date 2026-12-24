@@ -165,192 +165,192 @@ static const ax_anim sDimensionalholeAnims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sDimensionalholeGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_1.4bpp");
+static const u8 sDimensionalholeGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_1.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites1[] = {
 	{sDimensionalholeGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_2.4bpp");
+static const u8 sDimensionalholeGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_2.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites2[] = {
 	{sDimensionalholeGfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_3.4bpp");
+static const u8 sDimensionalholeGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_3.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites3[] = {
 	{sDimensionalholeGfx3, 256}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_4.4bpp");
+static const u8 sDimensionalholeGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_4.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites4[] = {
 	{sDimensionalholeGfx4, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_5.4bpp");
+static const u8 sDimensionalholeGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_5.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites5[] = {
 	{sDimensionalholeGfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_6.4bpp");
+static const u8 sDimensionalholeGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_6.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites6[] = {
 	{sDimensionalholeGfx6, 256}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_7.4bpp");
+static const u8 sDimensionalholeGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_7.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites7[] = {
 	{sDimensionalholeGfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_8.4bpp");
+static const u8 sDimensionalholeGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_8.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites8[] = {
 	{sDimensionalholeGfx8, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_9.4bpp");
+static const u8 sDimensionalholeGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_9.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites9[] = {
 	{sDimensionalholeGfx9, 256}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_10.4bpp");
+static const u8 sDimensionalholeGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_10.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites10[] = {
 	{sDimensionalholeGfx10, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_11.4bpp");
+static const u8 sDimensionalholeGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_11.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites11[] = {
 	{sDimensionalholeGfx11, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_12.4bpp");
+static const u8 sDimensionalholeGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_12.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites12[] = {
 	{sDimensionalholeGfx12, 256}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_13.4bpp");
+static const u8 sDimensionalholeGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_13.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites13[] = {
 	{sDimensionalholeGfx13, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_14.4bpp");
+static const u8 sDimensionalholeGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_14.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites14[] = {
 	{sDimensionalholeGfx14, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_15.4bpp");
+static const u8 sDimensionalholeGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_15.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites15[] = {
 	{sDimensionalholeGfx15, 256}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_16.4bpp");
+static const u8 sDimensionalholeGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_16.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites16[] = {
 	{sDimensionalholeGfx16, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_17.4bpp");
+static const u8 sDimensionalholeGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_17.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites17[] = {
 	{sDimensionalholeGfx17, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_18.4bpp");
+static const u8 sDimensionalholeGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_18.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites18[] = {
 	{sDimensionalholeGfx18, 256}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_19.4bpp");
+static const u8 sDimensionalholeGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_19.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites19[] = {
 	{sDimensionalholeGfx19, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_20.4bpp");
+static const u8 sDimensionalholeGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_20.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites20[] = {
 	{sDimensionalholeGfx20, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_21.4bpp");
+static const u8 sDimensionalholeGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_21.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites21[] = {
 	{sDimensionalholeGfx21, 256}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_22.4bpp");
+static const u8 sDimensionalholeGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_22.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites22[] = {
 	{sDimensionalholeGfx22, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_23.4bpp");
+static const u8 sDimensionalholeGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_23.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites23[] = {
 	{sDimensionalholeGfx23, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_24.4bpp");
+static const u8 sDimensionalholeGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_24.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites24[] = {
 	{sDimensionalholeGfx24, 256}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_25.4bpp");
+static const u8 sDimensionalholeGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_25.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites25[] = {
 	{sDimensionalholeGfx25, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_26.4bpp");
+static const u8 sDimensionalholeGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_26.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites26[] = {
 	{sDimensionalholeGfx26, 256}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_27.4bpp");
+static const u8 sDimensionalholeGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_27.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites27[] = {
 	{sDimensionalholeGfx27, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_28.4bpp");
+static const u8 sDimensionalholeGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_28.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites28[] = {
 	{sDimensionalholeGfx28, 256}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_29.4bpp");
+static const u8 sDimensionalholeGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_29.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites29[] = {
 	{sDimensionalholeGfx29, 256}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_30.4bpp");
+static const u8 sDimensionalholeGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_30.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites30[] = {
 	{sDimensionalholeGfx30, 128}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_31.4bpp");
+static const u8 sDimensionalholeGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_31.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites31[] = {
 	{sDimensionalholeGfx31, 256}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_32.4bpp");
+static const u8 sDimensionalholeGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_32.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites32[] = {
 	{sDimensionalholeGfx32, 128}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_33.4bpp");
+static const u8 sDimensionalholeGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_33.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites33[] = {
 	{sDimensionalholeGfx33, 512}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_34.4bpp");
+static const u8 sDimensionalholeGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_34.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites34[] = {
 	{sDimensionalholeGfx34, 128}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_35.4bpp");
+static const u8 sDimensionalholeGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_35.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites35[] = {
 	{sDimensionalholeGfx35, 256}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_36.4bpp");
+static const u8 sDimensionalholeGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_36.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites36[] = {
 	{sDimensionalholeGfx36, 256}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_37.4bpp");
+static const u8 sDimensionalholeGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_37.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites37[] = {
 	{sDimensionalholeGfx37, 256}, 
 	{NULL, 0}
 };
-static const u8 sDimensionalholeGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_38.4bpp");
+static const u8 sDimensionalholeGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dimensionalhole/sprite_38.4bpp.lz");
 static const ax_sprite sDimensionalholeSprites38[] = {
 	{sDimensionalholeGfx38, 128}, 
 	{NULL, 0}

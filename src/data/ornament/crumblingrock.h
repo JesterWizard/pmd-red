@@ -57,82 +57,82 @@ static const ax_anim sCrumblingrockAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sCrumblingrockGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_1.4bpp");
+static const u8 sCrumblingrockGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_1.4bpp.lz");
 static const ax_sprite sCrumblingrockSprites1[] = {
 	{sCrumblingrockGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrumblingrockGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_2.4bpp");
+static const u8 sCrumblingrockGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_2.4bpp.lz");
 static const ax_sprite sCrumblingrockSprites2[] = {
 	{sCrumblingrockGfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrumblingrockGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_3.4bpp");
+static const u8 sCrumblingrockGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_3.4bpp.lz");
 static const ax_sprite sCrumblingrockSprites3[] = {
 	{sCrumblingrockGfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrumblingrockGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_4.4bpp");
+static const u8 sCrumblingrockGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_4.4bpp.lz");
 static const ax_sprite sCrumblingrockSprites4[] = {
 	{sCrumblingrockGfx4, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrumblingrockGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_5.4bpp");
+static const u8 sCrumblingrockGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_5.4bpp.lz");
 static const ax_sprite sCrumblingrockSprites5[] = {
 	{sCrumblingrockGfx5, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrumblingrockGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_6.4bpp");
+static const u8 sCrumblingrockGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_6.4bpp.lz");
 static const ax_sprite sCrumblingrockSprites6[] = {
 	{sCrumblingrockGfx6, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrumblingrockGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_7.4bpp");
+static const u8 sCrumblingrockGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_7.4bpp.lz");
 static const ax_sprite sCrumblingrockSprites7[] = {
 	{sCrumblingrockGfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrumblingrockGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_8.4bpp");
+static const u8 sCrumblingrockGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_8.4bpp.lz");
 static const ax_sprite sCrumblingrockSprites8[] = {
 	{sCrumblingrockGfx8, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrumblingrockGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_9.4bpp");
+static const u8 sCrumblingrockGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_9.4bpp.lz");
 static const ax_sprite sCrumblingrockSprites9[] = {
 	{sCrumblingrockGfx9, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrumblingrockGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_10.4bpp");
+static const u8 sCrumblingrockGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_10.4bpp.lz");
 static const ax_sprite sCrumblingrockSprites10[] = {
 	{sCrumblingrockGfx10, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrumblingrockGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_11.4bpp");
+static const u8 sCrumblingrockGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_11.4bpp.lz");
 static const ax_sprite sCrumblingrockSprites11[] = {
 	{sCrumblingrockGfx11, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrumblingrockGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_12.4bpp");
+static const u8 sCrumblingrockGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_12.4bpp.lz");
 static const ax_sprite sCrumblingrockSprites12[] = {
 	{sCrumblingrockGfx12, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrumblingrockGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_13.4bpp");
+static const u8 sCrumblingrockGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_13.4bpp.lz");
 static const ax_sprite sCrumblingrockSprites13[] = {
 	{sCrumblingrockGfx13, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrumblingrockGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_14.4bpp");
+static const u8 sCrumblingrockGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_14.4bpp.lz");
 static const ax_sprite sCrumblingrockSprites14[] = {
 	{sCrumblingrockGfx14, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrumblingrockGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_15.4bpp");
+static const u8 sCrumblingrockGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_15.4bpp.lz");
 static const ax_sprite sCrumblingrockSprites15[] = {
 	{sCrumblingrockGfx15, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrumblingrockGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_16.4bpp");
+static const u8 sCrumblingrockGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crumblingrock/sprite_16.4bpp.lz");
 static const ax_sprite sCrumblingrockSprites16[] = {
 	{sCrumblingrockGfx16, 256}, 
 	{NULL, 0}

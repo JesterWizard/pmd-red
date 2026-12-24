@@ -21,47 +21,47 @@ static const ax_anim sD28p32a1Anims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sD28p32a1Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_1.4bpp");
+static const u8 sD28p32a1Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_1.4bpp.lz");
 static const ax_sprite sD28p32a1Sprites1[] = {
 	{sD28p32a1Gfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sD28p32a1Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_2.4bpp");
+static const u8 sD28p32a1Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_2.4bpp.lz");
 static const ax_sprite sD28p32a1Sprites2[] = {
 	{sD28p32a1Gfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sD28p32a1Gfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_3.4bpp");
+static const u8 sD28p32a1Gfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_3.4bpp.lz");
 static const ax_sprite sD28p32a1Sprites3[] = {
 	{sD28p32a1Gfx3, 512}, 
 	{NULL, 0}
 };
-static const u8 sD28p32a1Gfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_4.4bpp");
+static const u8 sD28p32a1Gfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_4.4bpp.lz");
 static const ax_sprite sD28p32a1Sprites4[] = {
 	{sD28p32a1Gfx4, 512}, 
 	{NULL, 0}
 };
-static const u8 sD28p32a1Gfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_5.4bpp");
+static const u8 sD28p32a1Gfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_5.4bpp.lz");
 static const ax_sprite sD28p32a1Sprites5[] = {
 	{sD28p32a1Gfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sD28p32a1Gfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_6.4bpp");
+static const u8 sD28p32a1Gfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_6.4bpp.lz");
 static const ax_sprite sD28p32a1Sprites6[] = {
 	{sD28p32a1Gfx6, 512}, 
 	{NULL, 0}
 };
-static const u8 sD28p32a1Gfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_7.4bpp");
+static const u8 sD28p32a1Gfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_7.4bpp.lz");
 static const ax_sprite sD28p32a1Sprites7[] = {
 	{sD28p32a1Gfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sD28p32a1Gfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_8.4bpp");
+static const u8 sD28p32a1Gfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_8.4bpp.lz");
 static const ax_sprite sD28p32a1Sprites8[] = {
 	{sD28p32a1Gfx8, 512}, 
 	{NULL, 0}
 };
-static const u8 sD28p32a1Gfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_9.4bpp");
+static const u8 sD28p32a1Gfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p32a1/sprite_9.4bpp.lz");
 static const ax_sprite sD28p32a1Sprites9[] = {
 	{sD28p32a1Gfx9, 512}, 
 	{NULL, 0}

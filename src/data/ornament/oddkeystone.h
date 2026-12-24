@@ -35,12 +35,12 @@ static const ax_anim sOddkeystoneAnims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sOddkeystoneGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Oddkeystone/sprite_1.4bpp");
+static const u8 sOddkeystoneGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Oddkeystone/sprite_1.4bpp.lz");
 static const ax_sprite sOddkeystoneSprites1[] = {
 	{sOddkeystoneGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sOddkeystoneGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Oddkeystone/sprite_2.4bpp");
+static const u8 sOddkeystoneGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Oddkeystone/sprite_2.4bpp.lz");
 static const ax_sprite sOddkeystoneSprites2[] = {
 	{sOddkeystoneGfx2, 128}, 
 	{NULL, 0}

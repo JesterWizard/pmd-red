@@ -39,27 +39,27 @@ static const ax_anim sPearlAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sPearlGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pearl/sprite_1.4bpp");
+static const u8 sPearlGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pearl/sprite_1.4bpp.lz");
 static const ax_sprite sPearlSprites1[] = {
 	{sPearlGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sPearlGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pearl/sprite_2.4bpp");
+static const u8 sPearlGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pearl/sprite_2.4bpp.lz");
 static const ax_sprite sPearlSprites2[] = {
 	{sPearlGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sPearlGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pearl/sprite_3.4bpp");
+static const u8 sPearlGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pearl/sprite_3.4bpp.lz");
 static const ax_sprite sPearlSprites3[] = {
 	{sPearlGfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sPearlGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pearl/sprite_4.4bpp");
+static const u8 sPearlGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pearl/sprite_4.4bpp.lz");
 static const ax_sprite sPearlSprites4[] = {
 	{sPearlGfx4, 128}, 
 	{NULL, 0}
 };
-static const u8 sPearlGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pearl/sprite_5.4bpp");
+static const u8 sPearlGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pearl/sprite_5.4bpp.lz");
 static const ax_sprite sPearlSprites5[] = {
 	{sPearlGfx5, 128}, 
 	{NULL, 0}

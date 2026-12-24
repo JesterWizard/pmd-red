@@ -14,12 +14,12 @@ static const ax_anim sTotempole2Anims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sTotempole2Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Totempole2/sprite_1.4bpp");
+static const u8 sTotempole2Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Totempole2/sprite_1.4bpp.lz");
 static const ax_sprite sTotempole2Sprites1[] = {
 	{sTotempole2Gfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sTotempole2Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Totempole2/sprite_2.4bpp");
+static const u8 sTotempole2Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Totempole2/sprite_2.4bpp.lz");
 static const ax_sprite sTotempole2Sprites2[] = {
 	{sTotempole2Gfx2, 512}, 
 	{NULL, 0}

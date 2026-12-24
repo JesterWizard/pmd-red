@@ -49,42 +49,42 @@ static const ax_anim sCrystalglowAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sCrystalglowGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalglow/sprite_1.4bpp");
+static const u8 sCrystalglowGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalglow/sprite_1.4bpp.lz");
 static const ax_sprite sCrystalglowSprites1[] = {
 	{sCrystalglowGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrystalglowGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalglow/sprite_2.4bpp");
+static const u8 sCrystalglowGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalglow/sprite_2.4bpp.lz");
 static const ax_sprite sCrystalglowSprites2[] = {
 	{sCrystalglowGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrystalglowGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalglow/sprite_3.4bpp");
+static const u8 sCrystalglowGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalglow/sprite_3.4bpp.lz");
 static const ax_sprite sCrystalglowSprites3[] = {
 	{sCrystalglowGfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrystalglowGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalglow/sprite_4.4bpp");
+static const u8 sCrystalglowGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalglow/sprite_4.4bpp.lz");
 static const ax_sprite sCrystalglowSprites4[] = {
 	{sCrystalglowGfx4, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrystalglowGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalglow/sprite_5.4bpp");
+static const u8 sCrystalglowGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalglow/sprite_5.4bpp.lz");
 static const ax_sprite sCrystalglowSprites5[] = {
 	{sCrystalglowGfx5, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrystalglowGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalglow/sprite_6.4bpp");
+static const u8 sCrystalglowGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalglow/sprite_6.4bpp.lz");
 static const ax_sprite sCrystalglowSprites6[] = {
 	{sCrystalglowGfx6, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalglowGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalglow/sprite_7.4bpp");
+static const u8 sCrystalglowGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalglow/sprite_7.4bpp.lz");
 static const ax_sprite sCrystalglowSprites7[] = {
 	{sCrystalglowGfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalglowGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalglow/sprite_8.4bpp");
+static const u8 sCrystalglowGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalglow/sprite_8.4bpp.lz");
 static const ax_sprite sCrystalglowSprites8[] = {
 	{sCrystalglowGfx8, 128}, 
 	{NULL, 0}

@@ -58,17 +58,17 @@ static const ax_anim sCrystalview3Anims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sCrystalview3Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview3/sprite_1.4bpp");
+static const u8 sCrystalview3Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview3/sprite_1.4bpp.lz");
 static const ax_sprite sCrystalview3Sprites1[] = {
 	{sCrystalview3Gfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview3Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview3/sprite_2.4bpp");
+static const u8 sCrystalview3Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview3/sprite_2.4bpp.lz");
 static const ax_sprite sCrystalview3Sprites2[] = {
 	{sCrystalview3Gfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview3Gfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview3/sprite_3.4bpp");
+static const u8 sCrystalview3Gfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview3/sprite_3.4bpp.lz");
 static const ax_sprite sCrystalview3Sprites3[] = {
 	{sCrystalview3Gfx3, 512}, 
 	{NULL, 0}

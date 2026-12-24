@@ -40,7 +40,7 @@ static const ax_anim sShipbAnims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sShipbGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipb/sprite_1.4bpp");
+static const u8 sShipbGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipb/sprite_1.4bpp.lz");
 static const ax_sprite sShipbSprites1[] = {
 	{sShipbGfx1, 128}, 
 	{NULL, 0}

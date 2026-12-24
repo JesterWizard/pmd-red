@@ -16,12 +16,12 @@ static const ax_anim sBluffviewAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sBluffviewGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffview/sprite_1.4bpp");
+static const u8 sBluffviewGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffview/sprite_1.4bpp.lz");
 static const ax_sprite sBluffviewSprites1[] = {
 	{sBluffviewGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sBluffviewGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffview/sprite_2.4bpp");
+static const u8 sBluffviewGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffview/sprite_2.4bpp.lz");
 static const ax_sprite sBluffviewSprites2[] = {
 	{sBluffviewGfx2, 256}, 
 	{NULL, 0}

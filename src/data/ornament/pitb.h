@@ -29,17 +29,17 @@ static const ax_anim sPitbAnims_1_3[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sPitbGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pitb/sprite_1.4bpp");
+static const u8 sPitbGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pitb/sprite_1.4bpp.lz");
 static const ax_sprite sPitbSprites1[] = {
 	{sPitbGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sPitbGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pitb/sprite_2.4bpp");
+static const u8 sPitbGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pitb/sprite_2.4bpp.lz");
 static const ax_sprite sPitbSprites2[] = {
 	{sPitbGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sPitbGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pitb/sprite_3.4bpp");
+static const u8 sPitbGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Pitb/sprite_3.4bpp.lz");
 static const ax_sprite sPitbSprites3[] = {
 	{sPitbGfx3, 128}, 
 	{NULL, 0}

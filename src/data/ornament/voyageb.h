@@ -32,62 +32,62 @@ static const ax_anim sVoyagebAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sVoyagebGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_1.4bpp");
+static const u8 sVoyagebGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_1.4bpp.lz");
 static const ax_sprite sVoyagebSprites1[] = {
 	{sVoyagebGfx1, 256}, 
 	{NULL, 0}
 };
-static const u8 sVoyagebGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_2.4bpp");
+static const u8 sVoyagebGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_2.4bpp.lz");
 static const ax_sprite sVoyagebSprites2[] = {
 	{sVoyagebGfx2, 256}, 
 	{NULL, 0}
 };
-static const u8 sVoyagebGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_3.4bpp");
+static const u8 sVoyagebGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_3.4bpp.lz");
 static const ax_sprite sVoyagebSprites3[] = {
 	{sVoyagebGfx3, 256}, 
 	{NULL, 0}
 };
-static const u8 sVoyagebGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_4.4bpp");
+static const u8 sVoyagebGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_4.4bpp.lz");
 static const ax_sprite sVoyagebSprites4[] = {
 	{sVoyagebGfx4, 256}, 
 	{NULL, 0}
 };
-static const u8 sVoyagebGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_5.4bpp");
+static const u8 sVoyagebGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_5.4bpp.lz");
 static const ax_sprite sVoyagebSprites5[] = {
 	{sVoyagebGfx5, 256}, 
 	{NULL, 0}
 };
-static const u8 sVoyagebGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_6.4bpp");
+static const u8 sVoyagebGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_6.4bpp.lz");
 static const ax_sprite sVoyagebSprites6[] = {
 	{sVoyagebGfx6, 256}, 
 	{NULL, 0}
 };
-static const u8 sVoyagebGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_7.4bpp");
+static const u8 sVoyagebGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_7.4bpp.lz");
 static const ax_sprite sVoyagebSprites7[] = {
 	{sVoyagebGfx7, 256}, 
 	{NULL, 0}
 };
-static const u8 sVoyagebGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_8.4bpp");
+static const u8 sVoyagebGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_8.4bpp.lz");
 static const ax_sprite sVoyagebSprites8[] = {
 	{sVoyagebGfx8, 256}, 
 	{NULL, 0}
 };
-static const u8 sVoyagebGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_9.4bpp");
+static const u8 sVoyagebGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_9.4bpp.lz");
 static const ax_sprite sVoyagebSprites9[] = {
 	{sVoyagebGfx9, 256}, 
 	{NULL, 0}
 };
-static const u8 sVoyagebGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_10.4bpp");
+static const u8 sVoyagebGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_10.4bpp.lz");
 static const ax_sprite sVoyagebSprites10[] = {
 	{sVoyagebGfx10, 256}, 
 	{NULL, 0}
 };
-static const u8 sVoyagebGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_11.4bpp");
+static const u8 sVoyagebGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_11.4bpp.lz");
 static const ax_sprite sVoyagebSprites11[] = {
 	{sVoyagebGfx11, 256}, 
 	{NULL, 0}
 };
-static const u8 sVoyagebGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_12.4bpp");
+static const u8 sVoyagebGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Voyageb/sprite_12.4bpp.lz");
 static const ax_sprite sVoyagebSprites12[] = {
 	{sVoyagebGfx12, 256}, 
 	{NULL, 0}

@@ -45,42 +45,42 @@ static const ax_anim sBoardbackAnims_1_3[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sBoardbackGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Boardback/sprite_1.4bpp");
+static const u8 sBoardbackGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Boardback/sprite_1.4bpp.lz");
 static const ax_sprite sBoardbackSprites1[] = {
 	{sBoardbackGfx1, 256}, 
 	{NULL, 0}
 };
-static const u8 sBoardbackGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Boardback/sprite_2.4bpp");
+static const u8 sBoardbackGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Boardback/sprite_2.4bpp.lz");
 static const ax_sprite sBoardbackSprites2[] = {
 	{sBoardbackGfx2, 256}, 
 	{NULL, 0}
 };
-static const u8 sBoardbackGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Boardback/sprite_3.4bpp");
+static const u8 sBoardbackGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Boardback/sprite_3.4bpp.lz");
 static const ax_sprite sBoardbackSprites3[] = {
 	{sBoardbackGfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sBoardbackGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Boardback/sprite_4.4bpp");
+static const u8 sBoardbackGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Boardback/sprite_4.4bpp.lz");
 static const ax_sprite sBoardbackSprites4[] = {
 	{sBoardbackGfx4, 1024}, 
 	{NULL, 0}
 };
-static const u8 sBoardbackGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Boardback/sprite_5.4bpp");
+static const u8 sBoardbackGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Boardback/sprite_5.4bpp.lz");
 static const ax_sprite sBoardbackSprites5[] = {
 	{sBoardbackGfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sBoardbackGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Boardback/sprite_6.4bpp");
+static const u8 sBoardbackGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Boardback/sprite_6.4bpp.lz");
 static const ax_sprite sBoardbackSprites6[] = {
 	{sBoardbackGfx6, 256}, 
 	{NULL, 0}
 };
-static const u8 sBoardbackGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Boardback/sprite_7.4bpp");
+static const u8 sBoardbackGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Boardback/sprite_7.4bpp.lz");
 static const ax_sprite sBoardbackSprites7[] = {
 	{sBoardbackGfx7, 1024}, 
 	{NULL, 0}
 };
-static const u8 sBoardbackGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Boardback/sprite_8.4bpp");
+static const u8 sBoardbackGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Boardback/sprite_8.4bpp.lz");
 static const ax_sprite sBoardbackSprites8[] = {
 	{sBoardbackGfx8, 128}, 
 	{NULL, 0}

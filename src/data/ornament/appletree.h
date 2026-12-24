@@ -52,22 +52,22 @@ static const ax_anim sAppletreeAnims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sAppletreeGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Appletree/sprite_1.4bpp");
+static const u8 sAppletreeGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Appletree/sprite_1.4bpp.lz");
 static const ax_sprite sAppletreeSprites1[] = {
 	{sAppletreeGfx1, 2048}, 
 	{NULL, 0}
 };
-static const u8 sAppletreeGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Appletree/sprite_2.4bpp");
+static const u8 sAppletreeGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Appletree/sprite_2.4bpp.lz");
 static const ax_sprite sAppletreeSprites2[] = {
 	{sAppletreeGfx2, 2048}, 
 	{NULL, 0}
 };
-static const u8 sAppletreeGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Appletree/sprite_3.4bpp");
+static const u8 sAppletreeGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Appletree/sprite_3.4bpp.lz");
 static const ax_sprite sAppletreeSprites3[] = {
 	{sAppletreeGfx3, 1024}, 
 	{NULL, 0}
 };
-static const u8 sAppletreeGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Appletree/sprite_4.4bpp");
+static const u8 sAppletreeGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Appletree/sprite_4.4bpp.lz");
 static const ax_sprite sAppletreeSprites4[] = {
 	{sAppletreeGfx4, 2048}, 
 	{NULL, 0}

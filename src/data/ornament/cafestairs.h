@@ -40,22 +40,22 @@ static const ax_anim sCafestairsAnims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sCafestairsGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Cafestairs/sprite_1.4bpp");
+static const u8 sCafestairsGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Cafestairs/sprite_1.4bpp.lz");
 static const ax_sprite sCafestairsSprites1[] = {
 	{sCafestairsGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sCafestairsGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Cafestairs/sprite_2.4bpp");
+static const u8 sCafestairsGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Cafestairs/sprite_2.4bpp.lz");
 static const ax_sprite sCafestairsSprites2[] = {
 	{sCafestairsGfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sCafestairsGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Cafestairs/sprite_3.4bpp");
+static const u8 sCafestairsGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Cafestairs/sprite_3.4bpp.lz");
 static const ax_sprite sCafestairsSprites3[] = {
 	{sCafestairsGfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sCafestairsGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Cafestairs/sprite_4.4bpp");
+static const u8 sCafestairsGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Cafestairs/sprite_4.4bpp.lz");
 static const ax_sprite sCafestairsSprites4[] = {
 	{sCafestairsGfx4, 128}, 
 	{NULL, 0}

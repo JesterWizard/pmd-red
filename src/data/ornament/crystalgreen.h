@@ -49,62 +49,62 @@ static const ax_anim sCrystalgreenAnims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sCrystalgreenGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_1.4bpp");
+static const u8 sCrystalgreenGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_1.4bpp.lz");
 static const ax_sprite sCrystalgreenSprites1[] = {
 	{sCrystalgreenGfx1, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalgreenGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_2.4bpp");
+static const u8 sCrystalgreenGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_2.4bpp.lz");
 static const ax_sprite sCrystalgreenSprites2[] = {
 	{sCrystalgreenGfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalgreenGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_3.4bpp");
+static const u8 sCrystalgreenGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_3.4bpp.lz");
 static const ax_sprite sCrystalgreenSprites3[] = {
 	{sCrystalgreenGfx3, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalgreenGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_4.4bpp");
+static const u8 sCrystalgreenGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_4.4bpp.lz");
 static const ax_sprite sCrystalgreenSprites4[] = {
 	{sCrystalgreenGfx4, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalgreenGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_5.4bpp");
+static const u8 sCrystalgreenGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_5.4bpp.lz");
 static const ax_sprite sCrystalgreenSprites5[] = {
 	{sCrystalgreenGfx5, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalgreenGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_6.4bpp");
+static const u8 sCrystalgreenGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_6.4bpp.lz");
 static const ax_sprite sCrystalgreenSprites6[] = {
 	{sCrystalgreenGfx6, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalgreenGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_7.4bpp");
+static const u8 sCrystalgreenGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_7.4bpp.lz");
 static const ax_sprite sCrystalgreenSprites7[] = {
 	{sCrystalgreenGfx7, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalgreenGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_8.4bpp");
+static const u8 sCrystalgreenGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_8.4bpp.lz");
 static const ax_sprite sCrystalgreenSprites8[] = {
 	{sCrystalgreenGfx8, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalgreenGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_9.4bpp");
+static const u8 sCrystalgreenGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_9.4bpp.lz");
 static const ax_sprite sCrystalgreenSprites9[] = {
 	{sCrystalgreenGfx9, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalgreenGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_10.4bpp");
+static const u8 sCrystalgreenGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_10.4bpp.lz");
 static const ax_sprite sCrystalgreenSprites10[] = {
 	{sCrystalgreenGfx10, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalgreenGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_11.4bpp");
+static const u8 sCrystalgreenGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_11.4bpp.lz");
 static const ax_sprite sCrystalgreenSprites11[] = {
 	{sCrystalgreenGfx11, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalgreenGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_12.4bpp");
+static const u8 sCrystalgreenGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalgreen/sprite_12.4bpp.lz");
 static const ax_sprite sCrystalgreenSprites12[] = {
 	{sCrystalgreenGfx12, 512}, 
 	{NULL, 0}

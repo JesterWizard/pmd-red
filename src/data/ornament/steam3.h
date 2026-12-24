@@ -61,107 +61,107 @@ static const ax_anim sSteam3Anims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sSteam3Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_1.4bpp");
+static const u8 sSteam3Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_1.4bpp.lz");
 static const ax_sprite sSteam3Sprites1[] = {
 	{sSteam3Gfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_2.4bpp");
+static const u8 sSteam3Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_2.4bpp.lz");
 static const ax_sprite sSteam3Sprites2[] = {
 	{sSteam3Gfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_3.4bpp");
+static const u8 sSteam3Gfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_3.4bpp.lz");
 static const ax_sprite sSteam3Sprites3[] = {
 	{sSteam3Gfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_4.4bpp");
+static const u8 sSteam3Gfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_4.4bpp.lz");
 static const ax_sprite sSteam3Sprites4[] = {
 	{sSteam3Gfx4, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_5.4bpp");
+static const u8 sSteam3Gfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_5.4bpp.lz");
 static const ax_sprite sSteam3Sprites5[] = {
 	{sSteam3Gfx5, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_6.4bpp");
+static const u8 sSteam3Gfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_6.4bpp.lz");
 static const ax_sprite sSteam3Sprites6[] = {
 	{sSteam3Gfx6, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_7.4bpp");
+static const u8 sSteam3Gfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_7.4bpp.lz");
 static const ax_sprite sSteam3Sprites7[] = {
 	{sSteam3Gfx7, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_8.4bpp");
+static const u8 sSteam3Gfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_8.4bpp.lz");
 static const ax_sprite sSteam3Sprites8[] = {
 	{sSteam3Gfx8, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_9.4bpp");
+static const u8 sSteam3Gfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_9.4bpp.lz");
 static const ax_sprite sSteam3Sprites9[] = {
 	{sSteam3Gfx9, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_10.4bpp");
+static const u8 sSteam3Gfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_10.4bpp.lz");
 static const ax_sprite sSteam3Sprites10[] = {
 	{sSteam3Gfx10, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_11.4bpp");
+static const u8 sSteam3Gfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_11.4bpp.lz");
 static const ax_sprite sSteam3Sprites11[] = {
 	{sSteam3Gfx11, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_12.4bpp");
+static const u8 sSteam3Gfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_12.4bpp.lz");
 static const ax_sprite sSteam3Sprites12[] = {
 	{sSteam3Gfx12, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_13.4bpp");
+static const u8 sSteam3Gfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_13.4bpp.lz");
 static const ax_sprite sSteam3Sprites13[] = {
 	{sSteam3Gfx13, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_14.4bpp");
+static const u8 sSteam3Gfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_14.4bpp.lz");
 static const ax_sprite sSteam3Sprites14[] = {
 	{sSteam3Gfx14, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_15.4bpp");
+static const u8 sSteam3Gfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_15.4bpp.lz");
 static const ax_sprite sSteam3Sprites15[] = {
 	{sSteam3Gfx15, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_16.4bpp");
+static const u8 sSteam3Gfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_16.4bpp.lz");
 static const ax_sprite sSteam3Sprites16[] = {
 	{sSteam3Gfx16, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_17.4bpp");
+static const u8 sSteam3Gfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_17.4bpp.lz");
 static const ax_sprite sSteam3Sprites17[] = {
 	{sSteam3Gfx17, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_18.4bpp");
+static const u8 sSteam3Gfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_18.4bpp.lz");
 static const ax_sprite sSteam3Sprites18[] = {
 	{sSteam3Gfx18, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_19.4bpp");
+static const u8 sSteam3Gfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_19.4bpp.lz");
 static const ax_sprite sSteam3Sprites19[] = {
 	{sSteam3Gfx19, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_20.4bpp");
+static const u8 sSteam3Gfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_20.4bpp.lz");
 static const ax_sprite sSteam3Sprites20[] = {
 	{sSteam3Gfx20, 128}, 
 	{NULL, 0}
 };
-static const u8 sSteam3Gfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_21.4bpp");
+static const u8 sSteam3Gfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Steam3/sprite_21.4bpp.lz");
 static const ax_sprite sSteam3Sprites21[] = {
 	{sSteam3Gfx21, 128}, 
 	{NULL, 0}

@@ -17,6 +17,9 @@
  * background dungeon_bg1. Waterfall Cave's floors (SKY_WATERFALL_CAVE_TILESET)
  * draw EoS dungeon.bin #4, Apple Woods' (SKY_APPLE_WOODS_TILESET) #5; chapter 7's
  * dungeons #6-#9, chapter 8's Foggy Forest and Forest Path #10 and #11.
+ *
+ * The build LZ-packs the generated headers' tiles, chunks and autotile tables
+ * (tools/lz_tilesets.py); they unpack as a floor loads.
  */
 #include "global.h"
 
@@ -29,63 +32,63 @@
 #include "structs/str_dungeon.h"
 #include "structs/str_file_system.h"
 
-#include "data/sky_beach_cave_tileset.h"
-#include "data/sky_beach_cave_pit_tileset.h"
-#include "data/sky_drenched_bluff_tileset.h"
-#include "data/sky_mt_bristle_tileset.h"
-#include "data/sky_mt_bristle_peak_tileset.h"
-#include "data/sky_waterfall_cave_tileset.h"
-#include "data/sky_apple_woods_tileset.h"
-#include "data/sky_craggy_coast_tileset.h"
-#include "data/sky_side_path_tileset.h"
-#include "data/sky_mt_horn_tileset.h"
-#include "data/sky_rock_path_tileset.h"
-#include "data/sky_foggy_forest_tileset.h"
-#include "data/sky_forest_path_tileset.h"
-#include "data/sky_steam_cave_tileset.h"
-#include "data/sky_steam_cave_peak_tileset.h"
-#include "data/sky_amp_plains_tileset.h"
-#include "data/sky_far_amp_plains_tileset.h"
-#include "data/sky_amp_clearing_tileset.h"
-#include "data/sky_northern_desert_tileset.h"
-#include "data/sky_northern_desert_deep_tileset.h"
-#include "data/sky_quicksand_cave_tileset.h"
-#include "data/sky_quicksand_pit_tileset.h"
-#include "data/sky_underground_lake_tileset.h"
-#include "data/sky_crystal_cave_tileset.h"
-#include "data/sky_crystal_cave_deep_tileset.h"
-#include "data/sky_crystal_crossing_tileset.h"
-#include "data/sky_crystal_lake_tileset.h"
-#include "data/sky_chasm_cave_tileset.h"
-#include "data/sky_chasm_cave_deep_tileset.h"
-#include "data/sky_dark_hill_tileset.h"
-#include "data/sky_dark_hill_deep_tileset.h"
-#include "data/sky_sealed_ruin_tileset.h"
-#include "data/sky_sealed_ruin_pit_tileset.h"
-#include "data/sky_brine_cave_tileset.h"
-#include "data/sky_brine_cave_deep_tileset.h"
-#include "data/sky_brine_sea_cave_tileset.h"
-#include "data/sky_lower_brine_tileset.h"
-#include "data/sky_brine_pit_tileset.h"
-#include "data/sky_hidden_land_tileset.h"
-#include "data/sky_temporal_tower_tileset.h"
-#include "data/sky_temporal_summit_tileset.h"
-#include "data/sky_dusk_forest_tileset.h"
-#include "data/sky_dusk_forest_deep_tileset.h"
-#include "data/sky_deep_dusk_forest_tileset.h"
-#include "data/sky_deep_dusk_forest_deep_tileset.h"
-#include "data/sky_dojo_normal_fly_tileset.h"
-#include "data/sky_dojo_dark_fire_tileset.h"
-#include "data/sky_dojo_rock_water_tileset.h"
-#include "data/sky_dojo_grass_tileset.h"
-#include "data/sky_dojo_elec_steel_tileset.h"
-#include "data/sky_dojo_ice_ground_tileset.h"
-#include "data/sky_dojo_fight_psych_tileset.h"
-#include "data/sky_dojo_poison_bug_tileset.h"
-#include "data/sky_dojo_dragon_tileset.h"
-#include "data/sky_dojo_ghost_tileset.h"
-#include "data/sky_dojo_explorer_tileset.h"
-#include "data/sky_dojo_final_tileset.h"
+#include "lz_tilesets/sky_beach_cave_tileset.h"
+#include "lz_tilesets/sky_beach_cave_pit_tileset.h"
+#include "lz_tilesets/sky_drenched_bluff_tileset.h"
+#include "lz_tilesets/sky_mt_bristle_tileset.h"
+#include "lz_tilesets/sky_mt_bristle_peak_tileset.h"
+#include "lz_tilesets/sky_waterfall_cave_tileset.h"
+#include "lz_tilesets/sky_apple_woods_tileset.h"
+#include "lz_tilesets/sky_craggy_coast_tileset.h"
+#include "lz_tilesets/sky_side_path_tileset.h"
+#include "lz_tilesets/sky_mt_horn_tileset.h"
+#include "lz_tilesets/sky_rock_path_tileset.h"
+#include "lz_tilesets/sky_foggy_forest_tileset.h"
+#include "lz_tilesets/sky_forest_path_tileset.h"
+#include "lz_tilesets/sky_steam_cave_tileset.h"
+#include "lz_tilesets/sky_steam_cave_peak_tileset.h"
+#include "lz_tilesets/sky_amp_plains_tileset.h"
+#include "lz_tilesets/sky_far_amp_plains_tileset.h"
+#include "lz_tilesets/sky_amp_clearing_tileset.h"
+#include "lz_tilesets/sky_northern_desert_tileset.h"
+#include "lz_tilesets/sky_northern_desert_deep_tileset.h"
+#include "lz_tilesets/sky_quicksand_cave_tileset.h"
+#include "lz_tilesets/sky_quicksand_pit_tileset.h"
+#include "lz_tilesets/sky_underground_lake_tileset.h"
+#include "lz_tilesets/sky_crystal_cave_tileset.h"
+#include "lz_tilesets/sky_crystal_cave_deep_tileset.h"
+#include "lz_tilesets/sky_crystal_crossing_tileset.h"
+#include "lz_tilesets/sky_crystal_lake_tileset.h"
+#include "lz_tilesets/sky_chasm_cave_tileset.h"
+#include "lz_tilesets/sky_chasm_cave_deep_tileset.h"
+#include "lz_tilesets/sky_dark_hill_tileset.h"
+#include "lz_tilesets/sky_dark_hill_deep_tileset.h"
+#include "lz_tilesets/sky_sealed_ruin_tileset.h"
+#include "lz_tilesets/sky_sealed_ruin_pit_tileset.h"
+#include "lz_tilesets/sky_brine_cave_tileset.h"
+#include "lz_tilesets/sky_brine_cave_deep_tileset.h"
+#include "lz_tilesets/sky_brine_sea_cave_tileset.h"
+#include "lz_tilesets/sky_lower_brine_tileset.h"
+#include "lz_tilesets/sky_brine_pit_tileset.h"
+#include "lz_tilesets/sky_hidden_land_tileset.h"
+#include "lz_tilesets/sky_temporal_tower_tileset.h"
+#include "lz_tilesets/sky_temporal_summit_tileset.h"
+#include "lz_tilesets/sky_dusk_forest_tileset.h"
+#include "lz_tilesets/sky_dusk_forest_deep_tileset.h"
+#include "lz_tilesets/sky_deep_dusk_forest_tileset.h"
+#include "lz_tilesets/sky_deep_dusk_forest_deep_tileset.h"
+#include "lz_tilesets/sky_dojo_normal_fly_tileset.h"
+#include "lz_tilesets/sky_dojo_dark_fire_tileset.h"
+#include "lz_tilesets/sky_dojo_rock_water_tileset.h"
+#include "lz_tilesets/sky_dojo_grass_tileset.h"
+#include "lz_tilesets/sky_dojo_elec_steel_tileset.h"
+#include "lz_tilesets/sky_dojo_ice_ground_tileset.h"
+#include "lz_tilesets/sky_dojo_fight_psych_tileset.h"
+#include "lz_tilesets/sky_dojo_poison_bug_tileset.h"
+#include "lz_tilesets/sky_dojo_dragon_tileset.h"
+#include "lz_tilesets/sky_dojo_ghost_tileset.h"
+#include "lz_tilesets/sky_dojo_explorer_tileset.h"
+#include "lz_tilesets/sky_dojo_final_tileset.h"
 
 static const OpenedFile sPaletteFile = { NULL, sBeachCavePalette };
 static const OpenedFile sAnimFile = { NULL, sBeachCaveAnim };
@@ -196,9 +199,9 @@ DOJO_FILES(sDojoFinal);
 #undef DOJO_FILES
 
 #define LOAD_DOJO(prefix) do { \
-    CpuCopy((void *)0x06008000, prefix##Tiles, sizeof(prefix##Tiles)); \
-    CpuCopy(cel, prefix##Chunks, sizeof(prefix##Chunks)); \
-    CpuCopy(cex, prefix##Cex, sizeof(prefix##Cex)); \
+    LZ77UnCompVram(prefix##Tiles##Lz, (void *)0x06008000); \
+    LZ77UnCompVram(prefix##Chunks##Lz, cel); \
+    LZ77UnCompVram(prefix##Cex##Lz, cex); \
     *paletteFile = (OpenedFile *)&prefix##PaletteFile; \
     *animFile = (OpenedFile *)&prefix##AnimFile; \
     return; \
@@ -267,9 +270,9 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
 
 static void LoadBeachCaveFloorTiles(void *tiles, void *cel, u8 *cex, OpenedFile **paletteFile, OpenedFile **animFile)
 {
-    CpuCopy(tiles, sBeachCaveTiles, sizeof(sBeachCaveTiles));
-    CpuCopy(cel, sBeachCaveChunks, sizeof(sBeachCaveChunks));
-    CpuCopy(cex, sBeachCaveCex, sizeof(sBeachCaveCex));
+    LZ77UnCompVram(sBeachCaveTilesLz, tiles);
+    LZ77UnCompVram(sBeachCaveChunksLz, cel);
+    LZ77UnCompVram(sBeachCaveCexLz, cex);
     *paletteFile = (OpenedFile *)&sPaletteFile;
     *animFile = (OpenedFile *)&sAnimFile;
 }
@@ -295,11 +298,11 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
     if (gDungeon->tileset == SKY_MT_BRISTLE_PEAK_TILESET) {
         /* Mt. Bristle Peak: EoS fixed-floor background dungeon_bg1 (533
          * tiles: the grid tiles move after them, as for the Pit). */
-        CpuCopy((void *)0x06008000, sMtBristlePeakTiles, sizeof(sMtBristlePeakTiles));
-        CpuCopy(cel, sMtBristlePeakChunks, sizeof(sMtBristlePeakChunks));
-        CpuCopy(cex, sMtBristlePeakEmap, sizeof(sMtBristlePeakEmap));
-        if (sizeof(sMtBristlePeakTiles) > 0x200 * 0x20)
-            SkyStory_RelocateGridTiles(sizeof(sMtBristlePeakTiles) / 0x20);
+        LZ77UnCompVram(sMtBristlePeakTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sMtBristlePeakChunksLz, cel);
+        LZ77UnCompVram(sMtBristlePeakEmapLz, cex);
+        if (sMtBristlePeakTilesSize > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sMtBristlePeakTilesSize / 0x20);
         *paletteFile = (OpenedFile *)&sMtBristlePeakPaletteFile;
         *animFile = (OpenedFile *)&sMtBristlePeakAnimFile;
         return;
@@ -307,11 +310,11 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
     if (gDungeon->tileset == SKY_STEAM_CAVE_PEAK_TILESET) {
         /* Steam Cave Peak: EoS fixed-floor background dungeon_bg2 (926
          * tiles: the grid tiles move after them). */
-        CpuCopy((void *)0x06008000, sSteamCavePeakTiles, sizeof(sSteamCavePeakTiles));
-        CpuCopy(cel, sSteamCavePeakChunks, sizeof(sSteamCavePeakChunks));
-        CpuCopy(cex, sSteamCavePeakEmap, sizeof(sSteamCavePeakEmap));
-        if (sizeof(sSteamCavePeakTiles) > 0x200 * 0x20)
-            SkyStory_RelocateGridTiles(sizeof(sSteamCavePeakTiles) / 0x20);
+        LZ77UnCompVram(sSteamCavePeakTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sSteamCavePeakChunksLz, cel);
+        LZ77UnCompVram(sSteamCavePeakEmapLz, cex);
+        if (sSteamCavePeakTilesSize > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sSteamCavePeakTilesSize / 0x20);
         *paletteFile = (OpenedFile *)&sSteamCavePeakPaletteFile;
         *animFile = (OpenedFile *)&sSteamCavePeakAnimFile;
         return;
@@ -319,11 +322,11 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
     if (gDungeon->tileset == SKY_UNDERGROUND_LAKE_TILESET) {
         /* Underground Lake: EoS fixed-floor background dungeon_bg4 (the grid
          * tiles move after its tiles when they pass 512). */
-        CpuCopy((void *)0x06008000, sUndergroundLakeTiles, sizeof(sUndergroundLakeTiles));
-        CpuCopy(cel, sUndergroundLakeChunks, sizeof(sUndergroundLakeChunks));
-        CpuCopy(cex, sUndergroundLakeEmap, sizeof(sUndergroundLakeEmap));
-        if (sizeof(sUndergroundLakeTiles) > 0x200 * 0x20)
-            SkyStory_RelocateGridTiles(sizeof(sUndergroundLakeTiles) / 0x20);
+        LZ77UnCompVram(sUndergroundLakeTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sUndergroundLakeChunksLz, cel);
+        LZ77UnCompVram(sUndergroundLakeEmapLz, cex);
+        if (sUndergroundLakeTilesSize > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sUndergroundLakeTilesSize / 0x20);
         *paletteFile = (OpenedFile *)&sUndergroundLakePaletteFile;
         *animFile = (OpenedFile *)&sUndergroundLakeAnimFile;
         return;
@@ -331,11 +334,11 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
     if (gDungeon->tileset == SKY_CRYSTAL_LAKE_TILESET) {
         /* Crystal Lake: EoS fixed-floor background dungeon_bg5 (the grid
          * tiles move after its tiles when they pass 512). */
-        CpuCopy((void *)0x06008000, sCrystalLakeTiles, sizeof(sCrystalLakeTiles));
-        CpuCopy(cel, sCrystalLakeChunks, sizeof(sCrystalLakeChunks));
-        CpuCopy(cex, sCrystalLakeEmap, sizeof(sCrystalLakeEmap));
-        if (sizeof(sCrystalLakeTiles) > 0x200 * 0x20)
-            SkyStory_RelocateGridTiles(sizeof(sCrystalLakeTiles) / 0x20);
+        LZ77UnCompVram(sCrystalLakeTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sCrystalLakeChunksLz, cel);
+        LZ77UnCompVram(sCrystalLakeEmapLz, cex);
+        if (sCrystalLakeTilesSize > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sCrystalLakeTilesSize / 0x20);
         *paletteFile = (OpenedFile *)&sCrystalLakePaletteFile;
         *animFile = (OpenedFile *)&sCrystalLakeAnimFile;
         return;
@@ -343,22 +346,22 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
     if (gDungeon->tileset == SKY_AMP_CLEARING_TILESET) {
         /* Amp Clearing: EoS fixed-floor background dungeon_bg3 (its top-left
          * 24x24 chunks; the grid tiles move after them). */
-        CpuCopy((void *)0x06008000, sAmpClearingTiles, sizeof(sAmpClearingTiles));
-        CpuCopy(cel, sAmpClearingChunks, sizeof(sAmpClearingChunks));
-        CpuCopy(cex, sAmpClearingEmap, sizeof(sAmpClearingEmap));
-        if (sizeof(sAmpClearingTiles) > 0x200 * 0x20)
-            SkyStory_RelocateGridTiles(sizeof(sAmpClearingTiles) / 0x20);
+        LZ77UnCompVram(sAmpClearingTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sAmpClearingChunksLz, cel);
+        LZ77UnCompVram(sAmpClearingEmapLz, cex);
+        if (sAmpClearingTilesSize > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sAmpClearingTilesSize / 0x20);
         *paletteFile = (OpenedFile *)&sAmpClearingPaletteFile;
         *animFile = (OpenedFile *)&sAmpClearingAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_BRINE_PIT_TILESET) {
         /* Brine Cave Pit: EoS fixed-floor background dungeon_bg7. */
-        CpuCopy((void *)0x06008000, sBrinePitBgTiles, sizeof(sBrinePitBgTiles));
-        CpuCopy(cel, sBrinePitBgChunks, sizeof(sBrinePitBgChunks));
-        CpuCopy(cex, sBrinePitBgEmap, sizeof(sBrinePitBgEmap));
-        if (sizeof(sBrinePitBgTiles) > 0x200 * 0x20)
-            SkyStory_RelocateGridTiles(sizeof(sBrinePitBgTiles) / 0x20);
+        LZ77UnCompVram(sBrinePitBgTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sBrinePitBgChunksLz, cel);
+        LZ77UnCompVram(sBrinePitBgEmapLz, cex);
+        if (sBrinePitBgTilesSize > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sBrinePitBgTilesSize / 0x20);
         *paletteFile = (OpenedFile *)&sBrinePitBgPaletteFile;
         *animFile = (OpenedFile *)&sBrinePitBgAnimFile;
         return;
@@ -366,11 +369,11 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
     if (gDungeon->tileset == SKY_BEACH_CAVE_PIT_TILESET) {   /* (==: chapter 19's ids are higher) */
         /* Beach Cave Pit: EoS fixed-floor background (dungeon_bg0) as a
          * pre-drawn 24x24 map, like Red's boss backgrounds. */
-        CpuCopy((void *)0x06008000, sBeachCavePitTiles, sizeof(sBeachCavePitTiles));
-        CpuCopy(cel, sBeachCavePitChunks, sizeof(sBeachCavePitChunks));
-        CpuCopy(cex, sBeachCavePitEmap, sizeof(sBeachCavePitEmap));
-        if (sizeof(sBeachCavePitTiles) > 0x200 * 0x20)
-            SkyStory_RelocateGridTiles(sizeof(sBeachCavePitTiles) / 0x20);
+        LZ77UnCompVram(sBeachCavePitTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sBeachCavePitChunksLz, cel);
+        LZ77UnCompVram(sBeachCavePitEmapLz, cex);
+        if (sBeachCavePitTilesSize > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sBeachCavePitTilesSize / 0x20);
         *paletteFile = (OpenedFile *)&sPitPaletteFile;
         *animFile = (OpenedFile *)&sPitAnimFile;
         return;
@@ -378,252 +381,252 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
     if (gDungeon->tileset == SKY_DRENCHED_BLUFF_TILESET) {
         /* Drenched Bluff: EoS dungeon.bin #2 (478 tiles; water colours
          * animated in palettes 10-11 like Beach Cave's). */
-        CpuCopy((void *)0x06008000, sDrenchedBluffTiles, sizeof(sDrenchedBluffTiles));
-        CpuCopy(cel, sDrenchedBluffChunks, sizeof(sDrenchedBluffChunks));
-        CpuCopy(cex, sDrenchedBluffCex, sizeof(sDrenchedBluffCex));
+        LZ77UnCompVram(sDrenchedBluffTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sDrenchedBluffChunksLz, cel);
+        LZ77UnCompVram(sDrenchedBluffCexLz, cex);
         *paletteFile = (OpenedFile *)&sDrenchedBluffPaletteFile;
         *animFile = (OpenedFile *)&sDrenchedBluffAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_MT_BRISTLE_TILESET) {
         /* Mt. Bristle: EoS dungeon.bin #3 (381 tiles). */
-        CpuCopy((void *)0x06008000, sMtBristleTiles, sizeof(sMtBristleTiles));
-        CpuCopy(cel, sMtBristleChunks, sizeof(sMtBristleChunks));
-        CpuCopy(cex, sMtBristleCex, sizeof(sMtBristleCex));
+        LZ77UnCompVram(sMtBristleTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sMtBristleChunksLz, cel);
+        LZ77UnCompVram(sMtBristleCexLz, cex);
         *paletteFile = (OpenedFile *)&sMtBristlePaletteFile;
         *animFile = (OpenedFile *)&sMtBristleAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_WATERFALL_CAVE_TILESET) {
         /* Waterfall Cave: EoS dungeon.bin #4 (377 tiles). */
-        CpuCopy((void *)0x06008000, sWaterfallCaveTiles, sizeof(sWaterfallCaveTiles));
-        CpuCopy(cel, sWaterfallCaveChunks, sizeof(sWaterfallCaveChunks));
-        CpuCopy(cex, sWaterfallCaveCex, sizeof(sWaterfallCaveCex));
+        LZ77UnCompVram(sWaterfallCaveTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sWaterfallCaveChunksLz, cel);
+        LZ77UnCompVram(sWaterfallCaveCexLz, cex);
         *paletteFile = (OpenedFile *)&sWaterfallCavePaletteFile;
         *animFile = (OpenedFile *)&sWaterfallCaveAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_APPLE_WOODS_TILESET) {
         /* Apple Woods: EoS dungeon.bin #5 (466 tiles). */
-        CpuCopy((void *)0x06008000, sAppleWoodsTiles, sizeof(sAppleWoodsTiles));
-        CpuCopy(cel, sAppleWoodsChunks, sizeof(sAppleWoodsChunks));
-        CpuCopy(cex, sAppleWoodsCex, sizeof(sAppleWoodsCex));
+        LZ77UnCompVram(sAppleWoodsTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sAppleWoodsChunksLz, cel);
+        LZ77UnCompVram(sAppleWoodsCexLz, cex);
         *paletteFile = (OpenedFile *)&sAppleWoodsPaletteFile;
         *animFile = (OpenedFile *)&sAppleWoodsAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_CRAGGY_COAST_TILESET) {
         /* Craggy Coast: EoS dungeon.bin #6. */
-        CpuCopy((void *)0x06008000, sCraggyCoastTiles, sizeof(sCraggyCoastTiles));
-        CpuCopy(cel, sCraggyCoastChunks, sizeof(sCraggyCoastChunks));
-        CpuCopy(cex, sCraggyCoastCex, sizeof(sCraggyCoastCex));
+        LZ77UnCompVram(sCraggyCoastTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sCraggyCoastChunksLz, cel);
+        LZ77UnCompVram(sCraggyCoastCexLz, cex);
         *paletteFile = (OpenedFile *)&sCraggyCoastPaletteFile;
         *animFile = (OpenedFile *)&sCraggyCoastAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_SIDE_PATH_TILESET) {
         /* Side Path: EoS dungeon.bin #7. */
-        CpuCopy((void *)0x06008000, sSidePathTiles, sizeof(sSidePathTiles));
-        CpuCopy(cel, sSidePathChunks, sizeof(sSidePathChunks));
-        CpuCopy(cex, sSidePathCex, sizeof(sSidePathCex));
+        LZ77UnCompVram(sSidePathTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sSidePathChunksLz, cel);
+        LZ77UnCompVram(sSidePathCexLz, cex);
         *paletteFile = (OpenedFile *)&sSidePathPaletteFile;
         *animFile = (OpenedFile *)&sSidePathAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_MT_HORN_TILESET) {
         /* Mt. Horn: EoS dungeon.bin #8. */
-        CpuCopy((void *)0x06008000, sMtHornTiles, sizeof(sMtHornTiles));
-        CpuCopy(cel, sMtHornChunks, sizeof(sMtHornChunks));
-        CpuCopy(cex, sMtHornCex, sizeof(sMtHornCex));
+        LZ77UnCompVram(sMtHornTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sMtHornChunksLz, cel);
+        LZ77UnCompVram(sMtHornCexLz, cex);
         *paletteFile = (OpenedFile *)&sMtHornPaletteFile;
         *animFile = (OpenedFile *)&sMtHornAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_ROCK_PATH_TILESET) {
         /* Rock Path: EoS dungeon.bin #9. */
-        CpuCopy((void *)0x06008000, sRockPathTiles, sizeof(sRockPathTiles));
-        CpuCopy(cel, sRockPathChunks, sizeof(sRockPathChunks));
-        CpuCopy(cex, sRockPathCex, sizeof(sRockPathCex));
+        LZ77UnCompVram(sRockPathTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sRockPathChunksLz, cel);
+        LZ77UnCompVram(sRockPathCexLz, cex);
         *paletteFile = (OpenedFile *)&sRockPathPaletteFile;
         *animFile = (OpenedFile *)&sRockPathAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_FOGGY_FOREST_TILESET) {
         /* Foggy Forest: EoS dungeon.bin #10. */
-        CpuCopy((void *)0x06008000, sFoggyForestTiles, sizeof(sFoggyForestTiles));
-        CpuCopy(cel, sFoggyForestChunks, sizeof(sFoggyForestChunks));
-        CpuCopy(cex, sFoggyForestCex, sizeof(sFoggyForestCex));
+        LZ77UnCompVram(sFoggyForestTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sFoggyForestChunksLz, cel);
+        LZ77UnCompVram(sFoggyForestCexLz, cex);
         *paletteFile = (OpenedFile *)&sFoggyForestPaletteFile;
         *animFile = (OpenedFile *)&sFoggyForestAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_FOREST_PATH_TILESET) {
         /* Forest Path: EoS dungeon.bin #11. */
-        CpuCopy((void *)0x06008000, sForestPathTiles, sizeof(sForestPathTiles));
-        CpuCopy(cel, sForestPathChunks, sizeof(sForestPathChunks));
-        CpuCopy(cex, sForestPathCex, sizeof(sForestPathCex));
+        LZ77UnCompVram(sForestPathTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sForestPathChunksLz, cel);
+        LZ77UnCompVram(sForestPathCexLz, cex);
         *paletteFile = (OpenedFile *)&sForestPathPaletteFile;
         *animFile = (OpenedFile *)&sForestPathAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_STEAM_CAVE_TILESET) {
         /* Steam Cave and Upper Steam Cave: EoS dungeon.bin #12. */
-        CpuCopy((void *)0x06008000, sSteamCaveTiles, sizeof(sSteamCaveTiles));
-        CpuCopy(cel, sSteamCaveChunks, sizeof(sSteamCaveChunks));
-        CpuCopy(cex, sSteamCaveCex, sizeof(sSteamCaveCex));
+        LZ77UnCompVram(sSteamCaveTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sSteamCaveChunksLz, cel);
+        LZ77UnCompVram(sSteamCaveCexLz, cex);
         *paletteFile = (OpenedFile *)&sSteamCavePaletteFile;
         *animFile = (OpenedFile *)&sSteamCaveAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_AMP_PLAINS_TILESET) {
         /* Amp Plains: EoS dungeon.bin #14. */
-        CpuCopy((void *)0x06008000, sAmpPlainsTiles, sizeof(sAmpPlainsTiles));
-        CpuCopy(cel, sAmpPlainsChunks, sizeof(sAmpPlainsChunks));
-        CpuCopy(cex, sAmpPlainsCex, sizeof(sAmpPlainsCex));
+        LZ77UnCompVram(sAmpPlainsTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sAmpPlainsChunksLz, cel);
+        LZ77UnCompVram(sAmpPlainsCexLz, cex);
         *paletteFile = (OpenedFile *)&sAmpPlainsPaletteFile;
         *animFile = (OpenedFile *)&sAmpPlainsAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_FAR_AMP_PLAINS_TILESET) {
         /* Far Amp Plains: EoS dungeon.bin #15. */
-        CpuCopy((void *)0x06008000, sFarAmpPlainsTiles, sizeof(sFarAmpPlainsTiles));
-        CpuCopy(cel, sFarAmpPlainsChunks, sizeof(sFarAmpPlainsChunks));
-        CpuCopy(cex, sFarAmpPlainsCex, sizeof(sFarAmpPlainsCex));
+        LZ77UnCompVram(sFarAmpPlainsTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sFarAmpPlainsChunksLz, cel);
+        LZ77UnCompVram(sFarAmpPlainsCexLz, cex);
         *paletteFile = (OpenedFile *)&sFarAmpPlainsPaletteFile;
         *animFile = (OpenedFile *)&sFarAmpPlainsAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_QUICKSAND_CAVE_TILESET) {
         /* Quicksand Cave: EoS dungeon.bin #19. */
-        CpuCopy((void *)0x06008000, sQuicksandCaveTiles, sizeof(sQuicksandCaveTiles));
-        CpuCopy(cel, sQuicksandCaveChunks, sizeof(sQuicksandCaveChunks));
-        CpuCopy(cex, sQuicksandCaveCex, sizeof(sQuicksandCaveCex));
+        LZ77UnCompVram(sQuicksandCaveTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sQuicksandCaveChunksLz, cel);
+        LZ77UnCompVram(sQuicksandCaveCexLz, cex);
         *paletteFile = (OpenedFile *)&sQuicksandCavePaletteFile;
         *animFile = (OpenedFile *)&sQuicksandCaveAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_QUICKSAND_PIT_TILESET) {
         /* Quicksand Pit: EoS dungeon.bin #20. */
-        CpuCopy((void *)0x06008000, sQuicksandPitTiles, sizeof(sQuicksandPitTiles));
-        CpuCopy(cel, sQuicksandPitChunks, sizeof(sQuicksandPitChunks));
-        CpuCopy(cex, sQuicksandPitCex, sizeof(sQuicksandPitCex));
+        LZ77UnCompVram(sQuicksandPitTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sQuicksandPitChunksLz, cel);
+        LZ77UnCompVram(sQuicksandPitCexLz, cex);
         *paletteFile = (OpenedFile *)&sQuicksandPitPaletteFile;
         *animFile = (OpenedFile *)&sQuicksandPitAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_CRYSTAL_CAVE_TILESET) {
         /* Crystal Cave B1F-B5F: EoS dungeon.bin #22. */
-        CpuCopy((void *)0x06008000, sCrystalCaveTiles, sizeof(sCrystalCaveTiles));
-        CpuCopy(cel, sCrystalCaveChunks, sizeof(sCrystalCaveChunks));
-        CpuCopy(cex, sCrystalCaveCex, sizeof(sCrystalCaveCex));
+        LZ77UnCompVram(sCrystalCaveTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sCrystalCaveChunksLz, cel);
+        LZ77UnCompVram(sCrystalCaveCexLz, cex);
         *paletteFile = (OpenedFile *)&sCrystalCavePaletteFile;
         *animFile = (OpenedFile *)&sCrystalCaveAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_CRYSTAL_CAVE_DEEP_TILESET) {
         /* Crystal Cave B6F-B11F: EoS dungeon.bin #23. */
-        CpuCopy((void *)0x06008000, sCrystalCaveDeepTiles, sizeof(sCrystalCaveDeepTiles));
-        CpuCopy(cel, sCrystalCaveDeepChunks, sizeof(sCrystalCaveDeepChunks));
-        CpuCopy(cex, sCrystalCaveDeepCex, sizeof(sCrystalCaveDeepCex));
+        LZ77UnCompVram(sCrystalCaveDeepTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sCrystalCaveDeepChunksLz, cel);
+        LZ77UnCompVram(sCrystalCaveDeepCexLz, cex);
         *paletteFile = (OpenedFile *)&sCrystalCaveDeepPaletteFile;
         *animFile = (OpenedFile *)&sCrystalCaveDeepAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_CRYSTAL_CROSSING_TILESET) {
         /* Crystal Crossing: EoS dungeon.bin #24. */
-        CpuCopy((void *)0x06008000, sCrystalCrossingTiles, sizeof(sCrystalCrossingTiles));
-        CpuCopy(cel, sCrystalCrossingChunks, sizeof(sCrystalCrossingChunks));
-        CpuCopy(cex, sCrystalCrossingCex, sizeof(sCrystalCrossingCex));
+        LZ77UnCompVram(sCrystalCrossingTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sCrystalCrossingChunksLz, cel);
+        LZ77UnCompVram(sCrystalCrossingCexLz, cex);
         *paletteFile = (OpenedFile *)&sCrystalCrossingPaletteFile;
         *animFile = (OpenedFile *)&sCrystalCrossingAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_CHASM_CAVE_TILESET) {
         /* Chasm Cave 1F-4F: EoS dungeon.bin #26. */
-        CpuCopy((void *)0x06008000, sChasmCaveTiles, sizeof(sChasmCaveTiles));
-        CpuCopy(cel, sChasmCaveChunks, sizeof(sChasmCaveChunks));
-        CpuCopy(cex, sChasmCaveCex, sizeof(sChasmCaveCex));
+        LZ77UnCompVram(sChasmCaveTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sChasmCaveChunksLz, cel);
+        LZ77UnCompVram(sChasmCaveCexLz, cex);
         *paletteFile = (OpenedFile *)&sChasmCavePaletteFile;
         *animFile = (OpenedFile *)&sChasmCaveAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_CHASM_CAVE_DEEP_TILESET) {
         /* Chasm Cave 5F-8F: EoS dungeon.bin #27. */
-        CpuCopy((void *)0x06008000, sChasmCaveDeepTiles, sizeof(sChasmCaveDeepTiles));
-        CpuCopy(cel, sChasmCaveDeepChunks, sizeof(sChasmCaveDeepChunks));
-        CpuCopy(cex, sChasmCaveDeepCex, sizeof(sChasmCaveDeepCex));
+        LZ77UnCompVram(sChasmCaveDeepTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sChasmCaveDeepChunksLz, cel);
+        LZ77UnCompVram(sChasmCaveDeepCexLz, cex);
         *paletteFile = (OpenedFile *)&sChasmCaveDeepPaletteFile;
         *animFile = (OpenedFile *)&sChasmCaveDeepAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_DARK_HILL_TILESET) {
         /* Dark Hill 1F-6F: EoS dungeon.bin #28. */
-        CpuCopy((void *)0x06008000, sDarkHillTiles, sizeof(sDarkHillTiles));
-        CpuCopy(cel, sDarkHillChunks, sizeof(sDarkHillChunks));
-        CpuCopy(cex, sDarkHillCex, sizeof(sDarkHillCex));
+        LZ77UnCompVram(sDarkHillTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sDarkHillChunksLz, cel);
+        LZ77UnCompVram(sDarkHillCexLz, cex);
         *paletteFile = (OpenedFile *)&sDarkHillPaletteFile;
         *animFile = (OpenedFile *)&sDarkHillAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_DARK_HILL_DEEP_TILESET) {
         /* Dark Hill 7F-15F: EoS dungeon.bin #29. */
-        CpuCopy((void *)0x06008000, sDarkHillDeepTiles, sizeof(sDarkHillDeepTiles));
-        CpuCopy(cel, sDarkHillDeepChunks, sizeof(sDarkHillDeepChunks));
-        CpuCopy(cex, sDarkHillDeepCex, sizeof(sDarkHillDeepCex));
+        LZ77UnCompVram(sDarkHillDeepTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sDarkHillDeepChunksLz, cel);
+        LZ77UnCompVram(sDarkHillDeepCexLz, cex);
         *paletteFile = (OpenedFile *)&sDarkHillDeepPaletteFile;
         *animFile = (OpenedFile *)&sDarkHillDeepAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_SEALED_RUIN_TILESET) {
         /* Sealed Ruin: EoS dungeon.bin #30. */
-        CpuCopy((void *)0x06008000, sSealedRuinTiles, sizeof(sSealedRuinTiles));
-        CpuCopy(cel, sSealedRuinChunks, sizeof(sSealedRuinChunks));
-        CpuCopy(cex, sSealedRuinCex, sizeof(sSealedRuinCex));
+        LZ77UnCompVram(sSealedRuinTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sSealedRuinChunksLz, cel);
+        LZ77UnCompVram(sSealedRuinCexLz, cex);
         *paletteFile = (OpenedFile *)&sSealedRuinPaletteFile;
         *animFile = (OpenedFile *)&sSealedRuinAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_SEALED_RUIN_PIT_TILESET) {
         /* Sealed Ruin Pit: EoS dungeon.bin #31. */
-        CpuCopy((void *)0x06008000, sSealedRuinPitTiles, sizeof(sSealedRuinPitTiles));
-        CpuCopy(cel, sSealedRuinPitChunks, sizeof(sSealedRuinPitChunks));
-        CpuCopy(cex, sSealedRuinPitCex, sizeof(sSealedRuinPitCex));
+        LZ77UnCompVram(sSealedRuinPitTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sSealedRuinPitChunksLz, cel);
+        LZ77UnCompVram(sSealedRuinPitCexLz, cex);
         *paletteFile = (OpenedFile *)&sSealedRuinPitPaletteFile;
         *animFile = (OpenedFile *)&sSealedRuinPitAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_BRINE_SEA_CAVE_TILESET) {
         /* Brine Cave: EoS dungeon.bin #39. */
-        CpuCopy((void *)0x06008000, sBrineSeaCaveTiles, sizeof(sBrineSeaCaveTiles));
-        CpuCopy(cel, sBrineSeaCaveChunks, sizeof(sBrineSeaCaveChunks));
-        CpuCopy(cex, sBrineSeaCaveCex, sizeof(sBrineSeaCaveCex));
+        LZ77UnCompVram(sBrineSeaCaveTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sBrineSeaCaveChunksLz, cel);
+        LZ77UnCompVram(sBrineSeaCaveCexLz, cex);
         *paletteFile = (OpenedFile *)&sBrineSeaCavePaletteFile;
         *animFile = (OpenedFile *)&sBrineSeaCaveAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_LOWER_BRINE_TILESET) {
         /* Lower Brine Cave: EoS dungeon.bin #40. */
-        CpuCopy((void *)0x06008000, sLowerBrineTsTiles, sizeof(sLowerBrineTsTiles));
-        CpuCopy(cel, sLowerBrineTsChunks, sizeof(sLowerBrineTsChunks));
-        CpuCopy(cex, sLowerBrineTsCex, sizeof(sLowerBrineTsCex));
+        LZ77UnCompVram(sLowerBrineTsTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sLowerBrineTsChunksLz, cel);
+        LZ77UnCompVram(sLowerBrineTsCexLz, cex);
         *paletteFile = (OpenedFile *)&sLowerBrineTsPaletteFile;
         *animFile = (OpenedFile *)&sLowerBrineTsAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_HIDDEN_LAND_TILESET) {
         /* The Hidden Land: EoS dungeon.bin #42. */
-        CpuCopy((void *)0x06008000, sHiddenLandTiles, sizeof(sHiddenLandTiles));
-        CpuCopy(cel, sHiddenLandChunks, sizeof(sHiddenLandChunks));
-        CpuCopy(cex, sHiddenLandCex, sizeof(sHiddenLandCex));
+        LZ77UnCompVram(sHiddenLandTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sHiddenLandChunksLz, cel);
+        LZ77UnCompVram(sHiddenLandCexLz, cex);
         *paletteFile = (OpenedFile *)&sHiddenLandPaletteFile;
         *animFile = (OpenedFile *)&sHiddenLandAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_TEMPORAL_TOWER_TILESET) {
         /* The Temporal Tower: EoS dungeon.bin #43. */
-        CpuCopy((void *)0x06008000, sTemporalTowerTiles, sizeof(sTemporalTowerTiles));
-        CpuCopy(cel, sTemporalTowerChunks, sizeof(sTemporalTowerChunks));
-        CpuCopy(cex, sTemporalTowerCex, sizeof(sTemporalTowerCex));
+        LZ77UnCompVram(sTemporalTowerTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sTemporalTowerChunksLz, cel);
+        LZ77UnCompVram(sTemporalTowerCexLz, cex);
         *paletteFile = (OpenedFile *)&sTemporalTowerPaletteFile;
         *animFile = (OpenedFile *)&sTemporalTowerAnimFile;
         return;
@@ -631,83 +634,83 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
     if (gDungeon->tileset == SKY_TEMPORAL_SUMMIT_TILESET) {
         /* EoS 40's floor: fixed-floor background dungeon_bg8 (the grid
          * tiles move after them, as for the Pit). */
-        CpuCopy((void *)0x06008000, sTemporalSummitTiles, sizeof(sTemporalSummitTiles));
-        CpuCopy(cel, sTemporalSummitChunks, sizeof(sTemporalSummitChunks));
-        CpuCopy(cex, sTemporalSummitEmap, sizeof(sTemporalSummitEmap));
-        if (sizeof(sTemporalSummitTiles) > 0x200 * 0x20)
-            SkyStory_RelocateGridTiles(sizeof(sTemporalSummitTiles) / 0x20);
+        LZ77UnCompVram(sTemporalSummitTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sTemporalSummitChunksLz, cel);
+        LZ77UnCompVram(sTemporalSummitEmapLz, cex);
+        if (sTemporalSummitTilesSize > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sTemporalSummitTilesSize / 0x20);
         *paletteFile = (OpenedFile *)&sTemporalSummitPaletteFile;
         *animFile = (OpenedFile *)&sTemporalSummitAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_BRINE_CAVE_TILESET) {
         /* Brine Cave B1F-B8F: EoS dungeon.bin #37. */
-        CpuCopy((void *)0x06008000, sBrineCaveTiles, sizeof(sBrineCaveTiles));
-        CpuCopy(cel, sBrineCaveChunks, sizeof(sBrineCaveChunks));
-        CpuCopy(cex, sBrineCaveCex, sizeof(sBrineCaveCex));
+        LZ77UnCompVram(sBrineCaveTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sBrineCaveChunksLz, cel);
+        LZ77UnCompVram(sBrineCaveCexLz, cex);
         *paletteFile = (OpenedFile *)&sBrineCavePaletteFile;
         *animFile = (OpenedFile *)&sBrineCaveAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_BRINE_CAVE_DEEP_TILESET) {
         /* Brine Cave B9F-B20F: EoS dungeon.bin #38. */
-        CpuCopy((void *)0x06008000, sBrineCaveDeepTiles, sizeof(sBrineCaveDeepTiles));
-        CpuCopy(cel, sBrineCaveDeepChunks, sizeof(sBrineCaveDeepChunks));
-        CpuCopy(cex, sBrineCaveDeepCex, sizeof(sBrineCaveDeepCex));
+        LZ77UnCompVram(sBrineCaveDeepTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sBrineCaveDeepChunksLz, cel);
+        LZ77UnCompVram(sBrineCaveDeepCexLz, cex);
         *paletteFile = (OpenedFile *)&sBrineCaveDeepPaletteFile;
         *animFile = (OpenedFile *)&sBrineCaveDeepAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_DUSK_FOREST_TILESET) {
         /* Dusk Forest 1F-4F: EoS dungeon.bin #33. */
-        CpuCopy((void *)0x06008000, sDuskForestTiles, sizeof(sDuskForestTiles));
-        CpuCopy(cel, sDuskForestChunks, sizeof(sDuskForestChunks));
-        CpuCopy(cex, sDuskForestCex, sizeof(sDuskForestCex));
+        LZ77UnCompVram(sDuskForestTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sDuskForestChunksLz, cel);
+        LZ77UnCompVram(sDuskForestCexLz, cex);
         *paletteFile = (OpenedFile *)&sDuskForestPaletteFile;
         *animFile = (OpenedFile *)&sDuskForestAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_DUSK_FOREST_DEEP_TILESET) {
         /* Dusk Forest 5F-8F: EoS dungeon.bin #34. */
-        CpuCopy((void *)0x06008000, sDuskForestDeepTiles, sizeof(sDuskForestDeepTiles));
-        CpuCopy(cel, sDuskForestDeepChunks, sizeof(sDuskForestDeepChunks));
-        CpuCopy(cex, sDuskForestDeepCex, sizeof(sDuskForestDeepCex));
+        LZ77UnCompVram(sDuskForestDeepTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sDuskForestDeepChunksLz, cel);
+        LZ77UnCompVram(sDuskForestDeepCexLz, cex);
         *paletteFile = (OpenedFile *)&sDuskForestDeepPaletteFile;
         *animFile = (OpenedFile *)&sDuskForestDeepAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_DEEP_DUSK_FOREST_TILESET) {
         /* Deep Dusk Forest 1F-6F: EoS dungeon.bin #35. */
-        CpuCopy((void *)0x06008000, sDeepDuskForestTiles, sizeof(sDeepDuskForestTiles));
-        CpuCopy(cel, sDeepDuskForestChunks, sizeof(sDeepDuskForestChunks));
-        CpuCopy(cex, sDeepDuskForestCex, sizeof(sDeepDuskForestCex));
+        LZ77UnCompVram(sDeepDuskForestTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sDeepDuskForestChunksLz, cel);
+        LZ77UnCompVram(sDeepDuskForestCexLz, cex);
         *paletteFile = (OpenedFile *)&sDeepDuskForestPaletteFile;
         *animFile = (OpenedFile *)&sDeepDuskForestAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_DEEP_DUSK_FOREST_DEEP_TILESET) {
         /* Deep Dusk Forest 7F-12F: EoS dungeon.bin #36. */
-        CpuCopy((void *)0x06008000, sDeepDuskForestDeepTiles, sizeof(sDeepDuskForestDeepTiles));
-        CpuCopy(cel, sDeepDuskForestDeepChunks, sizeof(sDeepDuskForestDeepChunks));
-        CpuCopy(cex, sDeepDuskForestDeepCex, sizeof(sDeepDuskForestDeepCex));
+        LZ77UnCompVram(sDeepDuskForestDeepTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sDeepDuskForestDeepChunksLz, cel);
+        LZ77UnCompVram(sDeepDuskForestDeepCexLz, cex);
         *paletteFile = (OpenedFile *)&sDeepDuskForestDeepPaletteFile;
         *animFile = (OpenedFile *)&sDeepDuskForestDeepAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_NORTHERN_DESERT_TILESET) {
         /* Northern Desert 1F-7F: EoS dungeon.bin #17. */
-        CpuCopy((void *)0x06008000, sNorthernDesertTiles, sizeof(sNorthernDesertTiles));
-        CpuCopy(cel, sNorthernDesertChunks, sizeof(sNorthernDesertChunks));
-        CpuCopy(cex, sNorthernDesertCex, sizeof(sNorthernDesertCex));
+        LZ77UnCompVram(sNorthernDesertTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sNorthernDesertChunksLz, cel);
+        LZ77UnCompVram(sNorthernDesertCexLz, cex);
         *paletteFile = (OpenedFile *)&sNorthernDesertPaletteFile;
         *animFile = (OpenedFile *)&sNorthernDesertAnimFile;
         return;
     }
     if (gDungeon->tileset == SKY_NORTHERN_DESERT_DEEP_TILESET) {
         /* Northern Desert 8F-15F: EoS dungeon.bin #18. */
-        CpuCopy((void *)0x06008000, sNorthernDesertDeepTiles, sizeof(sNorthernDesertDeepTiles));
-        CpuCopy(cel, sNorthernDesertDeepChunks, sizeof(sNorthernDesertDeepChunks));
-        CpuCopy(cex, sNorthernDesertDeepCex, sizeof(sNorthernDesertDeepCex));
+        LZ77UnCompVram(sNorthernDesertDeepTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sNorthernDesertDeepChunksLz, cel);
+        LZ77UnCompVram(sNorthernDesertDeepCexLz, cex);
         *paletteFile = (OpenedFile *)&sNorthernDesertDeepPaletteFile;
         *animFile = (OpenedFile *)&sNorthernDesertDeepAnimFile;
         return;

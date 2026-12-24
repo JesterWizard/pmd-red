@@ -272,207 +272,207 @@ static const ax_anim sShipaAnims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sShipaGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_1.4bpp");
+static const u8 sShipaGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_1.4bpp.lz");
 static const ax_sprite sShipaSprites1[] = {
 	{sShipaGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_2.4bpp");
+static const u8 sShipaGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_2.4bpp.lz");
 static const ax_sprite sShipaSprites2[] = {
 	{sShipaGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_3.4bpp");
+static const u8 sShipaGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_3.4bpp.lz");
 static const ax_sprite sShipaSprites3[] = {
 	{sShipaGfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_4.4bpp");
+static const u8 sShipaGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_4.4bpp.lz");
 static const ax_sprite sShipaSprites4[] = {
 	{sShipaGfx4, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_5.4bpp");
+static const u8 sShipaGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_5.4bpp.lz");
 static const ax_sprite sShipaSprites5[] = {
 	{sShipaGfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_6.4bpp");
+static const u8 sShipaGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_6.4bpp.lz");
 static const ax_sprite sShipaSprites6[] = {
 	{sShipaGfx6, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_7.4bpp");
+static const u8 sShipaGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_7.4bpp.lz");
 static const ax_sprite sShipaSprites7[] = {
 	{sShipaGfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_8.4bpp");
+static const u8 sShipaGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_8.4bpp.lz");
 static const ax_sprite sShipaSprites8[] = {
 	{sShipaGfx8, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_9.4bpp");
+static const u8 sShipaGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_9.4bpp.lz");
 static const ax_sprite sShipaSprites9[] = {
 	{sShipaGfx9, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_10.4bpp");
+static const u8 sShipaGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_10.4bpp.lz");
 static const ax_sprite sShipaSprites10[] = {
 	{sShipaGfx10, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_11.4bpp");
+static const u8 sShipaGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_11.4bpp.lz");
 static const ax_sprite sShipaSprites11[] = {
 	{sShipaGfx11, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_12.4bpp");
+static const u8 sShipaGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_12.4bpp.lz");
 static const ax_sprite sShipaSprites12[] = {
 	{sShipaGfx12, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_13.4bpp");
+static const u8 sShipaGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_13.4bpp.lz");
 static const ax_sprite sShipaSprites13[] = {
 	{sShipaGfx13, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_14.4bpp");
+static const u8 sShipaGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_14.4bpp.lz");
 static const ax_sprite sShipaSprites14[] = {
 	{sShipaGfx14, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_15.4bpp");
+static const u8 sShipaGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_15.4bpp.lz");
 static const ax_sprite sShipaSprites15[] = {
 	{sShipaGfx15, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_16.4bpp");
+static const u8 sShipaGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_16.4bpp.lz");
 static const ax_sprite sShipaSprites16[] = {
 	{sShipaGfx16, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_17.4bpp");
+static const u8 sShipaGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_17.4bpp.lz");
 static const ax_sprite sShipaSprites17[] = {
 	{sShipaGfx17, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_18.4bpp");
+static const u8 sShipaGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_18.4bpp.lz");
 static const ax_sprite sShipaSprites18[] = {
 	{sShipaGfx18, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_19.4bpp");
+static const u8 sShipaGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_19.4bpp.lz");
 static const ax_sprite sShipaSprites19[] = {
 	{sShipaGfx19, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_20.4bpp");
+static const u8 sShipaGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_20.4bpp.lz");
 static const ax_sprite sShipaSprites20[] = {
 	{sShipaGfx20, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_21.4bpp");
+static const u8 sShipaGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_21.4bpp.lz");
 static const ax_sprite sShipaSprites21[] = {
 	{sShipaGfx21, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_22.4bpp");
+static const u8 sShipaGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_22.4bpp.lz");
 static const ax_sprite sShipaSprites22[] = {
 	{sShipaGfx22, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_23.4bpp");
+static const u8 sShipaGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_23.4bpp.lz");
 static const ax_sprite sShipaSprites23[] = {
 	{sShipaGfx23, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_24.4bpp");
+static const u8 sShipaGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_24.4bpp.lz");
 static const ax_sprite sShipaSprites24[] = {
 	{sShipaGfx24, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_25.4bpp");
+static const u8 sShipaGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_25.4bpp.lz");
 static const ax_sprite sShipaSprites25[] = {
 	{sShipaGfx25, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_26.4bpp");
+static const u8 sShipaGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_26.4bpp.lz");
 static const ax_sprite sShipaSprites26[] = {
 	{sShipaGfx26, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_27.4bpp");
+static const u8 sShipaGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_27.4bpp.lz");
 static const ax_sprite sShipaSprites27[] = {
 	{sShipaGfx27, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_28.4bpp");
+static const u8 sShipaGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_28.4bpp.lz");
 static const ax_sprite sShipaSprites28[] = {
 	{sShipaGfx28, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_29.4bpp");
+static const u8 sShipaGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_29.4bpp.lz");
 static const ax_sprite sShipaSprites29[] = {
 	{sShipaGfx29, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_30.4bpp");
+static const u8 sShipaGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_30.4bpp.lz");
 static const ax_sprite sShipaSprites30[] = {
 	{sShipaGfx30, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_31.4bpp");
+static const u8 sShipaGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_31.4bpp.lz");
 static const ax_sprite sShipaSprites31[] = {
 	{sShipaGfx31, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_32.4bpp");
+static const u8 sShipaGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_32.4bpp.lz");
 static const ax_sprite sShipaSprites32[] = {
 	{sShipaGfx32, 512}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_33.4bpp");
+static const u8 sShipaGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_33.4bpp.lz");
 static const ax_sprite sShipaSprites33[] = {
 	{sShipaGfx33, 256}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_34.4bpp");
+static const u8 sShipaGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_34.4bpp.lz");
 static const ax_sprite sShipaSprites34[] = {
 	{sShipaGfx34, 256}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_35.4bpp");
+static const u8 sShipaGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_35.4bpp.lz");
 static const ax_sprite sShipaSprites35[] = {
 	{sShipaGfx35, 128}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_36.4bpp");
+static const u8 sShipaGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_36.4bpp.lz");
 static const ax_sprite sShipaSprites36[] = {
 	{sShipaGfx36, 256}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_37.4bpp");
+static const u8 sShipaGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_37.4bpp.lz");
 static const ax_sprite sShipaSprites37[] = {
 	{sShipaGfx37, 256}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_38.4bpp");
+static const u8 sShipaGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_38.4bpp.lz");
 static const ax_sprite sShipaSprites38[] = {
 	{sShipaGfx38, 128}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_39.4bpp");
+static const u8 sShipaGfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_39.4bpp.lz");
 static const ax_sprite sShipaSprites39[] = {
 	{sShipaGfx39, 256}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_40.4bpp");
+static const u8 sShipaGfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_40.4bpp.lz");
 static const ax_sprite sShipaSprites40[] = {
 	{sShipaGfx40, 128}, 
 	{NULL, 0}
 };
-static const u8 sShipaGfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_41.4bpp");
+static const u8 sShipaGfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Shipa/sprite_41.4bpp.lz");
 static const ax_sprite sShipaSprites41[] = {
 	{sShipaGfx41, 256}, 
 	{NULL, 0}

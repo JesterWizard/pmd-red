@@ -147,182 +147,182 @@ static const ax_anim sProjp3Anims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sProjp3Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_1.4bpp");
+static const u8 sProjp3Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_1.4bpp.lz");
 static const ax_sprite sProjp3Sprites1[] = {
 	{sProjp3Gfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_2.4bpp");
+static const u8 sProjp3Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_2.4bpp.lz");
 static const ax_sprite sProjp3Sprites2[] = {
 	{sProjp3Gfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_3.4bpp");
+static const u8 sProjp3Gfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_3.4bpp.lz");
 static const ax_sprite sProjp3Sprites3[] = {
 	{sProjp3Gfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_4.4bpp");
+static const u8 sProjp3Gfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_4.4bpp.lz");
 static const ax_sprite sProjp3Sprites4[] = {
 	{sProjp3Gfx4, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_5.4bpp");
+static const u8 sProjp3Gfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_5.4bpp.lz");
 static const ax_sprite sProjp3Sprites5[] = {
 	{sProjp3Gfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_6.4bpp");
+static const u8 sProjp3Gfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_6.4bpp.lz");
 static const ax_sprite sProjp3Sprites6[] = {
 	{sProjp3Gfx6, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_7.4bpp");
+static const u8 sProjp3Gfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_7.4bpp.lz");
 static const ax_sprite sProjp3Sprites7[] = {
 	{sProjp3Gfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_8.4bpp");
+static const u8 sProjp3Gfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_8.4bpp.lz");
 static const ax_sprite sProjp3Sprites8[] = {
 	{sProjp3Gfx8, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_9.4bpp");
+static const u8 sProjp3Gfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_9.4bpp.lz");
 static const ax_sprite sProjp3Sprites9[] = {
 	{sProjp3Gfx9, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_10.4bpp");
+static const u8 sProjp3Gfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_10.4bpp.lz");
 static const ax_sprite sProjp3Sprites10[] = {
 	{sProjp3Gfx10, 128}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_11.4bpp");
+static const u8 sProjp3Gfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_11.4bpp.lz");
 static const ax_sprite sProjp3Sprites11[] = {
 	{sProjp3Gfx11, 256}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_12.4bpp");
+static const u8 sProjp3Gfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_12.4bpp.lz");
 static const ax_sprite sProjp3Sprites12[] = {
 	{sProjp3Gfx12, 128}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_13.4bpp");
+static const u8 sProjp3Gfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_13.4bpp.lz");
 static const ax_sprite sProjp3Sprites13[] = {
 	{sProjp3Gfx13, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_14.4bpp");
+static const u8 sProjp3Gfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_14.4bpp.lz");
 static const ax_sprite sProjp3Sprites14[] = {
 	{sProjp3Gfx14, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_15.4bpp");
+static const u8 sProjp3Gfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_15.4bpp.lz");
 static const ax_sprite sProjp3Sprites15[] = {
 	{sProjp3Gfx15, 256}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_16.4bpp");
+static const u8 sProjp3Gfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_16.4bpp.lz");
 static const ax_sprite sProjp3Sprites16[] = {
 	{sProjp3Gfx16, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_17.4bpp");
+static const u8 sProjp3Gfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_17.4bpp.lz");
 static const ax_sprite sProjp3Sprites17[] = {
 	{sProjp3Gfx17, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_18.4bpp");
+static const u8 sProjp3Gfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_18.4bpp.lz");
 static const ax_sprite sProjp3Sprites18[] = {
 	{sProjp3Gfx18, 256}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_19.4bpp");
+static const u8 sProjp3Gfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_19.4bpp.lz");
 static const ax_sprite sProjp3Sprites19[] = {
 	{sProjp3Gfx19, 256}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_20.4bpp");
+static const u8 sProjp3Gfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_20.4bpp.lz");
 static const ax_sprite sProjp3Sprites20[] = {
 	{sProjp3Gfx20, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_21.4bpp");
+static const u8 sProjp3Gfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_21.4bpp.lz");
 static const ax_sprite sProjp3Sprites21[] = {
 	{sProjp3Gfx21, 128}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_22.4bpp");
+static const u8 sProjp3Gfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_22.4bpp.lz");
 static const ax_sprite sProjp3Sprites22[] = {
 	{sProjp3Gfx22, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_23.4bpp");
+static const u8 sProjp3Gfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_23.4bpp.lz");
 static const ax_sprite sProjp3Sprites23[] = {
 	{sProjp3Gfx23, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_24.4bpp");
+static const u8 sProjp3Gfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_24.4bpp.lz");
 static const ax_sprite sProjp3Sprites24[] = {
 	{sProjp3Gfx24, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_25.4bpp");
+static const u8 sProjp3Gfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_25.4bpp.lz");
 static const ax_sprite sProjp3Sprites25[] = {
 	{sProjp3Gfx25, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_26.4bpp");
+static const u8 sProjp3Gfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_26.4bpp.lz");
 static const ax_sprite sProjp3Sprites26[] = {
 	{sProjp3Gfx26, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_27.4bpp");
+static const u8 sProjp3Gfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_27.4bpp.lz");
 static const ax_sprite sProjp3Sprites27[] = {
 	{sProjp3Gfx27, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_28.4bpp");
+static const u8 sProjp3Gfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_28.4bpp.lz");
 static const ax_sprite sProjp3Sprites28[] = {
 	{sProjp3Gfx28, 128}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_29.4bpp");
+static const u8 sProjp3Gfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_29.4bpp.lz");
 static const ax_sprite sProjp3Sprites29[] = {
 	{sProjp3Gfx29, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_30.4bpp");
+static const u8 sProjp3Gfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_30.4bpp.lz");
 static const ax_sprite sProjp3Sprites30[] = {
 	{sProjp3Gfx30, 256}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_31.4bpp");
+static const u8 sProjp3Gfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_31.4bpp.lz");
 static const ax_sprite sProjp3Sprites31[] = {
 	{sProjp3Gfx31, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_32.4bpp");
+static const u8 sProjp3Gfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_32.4bpp.lz");
 static const ax_sprite sProjp3Sprites32[] = {
 	{sProjp3Gfx32, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_33.4bpp");
+static const u8 sProjp3Gfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_33.4bpp.lz");
 static const ax_sprite sProjp3Sprites33[] = {
 	{sProjp3Gfx33, 256}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_34.4bpp");
+static const u8 sProjp3Gfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_34.4bpp.lz");
 static const ax_sprite sProjp3Sprites34[] = {
 	{sProjp3Gfx34, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_35.4bpp");
+static const u8 sProjp3Gfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_35.4bpp.lz");
 static const ax_sprite sProjp3Sprites35[] = {
 	{sProjp3Gfx35, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp3Gfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_36.4bpp");
+static const u8 sProjp3Gfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp3/sprite_36.4bpp.lz");
 static const ax_sprite sProjp3Sprites36[] = {
 	{sProjp3Gfx36, 256}, 
 	{NULL, 0}

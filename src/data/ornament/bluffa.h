@@ -14,12 +14,12 @@ static const ax_anim sBluffaAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sBluffaGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffa/sprite_1.4bpp");
+static const u8 sBluffaGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffa/sprite_1.4bpp.lz");
 static const ax_sprite sBluffaSprites1[] = {
 	{sBluffaGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sBluffaGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffa/sprite_2.4bpp");
+static const u8 sBluffaGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffa/sprite_2.4bpp.lz");
 static const ax_sprite sBluffaSprites2[] = {
 	{sBluffaGfx2, 256}, 
 	{NULL, 0}

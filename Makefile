@@ -449,13 +449,17 @@ FORCE: ;
 # Fresh clones have only the PNGs; generate every .4bpp before compressing.
 AX_MON_4BPPS := $(patsubst %.png,%.4bpp,$(wildcard graphics/ax/mon/*/*.png))
 
-$(AX_TILES_STAMP): FORCE $(AX_MON_4BPPS)
+# (and the ground objects' the headers INCBIN compressed)
+AX_ORNAMENT_4BPPS := $(shell sed -n 's|.*"\(graphics/ornament/[^"]*\.4bpp\)\.lz".*|\1|p' src/data/ornament/*.h)
+
+$(AX_TILES_STAMP): FORCE $(AX_MON_4BPPS) $(AX_ORNAMENT_4BPPS)
 	@mkdir -p $(dir $@)
 	@python3 tools/compress_ax_tiles.py --stamp $@ --quiet
 
 # Monster headers INCBIN compressed tiles; ensure they exist before assembling.
 MONSTER_GFX_OBJECTS := $(filter $(C_BUILDDIR)/monster_gfx%.o,$(C_OBJECTS))
 $(MONSTER_GFX_OBJECTS): | $(AX_TILES_STAMP)
+$(filter $(C_BUILDDIR)/ornament_gfx%.o,$(C_OBJECTS)): | $(AX_TILES_STAMP)
 
 # LZ AX anim sequences (GMLZ) into graphics/ax/anim_lz/; skip if >256B or no win.
 AX_ANIMS_STAMP := $(BUILD_DIR)/ax_anims.stamp
@@ -657,6 +661,13 @@ define SKY_SCENE_DEPS
 $(C_BUILDDIR)/ground_data_$(1)_station.o $(C_BUILDDIR)/ground_data_$(1)_station.d: $(SKY_GEN_DIR)/sky_$(1)_scenes.h
 endef
 $(foreach s,$(SKY_SCENE_SOURCES),$(eval $(call SKY_SCENE_DEPS,$(patsubst sky_%_scenes,%,$(basename $(notdir $(s)))))))
+# The EoS dungeon tilesets, LZ-packed for src/sky_dungeon_tileset.c.
+SKY_TILESET_HEADERS := $(wildcard src/data/sky_*_tileset.h)
+SKY_TILESET_STAMP := $(SKY_GEN_DIR)/lz_tilesets/.stamp
+$(SKY_TILESET_STAMP): tools/lz_tilesets.py $(SKY_TILESET_HEADERS) | tools
+	GBAGFX=$(GBAGFX) python3 tools/lz_tilesets.py $(dir $@) $(SKY_TILESET_HEADERS)
+	@touch $@
+$(C_BUILDDIR)/sky_dungeon_tileset.o $(C_BUILDDIR)/sky_dungeon_tileset.d: $(SKY_TILESET_STAMP)
 # The monster sprites the story can show (documentation/sky_sprite_reachability.md):
 # the rest are left out of the link and their gMonsterFiles entries open the Decoy.
 # The header is rewritten only when it changes.

@@ -80,47 +80,47 @@ static const ax_anim sTimegearglowAnims_1_4[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sTimegearglowGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_1.4bpp");
+static const u8 sTimegearglowGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_1.4bpp.lz");
 static const ax_sprite sTimegearglowSprites1[] = {
 	{sTimegearglowGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sTimegearglowGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_2.4bpp");
+static const u8 sTimegearglowGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_2.4bpp.lz");
 static const ax_sprite sTimegearglowSprites2[] = {
 	{sTimegearglowGfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sTimegearglowGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_3.4bpp");
+static const u8 sTimegearglowGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_3.4bpp.lz");
 static const ax_sprite sTimegearglowSprites3[] = {
 	{sTimegearglowGfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sTimegearglowGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_4.4bpp");
+static const u8 sTimegearglowGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_4.4bpp.lz");
 static const ax_sprite sTimegearglowSprites4[] = {
 	{sTimegearglowGfx4, 512}, 
 	{NULL, 0}
 };
-static const u8 sTimegearglowGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_5.4bpp");
+static const u8 sTimegearglowGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_5.4bpp.lz");
 static const ax_sprite sTimegearglowSprites5[] = {
 	{sTimegearglowGfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sTimegearglowGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_6.4bpp");
+static const u8 sTimegearglowGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_6.4bpp.lz");
 static const ax_sprite sTimegearglowSprites6[] = {
 	{sTimegearglowGfx6, 512}, 
 	{NULL, 0}
 };
-static const u8 sTimegearglowGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_7.4bpp");
+static const u8 sTimegearglowGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_7.4bpp.lz");
 static const ax_sprite sTimegearglowSprites7[] = {
 	{sTimegearglowGfx7, 128}, 
 	{NULL, 0}
 };
-static const u8 sTimegearglowGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_8.4bpp");
+static const u8 sTimegearglowGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_8.4bpp.lz");
 static const ax_sprite sTimegearglowSprites8[] = {
 	{sTimegearglowGfx8, 512}, 
 	{NULL, 0}
 };
-static const u8 sTimegearglowGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_9.4bpp");
+static const u8 sTimegearglowGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegearglow/sprite_9.4bpp.lz");
 static const ax_sprite sTimegearglowSprites9[] = {
 	{sTimegearglowGfx9, 512}, 
 	{NULL, 0}

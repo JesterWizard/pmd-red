@@ -131,82 +131,82 @@ static const ax_anim sCelebilightAnims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sCelebilightGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_1.4bpp");
+static const u8 sCelebilightGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_1.4bpp.lz");
 static const ax_sprite sCelebilightSprites1[] = {
 	{sCelebilightGfx1, 32}, 
 	{NULL, 0}
 };
-static const u8 sCelebilightGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_2.4bpp");
+static const u8 sCelebilightGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_2.4bpp.lz");
 static const ax_sprite sCelebilightSprites2[] = {
 	{sCelebilightGfx2, 32}, 
 	{NULL, 0}
 };
-static const u8 sCelebilightGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_3.4bpp");
+static const u8 sCelebilightGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_3.4bpp.lz");
 static const ax_sprite sCelebilightSprites3[] = {
 	{sCelebilightGfx3, 32}, 
 	{NULL, 0}
 };
-static const u8 sCelebilightGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_4.4bpp");
+static const u8 sCelebilightGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_4.4bpp.lz");
 static const ax_sprite sCelebilightSprites4[] = {
 	{sCelebilightGfx4, 32}, 
 	{NULL, 0}
 };
-static const u8 sCelebilightGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_5.4bpp");
+static const u8 sCelebilightGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_5.4bpp.lz");
 static const ax_sprite sCelebilightSprites5[] = {
 	{sCelebilightGfx5, 128}, 
 	{NULL, 0}
 };
-static const u8 sCelebilightGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_6.4bpp");
+static const u8 sCelebilightGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_6.4bpp.lz");
 static const ax_sprite sCelebilightSprites6[] = {
 	{sCelebilightGfx6, 128}, 
 	{NULL, 0}
 };
-static const u8 sCelebilightGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_7.4bpp");
+static const u8 sCelebilightGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_7.4bpp.lz");
 static const ax_sprite sCelebilightSprites7[] = {
 	{sCelebilightGfx7, 128}, 
 	{NULL, 0}
 };
-static const u8 sCelebilightGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_8.4bpp");
+static const u8 sCelebilightGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_8.4bpp.lz");
 static const ax_sprite sCelebilightSprites8[] = {
 	{sCelebilightGfx8, 64}, 
 	{NULL, 0}
 };
-static const u8 sCelebilightGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_9.4bpp");
+static const u8 sCelebilightGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_9.4bpp.lz");
 static const ax_sprite sCelebilightSprites9[] = {
 	{sCelebilightGfx9, 64}, 
 	{NULL, 0}
 };
-static const u8 sCelebilightGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_10.4bpp");
+static const u8 sCelebilightGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_10.4bpp.lz");
 static const ax_sprite sCelebilightSprites10[] = {
 	{sCelebilightGfx10, 512}, 
 	{NULL, 0}
 };
-static const u8 sCelebilightGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_11.4bpp");
+static const u8 sCelebilightGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_11.4bpp.lz");
 static const ax_sprite sCelebilightSprites11[] = {
 	{sCelebilightGfx11, 512}, 
 	{NULL, 0}
 };
-static const u8 sCelebilightGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_12.4bpp");
+static const u8 sCelebilightGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_12.4bpp.lz");
 static const ax_sprite sCelebilightSprites12[] = {
 	{sCelebilightGfx12, 512}, 
 	{NULL, 0}
 };
-static const u8 sCelebilightGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_13.4bpp");
+static const u8 sCelebilightGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_13.4bpp.lz");
 static const ax_sprite sCelebilightSprites13[] = {
 	{sCelebilightGfx13, 128}, 
 	{NULL, 0}
 };
-static const u8 sCelebilightGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_14.4bpp");
+static const u8 sCelebilightGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_14.4bpp.lz");
 static const ax_sprite sCelebilightSprites14[] = {
 	{sCelebilightGfx14, 512}, 
 	{NULL, 0}
 };
-static const u8 sCelebilightGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_15.4bpp");
+static const u8 sCelebilightGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_15.4bpp.lz");
 static const ax_sprite sCelebilightSprites15[] = {
 	{sCelebilightGfx15, 512}, 
 	{NULL, 0}
 };
-static const u8 sCelebilightGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_16.4bpp");
+static const u8 sCelebilightGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Celebilight/sprite_16.4bpp.lz");
 static const ax_sprite sCelebilightSprites16[] = {
 	{sCelebilightGfx16, 32}, 
 	{NULL, 0}

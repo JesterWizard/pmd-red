@@ -13,7 +13,7 @@ static const ax_anim sD28p33a5Anims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sD28p33a5Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p33a5/sprite_1.4bpp");
+static const u8 sD28p33a5Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/D28p33a5/sprite_1.4bpp.lz");
 static const ax_sprite sD28p33a5Sprites1[] = {
 	{sD28p33a5Gfx1, 512}, 
 	{NULL, 0}

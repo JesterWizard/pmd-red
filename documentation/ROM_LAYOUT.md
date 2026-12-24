@@ -8,9 +8,23 @@ image (`baserom.gba`, 33,554,432 bytes).
 
 ## Current size
 
-Latest measured build: **26,967,777 bytes** (25.72 MiB, 80.4% of retail) —
-the image grows as chapters/assets land; re-measure with `ls -l pmd_red.gba`
-after any asset-adding change. The last full category attribution (at
+Latest measured build: **32,098,889 bytes** (30.6 MiB, 1.39 MiB free) after
+chapter 19 and the 2026-12-24 compression pass (33,343,489 before it). The
+image grows as chapters/assets land; re-measure with `ls -l pmd_red.gba`
+after any asset-adding change.
+
+The pass packed three things, all LZ77:
+
+* EoS dungeon tilesets (`tools/lz_tilesets.py`, at build; unpacked as a floor
+  loads): −413,840 B.
+* EoS ground objects' tiles, as the monsters' (`tools/compress_ax_tiles.py`):
+  −274,044 B.
+* The opening's recorded scenes (`tools/event_editor/opening.py`): each scene
+  unpacks up to `UNPACK_BUDGET` of its arrays to the heap as it starts, and
+  then skips to the song's time, so its fade-in starts a few frames late:
+  −556,716 B.
+
+The last full category attribution (at
 23,657,497 bytes, from `pmd_red.map`, ROM addresses only):
 
 | Category | Bytes | Share |
@@ -41,6 +55,7 @@ after any asset-adding change. The last full category attribution (at
 | 2026-11-30: per-chunk LZ for sky streamed art | −390,384 B |
 | 2026-12-22: chapter-3 talk LZ + level-up tables | −797,756 B |
 | 2026-12-22: one copy of identical static tables | −353,316 B |
+| 2026-12-24: LZ dungeon tilesets, object tiles, opening scenes | −1,244,600 B |
 
 Session-by-session detail (2026-08→2026-11: compression steps, runtime
 config, title backgrounds, Poké coin locality, chapter title cards,

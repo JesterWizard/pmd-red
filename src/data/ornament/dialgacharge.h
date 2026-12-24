@@ -36,62 +36,62 @@ static const ax_anim sDialgachargeAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sDialgachargeGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_1.4bpp");
+static const u8 sDialgachargeGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_1.4bpp.lz");
 static const ax_sprite sDialgachargeSprites1[] = {
 	{sDialgachargeGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sDialgachargeGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_2.4bpp");
+static const u8 sDialgachargeGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_2.4bpp.lz");
 static const ax_sprite sDialgachargeSprites2[] = {
 	{sDialgachargeGfx2, 256}, 
 	{NULL, 0}
 };
-static const u8 sDialgachargeGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_3.4bpp");
+static const u8 sDialgachargeGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_3.4bpp.lz");
 static const ax_sprite sDialgachargeSprites3[] = {
 	{sDialgachargeGfx3, 256}, 
 	{NULL, 0}
 };
-static const u8 sDialgachargeGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_4.4bpp");
+static const u8 sDialgachargeGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_4.4bpp.lz");
 static const ax_sprite sDialgachargeSprites4[] = {
 	{sDialgachargeGfx4, 512}, 
 	{NULL, 0}
 };
-static const u8 sDialgachargeGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_5.4bpp");
+static const u8 sDialgachargeGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_5.4bpp.lz");
 static const ax_sprite sDialgachargeSprites5[] = {
 	{sDialgachargeGfx5, 256}, 
 	{NULL, 0}
 };
-static const u8 sDialgachargeGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_6.4bpp");
+static const u8 sDialgachargeGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_6.4bpp.lz");
 static const ax_sprite sDialgachargeSprites6[] = {
 	{sDialgachargeGfx6, 256}, 
 	{NULL, 0}
 };
-static const u8 sDialgachargeGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_7.4bpp");
+static const u8 sDialgachargeGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_7.4bpp.lz");
 static const ax_sprite sDialgachargeSprites7[] = {
 	{sDialgachargeGfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sDialgachargeGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_8.4bpp");
+static const u8 sDialgachargeGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_8.4bpp.lz");
 static const ax_sprite sDialgachargeSprites8[] = {
 	{sDialgachargeGfx8, 256}, 
 	{NULL, 0}
 };
-static const u8 sDialgachargeGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_9.4bpp");
+static const u8 sDialgachargeGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_9.4bpp.lz");
 static const ax_sprite sDialgachargeSprites9[] = {
 	{sDialgachargeGfx9, 256}, 
 	{NULL, 0}
 };
-static const u8 sDialgachargeGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_10.4bpp");
+static const u8 sDialgachargeGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_10.4bpp.lz");
 static const ax_sprite sDialgachargeSprites10[] = {
 	{sDialgachargeGfx10, 512}, 
 	{NULL, 0}
 };
-static const u8 sDialgachargeGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_11.4bpp");
+static const u8 sDialgachargeGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_11.4bpp.lz");
 static const ax_sprite sDialgachargeSprites11[] = {
 	{sDialgachargeGfx11, 256}, 
 	{NULL, 0}
 };
-static const u8 sDialgachargeGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_12.4bpp");
+static const u8 sDialgachargeGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Dialgacharge/sprite_12.4bpp.lz");
 static const ax_sprite sDialgachargeSprites12[] = {
 	{sDialgachargeGfx12, 256}, 
 	{NULL, 0}

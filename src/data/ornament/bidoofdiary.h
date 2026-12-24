@@ -56,22 +56,22 @@ static const ax_anim sBidoofdiaryAnims_1_5[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sBidoofdiaryGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bidoofdiary/sprite_1.4bpp");
+static const u8 sBidoofdiaryGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bidoofdiary/sprite_1.4bpp.lz");
 static const ax_sprite sBidoofdiarySprites1[] = {
 	{sBidoofdiaryGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sBidoofdiaryGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bidoofdiary/sprite_2.4bpp");
+static const u8 sBidoofdiaryGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bidoofdiary/sprite_2.4bpp.lz");
 static const ax_sprite sBidoofdiarySprites2[] = {
 	{sBidoofdiaryGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sBidoofdiaryGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bidoofdiary/sprite_3.4bpp");
+static const u8 sBidoofdiaryGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bidoofdiary/sprite_3.4bpp.lz");
 static const ax_sprite sBidoofdiarySprites3[] = {
 	{sBidoofdiaryGfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sBidoofdiaryGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bidoofdiary/sprite_4.4bpp");
+static const u8 sBidoofdiaryGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bidoofdiary/sprite_4.4bpp.lz");
 static const ax_sprite sBidoofdiarySprites4[] = {
 	{sBidoofdiaryGfx4, 128}, 
 	{NULL, 0}

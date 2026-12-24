@@ -51,22 +51,22 @@ static const ax_anim sV24p05a5Anims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sV24p05a5Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/V24p05a5/sprite_1.4bpp");
+static const u8 sV24p05a5Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/V24p05a5/sprite_1.4bpp.lz");
 static const ax_sprite sV24p05a5Sprites1[] = {
 	{sV24p05a5Gfx1, 256}, 
 	{NULL, 0}
 };
-static const u8 sV24p05a5Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/V24p05a5/sprite_2.4bpp");
+static const u8 sV24p05a5Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/V24p05a5/sprite_2.4bpp.lz");
 static const ax_sprite sV24p05a5Sprites2[] = {
 	{sV24p05a5Gfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sV24p05a5Gfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/V24p05a5/sprite_3.4bpp");
+static const u8 sV24p05a5Gfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/V24p05a5/sprite_3.4bpp.lz");
 static const ax_sprite sV24p05a5Sprites3[] = {
 	{sV24p05a5Gfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sV24p05a5Gfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/V24p05a5/sprite_4.4bpp");
+static const u8 sV24p05a5Gfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/V24p05a5/sprite_4.4bpp.lz");
 static const ax_sprite sV24p05a5Sprites4[] = {
 	{sV24p05a5Gfx4, 128}, 
 	{NULL, 0}

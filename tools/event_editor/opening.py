@@ -27,9 +27,12 @@ sprites) needs the ROM.
 from __future__ import annotations
 
 import json
+import os
 import re
 import struct
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -44,6 +47,11 @@ FRAME = struct.Struct("<4hHBBBBBbbBBB")   # struct SkyOpFrame (src/sky_opening.c
 OBJ = struct.Struct("<hhHH")              # struct SkyOpObj
 OBJ_W = [[8, 16, 32, 64], [16, 32, 32, 64], [8, 8, 16, 32]]
 OBJ_H = [[8, 16, 32, 64], [8, 8, 16, 32], [16, 32, 32, 64]]
+
+GBAGFX = os.environ.get("GBAGFX", str(ROOT / "tools" / "gbagfx" / "gbagfx"))
+# Heap a scene's unpacked sections may take (src/sky_opening.c allocates the
+# largest scene's; the heap is 144 KB and about 46 KB of it is in use).
+UNPACK_BUDGET = 0x16000
 
 # The Shaymin scene (the first one): (key, macro, default, what it is)
 SHAYMIN = [
@@ -241,6 +249,44 @@ def reaim(b: dict, s: dict) -> bytes:
     return bytes(blob), objs_off
 
 
+def lz(data: bytes, tmp: Path) -> bytes:
+    src, dst = tmp / "section.bin", tmp / "section.lz"
+    src.write_bytes(data)
+    subprocess.run([GBAGFX, str(src), str(dst)], check=True, stdout=subprocess.DEVNULL)
+    return dst.read_bytes()
+
+
+def pack_blob(blob: bytes, starts) -> tuple:
+    """(packed bytes, sections, unpacked size). The blob is cut at `starts`
+    (where each of its arrays begins); the sections that save the most per byte
+    of heap are stored LZ77-compressed, up to UNPACK_BUDGET, the rest as they
+    are. A section: (start in the blob, place in the packed bytes, place in the
+    unpack buffer or -1)."""
+    cuts = sorted({0, len(blob)} | {s for s in starts if 0 < s < len(blob) and s % 4 == 0})
+    pieces = [(a, blob[a:b]) for a, b in zip(cuts, cuts[1:])]
+    with tempfile.TemporaryDirectory() as t:
+        packed = [lz(d, Path(t)) if len(d) >= 256 else None for _, d in pieces]
+    size = lambda i: (len(pieces[i][1]) + 3) & ~3
+    wins = [i for i, c in enumerate(packed) if c is not None and len(c) < len(pieces[i][1]) * 9 // 10]
+    wins.sort(key=lambda i: (len(packed[i]) / len(pieces[i][1]), i))
+    chosen, used = set(), 0
+    for i in wins:
+        if used + size(i) <= UNPACK_BUDGET:
+            chosen.add(i)
+            used += size(i)
+    out, sections, dest = bytearray(), [], 0
+    for i, (start, data) in enumerate(pieces):
+        if i in chosen:
+            sections.append((start, len(out), dest))
+            out += packed[i]
+            dest += size(i)
+        else:
+            sections.append((start, len(out), -1))
+            out += data
+        out += bytes(-len(out) % 4)
+    return bytes(out), sections, used
+
+
 def headers(cfg: Cfg, doc: dict, gen: Path) -> tuple:
     """(config header, scenes header) text; re-aimed blobs are written into gen/opening/."""
     cfg_lines = ["/* Generated from events/sky/opening.cfg by tools/event_editor/opening.py: edit that file. */",
@@ -262,7 +308,7 @@ def headers(cfg: Cfg, doc: dict, gen: Path) -> tuple:
          "/* EoS's opening after the Shaymin scene, recorded from EoS (tools/sky_opening_record.py)",
          " * and converted by tools/sky_opening_scenes.py. Blob: frames, OBJs, BG palette sets,",
          " * OBJ palette sets, OBJ tiles, then per layer its tiles and each version's map. */", ""]
-    table, count = [], 0
+    table, count, unpack_max = [], 0, 0
     for b in doc["scenes"]:
         s = scene_settings(cfg, b)
         if not s["play"]:
@@ -287,23 +333,37 @@ def headers(cfg: Cfg, doc: dict, gen: Path) -> tuple:
             n += s["lead_in"]
             first -= s["lead_in"]
             tick = song_tick(doc, first)    # the song's time it now starts at
-        if blob is not None:
+        if blob is None:
+            blob = (SCENE_DIR / f"{name}.bin").read_bytes()
+        else:
             out = gen / "opening" / f"{name}.bin"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_bytes(blob)
-            path = out.resolve().relative_to(ROOT).as_posix() if out.resolve().is_relative_to(ROOT) else str(out)
+        starts = [offs[k] for k in ("frames", "objs", "bgsets", "objsets", "objtiles")]
+        starts += [o for v in b["versions"] for o in v[-3:]]
+        data, sections, used = pack_blob(blob, starts)
+        unpack_max = max(unpack_max, used)
+        out = gen / "opening" / f"{name}.pack"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(data)
+        path = out.resolve().relative_to(ROOT).as_posix() if out.resolve().is_relative_to(ROOT) else str(out)
         L.append(f'static const u32 sOpBlob_{name}[] = INCBIN_U32("{path}");')
+        L.append(f"static const struct SkyOpSection sOpSec_{name}[] = {{")
+        L += [f"    {{ {s}, {a}, {d} }}," for s, a, d in sections]
+        L.append("};")
         L.append(f"static const struct SkyOpVersion sOpVer_{name}[] = {{")
         for v in b["versions"]:
             L.append(f"    {{ {', '.join(map(str, v))} }},")
         L.append("};")
         table.append(f"    {{ sOpBlob_{name}, sOpVer_{name}, {n}, {tick}, {{ {b['num_ver'][0]}, {b['num_ver'][1]} }}, 0, "
-                     f"{offs['frames']}, {offs['objs']}, {offs['bgsets']}, {offs['objsets']}, {offs['objtiles']} }}, "
+                     f"{offs['frames']}, {offs['objs']}, {offs['bgsets']}, {offs['objsets']}, {offs['objtiles']}, "
+                     f"sOpSec_{name}, {len(sections)} }}, "
                      f"/* {name}: EoS frames {first}-{first + n - 1} */")
     if not count:
         raise CfgError(cfg.path, 0, "play at least one scene")
     L.append("")
     L.append(f"#define SKY_OP_SCENE_COUNT {count}")
+    L.append(f"#define SKY_OP_UNPACK_MAX {unpack_max}")
     L.append(f"#define SKY_OP_TITLE_TICK {doc['title_tick']}")
     L.append("static const struct SkyOpScene sOpScenes[SKY_OP_SCENE_COUNT] = {")
     L += table

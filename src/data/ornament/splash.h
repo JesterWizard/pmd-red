@@ -49,42 +49,42 @@ static const ax_anim sSplashAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sSplashGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Splash/sprite_1.4bpp");
+static const u8 sSplashGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Splash/sprite_1.4bpp.lz");
 static const ax_sprite sSplashSprites1[] = {
 	{sSplashGfx1, 2048}, 
 	{NULL, 0}
 };
-static const u8 sSplashGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Splash/sprite_2.4bpp");
+static const u8 sSplashGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Splash/sprite_2.4bpp.lz");
 static const ax_sprite sSplashSprites2[] = {
 	{sSplashGfx2, 2048}, 
 	{NULL, 0}
 };
-static const u8 sSplashGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Splash/sprite_3.4bpp");
+static const u8 sSplashGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Splash/sprite_3.4bpp.lz");
 static const ax_sprite sSplashSprites3[] = {
 	{sSplashGfx3, 2048}, 
 	{NULL, 0}
 };
-static const u8 sSplashGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Splash/sprite_4.4bpp");
+static const u8 sSplashGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Splash/sprite_4.4bpp.lz");
 static const ax_sprite sSplashSprites4[] = {
 	{sSplashGfx4, 2048}, 
 	{NULL, 0}
 };
-static const u8 sSplashGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Splash/sprite_5.4bpp");
+static const u8 sSplashGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Splash/sprite_5.4bpp.lz");
 static const ax_sprite sSplashSprites5[] = {
 	{sSplashGfx5, 2048}, 
 	{NULL, 0}
 };
-static const u8 sSplashGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Splash/sprite_6.4bpp");
+static const u8 sSplashGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Splash/sprite_6.4bpp.lz");
 static const ax_sprite sSplashSprites6[] = {
 	{sSplashGfx6, 2048}, 
 	{NULL, 0}
 };
-static const u8 sSplashGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Splash/sprite_7.4bpp");
+static const u8 sSplashGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Splash/sprite_7.4bpp.lz");
 static const ax_sprite sSplashSprites7[] = {
 	{sSplashGfx7, 2048}, 
 	{NULL, 0}
 };
-static const u8 sSplashGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Splash/sprite_8.4bpp");
+static const u8 sSplashGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Splash/sprite_8.4bpp.lz");
 static const ax_sprite sSplashSprites8[] = {
 	{sSplashGfx8, 2048}, 
 	{NULL, 0}

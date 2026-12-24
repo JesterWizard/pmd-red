@@ -108,72 +108,72 @@ static const ax_anim sSpringdAnims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sSpringdGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_1.4bpp");
+static const u8 sSpringdGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_1.4bpp.lz");
 static const ax_sprite sSpringdSprites1[] = {
 	{sSpringdGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpringdGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_2.4bpp");
+static const u8 sSpringdGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_2.4bpp.lz");
 static const ax_sprite sSpringdSprites2[] = {
 	{sSpringdGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sSpringdGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_3.4bpp");
+static const u8 sSpringdGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_3.4bpp.lz");
 static const ax_sprite sSpringdSprites3[] = {
 	{sSpringdGfx3, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpringdGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_4.4bpp");
+static const u8 sSpringdGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_4.4bpp.lz");
 static const ax_sprite sSpringdSprites4[] = {
 	{sSpringdGfx4, 128}, 
 	{NULL, 0}
 };
-static const u8 sSpringdGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_5.4bpp");
+static const u8 sSpringdGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_5.4bpp.lz");
 static const ax_sprite sSpringdSprites5[] = {
 	{sSpringdGfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpringdGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_6.4bpp");
+static const u8 sSpringdGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_6.4bpp.lz");
 static const ax_sprite sSpringdSprites6[] = {
 	{sSpringdGfx6, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpringdGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_7.4bpp");
+static const u8 sSpringdGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_7.4bpp.lz");
 static const ax_sprite sSpringdSprites7[] = {
 	{sSpringdGfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpringdGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_8.4bpp");
+static const u8 sSpringdGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_8.4bpp.lz");
 static const ax_sprite sSpringdSprites8[] = {
 	{sSpringdGfx8, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpringdGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_9.4bpp");
+static const u8 sSpringdGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_9.4bpp.lz");
 static const ax_sprite sSpringdSprites9[] = {
 	{sSpringdGfx9, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpringdGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_10.4bpp");
+static const u8 sSpringdGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_10.4bpp.lz");
 static const ax_sprite sSpringdSprites10[] = {
 	{sSpringdGfx10, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpringdGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_11.4bpp");
+static const u8 sSpringdGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_11.4bpp.lz");
 static const ax_sprite sSpringdSprites11[] = {
 	{sSpringdGfx11, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpringdGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_12.4bpp");
+static const u8 sSpringdGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_12.4bpp.lz");
 static const ax_sprite sSpringdSprites12[] = {
 	{sSpringdGfx12, 256}, 
 	{NULL, 0}
 };
-static const u8 sSpringdGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_13.4bpp");
+static const u8 sSpringdGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_13.4bpp.lz");
 static const ax_sprite sSpringdSprites13[] = {
 	{sSpringdGfx13, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpringdGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_14.4bpp");
+static const u8 sSpringdGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springd/sprite_14.4bpp.lz");
 static const ax_sprite sSpringdSprites14[] = {
 	{sSpringdGfx14, 256}, 
 	{NULL, 0}

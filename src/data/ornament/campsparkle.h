@@ -39,27 +39,27 @@ static const ax_anim sCampsparkleAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sCampsparkleGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Campsparkle/sprite_1.4bpp");
+static const u8 sCampsparkleGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Campsparkle/sprite_1.4bpp.lz");
 static const ax_sprite sCampsparkleSprites1[] = {
 	{sCampsparkleGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sCampsparkleGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Campsparkle/sprite_2.4bpp");
+static const u8 sCampsparkleGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Campsparkle/sprite_2.4bpp.lz");
 static const ax_sprite sCampsparkleSprites2[] = {
 	{sCampsparkleGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sCampsparkleGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Campsparkle/sprite_3.4bpp");
+static const u8 sCampsparkleGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Campsparkle/sprite_3.4bpp.lz");
 static const ax_sprite sCampsparkleSprites3[] = {
 	{sCampsparkleGfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sCampsparkleGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Campsparkle/sprite_4.4bpp");
+static const u8 sCampsparkleGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Campsparkle/sprite_4.4bpp.lz");
 static const ax_sprite sCampsparkleSprites4[] = {
 	{sCampsparkleGfx4, 128}, 
 	{NULL, 0}
 };
-static const u8 sCampsparkleGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Campsparkle/sprite_5.4bpp");
+static const u8 sCampsparkleGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Campsparkle/sprite_5.4bpp.lz");
 static const ax_sprite sCampsparkleSprites5[] = {
 	{sCampsparkleGfx5, 128}, 
 	{NULL, 0}

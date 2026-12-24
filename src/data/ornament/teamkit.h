@@ -42,32 +42,32 @@ static const ax_anim sTeamkitAnims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sTeamkitGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Teamkit/sprite_1.4bpp");
+static const u8 sTeamkitGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Teamkit/sprite_1.4bpp.lz");
 static const ax_sprite sTeamkitSprites1[] = {
 	{sTeamkitGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sTeamkitGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Teamkit/sprite_2.4bpp");
+static const u8 sTeamkitGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Teamkit/sprite_2.4bpp.lz");
 static const ax_sprite sTeamkitSprites2[] = {
 	{sTeamkitGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sTeamkitGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Teamkit/sprite_3.4bpp");
+static const u8 sTeamkitGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Teamkit/sprite_3.4bpp.lz");
 static const ax_sprite sTeamkitSprites3[] = {
 	{sTeamkitGfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sTeamkitGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Teamkit/sprite_4.4bpp");
+static const u8 sTeamkitGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Teamkit/sprite_4.4bpp.lz");
 static const ax_sprite sTeamkitSprites4[] = {
 	{sTeamkitGfx4, 128}, 
 	{NULL, 0}
 };
-static const u8 sTeamkitGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Teamkit/sprite_5.4bpp");
+static const u8 sTeamkitGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Teamkit/sprite_5.4bpp.lz");
 static const ax_sprite sTeamkitSprites5[] = {
 	{sTeamkitGfx5, 256}, 
 	{NULL, 0}
 };
-static const u8 sTeamkitGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Teamkit/sprite_6.4bpp");
+static const u8 sTeamkitGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Teamkit/sprite_6.4bpp.lz");
 static const ax_sprite sTeamkitSprites6[] = {
 	{sTeamkitGfx6, 256}, 
 	{NULL, 0}

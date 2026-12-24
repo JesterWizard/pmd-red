@@ -20,42 +20,42 @@ static const ax_anim sRunestonestillAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sRunestonestillGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Runestonestill/sprite_1.4bpp");
+static const u8 sRunestonestillGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Runestonestill/sprite_1.4bpp.lz");
 static const ax_sprite sRunestonestillSprites1[] = {
 	{sRunestonestillGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sRunestonestillGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Runestonestill/sprite_2.4bpp");
+static const u8 sRunestonestillGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Runestonestill/sprite_2.4bpp.lz");
 static const ax_sprite sRunestonestillSprites2[] = {
 	{sRunestonestillGfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sRunestonestillGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Runestonestill/sprite_3.4bpp");
+static const u8 sRunestonestillGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Runestonestill/sprite_3.4bpp.lz");
 static const ax_sprite sRunestonestillSprites3[] = {
 	{sRunestonestillGfx3, 256}, 
 	{NULL, 0}
 };
-static const u8 sRunestonestillGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Runestonestill/sprite_4.4bpp");
+static const u8 sRunestonestillGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Runestonestill/sprite_4.4bpp.lz");
 static const ax_sprite sRunestonestillSprites4[] = {
 	{sRunestonestillGfx4, 512}, 
 	{NULL, 0}
 };
-static const u8 sRunestonestillGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Runestonestill/sprite_5.4bpp");
+static const u8 sRunestonestillGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Runestonestill/sprite_5.4bpp.lz");
 static const ax_sprite sRunestonestillSprites5[] = {
 	{sRunestonestillGfx5, 256}, 
 	{NULL, 0}
 };
-static const u8 sRunestonestillGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Runestonestill/sprite_6.4bpp");
+static const u8 sRunestonestillGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Runestonestill/sprite_6.4bpp.lz");
 static const ax_sprite sRunestonestillSprites6[] = {
 	{sRunestonestillGfx6, 256}, 
 	{NULL, 0}
 };
-static const u8 sRunestonestillGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Runestonestill/sprite_7.4bpp");
+static const u8 sRunestonestillGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Runestonestill/sprite_7.4bpp.lz");
 static const ax_sprite sRunestonestillSprites7[] = {
 	{sRunestonestillGfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sRunestonestillGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Runestonestill/sprite_8.4bpp");
+static const u8 sRunestonestillGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Runestonestill/sprite_8.4bpp.lz");
 static const ax_sprite sRunestonestillSprites8[] = {
 	{sRunestonestillGfx8, 512}, 
 	{NULL, 0}

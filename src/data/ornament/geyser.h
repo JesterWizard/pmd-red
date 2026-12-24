@@ -224,357 +224,357 @@ static const ax_anim sGeyserAnims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sGeyserGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_1.4bpp");
+static const u8 sGeyserGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_1.4bpp.lz");
 static const ax_sprite sGeyserSprites1[] = {
 	{sGeyserGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_2.4bpp");
+static const u8 sGeyserGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_2.4bpp.lz");
 static const ax_sprite sGeyserSprites2[] = {
 	{sGeyserGfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_3.4bpp");
+static const u8 sGeyserGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_3.4bpp.lz");
 static const ax_sprite sGeyserSprites3[] = {
 	{sGeyserGfx3, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_4.4bpp");
+static const u8 sGeyserGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_4.4bpp.lz");
 static const ax_sprite sGeyserSprites4[] = {
 	{sGeyserGfx4, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_5.4bpp");
+static const u8 sGeyserGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_5.4bpp.lz");
 static const ax_sprite sGeyserSprites5[] = {
 	{sGeyserGfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_6.4bpp");
+static const u8 sGeyserGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_6.4bpp.lz");
 static const ax_sprite sGeyserSprites6[] = {
 	{sGeyserGfx6, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_7.4bpp");
+static const u8 sGeyserGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_7.4bpp.lz");
 static const ax_sprite sGeyserSprites7[] = {
 	{sGeyserGfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_8.4bpp");
+static const u8 sGeyserGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_8.4bpp.lz");
 static const ax_sprite sGeyserSprites8[] = {
 	{sGeyserGfx8, 128}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_9.4bpp");
+static const u8 sGeyserGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_9.4bpp.lz");
 static const ax_sprite sGeyserSprites9[] = {
 	{sGeyserGfx9, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_10.4bpp");
+static const u8 sGeyserGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_10.4bpp.lz");
 static const ax_sprite sGeyserSprites10[] = {
 	{sGeyserGfx10, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_11.4bpp");
+static const u8 sGeyserGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_11.4bpp.lz");
 static const ax_sprite sGeyserSprites11[] = {
 	{sGeyserGfx11, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_12.4bpp");
+static const u8 sGeyserGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_12.4bpp.lz");
 static const ax_sprite sGeyserSprites12[] = {
 	{sGeyserGfx12, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_13.4bpp");
+static const u8 sGeyserGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_13.4bpp.lz");
 static const ax_sprite sGeyserSprites13[] = {
 	{sGeyserGfx13, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_14.4bpp");
+static const u8 sGeyserGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_14.4bpp.lz");
 static const ax_sprite sGeyserSprites14[] = {
 	{sGeyserGfx14, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_15.4bpp");
+static const u8 sGeyserGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_15.4bpp.lz");
 static const ax_sprite sGeyserSprites15[] = {
 	{sGeyserGfx15, 128}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_16.4bpp");
+static const u8 sGeyserGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_16.4bpp.lz");
 static const ax_sprite sGeyserSprites16[] = {
 	{sGeyserGfx16, 128}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_17.4bpp");
+static const u8 sGeyserGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_17.4bpp.lz");
 static const ax_sprite sGeyserSprites17[] = {
 	{sGeyserGfx17, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_18.4bpp");
+static const u8 sGeyserGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_18.4bpp.lz");
 static const ax_sprite sGeyserSprites18[] = {
 	{sGeyserGfx18, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_19.4bpp");
+static const u8 sGeyserGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_19.4bpp.lz");
 static const ax_sprite sGeyserSprites19[] = {
 	{sGeyserGfx19, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_20.4bpp");
+static const u8 sGeyserGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_20.4bpp.lz");
 static const ax_sprite sGeyserSprites20[] = {
 	{sGeyserGfx20, 128}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_21.4bpp");
+static const u8 sGeyserGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_21.4bpp.lz");
 static const ax_sprite sGeyserSprites21[] = {
 	{sGeyserGfx21, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_22.4bpp");
+static const u8 sGeyserGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_22.4bpp.lz");
 static const ax_sprite sGeyserSprites22[] = {
 	{sGeyserGfx22, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_23.4bpp");
+static const u8 sGeyserGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_23.4bpp.lz");
 static const ax_sprite sGeyserSprites23[] = {
 	{sGeyserGfx23, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_24.4bpp");
+static const u8 sGeyserGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_24.4bpp.lz");
 static const ax_sprite sGeyserSprites24[] = {
 	{sGeyserGfx24, 128}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_25.4bpp");
+static const u8 sGeyserGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_25.4bpp.lz");
 static const ax_sprite sGeyserSprites25[] = {
 	{sGeyserGfx25, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_26.4bpp");
+static const u8 sGeyserGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_26.4bpp.lz");
 static const ax_sprite sGeyserSprites26[] = {
 	{sGeyserGfx26, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_27.4bpp");
+static const u8 sGeyserGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_27.4bpp.lz");
 static const ax_sprite sGeyserSprites27[] = {
 	{sGeyserGfx27, 128}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_28.4bpp");
+static const u8 sGeyserGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_28.4bpp.lz");
 static const ax_sprite sGeyserSprites28[] = {
 	{sGeyserGfx28, 128}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_29.4bpp");
+static const u8 sGeyserGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_29.4bpp.lz");
 static const ax_sprite sGeyserSprites29[] = {
 	{sGeyserGfx29, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_30.4bpp");
+static const u8 sGeyserGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_30.4bpp.lz");
 static const ax_sprite sGeyserSprites30[] = {
 	{sGeyserGfx30, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_31.4bpp");
+static const u8 sGeyserGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_31.4bpp.lz");
 static const ax_sprite sGeyserSprites31[] = {
 	{sGeyserGfx31, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_32.4bpp");
+static const u8 sGeyserGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_32.4bpp.lz");
 static const ax_sprite sGeyserSprites32[] = {
 	{sGeyserGfx32, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_33.4bpp");
+static const u8 sGeyserGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_33.4bpp.lz");
 static const ax_sprite sGeyserSprites33[] = {
 	{sGeyserGfx33, 128}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_34.4bpp");
+static const u8 sGeyserGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_34.4bpp.lz");
 static const ax_sprite sGeyserSprites34[] = {
 	{sGeyserGfx34, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_35.4bpp");
+static const u8 sGeyserGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_35.4bpp.lz");
 static const ax_sprite sGeyserSprites35[] = {
 	{sGeyserGfx35, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_36.4bpp");
+static const u8 sGeyserGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_36.4bpp.lz");
 static const ax_sprite sGeyserSprites36[] = {
 	{sGeyserGfx36, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_37.4bpp");
+static const u8 sGeyserGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_37.4bpp.lz");
 static const ax_sprite sGeyserSprites37[] = {
 	{sGeyserGfx37, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_38.4bpp");
+static const u8 sGeyserGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_38.4bpp.lz");
 static const ax_sprite sGeyserSprites38[] = {
 	{sGeyserGfx38, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_39.4bpp");
+static const u8 sGeyserGfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_39.4bpp.lz");
 static const ax_sprite sGeyserSprites39[] = {
 	{sGeyserGfx39, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_40.4bpp");
+static const u8 sGeyserGfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_40.4bpp.lz");
 static const ax_sprite sGeyserSprites40[] = {
 	{sGeyserGfx40, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_41.4bpp");
+static const u8 sGeyserGfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_41.4bpp.lz");
 static const ax_sprite sGeyserSprites41[] = {
 	{sGeyserGfx41, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx42[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_42.4bpp");
+static const u8 sGeyserGfx42[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_42.4bpp.lz");
 static const ax_sprite sGeyserSprites42[] = {
 	{sGeyserGfx42, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx43[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_43.4bpp");
+static const u8 sGeyserGfx43[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_43.4bpp.lz");
 static const ax_sprite sGeyserSprites43[] = {
 	{sGeyserGfx43, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx44[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_44.4bpp");
+static const u8 sGeyserGfx44[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_44.4bpp.lz");
 static const ax_sprite sGeyserSprites44[] = {
 	{sGeyserGfx44, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx45[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_45.4bpp");
+static const u8 sGeyserGfx45[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_45.4bpp.lz");
 static const ax_sprite sGeyserSprites45[] = {
 	{sGeyserGfx45, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx46[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_46.4bpp");
+static const u8 sGeyserGfx46[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_46.4bpp.lz");
 static const ax_sprite sGeyserSprites46[] = {
 	{sGeyserGfx46, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx47[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_47.4bpp");
+static const u8 sGeyserGfx47[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_47.4bpp.lz");
 static const ax_sprite sGeyserSprites47[] = {
 	{sGeyserGfx47, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx48[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_48.4bpp");
+static const u8 sGeyserGfx48[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_48.4bpp.lz");
 static const ax_sprite sGeyserSprites48[] = {
 	{sGeyserGfx48, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx49[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_49.4bpp");
+static const u8 sGeyserGfx49[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_49.4bpp.lz");
 static const ax_sprite sGeyserSprites49[] = {
 	{sGeyserGfx49, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx50[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_50.4bpp");
+static const u8 sGeyserGfx50[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_50.4bpp.lz");
 static const ax_sprite sGeyserSprites50[] = {
 	{sGeyserGfx50, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx51[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_51.4bpp");
+static const u8 sGeyserGfx51[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_51.4bpp.lz");
 static const ax_sprite sGeyserSprites51[] = {
 	{sGeyserGfx51, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx52[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_52.4bpp");
+static const u8 sGeyserGfx52[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_52.4bpp.lz");
 static const ax_sprite sGeyserSprites52[] = {
 	{sGeyserGfx52, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx53[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_53.4bpp");
+static const u8 sGeyserGfx53[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_53.4bpp.lz");
 static const ax_sprite sGeyserSprites53[] = {
 	{sGeyserGfx53, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx54[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_54.4bpp");
+static const u8 sGeyserGfx54[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_54.4bpp.lz");
 static const ax_sprite sGeyserSprites54[] = {
 	{sGeyserGfx54, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx55[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_55.4bpp");
+static const u8 sGeyserGfx55[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_55.4bpp.lz");
 static const ax_sprite sGeyserSprites55[] = {
 	{sGeyserGfx55, 128}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx56[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_56.4bpp");
+static const u8 sGeyserGfx56[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_56.4bpp.lz");
 static const ax_sprite sGeyserSprites56[] = {
 	{sGeyserGfx56, 128}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx57[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_57.4bpp");
+static const u8 sGeyserGfx57[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_57.4bpp.lz");
 static const ax_sprite sGeyserSprites57[] = {
 	{sGeyserGfx57, 1024}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx58[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_58.4bpp");
+static const u8 sGeyserGfx58[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_58.4bpp.lz");
 static const ax_sprite sGeyserSprites58[] = {
 	{sGeyserGfx58, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx59[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_59.4bpp");
+static const u8 sGeyserGfx59[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_59.4bpp.lz");
 static const ax_sprite sGeyserSprites59[] = {
 	{sGeyserGfx59, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx60[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_60.4bpp");
+static const u8 sGeyserGfx60[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_60.4bpp.lz");
 static const ax_sprite sGeyserSprites60[] = {
 	{sGeyserGfx60, 1024}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx61[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_61.4bpp");
+static const u8 sGeyserGfx61[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_61.4bpp.lz");
 static const ax_sprite sGeyserSprites61[] = {
 	{sGeyserGfx61, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx62[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_62.4bpp");
+static const u8 sGeyserGfx62[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_62.4bpp.lz");
 static const ax_sprite sGeyserSprites62[] = {
 	{sGeyserGfx62, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx63[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_63.4bpp");
+static const u8 sGeyserGfx63[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_63.4bpp.lz");
 static const ax_sprite sGeyserSprites63[] = {
 	{sGeyserGfx63, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx64[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_64.4bpp");
+static const u8 sGeyserGfx64[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_64.4bpp.lz");
 static const ax_sprite sGeyserSprites64[] = {
 	{sGeyserGfx64, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx65[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_65.4bpp");
+static const u8 sGeyserGfx65[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_65.4bpp.lz");
 static const ax_sprite sGeyserSprites65[] = {
 	{sGeyserGfx65, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx66[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_66.4bpp");
+static const u8 sGeyserGfx66[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_66.4bpp.lz");
 static const ax_sprite sGeyserSprites66[] = {
 	{sGeyserGfx66, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx67[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_67.4bpp");
+static const u8 sGeyserGfx67[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_67.4bpp.lz");
 static const ax_sprite sGeyserSprites67[] = {
 	{sGeyserGfx67, 128}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx68[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_68.4bpp");
+static const u8 sGeyserGfx68[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_68.4bpp.lz");
 static const ax_sprite sGeyserSprites68[] = {
 	{sGeyserGfx68, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx69[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_69.4bpp");
+static const u8 sGeyserGfx69[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_69.4bpp.lz");
 static const ax_sprite sGeyserSprites69[] = {
 	{sGeyserGfx69, 512}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx70[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_70.4bpp");
+static const u8 sGeyserGfx70[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_70.4bpp.lz");
 static const ax_sprite sGeyserSprites70[] = {
 	{sGeyserGfx70, 256}, 
 	{NULL, 0}
 };
-static const u8 sGeyserGfx71[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_71.4bpp");
+static const u8 sGeyserGfx71[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Geyser/sprite_71.4bpp.lz");
 static const ax_sprite sGeyserSprites71[] = {
 	{sGeyserGfx71, 128}, 
 	{NULL, 0}

@@ -17,27 +17,27 @@ static const ax_anim sLeafAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sLeafGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Leaf/sprite_1.4bpp");
+static const u8 sLeafGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Leaf/sprite_1.4bpp.lz");
 static const ax_sprite sLeafSprites1[] = {
 	{sLeafGfx1, 32}, 
 	{NULL, 0}
 };
-static const u8 sLeafGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Leaf/sprite_2.4bpp");
+static const u8 sLeafGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Leaf/sprite_2.4bpp.lz");
 static const ax_sprite sLeafSprites2[] = {
 	{sLeafGfx2, 32}, 
 	{NULL, 0}
 };
-static const u8 sLeafGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Leaf/sprite_3.4bpp");
+static const u8 sLeafGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Leaf/sprite_3.4bpp.lz");
 static const ax_sprite sLeafSprites3[] = {
 	{sLeafGfx3, 32}, 
 	{NULL, 0}
 };
-static const u8 sLeafGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Leaf/sprite_4.4bpp");
+static const u8 sLeafGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Leaf/sprite_4.4bpp.lz");
 static const ax_sprite sLeafSprites4[] = {
 	{sLeafGfx4, 128}, 
 	{NULL, 0}
 };
-static const u8 sLeafGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Leaf/sprite_5.4bpp");
+static const u8 sLeafGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Leaf/sprite_5.4bpp.lz");
 static const ax_sprite sLeafSprites5[] = {
 	{sLeafGfx5, 32}, 
 	{NULL, 0}

@@ -86,172 +86,172 @@ static const ax_anim sLakewaterAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sLakewaterGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_1.4bpp");
+static const u8 sLakewaterGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_1.4bpp.lz");
 static const ax_sprite sLakewaterSprites1[] = {
 	{sLakewaterGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_2.4bpp");
+static const u8 sLakewaterGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_2.4bpp.lz");
 static const ax_sprite sLakewaterSprites2[] = {
 	{sLakewaterGfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_3.4bpp");
+static const u8 sLakewaterGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_3.4bpp.lz");
 static const ax_sprite sLakewaterSprites3[] = {
 	{sLakewaterGfx3, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_4.4bpp");
+static const u8 sLakewaterGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_4.4bpp.lz");
 static const ax_sprite sLakewaterSprites4[] = {
 	{sLakewaterGfx4, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_5.4bpp");
+static const u8 sLakewaterGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_5.4bpp.lz");
 static const ax_sprite sLakewaterSprites5[] = {
 	{sLakewaterGfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_6.4bpp");
+static const u8 sLakewaterGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_6.4bpp.lz");
 static const ax_sprite sLakewaterSprites6[] = {
 	{sLakewaterGfx6, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_7.4bpp");
+static const u8 sLakewaterGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_7.4bpp.lz");
 static const ax_sprite sLakewaterSprites7[] = {
 	{sLakewaterGfx7, 256}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_8.4bpp");
+static const u8 sLakewaterGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_8.4bpp.lz");
 static const ax_sprite sLakewaterSprites8[] = {
 	{sLakewaterGfx8, 128}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_9.4bpp");
+static const u8 sLakewaterGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_9.4bpp.lz");
 static const ax_sprite sLakewaterSprites9[] = {
 	{sLakewaterGfx9, 256}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_10.4bpp");
+static const u8 sLakewaterGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_10.4bpp.lz");
 static const ax_sprite sLakewaterSprites10[] = {
 	{sLakewaterGfx10, 256}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_11.4bpp");
+static const u8 sLakewaterGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_11.4bpp.lz");
 static const ax_sprite sLakewaterSprites11[] = {
 	{sLakewaterGfx11, 128}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_12.4bpp");
+static const u8 sLakewaterGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_12.4bpp.lz");
 static const ax_sprite sLakewaterSprites12[] = {
 	{sLakewaterGfx12, 256}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_13.4bpp");
+static const u8 sLakewaterGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_13.4bpp.lz");
 static const ax_sprite sLakewaterSprites13[] = {
 	{sLakewaterGfx13, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_14.4bpp");
+static const u8 sLakewaterGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_14.4bpp.lz");
 static const ax_sprite sLakewaterSprites14[] = {
 	{sLakewaterGfx14, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_15.4bpp");
+static const u8 sLakewaterGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_15.4bpp.lz");
 static const ax_sprite sLakewaterSprites15[] = {
 	{sLakewaterGfx15, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_16.4bpp");
+static const u8 sLakewaterGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_16.4bpp.lz");
 static const ax_sprite sLakewaterSprites16[] = {
 	{sLakewaterGfx16, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_17.4bpp");
+static const u8 sLakewaterGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_17.4bpp.lz");
 static const ax_sprite sLakewaterSprites17[] = {
 	{sLakewaterGfx17, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_18.4bpp");
+static const u8 sLakewaterGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_18.4bpp.lz");
 static const ax_sprite sLakewaterSprites18[] = {
 	{sLakewaterGfx18, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_19.4bpp");
+static const u8 sLakewaterGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_19.4bpp.lz");
 static const ax_sprite sLakewaterSprites19[] = {
 	{sLakewaterGfx19, 256}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_20.4bpp");
+static const u8 sLakewaterGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_20.4bpp.lz");
 static const ax_sprite sLakewaterSprites20[] = {
 	{sLakewaterGfx20, 128}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_21.4bpp");
+static const u8 sLakewaterGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_21.4bpp.lz");
 static const ax_sprite sLakewaterSprites21[] = {
 	{sLakewaterGfx21, 256}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_22.4bpp");
+static const u8 sLakewaterGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_22.4bpp.lz");
 static const ax_sprite sLakewaterSprites22[] = {
 	{sLakewaterGfx22, 256}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_23.4bpp");
+static const u8 sLakewaterGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_23.4bpp.lz");
 static const ax_sprite sLakewaterSprites23[] = {
 	{sLakewaterGfx23, 128}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_24.4bpp");
+static const u8 sLakewaterGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_24.4bpp.lz");
 static const ax_sprite sLakewaterSprites24[] = {
 	{sLakewaterGfx24, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_25.4bpp");
+static const u8 sLakewaterGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_25.4bpp.lz");
 static const ax_sprite sLakewaterSprites25[] = {
 	{sLakewaterGfx25, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_26.4bpp");
+static const u8 sLakewaterGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_26.4bpp.lz");
 static const ax_sprite sLakewaterSprites26[] = {
 	{sLakewaterGfx26, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_27.4bpp");
+static const u8 sLakewaterGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_27.4bpp.lz");
 static const ax_sprite sLakewaterSprites27[] = {
 	{sLakewaterGfx27, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_28.4bpp");
+static const u8 sLakewaterGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_28.4bpp.lz");
 static const ax_sprite sLakewaterSprites28[] = {
 	{sLakewaterGfx28, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_29.4bpp");
+static const u8 sLakewaterGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_29.4bpp.lz");
 static const ax_sprite sLakewaterSprites29[] = {
 	{sLakewaterGfx29, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_30.4bpp");
+static const u8 sLakewaterGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_30.4bpp.lz");
 static const ax_sprite sLakewaterSprites30[] = {
 	{sLakewaterGfx30, 512}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_31.4bpp");
+static const u8 sLakewaterGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_31.4bpp.lz");
 static const ax_sprite sLakewaterSprites31[] = {
 	{sLakewaterGfx31, 128}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_32.4bpp");
+static const u8 sLakewaterGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_32.4bpp.lz");
 static const ax_sprite sLakewaterSprites32[] = {
 	{sLakewaterGfx32, 256}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_33.4bpp");
+static const u8 sLakewaterGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_33.4bpp.lz");
 static const ax_sprite sLakewaterSprites33[] = {
 	{sLakewaterGfx33, 256}, 
 	{NULL, 0}
 };
-static const u8 sLakewaterGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_34.4bpp");
+static const u8 sLakewaterGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakewater/sprite_34.4bpp.lz");
 static const ax_sprite sLakewaterSprites34[] = {
 	{sLakewaterGfx34, 128}, 
 	{NULL, 0}

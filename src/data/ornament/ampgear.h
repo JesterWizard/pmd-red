@@ -39,27 +39,27 @@ static const ax_anim sAmpgearAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sAmpgearGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Ampgear/sprite_1.4bpp");
+static const u8 sAmpgearGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Ampgear/sprite_1.4bpp.lz");
 static const ax_sprite sAmpgearSprites1[] = {
 	{sAmpgearGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sAmpgearGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Ampgear/sprite_2.4bpp");
+static const u8 sAmpgearGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Ampgear/sprite_2.4bpp.lz");
 static const ax_sprite sAmpgearSprites2[] = {
 	{sAmpgearGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sAmpgearGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Ampgear/sprite_3.4bpp");
+static const u8 sAmpgearGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Ampgear/sprite_3.4bpp.lz");
 static const ax_sprite sAmpgearSprites3[] = {
 	{sAmpgearGfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sAmpgearGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Ampgear/sprite_4.4bpp");
+static const u8 sAmpgearGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Ampgear/sprite_4.4bpp.lz");
 static const ax_sprite sAmpgearSprites4[] = {
 	{sAmpgearGfx4, 128}, 
 	{NULL, 0}
 };
-static const u8 sAmpgearGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Ampgear/sprite_5.4bpp");
+static const u8 sAmpgearGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Ampgear/sprite_5.4bpp.lz");
 static const ax_sprite sAmpgearSprites5[] = {
 	{sAmpgearGfx5, 128}, 
 	{NULL, 0}

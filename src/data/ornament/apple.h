@@ -565,67 +565,67 @@ static const ax_anim sAppleAnims_1_4[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sAppleGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_1.4bpp");
+static const u8 sAppleGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_1.4bpp.lz");
 static const ax_sprite sAppleSprites1[] = {
 	{sAppleGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sAppleGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_2.4bpp");
+static const u8 sAppleGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_2.4bpp.lz");
 static const ax_sprite sAppleSprites2[] = {
 	{sAppleGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sAppleGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_3.4bpp");
+static const u8 sAppleGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_3.4bpp.lz");
 static const ax_sprite sAppleSprites3[] = {
 	{sAppleGfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sAppleGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_4.4bpp");
+static const u8 sAppleGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_4.4bpp.lz");
 static const ax_sprite sAppleSprites4[] = {
 	{sAppleGfx4, 128}, 
 	{NULL, 0}
 };
-static const u8 sAppleGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_5.4bpp");
+static const u8 sAppleGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_5.4bpp.lz");
 static const ax_sprite sAppleSprites5[] = {
 	{sAppleGfx5, 128}, 
 	{NULL, 0}
 };
-static const u8 sAppleGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_6.4bpp");
+static const u8 sAppleGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_6.4bpp.lz");
 static const ax_sprite sAppleSprites6[] = {
 	{sAppleGfx6, 128}, 
 	{NULL, 0}
 };
-static const u8 sAppleGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_7.4bpp");
+static const u8 sAppleGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_7.4bpp.lz");
 static const ax_sprite sAppleSprites7[] = {
 	{sAppleGfx7, 128}, 
 	{NULL, 0}
 };
-static const u8 sAppleGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_8.4bpp");
+static const u8 sAppleGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_8.4bpp.lz");
 static const ax_sprite sAppleSprites8[] = {
 	{sAppleGfx8, 128}, 
 	{NULL, 0}
 };
-static const u8 sAppleGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_9.4bpp");
+static const u8 sAppleGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_9.4bpp.lz");
 static const ax_sprite sAppleSprites9[] = {
 	{sAppleGfx9, 128}, 
 	{NULL, 0}
 };
-static const u8 sAppleGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_10.4bpp");
+static const u8 sAppleGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_10.4bpp.lz");
 static const ax_sprite sAppleSprites10[] = {
 	{sAppleGfx10, 128}, 
 	{NULL, 0}
 };
-static const u8 sAppleGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_11.4bpp");
+static const u8 sAppleGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_11.4bpp.lz");
 static const ax_sprite sAppleSprites11[] = {
 	{sAppleGfx11, 128}, 
 	{NULL, 0}
 };
-static const u8 sAppleGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_12.4bpp");
+static const u8 sAppleGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_12.4bpp.lz");
 static const ax_sprite sAppleSprites12[] = {
 	{sAppleGfx12, 128}, 
 	{NULL, 0}
 };
-static const u8 sAppleGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_13.4bpp");
+static const u8 sAppleGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Apple/sprite_13.4bpp.lz");
 static const ax_sprite sAppleSprites13[] = {
 	{sAppleGfx13, 128}, 
 	{NULL, 0}

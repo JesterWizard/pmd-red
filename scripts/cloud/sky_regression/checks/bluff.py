@@ -8,6 +8,7 @@ the game with EoS's data, not with numbers written here twice."""
 import re
 
 from game import ROOT, load_defines, load_enum_block
+from tileset import unpacked
 from harness import check, expect, fail
 
 FLOORS_H = ROOT / "src/data/sky_drenched_bluff_floors.h"
@@ -59,7 +60,6 @@ def bluff_boots(t):
 
 @check("bluff", "Every floor's tiles in VRAM are EoS's Drenched Bluff tileset (dungeon.bin #2); EoS floor layout")
 def bluff_tileset(t):
-    tiles = t.syms["sDrenchedBluffTiles"]
     words = int(re.search(r"sDrenchedBluffTiles\[(\d+)\]", TILESET_H.read_text()).group(1))
     want = None
     eos = eos_floors()
@@ -67,7 +67,8 @@ def bluff_tileset(t):
     for n in range(1, len(eos) + 1):
         f = yield from t.wait_event(f"floor_{n}")
         if want is None:
-            want = t.run.emu.read(tiles, 4 * words)
+            want = unpacked(t.run.emu, t.syms, "sDrenchedBluffTiles")
+            expect(len(want) == 4 * words, f"{len(want)} bytes of tiles, the header has {4 * words}")
         got = f.read(0x06008000, len(want))
         bad = sum(a != b for a, b in zip(got, want))
         if bad:

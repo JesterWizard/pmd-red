@@ -85,322 +85,322 @@ static const ax_anim sCrystalview4Anims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sCrystalview4Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_1.4bpp");
+static const u8 sCrystalview4Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_1.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites1[] = {
 	{sCrystalview4Gfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_2.4bpp");
+static const u8 sCrystalview4Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_2.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites2[] = {
 	{sCrystalview4Gfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_3.4bpp");
+static const u8 sCrystalview4Gfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_3.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites3[] = {
 	{sCrystalview4Gfx3, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_4.4bpp");
+static const u8 sCrystalview4Gfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_4.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites4[] = {
 	{sCrystalview4Gfx4, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_5.4bpp");
+static const u8 sCrystalview4Gfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_5.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites5[] = {
 	{sCrystalview4Gfx5, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_6.4bpp");
+static const u8 sCrystalview4Gfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_6.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites6[] = {
 	{sCrystalview4Gfx6, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_7.4bpp");
+static const u8 sCrystalview4Gfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_7.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites7[] = {
 	{sCrystalview4Gfx7, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_8.4bpp");
+static const u8 sCrystalview4Gfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_8.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites8[] = {
 	{sCrystalview4Gfx8, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_9.4bpp");
+static const u8 sCrystalview4Gfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_9.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites9[] = {
 	{sCrystalview4Gfx9, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_10.4bpp");
+static const u8 sCrystalview4Gfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_10.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites10[] = {
 	{sCrystalview4Gfx10, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_11.4bpp");
+static const u8 sCrystalview4Gfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_11.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites11[] = {
 	{sCrystalview4Gfx11, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_12.4bpp");
+static const u8 sCrystalview4Gfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_12.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites12[] = {
 	{sCrystalview4Gfx12, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_13.4bpp");
+static const u8 sCrystalview4Gfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_13.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites13[] = {
 	{sCrystalview4Gfx13, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_14.4bpp");
+static const u8 sCrystalview4Gfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_14.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites14[] = {
 	{sCrystalview4Gfx14, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_15.4bpp");
+static const u8 sCrystalview4Gfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_15.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites15[] = {
 	{sCrystalview4Gfx15, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_16.4bpp");
+static const u8 sCrystalview4Gfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_16.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites16[] = {
 	{sCrystalview4Gfx16, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_17.4bpp");
+static const u8 sCrystalview4Gfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_17.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites17[] = {
 	{sCrystalview4Gfx17, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_18.4bpp");
+static const u8 sCrystalview4Gfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_18.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites18[] = {
 	{sCrystalview4Gfx18, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_19.4bpp");
+static const u8 sCrystalview4Gfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_19.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites19[] = {
 	{sCrystalview4Gfx19, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_20.4bpp");
+static const u8 sCrystalview4Gfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_20.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites20[] = {
 	{sCrystalview4Gfx20, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_21.4bpp");
+static const u8 sCrystalview4Gfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_21.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites21[] = {
 	{sCrystalview4Gfx21, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_22.4bpp");
+static const u8 sCrystalview4Gfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_22.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites22[] = {
 	{sCrystalview4Gfx22, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_23.4bpp");
+static const u8 sCrystalview4Gfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_23.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites23[] = {
 	{sCrystalview4Gfx23, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_24.4bpp");
+static const u8 sCrystalview4Gfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_24.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites24[] = {
 	{sCrystalview4Gfx24, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_25.4bpp");
+static const u8 sCrystalview4Gfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_25.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites25[] = {
 	{sCrystalview4Gfx25, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_26.4bpp");
+static const u8 sCrystalview4Gfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_26.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites26[] = {
 	{sCrystalview4Gfx26, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_27.4bpp");
+static const u8 sCrystalview4Gfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_27.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites27[] = {
 	{sCrystalview4Gfx27, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_28.4bpp");
+static const u8 sCrystalview4Gfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_28.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites28[] = {
 	{sCrystalview4Gfx28, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_29.4bpp");
+static const u8 sCrystalview4Gfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_29.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites29[] = {
 	{sCrystalview4Gfx29, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_30.4bpp");
+static const u8 sCrystalview4Gfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_30.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites30[] = {
 	{sCrystalview4Gfx30, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_31.4bpp");
+static const u8 sCrystalview4Gfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_31.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites31[] = {
 	{sCrystalview4Gfx31, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_32.4bpp");
+static const u8 sCrystalview4Gfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_32.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites32[] = {
 	{sCrystalview4Gfx32, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_33.4bpp");
+static const u8 sCrystalview4Gfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_33.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites33[] = {
 	{sCrystalview4Gfx33, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_34.4bpp");
+static const u8 sCrystalview4Gfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_34.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites34[] = {
 	{sCrystalview4Gfx34, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_35.4bpp");
+static const u8 sCrystalview4Gfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_35.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites35[] = {
 	{sCrystalview4Gfx35, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_36.4bpp");
+static const u8 sCrystalview4Gfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_36.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites36[] = {
 	{sCrystalview4Gfx36, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_37.4bpp");
+static const u8 sCrystalview4Gfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_37.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites37[] = {
 	{sCrystalview4Gfx37, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_38.4bpp");
+static const u8 sCrystalview4Gfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_38.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites38[] = {
 	{sCrystalview4Gfx38, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_39.4bpp");
+static const u8 sCrystalview4Gfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_39.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites39[] = {
 	{sCrystalview4Gfx39, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_40.4bpp");
+static const u8 sCrystalview4Gfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_40.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites40[] = {
 	{sCrystalview4Gfx40, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_41.4bpp");
+static const u8 sCrystalview4Gfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_41.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites41[] = {
 	{sCrystalview4Gfx41, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx42[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_42.4bpp");
+static const u8 sCrystalview4Gfx42[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_42.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites42[] = {
 	{sCrystalview4Gfx42, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx43[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_43.4bpp");
+static const u8 sCrystalview4Gfx43[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_43.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites43[] = {
 	{sCrystalview4Gfx43, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx44[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_44.4bpp");
+static const u8 sCrystalview4Gfx44[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_44.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites44[] = {
 	{sCrystalview4Gfx44, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx45[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_45.4bpp");
+static const u8 sCrystalview4Gfx45[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_45.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites45[] = {
 	{sCrystalview4Gfx45, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx46[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_46.4bpp");
+static const u8 sCrystalview4Gfx46[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_46.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites46[] = {
 	{sCrystalview4Gfx46, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx47[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_47.4bpp");
+static const u8 sCrystalview4Gfx47[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_47.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites47[] = {
 	{sCrystalview4Gfx47, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx48[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_48.4bpp");
+static const u8 sCrystalview4Gfx48[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_48.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites48[] = {
 	{sCrystalview4Gfx48, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx49[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_49.4bpp");
+static const u8 sCrystalview4Gfx49[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_49.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites49[] = {
 	{sCrystalview4Gfx49, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx50[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_50.4bpp");
+static const u8 sCrystalview4Gfx50[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_50.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites50[] = {
 	{sCrystalview4Gfx50, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx51[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_51.4bpp");
+static const u8 sCrystalview4Gfx51[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_51.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites51[] = {
 	{sCrystalview4Gfx51, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx52[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_52.4bpp");
+static const u8 sCrystalview4Gfx52[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_52.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites52[] = {
 	{sCrystalview4Gfx52, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx53[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_53.4bpp");
+static const u8 sCrystalview4Gfx53[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_53.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites53[] = {
 	{sCrystalview4Gfx53, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx54[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_54.4bpp");
+static const u8 sCrystalview4Gfx54[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_54.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites54[] = {
 	{sCrystalview4Gfx54, 256}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx55[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_55.4bpp");
+static const u8 sCrystalview4Gfx55[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_55.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites55[] = {
 	{sCrystalview4Gfx55, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx56[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_56.4bpp");
+static const u8 sCrystalview4Gfx56[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_56.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites56[] = {
 	{sCrystalview4Gfx56, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx57[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_57.4bpp");
+static const u8 sCrystalview4Gfx57[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_57.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites57[] = {
 	{sCrystalview4Gfx57, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx58[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_58.4bpp");
+static const u8 sCrystalview4Gfx58[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_58.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites58[] = {
 	{sCrystalview4Gfx58, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx59[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_59.4bpp");
+static const u8 sCrystalview4Gfx59[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_59.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites59[] = {
 	{sCrystalview4Gfx59, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx60[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_60.4bpp");
+static const u8 sCrystalview4Gfx60[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_60.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites60[] = {
 	{sCrystalview4Gfx60, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx61[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_61.4bpp");
+static const u8 sCrystalview4Gfx61[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_61.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites61[] = {
 	{sCrystalview4Gfx61, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx62[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_62.4bpp");
+static const u8 sCrystalview4Gfx62[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_62.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites62[] = {
 	{sCrystalview4Gfx62, 512}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx63[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_63.4bpp");
+static const u8 sCrystalview4Gfx63[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_63.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites63[] = {
 	{sCrystalview4Gfx63, 128}, 
 	{NULL, 0}
 };
-static const u8 sCrystalview4Gfx64[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_64.4bpp");
+static const u8 sCrystalview4Gfx64[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Crystalview4/sprite_64.4bpp.lz");
 static const ax_sprite sCrystalview4Sprites64[] = {
 	{sCrystalview4Gfx64, 512}, 
 	{NULL, 0}

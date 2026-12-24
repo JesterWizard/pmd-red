@@ -56,177 +56,177 @@ static const ax_anim sMoonseaaAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sMoonseaaGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_1.4bpp");
+static const u8 sMoonseaaGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_1.4bpp.lz");
 static const ax_sprite sMoonseaaSprites1[] = {
 	{sMoonseaaGfx1, 256}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_2.4bpp");
+static const u8 sMoonseaaGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_2.4bpp.lz");
 static const ax_sprite sMoonseaaSprites2[] = {
 	{sMoonseaaGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_3.4bpp");
+static const u8 sMoonseaaGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_3.4bpp.lz");
 static const ax_sprite sMoonseaaSprites3[] = {
 	{sMoonseaaGfx3, 1024}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_4.4bpp");
+static const u8 sMoonseaaGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_4.4bpp.lz");
 static const ax_sprite sMoonseaaSprites4[] = {
 	{sMoonseaaGfx4, 256}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_5.4bpp");
+static const u8 sMoonseaaGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_5.4bpp.lz");
 static const ax_sprite sMoonseaaSprites5[] = {
 	{sMoonseaaGfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_6.4bpp");
+static const u8 sMoonseaaGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_6.4bpp.lz");
 static const ax_sprite sMoonseaaSprites6[] = {
 	{sMoonseaaGfx6, 256}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_7.4bpp");
+static const u8 sMoonseaaGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_7.4bpp.lz");
 static const ax_sprite sMoonseaaSprites7[] = {
 	{sMoonseaaGfx7, 1024}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_8.4bpp");
+static const u8 sMoonseaaGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_8.4bpp.lz");
 static const ax_sprite sMoonseaaSprites8[] = {
 	{sMoonseaaGfx8, 1024}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_9.4bpp");
+static const u8 sMoonseaaGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_9.4bpp.lz");
 static const ax_sprite sMoonseaaSprites9[] = {
 	{sMoonseaaGfx9, 1024}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_10.4bpp");
+static const u8 sMoonseaaGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_10.4bpp.lz");
 static const ax_sprite sMoonseaaSprites10[] = {
 	{sMoonseaaGfx10, 256}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_11.4bpp");
+static const u8 sMoonseaaGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_11.4bpp.lz");
 static const ax_sprite sMoonseaaSprites11[] = {
 	{sMoonseaaGfx11, 256}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_12.4bpp");
+static const u8 sMoonseaaGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_12.4bpp.lz");
 static const ax_sprite sMoonseaaSprites12[] = {
 	{sMoonseaaGfx12, 256}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_13.4bpp");
+static const u8 sMoonseaaGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_13.4bpp.lz");
 static const ax_sprite sMoonseaaSprites13[] = {
 	{sMoonseaaGfx13, 128}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_14.4bpp");
+static const u8 sMoonseaaGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_14.4bpp.lz");
 static const ax_sprite sMoonseaaSprites14[] = {
 	{sMoonseaaGfx14, 512}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_15.4bpp");
+static const u8 sMoonseaaGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_15.4bpp.lz");
 static const ax_sprite sMoonseaaSprites15[] = {
 	{sMoonseaaGfx15, 512}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_16.4bpp");
+static const u8 sMoonseaaGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_16.4bpp.lz");
 static const ax_sprite sMoonseaaSprites16[] = {
 	{sMoonseaaGfx16, 256}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_17.4bpp");
+static const u8 sMoonseaaGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_17.4bpp.lz");
 static const ax_sprite sMoonseaaSprites17[] = {
 	{sMoonseaaGfx17, 512}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_18.4bpp");
+static const u8 sMoonseaaGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_18.4bpp.lz");
 static const ax_sprite sMoonseaaSprites18[] = {
 	{sMoonseaaGfx18, 256}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_19.4bpp");
+static const u8 sMoonseaaGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_19.4bpp.lz");
 static const ax_sprite sMoonseaaSprites19[] = {
 	{sMoonseaaGfx19, 1024}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_20.4bpp");
+static const u8 sMoonseaaGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_20.4bpp.lz");
 static const ax_sprite sMoonseaaSprites20[] = {
 	{sMoonseaaGfx20, 1024}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_21.4bpp");
+static const u8 sMoonseaaGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_21.4bpp.lz");
 static const ax_sprite sMoonseaaSprites21[] = {
 	{sMoonseaaGfx21, 1024}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_22.4bpp");
+static const u8 sMoonseaaGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_22.4bpp.lz");
 static const ax_sprite sMoonseaaSprites22[] = {
 	{sMoonseaaGfx22, 256}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_23.4bpp");
+static const u8 sMoonseaaGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_23.4bpp.lz");
 static const ax_sprite sMoonseaaSprites23[] = {
 	{sMoonseaaGfx23, 256}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_24.4bpp");
+static const u8 sMoonseaaGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_24.4bpp.lz");
 static const ax_sprite sMoonseaaSprites24[] = {
 	{sMoonseaaGfx24, 256}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_25.4bpp");
+static const u8 sMoonseaaGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_25.4bpp.lz");
 static const ax_sprite sMoonseaaSprites25[] = {
 	{sMoonseaaGfx25, 128}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_26.4bpp");
+static const u8 sMoonseaaGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_26.4bpp.lz");
 static const ax_sprite sMoonseaaSprites26[] = {
 	{sMoonseaaGfx26, 512}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_27.4bpp");
+static const u8 sMoonseaaGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_27.4bpp.lz");
 static const ax_sprite sMoonseaaSprites27[] = {
 	{sMoonseaaGfx27, 512}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_28.4bpp");
+static const u8 sMoonseaaGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_28.4bpp.lz");
 static const ax_sprite sMoonseaaSprites28[] = {
 	{sMoonseaaGfx28, 256}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_29.4bpp");
+static const u8 sMoonseaaGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_29.4bpp.lz");
 static const ax_sprite sMoonseaaSprites29[] = {
 	{sMoonseaaGfx29, 512}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_30.4bpp");
+static const u8 sMoonseaaGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_30.4bpp.lz");
 static const ax_sprite sMoonseaaSprites30[] = {
 	{sMoonseaaGfx30, 256}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_31.4bpp");
+static const u8 sMoonseaaGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_31.4bpp.lz");
 static const ax_sprite sMoonseaaSprites31[] = {
 	{sMoonseaaGfx31, 1024}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_32.4bpp");
+static const u8 sMoonseaaGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_32.4bpp.lz");
 static const ax_sprite sMoonseaaSprites32[] = {
 	{sMoonseaaGfx32, 1024}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_33.4bpp");
+static const u8 sMoonseaaGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_33.4bpp.lz");
 static const ax_sprite sMoonseaaSprites33[] = {
 	{sMoonseaaGfx33, 1024}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_34.4bpp");
+static const u8 sMoonseaaGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_34.4bpp.lz");
 static const ax_sprite sMoonseaaSprites34[] = {
 	{sMoonseaaGfx34, 256}, 
 	{NULL, 0}
 };
-static const u8 sMoonseaaGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_35.4bpp");
+static const u8 sMoonseaaGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Moonseaa/sprite_35.4bpp.lz");
 static const ax_sprite sMoonseaaSprites35[] = {
 	{sMoonseaaGfx35, 256}, 
 	{NULL, 0}

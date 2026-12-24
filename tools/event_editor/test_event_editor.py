@@ -200,7 +200,7 @@ class OpeningFile(unittest.TestCase):
             o = b["offs"]
             self.assertIn(f"{{ sOpBlob_{b['name']}, sOpVer_{b['name']}, {b['num_frames']}, {b['tick']}, "
                           f"{{ {b['num_ver'][0]}, {b['num_ver'][1]} }}, 0, {o['frames']}, {o['objs']}, {o['bgsets']}, "
-                          f"{o['objsets']}, {o['objtiles']} }}", table)
+                          f"{o['objsets']}, {o['objtiles']}, sOpSec_{b['name']}, ", table)
 
     def test_trim(self):
         doc = opening.load_baked()

@@ -131,102 +131,102 @@ static const ax_anim sGuildgateAnims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sGuildgateGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_1.4bpp");
+static const u8 sGuildgateGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_1.4bpp.lz");
 static const ax_sprite sGuildgateSprites1[] = {
 	{sGuildgateGfx1, 256}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_2.4bpp");
+static const u8 sGuildgateGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_2.4bpp.lz");
 static const ax_sprite sGuildgateSprites2[] = {
 	{sGuildgateGfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_3.4bpp");
+static const u8 sGuildgateGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_3.4bpp.lz");
 static const ax_sprite sGuildgateSprites3[] = {
 	{sGuildgateGfx3, 512}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_4.4bpp");
+static const u8 sGuildgateGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_4.4bpp.lz");
 static const ax_sprite sGuildgateSprites4[] = {
 	{sGuildgateGfx4, 512}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_5.4bpp");
+static const u8 sGuildgateGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_5.4bpp.lz");
 static const ax_sprite sGuildgateSprites5[] = {
 	{sGuildgateGfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_6.4bpp");
+static const u8 sGuildgateGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_6.4bpp.lz");
 static const ax_sprite sGuildgateSprites6[] = {
 	{sGuildgateGfx6, 512}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_7.4bpp");
+static const u8 sGuildgateGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_7.4bpp.lz");
 static const ax_sprite sGuildgateSprites7[] = {
 	{sGuildgateGfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_8.4bpp");
+static const u8 sGuildgateGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_8.4bpp.lz");
 static const ax_sprite sGuildgateSprites8[] = {
 	{sGuildgateGfx8, 512}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_9.4bpp");
+static const u8 sGuildgateGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_9.4bpp.lz");
 static const ax_sprite sGuildgateSprites9[] = {
 	{sGuildgateGfx9, 512}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_10.4bpp");
+static const u8 sGuildgateGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_10.4bpp.lz");
 static const ax_sprite sGuildgateSprites10[] = {
 	{sGuildgateGfx10, 512}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_11.4bpp");
+static const u8 sGuildgateGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_11.4bpp.lz");
 static const ax_sprite sGuildgateSprites11[] = {
 	{sGuildgateGfx11, 512}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_12.4bpp");
+static const u8 sGuildgateGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_12.4bpp.lz");
 static const ax_sprite sGuildgateSprites12[] = {
 	{sGuildgateGfx12, 256}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_13.4bpp");
+static const u8 sGuildgateGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_13.4bpp.lz");
 static const ax_sprite sGuildgateSprites13[] = {
 	{sGuildgateGfx13, 256}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_14.4bpp");
+static const u8 sGuildgateGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_14.4bpp.lz");
 static const ax_sprite sGuildgateSprites14[] = {
 	{sGuildgateGfx14, 256}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_15.4bpp");
+static const u8 sGuildgateGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_15.4bpp.lz");
 static const ax_sprite sGuildgateSprites15[] = {
 	{sGuildgateGfx15, 256}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_16.4bpp");
+static const u8 sGuildgateGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_16.4bpp.lz");
 static const ax_sprite sGuildgateSprites16[] = {
 	{sGuildgateGfx16, 256}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_17.4bpp");
+static const u8 sGuildgateGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_17.4bpp.lz");
 static const ax_sprite sGuildgateSprites17[] = {
 	{sGuildgateGfx17, 256}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_18.4bpp");
+static const u8 sGuildgateGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_18.4bpp.lz");
 static const ax_sprite sGuildgateSprites18[] = {
 	{sGuildgateGfx18, 256}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_19.4bpp");
+static const u8 sGuildgateGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_19.4bpp.lz");
 static const ax_sprite sGuildgateSprites19[] = {
 	{sGuildgateGfx19, 256}, 
 	{NULL, 0}
 };
-static const u8 sGuildgateGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_20.4bpp");
+static const u8 sGuildgateGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildgate/sprite_20.4bpp.lz");
 static const ax_sprite sGuildgateSprites20[] = {
 	{sGuildgateGfx20, 256}, 
 	{NULL, 0}

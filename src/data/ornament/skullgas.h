@@ -121,212 +121,212 @@ static const ax_anim sSkullgasAnims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sSkullgasGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_1.4bpp");
+static const u8 sSkullgasGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_1.4bpp.lz");
 static const ax_sprite sSkullgasSprites1[] = {
 	{sSkullgasGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_2.4bpp");
+static const u8 sSkullgasGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_2.4bpp.lz");
 static const ax_sprite sSkullgasSprites2[] = {
 	{sSkullgasGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_3.4bpp");
+static const u8 sSkullgasGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_3.4bpp.lz");
 static const ax_sprite sSkullgasSprites3[] = {
 	{sSkullgasGfx3, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_4.4bpp");
+static const u8 sSkullgasGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_4.4bpp.lz");
 static const ax_sprite sSkullgasSprites4[] = {
 	{sSkullgasGfx4, 256}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_5.4bpp");
+static const u8 sSkullgasGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_5.4bpp.lz");
 static const ax_sprite sSkullgasSprites5[] = {
 	{sSkullgasGfx5, 256}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_6.4bpp");
+static const u8 sSkullgasGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_6.4bpp.lz");
 static const ax_sprite sSkullgasSprites6[] = {
 	{sSkullgasGfx6, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_7.4bpp");
+static const u8 sSkullgasGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_7.4bpp.lz");
 static const ax_sprite sSkullgasSprites7[] = {
 	{sSkullgasGfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_8.4bpp");
+static const u8 sSkullgasGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_8.4bpp.lz");
 static const ax_sprite sSkullgasSprites8[] = {
 	{sSkullgasGfx8, 256}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_9.4bpp");
+static const u8 sSkullgasGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_9.4bpp.lz");
 static const ax_sprite sSkullgasSprites9[] = {
 	{sSkullgasGfx9, 256}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_10.4bpp");
+static const u8 sSkullgasGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_10.4bpp.lz");
 static const ax_sprite sSkullgasSprites10[] = {
 	{sSkullgasGfx10, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_11.4bpp");
+static const u8 sSkullgasGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_11.4bpp.lz");
 static const ax_sprite sSkullgasSprites11[] = {
 	{sSkullgasGfx11, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_12.4bpp");
+static const u8 sSkullgasGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_12.4bpp.lz");
 static const ax_sprite sSkullgasSprites12[] = {
 	{sSkullgasGfx12, 256}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_13.4bpp");
+static const u8 sSkullgasGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_13.4bpp.lz");
 static const ax_sprite sSkullgasSprites13[] = {
 	{sSkullgasGfx13, 256}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_14.4bpp");
+static const u8 sSkullgasGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_14.4bpp.lz");
 static const ax_sprite sSkullgasSprites14[] = {
 	{sSkullgasGfx14, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_15.4bpp");
+static const u8 sSkullgasGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_15.4bpp.lz");
 static const ax_sprite sSkullgasSprites15[] = {
 	{sSkullgasGfx15, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_16.4bpp");
+static const u8 sSkullgasGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_16.4bpp.lz");
 static const ax_sprite sSkullgasSprites16[] = {
 	{sSkullgasGfx16, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_17.4bpp");
+static const u8 sSkullgasGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_17.4bpp.lz");
 static const ax_sprite sSkullgasSprites17[] = {
 	{sSkullgasGfx17, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_18.4bpp");
+static const u8 sSkullgasGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_18.4bpp.lz");
 static const ax_sprite sSkullgasSprites18[] = {
 	{sSkullgasGfx18, 256}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_19.4bpp");
+static const u8 sSkullgasGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_19.4bpp.lz");
 static const ax_sprite sSkullgasSprites19[] = {
 	{sSkullgasGfx19, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_20.4bpp");
+static const u8 sSkullgasGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_20.4bpp.lz");
 static const ax_sprite sSkullgasSprites20[] = {
 	{sSkullgasGfx20, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_21.4bpp");
+static const u8 sSkullgasGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_21.4bpp.lz");
 static const ax_sprite sSkullgasSprites21[] = {
 	{sSkullgasGfx21, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_22.4bpp");
+static const u8 sSkullgasGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_22.4bpp.lz");
 static const ax_sprite sSkullgasSprites22[] = {
 	{sSkullgasGfx22, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_23.4bpp");
+static const u8 sSkullgasGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_23.4bpp.lz");
 static const ax_sprite sSkullgasSprites23[] = {
 	{sSkullgasGfx23, 256}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_24.4bpp");
+static const u8 sSkullgasGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_24.4bpp.lz");
 static const ax_sprite sSkullgasSprites24[] = {
 	{sSkullgasGfx24, 256}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_25.4bpp");
+static const u8 sSkullgasGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_25.4bpp.lz");
 static const ax_sprite sSkullgasSprites25[] = {
 	{sSkullgasGfx25, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_26.4bpp");
+static const u8 sSkullgasGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_26.4bpp.lz");
 static const ax_sprite sSkullgasSprites26[] = {
 	{sSkullgasGfx26, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_27.4bpp");
+static const u8 sSkullgasGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_27.4bpp.lz");
 static const ax_sprite sSkullgasSprites27[] = {
 	{sSkullgasGfx27, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_28.4bpp");
+static const u8 sSkullgasGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_28.4bpp.lz");
 static const ax_sprite sSkullgasSprites28[] = {
 	{sSkullgasGfx28, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_29.4bpp");
+static const u8 sSkullgasGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_29.4bpp.lz");
 static const ax_sprite sSkullgasSprites29[] = {
 	{sSkullgasGfx29, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_30.4bpp");
+static const u8 sSkullgasGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_30.4bpp.lz");
 static const ax_sprite sSkullgasSprites30[] = {
 	{sSkullgasGfx30, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_31.4bpp");
+static const u8 sSkullgasGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_31.4bpp.lz");
 static const ax_sprite sSkullgasSprites31[] = {
 	{sSkullgasGfx31, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_32.4bpp");
+static const u8 sSkullgasGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_32.4bpp.lz");
 static const ax_sprite sSkullgasSprites32[] = {
 	{sSkullgasGfx32, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_33.4bpp");
+static const u8 sSkullgasGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_33.4bpp.lz");
 static const ax_sprite sSkullgasSprites33[] = {
 	{sSkullgasGfx33, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_34.4bpp");
+static const u8 sSkullgasGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_34.4bpp.lz");
 static const ax_sprite sSkullgasSprites34[] = {
 	{sSkullgasGfx34, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_35.4bpp");
+static const u8 sSkullgasGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_35.4bpp.lz");
 static const ax_sprite sSkullgasSprites35[] = {
 	{sSkullgasGfx35, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_36.4bpp");
+static const u8 sSkullgasGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_36.4bpp.lz");
 static const ax_sprite sSkullgasSprites36[] = {
 	{sSkullgasGfx36, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_37.4bpp");
+static const u8 sSkullgasGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_37.4bpp.lz");
 static const ax_sprite sSkullgasSprites37[] = {
 	{sSkullgasGfx37, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_38.4bpp");
+static const u8 sSkullgasGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_38.4bpp.lz");
 static const ax_sprite sSkullgasSprites38[] = {
 	{sSkullgasGfx38, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_39.4bpp");
+static const u8 sSkullgasGfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_39.4bpp.lz");
 static const ax_sprite sSkullgasSprites39[] = {
 	{sSkullgasGfx39, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_40.4bpp");
+static const u8 sSkullgasGfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_40.4bpp.lz");
 static const ax_sprite sSkullgasSprites40[] = {
 	{sSkullgasGfx40, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_41.4bpp");
+static const u8 sSkullgasGfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_41.4bpp.lz");
 static const ax_sprite sSkullgasSprites41[] = {
 	{sSkullgasGfx41, 512}, 
 	{NULL, 0}
 };
-static const u8 sSkullgasGfx42[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_42.4bpp");
+static const u8 sSkullgasGfx42[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Skullgas/sprite_42.4bpp.lz");
 static const ax_sprite sSkullgasSprites42[] = {
 	{sSkullgasGfx42, 512}, 
 	{NULL, 0}

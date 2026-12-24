@@ -13,7 +13,7 @@ static const ax_anim sRelicfragmentAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sRelicfragmentGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Relicfragment/sprite_1.4bpp");
+static const u8 sRelicfragmentGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Relicfragment/sprite_1.4bpp.lz");
 static const ax_sprite sRelicfragmentSprites1[] = {
 	{sRelicfragmentGfx1, 128}, 
 	{NULL, 0}

@@ -446,147 +446,147 @@ static const ax_anim sSpiritswirlAnims_1_6[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sSpiritswirlGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_1.4bpp");
+static const u8 sSpiritswirlGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_1.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites1[] = {
 	{sSpiritswirlGfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_2.4bpp");
+static const u8 sSpiritswirlGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_2.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites2[] = {
 	{sSpiritswirlGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_3.4bpp");
+static const u8 sSpiritswirlGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_3.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites3[] = {
 	{sSpiritswirlGfx3, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_4.4bpp");
+static const u8 sSpiritswirlGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_4.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites4[] = {
 	{sSpiritswirlGfx4, 128}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_5.4bpp");
+static const u8 sSpiritswirlGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_5.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites5[] = {
 	{sSpiritswirlGfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_6.4bpp");
+static const u8 sSpiritswirlGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_6.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites6[] = {
 	{sSpiritswirlGfx6, 128}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_7.4bpp");
+static const u8 sSpiritswirlGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_7.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites7[] = {
 	{sSpiritswirlGfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_8.4bpp");
+static const u8 sSpiritswirlGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_8.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites8[] = {
 	{sSpiritswirlGfx8, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_9.4bpp");
+static const u8 sSpiritswirlGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_9.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites9[] = {
 	{sSpiritswirlGfx9, 128}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_10.4bpp");
+static const u8 sSpiritswirlGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_10.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites10[] = {
 	{sSpiritswirlGfx10, 128}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_11.4bpp");
+static const u8 sSpiritswirlGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_11.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites11[] = {
 	{sSpiritswirlGfx11, 128}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_12.4bpp");
+static const u8 sSpiritswirlGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_12.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites12[] = {
 	{sSpiritswirlGfx12, 128}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_13.4bpp");
+static const u8 sSpiritswirlGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_13.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites13[] = {
 	{sSpiritswirlGfx13, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_14.4bpp");
+static const u8 sSpiritswirlGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_14.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites14[] = {
 	{sSpiritswirlGfx14, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_15.4bpp");
+static const u8 sSpiritswirlGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_15.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites15[] = {
 	{sSpiritswirlGfx15, 256}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_16.4bpp");
+static const u8 sSpiritswirlGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_16.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites16[] = {
 	{sSpiritswirlGfx16, 256}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_17.4bpp");
+static const u8 sSpiritswirlGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_17.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites17[] = {
 	{sSpiritswirlGfx17, 256}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_18.4bpp");
+static const u8 sSpiritswirlGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_18.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites18[] = {
 	{sSpiritswirlGfx18, 256}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_19.4bpp");
+static const u8 sSpiritswirlGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_19.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites19[] = {
 	{sSpiritswirlGfx19, 256}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_20.4bpp");
+static const u8 sSpiritswirlGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_20.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites20[] = {
 	{sSpiritswirlGfx20, 128}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_21.4bpp");
+static const u8 sSpiritswirlGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_21.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites21[] = {
 	{sSpiritswirlGfx21, 256}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_22.4bpp");
+static const u8 sSpiritswirlGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_22.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites22[] = {
 	{sSpiritswirlGfx22, 256}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_23.4bpp");
+static const u8 sSpiritswirlGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_23.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites23[] = {
 	{sSpiritswirlGfx23, 128}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_24.4bpp");
+static const u8 sSpiritswirlGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_24.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites24[] = {
 	{sSpiritswirlGfx24, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_25.4bpp");
+static const u8 sSpiritswirlGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_25.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites25[] = {
 	{sSpiritswirlGfx25, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_26.4bpp");
+static const u8 sSpiritswirlGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_26.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites26[] = {
 	{sSpiritswirlGfx26, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_27.4bpp");
+static const u8 sSpiritswirlGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_27.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites27[] = {
 	{sSpiritswirlGfx27, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_28.4bpp");
+static const u8 sSpiritswirlGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_28.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites28[] = {
 	{sSpiritswirlGfx28, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpiritswirlGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_29.4bpp");
+static const u8 sSpiritswirlGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Spiritswirl/sprite_29.4bpp.lz");
 static const ax_sprite sSpiritswirlSprites29[] = {
 	{sSpiritswirlGfx29, 512}, 
 	{NULL, 0}

@@ -129,257 +129,257 @@ static const ax_anim sPassageoftimeAnims_1_3[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sPassageoftimeGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_1.4bpp");
+static const u8 sPassageoftimeGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_1.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites1[] = {
 	{sPassageoftimeGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_2.4bpp");
+static const u8 sPassageoftimeGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_2.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites2[] = {
 	{sPassageoftimeGfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_3.4bpp");
+static const u8 sPassageoftimeGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_3.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites3[] = {
 	{sPassageoftimeGfx3, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_4.4bpp");
+static const u8 sPassageoftimeGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_4.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites4[] = {
 	{sPassageoftimeGfx4, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_5.4bpp");
+static const u8 sPassageoftimeGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_5.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites5[] = {
 	{sPassageoftimeGfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_6.4bpp");
+static const u8 sPassageoftimeGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_6.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites6[] = {
 	{sPassageoftimeGfx6, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_7.4bpp");
+static const u8 sPassageoftimeGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_7.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites7[] = {
 	{sPassageoftimeGfx7, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_8.4bpp");
+static const u8 sPassageoftimeGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_8.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites8[] = {
 	{sPassageoftimeGfx8, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_9.4bpp");
+static const u8 sPassageoftimeGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_9.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites9[] = {
 	{sPassageoftimeGfx9, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_10.4bpp");
+static const u8 sPassageoftimeGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_10.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites10[] = {
 	{sPassageoftimeGfx10, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_11.4bpp");
+static const u8 sPassageoftimeGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_11.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites11[] = {
 	{sPassageoftimeGfx11, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_12.4bpp");
+static const u8 sPassageoftimeGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_12.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites12[] = {
 	{sPassageoftimeGfx12, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_13.4bpp");
+static const u8 sPassageoftimeGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_13.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites13[] = {
 	{sPassageoftimeGfx13, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_14.4bpp");
+static const u8 sPassageoftimeGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_14.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites14[] = {
 	{sPassageoftimeGfx14, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_15.4bpp");
+static const u8 sPassageoftimeGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_15.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites15[] = {
 	{sPassageoftimeGfx15, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_16.4bpp");
+static const u8 sPassageoftimeGfx16[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_16.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites16[] = {
 	{sPassageoftimeGfx16, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_17.4bpp");
+static const u8 sPassageoftimeGfx17[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_17.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites17[] = {
 	{sPassageoftimeGfx17, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_18.4bpp");
+static const u8 sPassageoftimeGfx18[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_18.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites18[] = {
 	{sPassageoftimeGfx18, 128}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_19.4bpp");
+static const u8 sPassageoftimeGfx19[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_19.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites19[] = {
 	{sPassageoftimeGfx19, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_20.4bpp");
+static const u8 sPassageoftimeGfx20[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_20.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites20[] = {
 	{sPassageoftimeGfx20, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_21.4bpp");
+static const u8 sPassageoftimeGfx21[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_21.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites21[] = {
 	{sPassageoftimeGfx21, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_22.4bpp");
+static const u8 sPassageoftimeGfx22[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_22.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites22[] = {
 	{sPassageoftimeGfx22, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_23.4bpp");
+static const u8 sPassageoftimeGfx23[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_23.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites23[] = {
 	{sPassageoftimeGfx23, 128}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_24.4bpp");
+static const u8 sPassageoftimeGfx24[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_24.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites24[] = {
 	{sPassageoftimeGfx24, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_25.4bpp");
+static const u8 sPassageoftimeGfx25[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_25.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites25[] = {
 	{sPassageoftimeGfx25, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_26.4bpp");
+static const u8 sPassageoftimeGfx26[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_26.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites26[] = {
 	{sPassageoftimeGfx26, 128}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_27.4bpp");
+static const u8 sPassageoftimeGfx27[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_27.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites27[] = {
 	{sPassageoftimeGfx27, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_28.4bpp");
+static const u8 sPassageoftimeGfx28[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_28.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites28[] = {
 	{sPassageoftimeGfx28, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_29.4bpp");
+static const u8 sPassageoftimeGfx29[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_29.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites29[] = {
 	{sPassageoftimeGfx29, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_30.4bpp");
+static const u8 sPassageoftimeGfx30[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_30.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites30[] = {
 	{sPassageoftimeGfx30, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_31.4bpp");
+static const u8 sPassageoftimeGfx31[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_31.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites31[] = {
 	{sPassageoftimeGfx31, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_32.4bpp");
+static const u8 sPassageoftimeGfx32[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_32.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites32[] = {
 	{sPassageoftimeGfx32, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_33.4bpp");
+static const u8 sPassageoftimeGfx33[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_33.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites33[] = {
 	{sPassageoftimeGfx33, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_34.4bpp");
+static const u8 sPassageoftimeGfx34[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_34.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites34[] = {
 	{sPassageoftimeGfx34, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_35.4bpp");
+static const u8 sPassageoftimeGfx35[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_35.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites35[] = {
 	{sPassageoftimeGfx35, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_36.4bpp");
+static const u8 sPassageoftimeGfx36[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_36.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites36[] = {
 	{sPassageoftimeGfx36, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_37.4bpp");
+static const u8 sPassageoftimeGfx37[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_37.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites37[] = {
 	{sPassageoftimeGfx37, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_38.4bpp");
+static const u8 sPassageoftimeGfx38[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_38.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites38[] = {
 	{sPassageoftimeGfx38, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_39.4bpp");
+static const u8 sPassageoftimeGfx39[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_39.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites39[] = {
 	{sPassageoftimeGfx39, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_40.4bpp");
+static const u8 sPassageoftimeGfx40[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_40.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites40[] = {
 	{sPassageoftimeGfx40, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_41.4bpp");
+static const u8 sPassageoftimeGfx41[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_41.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites41[] = {
 	{sPassageoftimeGfx41, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx42[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_42.4bpp");
+static const u8 sPassageoftimeGfx42[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_42.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites42[] = {
 	{sPassageoftimeGfx42, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx43[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_43.4bpp");
+static const u8 sPassageoftimeGfx43[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_43.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites43[] = {
 	{sPassageoftimeGfx43, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx44[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_44.4bpp");
+static const u8 sPassageoftimeGfx44[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_44.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites44[] = {
 	{sPassageoftimeGfx44, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx45[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_45.4bpp");
+static const u8 sPassageoftimeGfx45[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_45.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites45[] = {
 	{sPassageoftimeGfx45, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx46[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_46.4bpp");
+static const u8 sPassageoftimeGfx46[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_46.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites46[] = {
 	{sPassageoftimeGfx46, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx47[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_47.4bpp");
+static const u8 sPassageoftimeGfx47[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_47.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites47[] = {
 	{sPassageoftimeGfx47, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx48[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_48.4bpp");
+static const u8 sPassageoftimeGfx48[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_48.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites48[] = {
 	{sPassageoftimeGfx48, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx49[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_49.4bpp");
+static const u8 sPassageoftimeGfx49[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_49.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites49[] = {
 	{sPassageoftimeGfx49, 512}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx50[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_50.4bpp");
+static const u8 sPassageoftimeGfx50[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_50.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites50[] = {
 	{sPassageoftimeGfx50, 256}, 
 	{NULL, 0}
 };
-static const u8 sPassageoftimeGfx51[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_51.4bpp");
+static const u8 sPassageoftimeGfx51[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Passageoftime/sprite_51.4bpp.lz");
 static const ax_sprite sPassageoftimeSprites51[] = {
 	{sPassageoftimeGfx51, 256}, 
 	{NULL, 0}

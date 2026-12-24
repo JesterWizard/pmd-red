@@ -761,7 +761,7 @@ def write_ax_header(model: Model, name: str, gfx_dir: Path, hdr_path: Path,
         n = sid + 1
         w = sprite_png_width(model, sid)
         tiles_to_png(data, w, model.palette).save(gfx_dir / f"sprite_{n}.png")
-        ext = "4bpp" if ornament else "4bpp.lz"
+        ext = "4bpp.lz"
         L.append(f'static const u8 s{N}Gfx{n}[] ALIGNED(4) = INCBIN_U8("{gfx_rel}/sprite_{n}.{ext}");')
         L.append(f"static const ax_sprite s{N}Sprites{n}[] = {{")
         L.append(f"\t{{s{N}Gfx{n}, {len(data)}}}, ")

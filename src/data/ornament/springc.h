@@ -36,27 +36,27 @@ static const ax_anim sSpringcAnims_1_2[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sSpringcGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springc/sprite_1.4bpp");
+static const u8 sSpringcGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springc/sprite_1.4bpp.lz");
 static const ax_sprite sSpringcSprites1[] = {
 	{sSpringcGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpringcGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springc/sprite_2.4bpp");
+static const u8 sSpringcGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springc/sprite_2.4bpp.lz");
 static const ax_sprite sSpringcSprites2[] = {
 	{sSpringcGfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpringcGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springc/sprite_3.4bpp");
+static const u8 sSpringcGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springc/sprite_3.4bpp.lz");
 static const ax_sprite sSpringcSprites3[] = {
 	{sSpringcGfx3, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpringcGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springc/sprite_4.4bpp");
+static const u8 sSpringcGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springc/sprite_4.4bpp.lz");
 static const ax_sprite sSpringcSprites4[] = {
 	{sSpringcGfx4, 512}, 
 	{NULL, 0}
 };
-static const u8 sSpringcGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springc/sprite_5.4bpp");
+static const u8 sSpringcGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Springc/sprite_5.4bpp.lz");
 static const ax_sprite sSpringcSprites5[] = {
 	{sSpringcGfx5, 512}, 
 	{NULL, 0}

@@ -16,22 +16,22 @@ static const ax_anim sSharpedoboulderAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sSharpedoboulderGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Sharpedoboulder/sprite_1.4bpp");
+static const u8 sSharpedoboulderGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Sharpedoboulder/sprite_1.4bpp.lz");
 static const ax_sprite sSharpedoboulderSprites1[] = {
 	{sSharpedoboulderGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sSharpedoboulderGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Sharpedoboulder/sprite_2.4bpp");
+static const u8 sSharpedoboulderGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Sharpedoboulder/sprite_2.4bpp.lz");
 static const ax_sprite sSharpedoboulderSprites2[] = {
 	{sSharpedoboulderGfx2, 512}, 
 	{NULL, 0}
 };
-static const u8 sSharpedoboulderGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Sharpedoboulder/sprite_3.4bpp");
+static const u8 sSharpedoboulderGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Sharpedoboulder/sprite_3.4bpp.lz");
 static const ax_sprite sSharpedoboulderSprites3[] = {
 	{sSharpedoboulderGfx3, 256}, 
 	{NULL, 0}
 };
-static const u8 sSharpedoboulderGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Sharpedoboulder/sprite_4.4bpp");
+static const u8 sSharpedoboulderGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Sharpedoboulder/sprite_4.4bpp.lz");
 static const ax_sprite sSharpedoboulderSprites4[] = {
 	{sSharpedoboulderGfx4, 256}, 
 	{NULL, 0}

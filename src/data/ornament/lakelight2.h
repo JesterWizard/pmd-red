@@ -28,17 +28,17 @@ static const ax_anim sLakelight2Anims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sLakelight2Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakelight2/sprite_1.4bpp");
+static const u8 sLakelight2Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakelight2/sprite_1.4bpp.lz");
 static const ax_sprite sLakelight2Sprites1[] = {
 	{sLakelight2Gfx1, 128}, 
 	{NULL, 0}
 };
-static const u8 sLakelight2Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakelight2/sprite_2.4bpp");
+static const u8 sLakelight2Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakelight2/sprite_2.4bpp.lz");
 static const ax_sprite sLakelight2Sprites2[] = {
 	{sLakelight2Gfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sLakelight2Gfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakelight2/sprite_3.4bpp");
+static const u8 sLakelight2Gfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lakelight2/sprite_3.4bpp.lz");
 static const ax_sprite sLakelight2Sprites3[] = {
 	{sLakelight2Gfx3, 128}, 
 	{NULL, 0}

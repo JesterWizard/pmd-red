@@ -13,7 +13,7 @@ static const ax_anim sV24p01a3Anims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sV24p01a3Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/V24p01a3/sprite_1.4bpp");
+static const u8 sV24p01a3Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/V24p01a3/sprite_1.4bpp.lz");
 static const ax_sprite sV24p01a3Sprites1[] = {
 	{sV24p01a3Gfx1, 512}, 
 	{NULL, 0}

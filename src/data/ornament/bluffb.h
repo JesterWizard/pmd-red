@@ -32,42 +32,42 @@ static const ax_anim sBluffbAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sBluffbGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffb/sprite_1.4bpp");
+static const u8 sBluffbGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffb/sprite_1.4bpp.lz");
 static const ax_sprite sBluffbSprites1[] = {
 	{sBluffbGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sBluffbGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffb/sprite_2.4bpp");
+static const u8 sBluffbGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffb/sprite_2.4bpp.lz");
 static const ax_sprite sBluffbSprites2[] = {
 	{sBluffbGfx2, 256}, 
 	{NULL, 0}
 };
-static const u8 sBluffbGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffb/sprite_3.4bpp");
+static const u8 sBluffbGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffb/sprite_3.4bpp.lz");
 static const ax_sprite sBluffbSprites3[] = {
 	{sBluffbGfx3, 512}, 
 	{NULL, 0}
 };
-static const u8 sBluffbGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffb/sprite_4.4bpp");
+static const u8 sBluffbGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffb/sprite_4.4bpp.lz");
 static const ax_sprite sBluffbSprites4[] = {
 	{sBluffbGfx4, 256}, 
 	{NULL, 0}
 };
-static const u8 sBluffbGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffb/sprite_5.4bpp");
+static const u8 sBluffbGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffb/sprite_5.4bpp.lz");
 static const ax_sprite sBluffbSprites5[] = {
 	{sBluffbGfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sBluffbGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffb/sprite_6.4bpp");
+static const u8 sBluffbGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffb/sprite_6.4bpp.lz");
 static const ax_sprite sBluffbSprites6[] = {
 	{sBluffbGfx6, 256}, 
 	{NULL, 0}
 };
-static const u8 sBluffbGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffb/sprite_7.4bpp");
+static const u8 sBluffbGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffb/sprite_7.4bpp.lz");
 static const ax_sprite sBluffbSprites7[] = {
 	{sBluffbGfx7, 512}, 
 	{NULL, 0}
 };
-static const u8 sBluffbGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffb/sprite_8.4bpp");
+static const u8 sBluffbGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Bluffb/sprite_8.4bpp.lz");
 static const ax_sprite sBluffbSprites8[] = {
 	{sBluffbGfx8, 256}, 
 	{NULL, 0}

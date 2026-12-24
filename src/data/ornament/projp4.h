@@ -38,12 +38,12 @@ static const ax_anim sProjp4Anims_1_3[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sProjp4Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp4/sprite_1.4bpp");
+static const u8 sProjp4Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp4/sprite_1.4bpp.lz");
 static const ax_sprite sProjp4Sprites1[] = {
 	{sProjp4Gfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sProjp4Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp4/sprite_2.4bpp");
+static const u8 sProjp4Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Projp4/sprite_2.4bpp.lz");
 static const ax_sprite sProjp4Sprites2[] = {
 	{sProjp4Gfx2, 512}, 
 	{NULL, 0}

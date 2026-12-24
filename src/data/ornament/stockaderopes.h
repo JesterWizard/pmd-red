@@ -58,77 +58,77 @@ static const ax_anim sStockaderopesAnims_1_4[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sStockaderopesGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_1.4bpp");
+static const u8 sStockaderopesGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_1.4bpp.lz");
 static const ax_sprite sStockaderopesSprites1[] = {
 	{sStockaderopesGfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sStockaderopesGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_2.4bpp");
+static const u8 sStockaderopesGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_2.4bpp.lz");
 static const ax_sprite sStockaderopesSprites2[] = {
 	{sStockaderopesGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockaderopesGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_3.4bpp");
+static const u8 sStockaderopesGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_3.4bpp.lz");
 static const ax_sprite sStockaderopesSprites3[] = {
 	{sStockaderopesGfx3, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockaderopesGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_4.4bpp");
+static const u8 sStockaderopesGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_4.4bpp.lz");
 static const ax_sprite sStockaderopesSprites4[] = {
 	{sStockaderopesGfx4, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockaderopesGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_5.4bpp");
+static const u8 sStockaderopesGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_5.4bpp.lz");
 static const ax_sprite sStockaderopesSprites5[] = {
 	{sStockaderopesGfx5, 512}, 
 	{NULL, 0}
 };
-static const u8 sStockaderopesGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_6.4bpp");
+static const u8 sStockaderopesGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_6.4bpp.lz");
 static const ax_sprite sStockaderopesSprites6[] = {
 	{sStockaderopesGfx6, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockaderopesGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_7.4bpp");
+static const u8 sStockaderopesGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_7.4bpp.lz");
 static const ax_sprite sStockaderopesSprites7[] = {
 	{sStockaderopesGfx7, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockaderopesGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_8.4bpp");
+static const u8 sStockaderopesGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_8.4bpp.lz");
 static const ax_sprite sStockaderopesSprites8[] = {
 	{sStockaderopesGfx8, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockaderopesGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_9.4bpp");
+static const u8 sStockaderopesGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_9.4bpp.lz");
 static const ax_sprite sStockaderopesSprites9[] = {
 	{sStockaderopesGfx9, 512}, 
 	{NULL, 0}
 };
-static const u8 sStockaderopesGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_10.4bpp");
+static const u8 sStockaderopesGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_10.4bpp.lz");
 static const ax_sprite sStockaderopesSprites10[] = {
 	{sStockaderopesGfx10, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockaderopesGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_11.4bpp");
+static const u8 sStockaderopesGfx11[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_11.4bpp.lz");
 static const ax_sprite sStockaderopesSprites11[] = {
 	{sStockaderopesGfx11, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockaderopesGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_12.4bpp");
+static const u8 sStockaderopesGfx12[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_12.4bpp.lz");
 static const ax_sprite sStockaderopesSprites12[] = {
 	{sStockaderopesGfx12, 256}, 
 	{NULL, 0}
 };
-static const u8 sStockaderopesGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_13.4bpp");
+static const u8 sStockaderopesGfx13[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_13.4bpp.lz");
 static const ax_sprite sStockaderopesSprites13[] = {
 	{sStockaderopesGfx13, 128}, 
 	{NULL, 0}
 };
-static const u8 sStockaderopesGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_14.4bpp");
+static const u8 sStockaderopesGfx14[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_14.4bpp.lz");
 static const ax_sprite sStockaderopesSprites14[] = {
 	{sStockaderopesGfx14, 256}, 
 	{NULL, 0}
 };
-static const u8 sStockaderopesGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_15.4bpp");
+static const u8 sStockaderopesGfx15[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Stockaderopes/sprite_15.4bpp.lz");
 static const ax_sprite sStockaderopesSprites15[] = {
 	{sStockaderopesGfx15, 128}, 
 	{NULL, 0}

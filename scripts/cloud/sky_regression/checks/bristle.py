@@ -14,6 +14,7 @@ with EoS's data."""
 import re
 
 from game import ROOT, load_defines, load_enum_block
+from tileset import unpacked
 from harness import check, expect, fail
 from checks.dungeon import MUS_BOSS
 
@@ -77,7 +78,8 @@ def eos_floors(path):
 
 def tiles_match(t, f, sym, header):
     words = int(re.search(sym + r"\[(\d+)\]", header.read_text()).group(1))
-    want = t.run.emu.read(t.syms[sym], 4 * words)
+    want = unpacked(t.run.emu, t.syms, sym)
+    expect(len(want) == 4 * words, f"{sym}: {len(want)} bytes unpacked, the header has {4 * words}")
     got = f.read(0x06008000, len(want))
     return sum(a != b for a, b in zip(got, want)), len(want)
 

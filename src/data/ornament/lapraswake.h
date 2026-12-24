@@ -40,52 +40,52 @@ static const ax_anim sLapraswakeAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sLapraswakeGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_1.4bpp");
+static const u8 sLapraswakeGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_1.4bpp.lz");
 static const ax_sprite sLapraswakeSprites1[] = {
 	{sLapraswakeGfx1, 256}, 
 	{NULL, 0}
 };
-static const u8 sLapraswakeGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_2.4bpp");
+static const u8 sLapraswakeGfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_2.4bpp.lz");
 static const ax_sprite sLapraswakeSprites2[] = {
 	{sLapraswakeGfx2, 128}, 
 	{NULL, 0}
 };
-static const u8 sLapraswakeGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_3.4bpp");
+static const u8 sLapraswakeGfx3[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_3.4bpp.lz");
 static const ax_sprite sLapraswakeSprites3[] = {
 	{sLapraswakeGfx3, 256}, 
 	{NULL, 0}
 };
-static const u8 sLapraswakeGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_4.4bpp");
+static const u8 sLapraswakeGfx4[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_4.4bpp.lz");
 static const ax_sprite sLapraswakeSprites4[] = {
 	{sLapraswakeGfx4, 128}, 
 	{NULL, 0}
 };
-static const u8 sLapraswakeGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_5.4bpp");
+static const u8 sLapraswakeGfx5[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_5.4bpp.lz");
 static const ax_sprite sLapraswakeSprites5[] = {
 	{sLapraswakeGfx5, 256}, 
 	{NULL, 0}
 };
-static const u8 sLapraswakeGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_6.4bpp");
+static const u8 sLapraswakeGfx6[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_6.4bpp.lz");
 static const ax_sprite sLapraswakeSprites6[] = {
 	{sLapraswakeGfx6, 128}, 
 	{NULL, 0}
 };
-static const u8 sLapraswakeGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_7.4bpp");
+static const u8 sLapraswakeGfx7[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_7.4bpp.lz");
 static const ax_sprite sLapraswakeSprites7[] = {
 	{sLapraswakeGfx7, 256}, 
 	{NULL, 0}
 };
-static const u8 sLapraswakeGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_8.4bpp");
+static const u8 sLapraswakeGfx8[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_8.4bpp.lz");
 static const ax_sprite sLapraswakeSprites8[] = {
 	{sLapraswakeGfx8, 128}, 
 	{NULL, 0}
 };
-static const u8 sLapraswakeGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_9.4bpp");
+static const u8 sLapraswakeGfx9[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_9.4bpp.lz");
 static const ax_sprite sLapraswakeSprites9[] = {
 	{sLapraswakeGfx9, 256}, 
 	{NULL, 0}
 };
-static const u8 sLapraswakeGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_10.4bpp");
+static const u8 sLapraswakeGfx10[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Lapraswake/sprite_10.4bpp.lz");
 static const ax_sprite sLapraswakeSprites10[] = {
 	{sLapraswakeGfx10, 128}, 
 	{NULL, 0}

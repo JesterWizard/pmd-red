@@ -14,12 +14,12 @@ static const ax_anim sV24p04a3Anims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sV24p04a3Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/V24p04a3/sprite_1.4bpp");
+static const u8 sV24p04a3Gfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/V24p04a3/sprite_1.4bpp.lz");
 static const ax_sprite sV24p04a3Sprites1[] = {
 	{sV24p04a3Gfx1, 512}, 
 	{NULL, 0}
 };
-static const u8 sV24p04a3Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/V24p04a3/sprite_2.4bpp");
+static const u8 sV24p04a3Gfx2[] ALIGNED(4) = INCBIN_U8("graphics/ornament/V24p04a3/sprite_2.4bpp.lz");
 static const ax_sprite sV24p04a3Sprites2[] = {
 	{sV24p04a3Gfx2, 512}, 
 	{NULL, 0}

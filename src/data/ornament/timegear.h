@@ -48,7 +48,7 @@ static const ax_anim sTimegearAnims_1_4[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sTimegearGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegear/sprite_1.4bpp");
+static const u8 sTimegearGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Timegear/sprite_1.4bpp.lz");
 static const ax_sprite sTimegearSprites1[] = {
 	{sTimegearGfx1, 512}, 
 	{NULL, 0}

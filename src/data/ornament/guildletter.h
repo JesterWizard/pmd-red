@@ -13,7 +13,7 @@ static const ax_anim sGuildletterAnims_1_1[] = {
 	AX_ANIM_TERMINATOR
 };
 
-static const u8 sGuildletterGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildletter/sprite_1.4bpp");
+static const u8 sGuildletterGfx1[] ALIGNED(4) = INCBIN_U8("graphics/ornament/Guildletter/sprite_1.4bpp.lz");
 static const ax_sprite sGuildletterSprites1[] = {
 	{sGuildletterGfx1, 128}, 
 	{NULL, 0}
