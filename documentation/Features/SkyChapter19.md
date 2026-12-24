@@ -104,6 +104,10 @@ Every M24 scene was played on both games and compared. Known differences:
 * Tests: `ch19_shore` (the crossing ashore), `ch19_ascent` (Highland
   cleared: the ascent into EoS 40), `ch19_beaten` (0701 back to the tower
   entrance's free roam).
+* `ch19_floors` (static): the two floor rules above.
+* The scene file has hand fixes from the EoS comparison (each commented or
+  noted in its commit): rerunning `tools/event_editor/ch19/station.py`
+  would drop them.
 
 ## A scene's map must be on its own station
 

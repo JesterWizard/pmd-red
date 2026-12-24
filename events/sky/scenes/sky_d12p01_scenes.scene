@@ -4632,7 +4632,7 @@ script g27_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_TEMPORAL_SUMMIT
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=140 y=140   # EoS camera_SetMyself<performer 0>, 20 px up: the GBA screen is shorter
-                                  # and cut the dimension hole off
+    # and cut the dimension hole off
     FADE_IN wait=TRUE frames=30
     BGM_SWITCH SKY_THE_POWER_OF_DARKNESS
     WAIT 30
