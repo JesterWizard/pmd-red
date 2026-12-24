@@ -134,8 +134,7 @@ def main():
     s = C16.black_screens(s)
     # a scene's closing main_EnterGround: hand back to the event script, don't stop
     s = s.replace("    HALT\n    RET\nend", "    RET\nend")
-    # EoS's glowing hum has no converted song; its debug actor is not in the game
-    s = re.sub(r"SKY_AMBIENCE song=SKY_GLOWING_NOISE[^\n]*", "BGM_STOP   # EoS BGM_GLOWING_NOISE: not converted", s)
+    # EoS's glowing hum is converted (MUS_SKY_GLOWING_NOISE, bgm0117); its debug actor is not in the game
     s = re.sub(r"    actor kind=SKY_LIVES_DEBUG [^\n]*\n", "", s)
     s = s.replace("group 0 is a placeholder.",
                   "group 0 is a placeholder (the event scripts,\n"

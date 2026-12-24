@@ -325,7 +325,10 @@ WORLD_MAP_MARKS = {184: (211, 179),   # Treasure Town
                    25: (307, 91), 26: (291, 67),
                    # chapter 16's (MAP_MARKER_PLACEMENTS, level 268, less 1): the Underground Lake
                    # and Treeshroud Forest
-                   188: (163, 131), 35: (363, 107)}
+                   188: (163, 131), 35: (363, 107),
+                   # chapter 18's (placement (196, 156), less 1): the expedition's
+                   # destination across the sea (m23a0101: SetMark(184) then (36))
+                   36: (195, 155)}
 # EoS's world map levels after the first (S01P01A's panels, row by row: SkyChapter11.md)
 WORLD_MAP_LEVELS = {2: "SKY_WORLD_MAP_2", 3: "SKY_WORLD_MAP_3", 4: "SKY_WORLD_MAP_4", 5: "SKY_WORLD_MAP_5"}
 LEVELS.update({"S01P01A": "SKY_WORLD_MAP", "S02P01A": "SKY_THAT_SHAPE"})
@@ -711,6 +714,8 @@ SKY_ACTOR_EFFECTS = {"EATING", "EATING_SLOW", "APPLE_ON_HEAD",
                      "STUCK_IN_YELLOW_WATER", "STUCK_IN_YELLOW_WATER_DEEP", "STUCK_IN_YELLOW_WATER_MEDIUM",
                      "STUCK_IN_YELLOW_WATER_MEDIUM2", "STUCK_IN_YELLOW_WATER_DEEP2"}
 SKY_EFFECT_DY = {3: 8, 4: -8}
+# numeric EoS actor effects (no EFFECT_* name in the script): id -> SKY_EFFECT_* name
+NUMERIC_ACTOR_EFFECTS = {646: "LAPRAS_RIPPLE", 664: "LAPRAS_RIPPLE_GOLD"}
 EFFECTS_NONE = {"EATING", "EATING_SLOW", "APPLE_ON_HEAD"}
 
 # EoS common coroutines (ExecuteCommon / CallCommon) -> Red common script, or a
@@ -2196,6 +2201,10 @@ class Translator:
             rows.append(f"SKY_SCREAM mode={1 if ival(a[0]) == 621 else 2}")
             self.vision_effect = True
             return
+        if isinstance(e, Entity) and ival(a[0]) in NUMERIC_ACTOR_EFFECTS:
+            dy = SKY_EFFECT_DY.get(ival(a[1]), 8)
+            self.emit(e, me, rows, f"SKY_ACTOR_EFFECT effect={NUMERIC_ACTOR_EFFECTS[ival(a[0])]} dy={dy}   # EoS {s.src}")
+            return
         if isinstance(e, Entity) and nm in SKY_ACTOR_EFFECTS:
             # EoS's own effect sprites, from baserom.nds at build time (src/sky_actor_effect.c);
             # attach point 3 is the head (8 px over the actor's centre), 4 the feet
@@ -2875,6 +2884,11 @@ class Translator:
             rows.append(f"SKY_CAMERA_MOVE dy={dy} speed=512   # EoS {s.src}")
         if dx:
             rows.append(f"SKY_CAMERA_MOVE_X dx={dx} speed=512" + ("" if dy else f"   # EoS {s.src}"))
+
+    def c_worldmap_SetMessagePlace(self, s, a, me, rows, nxt):
+        # EoS places the message window on a mark; no message shows over the
+        # GBA's world map here (m23a0101: no line follows before the fade out)
+        rows.append(f"# eos: {s.src} (no message shows)")
 
     def c_worldmap_SetMode(self, s, a, me, rows, nxt):
         rows.append(f"# eos: {s.src} (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)")

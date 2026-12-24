@@ -902,6 +902,7 @@ script g6_s0_lapras   # EoS actor NPC_RAPURASU, layer 0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
     CLEAR_OBJ_FLAGS 0x1000000   # EoS ResetOutputAttribute<actor ACTOR_NPC_RAPURASU>(256);: no shadow
+    SKY_ACTOR_EFFECT effect=LAPRAS_RIPPLE dy=-8   # EoS SetEffect<actor ACTOR_NPC_RAPURASU>(646, 4)
     AWAIT_CUE 64
     WALK_RELATIVE speed=128 dx=132 dy=4   # EoS MovePositionMark to Position<'m0', 20.5, 15.5>
     AWAIT_CUE_COND 65 0   # done: the station waits for this

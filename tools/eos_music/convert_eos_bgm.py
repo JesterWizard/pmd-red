@@ -118,6 +118,9 @@ SONGS = [
     # Celebi's light, m19b1009).
     (88, 113, "sky_strong_blast_noise"),
     (89, 114, "sky_another_static_noise"),
+    # chapter 18 (SkyChapter18.md): EoS bgm0117 "Glowing Noise" (the hum at
+    # the carving, m23a1003, on the second BGM player)
+    (90, 117, "sky_glowing_noise"),
 ]
 
 RENDER_SECONDS = 90

@@ -34,7 +34,10 @@ EFFECTS = [("APPLE_ON_HEAD", 624), ("EATING", 642), ("EATING_SLOW", 643),
            # chapter 5's Hot Spring (m05a0603, m05a0606): bathers in the water, by depth
            ("STUCK_IN_YELLOW_WATER", 625), ("STUCK_IN_YELLOW_WATER_DEEP", 626),
            ("STUCK_IN_YELLOW_WATER_MEDIUM", 627), ("STUCK_IN_YELLOW_WATER_MEDIUM2", 628),
-           ("STUCK_IN_YELLOW_WATER_DEEP2", 629)]
+           ("STUCK_IN_YELLOW_WATER_DEEP2", 629),
+           # chapter 18: Lapras's ripples as it swims in (m22a1004, blue) and
+           # at the shore (m23a1008, gold at sunset)
+           ("LAPRAS_RIPPLE", 646), ("LAPRAS_RIPPLE_GOLD", 664)]
 EFFECT_TABLE = 0xFAAC       # overlay 10, NA (pmdsky-debug EFFECT_ANIMATION_INFO)
 EFFECT_ENTRY = 28
 SHAPE_SIZE = {(0, 0): (8, 8), (0, 1): (16, 16), (0, 2): (32, 32), (0, 3): (64, 64),
@@ -128,9 +131,12 @@ def main() -> int:
     def colour(c: tuple[int, int, int]) -> int:
         c = tuple(v & 0xF8 for v in c)
         if c not in palette:
+            if len(palette) >= 16:
+                # full: fold to the nearest colour already in (the ripples'
+                # blues/golds land on the water/bather blues and yellows)
+                return 1 + min(range(len(palette) - 1),
+                               key=lambda i: sum((a - b) ** 2 for a, b in zip(c, palette[i + 1])))
             palette.append(c)
-        if len(palette) > 16:
-            raise SystemExit("the effects need more than 15 colours")
         return palette.index(c)
 
     for name, eid in EFFECTS:

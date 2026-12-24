@@ -536,6 +536,7 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_LOWER_BRINE_CAVE            988 /* EoS BGM_LOWER_BRINE_CAVE (chapter 18) */
 #define MUS_SKY_STRONG_BLAST_NOISE          88 /* EoS BGM_STRONG_BLAST_NOISE (bgm0113): Primal Dialga's blast (chapter 15) */
 #define MUS_SKY_ANOTHER_STATIC_NOISE        89 /* EoS BGM_ANOTHER_STATIC_NOISE (bgm0114): after Celebi's light (chapter 15) */
+#define MUS_SKY_GLOWING_NOISE               90 /* EoS BGM_GLOWING_NOISE (bgm0117): the hum at the carving (chapter 18) */
 #define MUS_SKY_RAIN1                       84 /* EoS BGM_RAIN1 (bgm0106): the rain at the base camp (m10a0904) */
 #define MUS_SKY_ON_THE_CEILING              87 /* EoS BGM_ON_THE_CEILING (bgm0127): the paralyzed future (chapter 14) */
 #define MUS_SKY_OCEAN3                      85 /* EoS BGM_OCEAN3 (bgm0182): the sea at night (m12a0102) */
@@ -829,6 +830,9 @@ enum
     SKY_EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM,
     SKY_EFFECT_STUCK_IN_YELLOW_WATER_MEDIUM2,
     SKY_EFFECT_STUCK_IN_YELLOW_WATER_DEEP2,
+    /* chapter 18: Lapras's ripples (EoS 646 blue at the night shore, 664 gold at sunset) */
+    SKY_EFFECT_LAPRAS_RIPPLE,
+    SKY_EFFECT_LAPRAS_RIPPLE_GOLD,
 };
 void SkyActorEffect_Set(s32 liveId, s32 effect, s32 dy);
 void SkyActorEffect_StopAll(void);

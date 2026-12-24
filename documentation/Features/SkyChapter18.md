@@ -46,8 +46,9 @@ BRINE_CAVE.
 * Tests: `ch17beach`, `ch18cave`, `ch18faint`, `ch18lowerfaint`, `ch18pitloss`
   (SkyTesting.md).
 
-The guild members' talks at Brine Cave's way in are ported. EoS's humming noise
-at the carving has no converted song, so the music stops there instead.
+The guild members' talks at Brine Cave's way in are ported. The carving's
+humming (EoS bgm0117 Glowing Noise) plays on the ambience player
+(`MUS_SKY_GLOWING_NOISE`, converted by `tools/eos_music/convert_eos_bgm.py`).
 - m22a0903's third look at the crossing (`CROSSING_SEA_FAR`) and m23a1003's
   lit carving (`BRINE_CARVING_GLOW`) are cutaways of their own. The carving's
   two pictures keep to 384 tiles over the streamed Brine Cave map (480 reset

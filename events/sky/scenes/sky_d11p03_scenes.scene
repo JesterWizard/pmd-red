@@ -447,12 +447,13 @@ script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: WaitSubScreen(); (the top screen)
     BGM_SWITCH SKY_WIGGLYTUFFS_GUILD_REMIX
     SKY_WORLD_MARK what=1 x=211 y=179   # EoS worldmap_SetMark(184);
-    # eos: worldmap_SetMark(36); (a world map step: not ported)
+    SKY_WORLD_MARK what=1 x=195 y=155   # EoS worldmap_SetMark(36);
     SKY_CAMERA_SET x=91 y=88   # EoS worldmap_SetCamera(184);
     WAIT 60
-    # eos: worldmap_MoveCamera(36); (a world map step: not ported)
+    SKY_CAMERA_MOVE dy=-24 speed=512   # EoS worldmap_MoveCamera(36);
+    SKY_CAMERA_MOVE_X dx=-16 speed=512
     # eos: WaitSubScreen(); (the top screen)
-    # eos: worldmap_SetMessagePlace(36); (a world map step: not ported)
+    # eos: worldmap_SetMessagePlace(36); (no message shows)
     WAIT 60
     BGM_FADEOUT 60
     # eos: screen2_FadeOut(1, 30); (the top screen)
@@ -1824,8 +1825,8 @@ script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: SetAnimation<actor ACTOR_ATTENDANT1>(2); (the pose as they stand: not ported)
     # eos: SetAnimation<actor ACTOR_NPC_PERAPPU>(2); (the pose as they stand: not ported)
     # eos: WaitExecuteLives(ACTOR_NPC_PERAPPU); (nothing to wait for)
-    # eos: Turn2DirectionLives<actor ACTOR_PLAYER>(4, 10, ACTOR_ATTENDANT1); (not turned)
-    # eos: Turn2DirectionLives<actor ACTOR_ATTENDANT1>(4, 10, ACTOR_PLAYER); (not turned)
+    SKY_SET_LIVES_POS who=0 x=37 y=34.5 dir=WEST   # EoS Turn2DirectionLives<PLAYER>(4, 10, ATTENDANT1)
+    SKY_SET_LIVES_POS who=1 x=33 y=34.5 dir=EAST   # EoS Turn2DirectionLives<ATTENDANT1>(4, 10, PLAYER)
     # eos: WaitExecuteLives(ACTOR_ATTENDANT1); (nothing to wait for)
     PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
     ASK2 flag=FALSE default=-1 who=PARTNER text=" Ready, {NAME_0}?"
@@ -1844,8 +1845,8 @@ script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SKY_CAMERA_MOVE dy=24 speed=256   # EoS MovePositionOffset<performer 0>(1, 0, 24);
     # eos: MovePositionMark<actor ACTOR_NPC_PERAPPU>(1, Position<'m0', 35, 27.5>); (EoS walks them out of the top of the map: group 20 fades out)
     WAIT 5
-    # eos: Turn2DirectionLives<actor ACTOR_ATTENDANT1>(4, 10, ACTOR_NPC_PERAPPU); (not turned)
-    # eos: Turn2DirectionLives<actor ACTOR_PLAYER>(4, 10, ACTOR_NPC_PERAPPU); (not turned)
+    SKY_SET_LIVES_POS who=1 x=33 y=34.5 dir=NORTHEAST   # EoS Turn2DirectionLives<ATTENDANT1>(4, 10, PERAPPU)
+    SKY_SET_LIVES_POS who=0 x=37 y=34.5 dir=NORTHWEST   # EoS Turn2DirectionLives<PLAYER>(4, 10, PERAPPU)
     # eos: Turn2DirectionLives<actor ACTOR_NPC_PERAPPU>(4, 10, ACTOR_PLAYER); (not turned)
     # eos: WaitExecuteLives(ACTOR_NPC_PERAPPU); (nothing to wait for)
     MSG_NPC who=PARTNER text=" OK! Let's go!"
@@ -1892,8 +1893,8 @@ script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: SetAnimation<actor ACTOR_PLAYER>(2); (the pose as they stand: not ported)
     # eos: SetAnimation<actor ACTOR_ATTENDANT1>(2); (the pose as they stand: not ported)
     # eos: WaitExecuteLives(ACTOR_ATTENDANT1); (nothing to wait for)
-    # eos: Turn2DirectionLives<actor ACTOR_PLAYER>(4, 10, ACTOR_ATTENDANT1); (not turned)
-    # eos: Turn2DirectionLives<actor ACTOR_ATTENDANT1>(4, 10, ACTOR_PLAYER); (not turned)
+    SKY_SET_LIVES_POS who=0 x=37 y=34.5 dir=WEST   # EoS Turn2DirectionLives<PLAYER>(4, 10, ATTENDANT1)
+    SKY_SET_LIVES_POS who=1 x=33 y=34.5 dir=EAST   # EoS Turn2DirectionLives<ATTENDANT1>(4, 10, PLAYER)
     # eos: WaitExecuteLives(ACTOR_ATTENDANT1); (nothing to wait for)
     PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
     ASK2 flag=FALSE default=-1 who=PARTNER text=" Ready, {NAME_0}?"
@@ -4729,7 +4730,7 @@ script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FANFARE_FADEOUT2 120 SE_SKY_EVENT_MAIN26_LIGHT_03
     # eos: screen2_FadeIn(1, 30); (the top screen)
     WAIT 30
-    BGM_STOP   # EoS BGM_GLOWING_NOISE: not converted
+    SKY_AMBIENCE song=SKY_GLOWING_NOISE frames=0   # EoS bgm2_PlayFadeIn(BGM_GLOWING_NOISE, 0, 256)
     ALERT_CUE 66   # -> PARTNER
     AWAIT_CUE 67   # <- PARTNER done
     AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
@@ -5177,6 +5178,7 @@ script g20_s0_lapras   # EoS actor NPC_RAPURASU, layer 0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
     CLEAR_OBJ_FLAGS 0x1000000   # EoS ResetOutputAttribute<actor ACTOR_NPC_RAPURASU>(256);: no shadow
+    SKY_ACTOR_EFFECT effect=LAPRAS_RIPPLE_GOLD dy=-8   # EoS SetEffect<actor ACTOR_NPC_RAPURASU>(664, 4)
     AWAIT_CUE 64
     WALK_RELATIVE speed=128 dx=92 dy=0   # EoS Move2PositionMark to Position<'m0', 23.5, 34>
     AWAIT_CUE_COND 65 0   # done: the station waits for this
