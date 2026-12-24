@@ -564,6 +564,10 @@ SE_MAP = {
     386: (0x1D04, "SE_NUM_EVENT_MAIN18_MIKARUGE_04: Spiritomb (EoS se_Play(7428))"),
     387: (0x1D05, "SE_NUM_EVENT_MAIN18_MIKARUGE_05: Spiritomb (EoS se_Play(7429))"),
     388: (0x1D17, "SE_NUM_EVENT_MAIN18_MIKARUGE_08: Spiritomb (EoS se_Play(7447))"),
+    # 435-437: chapter 19's scene sounds (SkyChapter19.md)
+    435: (0x210F, "SE_NUM_EVENT_MAIN26_HOUKOU: chapter 19 (EoS se_Play(8463))"),
+    436: (0x1414, "SE_NUM_EVENT_EFF_FLASH_DUB: chapter 19 (EoS se_Play(5140))"),
+    437: (0x1F0D, "SE_NUM_EVENT_SUB04_SEKIHI_02: chapter 19 (EoS se_Play(7949))"),
 }
 
 # Music player (song table player fields) for the SEs put in slots that are

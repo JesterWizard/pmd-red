@@ -136,9 +136,9 @@ song sky_se_1d14,  5,  5    @ 431: SE_NUM_EVENT_MAIN23_LIGHT_01_L
 song sky_se_1d15,  5,  5    @ 432: SE_NUM_EVENT_MAIN23_LIGHT_02_L
 song sky_se_1d19,  5,  5    @ 433: SE_NUM_EVENT_MAIN23_LIGHT_03_L
 song sky_se_2106,  5,  5    @ 434: SE_NUM_EVENT_MAIN26_LIGHT_03
-song empty_song,  5,  5
-song empty_song,  5,  5
-song empty_song,  5,  5
+song sky_se_210f,  5,  5    @ 435: SE_NUM_EVENT_MAIN26_HOUKOU
+song sky_se_1414,  5,  5    @ 436: SE_NUM_EVENT_EFF_FLASH_DUB
+song sky_se_1f0d,  5,  5    @ 437: SE_NUM_EVENT_SUB04_SEKIHI_02
 song empty_song,  5,  5
 song empty_song,  5,  5
 song empty_song,  5,  5

@@ -92,6 +92,14 @@ const char *const gUnknown_81178F4[] = {
     "shipbc", /* 85: 0x155 */
     "pitac", /* 86: 0x156 */
     "pitbc", /* 87: 0x157 */
+    "v24p01a1c", /* 88: 0x158 */
+    "v24p02a1c", /* 89: 0x159 */
+    "v24p03a1c", /* 90: 0x15A */
+    "v24p04a1c", /* 91: 0x15B */
+    "v24p05a1c", /* 92: 0x15C */
+    "v24p06a1c", /* 93: 0x15D */
+    "d28p32a1c", /* 94: 0x15E */
+    "d28p33a4c", /* 95: 0x15F */
 #endif
     NULL
 };
@@ -345,6 +353,44 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 4, 0x156, "pitap" },
     /* Chapter 18: v23p04a2 (EoS GROUND/v23p04a2.wan) */
     { 1, 0x157, "pitbp" },
+    /* chapter 19: the night sea's clouds (EoS GROUND/v24p01a1.wan) */
+    { 4, 0x158, "v24p01a1p" },
+    /* chapter 19: the night sea (EoS GROUND/v24p01a2.wan) */
+    { 9, 0x158, "v24p01a2p" },
+    /* chapter 19: the night sea (EoS GROUND/v24p01a3.wan) */
+    { 1, 0x158, "v24p01a3p" },
+    /* chapter 19: the day sea (EoS GROUND/v24p02a1.wan) */
+    { 4, 0x159, "v24p02a1p" },
+    /* chapter 19: the day sea (EoS GROUND/v24p02a2.wan) */
+    { 9, 0x159, "v24p02a2p" },
+    /* chapter 19: Lapras's side (EoS GROUND/v24p03a1.wan) */
+    { 2, 0x15A, "v24p03a1p" },
+    /* chapter 19: Lapras's side (EoS GROUND/v24p03a2.wan) */
+    { 3, 0x15A, "v24p03a2p" },
+    /* chapter 19: Lapras's side (EoS GROUND/v24p03a3.wan) */
+    { 5, 0x15A, "v24p03a3p" },
+    /* chapter 19: the calm sea (EoS GROUND/v24p04a1.wan) */
+    { 3, 0x15B, "v24p04a1p" },
+    /* chapter 19: the calm sea (EoS GROUND/v24p04a3.wan) */
+    { 2, 0x15B, "v24p04a3p" },
+    /* chapter 19: the hidden island far off (EoS GROUND/v24p05a1.wan) */
+    { 6, 0x15C, "v24p05a1p" },
+    /* chapter 19: the hidden island far off (EoS GROUND/v24p05a2.wan) */
+    { 2, 0x15C, "v24p05a2p" },
+    /* chapter 19: the hidden island far off (EoS GROUND/v24p05a3.wan) */
+    { 1, 0x15C, "v24p05a3p" },
+    /* chapter 19: the hidden island far off (EoS GROUND/v24p05a4.wan) */
+    { 1, 0x15C, "v24p05a4p" },
+    /* chapter 19: the hidden island far off (EoS GROUND/v24p05a5.wan) */
+    { 1, 0x15C, "v24p05a5p" },
+    /* chapter 19: the island cliff (EoS GROUND/v24p06a1.wan) */
+    { 1, 0x15D, "v24p06a1p" },
+    /* chapter 19: a Temporal Tower object (EoS GROUND/d28p32a1.wan) */
+    { 9, 0x15E, "d28p32a1p" },
+    /* chapter 19: a Temporal Tower object (EoS GROUND/d28p33a4.wan) */
+    { 1, 0x15F, "d28p33a4p" },
+    /* chapter 19: a Temporal Tower object (EoS GROUND/d28p33a5.wan) */
+    { 1, 0x15F, "d28p33a5p" },
 #endif
     { -1, 0x000, NULL }
 };

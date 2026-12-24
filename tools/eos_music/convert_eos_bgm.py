@@ -121,6 +121,12 @@ SONGS = [
     # chapter 18 (SkyChapter18.md): EoS bgm0117 "Glowing Noise" (the hum at
     # the carving, m23a1003, on the second BGM player)
     (90, 117, "sky_glowing_noise"),
+    # chapter 20 (SkyChapter20.md): bgm0118 "Another Glowing Noise" (the
+    # summit), bgm0119 "Rainbow Stoneship Noise" (the fall through the
+    # timestream) and bgm0107 "Heavy Feeling" (the return)
+    (91, 118, "sky_another_glowing_noise"),
+    (92, 119, "sky_rainbow_stoneship_noise"),
+    (93, 107, "sky_heavy_feeling"),
 ]
 
 RENDER_SECONDS = 90

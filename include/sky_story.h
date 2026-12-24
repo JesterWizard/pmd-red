@@ -115,6 +115,25 @@
 #define SKY_OBJ_P11P01A3         148 /* EoS GROUND/p11p01a3.wan: Chapter 18: p11p01a3 */
 #define SKY_OBJ_V23P04A1         149 /* EoS GROUND/v23p04a1.wan: Chapter 18: v23p04a1 */
 #define SKY_OBJ_V23P04A2         150 /* EoS GROUND/v23p04a2.wan: Chapter 18: v23p04a2 */
+#define SKY_OBJ_V24P01A1         151 /* EoS GROUND/v24p01a1.wan: chapter 19: the night sea's clouds */
+#define SKY_OBJ_V24P01A2         152 /* EoS GROUND/v24p01a2.wan: chapter 19: the night sea */
+#define SKY_OBJ_V24P01A3         153 /* EoS GROUND/v24p01a3.wan: chapter 19: the night sea */
+#define SKY_OBJ_V24P02A1         154 /* EoS GROUND/v24p02a1.wan: chapter 19: the day sea */
+#define SKY_OBJ_V24P02A2         155 /* EoS GROUND/v24p02a2.wan: chapter 19: the day sea */
+#define SKY_OBJ_V24P03A1         156 /* EoS GROUND/v24p03a1.wan: chapter 19: Lapras's side */
+#define SKY_OBJ_V24P03A2         157 /* EoS GROUND/v24p03a2.wan: chapter 19: Lapras's side */
+#define SKY_OBJ_V24P03A3         158 /* EoS GROUND/v24p03a3.wan: chapter 19: Lapras's side */
+#define SKY_OBJ_V24P04A1         159 /* EoS GROUND/v24p04a1.wan: chapter 19: the calm sea */
+#define SKY_OBJ_V24P04A3         160 /* EoS GROUND/v24p04a3.wan: chapter 19: the calm sea */
+#define SKY_OBJ_V24P05A1         161 /* EoS GROUND/v24p05a1.wan: chapter 19: the hidden island far off */
+#define SKY_OBJ_V24P05A2         162 /* EoS GROUND/v24p05a2.wan: chapter 19: the hidden island far off */
+#define SKY_OBJ_V24P05A3         163 /* EoS GROUND/v24p05a3.wan: chapter 19: the hidden island far off */
+#define SKY_OBJ_V24P05A4         164 /* EoS GROUND/v24p05a4.wan: chapter 19: the hidden island far off */
+#define SKY_OBJ_V24P05A5         165 /* EoS GROUND/v24p05a5.wan: chapter 19: the hidden island far off */
+#define SKY_OBJ_V24P06A1         166 /* EoS GROUND/v24p06a1.wan: chapter 19: the island cliff */
+#define SKY_OBJ_D28P32A1         167 /* EoS GROUND/d28p32a1.wan: chapter 19: a Temporal Tower object */
+#define SKY_OBJ_D28P33A4         168 /* EoS GROUND/d28p33a4.wan: chapter 19: a Temporal Tower object */
+#define SKY_OBJ_D28P33A5         169 /* EoS GROUND/d28p33a5.wan: chapter 19: a Temporal Tower object */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -537,6 +556,15 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_STRONG_BLAST_NOISE          88 /* EoS BGM_STRONG_BLAST_NOISE (bgm0113): Primal Dialga's blast (chapter 15) */
 #define MUS_SKY_ANOTHER_STATIC_NOISE        89 /* EoS BGM_ANOTHER_STATIC_NOISE (bgm0114): after Celebi's light (chapter 15) */
 #define MUS_SKY_GLOWING_NOISE               90 /* EoS BGM_GLOWING_NOISE (bgm0117): the hum at the carving (chapter 18) */
+#define MUS_SKY_ANOTHER_GLOWING_NOISE       91 /* EoS BGM_ANOTHER_GLOWING_NOISE (bgm0118): the summit (chapter 20) */
+#define MUS_SKY_RAINBOW_STONESHIP_NOISE     92 /* EoS BGM_RAINBOW_STONESHIP_NOISE (bgm0119): the timestream fall (chapter 20) */
+#define MUS_SKY_HEAVY_FEELING               93 /* EoS BGM_HEAVY_FEELING (bgm0107): the return (chapter 20) */
+#define MUS_SKY_HIDDEN_LAND                 989 /* EoS BGM_HIDDEN_LAND (bgm0048, Sky Jukebox) */
+#define MUS_SKY_THROUGH_THE_SEA_OF_TIME     993 /* EoS BGM_THROUGH_THE_SEA_OF_TIME (Sky Jukebox) */
+#define MUS_SKY_TEMPORAL_TOWER              995 /* EoS BGM_TEMPORAL_TOWER (Sky Jukebox) */
+#define MUS_SKY_TEMPORAL_SPIRE              996 /* EoS BGM_TEMPORAL_SPIRE (Sky Jukebox) */
+#define MUS_SKY_TEMPORAL_PINNACLE           997 /* EoS BGM_TEMPORAL_PINNACLE (Sky Jukebox) */
+#define MUS_SKY_DOWN_A_DARK_PATH            998 /* EoS BGM_DOWN_A_DARK_PATH (Sky Jukebox) */
 #define MUS_SKY_RAIN1                       84 /* EoS BGM_RAIN1 (bgm0106): the rain at the base camp (m10a0904) */
 #define MUS_SKY_ON_THE_CEILING              87 /* EoS BGM_ON_THE_CEILING (bgm0127): the paralyzed future (chapter 14) */
 #define MUS_SKY_OCEAN3                      85 /* EoS BGM_OCEAN3 (bgm0182): the sea at night (m12a0102) */
@@ -576,6 +604,9 @@ extern u8 gSkyBossExp;
 #define SE_SKY_EVENT_MAIN23_LIGHT_02_L        432 /* SE_NUM_EVENT_MAIN23_LIGHT_02_L (0x1D15), chapter 18 */
 #define SE_SKY_EVENT_MAIN23_LIGHT_03_L        433 /* SE_NUM_EVENT_MAIN23_LIGHT_03_L (0x1D19), chapter 18 */
 #define SE_SKY_EVENT_MAIN26_LIGHT_03          434 /* SE_NUM_EVENT_MAIN26_LIGHT_03 (0x2106), chapter 18 */
+#define SE_SKY_EVENT_MAIN26_HOUKOU            435 /* SE_NUM_EVENT_MAIN26_HOUKOU (0x210F), chapter 19 */
+#define SE_SKY_EVENT_EFF_FLASH_DUB            436 /* SE_NUM_EVENT_EFF_FLASH_DUB (0x1414), chapter 19 */
+#define SE_SKY_EVENT_SUB04_SEKIHI_02          437 /* SE_NUM_EVENT_SUB04_SEKIHI_02 (0x1F0D), chapter 19 */
 #define SE_SKY_RELIC_FRAGMENT               522 /* SE_NUM_EVENT_MAIN02_HAKO_01 (0x190A) */
 #define SE_SKY_FRAGMENT_TOSS                523 /* SE_NUM_EVENT_MAIN01_KAKERA_03 (0x1906) */
 #define SE_SKY_FLEE                         524 /* SE_NUM_EVENT_MAIN18_MIKARUGE_06 (0x1D06) */

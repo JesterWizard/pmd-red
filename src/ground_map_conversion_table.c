@@ -2565,6 +2565,110 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Brine Cave"),
     },
+    [MAP_SKY_NIGHT_SEA_CH19] = {
+        /* EoS V24P01A: chapter 19; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_NIGHT_SEA_CH19,
+        .unk6 = -1,
+        .text = _("MAP_SKY_NIGHT_SEA_CH19"),
+    },
+    [MAP_SKY_DAY_SEA_CH19] = {
+        /* EoS V24P02A: chapter 19; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_DAY_SEA_CH19,
+        .unk6 = -1,
+        .text = _("MAP_SKY_DAY_SEA_CH19"),
+    },
+    [MAP_SKY_LAPRAS_SIDE_CH19] = {
+        /* EoS V24P03A: chapter 19; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_LAPRAS_SIDE_CH19,
+        .unk6 = -1,
+        .text = _("MAP_SKY_LAPRAS_SIDE_CH19"),
+    },
+    [MAP_SKY_CALM_SEA_CH19] = {
+        /* EoS V24P04A: chapter 19; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CALM_SEA_CH19,
+        .unk6 = -1,
+        .text = _("MAP_SKY_CALM_SEA_CH19"),
+    },
+    [MAP_SKY_HIDDEN_LAND_FAR_CH19] = {
+        /* EoS V24P05A: chapter 19; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_HIDDEN_LAND_FAR_CH19,
+        .unk6 = -1,
+        .text = _("MAP_SKY_HIDDEN_LAND_FAR_CH19"),
+    },
+    [MAP_SKY_HIDDEN_LAND_CLIFF_CH19] = {
+        /* EoS V24P06A: chapter 19; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_HIDDEN_LAND_CLIFF_CH19,
+        .unk6 = -1,
+        .text = _("MAP_SKY_HIDDEN_LAND_CLIFF_CH19"),
+    },
+    [MAP_SKY_SEA_HORIZON_CH19] = {
+        /* EoS V24P09A: chapter 19; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SEA_HORIZON_CH19,
+        .unk6 = -1,
+        .text = _("MAP_SKY_SEA_HORIZON_CH19"),
+    },
+    [MAP_SKY_HIDDEN_LAND] = {
+        /* EoS D27P11A: chapter 19; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_HIDDEN_LAND,
+        .unk6 = -1,
+        .text = _("MAP_SKY_HIDDEN_LAND"),
+    },
+    [MAP_SKY_TEMPORAL_TOWER] = {
+        /* EoS D28P21A: chapter 19 */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TEMPORAL_TOWER,
+        .unk6 = -1,
+        .text = _("MAP_SKY_TEMPORAL_TOWER"),
+    },
+    [MAP_SKY_TEMPORAL_TOWER_MID] = {
+        /* EoS D28P31A: chapter 19; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TEMPORAL_TOWER_MID,
+        .unk6 = -1,
+        .text = _("MAP_SKY_TEMPORAL_TOWER_MID"),
+    },
+    [MAP_SKY_TEMPORAL_TOWER_UP] = {
+        /* EoS D28P32A: chapter 19; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TEMPORAL_TOWER_UP,
+        .unk6 = -1,
+        .text = _("MAP_SKY_TEMPORAL_TOWER_UP"),
+    },
+    [MAP_SKY_TEMPORAL_TOWER_PEAK] = {
+        /* EoS D28P33A: chapter 19; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TEMPORAL_TOWER_PEAK,
+        .unk6 = -1,
+        .text = _("MAP_SKY_TEMPORAL_TOWER_PEAK"),
+    },
+    [MAP_SKY_TEMPORAL_SUMMIT] = {
+        /* EoS D28P44A: chapter 19; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TEMPORAL_SUMMIT,
+        .unk6 = -1,
+        .text = _("MAP_SKY_TEMPORAL_SUMMIT"),
+    },
     [MAP_SKY_GUILD_B2F_CH5] = {
         /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
          * selects chapter 5's station (gs184) */

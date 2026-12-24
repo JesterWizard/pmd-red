@@ -813,10 +813,10 @@ sky_vg_bgm0051_p127_drums:
 	.word	sky_wav_silent
 	.byte	255, 0, 0, 0
 	.byte	0x00, 80, 0x00, 0x00
-	.word	sky_wav_706_0
+	.word	sky_wav_706_1
 	.byte	255, 0, 255, 98
 	.byte	0x00, 81, 0x00, 0x00
-	.word	sky_wav_706_1
+	.word	sky_wav_706_2
 	.byte	255, 235, 0, 233
 	.byte	0x00, 82, 0x00, 0x00
 	.word	sky_wav_silent

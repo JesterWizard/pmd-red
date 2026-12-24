@@ -2474,5 +2474,96 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "ED1521Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_NIGHT_SEA_CH19] = {
+        /* v24p01a: chapter 19 */
+        .bplFileName = "EV2401A",
+        .bpcFileName = "EV2401Ac",
+        .bmaFileName = "EV2401Am",
+        .bpaFileNames = {"EV2401A1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_DAY_SEA_CH19] = {
+        /* v24p02a: chapter 19 */
+        .bplFileName = "EV2402A",
+        .bpcFileName = "EV2402Ac",
+        .bmaFileName = "EV2402Am",
+        .bpaFileNames = {"EV2402A1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_LAPRAS_SIDE_CH19] = {
+        /* v24p03a: chapter 19 */
+        .bplFileName = "EV2403A",
+        .bpcFileName = "EV2403Ac",
+        .bmaFileName = "EV2403Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_CALM_SEA_CH19] = {
+        /* v24p04a: chapter 19 */
+        .bplFileName = "EV2404A",
+        .bpcFileName = "EV2404Ac",
+        .bmaFileName = "EV2404Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_HIDDEN_LAND_FAR_CH19] = {
+        /* v24p05a: chapter 19 */
+        .bplFileName = "EV2405A",
+        .bpcFileName = "EV2405Ac",
+        .bmaFileName = "EV2405Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_HIDDEN_LAND_CLIFF_CH19] = {
+        /* v24p06a: chapter 19 */
+        .bplFileName = "EV2406A",
+        .bpcFileName = "EV2406Ac",
+        .bmaFileName = "EV2406Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_SEA_HORIZON_CH19] = {
+        /* v24p09a: chapter 19 */
+        .bplFileName = "EV2409A",
+        .bpcFileName = "EV2409Ac",
+        .bmaFileName = "EV2409Am",
+        .bpaFileNames = {"EV2409A1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_HIDDEN_LAND] = {
+        /* d27p11a: chapter 19 */
+        .bplFileName = "ED2711A",
+        .bpcFileName = "ED2711Ac",
+        .bmaFileName = "ED2711Am",
+        .bpaFileNames = {"ED2711A1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_TEMPORAL_TOWER] = {
+        /* d28p21a: chapter 19 */
+        .bplFileName = "ED2821A",
+        .bpcFileName = "ED2821Ac",
+        .bmaFileName = "ED2821Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_TEMPORAL_TOWER_MID] = {
+        /* d28p31a: chapter 19 */
+        .bplFileName = "ED2831A",
+        .bpcFileName = "ED2831Ac",
+        .bmaFileName = "ED2831Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_TEMPORAL_TOWER_UP] = {
+        /* d28p32a: chapter 19 */
+        .bplFileName = "ED2832A",
+        .bpcFileName = "ED2832Ac",
+        .bmaFileName = "ED2832Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_TEMPORAL_TOWER_PEAK] = {
+        /* d28p33a: chapter 19 */
+        .bplFileName = "ED2833A",
+        .bpcFileName = "ED2833Ac",
+        .bmaFileName = "ED2833Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_TEMPORAL_SUMMIT] = {
+        /* d28p44a: chapter 19 */
+        .bplFileName = "ED2844A",
+        .bpcFileName = "ED2844Ac",
+        .bmaFileName = "ED2844Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };
