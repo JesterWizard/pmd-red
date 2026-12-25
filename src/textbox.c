@@ -969,6 +969,12 @@ static bool8 ScriptPrintTextInternal(TextboxText *textboxText, u32 flags_, s32 s
         portraitId = speakerId - SKY_SPEAKER_FACE_ONLY;
         speakerId = -1;
     }
+    else if (speakerId < 0 && (flags & TEXTBOX_FLAG_SPEAKER) && text != NULL
+             && strncmp(text, sEveryonePrefix, sizeof(sEveryonePrefix) - 1) != 0) {
+        /* no speaker: EoS shows the line alone (message_EmptyActor), without
+         * Red's speech bubble for a name */
+        flags = (flags & ~TEXTBOX_FLAG_SPEAKER) | TEXTBOX_FLAG_DIALOGUE_SOUND;
+    }
 #define SKY_PORTRAIT_ID portraitId
 #else
 #define SKY_PORTRAIT_ID speakerId

@@ -74,17 +74,26 @@ def level_props(s):
 
 
 def clearing_card(s):
-    """EoS's back_SetDungeonBanner(45, 0) (s01p0601, s01p0801): the place's name on black."""
-    lines = s.split("\n")
-    out = []
-    for ln in lines:
+    """EoS's back_SetDungeonBanner(45, 0) (s01p0601, s01p0801): the place's name on black, in the
+    banner font (card 19, tools/make_sky_chapter_cards.py), shown at the scene's next map load."""
+    out, drop = [], False
+    for ln in s.split("\n"):
         if ln.lstrip().startswith("# eos: back_SetDungeonBanner(45, 0)"):
-            out += ["    FADE2_OUT wait=TRUE frames=0   # the text on black (EoS back_SetDungeonBanner(45, 0))",
-                    '    MSG_ON_BG_AUTO frames=60 text="{CENTER_ALIGN}Mystifying Forest Clearing"',
-                    "    TEXTBOX_CLEAR", "    WAIT 1", "    FADE2_IN wait=TRUE frames=0"]
-        else:
-            out.append(ln)
+            out.append("    SKY_CHAPTER_CARD 19   # EoS back_SetDungeonBanner(45, 0): at the next map load")
+            drop = True
+            continue
+        if drop:   # EoS's own fades around its banner
+            if ln.strip().startswith("SELECT_MAP"):
+                drop = False
+            elif ln.strip().startswith(("FADE_IN", "WAIT", "FADE_OUT")):
+                continue
+        out.append(ln)
     return "\n".join(out)
+
+
+def labels(s):
+    """EoS colours the name a line starts with ([CS:N]Grand Master[CR]:)."""
+    return re.sub(r'(text=")(Grand Master|Minion):', r"\1{COLOR CYAN}\2{RESET}:", s)
 
 
 def main():
@@ -127,7 +136,7 @@ def main():
                   "group 0 is a placeholder (the event scripts,\n"
                   "# src/data/ground/sky/sky_graduation_events.h, select the scenes' maps).\n"
                   "# Made by tools/event_editor/graduation/station.py.")
-    s = clearing_card(level_props(s))
+    s = labels(clearing_card(level_props(s)))
     lines = s.split("\n")
     for i, ln in enumerate(lines):
         mm = re.fullmatch(r"    DEBUGINFO(?: line=\d+)?(\s*#.*)?", ln)

@@ -48,7 +48,9 @@ CHAPTERS = [
     "A New Dawn",  # EoS m20a0101
     "The Guild's\nCrew",  # EoS m21a0101 (two lines)
     "Lapras",  # EoS m22a0901
+    "Mystifying Forest\nClearing",  # EoS s01p0601, back_SetDungeonBanner(45, 0): no chapter number
 ]
+PLACE_CARDS = {19}  # a place's name alone, in the middle
 
 
 class Banner:
@@ -162,6 +164,8 @@ def main() -> int:
             # text tops as in EoS (DS lines 38 / 89), moved up with the crop
             card.alpha_composite(a, ((240 - a.width) // 2, 38 - 16 - top(a)))
             y = 89 - 16 - top(lines[0])
+        elif n in PLACE_CARDS:
+            y = (160 - 24 - LINE_GAP * (len(lines) - 1)) // 2
         else:
             card.alpha_composite(a, ((240 - a.width) // 2, 50))
             y = 82

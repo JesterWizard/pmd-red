@@ -27,6 +27,14 @@ def grad_again(t):
     return f"back at Luminous Spring at {sc}"
 
 
+@check("graduation", "Luminous Spring won by attacking: the nine bosses fall, the dungeon is over")
+def grad_fight(t):
+    yield from t.wait_event("grad_fight")
+    foes, fainted = t.run.data["grad_fight"]
+    expect(foes == 9 and fainted == 9, f"{fainted} of {foes} foes fainted")
+    return f"{fainted} of {foes} bosses fainted to the leader's attacks"
+
+
 @check("graduation", "Won: the evolution and graduation, to the demo end")
 def grad_done(t):
     yield from t.wait_event("grad_done")

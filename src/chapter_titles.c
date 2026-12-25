@@ -100,6 +100,7 @@ static const ChapterTitle sChapterTitles[CHAPTER_TITLE_COUNT] = {
     {  0, FRIEND_AREA_NONE,             _("Chapter 16"), _("A New Dawn") },                /* EoS m20a0101 */
     {  0, FRIEND_AREA_NONE,             _("Chapter 17"), _("The Guild's Crew") },          /* EoS m21a0101 */
     {  0, FRIEND_AREA_NONE,             _("Chapter 18"), _("Lapras") },                    /* EoS m22a0901 */
+    {  0, FRIEND_AREA_NONE,             _(""), _("Mystifying Forest Clearing") },   /* EoS back_SetDungeonBanner(45, 0): s01p0601 */
 #else
     { 15, FRIEND_AREA_CRATER,           _("Chapter 9"),  _("Heart of the Volcano") },      /* Magma Cavern */
     { 16, FRIEND_AREA_STRATOS_LOOKOUT,  _("Chapter 10"), _("Toward the Sky") },            /* Sky Tower */
@@ -160,7 +161,7 @@ static void PrintCentered(s32 y, const u8 *str)
 
 #ifdef SKY_STORY
 /* EoS: the title fades in on black and fades back out. */
-static void ShowSkyChapterCard_Async(const ChapterCardAssets *card)
+static void ShowSkyChapterCard_Async(const ChapterCardAssets *card, s32 hold)
 {
     const RGB_Struct *pal = (const RGB_Struct *)card->pal;
     s32 brightness, frames;
@@ -177,7 +178,7 @@ static void ShowSkyChapterCard_Async(const ChapterCardAssets *card)
         for (frames = 0; frames < CHAPTER_ART_FADE_FRAMES; frames++)
             RunFullscreenArtFrame();
     }
-    for (frames = 0; frames < CHAPTER_HOLD_FRAMES; frames++) {
+    for (frames = 0; frames < hold; frames++) {
         RunFullscreenArtFrame();
         if (frames >= CHAPTER_HOLD_MIN_FRAMES && (gRealInputs.pressed & (A_BUTTON | B_BUTTON)))
             break;
@@ -217,10 +218,12 @@ void ShowPendingChapterTitle_Async(void)
 #ifdef SKY_STORY
     {
         const ChapterCardAssets *card = &gChapterCards[sPendingChapter - 1];
+        /* a place's name (EoS holds it 60 frames), not a chapter */
+        s32 hold = sPendingChapter == SKY_PLACE_CARD_CLEARING ? CHAPTER_HOLD_MIN_FRAMES : CHAPTER_HOLD_FRAMES;
         sPendingChapter = 0;
         if (!gRuntimeConfig.chapter_titles)
             return;
-        ShowSkyChapterCard_Async(card);
+        ShowSkyChapterCard_Async(card, hold);
         return;
     }
 #endif

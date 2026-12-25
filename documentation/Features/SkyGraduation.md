@@ -42,20 +42,19 @@ Kangaskhan Rock at the forest's way in, the straw beds on Sharpedo Bluff, the
 "Mystifying Forest Clearing" card and the nameless "Grand Master:" / "Minion:"
 boxes (`SKY_SPEAKER_NO_NAME`).
 
-Still different:
+The clearing's card is in EoS's banner font (card 19,
+`tools/make_sky_chapter_cards.py`), "Grand Master" and "Minion" are cyan as
+EoS's, and a line with no speaker has no speech-bubble icon (every chapter).
 
-* The Treasure Town meeting (s01p0201) was not captured on the DS: there it
-  happens in the free roam.
-* EoS's place card has its own large lettering; the GBA's is the text font.
-* EoS colours a speaker's name inside the text ("Grand Master"); the GBA does
-  not.
-* Lines with no speaker carry the GBA's speech bubble icon, as in every chapter.
-* A real Luminous Spring fight has not been played to the win: the test uses
-  the debug clear.
+Not compared: the Treasure Town meeting (s01p0201). Booted straight into its
+coroutine the DS stays on a black screen, and in a normal game it starts from
+the free roam. Its GBA scene was checked against the EoS script command by
+command.
 
 ## Tests
 
-`graduation` plays the exam from its start (both dungeons cleared with the
-debug R+B, one loss at the spring), `gradfaint` comes back beaten out of the
+`graduation` plays the exam from its start (the forest cleared with the
+debug R+B; one loss at the spring, then its nine bosses beaten by attacking,
+with their HP poked to 1), `gradfaint` comes back beaten out of the
 forest, and `grad_continue` (on `ch21`) starts it with a Continue after the
 ending. See [SkyTesting.md](SkyTesting.md).

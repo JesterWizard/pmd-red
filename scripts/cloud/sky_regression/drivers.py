@@ -2299,13 +2299,65 @@ def ch18pitloss(run):
     d.post("ch18_pit_back", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from d.idle(60)
 
+def _beat_room(d, turns=900):
+    """A fixed room won by attacking: every foe's HP poked to 1 and the team's
+    to 999, the leader turning to a foe beside them (or stepping toward the
+    nearest) and pressing A until the dungeon is left. Returns (foes on the
+    floor at the start, fainted by the end)."""
+    import struct
+    game, emu = d.run.game, d.run.emu
+    dirs = {(0, 1): (0, "DOWN"), (1, 1): (1, "DOWN+RIGHT"), (1, 0): (2, "RIGHT"), (1, -1): (3, "UP+RIGHT"),
+            (0, -1): (4, "UP"), (-1, -1): (5, "UP+LEFT"), (-1, 0): (6, "LEFT"), (-1, 1): (7, "DOWN+LEFT")}
+    first, left = None, 0
+    for _ in range(turns):
+        f = d.f
+        if not game.in_dungeon(f):
+            break
+        base = f.u32(d.run.syms["gDungeon"])
+        team = base + game._dungeon_offsets(f)[0]
+
+        def alive(at):
+            e = f.u32(at)
+            if not e or f.u32(e) == 0:
+                return None
+            x, y = struct.unpack("<hh", f.read(e + 4, 4))
+            return f.u32(e + 0x70), x, y
+
+        for k in range(4):
+            m = alive(team + 4 * k)
+            if m:
+                emu.write(m[0] + 0xE, struct.pack("<h", 999))
+        foes = [m for m in (alive(team + 0x10 + 4 * k) for k in range(16)) if m]
+        first = first or len(foes)
+        left = len(foes)
+        for m in foes:
+            emu.write(m[0] + 0xE, struct.pack("<h", 1))
+        lead = alive(team)
+        if not foes or not lead:
+            yield from d.press("A", 4, 30)
+            continue
+        info, x, y = lead
+        near = min(foes, key=lambda m: max(abs(m[1] - x), abs(m[2] - y)))
+        dx, dy = near[1] - x, near[2] - y
+        way = dirs.get(((dx > 0) - (dx < 0), (dy > 0) - (dy < 0)), (0, "DOWN"))
+        if max(abs(dx), abs(dy)) <= 1:
+            emu.write(info + 0x46, struct.pack("<B", way[0]))
+            yield from d.press("A", 4, 40)
+        else:
+            yield from d.press(way[1], 4, 20)
+            yield from d.press("A", 4, 30)   # (blocked: the turn still passes)
+    return first, (first or 0) - (left if game.in_dungeon(d.f) else 0)
+
+
 def graduation(run):
     """The graduation exam from its start (DEBUG_BOOT_EVENT=SKY_GRAD_START
     DEBUG_BOOT_SCENARIO=29,0): the guild, town and forest scenes into
     Mystifying Forest; cleared (R+B): the Grand Master's scenes into Luminous
     Spring; beaten there (the leader's HP poked to 1): back to the fight;
-    won: the evolution and graduation to the demo end. Posts "grad_forest",
-    "grad_spring", "grad_again", "grad_done"."""
+    the fight won by
+    attacking; the evolution and graduation to the demo end. Posts "grad_forest",
+    "grad_spring", "grad_again", "grad_fight",
+    "grad_done"."""
     import struct
     d = D(run)
     game = run.game
@@ -2331,10 +2383,8 @@ def graduation(run):
     yield from ch3_story(d, inside(46), free_frames=None, limit=60000)
     d.post("grad_again", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from d.idle(120)
-    for _ in range(20):   # the debug menu's R+B clear, at the leader's turn
-        yield from d.press("R+B", 4, 60)
-        if not game.in_dungeon(d.f):
-            break
+    fought = yield from _beat_room(d)
+    d.post("grad_fight", fought)
     yield from ch3_story(d, lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f),
                          free_frames=None, limit=300000)
     d.post("grad_done", (game.scenario(d.f), game.map_name(d.f)))
