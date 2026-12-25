@@ -1566,6 +1566,9 @@ class Translator:
             op = {"==": "JUMPIF_SCENE_EQ", "<": "JUMPIF_SCENE_LT", ">": "JUMPIF_SCENE_GT"}.get(c[1])
             if op:
                 return [f"{op} {var} {a} {b} {label}   # EoS scenario numbers"]
+            if c[1] == ">=" and b > 0 and self.chapter_n == SKY_PEAK_CHAPTER:
+                # Sky Peak's "have we climbed past here?": first visits take the else branch
+                return [f"JUMPIF_SCENE_GT {var} {a} {b - 1} {label}   # EoS scenario numbers (>= {b})"]
         if c == ("name", "variation"):
             return []        # EoS's "variation" run (the demo version): never in the story
         if c[0] == "bin" and c[1] == "==" and c[2][0] == "var" and ival(c[3]) is not None:

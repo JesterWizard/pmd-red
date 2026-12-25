@@ -78,6 +78,45 @@ def no_cleansing_objects(s):
     return s
 
 
+def station_team(s):
+    """EoS's stations get the hero and partner from the free roam the player arrives in, which
+    is not here: the scenes get them, behind Shaymin, and the camera is set higher so they
+    show above the text box."""
+    for m in list(re.finditer(r"^script (g\d+)_s0_station\b.*?^end$", s, re.M | re.S)):
+        g, station = m.group(1), m.group(0)
+        if not re.search(r"SELECT_MAP SKY_PEAK_(?:STATION|SUMMIT_WAY)", station):
+            continue
+        lives = re.search(rf"^actors {g}_s0_lives\n(.*?)^end$", s, re.M | re.S)
+        if not lives or "kind=0 " in lives.group(1):
+            continue
+        me = re.search(rf"actor kind=SKY_LIVES_SHEIMI \S+ x=([\d.]+) y=([\d.]+) script=(\w+)", lives.group(1))
+        cam = re.search(r"SKY_CAMERA_SET x=(\d+) y=(\d+)", station)
+        if not me or not cam:
+            continue
+        x, y = float(me.group(1)) * 8, float(me.group(2)) * 8
+        walk = re.search(rf"^script {me.group(3)}\b.*?^end$", s, re.M | re.S).group(0)
+        first = re.search(r"(?:WALK|MOVE)_RELATIVE speed=\d+ dx=(-?\d+) dy=(-?\d+)", walk)
+        if first:
+            x, y = x + int(first.group(1)), y + int(first.group(2))
+        new_station = station.replace(cam.group(0), f"SKY_CAMERA_SET x={cam.group(1)} y={int(cam.group(2)) - 16}")
+        s = s.replace(station, new_station)
+        team = "".join(f"    actor kind={kind} facing=NORTH x={round((x + dx) / 4) / 2:g} y={round((y + 24) / 4) / 2:g} script={g}_s0_{name}\n"
+                       for kind, name, dx in ((0, "player", -14), (34, "partner", 14)))
+        scripts = "".join(f"script {g}_s0_{name}   # the free roam's {name}\n    SELECT_ANIMATION 2\n"
+                          f"    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision\n    HALT\nend\n\n"
+                          for name in ("player", "partner"))
+        s = s.replace(f"actors {g}_s0_lives\n", f"{scripts}actors {g}_s0_lives\n{team}")
+    return s
+
+
+def black_prompts(s):
+    """EoS asks "Return to ...?" and "Climb Sky Peak?" over a black screen."""
+    return re.sub(r"^script g\d+_s0_station\b.*?^end$",
+                  lambda m: m.group(0).replace("    FADE_IN wait=TRUE frames=0\n", "", 1)
+                  if re.search(r'ASK2 [^\n]*(?:Return to|Climb)', m.group(0)) else m.group(0),
+                  s, flags=re.M | re.S)
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -120,6 +159,7 @@ def main():
     # EoS's assembly menu changes the two-person team, which is fixed here
     s = re.sub(r"SPECIAL_TEXT SPECIAL_TEXT_TEAM_ASSEMBLY[^\n]*", "WAIT 1   # (EoS's team assembly menu: not ported)", s)
     s = C16.one_selection(s)
+    s = station_team(black_prompts(s))
     s = C16.black_screens(s)
     # a scene's closing main_EnterGround: hand back to the event script, don't stop
     # a scene's main_EnterGround / main_EnterDungeon (in its station script, also behind a

@@ -32,8 +32,32 @@ Shaymin and the other teams, the fouled summit and its flower field.
 * EoS's special poses of the new actors (animation 13 on): their sprites do
   not have them (selecting one reads past the table), so they stand idle.
 
-Not compared with the DS yet.
 
 ## Tests
 
 `skypeak` plays every scene from the debug boot to the demo end.
+
+## Compared with the DS
+
+Each of EoS's 40 events (`EVENT_S31_01`-`40`) was captured on both
+(`scripts/cloud/melonds/eos_skip.py --scenario 29 5 --event EVENT_S31_NN`, a
+GBA ROM playing only that event's groups, `side_by_side.py --only`).
+
+Fixed from it (`skypeak/station.py`, `eos_import.py`):
+
+* First visits now take EoS's first-visit branch ("have we climbed past
+  here?" is a real scenario test), with Shaymin's "You're all ready?".
+* The hero and partner stand with Shaymin at the stations (the DS gets them
+  from the free roam).
+* "Return to ...?" and "Climb Sky Peak?" are asked over black.
+
+Still different:
+
+* The stations' free-roam Pokémon and props (Kangaskhan rock, shop, gondola)
+  and the 8th station's campfire flame are missing.
+* The haze over the sludge-covered summit is missing.
+* Shaymin stays in Land Forme: the Sky Forme sprite and portraits are not
+  ported.
+* The world map with its marker before "You can now go to the Shaymin
+  Village!" is black.
+* The DS's dungeon floors and boss fights (and their messages) are not ported.
