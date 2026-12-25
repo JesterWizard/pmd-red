@@ -547,6 +547,33 @@ enum GroundMapID
     MAP_SKY_RETURN_ISLE,  /* EoS V26P10A: the isle below (EoS V26P10A) */
     MAP_SKY_BRINE_PATTERN_CH19,  /* MAP_SKY_BRINE_PATTERN's files, on chapter 19's station (gs204) */
     MAP_SKY_SHORE_NIGHT_CH19,  /* MAP_SKY_SHORE_NIGHT's files, on chapter 19's station (gs204) */
+    MAP_SKY_TEMPORAL_SUMMIT_CH20,  /* MAP_SKY_TEMPORAL_SUMMIT's files, on station gs205 */
+    MAP_SKY_DUSK_FOREST_CLEARING_CH20,  /* MAP_SKY_DUSK_FOREST_CLEARING's files, on station gs205 */
+    MAP_SKY_TEMPORAL_TOWER_PEAK_CH20,  /* MAP_SKY_TEMPORAL_TOWER_PEAK's files, on station gs205 */
+    MAP_SKY_MT_BRISTLE_PEAK_CH20,  /* MAP_SKY_MT_BRISTLE_PEAK's files, on station gs205 */
+    MAP_SKY_PINNACLE_APPROACH_CH21,  /* MAP_SKY_PINNACLE_APPROACH's files, on station gs206 */
+    MAP_SKY_TREASURE_TOWN_SQUARE_CH21,  /* MAP_SKY_TREASURE_TOWN_SQUARE's files, on station gs206 */
+    MAP_SKY_TREASURE_TOWN_WEST_CH21,  /* MAP_SKY_TREASURE_TOWN_WEST's files, on station gs206 */
+    MAP_SKY_TOWER_CLOUDS_CH21,  /* MAP_SKY_TOWER_CLOUDS_CH20's files, on station gs206 */
+    MAP_SKY_CLOUD_SEA_CH20_2_CH21,  /* MAP_SKY_CLOUD_SEA_CH20_2's files, on station gs206 */
+    MAP_SKY_CLOUD_SEA_CH20_1_CH21,  /* MAP_SKY_CLOUD_SEA_CH20_1's files, on station gs206 */
+    MAP_SKY_GUILD_ENTRANCE_DAY_CH21,  /* MAP_SKY_GUILD_ENTRANCE_DAY's files, on station gs206 */
+    MAP_SKY_GUILD_ENTRANCE_CH21,  /* MAP_SKY_GUILD_ENTRANCE's files, on station gs206 */
+    MAP_SKY_BEACH_DUSK_CH21,  /* MAP_SKY_BEACH_DUSK's files, on station gs206 */
+    MAP_SKY_KRABBY_BUBBLES_CH21,  /* MAP_SKY_KRABBY_BUBBLES's files, on station gs206 */
+    MAP_SKY_KRABBY_SUNSET_CH21,  /* MAP_SKY_KRABBY_SUNSET's files, on station gs206 */
+    MAP_SKY_GUILD_B1F_CH21,  /* MAP_SKY_GUILD_B1F's files, on station gs206 */
+    MAP_SKY_WATERFALL_CH21,  /* MAP_SKY_WATERFALL's files, on station gs206 */
+    MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH21,  /* MAP_SKY_GUILD_CREW_ROOM_NIGHT's files, on station gs206 */
+    MAP_SKY_STEAM_CAVE_PEAK_CH21,  /* MAP_SKY_STEAM_CAVE_PEAK's files, on station gs206 */
+    MAP_SKY_FOGBOUND_LAKE_TIME_GEAR_CH21,  /* MAP_SKY_FOGBOUND_LAKE_TIME_GEAR's files, on station gs206 */
+    MAP_SKY_STOCKADE_CH21,  /* MAP_SKY_STOCKADE's files, on station gs206 */
+    MAP_SKY_FUTURE_CAPTIVES_CH21,  /* MAP_SKY_FUTURE_CAPTIVES's files, on station gs206 */
+    MAP_SKY_GUILD_WIGGLYTUFF_CH21,  /* MAP_SKY_GUILD_WIGGLYTUFF's files, on station gs206 */
+    MAP_SKY_QUICKSAND_CAVE_WAY_IN_CH21,  /* MAP_SKY_QUICKSAND_CAVE_WAY_IN's files, on station gs206 */
+    MAP_SKY_CRYSTAL_CROSSING_CH21,  /* MAP_SKY_CRYSTAL_CROSSING's files, on station gs206 */
+    MAP_SKY_FUTURE_HIDEOUT_CH21,  /* MAP_SKY_FUTURE_HIDEOUT's files, on station gs206 */
+    MAP_SKY_TEMPORAL_SUMMIT_CH21,  /* MAP_SKY_TEMPORAL_SUMMIT's files, on station gs206 */
 #endif
     MAP_COUNT,
 };

@@ -44,7 +44,7 @@ static const struct ScriptCommand s_script_SKY_CH21_START[] = {
     EXECUTE_SUBSTATION(MAP_SKY_PINNACLE_FIELD, 28, 0),                /* m26a0611 */
     EXECUTE_SUBSTATION(MAP_SKY_PINNACLE_FIELD, 29, 0),                /* m26a0612 */
     EXECUTE_SUBSTATION(MAP_SKY_PINNACLE_FIELD, 30, 0),    /* m26a06c2 */
-    EXECUTE_SUBSTATION(MAP_SKY_PINNACLE_FIELD, 31, 1),          /* m10d0952 */
+    EXECUTE_SUBSTATION(MAP_SKY_PINNACLE_FIELD, 31, 0),          /* m10d0952 (its sector-1 lines are baked in) */
     EXECUTE_SUBSTATION(MAP_SKY_PINNACLE_FIELD, 32, 0),  /* m26a0613 */
     EXECUTE_SUBSTATION(MAP_SKY_PINNACLE_FIELD, 33, 0),                 /* m26a06d3 */
     EXECUTE_SUBSTATION(MAP_SKY_PINNACLE_FIELD, 34, 0),          /* m26a0614 */

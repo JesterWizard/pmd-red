@@ -499,32 +499,32 @@ LEVELS_CH19 = {"G01P01C": "SKY_GUILD_ENTRANCE_NIGHT_CH19", "G01P04C": "SKY_GUILD
                "D28P21A": "SKY_TEMPORAL_TOWER", "D28P31A": "SKY_TEMPORAL_TOWER_MID",
                "D28P32A": "SKY_TEMPORAL_TOWER_UP", "D28P33A": "SKY_TEMPORAL_TOWER_PEAK",
                "D28P44A": "SKY_TEMPORAL_SUMMIT"}
-LEVELS_CH20 = {"D28P44A": "SKY_TEMPORAL_SUMMIT", "D28P33A": "SKY_TEMPORAL_TOWER_PEAK",
-               "D28P33C": "SKY_TEMPORAL_TOWER_PEAK",
-               "P08P01A": "SKY_DUSK_FOREST_CLEARING", "P12P01A": "SKY_CLOUD_SEA_CH20_1",
+LEVELS_CH20 = {"D28P44A": "SKY_TEMPORAL_SUMMIT_CH20", "D28P33A": "SKY_TEMPORAL_TOWER_PEAK_CH20",
+               "D28P33C": "SKY_TEMPORAL_TOWER_PEAK_CH20",
+               "P08P01A": "SKY_DUSK_FOREST_CLEARING_CH20", "P12P01A": "SKY_CLOUD_SEA_CH20_1",
                "P12P02A": "SKY_CLOUD_SEA_CH20_2", "P13P01A": "SKY_TOWER_CLOUDS_CH20",
                "D29P11A": "SKY_RAINBOW_STONESHIP", "D30P21A": "SKY_TEMPORAL_APPROACH",
                "D30P41A": "SKY_PINNACLE_APPROACH"}
-LEVELS_CH21 = {"D30P41A": "SKY_PINNACLE_APPROACH", "D30P32A": "SKY_PINNACLE_FIELD",
+LEVELS_CH21 = {"D30P41A": "SKY_PINNACLE_APPROACH_CH21", "D30P32A": "SKY_PINNACLE_FIELD",
                "D30P33A": "SKY_PINNACLE_RIDGE", "D30P34A": "SKY_PINNACLE_FIELD",
                "V26P09A": "SKY_RETURN_TOWER", "V26P10A": "SKY_RETURN_ISLE",
                "V26P02A": "SKY_RETURN_SEA", "V26P03A": "SKY_RETURN_CLOUDS",
                "V26P05A": "SKY_RETURN_SHORE", "V26P07A": "SKY_RETURN_FALLS",
-               "V26P11A": "SKY_RETURN_SKY", "P13P01A": "SKY_TOWER_CLOUDS_CH20",
-               "P12P02A": "SKY_CLOUD_SEA_CH20_2", "P12P01A": "SKY_CLOUD_SEA_CH20_1",
-               "T01P01A": "SKY_TREASURE_TOWN_SQUARE", "T01P02A": "SKY_TREASURE_TOWN_WEST",
-               "G01P01A": "SKY_GUILD_ENTRANCE_DAY", "G01P01B": "SKY_GUILD_ENTRANCE",
-               "D01P11B": "SKY_BEACH_DUSK", "V01P04B": "SKY_KRABBY_BUBBLES",
-               "V01P05B": "SKY_KRABBY_SUNSET", "G01P03A": "SKY_GUILD_B1F",
-               "D04P11A": "SKY_WATERFALL", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT",
-               "D10P41A": "SKY_STEAM_CAVE_PEAK", "V10P03C": "SKY_FOGBOUND_LAKE_TIME_GEAR",
-               "P05P03A": "SKY_STOCKADE", "P06P01A": "SKY_FUTURE_CAPTIVES",
-               "G01P05A": "SKY_GUILD_WIGGLYTUFF", "D14P11A": "SKY_QUICKSAND_CAVE_WAY_IN",
-               "D17P11A": "SKY_CRYSTAL_CROSSING", "P07P01A": "SKY_FUTURE_HIDEOUT",
-               "D28P44A": "SKY_TEMPORAL_SUMMIT"}
+               "V26P11A": "SKY_RETURN_SKY", "P13P01A": "SKY_TOWER_CLOUDS_CH21",
+               "P12P02A": "SKY_CLOUD_SEA_CH20_2_CH21", "P12P01A": "SKY_CLOUD_SEA_CH20_1_CH21",
+               "T01P01A": "SKY_TREASURE_TOWN_SQUARE_CH21", "T01P02A": "SKY_TREASURE_TOWN_WEST_CH21",
+               "G01P01A": "SKY_GUILD_ENTRANCE_DAY_CH21", "G01P01B": "SKY_GUILD_ENTRANCE_CH21",
+               "D01P11B": "SKY_BEACH_DUSK_CH21", "V01P04B": "SKY_KRABBY_BUBBLES_CH21",
+               "V01P05B": "SKY_KRABBY_SUNSET_CH21", "G01P03A": "SKY_GUILD_B1F_CH21",
+               "D04P11A": "SKY_WATERFALL_CH21", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH21",
+               "D10P41A": "SKY_STEAM_CAVE_PEAK_CH21", "V10P03C": "SKY_FOGBOUND_LAKE_TIME_GEAR_CH21",
+               "P05P03A": "SKY_STOCKADE_CH21", "P06P01A": "SKY_FUTURE_CAPTIVES_CH21",
+               "G01P05A": "SKY_GUILD_WIGGLYTUFF_CH21", "D14P11A": "SKY_QUICKSAND_CAVE_WAY_IN_CH21",
+               "D17P11A": "SKY_CRYSTAL_CROSSING_CH21", "P07P01A": "SKY_FUTURE_HIDEOUT_CH21",
+               "D28P44A": "SKY_TEMPORAL_SUMMIT_CH21"}
 LEVELS_CHAPTER = {25: LEVELS_CH21, 24: LEVELS_CH20, 23: LEVELS_CH19, 22: LEVELS_CH18B, 21: LEVELS_CH18, 20: LEVELS_CH17B, 19: LEVELS_CH17, 18: LEVELS_CH16, 10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11, 14: LEVELS_CH12, 15: LEVELS_CH13, 16: LEVELS_CH14, 17: LEVELS_CH15,
                   CAFE_CHAPTER: LEVELS_CAFE}
-BLACK_MAPS = {10: "SKY_UPPER_STEAM_CAVE", 11: "SKY_GUILD_B2F_CH10", 12: "SKY_FAR_AMP_PLAINS",
+BLACK_MAPS = {24: "SKY_MT_BRISTLE_PEAK_CH20", 10: "SKY_UPPER_STEAM_CAVE", 11: "SKY_GUILD_B2F_CH10", 12: "SKY_FAR_AMP_PLAINS",
               13: "SKY_QUICKSAND_CAVE_WAY_IN", 14: "SKY_CRYSTAL_LAKE_PATH", 15: "SKY_CRYSTAL_CAVE_CH13", 16: "SKY_FUTURE_JAIL", 17: "SKY_DIALGA_CLIFF", 18: "SKY_BLUFF_VIEW_CH16", CAFE_CHAPTER: "SKY_SPINDA_CAFE_EV"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
 LEVELS_CH6B = {"G01P03A": "SKY_GUILD_B1F_CH6B", "G01P04A": "SKY_GUILD_B2F_CH6B",
               "G01P07A": "SKY_GUILD_CREW_ROOM_CH6B", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH6B",
@@ -1372,6 +1372,10 @@ class Translator:
                     self.handover.add(ival(b[i].args[0]))
         st = self.station.rows
         st += ["SET_PLACE_MODE 1", "FADE_OUT wait=TRUE frames=0"]
+        if (self.chapter_n or 0) >= 24 and getattr(self, "prev_screen", "").startswith("white"):
+            # EoS's screen_FadeIn takes the last scene's white off; Red's FADE_IN does not
+            kind = "PALUTIL_KIND_01" if self.prev_screen == "white_all" else "PALUTIL_KIND_05"
+            st.append(f"FLASH_FROM wait=TRUE kind={kind} frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)   # (the last scene's white)")
         if self.chapter3 and self.layers and not any(t.kind == "call" and t.name == "back_SetGround"
                                                      for t in walk(main.body)):
             # a scene that goes on on the map as it is (the free roam's or the last scene's): the GBA
@@ -1415,9 +1419,20 @@ class Translator:
             else:
                 self.notes.append(f"{self.name}: def {r.id} {r.target}: not translated")
                 self.todo += 1
+        if (self.chapter_n or 0) >= 24:
+            # a handover the station never waits for would leave its cue locked for the
+            # rest of the chapter: the next scene's handshake on that number then hangs
+            awaited = {str(x).split()[1] for x in self.station.rows if str(x).startswith("AWAIT_CUE ")}
+            for e in self.ents:
+                own = getattr(e, "own", None)
+                for i, x in enumerate(own or []):
+                    if "hold: the station takes over" in str(x) and str(x).split()[1] not in awaited:
+                        own[i] = "HALT   # EoS: it holds (the station never takes over)"
 
     def block(self, stmts, me, rows, own=False):
         """Translate statements. me: None (the station), or the entity whose own coroutine this is."""
+        if me is None and (self.chapter_n or 0) >= 24:
+            stmts = without_preloads(stmts)
         i = 0
         while i < len(stmts):
             s = stmts[i]
@@ -2014,6 +2029,14 @@ class Translator:
         if m and not e.is_object and int(m.group(1)) in RED_ANIM_LOOPS:
             # a looping pose never ends: STOP_ANIMATION_ON_CURRENT_FRAME would wait for ever
             self.emit(e, me, rows, "WAIT 30   # EoS WaitAnimation (the pose loops)")
+            return
+        if rr and isinstance(rr[-1], str) and rr[-1].lstrip().startswith("#") and "SetAnimation" in rr[-1]:
+            # the animation was not ported: the pose held may loop, and never end
+            self.emit(e, me, rows, "WAIT 30   # EoS WaitAnimation (its animation was not ported)")
+            return
+        if (e.is_object and me is None and (self.chapter_n or 0) >= 24
+                and not any(str(r).startswith("SELECT_ANIMATION") for b in e.batches for r in b.rows)):
+            self.emit(e, me, rows, "WAIT 30   # EoS WaitAnimation (the pose it opens with loops)")
             return
         self.emit(e, me, rows, "STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation")
 
@@ -2654,7 +2677,8 @@ class Translator:
 
     def c_screen_WhiteOut(self, s, a, me, rows, nxt):
         self.white(s, a, me, rows, "PALUTIL_KIND_05")
-        self.screen = "white"
+        if self.screen != "white_all" or (self.chapter_n or 0) < 24:
+            self.screen = "white"     # a white of everything stays one: only FadeInAll takes it off
 
     def c_screen_WhiteOutAll(self, s, a, me, rows, nxt):
         self.white(s, a, me, rows, "PALUTIL_KIND_01")
@@ -2864,6 +2888,9 @@ class Translator:
             e.px, e.py = e.d["x"] * 8, e.d["y"] * 8
             e.facing = DIRS.get(e.d.get("dir") or "", "SOUTH")
         self.acting = getattr(self, "acting", []) + [n]
+        if me is None and objs and (self.chapter_n or 0) >= 24 and any(e.is_object and e.destroyed for e in self.ents):
+            # a deleted object goes a frame later: until then it holds one of the two object palettes
+            rows.append("WAIT 2   # (the deleted objects are gone)")
         if acts and (self.chapter_n or 0) >= 16:
             # an actor that names itself again (UPDATE_NAME ACTOR_SELF) loses its face's
             # place: the next PORTRAIT gives it in full
@@ -3125,6 +3152,28 @@ def est_frames(line) -> int:
     return 0
 
 
+def without_preloads(stmts):
+    """EoS preloads a scene's layers before it opens: supervision_Acting(n) and at
+    once supervision_RemoveActing(n). Translated, the object script's one batch
+    became that END_DELETE, so the later Acting(n) deleted the object at its first
+    cue (the station then waits for it for ever), and several layers at once need
+    more object palettes than Red has. So both calls of such a pair are dropped."""
+    lead = re.compile(r"supervision_(Remove)?Acting\((\d+)\)")
+    out = list(stmts)
+    calls = [(i, lead.match(x.src.strip())) for i, x in enumerate(out)]
+    first = next((i for i, m in calls if m), None)
+    if first is None:
+        return out
+    run = []
+    for i, m in calls[first:]:
+        if not m:
+            break
+        run.append((i, bool(m.group(1)), int(m.group(2))))
+    gone = {n for _, removed, n in run if removed} & {n for _, removed, n in run if not removed}
+    drop = {i for i, _, n in run if n in gone}
+    return [x for i, x in enumerate(out) if i not in drop]
+
+
 def walk(stmts):
     for s in stmts:
         yield s
@@ -3274,6 +3323,7 @@ class SceneFile:
         for e in tr.ents:
             if e.npc:
                 tr.npc_slot(e.npc)
+        tr.prev_screen = self.groups[-1].screen if self.groups else ""
         tr.run()
         self.groups.append(tr)
         return tr

@@ -44,6 +44,55 @@ MORE = {
 }
 
 
+def two_palettes(s):
+    """m26a0102 shows sectors 1, 4 and 2 together: three object palettes, and
+    Red's ground sprites have two slots (FatalError "extend palette buffer").
+    So sector 1 (which sector 2 draws over, place for place; EoS removes it
+    later, behind the top screen's picture) goes before sector 2 comes."""
+    a = s.index("\nscript g2_s0_station")
+    b = s.index("\n# -------", a)
+    head, body, tail = s[:a], s[a:b], s[b:]
+    lines = body.split("\n")
+    ones = [ln for ln in lines if ln.startswith("    AWAIT_CUE_COND ") and "-> V25P04A1_313" in ln]
+    lines = [ln for ln in lines if ln not in ones]
+    i = next(i for i, ln in enumerate(lines) if ln.startswith("    SELECT_OBJECTS group=-1 sector=2"))
+    lines = lines[:i] + ones + ["    WAIT 2"] + lines[i:]
+    return head + "\n".join(lines) + tail
+
+
+def bubbles(s):
+    """EoS's bubbles are the beach's (melonDS: none in the flashbacks' caves or
+    rooms, there again on the beach); Red's stay on until a script stops them."""
+    out, on, seen = [], False, False
+    for ln in s.split("\n"):
+        out.append(ln)
+        if ln.startswith("    SKY_BUBBLES "):
+            on, seen = True, True
+        m = re.match(r"    SELECT_MAP (\w+)", ln)
+        if not m or not seen:
+            continue
+        name = m.group(1)
+        if name.startswith("SKY_BEACH_DUSK") and not on:
+            out.append("    SKY_BUBBLES KRABBY_SUNSET   # the beach again")
+            on = True
+        elif on and not any(k in name for k in ("BEACH", "KRABBY", "SHORE")):
+            out.append("    SKY_BUBBLES OFF")
+            on = False
+    return "\n".join(out)
+
+
+def totem_poles(s):
+    """The celebration before the guild: its two totem poles stand there (EoS
+    enter.sse, as chapter 1's scenes have them). Their palettes and the gate's
+    make two, which is what Red has."""
+    gate = next(ln for ln in s.split("\n") if "SKY_OBJ_GUILD_GATE" in ln and "script=g16_" in ln)
+    poles = "".join(f"\n    object kind=SKY_OBJ_TOTEM_POLE_{n} w=2 h=1 x={x} y=22.5 script=g16_totem   # EoS enter.sse"
+                    for n, x in ((1, 18), (2, 42)))
+    s = s.replace(gate, gate + poles, 1)
+    return s.replace("\nobjects g16_s11_objs",
+                     "\nscript g16_totem\n    DEBUGINFO\n    HALT\nend\n\nobjects g16_s11_objs", 1)
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -86,6 +135,16 @@ def main():
                   "group 0 is a placeholder (the event scripts,\n"
                   "# src/data/ground/sky/sky_ch21_events.h, select the scenes' maps).\n"
                   "# Made by tools/event_editor/ch21/station.py.")
+    s = s.replace("    SELECT_ANIMATION 23\n    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation",
+                  "    SELECT_ANIMATION 23\n    WAIT 30   # EoS WaitAnimation (the pose loops)")
+    # and V25P04A2's pose 4 (the last of its five copies reports "done" after it)
+    a = s.index("\nscript g2_s2_obj4_v25p04a2")
+    b = s.index("\nend\n", a)
+    s = s[:a] + s[a:b].replace("    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation",
+                               "    WAIT 90   # EoS WaitAnimation (the pose loops)") + s[b:]
+    s = two_palettes(s)
+    s = bubbles(s)
+    s = totem_poles(s)
     lines = s.split("\n")
     for i, ln in enumerate(lines):
         mm = re.fullmatch(r"    DEBUGINFO(?: line=\d+)?(\s*#.*)?", ln)

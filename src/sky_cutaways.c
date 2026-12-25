@@ -790,6 +790,10 @@ void SkyStory_ShowCutaway_Async(s32 id, s32 frames)
         SetBGOBJEnableFlags((~savedLayers & 0x1F) | 0xC);
         return;
     }
+    /* the still pictures: let the map go, it is selected again below */
+    if (map >= 0 && id != SKY_CUTAWAY_STORM && id != SKY_CUTAWAY_SKY_DAY_SCROLL
+        && id != SKY_CUTAWAY_GUILD_SKY_SCROLL)
+        GroundMap_SkyReleaseBg();
     if (id == SKY_CUTAWAY_STORM) {
         /* EoS m01a0102: the cliff in the storm, lit up by lightning twice,
          * then it fades out; the script fades the stormy sea in (EoS shows

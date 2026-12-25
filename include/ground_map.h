@@ -20,6 +20,7 @@ bool8 GroundMapNotifyAll(s16 param_1);
 bool8 sub_80A4D48(s16 index);
 s16 GetAdjustedGroundMap(s32 mapId);
 void GroundMap_Select(s32 mapId_);
+void GroundMap_SkyReleaseBg(void);
 void GroundMap_SelectDungeon(s32 mapId_, const DungeonLocation *loc, u32 param_2);
 void sub_80A56A0(u8 param_1, u8 param_2);
 void sub_80A56C0(PixelPos *pos);

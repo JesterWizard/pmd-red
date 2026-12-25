@@ -492,6 +492,19 @@ void GroundMap_SkySwapPanel(s32 mapId)
 }
 #endif
 
+#ifdef SKY_STORY
+/* A full-screen picture needs ~42K of heap, more than a heavy scene leaves
+ * free (the pinnacle: OOM, then the softlock watchdog's reset). Its caller
+ * reloads the map with GroundMap_Select, so the map can be let go first. */
+void GroundMap_SkyReleaseBg(void)
+{
+    if (gGroundMapDungeon_3001B70 != NULL) {
+        GroundBg_FreeAll(gGroundMapDungeon_3001B70);
+        FREE_AND_SET_NULL(gGroundMapDungeon_3001B70);
+    }
+}
+#endif
+
 void GroundMap_Select(s32 mapId_)
 {
     const GroundConversionStruct *ptr;

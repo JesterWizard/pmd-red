@@ -42,6 +42,18 @@ D30P34A plays on the field map (−73 KB) instead. The ROM sits at
 ~38 KB free — effect-graphics LZ (ROM_LAYOUT.md's ~0.4 MiB candidate)
 is the next lever if more room is needed.
 
+## Map aliases
+
+A scene's cast and objects come from the station of the **map** it selects
+(`gMapScriptTable`), so every map gs206's scenes select has to be on gs206. A map
+another chapter owns gets a `_CH21` alias (same map files) in
+`ground_map.h`, `ground_map_conversion_table.c` and `map_script_table.c`.
+
+Two limits found by playing the chapter through: ground objects have only two
+extended palette slots (objects that share colours share a palette id in
+`ground_sprite_data.c`), and Red's `FADE_IN` does not take a white flash off
+(the translator adds the `FLASH_FROM`).
+
 ## Files and tests
 
 * Station gs206: `eos_import.py --chapter21-station`,

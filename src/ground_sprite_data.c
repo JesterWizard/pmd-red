@@ -415,15 +415,15 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     /* chapter 20: a Temporal Pinnacle object (EoS GROUND/d30p33a4.wan) */
     { 6, 0x160, "d30p33a4p" },
     /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/d28p33a2.wan) */
-    { 9, 0x161, "d28p33a2p" },
+    { 9, 0x15F, "d28p33a2p" },    /* d28p33a4c has the same colours: one of Red's two slots */
     /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/d28p33a3.wan) */
     { 9, 0x162, "d28p33a3p" },
     /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/d28p33a6.wan) */
-    { 10, 0x163, "d28p33a6p" },
+    { 10, 0x15F, "d28p33a6p" },   /* redrawn in d28p33a4c's colours: one of Red's two slots */
     /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/d28p33a7.wan) */
     { 6, 0x164, "d28p33a7p" },
     /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/d28p33a8.wan) */
-    { 4, 0x165, "d28p33a8p" },
+    { 4, 0x164, "d28p33a8p" },    /* d28p33a7c has the same colours */
     /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/d28p34a1.wan) */
     { 2, 0x166, "d28p34a1p" },
     /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/d28p34a2.wan) */
@@ -447,7 +447,7 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     /* chapter 21: an ending object (EoS GROUND/v26p04a1.wan) */
     { 10, 0x170, "v26p04a1p" },
     /* chapter 21: an ending object (EoS GROUND/v26p04a2.wan) */
-    { 4, 0x171, "v26p04a2p" },
+    { 4, 0x170, "v26p04a2p" },    /* its colours are all in v26p04a1c (one of Red's two slots) */
     /* chapter 21: an ending object (EoS GROUND/v26p05a1.wan) */
     { 2, 0x172, "v26p05a1p" },
     /* chapter 21: an ending object (EoS GROUND/v26p07a1.wan) */

@@ -66,6 +66,13 @@ Floors: `sky_temporal_main_floors.h`, `sky_temporal_spire_floors.h`,
 `sky_temporal_pinnacle_floors.h` (`tools/make_sky_dungeon_floors.py`).
 Music: MUS_SKY_TEMPORAL_TOWER / _SPIRE / _PINNACLE (995/996/997).
 
+## Map aliases
+
+A scene's cast and objects come from the station of the **map** it selects
+(`gMapScriptTable`), so every map gs205's scenes select has to be on gs205. A map
+another chapter owns gets a `_CH20` alias (same map files) in
+`ground_map.h`, `ground_map_conversion_table.c` and `map_script_table.c`.
+
 ## Files and tests
 
 * Station gs205: `eos_import.py --chapter20-station`,

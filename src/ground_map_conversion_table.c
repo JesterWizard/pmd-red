@@ -3995,5 +3995,221 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Shore at night"),
     },
+    [MAP_SKY_TEMPORAL_SUMMIT_CH20] = {
+        /* MAP_SKY_TEMPORAL_SUMMIT's files, on station gs205 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TEMPORAL_SUMMIT,
+        .unk6 = -1,
+        .text = _("MAP_SKY_TEMPORAL_SUMMIT"),
+    },
+    [MAP_SKY_DUSK_FOREST_CLEARING_CH20] = {
+        /* MAP_SKY_DUSK_FOREST_CLEARING's files, on station gs205 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_DUSK_FOREST_CLEARING,
+        .unk6 = -1,
+        .text = _("Dusk Forest"),
+    },
+    [MAP_SKY_TEMPORAL_TOWER_PEAK_CH20] = {
+        /* MAP_SKY_TEMPORAL_TOWER_PEAK's files, on station gs205 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TEMPORAL_TOWER_PEAK,
+        .unk6 = -1,
+        .text = _("MAP_SKY_TEMPORAL_TOWER_PEAK"),
+    },
+    [MAP_SKY_MT_BRISTLE_PEAK_CH20] = {
+        /* MAP_SKY_MT_BRISTLE_PEAK's files, on station gs205 */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_MT_BRISTLE_PEAK,
+        .unk6 = -1,
+        .text = _("Mt. Bristle Peak"),
+    },
+    [MAP_SKY_PINNACLE_APPROACH_CH21] = {
+        /* MAP_SKY_PINNACLE_APPROACH's files, on station gs206 */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PINNACLE_APPROACH,
+        .unk6 = -1,
+        .text = _("Temporal Pinnacle"),
+    },
+    [MAP_SKY_TREASURE_TOWN_SQUARE_CH21] = {
+        /* MAP_SKY_TREASURE_TOWN_SQUARE's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_SQUARE,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_TREASURE_TOWN_WEST_CH21] = {
+        /* MAP_SKY_TREASURE_TOWN_WEST's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_WEST,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_TOWER_CLOUDS_CH21] = {
+        /* MAP_SKY_TOWER_CLOUDS_CH20's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TOWER_CLOUDS_CH20,
+        .unk6 = -1,
+        .text = _("Temporal Tower"),
+    },
+    [MAP_SKY_CLOUD_SEA_CH20_2_CH21] = {
+        /* MAP_SKY_CLOUD_SEA_CH20_2's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CLOUD_SEA_CH20_2,
+        .unk6 = -1,
+        .text = _("Cloud Sea"),
+    },
+    [MAP_SKY_CLOUD_SEA_CH20_1_CH21] = {
+        /* MAP_SKY_CLOUD_SEA_CH20_1's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CLOUD_SEA_CH20_1,
+        .unk6 = -1,
+        .text = _("Cloud Sea"),
+    },
+    [MAP_SKY_GUILD_ENTRANCE_DAY_CH21] = {
+        /* MAP_SKY_GUILD_ENTRANCE_DAY's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_ENTRANCE_DAY,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_GUILD_ENTRANCE_CH21] = {
+        /* MAP_SKY_GUILD_ENTRANCE's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_ENTRANCE,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_BEACH_DUSK_CH21] = {
+        /* MAP_SKY_BEACH_DUSK's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BEACH_DUSK,
+        .unk6 = -1,
+        .text = _("Beach"),
+    },
+    [MAP_SKY_KRABBY_BUBBLES_CH21] = {
+        /* MAP_SKY_KRABBY_BUBBLES's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_KRABBY_BUBBLES,
+        .unk6 = -1,
+        .text = _("Beach"),
+    },
+    [MAP_SKY_KRABBY_SUNSET_CH21] = {
+        /* MAP_SKY_KRABBY_SUNSET's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_KRABBY_SUNSET,
+        .unk6 = -1,
+        .text = _("Beach"),
+    },
+    [MAP_SKY_GUILD_B1F_CH21] = {
+        /* MAP_SKY_GUILD_B1F's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B1F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_WATERFALL_CH21] = {
+        /* MAP_SKY_WATERFALL's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WATERFALL,
+        .unk6 = -1,
+        .text = _("Waterfall Cave"),
+    },
+    [MAP_SKY_GUILD_CREW_ROOM_NIGHT_CH21] = {
+        /* MAP_SKY_GUILD_CREW_ROOM_NIGHT's files, on station gs206 */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_CREW_ROOM_NIGHT,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_STEAM_CAVE_PEAK_CH21] = {
+        /* MAP_SKY_STEAM_CAVE_PEAK's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_STEAM_CAVE_PEAK,
+        .unk6 = -1,
+        .text = _("Steam Cave Peak"),
+    },
+    [MAP_SKY_FOGBOUND_LAKE_TIME_GEAR_CH21] = {
+        /* MAP_SKY_FOGBOUND_LAKE_TIME_GEAR's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FOGBOUND_LAKE_TIME_GEAR,
+        .unk6 = -1,
+        .text = _("Fogbound Lake"),
+    },
+    [MAP_SKY_STOCKADE_CH21] = {
+        /* MAP_SKY_STOCKADE's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_STOCKADE,
+        .unk6 = -1,
+        .text = _("Stockade"),
+    },
+    [MAP_SKY_FUTURE_CAPTIVES_CH21] = {
+        /* MAP_SKY_FUTURE_CAPTIVES's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FUTURE_CAPTIVES,
+        .unk6 = -1,
+        .text = _("Future"),
+    },
+    [MAP_SKY_GUILD_WIGGLYTUFF_CH21] = {
+        /* MAP_SKY_GUILD_WIGGLYTUFF's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_WIGGLYTUFF,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_QUICKSAND_CAVE_WAY_IN_CH21] = {
+        /* MAP_SKY_QUICKSAND_CAVE_WAY_IN's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_QUICKSAND_CAVE_WAY_IN,
+        .unk6 = -1,
+        .text = _("Northern Desert"),
+    },
+    [MAP_SKY_CRYSTAL_CROSSING_CH21] = {
+        /* MAP_SKY_CRYSTAL_CROSSING's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CRYSTAL_CROSSING,
+        .unk6 = -1,
+        .text = _("Crystal Crossing"),
+    },
+    [MAP_SKY_FUTURE_HIDEOUT_CH21] = {
+        /* MAP_SKY_FUTURE_HIDEOUT's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FUTURE_HIDEOUT,
+        .unk6 = -1,
+        .text = _("???"),
+    },
+    [MAP_SKY_TEMPORAL_SUMMIT_CH21] = {
+        /* MAP_SKY_TEMPORAL_SUMMIT's files, on station gs206 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TEMPORAL_SUMMIT,
+        .unk6 = -1,
+        .text = _("MAP_SKY_TEMPORAL_SUMMIT"),
+    },
 #endif
 };
