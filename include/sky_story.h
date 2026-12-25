@@ -145,6 +145,16 @@
 #define SKY_OBJ_D28P34A3         178 /* EoS GROUND/d28p34a3.wan: chapter 20: a Temporal Tower/Pinnacle object */
 #define SKY_OBJ_P12P01A1         179 /* EoS GROUND/p12p01a1.wan: chapter 20: a Temporal Tower/Pinnacle object */
 #define SKY_OBJ_V25P03A1         180 /* EoS GROUND/v25p03a1.wan: chapter 20: a Temporal Tower/Pinnacle object */
+#define SKY_OBJ_D01P11B2         181 /* EoS GROUND/d01p11b2.wan: chapter 21: an ending object */
+#define SKY_OBJ_D01P11B3         182 /* EoS GROUND/d01p11b3.wan: chapter 21: an ending object */
+#define SKY_OBJ_D30P33A5         183 /* EoS GROUND/d30p33a5.wan: chapter 21: an ending object */
+#define SKY_OBJ_V25P04A1         184 /* EoS GROUND/v25p04a1.wan: chapter 21: an ending object */
+#define SKY_OBJ_V25P04A2         185 /* EoS GROUND/v25p04a2.wan: chapter 21: an ending object */
+#define SKY_OBJ_V26P04A1         186 /* EoS GROUND/v26p04a1.wan: chapter 21: an ending object */
+#define SKY_OBJ_V26P04A2         187 /* EoS GROUND/v26p04a2.wan: chapter 21: an ending object */
+#define SKY_OBJ_V26P05A1         188 /* EoS GROUND/v26p05a1.wan: chapter 21: an ending object */
+#define SKY_OBJ_V26P07A1         189 /* EoS GROUND/v26p07a1.wan: chapter 21: an ending object */
+#define SKY_OBJ_V26P10A1         190 /* EoS GROUND/v26p10a1.wan: chapter 21: an ending object */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -284,7 +294,7 @@
 #define SKY_LIVES_OMASTAR1        253 /* NPC_OMUSUTAA */
 #define SKY_LIVES_OMASTAR2        254 /* NPC_OMUSUTAA2 */
 /* Chapter 20 (documentation/Features/SkyChapter20.md): Primal Dialga */
-#define SKY_LIVES_DARK_DIARUGA    255 /* NPC_DARK_DIARUGA */
+#define SKY_LIVES_DARK_DIARUGA    255 /* NPC_DARK_DIARUGA (also NPC_DIARUGA: one kind byte) */
 #define SKY_LIVES_KIND_COUNT 109
 
 #ifndef __ASSEMBLER__
@@ -591,6 +601,16 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_TEMPORAL_SPIRE              996 /* EoS BGM_TEMPORAL_SPIRE (Sky Jukebox) */
 #define MUS_SKY_TEMPORAL_PINNACLE           997 /* EoS BGM_TEMPORAL_PINNACLE (Sky Jukebox) */
 #define MUS_SKY_DOWN_A_DARK_PATH            998 /* EoS BGM_DOWN_A_DARK_PATH (Sky Jukebox) */
+/* Chapter 21's ending tracks (Sky Jukebox; the shortened beach track is
+ * the beach-at-dusk seq itself). */
+#define MUS_SKY_DONT_EVER_FORGET            1002 /* EoS BGM_DONT_EVER_FORGET (Sky Jukebox) */
+#define MUS_SKY_HAVE_TO_GET_HOME            1003 /* EoS BGM_HAVE_TO_GET_HOME (Sky Jukebox) */
+#define MUS_SKY_FARTHER_AWAY                1004 /* EoS BGM_FARTHER_AWAY (Sky Jukebox) */
+#define MUS_SKY_A_WISH_FOR_PEACE            1005 /* EoS BGM_A_WISH_FOR_PEACE (Sky Jukebox) */
+#define MUS_SKY_ENDING_THEME_INTRO          1007 /* EoS BGM_ENDING_THEME_INTRO (Sky Jukebox) */
+#define MUS_SKY_ENDING_THEME                1008 /* EoS BGM_ENDING_THEME (Sky Jukebox) */
+#define MUS_SKY_EPILOGUE_THEME              1009 /* EoS BGM_EPILOGUE_THEME (Sky Jukebox) */
+#define MUS_SKY_ON_THE_BEACH_AT_DUSK_SHORTENED 61 /* the beach-at-dusk seq (MUS_SKY_ON_THE_BEACH_AT_DUSK) */
 #define MUS_SKY_RAIN1                       84 /* EoS BGM_RAIN1 (bgm0106): the rain at the base camp (m10a0904) */
 #define MUS_SKY_ON_THE_CEILING              87 /* EoS BGM_ON_THE_CEILING (bgm0127): the paralyzed future (chapter 14) */
 #define MUS_SKY_OCEAN3                      85 /* EoS BGM_OCEAN3 (bgm0182): the sea at night (m12a0102) */
@@ -648,6 +668,12 @@ extern u8 gSkyBossExp;
 #define SE_SKY_EVENT_MAIN25_THUNDER_02        449 /* SE_NUM_EVENT_MAIN25_THUNDER_02 (0x1E0B) */
 #define SE_SKY_EVENT_MAIN25_GAREKI            450 /* SE_NUM_EVENT_MAIN25_GAREKI (0x1E0C), loops */
 #define SE_SKY_EVENT_MAIN25_THUNDER_03        451 /* SE_NUM_EVENT_MAIN25_THUNDER_03 (0x1E0D) */
+/* chapter 21 (documentation/Features/SkyChapter21.md) */
+#define SE_SKY_EVENT_MAIN26_KOROGARU          452 /* SE_NUM_EVENT_MAIN26_KOROGARU (0x2103) */
+#define SE_SKY_EVENT_MAIN26_SEKICYUU          453 /* SE_NUM_EVENT_MAIN26_SEKICYUU (0x2107) */
+#define SE_SKY_EVENT_MAIN26_WHITEOUT          454 /* SE_NUM_EVENT_MAIN26_WHITEOUT (0x210A) */
+#define SE_SKY_EVENT_MAIN26_DISAPPEAR         455 /* SE_NUM_EVENT_MAIN26_DISAPPEAR (0x210B) */
+#define SE_SKY_EVENT_MAIN26_HAGURUMA_01       456 /* SE_NUM_EVENT_MAIN26_HAGURUMA_01 (0x210E) */
 #define SE_SKY_RELIC_FRAGMENT               522 /* SE_NUM_EVENT_MAIN02_HAKO_01 (0x190A) */
 #define SE_SKY_FRAGMENT_TOSS                523 /* SE_NUM_EVENT_MAIN01_KAKERA_03 (0x1906) */
 #define SE_SKY_FLEE                         524 /* SE_NUM_EVENT_MAIN18_MIKARUGE_06 (0x1D06) */
@@ -1409,6 +1435,9 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH20_GETOUT_EVENT            EVENT_S06E01A_L002
 #define SKY_CH20_ON_EVENT                EVENT_S08E01A_L001   /* the Rainbow Stoneship's free roam, going on */
 #define SKY_CH20_TOWER_ON_EVENT          EVENT_S08E01A_L002   /* the tower approach's, going on */
+/* Chapter 21 (src/data/ground/sky/sky_ch21_events.h): EoS EVENT_M26_01_08,
+ * the ending. */
+#define SKY_CH21_START                   EVENT_S04E01A_L001
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
  * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending

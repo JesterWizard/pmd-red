@@ -2836,6 +2836,78 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Temporal Tower"),
     },
+    [MAP_SKY_PINNACLE_FIELD] = {
+        /* EoS D30P32A: the pinnacle field (EoS D30P32A); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PINNACLE_FIELD,
+        .unk6 = -1,
+        .text = _("Temporal Pinnacle"),
+    },
+    [MAP_SKY_PINNACLE_RIDGE] = {
+        /* EoS D30P33A: the pinnacle ridge (EoS D30P33A); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PINNACLE_RIDGE,
+        .unk6 = -1,
+        .text = _("Temporal Pinnacle"),
+    },
+    [MAP_SKY_RETURN_SEA] = {
+        /* EoS V26P02A: the return flight over the sea (EoS V26P02A); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_RETURN_SEA,
+        .unk6 = -1,
+        .text = _("Return Flight"),
+    },
+    [MAP_SKY_RETURN_CLOUDS] = {
+        /* EoS V26P03A: the return flight through clouds (EoS V26P03A); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_RETURN_CLOUDS,
+        .unk6 = -1,
+        .text = _("Return Flight"),
+    },
+    [MAP_SKY_RETURN_SHORE] = {
+        /* EoS V26P05A: the beach panorama (EoS V26P05A); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_RETURN_SHORE,
+        .unk6 = -1,
+        .text = _("Beach"),
+    },
+    [MAP_SKY_RETURN_FALLS] = {
+        /* EoS V26P07A: the waterfall view (EoS V26P07A) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_RETURN_FALLS,
+        .unk6 = -1,
+        .text = _("Waterfall"),
+    },
+    [MAP_SKY_RETURN_TOWER] = {
+        /* EoS V26P09A: the tower from afar (EoS V26P09A); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_RETURN_TOWER,
+        .unk6 = -1,
+        .text = _("Temporal Tower"),
+    },
+    [MAP_SKY_RETURN_SKY] = {
+        /* EoS V26P11A: the sky at the end (EoS V26P11A) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_RETURN_SKY,
+        .unk6 = -1,
+        .text = _("Sky"),
+    },
+    [MAP_SKY_RETURN_ISLE] = {
+        /* EoS V26P10A: the isle below (EoS V26P10A); unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_RETURN_ISLE,
+        .unk6 = -1,
+        .text = _("Return Flight"),
+    },
     [MAP_SKY_GUILD_WIGGLYTUFF] = {
         /* unk0 6: dual BG layers (EoS upper layer in front of sprites) */
         .unk0 = 6,

@@ -151,6 +151,8 @@ CUTAWAYS = [
     ("v25p02a", "v25p02a", 20 * 8, 12.5 * 8),     # m25a0405 m0
     ("v25p03a", "v25p03a", 19.5 * 8, 16.5 * 8),   # m25a1101 m2
     ("v25p04a", "v25p04a", 19.5 * 8, 16.5 * 8),   # m25a1101 m9
+    # chapter 21: the ending's top-screen picture (m26a0102 camera2 m7)
+    ("v26p01a", "v26p01a", 19.5 * 8, 16.5 * 8),
 ] + [
     (f"sunset_sea{i}", "v26p05a", (19.5 + 39 * (i % 3)) * 8, (13.5 + 30 * (i // 3)) * 8)
     for i in range(8)

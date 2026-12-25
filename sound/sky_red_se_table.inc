@@ -153,11 +153,11 @@ song sky_se_2102,  5,  5    @ 448: SE_NUM_EVENT_MAIN26_ISHIBUNE
 song sky_se_1e0b,  5,  5    @ 449: SE_NUM_EVENT_MAIN25_THUNDER_02
 song sky_se_1e0c,  5,  5    @ 450: SE_NUM_EVENT_MAIN25_GAREKI
 song sky_se_1e0d,  5,  5    @ 451: SE_NUM_EVENT_MAIN25_THUNDER_03
-song seq_452,  3,  3
-song seq_453,  3,  3
-song seq_454,  4,  4
-song sky_se_230e,  2,  2    @ 455: SE_NUM_EVENT_MOTION_JUNP_01
-song seq_456,  5,  5
+song sky_se_2103,  5,  5    @ 452: SE_NUM_EVENT_MAIN26_KOROGARU
+song sky_se_2107,  5,  5    @ 453: SE_NUM_EVENT_MAIN26_SEKICYUU
+song sky_se_210a,  5,  5    @ 454: SE_NUM_EVENT_MAIN26_WHITEOUT
+song sky_se_210b,  5,  5    @ 455: SE_NUM_EVENT_MAIN26_DISAPPEAR
+song sky_se_210e,  5,  5    @ 456: SE_NUM_EVENT_MAIN26_HAGURUMA_01
 song sky_se_230b,  2,  2    @ 457: SE_NUM_EVENT_SIGN_ANGER_02
 song sky_se_230f,  2,  2    @ 458: SE_NUM_EVENT_MOTION_JUNP_02
 song seq_459,  5,  5

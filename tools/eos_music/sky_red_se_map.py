@@ -583,12 +583,18 @@ SE_MAP = {
     449: (0x1E0B, "SE_NUM_EVENT_MAIN25_THUNDER_02: thunder (EoS m25a1101 se_Play(7691))"),
     450: (0x1E0C, "SE_NUM_EVENT_MAIN25_GAREKI: rubble, looped (EoS m25a1101 se_Play(7692))"),
     451: (0x1E0D, "SE_NUM_EVENT_MAIN25_THUNDER_03: thunder (EoS m25a1101 se_Play(7693))"),
+    # 452-456 (Red's empty song slots): chapter 21's scene sounds (SkyChapter21.md)
+    452: (0x2103, "SE_NUM_EVENT_MAIN26_KOROGARU: rolling (EoS se_Play(8451))"),
+    453: (0x2107, "SE_NUM_EVENT_MAIN26_SEKICYUU: the stone pillar (EoS se_Play(8455))"),
+    454: (0x210A, "SE_NUM_EVENT_MAIN26_WHITEOUT: a white-out (EoS se_Play(8458))"),
+    455: (0x210B, "SE_NUM_EVENT_MAIN26_DISAPPEAR: vanishing (EoS se_Play(8459))"),
+    456: (0x210E, "SE_NUM_EVENT_MAIN26_HAGURUMA_01: the gear turns (EoS se_Play(8462))"),
 }
 
 # Music player (song table player fields) for the SEs put in slots that are
 # empty in Red (empty_song, player 0 = the BGM player): SE player 5, the one
 # Red's own ground-scene sounds (464, 466, 473, 482, ...) use.
-SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *range(314, 329), 345, 347, 349, 350, *range(373, 390), *range(393, 400), *range(427, 452)]}
+SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *range(314, 329), 345, 347, 349, 350, *range(373, 390), *range(393, 400), *range(427, 457)]}
 # Team Skull's apples repeat under the whole of m09a0701 (SCENE_SE_REPEAT) while
 # the scene's other SEs play: on player 5 the next one (525, an actor's motion)
 # took its place (on player 4, an actor's motion sound did), so it has player 7

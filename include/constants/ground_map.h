@@ -536,6 +536,15 @@ enum GroundMapID
     MAP_SKY_CLOUD_SEA_CH20_1,  /* EoS P12P01A: the golden cloud sea (EoS P12P01A) */
     MAP_SKY_CLOUD_SEA_CH20_2,  /* EoS P12P02A: the golden cloud sea, far (EoS P12P02A) */
     MAP_SKY_TOWER_CLOUDS_CH20,  /* EoS P13P01A: the tower in the clouds (EoS P13P01A) */
+    MAP_SKY_PINNACLE_FIELD,  /* EoS D30P32A: the pinnacle field (EoS D30P32A) */
+    MAP_SKY_PINNACLE_RIDGE,  /* EoS D30P33A: the pinnacle ridge (EoS D30P33A) */
+    MAP_SKY_RETURN_SEA,  /* EoS V26P02A: the return flight over the sea (EoS V26P02A) */
+    MAP_SKY_RETURN_CLOUDS,  /* EoS V26P03A: the return flight through clouds (EoS V26P03A) */
+    MAP_SKY_RETURN_SHORE,  /* EoS V26P05A: the beach panorama (EoS V26P05A) */
+    MAP_SKY_RETURN_FALLS,  /* EoS V26P07A: the waterfall view (EoS V26P07A) */
+    MAP_SKY_RETURN_TOWER,  /* EoS V26P09A: the tower from afar (EoS V26P09A) */
+    MAP_SKY_RETURN_SKY,  /* EoS V26P11A: the sky at the end (EoS V26P11A) */
+    MAP_SKY_RETURN_ISLE,  /* EoS V26P10A: the isle below (EoS V26P10A) */
     MAP_SKY_BRINE_PATTERN_CH19,  /* MAP_SKY_BRINE_PATTERN's files, on chapter 19's station (gs204) */
     MAP_SKY_SHORE_NIGHT_CH19,  /* MAP_SKY_SHORE_NIGHT's files, on chapter 19's station (gs204) */
 #endif

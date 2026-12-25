@@ -93,10 +93,10 @@ static const struct ScriptCommand s_script_SKY_CH20_GETOUT[] = {
     JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 7),
     EXECUTE_SUBSTATION(MAP_SKY_TEMPORAL_APPROACH, 20, 0),        /* m25a1001: beaten back */
     SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_TEMPORAL_APPROACH),
-  LABEL(7),   /* Dialga is down: chapter 21 (not yet: the demo's end) */
+  LABEL(7),   /* Dialga is down: chapter 21 (EoS EVENT_M26_01_08 at (27, 0)) */
     SET_RESCUE_CONQUERED(RESCUE_DUNGEON_MARVELOUS_SEA),
     SCENARIO_CALC(SCENARIO_MAIN, 27, 0),
-    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
+    JUMP_SCRIPT(SKY_CH21_START),
   LABEL(8),   /* debug boot only: (26, 3) */
     JUMP_LABEL(2),
   LABEL(9),   /* debug boot only: (26, 2) */
