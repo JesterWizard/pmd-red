@@ -252,10 +252,10 @@ static const struct GroundObjectTypeData sSkyGroundObjectTypes[] = {
     [SKY_OBJ_PEAK_PROP_1 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
     [SKY_OBJ_PEAK_PROP_2 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
     [SKY_OBJ_PEAK_PROP_3 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_PEAK_PROP_4 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_PEAK_PROP_5 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_PEAK_PROP_6 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
-    [SKY_OBJ_PEAK_PROP_7 - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
+    [SKY_OBJ_PEAK_PROP_4 - SKY_OBJ_TOTEM_POLE_1] = { 0xA, 0, 0 },
+    [SKY_OBJ_PEAK_PROP_5 - SKY_OBJ_TOTEM_POLE_1] = { 0xA, 0, 0 },
+    [SKY_OBJ_PEAK_PROP_6 - SKY_OBJ_TOTEM_POLE_1] = { 0xA, 0, 0 },
+    [SKY_OBJ_PEAK_PROP_7 - SKY_OBJ_TOTEM_POLE_1] = { 0xA, 0, 0 },
     [SKY_OBJ_PEAK_CAMPFIRE - SKY_OBJ_TOTEM_POLE_1] = { 1, 0, 0 },
 };
 #endif

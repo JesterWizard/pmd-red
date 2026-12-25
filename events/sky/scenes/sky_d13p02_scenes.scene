@@ -3020,9 +3020,9 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 objects g12_s0_objs
+    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g12_s0_roam4
     object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=24 script=g12_s0_roam2
     object kind=SKY_OBJ_PEAK_PROP_5 w=1 h=1 x=18 y=29 script=g12_s0_roam3
-    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g12_s0_roam4
     object kind=SKY_OBJ_PEAK_PROP_4 w=1 h=1 x=36 y=23 script=g12_s0_roam5
     object kind=SKY_OBJ_PEAK_PROP_6 w=1 h=1 x=18 y=37.5 script=g12_s0_roam6
     object kind=SKY_OBJ_PEAK_PROP_1 w=1 h=1 x=39.5 y=29.5 script=g12_s0_roam7
@@ -3414,9 +3414,9 @@ script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 objects g14_s0_objs
+    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g14_s0_roam4
     object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=24 script=g14_s0_roam2
     object kind=SKY_OBJ_PEAK_PROP_5 w=1 h=1 x=18 y=29 script=g14_s0_roam3
-    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g14_s0_roam4
     object kind=SKY_OBJ_PEAK_PROP_4 w=1 h=1 x=36 y=23 script=g14_s0_roam5
     object kind=SKY_OBJ_PEAK_PROP_6 w=1 h=1 x=18 y=37.5 script=g14_s0_roam6
     object kind=SKY_OBJ_PEAK_PROP_1 w=1 h=1 x=39.5 y=29.5 script=g14_s0_roam7
@@ -4136,9 +4136,9 @@ script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 objects g18_s0_objs
+    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g18_s0_roam4
     object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=24 script=g18_s0_roam2
     object kind=SKY_OBJ_PEAK_PROP_5 w=1 h=1 x=18 y=29 script=g18_s0_roam3
-    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g18_s0_roam4
     object kind=SKY_OBJ_PEAK_PROP_4 w=1 h=1 x=36 y=23 script=g18_s0_roam5
     object kind=SKY_OBJ_PEAK_PROP_6 w=1 h=1 x=39 y=35.5 script=g18_s0_roam6
     object kind=SKY_OBJ_PEAK_PROP_1 w=1 h=1 x=39 y=36 script=g18_s0_roam7
@@ -4457,9 +4457,9 @@ script g20_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 objects g20_s0_objs
+    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g20_s0_roam4
     object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=24 script=g20_s0_roam2
     object kind=SKY_OBJ_PEAK_PROP_5 w=1 h=1 x=18 y=29 script=g20_s0_roam3
-    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g20_s0_roam4
     object kind=SKY_OBJ_PEAK_PROP_4 w=1 h=1 x=36 y=23 script=g20_s0_roam5
     object kind=SKY_OBJ_PEAK_PROP_6 w=1 h=1 x=39 y=35.5 script=g20_s0_roam6
     object kind=SKY_OBJ_PEAK_PROP_1 w=1 h=1 x=39 y=36 script=g20_s0_roam7
@@ -4706,9 +4706,9 @@ script g21_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 objects g21_s0_objs
+    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g21_s0_roam4
     object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=24 script=g21_s0_roam2
     object kind=SKY_OBJ_PEAK_PROP_5 w=1 h=1 x=18 y=29 script=g21_s0_roam3
-    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g21_s0_roam4
     object kind=SKY_OBJ_PEAK_PROP_4 w=1 h=1 x=36 y=23 script=g21_s0_roam5
     object kind=SKY_OBJ_PEAK_PROP_6 w=1 h=1 x=39 y=35.5 script=g21_s0_roam6
     object kind=SKY_OBJ_PEAK_PROP_1 w=1 h=1 x=39 y=36 script=g21_s0_roam7
@@ -5712,8 +5712,8 @@ script g24_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 objects g24_s0_objs
-    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=24 script=g24_s0_roam2
     object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g24_s0_roam3
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=24 script=g24_s0_roam2
     object kind=SKY_OBJ_PEAK_PROP_3 w=1 h=1 x=40.5 y=37 script=g24_s0_roam4
     object kind=SKY_OBJ_PEAK_PROP_1 w=1 h=1 x=21 y=24 script=g24_s0_roam5
 end
@@ -6031,8 +6031,8 @@ script g26_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 objects g26_s0_objs
-    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=24 script=g26_s0_roam2
     object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g26_s0_roam3
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=24 script=g26_s0_roam2
     object kind=SKY_OBJ_PEAK_PROP_3 w=1 h=1 x=40.5 y=37 script=g26_s0_roam4
     object kind=SKY_OBJ_PEAK_PROP_1 w=1 h=1 x=21 y=24 script=g26_s0_roam5
 end

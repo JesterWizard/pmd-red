@@ -179,7 +179,9 @@ def station_details(s, rom_path):
                 if name == "NULL":
                     continue
                 sname = f"{g}_s0_roam{len(scripts.split('script ')) - 1}"
-                objs += f"    object kind={C16.E.OBJECTS[name]} w=1 h=1 {place(x)} script={sname}\n"
+                # first in the list is drawn on top (the gondola's rug over its blue mat)
+                row = f"    object kind={C16.E.OBJECTS[name]} w=1 h=1 {place(x)} script={sname}\n"
+                objs = row + objs if name == "d73p28a9" else objs + row
                 scripts += f"script {sname}   # EoS {name}\n    DEBUGINFO\n    HALT\nend\n\n"
         if not scripts:
             continue
