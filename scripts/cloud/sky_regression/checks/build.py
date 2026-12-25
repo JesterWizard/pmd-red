@@ -105,6 +105,15 @@ def smoke_boot(t):
     return "SMOKE TEST PASSED"
 
 
+@check("sky", "Every packed ground script reads back as the compiler made it (tools/check_script_pack.py)")
+def script_pack_matches(t):
+    # the tree's own build: "sky" is built last, so it is the one in place
+    p = subprocess.run([sys.executable, "tools/check_script_pack.py"], cwd=t.env["root"],
+                       capture_output=True, text=True)
+    expect(p.returncode == 0, (p.stderr or p.stdout)[-600:])
+    return p.stdout.strip()
+
+
 @check("tools", "The event editor's formats round-trip and compile as shipped (tools/event_editor/test_event_editor.py)")
 def event_editor_tests(t):
     p = subprocess.run([sys.executable, "-m", "unittest", "tools/event_editor/test_event_editor.py"],

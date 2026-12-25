@@ -311,7 +311,14 @@ ASM_OBJECTS  := $(addprefix $(BUILD_DIR)/, $(ASM_SOURCES:%.s=%.o))
 C_ASM_OBJECTS := $(addprefix $(BUILD_DIR)/, $(C_ASM_SOURCES:%.s=%.o))
 SONG_OBJS := $(addprefix $(BUILD_DIR)/, $(SONG_SRCS:%.s=%.o))
 
-ALL_OBJECTS := $(C_OBJECTS) $(ASM_OBJECTS) $(C_ASM_OBJECTS) $(SONG_OBJS) $(CONFIG_OBJECTS)
+# The sky build's ground scripts are packed (tools/pack_scripts.py): the units
+# that define ScriptCommand arrays compile to .sraw, the packer writes their .s
+# and the table of distinct commands.
+ifneq ($(filter sky,$(STORY)),)
+  SKY_SCRIPT_UNITS := $(sort $(patsubst $(C_SUBDIR)/%.c,%,$(filter $(C_SUBDIR)/ground_data_%_station.c,$(C_SOURCES))) ground_event_data ground_object)
+  SKY_SCRIPT_TABLE_OBJECT := $(C_BUILDDIR)/script_table.o
+endif
+ALL_OBJECTS := $(C_OBJECTS) $(ASM_OBJECTS) $(C_ASM_OBJECTS) $(SONG_OBJS) $(CONFIG_OBJECTS) $(SKY_SCRIPT_TABLE_OBJECT)
 OBJS_REL := $(patsubst $(BUILD_DIR)/%,%,$(ALL_OBJECTS))
 
 GROUND_MAP_RAW_ASSETS := $(wildcard data/map_bg/*)
@@ -418,6 +425,33 @@ $(GROUND_STORY_STAMP):
 	@rm -f $(BUILD_DIR)/.ground_story_vanilla $(BUILD_DIR)/.ground_story_custom $(BUILD_DIR)/.ground_story_sky
 	@touch $@
 	@echo "Ground story pack: $(GROUND_STORY_DIR) (custom_story=$(CUSTOM_STORY_FLAG))"
+
+# The units that read scripts see ScriptCommand as incomplete (SCMD(),
+# include/structs/str_ground_script.h). Not a #define in their sources: Red's
+# build bakes their line numbers in.
+ifneq ($(filter sky,$(STORY)),)
+$(patsubst %,$(C_BUILDDIR)/%.o,ground_script ground_event ground_map ground_lives): CPPFLAGS += -DSCRIPT_CONSUMER
+endif
+
+# Sky script packing (see SKY_SCRIPT_UNITS above).
+ifneq ($(SKY_SCRIPT_UNITS),)
+SKY_SCRIPT_SRAW := $(SKY_SCRIPT_UNITS:%=$(C_BUILDDIR)/%.sraw)
+SKY_SCRIPT_OBJECTS := $(SKY_SCRIPT_UNITS:%=$(C_BUILDDIR)/%.o)
+SKY_SCRIPT_STAMP := $(C_BUILDDIR)/script_pack.stamp
+$(SKY_SCRIPT_SRAW): $(C_BUILDDIR)/%.sraw: $(C_SUBDIR)/%.c $(GROUND_STORY_STAMP)
+	@$(CPP) $(CPPFLAGS) $< -o $(C_BUILDDIR)/$*.i
+	@$(PREPROC) $(C_BUILDDIR)/$*.i charmap.txt | $(CC1) $(CC1FLAGS) -fno-section-anchors -o $@
+$(SKY_SCRIPT_STAMP): $(SKY_SCRIPT_SRAW) tools/pack_scripts.py
+	@python3 tools/pack_scripts.py --table $(C_BUILDDIR)/script_table.s $(SKY_SCRIPT_SRAW)
+	@touch $@
+$(SKY_SCRIPT_OBJECTS) $(SKY_SCRIPT_TABLE_OBJECT): $(C_BUILDDIR)/%.o: $(SKY_SCRIPT_STAMP)
+	@echo -e ".text\n\t.align\t2, 0\n" >> $(C_BUILDDIR)/$*.s
+	$(AS) $(ASFLAGS) -o $@ $(C_BUILDDIR)/$*.s
+$(C_BUILDDIR)/ground_event_data.sraw: $(DEBUG_BOOT_STAMP)
+$(SKY_SCRIPT_UNITS:%=$(C_BUILDDIR)/%.d): $(C_BUILDDIR)/%.d: $(C_SUBDIR)/%.c
+	@$(call scaninc,$(INCLUDE_PATHS))
+	@sed -i 's/\.o:/.sraw:/' $@
+endif
 
 # Rebuild main_loops when the DEBUG_BOOT_MAP test hook flips
 $(C_BUILDDIR)/main_loops.o $(C_BUILDDIR)/ground_main.o $(C_BUILDDIR)/ground_script.o $(C_BUILDDIR)/run_dungeon.o $(C_BUILDDIR)/ground_event_data.o $(C_BUILDDIR)/sky_eos_items.o $(C_BUILDDIR)/sky_treasure.o $(C_BUILDDIR)/code_80958E8.o $(C_BUILDDIR)/debug_boot.o: $(DEBUG_BOOT_STAMP)
@@ -648,7 +682,7 @@ SKY_DEBUG_SCENE_INPUTS := tools/make_sky_debug_scenes.py src/data/ground/ground_
 $(SKY_GEN_DIR)/sky_debug_scenes.h: $(SKY_DEBUG_SCENE_INPUTS)
 	@mkdir -p $(dir $@)
 	python3 tools/make_sky_debug_scenes.py $@
-$(C_BUILDDIR)/ground_event_data.o $(C_BUILDDIR)/ground_event_data.d: $(SKY_GEN_DIR)/sky_debug_scenes.h
+$(C_BUILDDIR)/ground_event_data.sraw $(C_BUILDDIR)/ground_event_data.d: $(SKY_GEN_DIR)/sky_debug_scenes.h
 # EoS's opening: the Shaymin scene's timings and the recorded scenes' table
 # (a scene whose view is moved gets its blob rewritten into $(SKY_GEN_DIR)/opening/).
 SKY_OPENING_GEN := $(SKY_GEN_DIR)/sky_opening_config.h $(SKY_GEN_DIR)/sky_opening_scenes.h
@@ -658,7 +692,7 @@ $(SKY_GEN_DIR)/sky_opening_config.h: events/sky/opening.cfg graphics/custom/sky_
 	python3 tools/event_editor/opening.py headers $(SKY_GEN_DIR)
 $(C_BUILDDIR)/sky_opening.o $(C_BUILDDIR)/sky_opening.d: $(SKY_OPENING_GEN)
 define SKY_SCENE_DEPS
-$(C_BUILDDIR)/ground_data_$(1)_station.o $(C_BUILDDIR)/ground_data_$(1)_station.d: $(SKY_GEN_DIR)/sky_$(1)_scenes.h
+$(C_BUILDDIR)/ground_data_$(1)_station.sraw $(C_BUILDDIR)/ground_data_$(1)_station.d: $(SKY_GEN_DIR)/sky_$(1)_scenes.h
 endef
 $(foreach s,$(SKY_SCENE_SOURCES),$(eval $(call SKY_SCENE_DEPS,$(patsubst sky_%_scenes,%,$(basename $(notdir $(s)))))))
 # The EoS dungeon tilesets, LZ-packed for src/sky_dungeon_tileset.c.

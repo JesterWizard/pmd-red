@@ -74,6 +74,28 @@ struct SceneCase
     u8 label;
 };
 
+/* The sky build links every script as a list of u16 indexes into one table of
+ * the distinct commands (tools/pack_scripts.py): 2.6 MB of 16-byte commands
+ * would not fit. Scripts are written as ScriptCommand arrays all the same; a
+ * file that *reads* scripts defines SCRIPT_CONSUMER before its includes, which
+ * leaves ScriptCommand incomplete there, so it can only reach a command through
+ * SCMD() and step through a script with SCRIPT_AT(). */
+#if defined(SKY_STORY) && defined(SCRIPT_CONSUMER)
+typedef struct ScriptCommand ScriptCommand;
+typedef struct ScriptCommandData
+{
+    /* 0x0 */ u8  op; // See enum "ScriptOpID"
+    /* 0x1 */ u8  argByte;
+    /* 0x2 */ s16 argShort;
+    /* 0x4 */ s32 arg1;
+    /* 0x8 */ s32 arg2;
+    /* 0xC */ const u8* argPtr;
+} ScriptCommandData;
+extern const ScriptCommandData gScriptCommandTable[];
+#define SCMD(ptr) (&gScriptCommandTable[*(const u16 *)(ptr)])
+#define SCRIPT_AT(ptr, n) ((const ScriptCommand *)((const u16 *)(ptr) + (n)))
+#define SCRIPT_READ(cmd, ptr) ((cmd) = *SCMD(ptr), (ptr) = SCRIPT_AT(ptr, 1))
+#else
 typedef struct ScriptCommand
 {
     /* 0x0 */ u8  op; // See enum "ScriptOpID"
@@ -83,6 +105,11 @@ typedef struct ScriptCommand
     /* 0x8 */ s32 arg2;
     /* 0xC */ const u8* argPtr;
 } ScriptCommand;
+typedef ScriptCommand ScriptCommandData;
+#define SCMD(ptr) (ptr)
+#define SCRIPT_AT(ptr, n) ((ptr) + (n))
+#define SCRIPT_READ(cmd, ptr) ((cmd) = *(ptr)++)
+#endif
 
 // size: 0xC
 typedef struct ScriptInfoSmall

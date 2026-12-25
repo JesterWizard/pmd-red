@@ -114,10 +114,14 @@ static const CallbackData sNullCallbackData = {
 
 static const PixelPos sPixelPosZero = { 0, 0 };
 
+#ifdef SKY_STORY
+extern const u16 gUnknown_81164E4[];  /* packed: src/ground_event_data.c */
+#else
 static const ScriptCommand gUnknown_81164E4[] = {
     DEBUGINFO_O(197),
     RET,
 };
+#endif
 
 static s32 ExecuteScriptCommand(Action *action);
 static const ScriptCommand *FindLabel(Action *action, s32 labelNum);
@@ -501,7 +505,7 @@ static bool8 GroundScriptLockCond(Action *param_1, s16 index, s32 param_3)
 
 s16 HandleAction(Action *action, const DebugLocation *debug)
 {
-    ScriptCommand cmd;
+    ScriptCommandData cmd;
 
     if (action->scriptData.savedState != ESC_RET_00) {
         bool8 loopContinue = TRUE;
@@ -573,7 +577,7 @@ s16 HandleAction(Action *action, const DebugLocation *debug)
                             break;
                         }
                         case CMD_BYTE_E0: {
-                            cmd = *action->scriptData.curPtr;
+                            cmd = *SCMD(action->scriptData.curPtr);
                             if (IsEqualtoBGTrack(cmd.argShort)) {
                                 if (action->scriptData.unk2C++ < 180 * 60)
                                     loopContinue = FALSE;
@@ -587,7 +591,7 @@ s16 HandleAction(Action *action, const DebugLocation *debug)
                         }
                         case CMD_BYTE_E1: // WAIT_FANFARE1
                         case CMD_BYTE_E2: { // WAIT_FANFARE2
-                            cmd = *action->scriptData.curPtr;
+                            cmd = *SCMD(action->scriptData.curPtr);
                             if (IsSoundPlaying(cmd.argShort)) {
                                 if (action->scriptData.unk2C++ < 60 * 60)
                                     loopContinue = FALSE;
@@ -802,7 +806,7 @@ s16 HandleAction(Action *action, const DebugLocation *debug)
                                 s32 tmp2;
                                 s8 dir;
                                 bool8 flag;
-                                cmd = *action->scriptData.curPtr;
+                                cmd = *SCMD(action->scriptData.curPtr);
                                 tmp1 = -1;
                                 tmp2 = -1;
                                 flag = FALSE;
@@ -923,7 +927,7 @@ s16 HandleAction(Action *action, const DebugLocation *debug)
                         }
                         case CMD_BYTE_3B: {
                             s32 tmp;
-                            cmd = *action->scriptData.curPtr;
+                            cmd = *SCMD(action->scriptData.curPtr);
                             tmp = sub_80A14E8(action, cmd.argByte, cmd.argShort, cmd.arg1);
                             if (tmp < 0) {
                                 loopContinue = FALSE;
@@ -953,7 +957,7 @@ s16 HandleAction(Action *action, const DebugLocation *debug)
                                 break;
                             }
                             if (val >= 0) {
-                                cmd = *action->scriptData.curPtr;
+                                cmd = *SCMD(action->scriptData.curPtr);
                                 GroundMainGroundRequest((s16)FriendAreaIdToMapId((u8)val), 0, cmd.argShort);
                             }
                             action->scriptData.script.ptr = ResolveJump(action, val);
@@ -980,7 +984,7 @@ s16 HandleAction(Action *action, const DebugLocation *debug)
                             if (action->scriptData.branchDiscriminant == 1) {
                                 s32 dungeonSelect;
                                 s32 dungeonEnterElt;
-                                cmd = *action->scriptData.curPtr;
+                                cmd = *SCMD(action->scriptData.curPtr);
                                 dungeonSelect = (s16) GetScriptVarValue(NULL, 18);
                                 dungeonEnterElt = GetScriptVarArrayValue(NULL, 48, (u16) dungeonSelect);
                                 if (dungeonSelect != 19 || dungeonEnterElt != 0) {
@@ -1117,7 +1121,7 @@ s16 HandleAction(Action *action, const DebugLocation *debug)
                                 }
                             }
                             if (action->scriptData.branchDiscriminant == 3) {
-                                cmd = *action->scriptData.curPtr;
+                                cmd = *SCMD(action->scriptData.curPtr);
                                 action->scriptData.savedState = ESC_RET_03;
                                 sub_80999FC(cmd.argShort);
                                 GroundMap_ExecuteEvent(EVENT_RESCUE, FALSE);
@@ -1145,7 +1149,7 @@ s16 HandleAction(Action *action, const DebugLocation *debug)
                         }
                         case CMD_BYTE_3D: {
                             s32 val;
-                            cmd = *action->scriptData.curPtr;
+                            cmd = *SCMD(action->scriptData.curPtr);
                             if (!sub_809B260(&val)) {
                                 loopContinue = FALSE;
                                 break;
@@ -1193,7 +1197,7 @@ s16 HandleAction(Action *action, const DebugLocation *debug)
                         case CMD_BYTE_3F: {
                             s32 val;
                             const u8 *ptr;
-                            cmd = *action->scriptData.curPtr;
+                            cmd = *SCMD(action->scriptData.curPtr);
                             ptr = cmd.argPtr;
                             if (sub_809B260(&val)) {
                                 if (val == 1) {
@@ -1235,7 +1239,7 @@ s16 HandleAction(Action *action, const DebugLocation *debug)
                                 bool8 c;
                                 if (sub_809AFFC(&c)) {
                                     if (c) {
-                                        cmd = *action->scriptData.curPtr;
+                                        cmd = *SCMD(action->scriptData.curPtr);
                                         action->scriptData.script.ptr = FindLabel(action, cmd.argShort);
                                     }
                                     action->scriptData.savedState = ESC_RET_03;
@@ -1248,38 +1252,38 @@ s16 HandleAction(Action *action, const DebugLocation *debug)
                             break;
                         }
                         case CMD_BYTE_CF: {
-                            cmd = *action->scriptData.curPtr;
+                            cmd = *SCMD(action->scriptData.curPtr);
                             if (action->scriptData.unk2C == 0) {
                                 bool8 flag = FALSE;
                                 if (action->scriptData.branchDiscriminant < 0) {
-                                    if (action->scriptData.script.ptr->op != CMD_BYTE_D1) {
+                                    if (SCMD(action->scriptData.script.ptr)->op != CMD_BYTE_D1) {
                                         action->scriptData.savedState = ESC_RET_03;
                                         break;
                                     }
                                 }
                                 else {
-                                    while (action->scriptData.script.ptr->op == CMD_BYTE_D0) {
-                                        if (action->scriptData.script.ptr->argShort == action->scriptData.branchDiscriminant) {
+                                    while (SCMD(action->scriptData.script.ptr)->op == CMD_BYTE_D0) {
+                                        if (SCMD(action->scriptData.script.ptr)->argShort == action->scriptData.branchDiscriminant) {
                                             flag = TRUE;
                                             break;
                                         }
-                                        action->scriptData.script.ptr++;
+                                        action->scriptData.script.ptr = SCRIPT_AT(action->scriptData.script.ptr, 1);
                                     }
                                     if (!flag) {
-                                        while (action->scriptData.script.ptr->op == CMD_BYTE_D1) {
-                                            action->scriptData.script.ptr++;
+                                        while (SCMD(action->scriptData.script.ptr)->op == CMD_BYTE_D1) {
+                                            action->scriptData.script.ptr = SCRIPT_AT(action->scriptData.script.ptr, 1);
                                         }
                                         action->scriptData.savedState = ESC_RET_03;
                                         break;
                                     }
                                 }
-                                if (ScriptPrintText(cmd.argByte, (s16)cmd.arg1, action->scriptData.script.ptr->argPtr)) {
+                                if (ScriptPrintText(cmd.argByte, (s16)cmd.arg1, SCMD(action->scriptData.script.ptr)->argPtr)) {
                                     sub_80A87AC(0, 10);
                                     if (GroundScriptCheckLockCondition(action, 0)) {
                                         action->scriptData.unk2C = 1;
                                     }
                                 }
-                                action->scriptData.script.ptr++;
+                                action->scriptData.script.ptr = SCRIPT_AT(action->scriptData.script.ptr, 1);
                             }
                             else {
                                 if (action->scriptData.unk22 != -1) {
@@ -1310,7 +1314,7 @@ s16 HandleAction(Action *action, const DebugLocation *debug)
                             }
                             else if (sub_809B18C(&tmp)) {
                                 if (tmp > 0) {
-                                    cmd = *(action->scriptData.curPtr + action->scriptData.branchDiscriminant + tmp);
+                                    cmd = *SCMD(SCRIPT_AT(action->scriptData.curPtr, action->scriptData.branchDiscriminant + tmp));
                                     action->scriptData.script.ptr = FindLabel(action, cmd.argShort);
                                 }
                                 action->scriptData.savedState = ESC_RET_03;
@@ -1539,12 +1543,12 @@ static EWRAM_DATA bool8 sSkyMapHidden = FALSE;
 
 static s32 ExecuteScriptCommand(Action *action)
 {
-    ScriptCommand curCmd;
+    ScriptCommandData curCmd;
     ScriptData *scriptData = &action->scriptData;
 
     while (TRUE) {
         scriptData->curPtr = scriptData->script.ptr;
-        curCmd = *scriptData->script.ptr++;
+        SCRIPT_READ(curCmd, scriptData->script.ptr);
         switch (scriptData->curScriptOp = curCmd.op) {
             case CMD_BYTE_01: {
                 u32 groundMap_ = (s16)curCmd.arg1;
@@ -3175,12 +3179,12 @@ static s32 ExecuteScriptCommand(Action *action)
             }
             case CMD_BYTE_CF: {
                 scriptData->branchDiscriminant = GetScriptVarValue(scriptData->localVars.buf, curCmd.argShort);
-                while (scriptData->script.ptr->op == CMD_BYTE_D0) {
-                    if (scriptData->script.ptr->argShort == scriptData->branchDiscriminant)
+                while (SCMD(scriptData->script.ptr)->op == CMD_BYTE_D0) {
+                    if (SCMD(scriptData->script.ptr)->argShort == scriptData->branchDiscriminant)
                         return ESC_RET_02;
-                    scriptData->script.ptr++;
+                    scriptData->script.ptr = SCRIPT_AT(scriptData->script.ptr, 1);
                 }
-                if (scriptData->script.ptr->op == CMD_BYTE_D1) {
+                if (SCMD(scriptData->script.ptr)->op == CMD_BYTE_D1) {
                     scriptData->branchDiscriminant = -1;
                     return ESC_RET_02;
                 }
@@ -3203,20 +3207,20 @@ static s32 ExecuteScriptCommand(Action *action)
                     case CMD_BYTE_D7:
                     case CMD_BYTE_D8: {
                         s32 disc = GetScriptVarValue(scriptData->localVars.buf, (s16)curCmd.arg2);
-                        for (; scriptData->script.ptr->op == CMD_BYTE_D0; scriptData->script.ptr++, scriptData->branchDiscriminant++) {
-                            if (scriptData->script.ptr->argShort == disc)
-                                out = scriptData->script.ptr->argPtr;
+                        for (; SCMD(scriptData->script.ptr)->op == CMD_BYTE_D0; scriptData->script.ptr = SCRIPT_AT(scriptData->script.ptr, 1), scriptData->branchDiscriminant++) {
+                            if (SCMD(scriptData->script.ptr)->argShort == disc)
+                                out = SCMD(scriptData->script.ptr)->argPtr;
                         }
-                        for (; scriptData->script.ptr->op == CMD_BYTE_D1; scriptData->script.ptr++, scriptData->branchDiscriminant++) {
+                        for (; SCMD(scriptData->script.ptr)->op == CMD_BYTE_D1; scriptData->script.ptr = SCRIPT_AT(scriptData->script.ptr, 1), scriptData->branchDiscriminant++) {
                             if (out == NULL)
-                                out = scriptData->script.ptr->argPtr;
+                                out = SCMD(scriptData->script.ptr)->argPtr;
                         }
                     }
                 }
                 if (out == NULL)
                     out = "";
-                for (; scriptData->script.ptr->op == CMD_BYTE_D9; scriptData->script.ptr++) {
-                    gChoices[sNumChoices].text = scriptData->script.ptr->argPtr;
+                for (; SCMD(scriptData->script.ptr)->op == CMD_BYTE_D9; scriptData->script.ptr = SCRIPT_AT(scriptData->script.ptr, 1)) {
+                    gChoices[sNumChoices].text = SCMD(scriptData->script.ptr)->argPtr;
                     gChoices[sNumChoices].menuAction = sNumChoices + 1;
                     sNumChoices++;
                 }
@@ -3388,8 +3392,8 @@ UNUSED static bool8 GroundScript_ExecuteTrigger(s16 scriptID)
     GroundScript_ExecutePP(&action, NULL, &scriptInfo, DEBUG_LOC_PTR("../ground/ground_script.c", 4553, "GroundScript_ExecuteTrigger"));
 
     action.scriptData.savedScript = action.scriptData.script;
-    action.scriptData.savedScript.ptr = gUnknown_81164E4;
-    action.scriptData.savedScript.ptr2 = gUnknown_81164E4;
+    action.scriptData.savedScript.ptr = (const ScriptCommand *)gUnknown_81164E4;
+    action.scriptData.savedScript.ptr2 = (const ScriptCommand *)gUnknown_81164E4;
     ret = HandleAction(&action, DEBUG_LOC_PTR("../ground/ground_script.c", 4558, "GroundScript_ExecuteTrigger"));
     InitAction2(&action);
 
@@ -4520,16 +4524,16 @@ void GroundScript_Unlock(void)
 
 static const ScriptCommand *FindLabel(Action *action, s32 labelNum)
 {
-    ScriptCommand script;
+    ScriptCommandData script;
     const ScriptCommand *scriptPtr2;
     const ScriptCommand *scriptPtr;
 
     scriptPtr2 = action->scriptData.script.ptr2;
-    scriptPtr = scriptPtr2 + 1;
+    scriptPtr = SCRIPT_AT(scriptPtr2, 1);
 
     while (TRUE) {
-        script = *scriptPtr;
-        scriptPtr++;
+        script = *SCMD(scriptPtr);
+        scriptPtr = SCRIPT_AT(scriptPtr, 1);
 
         if (script.op == CMD_BYTE_F4 && labelNum == script.argShort)
             break;
@@ -4548,14 +4552,14 @@ static const ScriptCommand *FindLabel(Action *action, s32 labelNum)
 
 static const ScriptCommand *ResolveJump(Action *action, s32 r1)
 {
-    ScriptCommand script;
+    ScriptCommandData script;
     const ScriptCommand *scriptPtr;
     s32 temp;
 
     scriptPtr = action->scriptData.script.ptr;
 
     while (TRUE) {
-        script = *scriptPtr;
+        script = *SCMD(scriptPtr);
 
         if (script.op == CMD_BYTE_CC) {
             if (FlagJudge(r1, script.arg1, JUDGE_EQ))
@@ -4574,7 +4578,7 @@ static const ScriptCommand *ResolveJump(Action *action, s32 r1)
             return scriptPtr;
         }
 
-        scriptPtr++;
+        scriptPtr = SCRIPT_AT(scriptPtr, 1);
     }
 }
 

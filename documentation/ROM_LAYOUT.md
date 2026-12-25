@@ -8,11 +8,21 @@ image (`baserom.gba`, 33,554,432 bytes).
 
 ## Current size
 
-Latest measured build: **33,252,837 bytes** (31.7 MiB, ~0.29 MiB free) with the
-graduation exam, which added ~0.9 MiB (32,327,357 before it; 33,523,865 before
-the 2026-12-25 pass). The image grows as
+Latest measured build: **31,413,517 bytes** (~2.04 MiB free) with the ground
+scripts packed (33,252,837 before it). The image grows as
 chapters/assets land; re-measure with `ls -l pmd_red.gba` after any
 asset-adding change.
+
+**Packed ground scripts** (−1,839,340 B): 157,595 script commands of 16 bytes
+were only 22,553 distinct ones. Each is kept once in `gScriptCommandTable`,
+and a script is a list of u16 indexes into it (`tools/pack_scripts.py`, at
+build). Nothing is unpacked: the interpreter looks one command up as it reads
+it. A file that reads scripts defines `SCRIPT_CONSUMER`
+(include/structs/str_ground_script.h) and can only do so through `SCMD()` and
+`SCRIPT_AT()`; the compiler refuses anything else. Script arrays belong in
+`src/ground_data_*_station.c` or `src/ground_event_data.c` (the packed
+units). `tools/check_script_pack.py` (in the regression suite) reads every
+command back from the ROM and compares it with the compiler's.
 
 The 2026-12-25 pass:
 
