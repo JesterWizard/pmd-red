@@ -196,7 +196,7 @@
 #define SKY_LIVES_DUSKULL        175 /* NPC_YOMAWARU */
 #define SKY_LIVES_KANGASKHAN     176 /* NPC_GARUURA */
 #define SKY_LIVES_MAROWAK        177 /* NPC_GARAGARA */
-#define SKY_LIVES_URSARING       178 /* NPC_RINGUMA */
+#define SKY_LIVES_URSARING       256 /* NPC_RINGUMA */
 #define SKY_LIVES_TEDDIURSA      179 /* NPC_HIMEGUMA */
 #define SKY_LIVES_VIGOROTH       180 /* NPC_YARUKIMONO */
 #define SKY_LIVES_SHUPPET        181 /* NPC_KAGEBOUZU */
@@ -298,7 +298,9 @@
 #define SKY_LIVES_OMASTAR2        254 /* NPC_OMUSUTAA2 */
 /* Chapter 20 (documentation/Features/SkyChapter20.md): Primal Dialga */
 #define SKY_LIVES_DARK_DIARUGA    255 /* NPC_DARK_DIARUGA (also NPC_DIARUGA: one kind byte) */
-#define SKY_LIVES_KIND_COUNT 109
+/* Kinds from 256 on: GroundLivesData.kind is a u16 in the sky build, so the
+ * next actor takes the next number (SKY_LIVES_KIND_COUNT with it). 178 is free. */
+#define SKY_LIVES_KIND_COUNT 110
 
 #ifndef __ASSEMBLER__
 #include "global.h"

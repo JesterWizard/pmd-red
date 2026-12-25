@@ -11,6 +11,19 @@ def grad_forest(t):
     return f"Mystifying Forest at {sc}"
 
 
+@check("graduation", "An actor kind past 255 (Treasure Town's Ursaring, 256) is that actor in-game")
+def grad_kind_256(t):
+    species = None
+    while species is None:
+        f = yield
+        if f is None:
+            break
+        if f.n % 30 == 0:
+            species = next((s for k, s, _ in t.run.game.lives_positions(f) if k == 256), None)
+    expect(species == 242, f"lives kind 256 is species {species}, not Ursaring (242)")
+    return "lives kind 256 on the map, species Ursaring"
+
+
 @check("graduation", "Forest cleared: the Grand Master's scenes, Luminous Spring")
 def grad_spring(t):
     yield from t.wait_event("grad_spring")

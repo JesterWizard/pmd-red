@@ -243,7 +243,11 @@ struct GroundLink {
     u8 unk7;
 };
 typedef struct GroundLivesData {
+#ifdef SKY_STORY
+    u16 kind; // the story's actors go past 255 (include/sky_story.h SKY_LIVES_*)
+#else
     u8 kind;
+#endif
     u8 unk1;
     u8 width;
     u8 height;
