@@ -259,6 +259,25 @@ def summit_haze(s):
     return "".join(out)
 
 
+def team_marks(s):
+    """EoS's SetPositionMark / SetDirection on the hero and partner: put them there."""
+    pat = (r"    # TODO eos: SetPositionMark<actor ACTOR_PLAYER>\(Position<'m\d+', ([\d.]+), ([\d.]+)>\);\n"
+           r"    # TODO eos: SetPositionMark<actor ACTOR_ATTENDANT1>\(Position<'m\d+', ([\d.]+), ([\d.]+)>\);\n"
+           r"    # TODO eos: SetDirection<actor ACTOR_PLAYER>\(DIR_UP\);\n"
+           r"    # TODO eos: SetDirection<actor ACTOR_ATTENDANT1>\(DIR_UP\);\n")
+    return re.sub(pat, lambda m: "".join(
+        f"    SKY_SET_LIVES_POS who={who} x={m[2 * who + 1]} y={m[2 * who + 2]} dir=NORTH   # EoS SetPositionMark\n"
+        for who in (0, 1)), s)
+
+
+def asked_menu(s):
+    """A menu EoS opens under its question's message: the message becomes the menu's question."""
+    pat = (r'    MSG_NPC who=(\w+) (text="[^\n]*")\n((?:  LABEL \d+\n)+)'
+           r'    # TODO eos: a menu without a question before it\n'
+           r'    ASK2 flag=FALSE default=-1 who=-1 text=""\n')
+    return re.sub(pat, lambda m: f"{m[3]}    ASK2 flag=FALSE default=-1 who={m[1]} {m[2]}\n", s)
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -303,6 +322,7 @@ def main():
     s = C16.one_selection(s)
     s = station_team(black_prompts(s))
     s = summit_haze(clear_of_text(world_map(station_details(s, sys.argv[1]))))
+    s = asked_menu(team_marks(s))
     s = C16.black_screens(s)
     # a scene's closing main_EnterGround: hand back to the event script, don't stop
     # a scene's main_EnterGround / main_EnterDungeon (in its station script, also behind a
