@@ -4,7 +4,8 @@ EoS's Sky Peak story, its S31 scripts (`EVENT_S31_01` ..): Spinda's Café hears
 of the mountain, Mr. Mime's road, Shaymin Village, the station clearings with
 Shaymin and the other teams, the fouled summit and its flower field.
 
-**The game does not offer it yet.** Only the scenes are ported; reach them with
+A Continue after the graduation exam starts it (scenario (29, 5),
+`src/ground_main.c`); its end sets (29, 6). Also
 `make DEBUG_BOOT_EVENT=SKY_PEAK_START DEBUG_BOOT_SCENARIO=29,5`.
 
 ## Pieces
@@ -21,8 +22,7 @@ Shaymin and the other teams, the fouled summit and its flower field.
 ## Not ported
 
 * The dungeons (EoS 111..122, the ten climbs): each scene leads into the next.
-* The way in from the game (the postgame), the station clearings' free roam
-  and their "return?" prompts (either answer goes on).
+* The station clearings' free roam and their "return?" prompts (either answer goes on).
 * EoS's extra party members and two adventurers on the first station (no
   lines; the demake's team is two).
 * The talk with the Pokémon at the stations.
@@ -36,6 +36,13 @@ Shaymin and the other teams, the fouled summit and its flower field.
 ## Tests
 
 `skypeak` plays every scene from the debug boot to the demo end.
+
+## Demake's own
+
+* The violet haze on the sludge-covered summit (`summit_haze`).
+* The Shaymin Village's mark on the world map is a still picture shown before
+  the message (`world_map`); station cameras keep the team above the text box
+  (`clear_of_text`).
 
 ## Compared with the DS
 
@@ -58,9 +65,6 @@ Still different:
 
 * The stations' free-roam Pokémon only stand: they cannot be talked to, and
   the shops and gondola do nothing.
-* The haze over the sludge-covered summit is missing.
 * Shaymin stays in Land Forme: the Sky Forme sprite and portraits are not
   ported.
-* The world map with its marker before "You can now go to the Shaymin
-  Village!" is black.
 * The DS's dungeon floors and boss fights (and their messages) are not ported.

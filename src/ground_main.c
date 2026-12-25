@@ -341,6 +341,12 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                             SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
                             scriptID = SKY_GRAD_START;
                         }
+                        else if (!ScriptVarScenarioBefore(SCENARIO_MAIN, 29, 5)
+                                 && ScriptVarScenarioBefore(SCENARIO_MAIN, 29, 6)) {
+                            /* ... or (29, 5): graduated, Sky Peak */
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_PEAK_START;
+                        }
                         else
                             scriptID = SKY_DEMO_END_EVENT;
                     }

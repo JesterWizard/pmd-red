@@ -2389,6 +2389,11 @@ def graduation(run):
                          free_frames=None, limit=300000)
     d.post("grad_done", (game.scenario(d.f), game.map_name(d.f)))
     yield from d.idle(60)
+    # a Continue after graduating goes on into Sky Peak
+    yield from d.reset_and_continue("grad_peak",
+                                    lambda f: game.map_name(f) in ("MAP_SKY_CROSSROADS_PEAK",
+                                                                   "MAP_SKY_SPINDA_CAFE_PEAK"))
+    yield from d.idle(30)
 
 
 def skypeak(run):

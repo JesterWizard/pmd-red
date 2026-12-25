@@ -56,6 +56,12 @@ def grad_done(t):
     return f"graduated at {sc} on {where}"
 
 
+@check("graduation", "A Continue after graduating starts Sky Peak")
+def grad_peak(t):
+    yield from t.wait_event("grad_peak")
+    return f"Continue into Sky Peak on {t.run.data['grad_peak']}"
+
+
 @check("gradfaint", "Beaten back out of Mystifying Forest: the scenes and the forest again")
 def grad_forest_again(t):
     yield from t.wait_event("grad_forest_again")

@@ -215,6 +215,50 @@ def world_map(s):
                      "    SKY_CUTAWAY cg=WORLD_MAP_SHAYMIN_VILLAGE frames=150   # EoS worldmap_BlinkMark(176)\n")
 
 
+def clear_of_text(s):
+    """The team stands where the text box does not cover it: a station camera that leaves them
+    low is moved down, which raises everyone on screen."""
+    for m in list(re.finditer(r"^script (g\d+)_s0_station\b.*?^end$", s, re.M | re.S)):
+        g, station = m.group(1), m.group(0)
+        cam = re.search(r"SKY_CAMERA_SET x=\d+ y=(\d+)", station)
+        team = re.findall(rf"actor kind=(?:0|34) [^\n]* y=([\d.]+) script={g}_\w+", s)
+        if not cam or not team or not re.search(r"SELECT_MAP SKY_PEAK_STATION", station):
+            continue
+        low = max(int(float(y) * 8) for y in team) - int(cam.group(1))
+        if not 100 < low < 200:
+            continue
+        s = s.replace(station, re.sub(r"(SKY_CAMERA_SET x=\d+ y=)(\d+)",
+                                      lambda c: f"{c.group(1)}{int(c.group(2)) + low - 96}", station))
+    return s
+
+
+def summit_haze(s):
+    """The fouled summit is seen through a violet haze (the demake's own tint, text boxes
+    untouched), lifted as the scene leaves it."""
+    out = []
+    for block in re.split(r"(?m)^(?=script )", s):
+        if "SELECT_MAP SKY_PEAK_SUMMIT_SLUDGE" in block:
+            on = False
+            lines = []
+            for line in block.split("\n"):
+                sel = re.match(r"\s+SELECT_MAP (\w+)", line)
+                if sel and on and sel.group(1) != "SKY_PEAK_SUMMIT_SLUDGE":
+                    lines.append("    SKY_VISION_TINT FALSE")
+                    on = False
+                lines.append(line)
+                if sel and sel.group(1) == "SKY_PEAK_SUMMIT_SLUDGE" and not on:
+                    lines.append("    SKY_VISION_TINT SKY_VISION_TINT_VIOLET   # the haze")
+                    on = True
+            if on:
+                end = max(i for i, l in enumerate(lines) if l == "end")
+                if lines[end - 1].strip() in ("RET", "HALT"):
+                    end -= 1
+                lines.insert(end, "    SKY_VISION_TINT FALSE")
+            block = "\n".join(lines)
+        out.append(block)
+    return "".join(out)
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -258,7 +302,7 @@ def main():
     s = re.sub(r"SPECIAL_TEXT SPECIAL_TEXT_TEAM_ASSEMBLY[^\n]*", "WAIT 1   # (EoS's team assembly menu: not ported)", s)
     s = C16.one_selection(s)
     s = station_team(black_prompts(s))
-    s = world_map(station_details(s, sys.argv[1]))
+    s = summit_haze(clear_of_text(world_map(station_details(s, sys.argv[1]))))
     s = C16.black_screens(s)
     # a scene's closing main_EnterGround: hand back to the event script, don't stop
     # a scene's main_EnterGround / main_EnterDungeon (in its station script, also behind a

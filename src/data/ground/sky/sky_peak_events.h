@@ -2,14 +2,15 @@
  * Explorers of Sky demake, Sky Peak: EoS's EVENT_S31 scripts in play order.
  * See documentation/Features/SkyPeak.md. Scenes: gs208
  * (events/sky/scenes/sky_d13p02_scenes.scene). In Red's slot
- * EVENT_S05E01A_L002L (include/sky_story.h). The dungeons between the scenes
- * are not ported yet, so the game does not offer it: it is reached with
- * make DEBUG_BOOT_EVENT=SKY_PEAK_START.
+ * EVENT_S05E01A_L002L (include/sky_story.h). A Continue after the graduation
+ * exam starts it (src/ground_main.c); the dungeons between the scenes are not
+ * ported, so each scene leads into the next.
  */
 static const struct ScriptCommand s_script_SKY_PEAK_START[] = {
     DEBUGINFO_O(14480),
     SET_PLACE_MODE(1),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
+    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_ROAM, 0),
     EXECUTE_SUBSTATION(MAP_SKY_SHAYMIN_VILLAGE, 1, 0),        /* s31a0101 */
     EXECUTE_SUBSTATION(MAP_SKY_SHAYMIN_VILLAGE, 2, 0),        /* s31a0102 */
     EXECUTE_SUBSTATION(MAP_SKY_SHAYMIN_VILLAGE, 3, 0),        /* s31a0103 */
@@ -61,5 +62,6 @@ static const struct ScriptCommand s_script_SKY_PEAK_START[] = {
     EXECUTE_SUBSTATION(MAP_SKY_SHAYMIN_VILLAGE, 49, 0),       /* s31a3801 */
     EXECUTE_SUBSTATION(MAP_SKY_SHAYMIN_VILLAGE, 50, 0),       /* s31a3901 */
     EXECUTE_SUBSTATION(MAP_SKY_SHAYMIN_VILLAGE, 51, 0),       /* s31a4001 */
+    SCENARIO_CALC(SCENARIO_MAIN, 29, 6),   /* Sky Peak seen: Continue goes to the demo end */
     JUMP_SCRIPT(SKY_DEMO_END_EVENT),
 };
