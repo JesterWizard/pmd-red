@@ -157,6 +157,7 @@
 #define SKY_OBJ_V26P10A1         190 /* EoS GROUND/v26p10a1.wan: chapter 21: an ending object */
 #define SKY_OBJ_D31P31A1         191 /* EoS GROUND/d31p31a1.wan: graduation exam: the clearing's object */
 #define SKY_OBJ_P14P01A1         192 /* EoS GROUND/p14p01a1.wan: graduation exam: Luminous Spring's light */
+#define SKY_OBJ_H02P99A1         193 /* EoS GROUND/h02p99a1.wan: Sharpedo Bluff: the team's straw beds */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -1482,6 +1483,9 @@ void GroundMap_SkyBackEffect(s32 effect);
 /* A speaker id plus this (MSG_NPC who=X+SKY_SPEAKER_FACE_ONLY): X's face, the
  * speech bubble for its name (EoS message_SetFaceOnly; src/textbox.c). */
 #define SKY_SPEAKER_FACE_ONLY 0x1000
+/* Plus this: X's face and no name at all (EoS message_SetFaceEmpty: the line
+ * says who talks, "Grand Master: ..."). */
+#define SKY_SPEAKER_NO_NAME 0x2000
 
 /* src/pelipper_board.c: a day passed; the boards roll new jobs when next opened. */
 void SkyBoards_NewDay(void);

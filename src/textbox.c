@@ -959,7 +959,13 @@ static bool8 ScriptPrintTextInternal(TextboxText *textboxText, u32 flags_, s32 s
      * (a speaker not met yet) */
     s32 portraitId = speakerId;
 
-    if (speakerId >= SKY_SPEAKER_FACE_ONLY) {
+    if (speakerId >= SKY_SPEAKER_NO_NAME) {
+        portraitId = speakerId - SKY_SPEAKER_NO_NAME;
+        speakerId = -1;
+        if (flags & TEXTBOX_FLAG_SPEAKER)
+            flags = (flags & ~TEXTBOX_FLAG_SPEAKER) | TEXTBOX_FLAG_DIALOGUE_SOUND;
+    }
+    else if (speakerId >= SKY_SPEAKER_FACE_ONLY) {
         portraitId = speakerId - SKY_SPEAKER_FACE_ONLY;
         speakerId = -1;
     }

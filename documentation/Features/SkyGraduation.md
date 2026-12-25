@@ -30,8 +30,26 @@ and all used).
   way in): each scene leads into the next.
 * The Special Episodes and the postgame's free roam: after graduating, the game
   shows the demo end.
-* The scenes have not been compared side by side with the DS game (the four
-  new maps' art is pixel-identical to EoS's).
+
+Losing in either dungeon goes straight to EoS's scenes (no rescue mail), and a
+Continue from the save after the Grand Master goes on from there.
+
+## Compared with the DS
+
+Scenes side by side (`side_by_side.py`, each EoS coroutine from
+`eos_skip.py --scenario 29 0 --event EVENT_S01_NN`). The comparison added the
+Kangaskhan Rock at the forest's way in, the straw beds on Sharpedo Bluff, the
+"Mystifying Forest Clearing" card and the nameless "Grand Master:" / "Minion:"
+boxes (`SKY_SPEAKER_NO_NAME`).
+
+Still different:
+
+* The Treasure Town meeting (s01p0201) was not captured on the DS: there it
+  happens in the free roam.
+* EoS's place card has its own large lettering; the GBA's is the text font.
+* EoS colours a speaker's name inside the text ("Grand Master"); the GBA does
+  not.
+* Lines with no speaker carry the GBA's speech bubble icon, as in every chapter.
 * A real Luminous Spring fight has not been played to the win: the test uses
   the debug clear.
 

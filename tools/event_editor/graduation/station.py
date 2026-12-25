@@ -49,6 +49,44 @@ MORE = {
 }
 
 
+# the station objects EoS keeps in a level's enter.sse layer 0, which its acting
+# scenes show: {group: [object line]}
+ROCK = ["    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=27 y=28   # EoS D31P11A OBJECT001"]
+BEDS = [f"    object kind=SKY_OBJ_H02P99A1 w=2 h=1 x={x} y=27.5   # EoS H02P99A h02p99a1 (a straw bed)"
+        for x in (33, 39)]
+PROPS = {3: ROCK, 4: ROCK, 5: ROCK, 10: ROCK, 21: BEDS}
+
+
+def level_props(s):
+    """The Kangaskhan Rock at Mystifying Forest's way in, the beds on Sharpedo Bluff."""
+    for g, objects in PROPS.items():
+        a = s.index(f"\nsectors g{g}\n") + len(f"\nsectors g{g}\n")
+        b = s.index("\n", a)   # its sector 0 (s01p0501's has nobody)
+        assert "objects=" not in s[a:b], g
+        # canonical field order: actors, objects, station (scenes.py fmt)
+        row = s[a:b]
+        row = (row.replace(" station=", f" objects=g{g}_s0_objs station=", 1) if " station=" in row
+               else f"{row} objects=g{g}_s0_objs")
+        s = s[:a] + row + s[b:]
+        block = "\n".join([f"objects g{g}_s0_objs"] + objects + ["end"])
+        s = s.replace(f"sectors g{g}\n", f"{block}\n\nsectors g{g}\n", 1)
+    return s
+
+
+def clearing_card(s):
+    """EoS's back_SetDungeonBanner(45, 0) (s01p0601, s01p0801): the place's name on black."""
+    lines = s.split("\n")
+    out = []
+    for ln in lines:
+        if ln.lstrip().startswith("# eos: back_SetDungeonBanner(45, 0)"):
+            out += ["    FADE2_OUT wait=TRUE frames=0   # the text on black (EoS back_SetDungeonBanner(45, 0))",
+                    '    MSG_ON_BG_AUTO frames=60 text="{CENTER_ALIGN}Mystifying Forest Clearing"',
+                    "    TEXTBOX_CLEAR", "    WAIT 1", "    FADE2_IN wait=TRUE frames=0"]
+        else:
+            out.append(ln)
+    return "\n".join(out)
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -89,6 +127,7 @@ def main():
                   "group 0 is a placeholder (the event scripts,\n"
                   "# src/data/ground/sky/sky_graduation_events.h, select the scenes' maps).\n"
                   "# Made by tools/event_editor/graduation/station.py.")
+    s = clearing_card(level_props(s))
     lines = s.split("\n")
     for i, ln in enumerate(lines):
         mm = re.fullmatch(r"    DEBUGINFO(?: line=\d+)?(\s*#.*)?", ln)

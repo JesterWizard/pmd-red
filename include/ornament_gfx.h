@@ -214,6 +214,7 @@ extern const SiroArchive gAxD31p31a1;
 extern const RGB_Struct gD31p31a1Pal[];
 extern const SiroArchive gAxP14p01a1;
 extern const RGB_Struct gP14p01a1Pal[];
+extern const SiroArchive gAxStrawbed;
 #endif
 extern const SiroArchive gAxFlag00;
 extern const RGB_Struct gFlag01Pal[];

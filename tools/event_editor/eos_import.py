@@ -300,6 +300,7 @@ OBJECTS = {
     "v26p10a1": "SKY_OBJ_V26P10A1",
     "d31p31a1": "SKY_OBJ_D31P31A1",
     "p14p01a1": "SKY_OBJ_P14P01A1",
+    "h02p99a1": "SKY_OBJ_H02P99A1",
 }
 
 # script actor -> the SSA actor standing in for it (m03d0312 places NPC_TEST001 for Kecleon)
@@ -2448,8 +2449,11 @@ class Translator:
         return r
 
     def c_message_SetFaceEmpty(self, s, a, me, rows, nxt):
-        self.speaker = self.who(a[0][1])
-        rows.append(f"# eos: {s.src} (no portrait)")
+        # a face and no name (the graduation exam's "Grand Master:" lines, s01p0602)
+        r = self.c_message_SetFace(s, a, me, rows, nxt)
+        if self.speaker:
+            self.speaker = f"NPC_{self.speaker}+SKY_SPEAKER_NO_NAME"
+        return r
 
     def c_message_SetActor(self, s, a, me, rows, nxt):
         self.speaker = self.who(a[0][1])

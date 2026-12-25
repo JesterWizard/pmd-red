@@ -2464,6 +2464,11 @@ bool8 IsMoneyAllowed(u8 dungeon)
 
 s8 GetRescuesAllowed(u8 dungeon)
 {
+#ifdef SKY_STORY
+    /* the graduation exam: losing is the story's (no SOS), as in EoS */
+    if (dungeon == DUNGEON_DESERT_REGION || dungeon == DUNGEON_FANTASY_STRAIT)
+        return -1;
+#endif
     return gDungeons[dungeon].rescuesAllowed;
 }
 

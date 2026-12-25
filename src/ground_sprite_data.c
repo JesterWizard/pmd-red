@@ -460,6 +460,8 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 5, 0x175, "d31p31a1p" },
     /* graduation exam: Luminous Spring's light (EoS GROUND/p14p01a1.wan) */
     { 4, 0x176, "p14p01a1p" },
+    /* Sharpedo Bluff: the team's straw beds (EoS GROUND/h02p99a1.wan) */
+    { 2, 0x004, "strawbedp" },
 #endif
     { -1, 0x000, NULL }
 };

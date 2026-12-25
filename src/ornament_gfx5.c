@@ -144,4 +144,5 @@
 #include "data/ornament/v26p10a1.h"
 #include "data/ornament/d31p31a1.h"
 #include "data/ornament/p14p01a1.h"
+#include "data/ornament/strawbed.h"
 #endif

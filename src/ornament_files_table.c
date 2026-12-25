@@ -249,6 +249,7 @@ const File gOrnamentFiles[ORNAMENT_FILES_COUNT] = {
     { "stockadeslashc", &gStockadeslashPal, },
     { "stockadeslashp", &gAxStockadeslash, },
     { "stoneimc", &gStoneimPal, },
+    { "strawbedp", &gAxStrawbed, },
     { "sunfloradiaryc", &gSunfloradiaryPal, },
     { "sunfloradiaryp", &gAxSunfloradiary, },
     { "teamkitp", &gAxTeamkit, },
