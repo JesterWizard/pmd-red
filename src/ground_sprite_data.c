@@ -473,7 +473,7 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     /* Sky Peak station prop (EoS GROUND/d73p28a6.wan) */
     { 2, 0x177, "peakprop4p" },
     /* Sky Peak station prop (EoS GROUND/d73p28a7.wan) */
-    { 2, 0x177, "peakprop5p" },
+    { 2, 0x009, "peakprop5p" },
     /* Sky Peak station prop (EoS GROUND/d73p28a8.wan) */
     { 2, 0x177, "peakprop6p" },
     /* Sky Peak station prop (EoS GROUND/d73p28a9.wan) */
