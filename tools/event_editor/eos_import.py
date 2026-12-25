@@ -60,8 +60,6 @@ ACTORS = {
     "NPC_ZUBATTO": ("ZUBAT", "SKY_LIVES_ZUBAT"),
     "NPC_DOGAASU": ("KOFFING", "SKY_LIVES_KOFFING"),
     "NPC_PUKURIN": ("WIGGLYTUFF", "SKY_LIVES_WIGGLYTUFF"),
-    "NPC_HEIGANI_KRABBY": ("KRABBY", "SKY_LIVES_KRABBY"),
-    "NPC_KURABU": ("KRABBY", "SKY_LIVES_KRABBY"),
     "NPC_DIGUDA": ("DIGLETT", "SKY_LIVES_DIGLETT"),
     # chapter 2 (SkyChapter2.md, naming contract)
     "NPC_PERAPPU": ("CHATOT", "SKY_LIVES_CHATOT"),
@@ -96,6 +94,7 @@ ACTORS = {
     "NPC_GARUURA": ("KANGASKHAN", "SKY_LIVES_KANGASKHAN"),
     "NPC_GARAGARA": ("MAROWAK", "SKY_LIVES_MAROWAK"),
     "NPC_RINGUMA": ("URSARING", "SKY_LIVES_URSARING"),
+    "NPC_RINGUMA2": ("URSARING", "SKY_LIVES_URSARING2"),
     "NPC_HIMEGUMA": ("TEDDIURSA", "SKY_LIVES_TEDDIURSA"),
     "NPC_YARUKIMONO": ("VIGOROTH", "SKY_LIVES_VIGOROTH"),
     "NPC_KAGEBOUZU": ("SHUPPET", "SKY_LIVES_SHUPPET"),
@@ -299,6 +298,8 @@ OBJECTS = {
     "v26p05a1": "SKY_OBJ_V26P05A1",
     "v26p07a1": "SKY_OBJ_V26P07A1",
     "v26p10a1": "SKY_OBJ_V26P10A1",
+    "d31p31a1": "SKY_OBJ_D31P31A1",
+    "p14p01a1": "SKY_OBJ_P14P01A1",
 }
 
 # script actor -> the SSA actor standing in for it (m03d0312 places NPC_TEST001 for Kecleon)
@@ -499,6 +500,7 @@ LEVELS_CH19 = {"G01P01C": "SKY_GUILD_ENTRANCE_NIGHT_CH19", "G01P04C": "SKY_GUILD
                "D28P21A": "SKY_TEMPORAL_TOWER", "D28P31A": "SKY_TEMPORAL_TOWER_MID",
                "D28P32A": "SKY_TEMPORAL_TOWER_UP", "D28P33A": "SKY_TEMPORAL_TOWER_PEAK",
                "D28P44A": "SKY_TEMPORAL_SUMMIT"}
+GRAD_CHAPTER = 27   # the postgame's graduation exam (EoS's S01 scripts)
 LEVELS_CH20 = {"D28P44A": "SKY_TEMPORAL_SUMMIT_CH20", "D28P33A": "SKY_TEMPORAL_TOWER_PEAK_CH20",
                "D28P33C": "SKY_TEMPORAL_TOWER_PEAK_CH20",
                "P08P01A": "SKY_DUSK_FOREST_CLEARING_CH20", "P12P01A": "SKY_CLOUD_SEA_CH20_1",
@@ -522,9 +524,15 @@ LEVELS_CH21 = {"D30P41A": "SKY_PINNACLE_APPROACH_CH21", "D30P32A": "SKY_PINNACLE
                "G01P05A": "SKY_GUILD_WIGGLYTUFF_CH21", "D14P11A": "SKY_QUICKSAND_CAVE_WAY_IN_CH21",
                "D17P11A": "SKY_CRYSTAL_CROSSING_CH21", "P07P01A": "SKY_FUTURE_HIDEOUT_CH21",
                "D28P44A": "SKY_TEMPORAL_SUMMIT_CH21"}
-LEVELS_CHAPTER = {25: LEVELS_CH21, 24: LEVELS_CH20, 23: LEVELS_CH19, 22: LEVELS_CH18B, 21: LEVELS_CH18, 20: LEVELS_CH17B, 19: LEVELS_CH17, 18: LEVELS_CH16, 10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11, 14: LEVELS_CH12, 15: LEVELS_CH13, 16: LEVELS_CH14, 17: LEVELS_CH15,
+LEVELS_GRAD = {"D31P11A": "SKY_MYSTIFYING_FOREST", "D31P31A": "SKY_MYSTIFYING_CLEARING",
+               "D31P41A": "SKY_MYSTIFYING_DEPTHS", "P14P01A": "SKY_LUMINOUS_SPRING",
+               "P14P01A2": "SKY_LUMINOUS_SPRING_2", "G01P04A": "SKY_GUILD_B2F_GRAD",
+               "T01P01A": "SKY_TREASURE_TOWN_SQUARE_GRAD", "H02P99A": "SKY_BLUFF_INSIDE_GRAD",
+               "V21P01A": "SKY_BLUFF_VIEW_GRAD",
+               "V17P03A": "SKY_FUTURE_VIEW_GRAD"}
+LEVELS_CHAPTER = {GRAD_CHAPTER: LEVELS_GRAD, 25: LEVELS_CH21, 24: LEVELS_CH20, 23: LEVELS_CH19, 22: LEVELS_CH18B, 21: LEVELS_CH18, 20: LEVELS_CH17B, 19: LEVELS_CH17, 18: LEVELS_CH16, 10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11, 14: LEVELS_CH12, 15: LEVELS_CH13, 16: LEVELS_CH14, 17: LEVELS_CH15,
                   CAFE_CHAPTER: LEVELS_CAFE}
-BLACK_MAPS = {24: "SKY_MT_BRISTLE_PEAK_CH20", 10: "SKY_UPPER_STEAM_CAVE", 11: "SKY_GUILD_B2F_CH10", 12: "SKY_FAR_AMP_PLAINS",
+BLACK_MAPS = {GRAD_CHAPTER: "SKY_MYSTIFYING_DEPTHS", 24: "SKY_MT_BRISTLE_PEAK_CH20", 10: "SKY_UPPER_STEAM_CAVE", 11: "SKY_GUILD_B2F_CH10", 12: "SKY_FAR_AMP_PLAINS",
               13: "SKY_QUICKSAND_CAVE_WAY_IN", 14: "SKY_CRYSTAL_LAKE_PATH", 15: "SKY_CRYSTAL_CAVE_CH13", 16: "SKY_FUTURE_JAIL", 17: "SKY_DIALGA_CLIFF", 18: "SKY_BLUFF_VIEW_CH16", CAFE_CHAPTER: "SKY_SPINDA_CAFE_EV"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
 LEVELS_CH6B = {"G01P03A": "SKY_GUILD_B1F_CH6B", "G01P04A": "SKY_GUILD_B2F_CH6B",
               "G01P07A": "SKY_GUILD_CREW_ROOM_CH6B", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT_CH6B",
@@ -1113,7 +1121,7 @@ class Translator:
         self.chapter6b = self.chapter_n == 7
         self.chapter7 = self.chapter_n == 8
         self.chapter8 = self.chapter_n == 9
-        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, CAFE_CHAPTER)
+        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, GRAD_CHAPTER, CAFE_CHAPTER)
         self.chapter2 = self.name.startswith(("m02", "c00")) and not self.chapter3
         self.main_cg = None        # [CG, frames, rows, index]: a main-screen level shown as a CG
         self.banner = False        # back_SetBanner2's fade in / wait / fade out follow
@@ -4584,6 +4592,37 @@ def chapter21_station(rom, out: Path) -> int:
     return 0
 
 
+GRAD_STATION = [(lv, f"s01p{n}", 0) for n, lv in (
+    ("0101", "G01P04A"), ("0201", "T01P01A"), ("0301", "D31P11A"), ("0401", "D31P11A"),
+    ("0501", "D31P11A"), ("0601", "D31P31A"), ("0602", "D31P41A"), ("0603", "D31P31A"),
+    ("0604", "D31P41A"), ("0701", "D31P11A"), ("0801", "D31P31A"), ("0802", "D31P41A"),
+    ("0901", "D31P31A"), ("1001", "P14P01A"), ("1002", "P14P01A"), ("1003", "P14P01A"),
+    ("1004", "G01P04A"), ("1005", "P14P01A"), ("1101", "G01P04A"), ("1102", "V21P01A"),
+    ("1103", "H02P99A"), ("1201", "G01P04A"))]
+
+
+def graduation_station(rom, out: Path) -> int:
+    """The graduation exam's scripts (EoS S01) as a draft of gs207's scene file."""
+    if rom is None:
+        raise SystemExit("--graduation-station needs the EoS ROM")
+    sf = SceneFile("D13P01", rom, prefix="s_gs207_", debug_file="src/data/ground/sky/ground_data_d13p01_station.h",
+                   first_group=1, chapter=GRAD_CHAPTER)
+    load_items(rom, sf)
+    for level, name, sector in GRAD_STATION:
+        try:
+            sf.add(*rom.load(f"SCRIPT/{level}/{name}"), sector=sector)
+        except Exception as ex:
+            print(f"FAILED {level}/{name}: {ex!r}", file=sys.stderr)
+    out.write_text(sf.text(["Explorers of Sky's graduation exam (EoS's S01 scripts) on its station gs207",
+                            "(SkyGraduation.md), in play order. Translated by tools/event_editor/eos_import.py",
+                            "--graduation-station; group 0 is a placeholder."]))
+    st = sf.stats()
+    print(f"{out}: {len(sf.groups)} groups, {st['translated']} commands translated, {st['todo']} TODO")
+    for n in sf.notes:
+        print(f"note: {n}", file=sys.stderr)
+    return 0
+
+
 def chapter15_station(rom, out: Path) -> int:
     """All of chapter 15 as one draft of its station's scene file (groups CHAPTER15_FIRST_GROUP.., in play order)."""
     if rom is None:
@@ -4826,6 +4865,7 @@ def main(argv=None) -> int:
                     help="write chapter 20's station scenes (SkyChapter20.md) as a draft of its station's file")
     ap.add_argument("--chapter21-station", metavar="FILE",
                     help="write chapter 21's station scenes (SkyChapter21.md) as a draft of its station's file")
+    ap.add_argument("--graduation-station", metavar="FILE", help="write the graduation exam's station scenes")
     ap.add_argument("--chapter15-station", metavar="FILE",
                     help="write chapter 15's station scenes (SkyChapter15.md) as a draft of its station's file")
     ap.add_argument("--chapter14-station", metavar="FILE",
@@ -4880,6 +4920,8 @@ def main(argv=None) -> int:
         return chapter20_station(rom, Path(args.chapter20_station))
     if args.chapter21_station:
         return chapter21_station(rom, Path(args.chapter21_station))
+    if args.graduation_station:
+        return graduation_station(rom, Path(args.graduation_station))
     if args.chapter15_station:
         return chapter15_station(rom, Path(args.chapter15_station))
     if args.chapter14_station:

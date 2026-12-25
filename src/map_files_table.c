@@ -2670,5 +2670,40 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EV2610Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_MYSTIFYING_FOREST] = {
+        /* d31p11a: the graduation exam's forest */
+        .bplFileName = "ED3111A",
+        .bpcFileName = "ED3111Ac",
+        .bmaFileName = "ED3111Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_MYSTIFYING_CLEARING] = {
+        /* d31p31a: the graduation exam's clearing */
+        .bplFileName = "ED3131A",
+        .bpcFileName = "ED3131Ac",
+        .bmaFileName = "ED3131Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_MYSTIFYING_DEPTHS] = {
+        /* d31p41a: the graduation exam's depths */
+        .bplFileName = "ED3141A",
+        .bpcFileName = "ED3141Ac",
+        .bmaFileName = "ED3141Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_LUMINOUS_SPRING] = {
+        /* p14p01a: the graduation exam's spring */
+        .bplFileName = "EP1401A",
+        .bpcFileName = "EP1401Ac",
+        .bmaFileName = "EP1401Am",
+        .bpaFileNames = {"EP1401A1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_LUMINOUS_SPRING_2] = {
+        /* p14p01a2: the graduation exam's spring2 */
+        .bplFileName = "EP1402A",
+        .bpcFileName = "EP1402Ac",
+        .bmaFileName = "EP1402Am",
+        .bpaFileNames = {"EP1402A1", NULL, NULL, NULL},
+    },
 #endif
 };

@@ -142,4 +142,6 @@
 #include "data/ornament/v26p05a1.h"
 #include "data/ornament/v26p07a1.h"
 #include "data/ornament/v26p10a1.h"
+#include "data/ornament/d31p31a1.h"
+#include "data/ornament/p14p01a1.h"
 #endif

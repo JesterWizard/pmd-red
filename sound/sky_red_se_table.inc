@@ -160,23 +160,23 @@ song sky_se_210b,  5,  5    @ 455: SE_NUM_EVENT_MAIN26_DISAPPEAR
 song sky_se_210e,  5,  5    @ 456: SE_NUM_EVENT_MAIN26_HAGURUMA_01
 song sky_se_230b,  2,  2    @ 457: SE_NUM_EVENT_SIGN_ANGER_02
 song sky_se_230f,  2,  2    @ 458: SE_NUM_EVENT_MOTION_JUNP_02
-song seq_459,  5,  5
-song seq_460,  3,  3
+song sky_se_140f,  5,  5    @ 459: SE_NUM_EVENT_EFF_SHINKA
+song sky_se_1f02,  3,  3    @ 460: SE_NUM_EVENT_SUB01_ANA_02
 song sky_se_1901,  5,  5    @ 461: SE_NUM_EVENT_MAIN01_THUNDER_01
-song seq_462,  5,  5
+song sky_se_1f06,  5,  5    @ 462: SE_NUM_EVENT_SUB01_TAIATARI
 song sky_se_2308,  2,  2    @ 463: SE_NUM_EVENT_SIGN_SHOCK_01
 song sky_se_2305,  5,  5    @ 464: SE_NUM_EVENT_SIGN_NOTICE_02
 song sky_se_2304,  2,  2    @ 465: SE_NUM_EVENT_SIGN_NOTICE_01
 song sky_se_2307,  5,  5    @ 466: SE_NUM_EVENT_SIGN_NOTICE_04
 song sky_se_1902,  5,  5    @ 467: SE_NUM_EVENT_MAIN01_THUNDER_02
-song seq_468,  2,  2
+song sky_se_1f01,  2,  2    @ 468: SE_NUM_EVENT_SUB01_ANA_01
 song sky_se_2302,  2,  2    @ 469: SE_NUM_EVENT_SIGN_HATENA_02
 song sky_se_230c,  2,  2    @ 470: SE_NUM_EVENT_SIGN_TENSION_01
 song sky_se_230a,  2,  2    @ 471: SE_NUM_EVENT_SIGN_ANGER_01
 song sky_se_230b,  2,  2    @ 472: SE_NUM_EVENT_SIGN_ANGER_02
 song sky_se_230d,  5,  5    @ 473: SE_NUM_EVENT_SIGN_SHOCK_03
-song seq_474,  5,  5
-song seq_475,  5,  5
+song sky_se_1f04,  5,  5    @ 474: SE_NUM_EVENT_SUB01_ANA_04_L
+song sky_se_1f05,  5,  5    @ 475: SE_NUM_EVENT_SUB01_ANA_05
 song seq_476,  5,  5
 song seq_477,  5,  5
 song seq_478,  5,  5

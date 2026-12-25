@@ -2900,6 +2900,46 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Sky"),
     },
+    [MAP_SKY_MYSTIFYING_FOREST] = {
+        /* EoS D31P11A: the graduation exam's forest; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_MYSTIFYING_FOREST,
+        .unk6 = -1,
+        .text = _("Mystifying Forest"),
+    },
+    [MAP_SKY_MYSTIFYING_CLEARING] = {
+        /* EoS D31P31A: the graduation exam's clearing; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_MYSTIFYING_CLEARING,
+        .unk6 = -1,
+        .text = _("Mystifying Forest"),
+    },
+    [MAP_SKY_MYSTIFYING_DEPTHS] = {
+        /* EoS D31P41A: the graduation exam's depths */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_MYSTIFYING_DEPTHS,
+        .unk6 = -1,
+        .text = _("Mystifying Forest"),
+    },
+    [MAP_SKY_LUMINOUS_SPRING] = {
+        /* EoS P14P01A: the graduation exam's spring; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_LUMINOUS_SPRING,
+        .unk6 = -1,
+        .text = _("Luminous Spring"),
+    },
+    [MAP_SKY_LUMINOUS_SPRING_2] = {
+        /* EoS P14P01A2: the graduation exam's spring2; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_LUMINOUS_SPRING_2,
+        .unk6 = -1,
+        .text = _("Luminous Spring"),
+    },
     [MAP_SKY_RETURN_ISLE] = {
         /* EoS V26P10A: the isle below (EoS V26P10A); unk0 6: dual BG layers */
         .unk0 = 6,
@@ -4210,6 +4250,46 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .mapFileTableId = MAP_FILE_ID_SKY_TEMPORAL_SUMMIT,
         .unk6 = -1,
         .text = _("MAP_SKY_TEMPORAL_SUMMIT"),
+    },
+    [MAP_SKY_GUILD_B2F_GRAD] = {
+        /* MAP_SKY_GUILD_B2F's files, on station gs207 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_TREASURE_TOWN_SQUARE_GRAD] = {
+        /* MAP_SKY_TREASURE_TOWN_SQUARE's files, on station gs207 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_TREASURE_TOWN_SQUARE,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
+    [MAP_SKY_BLUFF_INSIDE_GRAD] = {
+        /* MAP_SKY_BLUFF_INSIDE's files, on station gs207 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BLUFF_INSIDE,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
+    },
+    [MAP_SKY_BLUFF_VIEW_GRAD] = {
+        /* MAP_SKY_BLUFF_VIEW_CH16's files, on station gs207 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BLUFF_VIEW_CH16,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
+    },
+    [MAP_SKY_FUTURE_VIEW_GRAD] = {
+        /* MAP_SKY_FUTURE_VIEW_CH14's files, on station gs207 */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_FUTURE_VIEW,
+        .unk6 = -1,
+        .text = _("???"),
     },
 #endif
 };

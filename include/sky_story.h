@@ -155,11 +155,13 @@
 #define SKY_OBJ_V26P05A1         188 /* EoS GROUND/v26p05a1.wan: chapter 21: an ending object */
 #define SKY_OBJ_V26P07A1         189 /* EoS GROUND/v26p07a1.wan: chapter 21: an ending object */
 #define SKY_OBJ_V26P10A1         190 /* EoS GROUND/v26p10a1.wan: chapter 21: an ending object */
+#define SKY_OBJ_D31P31A1         191 /* EoS GROUND/d31p31a1.wan: graduation exam: the clearing's object */
+#define SKY_OBJ_P14P01A1         192 /* EoS GROUND/p14p01a1.wan: graduation exam: Luminous Spring's light */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
 #define SKY_LIVES_WIGGLYTUFF 149
-#define SKY_LIVES_KRABBY     150
+#define SKY_LIVES_URSARING2      150 /* NPC_RINGUMA2: the evolved Ursaring (graduation exam) */
 #define SKY_LIVES_DIGLETT    151
 /* Chapter 2 (documentation/Features/SkyChapter2.md): the guild crew and the
  * Treasure Town folk, on EoS sprites with EoS's ground groups. */
@@ -628,6 +630,14 @@ extern u8 gSkyBossExp;
 /* chapter 3 (documentation/Features/SkyChapter3.md): Sky Jukebox songs */
 #define MUS_SKY_TREASURE_TOWN               946 /* EoS BGM_TREASURE_TOWN (bgm 9) */
 #define MUS_SKY_HEARTWARMING                947 /* EoS BGM_HEARTWARMING */
+#define MUS_SKY_MYSTIFYING_FOREST           1010 /* EoS BGM_MYSTIFYING_FOREST (Sky Jukebox) */
+#define MUS_SKY_DO_YOUR_BEST_AS_ALWAYS      1011 /* EoS BGM_DO_YOUR_BEST_AS_ALWAYS (Sky Jukebox) */
+#define SE_SKY_EVENT_SUB01_ANA_01            468 /* SE_NUM_EVENT_SUB01_ANA_01 (0x1F01) */
+#define SE_SKY_EVENT_SUB01_ANA_04_L          474 /* SE_NUM_EVENT_SUB01_ANA_04_L (0x1F04), loops */
+#define SE_SKY_EVENT_SUB01_ANA_05            475 /* SE_NUM_EVENT_SUB01_ANA_05 (0x1F05) */
+#define SE_SKY_EVENT_EFF_SHINKA              459 /* SE_NUM_EVENT_EFF_SHINKA (0x140F) */
+#define SE_SKY_EVENT_SUB01_ANA_02            460 /* SE_NUM_EVENT_SUB01_ANA_02 (0x1F02) */
+#define SE_SKY_EVENT_SUB01_TAIATARI          462 /* SE_NUM_EVENT_SUB01_TAIATARI (0x1F06) */
 #define MUS_SKY_GROWING_ANXIETY             948 /* EoS BGM_GROWING_ANXIETY */
 #define MUS_SKY_OH_NO                       949 /* EoS BGM_OH_NO */
 #define MUS_SKY_TIME_GEAR_REMIX             951 /* EoS BGM_TIME_GEAR_REMIX */

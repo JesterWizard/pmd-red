@@ -584,6 +584,12 @@ SE_MAP = {
     450: (0x1E0C, "SE_NUM_EVENT_MAIN25_GAREKI: rubble, looped (EoS m25a1101 se_Play(7692))"),
     451: (0x1E0D, "SE_NUM_EVENT_MAIN25_THUNDER_03: thunder (EoS m25a1101 se_Play(7693))"),
     # 452-456 (Red's empty song slots): chapter 21's scene sounds (SkyChapter21.md)
+    459: (0x140F, "SE_NUM_EVENT_EFF_SHINKA: evolution (graduation exam, EoS se_Play(5135))"),
+    460: (0x1F02, "SE_NUM_EVENT_SUB01_ANA_02: the hole (graduation exam, EoS se_Play(7938))"),
+    468: (0x1F01, "SE_NUM_EVENT_SUB01_ANA_01: the hole (graduation exam, EoS se_Play(7937))"),
+    474: (0x1F04, "SE_NUM_EVENT_SUB01_ANA_04_L: the fall, looped (graduation exam, EoS se_Play(7940))"),
+    475: (0x1F05, "SE_NUM_EVENT_SUB01_ANA_05: the landing (graduation exam, EoS se_Play(7941))"),
+    462: (0x1F06, "SE_NUM_EVENT_SUB01_TAIATARI: a tackle (graduation exam, EoS se_Play(7942))"),
     452: (0x2103, "SE_NUM_EVENT_MAIN26_KOROGARU: rolling (EoS se_Play(8451))"),
     453: (0x2107, "SE_NUM_EVENT_MAIN26_SEKICYUU: the stone pillar (EoS se_Play(8455))"),
     454: (0x210A, "SE_NUM_EVENT_MAIN26_WHITEOUT: a white-out (EoS se_Play(8458))"),

@@ -574,6 +574,16 @@ enum GroundMapID
     MAP_SKY_CRYSTAL_CROSSING_CH21,  /* MAP_SKY_CRYSTAL_CROSSING's files, on station gs206 */
     MAP_SKY_FUTURE_HIDEOUT_CH21,  /* MAP_SKY_FUTURE_HIDEOUT's files, on station gs206 */
     MAP_SKY_TEMPORAL_SUMMIT_CH21,  /* MAP_SKY_TEMPORAL_SUMMIT's files, on station gs206 */
+    MAP_SKY_MYSTIFYING_FOREST,  /* EoS D31P11A: the graduation exam's forest */
+    MAP_SKY_MYSTIFYING_CLEARING,  /* EoS D31P31A: the graduation exam's clearing */
+    MAP_SKY_MYSTIFYING_DEPTHS,  /* EoS D31P41A: the graduation exam's depths */
+    MAP_SKY_LUMINOUS_SPRING,  /* EoS P14P01A: the graduation exam's spring */
+    MAP_SKY_LUMINOUS_SPRING_2,  /* EoS P14P01A2: the graduation exam's spring2 */
+    MAP_SKY_GUILD_B2F_GRAD,  /* MAP_SKY_GUILD_B2F's files, on station gs207 */
+    MAP_SKY_TREASURE_TOWN_SQUARE_GRAD,  /* MAP_SKY_TREASURE_TOWN_SQUARE's files, on station gs207 */
+    MAP_SKY_BLUFF_INSIDE_GRAD,  /* MAP_SKY_BLUFF_INSIDE's files, on station gs207 */
+    MAP_SKY_BLUFF_VIEW_GRAD,  /* MAP_SKY_BLUFF_VIEW_CH16's files, on station gs207 */
+    MAP_SKY_FUTURE_VIEW_GRAD,  /* MAP_SKY_FUTURE_VIEW_CH14's files, on station gs207 */
 #endif
     MAP_COUNT,
 };

@@ -63,6 +63,9 @@ ITEM_EOS_TO_RED = {
     "Vile Seed": None,   # no Red counterpart: left out
     "Gravelyrock": None,
     "No-Slip Cap": None,   # chapter 18: EoS equipment Red has no item for
+    "No-Stick Cap": None,
+    "Gone Pebble": None,
+    "Wander Gummi": None,
     "Gaggle Specs": None,
     "Y-Ray Specs": None,
     # EoS's own items (X-Eye Seed .. Foe-Seal Orb) are Red items 245-259 in the

@@ -121,6 +121,8 @@ const char *const gUnknown_81178F4[] = {
     "v26p05a1c", /* 114: 0x172 */
     "v26p07a1c", /* 115: 0x173 */
     "v26p10a1c", /* 116: 0x174 */
+    "d31p31a1c", /* 117: 0x175 */
+    "p14p01a1c", /* 118: 0x176 */
 #endif
     NULL
 };
@@ -454,6 +456,10 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 13, 0x173, "v26p07a1p" },
     /* chapter 21: an ending object (EoS GROUND/v26p10a1.wan) */
     { 1, 0x174, "v26p10a1p" },
+    /* graduation exam: the clearing's object (EoS GROUND/d31p31a1.wan) */
+    { 5, 0x175, "d31p31a1p" },
+    /* graduation exam: Luminous Spring's light (EoS GROUND/p14p01a1.wan) */
+    { 4, 0x176, "p14p01a1p" },
 #endif
     { -1, 0x000, NULL }
 };
