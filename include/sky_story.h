@@ -481,6 +481,9 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 #define SKY_TEMPORAL_SPIRE_TILESET 0x3C
 #define SKY_TEMPORAL_PINNACLE_TILESET 0x4B
 #define SKY_BRINE_CAVE_DEEP_TILESET 0x21
+/* The graduation exam (documentation/Features/SkyGraduation.md). */
+#define SKY_MYSTIFYING_FOREST_TILESET 0x3B
+#define SKY_LUMINOUS_SPRING_TILESET 0x48   /* EoS 45's fixed-floor background dungeon_bg10 */
 /* Marowak Dojo: EoS's own dungeon.bin tilesets (the type mazes, Explorer and
  * Final Maze; src/sky_dungeon_tileset.c draws them, the Red id only keeps the
  * terrain/camouflage logic). */
@@ -505,7 +508,7 @@ void SkyStory_RelocateGridTiles(s32 firstFree);
 /* The pre-drawn background chunk of tile (x, y) (sub_80498A8). */
 u8 SkyStory_BackgroundChunk(const u8 *emap, s32 x, s32 y);
 /* Fixed-room spawn remap: Gengar/Ekans -> Zubat/Koffing; Medicham dropped. */
-s16 SkyStory_RemapFixedRoomSpecies(s16 species);
+s16 SkyStory_RemapFixedRoomSpecies(s16 species, u32 code);
 struct Entity;
 void SkyStory_ApplyFixedRoomBossStats(struct Entity *entity);
 /* Dungeon talk with EoS's lines (src/sky_dungeon_talk.c); types as EoS's
@@ -1449,6 +1452,10 @@ void GroundMap_SkyBackEffect(s32 effect);
 /* Chapter 21 (src/data/ground/sky/sky_ch21_events.h): EoS EVENT_M26_01_08,
  * the ending. */
 #define SKY_CH21_START                   EVENT_S04E01A_L001
+/* The graduation exam (src/data/ground/sky/sky_graduation_events.h): EoS
+ * EVENT_S01_01 .. _12. */
+#define SKY_GRAD_START                   EVENT_S05E01A_L002
+#define SKY_GRAD_GETOUT_EVENT            EVENT_S08E01A_L003
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
  * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending

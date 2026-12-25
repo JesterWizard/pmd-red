@@ -38,7 +38,8 @@ bool8 SkyStory_TrySetBrinePitCutscene(void)
      * way: without this the Skarmory room runs Skarmory's cutscene and the
      * game resets) */
     if (!SkyStory_IsBrinePit(gDungeon->unk644.dungeonLocation.id)
-        && gDungeon->unk644.dungeonLocation.id != DUNGEON_WESTERN_CAVE)
+        && gDungeon->unk644.dungeonLocation.id != DUNGEON_WESTERN_CAVE
+        && gDungeon->unk644.dungeonLocation.id != DUNGEON_FANTASY_STRAIT) /* the graduation exam's Luminous Spring */
         return FALSE;
     if (gDungeon->fixedRoomNumber != FIXED_ROOM_MT_STEEL_SKARMORY)
         return FALSE;

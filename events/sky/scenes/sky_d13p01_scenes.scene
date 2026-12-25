@@ -1137,7 +1137,7 @@ script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     ALERT_CUE 64   # -> PARTNER
     WAIT 30
     FADE_OUT wait=TRUE frames=30
-    # eos: main_EnterDungeon(44, 0); (the event script enters the dungeon)
+    NEXT_DUNGEON frames=30 dungeon=DESERT_REGION   # EoS main_EnterDungeon(44)
     # eos: switch ( message_Menu(MENU_DUNGEON_INITIALIZE_TEAM) ) (EoS's team set-up before a dungeon: Red's own runs)
     # eos: main_EnterDungeon(-1, 0); (the dungeon entered above)
     RET
@@ -1311,7 +1311,7 @@ script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 10
     # eos: MovePositionMark<actor ACTOR_ATTENDANT1>(1, Position<'m1', 37.5, 3.5>); (not moved)
     FADE_OUT wait=TRUE frames=30
-    # eos: main_EnterDungeon(44, 0); (the event script enters the dungeon)
+    NEXT_DUNGEON frames=30 dungeon=DESERT_REGION   # EoS main_EnterDungeon(44)
     # eos: switch ( message_Menu(MENU_DUNGEON_INITIALIZE_TEAM) ) (EoS's team set-up before a dungeon: Red's own runs)
     # eos: main_EnterDungeon(-1, 0); (the dungeon entered above)
     HALT

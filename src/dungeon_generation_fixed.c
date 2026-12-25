@@ -41,13 +41,13 @@ static void SpawnItemAtPos(ItemId itemId, s32 x, s32 y, s32 quantity, u32 itemFl
 }
 
 // s16 species memes strike again. Will the fix ever be discovered?
-static void SpawnSpeciesAtPos(s16 species_, s32 x, s32 y, u32 monsterBehav_, u32 UNUSED unused)
+static void SpawnSpeciesAtPos(s16 species_, s32 x, s32 y, u32 monsterBehav_, u32 UNUSED code)
 {
     struct MonSpawnInfo unkStruct;
     s32 species;
     u8 monsterBehav;
 #ifdef SKY_STORY
-    species_ = SkyStory_RemapFixedRoomSpecies(species_);
+    species_ = SkyStory_RemapFixedRoomSpecies(species_, code);
 #endif
     species = SpeciesId(species_);
     monsterBehav = monsterBehav_;

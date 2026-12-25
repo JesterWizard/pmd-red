@@ -114,6 +114,8 @@ struct SkyFloor {
 };
 
 #include "data/sky_brine_cave2_floors.h"
+#include "data/sky_mystifying_forest_floors.h"
+#include "data/sky_luminous_spring_floors.h"
 #include "data/sky_lower_brine_floors.h"
 #include "data/sky_brine_pit_floors.h"
 #include "data/sky_hidden_land_floors.h"
@@ -437,6 +439,21 @@ static const struct SkyDungeon sTemporalPinnacle = {
     MUS_SKY_TEMPORAL_PINNACLE,
 };
 
+/* The graduation exam (documentation/Features/SkyGraduation.md): Mystifying
+ * Forest (EoS 44, tileset 48) on Red's Desert Region and Luminous Spring (45:
+ * fixed floor 11, the guild as "the Grand Master of All Things Bad" and its
+ * minions; dungeon_bg10) on Red's Fantasy Strait. */
+static const struct SkyDungeon sMystifyingForest = {
+    sMystifyingForestFloors, sMystifyingForestFloorCount, SKY_MYSTIFYING_FOREST_TILESET, FIXED_ROOM_NONE, 0,
+    MUS_SKY_MYSTIFYING_FOREST, /* EoS mappa music 32 on every floor */
+};
+
+static const struct SkyDungeon sLuminousSpring = {
+    sLuminousSpringFloors, sLuminousSpringFloorCount, SKY_LUMINOUS_SPRING_TILESET,
+    FIXED_ROOM_MT_STEEL_SKARMORY, 0,
+    MUS_SKY_BOSS_BATTLE,
+};
+
 /* Marowak Dojo's training mazes (DEC-150): EoS's ten mazes (dungeons 180-189,
  * mappa_s.bin floor list 0x35, 5 floors each: their species at levels 1, 10,
  * 20, 25 and 35, Oran Berries, Poké and Escape Orbs) under Red's 17 mazes,
@@ -716,6 +733,10 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sTemporalSpire;
     if (dungeonId == DUNGEON_MARVELOUS_SEA)
         return &sTemporalPinnacle;
+    if (dungeonId == DUNGEON_DESERT_REGION)
+        return &sMystifyingForest;
+    if (dungeonId == DUNGEON_FANTASY_STRAIT)
+        return &sLuminousSpring;
     if (dungeonId == DUNGEON_METEOR_CAVE)
         return &sBrineCave;
     if (dungeonId == DUNGEON_SOUTHERN_CAVERN)
@@ -1073,9 +1094,6 @@ void SkyStory_PatchFixedMap(OpenedFile *file)
     file->data = sFixedMapTable;
 }
 
-/* The species of Red's boss-room entity codes 16-20 (sFixedRoomEntities 0-4). */
-static const s16 sRoomCodeSpecies[] = { MONSTER_SKARMORY, MONSTER_DIGLETT, MONSTER_GENGAR, MONSTER_EKANS, MONSTER_MEDICHAM };
-
 /* The EoS fixed floor the dungeon is on, or NULL. */
 static const struct SkyFloor *EosFixedFloor(void)
 {
@@ -1090,16 +1108,15 @@ static const struct SkyFloor *EosFixedFloor(void)
     return fl;
 }
 
-s16 SkyStory_RemapFixedRoomSpecies(s16 species)
+s16 SkyStory_RemapFixedRoomSpecies(s16 species, u32 code)
 {
     const struct SkyFloor *fl = EosFixedFloor();
 
     if (fl != NULL) {
         s32 i;
-        /* the Red room's own species are the slots EoS's bosses play */
+        /* the Red room's entity codes are the slots EoS's bosses play */
         for (i = 0; i < fl->bossCount; i++) {
-            u32 slot = fl->bosses[i].code - 16;
-            if (slot < ARRAY_COUNT(sRoomCodeSpecies) && sRoomCodeSpecies[slot] == species)
+            if (fl->bosses[i].code == code)
                 return fl->bosses[i].species;
         }
         return species;

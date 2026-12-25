@@ -335,6 +335,12 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
                             /* ... or (26, 0): at EoS 40's end, chapter 20 */
                             scriptID = SKY_CH20_START;
                         }
+                        else if (!ScriptVarScenarioBefore(SCENARIO_MAIN, 29, 0)
+                                 && ScriptVarScenarioBefore(SCENARIO_MAIN, 29, 5)) {
+                            /* ... or (29, 0): the ending, the graduation exam */
+                            SetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_DEMO_FLAG_DONE, 0);
+                            scriptID = SKY_GRAD_START;
+                        }
                         else
                             scriptID = SKY_DEMO_END_EVENT;
                     }

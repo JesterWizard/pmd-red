@@ -824,12 +824,22 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_DESERT_REGION] = {
+#ifdef SKY_STORY
+        /* the graduation exam (documentation/Features/SkyGraduation.md) */
+        .mapID1 = MAP_SKY_MYSTIFYING_FOREST,
+        .mapID2 = MAP_SKY_MYSTIFYING_FOREST,
+        .mapID3 = MAP_SKY_MYSTIFYING_FOREST,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_GRAD_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_R00E01A,
+#endif
         .dungeonID = DUNGEON_DESERT_REGION,
         .rescueDungeonID = -1,
         .unk10 = 1,
@@ -1087,12 +1097,22 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_FANTASY_STRAIT] = {
+#ifdef SKY_STORY
+        /* the graduation exam (documentation/Features/SkyGraduation.md) */
+        .mapID1 = MAP_SKY_MYSTIFYING_DEPTHS,
+        .mapID2 = MAP_SKY_MYSTIFYING_DEPTHS,
+        .mapID3 = MAP_SKY_MYSTIFYING_DEPTHS,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_GRAD_GETOUT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_D46E01A,
+#endif
         .dungeonID = DUNGEON_FANTASY_STRAIT,
         .rescueDungeonID = -1,
         .unk10 = 1,

@@ -76,6 +76,8 @@
 #include "lz_tilesets/sky_temporal_main_tileset.h"
 #include "lz_tilesets/sky_temporal_spire_tileset.h"
 #include "lz_tilesets/sky_temporal_pinnacle_tileset.h"
+#include "lz_tilesets/sky_mystifying_forest_tileset.h"
+#include "lz_tilesets/sky_luminous_spring_tileset.h"
 #include "lz_tilesets/sky_dusk_forest_tileset.h"
 #include "lz_tilesets/sky_dusk_forest_deep_tileset.h"
 #include "lz_tilesets/sky_deep_dusk_forest_tileset.h"
@@ -179,6 +181,10 @@ static const OpenedFile sTemporalSpirePaletteFile = { NULL, sTemporalSpirePalett
 static const OpenedFile sTemporalSpireAnimFile = { NULL, sTemporalSpireAnim };
 static const OpenedFile sTemporalPinnaclePaletteFile = { NULL, sTemporalPinnaclePalette };
 static const OpenedFile sTemporalPinnacleAnimFile = { NULL, sTemporalPinnacleAnim };
+static const OpenedFile sMystifyingForestPaletteFile = { NULL, sMystifyingForestPalette };
+static const OpenedFile sMystifyingForestAnimFile = { NULL, sMystifyingForestAnim };
+static const OpenedFile sLuminousSpringPaletteFile = { NULL, sLuminousSpringPalette };
+static const OpenedFile sLuminousSpringAnimFile = { NULL, sLuminousSpringAnim };
 static const OpenedFile sBrinePitBgPaletteFile = { NULL, sBrinePitBgPalette };
 static const OpenedFile sBrinePitBgAnimFile = { NULL, sBrinePitBgAnim };
 static const OpenedFile sDuskForestPaletteFile = { NULL, sDuskForestPalette };
@@ -261,6 +267,8 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sTemporalMainPaletteFile || file == &sTemporalMainAnimFile
         || file == &sTemporalSpirePaletteFile || file == &sTemporalSpireAnimFile
         || file == &sTemporalPinnaclePaletteFile || file == &sTemporalPinnacleAnimFile
+        || file == &sMystifyingForestPaletteFile || file == &sMystifyingForestAnimFile
+        || file == &sLuminousSpringPaletteFile || file == &sLuminousSpringAnimFile
         || file == &sBrinePitBgPaletteFile || file == &sBrinePitBgAnimFile
         || file == &sDuskForestPaletteFile || file == &sDuskForestAnimFile
         || file == &sDuskForestDeepPaletteFile || file == &sDuskForestDeepAnimFile
@@ -673,6 +681,27 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         *animFile = (OpenedFile *)&sTemporalSpireAnimFile;
         return;
     }
+    if (gDungeon->tileset == SKY_MYSTIFYING_FOREST_TILESET) {
+        /* Mystifying Forest (EoS 44): EoS dungeon.bin #48. */
+        LZ77UnCompVram(sMystifyingForestTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sMystifyingForestChunksLz, cel);
+        LZ77UnCompVram(sMystifyingForestCexLz, cex);
+        *paletteFile = (OpenedFile *)&sMystifyingForestPaletteFile;
+        *animFile = (OpenedFile *)&sMystifyingForestAnimFile;
+        return;
+    }
+    if (gDungeon->tileset == SKY_LUMINOUS_SPRING_TILESET) {
+        /* Luminous Spring (EoS 45): fixed-floor background dungeon_bg10 (the
+         * grid tiles move after them, as for the Summit). */
+        LZ77UnCompVram(sLuminousSpringTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sLuminousSpringChunksLz, cel);
+        LZ77UnCompVram(sLuminousSpringEmapLz, cex);
+        if (sLuminousSpringTilesSize > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sLuminousSpringTilesSize / 0x20);
+        *paletteFile = (OpenedFile *)&sLuminousSpringPaletteFile;
+        *animFile = (OpenedFile *)&sLuminousSpringAnimFile;
+        return;
+    }
     if (gDungeon->tileset == SKY_TEMPORAL_PINNACLE_TILESET) {
         /* EoS 43's floor: fixed-floor background dungeon_bg9 (the grid
          * tiles move after them, as for the Summit). */
@@ -768,7 +797,8 @@ u8 SkyStory_BackgroundChunk(const u8 *emap, s32 x, s32 y)
     if (gDungeon->tileset == SKY_MT_BRISTLE_PEAK_TILESET || gDungeon->tileset == SKY_STEAM_CAVE_PEAK_TILESET
         || gDungeon->tileset == SKY_UNDERGROUND_LAKE_TILESET || gDungeon->tileset == SKY_CRYSTAL_LAKE_TILESET
         || gDungeon->tileset == SKY_TEMPORAL_SUMMIT_TILESET || gDungeon->tileset == SKY_TEMPORAL_PINNACLE_TILESET
-        || gDungeon->tileset == SKY_BRINE_PIT_TILESET) {
+        || gDungeon->tileset == SKY_BRINE_PIT_TILESET
+        || gDungeon->tileset == SKY_LUMINOUS_SPRING_TILESET) {
         if (x > 23)
             x = 21 + (x - 21) % 3;
         if (y > 23)

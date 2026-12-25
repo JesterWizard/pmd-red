@@ -1,0 +1,64 @@
+/*
+ * Explorers of Sky demake, the graduation exam: EoS's EVENT_S01_01 .. _12.
+ * See documentation/Features/SkyGraduation.md. Scenes: gs207
+ * (events/sky/scenes/sky_d13p01_scenes.scene). In Red's slots
+ * EVENT_S05E01A_L002, EVENT_S07E01A_L001 and EVENT_S08E01A_L003
+ * (include/sky_story.h). EoS's free roams between the scenes (the guild,
+ * Treasure Town, the forest's way in) are not ported: each scene leads into
+ * the next.
+ */
+
+/* EoS EVENT_S01_01 .. _03, from a Continue after the ending (29, 0): the
+ * guild, Treasure Town and Mystifying Forest, whose scene enters it. */
+static const struct ScriptCommand s_script_SKY_GRAD_START[] = {
+    DEBUGINFO_O(14470),
+    SET_PLACE_MODE(1),
+    UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 1, 0),     /* s01p0101 (29, 1) */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 2, 0),     /* s01p0201 (29, 2) */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 3, 0),     /* s01p0301 (29, 3): into EoS 44 */
+    HALT,
+};
+
+/* Out of EoS 44 and 45 (EoS EVENT_DIVIDE_AFTER and EVENT_S01_04 .. _12). */
+static const struct ScriptCommand s_script_SKY_GRAD_GETOUT[] = {
+    DEBUGINFO_O(14471),
+    SET_PLACE_MODE(1),
+    UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
+    JUMPIF_EQUAL(DUNGEON_ENTER, SCRIPT_DUNGEON_FANTASY_STRAIT, /* to label */ 1),
+    JUMPIF_EQUAL(DUNGEON_ENTER_INDEX, SCRIPT_DUNGEON_FANTASY_STRAIT, /* to label */ 1),
+    JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 2),
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 4, 0),     /* s01p0401: beaten back */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 5, 0),     /* s01p0501: again */
+    HALT,
+  LABEL(2),   /* EoS 44 cleared: EVENT_S01_06 */
+    SET_RESCUE_CONQUERED(RESCUE_DUNGEON_DESERT_REGION),
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 6, 0),     /* s01p0601 (29, 4) */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 7, 0),     /* s01p0602: the Grand Master */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 8, 0),     /* s01p0603 */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 9, 0),     /* s01p0604 */
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_FANTASY_STRAIT),
+    HALT,
+  LABEL(1),
+    JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 3),
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 10, 0),    /* s01p0701: beaten */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 11, 0),    /* s01p0801 */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 12, 0),    /* s01p0802 */
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_FANTASY_STRAIT),
+    HALT,
+  LABEL(3),   /* the Grand Master is down: EVENT_S01_09_10 and _12 */
+    SET_RESCUE_CONQUERED(RESCUE_DUNGEON_FANTASY_STRAIT),
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 13, 0),    /* s01p0901 */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 14, 0),    /* s01p1001: Luminous Spring */
+    EXECUTE_SUBSTATION(MAP_SKY_MT_BRISTLE_PEAK, 32, 0),      /* c00a0701: the dizzy spell (gs181) */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 15, 0),    /* s01p1002 */
+    EXECUTE_SUBSTATION(MAP_SKY_MT_BRISTLE_PEAK, 34, 0),      /* c00a1701: out of it (gs181) */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 16, 0),    /* s01p1003 */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 17, 0),    /* s01p1004 */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 18, 0),    /* s01p1005: evolution */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 19, 0),    /* s01p1101 (29, 5): graduation */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 20, 0),    /* s01p1102 */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 21, 0),    /* s01p1103: Sharpedo Bluff */
+    EXECUTE_SUBSTATION(MAP_SKY_MYSTIFYING_FOREST, 22, 0),    /* s01p1201: the guild */
+    JUMP_SCRIPT(SKY_DEMO_END_EVENT),
+};

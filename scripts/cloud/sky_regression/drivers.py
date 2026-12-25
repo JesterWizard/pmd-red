@@ -2137,6 +2137,10 @@ def ch21_start(run):
     yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
     d.post("ch21_after_demo", (game.scenario(d.f), game.map_name(d.f)))
     yield from d.idle(60)
+    # a Continue after the ending: the graduation exam
+    yield from d.reset_and_continue("ch21_continued",
+                                    lambda f: game.map_name(f) == "MAP_SKY_MYSTIFYING_FOREST")
+    yield from d.idle(30)
 
 
 def ch20_start(run):
@@ -2294,6 +2298,60 @@ def ch18pitloss(run):
                          and game.input_waits(f) > 0, free_frames=None, limit=90000)
     d.post("ch18_pit_back", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from d.idle(60)
+
+def graduation(run):
+    """The graduation exam from its start (DEBUG_BOOT_EVENT=SKY_GRAD_START
+    DEBUG_BOOT_SCENARIO=29,0): the guild, town and forest scenes into
+    Mystifying Forest; cleared (R+B): the Grand Master's scenes into Luminous
+    Spring; beaten there (the leader's HP poked to 1): back to the fight;
+    won: the evolution and graduation to the demo end. Posts "grad_forest",
+    "grad_spring", "grad_again", "grad_done"."""
+    import struct
+    d = D(run)
+    game = run.game
+
+    def inside(dungeon):
+        return lambda f: (game.in_dungeon(f) and game.dungeon_location(f)[0] == dungeon
+                          and game.input_waits(f) > 0)
+
+    yield from ch3_story(d, inside(31), free_frames=None, limit=150000)
+    d.post("grad_forest", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(120)
+    yield from d.press("R+B", 4, 30)
+    yield from ch3_story(d, inside(46), free_frames=None, limit=150000)
+    d.post("grad_spring", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(300)
+    base = d.f.u32(run.syms["gDungeon"])
+    info = d.f.u32(d.f.u32(base + game._dungeon_offsets(d.f)[0]) + 0x70)
+    run.emu.write(info + 0xE, struct.pack("<h", 1))   # EntityInfo.HP
+    for k in range(9000):
+        yield from d.step("A" if k % 8 == 0 else 0)
+        if not game.in_dungeon(d.f):
+            break
+    yield from ch3_story(d, inside(46), free_frames=None, limit=60000)
+    d.post("grad_again", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(120)
+    for _ in range(20):   # the debug menu's R+B clear, at the leader's turn
+        yield from d.press("R+B", 4, 60)
+        if not game.in_dungeon(d.f):
+            break
+    yield from ch3_story(d, lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f),
+                         free_frames=None, limit=300000)
+    d.post("grad_done", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
+def gradfaint(run):
+    """Beaten back out of Mystifying Forest (DEBUG_BOOT_EVENT=
+    SKY_GRAD_GETOUT_EVENT DEBUG_BOOT_SCENARIO=29,3): s01p0401, s01p0501 and
+    back into the forest. Posts "grad_forest_again"."""
+    d = D(run)
+    game = run.game
+    yield from ch3_story(d, lambda f: game.in_dungeon(f) and game.dungeon_location(f)[0] == 31
+                         and game.input_waits(f) > 0, free_frames=None, limit=90000)
+    d.post("grad_forest_again", (game.scenario(d.f), game.dungeon_location(d.f)))
+    yield from d.idle(60)
+
 
 def ch17(run):
     """Chapter 17's start (DEBUG_BOOT_EVENT=SKY_CH17_START

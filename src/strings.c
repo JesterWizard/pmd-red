@@ -890,7 +890,11 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
 #endif
     [DUNGEON_NORTHERN_RANGE] = { _("Northern Range"), _("Northern Range")},
     [DUNGEON_BOSS_9] = { _("Boss 9"), _("Boss 9")},
+#ifdef SKY_STORY
+    [DUNGEON_DESERT_REGION] = { _("Mystifying Forest"), _("Mystifying Forest")},   /* the graduation exam */
+#else
     [DUNGEON_DESERT_REGION] = { _("Desert Region"), _("Desert Region")},
+#endif
 #ifdef SKY_STORY
     [DUNGEON_SOUTHERN_CAVERN] = { _("Dusk Forest"), _("Dusk Forest")},   /* chapter 15 */
 #else
@@ -949,7 +953,11 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_REMAINS_ISLAND] = { _("Remains Island"), _("Remains Island")},
 #endif
     [DUNGEON_MARVELOUS_SEA] = { _("Marvelous Sea"), _("Marvelous Sea")},
+#ifdef SKY_STORY
+    [DUNGEON_FANTASY_STRAIT] = { _("Luminous Spring"), _("Luminous Spring")},   /* the graduation exam */
+#else
     [DUNGEON_FANTASY_STRAIT] = { _("Fantasy Strait"), _("Fantasy Strait")},
+#endif
     [DUNGEON_ROCK_PATH] = { _("Rock Path"), _("Rock Path")},
     [DUNGEON_SNOW_PATH] = { _("Snow Path"), _("Snow Path")},
     [DUNGEON_AUTOPILOT] = { _("Autopilot"), _("Autopilot")},

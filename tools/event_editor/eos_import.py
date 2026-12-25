@@ -617,7 +617,7 @@ DUNGEON_OPEN = {3: "RESCUE_DUNGEON_THUNDERWAVE_CAVE", 34: "RESCUE_DUNGEON_METEOR
                 43: "RESCUE_DUNGEON_MARVELOUS_SEA"}
 # chapter 3: the event scripts (sky_ch3_events.h) enter Mt. Bristle (Red's Mt. Steel run)
 # and its peak (SCRIPT_DUNGEON_3), SkyChapter3.md "Mt. Bristle": the scene ends there
-DUNGEONS_CH3 = {4: "MT_STEEL", 5: "3",
+DUNGEONS_CH3 = {44: "DESERT_REGION", 45: "FANTASY_STRAIT", 4: "MT_STEEL", 5: "3",
                 # chapter 16: Brine Cave (Red's Meteor Cave slot), SkyChapter16.md
                 34: "METEOR_CAVE",
                 # chapter 5: Waterfall Cave (Red's Sinister Woods slot), SkyChapter5.md
