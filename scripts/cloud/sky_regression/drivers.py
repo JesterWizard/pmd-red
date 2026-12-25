@@ -2122,6 +2122,23 @@ def ch19_start(run):
     yield from d.idle(60)
 
 
+def ch21_start(run):
+    """Chapter 21's start (DEBUG_BOOT_EVENT=SKY_CH21_START
+    DEBUG_BOOT_SCENARIO=27,0): the whole ending to the demo end's save, then
+    (reset/Continue logic aside) the crossroads free roam it drops into.
+    Posts "ch21_demo_note", "ch21_after_demo"."""
+    d = D(run)
+    game = run.game
+    asks = lambda text: lambda f: text in (f.text or "").replace("\n", " ")  # noqa: E731
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    yield from ch3_story(d, asks("demo ends here"), free_frames=None, limit=500000)
+    yield from d.mash_until(asks("no new events"))
+    d.post("ch21_demo_note", d.f.text)
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
+    d.post("ch21_after_demo", (game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
 def ch20_start(run):
     """Chapter 20's start (DEBUG_BOOT_EVENT=SKY_CH20_START
     DEBUG_BOOT_SCENARIO=26,0): the summit confrontation, the card, the climb

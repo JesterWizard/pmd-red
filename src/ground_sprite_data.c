@@ -111,6 +111,16 @@ const char *const gUnknown_81178F4[] = {
     "d28p34a3c", /* 104: 0x168 */
     "p12p01a1c", /* 105: 0x169 */
     "v25p03a1c", /* 106: 0x16A */
+    "d01p11b2c", /* 107: 0x16B */
+    "d01p11b3c", /* 108: 0x16C */
+    "d30p33a5c", /* 109: 0x16D */
+    "v25p04a1c", /* 110: 0x16E */
+    "v25p04a2c", /* 111: 0x16F */
+    "v26p04a1c", /* 112: 0x170 */
+    "v26p04a2c", /* 113: 0x171 */
+    "v26p05a1c", /* 114: 0x172 */
+    "v26p07a1c", /* 115: 0x173 */
+    "v26p10a1c", /* 116: 0x174 */
 #endif
     NULL
 };
@@ -424,6 +434,26 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 5, 0x169, "p12p01a1p" },
     /* chapter 20: a Temporal Tower/Pinnacle object (EoS GROUND/v25p03a1.wan) */
     { 3, 0x16A, "v25p03a1p" },
+    /* chapter 21: an ending object (EoS GROUND/d01p11b2.wan) */
+    { 1, 0x16B, "d01p11b2p" },
+    /* chapter 21: an ending object (EoS GROUND/d01p11b3.wan) */
+    { 1, 0x16C, "d01p11b3p" },
+    /* chapter 21: an ending object (EoS GROUND/d30p33a5.wan) */
+    { 4, 0x16D, "d30p33a5p" },
+    /* chapter 21: an ending object (EoS GROUND/v25p04a1.wan) */
+    { 1, 0x16E, "v25p04a1p" },
+    /* chapter 21: an ending object (EoS GROUND/v25p04a2.wan) */
+    { 1, 0x16F, "v25p04a2p" },
+    /* chapter 21: an ending object (EoS GROUND/v26p04a1.wan) */
+    { 10, 0x170, "v26p04a1p" },
+    /* chapter 21: an ending object (EoS GROUND/v26p04a2.wan) */
+    { 4, 0x171, "v26p04a2p" },
+    /* chapter 21: an ending object (EoS GROUND/v26p05a1.wan) */
+    { 2, 0x172, "v26p05a1p" },
+    /* chapter 21: an ending object (EoS GROUND/v26p07a1.wan) */
+    { 13, 0x173, "v26p07a1p" },
+    /* chapter 21: an ending object (EoS GROUND/v26p10a1.wan) */
+    { 1, 0x174, "v26p10a1p" },
 #endif
     { -1, 0x000, NULL }
 };

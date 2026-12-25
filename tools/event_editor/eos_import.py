@@ -289,6 +289,16 @@ OBJECTS = {
     "d28p34a3": "SKY_OBJ_D28P34A3",
     "p12p01a1": "SKY_OBJ_P12P01A1",
     "v25p03a1": "SKY_OBJ_V25P03A1",
+    "d01p11b2": "SKY_OBJ_D01P11B2",
+    "d01p11b3": "SKY_OBJ_D01P11B3",
+    "d30p33a5": "SKY_OBJ_D30P33A5",
+    "v25p04a1": "SKY_OBJ_V25P04A1",
+    "v25p04a2": "SKY_OBJ_V25P04A2",
+    "v26p04a1": "SKY_OBJ_V26P04A1",
+    "v26p04a2": "SKY_OBJ_V26P04A2",
+    "v26p05a1": "SKY_OBJ_V26P05A1",
+    "v26p07a1": "SKY_OBJ_V26P07A1",
+    "v26p10a1": "SKY_OBJ_V26P10A1",
 }
 
 # script actor -> the SSA actor standing in for it (m03d0312 places NPC_TEST001 for Kecleon)
@@ -495,7 +505,24 @@ LEVELS_CH20 = {"D28P44A": "SKY_TEMPORAL_SUMMIT", "D28P33A": "SKY_TEMPORAL_TOWER_
                "P12P02A": "SKY_CLOUD_SEA_CH20_2", "P13P01A": "SKY_TOWER_CLOUDS_CH20",
                "D29P11A": "SKY_RAINBOW_STONESHIP", "D30P21A": "SKY_TEMPORAL_APPROACH",
                "D30P41A": "SKY_PINNACLE_APPROACH"}
-LEVELS_CHAPTER = {24: LEVELS_CH20, 23: LEVELS_CH19, 22: LEVELS_CH18B, 21: LEVELS_CH18, 20: LEVELS_CH17B, 19: LEVELS_CH17, 18: LEVELS_CH16, 10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11, 14: LEVELS_CH12, 15: LEVELS_CH13, 16: LEVELS_CH14, 17: LEVELS_CH15,
+LEVELS_CH21 = {"D30P41A": "SKY_PINNACLE_APPROACH", "D30P32A": "SKY_PINNACLE_FIELD",
+               "D30P33A": "SKY_PINNACLE_RIDGE", "D30P34A": "SKY_PINNACLE_FIELD",
+               "V26P09A": "SKY_RETURN_TOWER", "V26P10A": "SKY_RETURN_ISLE",
+               "V26P02A": "SKY_RETURN_SEA", "V26P03A": "SKY_RETURN_CLOUDS",
+               "V26P05A": "SKY_RETURN_SHORE", "V26P07A": "SKY_RETURN_FALLS",
+               "V26P11A": "SKY_RETURN_SKY", "P13P01A": "SKY_TOWER_CLOUDS_CH20",
+               "P12P02A": "SKY_CLOUD_SEA_CH20_2", "P12P01A": "SKY_CLOUD_SEA_CH20_1",
+               "T01P01A": "SKY_TREASURE_TOWN_SQUARE", "T01P02A": "SKY_TREASURE_TOWN_WEST",
+               "G01P01A": "SKY_GUILD_ENTRANCE_DAY", "G01P01B": "SKY_GUILD_ENTRANCE",
+               "D01P11B": "SKY_BEACH_DUSK", "V01P04B": "SKY_KRABBY_BUBBLES",
+               "V01P05B": "SKY_KRABBY_SUNSET", "G01P03A": "SKY_GUILD_B1F",
+               "D04P11A": "SKY_WATERFALL", "G01P07C": "SKY_GUILD_CREW_ROOM_NIGHT",
+               "D10P41A": "SKY_STEAM_CAVE_PEAK", "V10P03C": "SKY_FOGBOUND_LAKE_TIME_GEAR",
+               "P05P03A": "SKY_STOCKADE", "P06P01A": "SKY_FUTURE_CAPTIVES",
+               "G01P05A": "SKY_GUILD_WIGGLYTUFF", "D14P11A": "SKY_QUICKSAND_CAVE_WAY_IN",
+               "D17P11A": "SKY_CRYSTAL_CROSSING", "P07P01A": "SKY_FUTURE_HIDEOUT",
+               "D28P44A": "SKY_TEMPORAL_SUMMIT"}
+LEVELS_CHAPTER = {25: LEVELS_CH21, 24: LEVELS_CH20, 23: LEVELS_CH19, 22: LEVELS_CH18B, 21: LEVELS_CH18, 20: LEVELS_CH17B, 19: LEVELS_CH17, 18: LEVELS_CH16, 10: LEVELS_CH9, 11: LEVELS_CH10, 12: LEVELS_CH10B, 13: LEVELS_CH11, 14: LEVELS_CH12, 15: LEVELS_CH13, 16: LEVELS_CH14, 17: LEVELS_CH15,
                   CAFE_CHAPTER: LEVELS_CAFE}
 BLACK_MAPS = {10: "SKY_UPPER_STEAM_CAVE", 11: "SKY_GUILD_B2F_CH10", 12: "SKY_FAR_AMP_PLAINS",
               13: "SKY_QUICKSAND_CAVE_WAY_IN", 14: "SKY_CRYSTAL_LAKE_PATH", 15: "SKY_CRYSTAL_CAVE_CH13", 16: "SKY_FUTURE_JAIL", 17: "SKY_DIALGA_CLIFF", 18: "SKY_BLUFF_VIEW_CH16", CAFE_CHAPTER: "SKY_SPINDA_CAFE_EV"}   # a small map of the chapter's station, hidden (EoS's black S04P01A)
@@ -1086,7 +1113,7 @@ class Translator:
         self.chapter6b = self.chapter_n == 7
         self.chapter7 = self.chapter_n == 8
         self.chapter8 = self.chapter_n == 9
-        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, CAFE_CHAPTER)
+        self.chapter3 = self.chapter_n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, CAFE_CHAPTER)
         self.chapter2 = self.name.startswith(("m02", "c00")) and not self.chapter3
         self.main_cg = None        # [CG, frames, rows, index]: a main-screen level shown as a CG
         self.banner = False        # back_SetBanner2's fade in / wait / fade out follow
@@ -4465,6 +4492,48 @@ def chapter20_station(rom, out: Path) -> int:
     return 0
 
 
+CHAPTER21_STATION = [
+    ("D30P41A", "m26a0101", 0), ("D30P33A", "m26a0102", 0), ("D30P34A", "m26a0103", 0),
+    ("D30P32A", "m26a0201", 0), ("V26P09A", "m26a0301", 0), ("V26P10A", "m26a0302", 0),
+    ("T01P01A", "m26a0304", 0), ("T01P02A", "m26a0305", 0), ("V26P02A", "m26a0306", 0),
+    ("V26P03A", "m26a0307", 0), ("D30P32A", "m26a0308", 0),
+    ("P13P01A", "m26a0401", 0), ("P13P01A", "m26a0501", 0), ("P12P02A", "m26a0502", 0),
+    ("P12P01A", "m26a0503", 0), ("G01P01A", "m26a0505", 0), ("T01P01A", "m26a0506", 0),
+    ("G01P01B", "m26a0601", 0), ("D01P11B", "m26a0602", 0), ("V01P04B", "m26a0603", 0),
+    ("V01P05B", "m26a0604", 0), ("D01P11B", "m26a0605", 0), ("V26P05A", "m26a0606", 0),
+    ("D01P11B", "m26a0607", 0), ("D01P11B", "m01d0282", 0), ("D01P11B", "m26a0609", 0),
+    ("D01P11B", "m26a0610", 0), ("G01P03A", "m26a0611", 0), ("D04P11A", "m26a0612", 0),
+    ("G01P07C", "m26a06c2", 0), ("D10P41A", "m10d0952", 1), ("V10P03C", "m26a0613", 0),
+    ("P05P03A", "m26a06d3", 0), ("P06P01A", "m26a0614", 0), ("G01P05A", "m26a06e3", 0),
+    ("D14P11A", "m26a06e4", 0), ("D17P11A", "m26a06e5", 0), ("P07P01A", "m26a06e6", 0),
+    ("D28P44A", "m26a06e2", 0), ("D01P11B", "m26a0615", 0), ("V26P05A", "m26a0701", 0),
+    ("V26P02A", "m26a0801", 0), ("V26P03A", "m26a0802", 0), ("D30P32A", "m26a0803", 0),
+    ("V26P07A", "m26a0804", 0), ("D01P11B", "m26a0805", 0), ("V26P11A", "m26a0806", 0),
+]
+
+
+def chapter21_station(rom, out: Path) -> int:
+    """All of chapter 21 as one draft of gs206's scene file (groups 1.., in play order)."""
+    if rom is None:
+        raise SystemExit("--chapter21-station needs the EoS ROM")
+    sf = SceneFile("D12P04", rom, prefix="s_gs206_", debug_file="src/data/ground/sky/ground_data_d12p04_station.h",
+                   first_group=1, chapter=25)
+    load_items(rom, sf)
+    for level, name, sector in CHAPTER21_STATION:
+        try:
+            sf.add(*rom.load(f"SCRIPT/{level}/{name}"), sector=sector)
+        except Exception as ex:
+            print(f"FAILED {level}/{name}: {ex!r}", file=sys.stderr)
+    out.write_text(sf.text(["Explorers of Sky chapter 21 (EoS's M26 scripts) on its station gs206",
+                            "(SkyChapter21.md), in play order. Translated by tools/event_editor/eos_import.py",
+                            "--chapter21-station; group 0 is a placeholder."]))
+    st = sf.stats()
+    print(f"{out}: {len(sf.groups)} groups, {st['translated']} commands translated, {st['todo']} TODO")
+    for n in sf.notes:
+        print(f"note: {n}", file=sys.stderr)
+    return 0
+
+
 def chapter15_station(rom, out: Path) -> int:
     """All of chapter 15 as one draft of its station's scene file (groups CHAPTER15_FIRST_GROUP.., in play order)."""
     if rom is None:
@@ -4705,6 +4774,8 @@ def main(argv=None) -> int:
                     help="write chapter 19's station scenes (SkyChapter19.md) as a draft of its station's file")
     ap.add_argument("--chapter20-station", metavar="FILE",
                     help="write chapter 20's station scenes (SkyChapter20.md) as a draft of its station's file")
+    ap.add_argument("--chapter21-station", metavar="FILE",
+                    help="write chapter 21's station scenes (SkyChapter21.md) as a draft of its station's file")
     ap.add_argument("--chapter15-station", metavar="FILE",
                     help="write chapter 15's station scenes (SkyChapter15.md) as a draft of its station's file")
     ap.add_argument("--chapter14-station", metavar="FILE",
@@ -4757,6 +4828,8 @@ def main(argv=None) -> int:
         return chapter19_station(rom, Path(args.chapter19_station))
     if args.chapter20_station:
         return chapter20_station(rom, Path(args.chapter20_station))
+    if args.chapter21_station:
+        return chapter21_station(rom, Path(args.chapter21_station))
     if args.chapter15_station:
         return chapter15_station(rom, Path(args.chapter15_station))
     if args.chapter14_station:

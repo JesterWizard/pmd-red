@@ -2607,5 +2607,68 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EP1301Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_PINNACLE_FIELD] = {
+        /* d30p32a: the pinnacle field (EoS D30P32A) */
+        .bplFileName = "ED3032A",
+        .bpcFileName = "ED3032Ac",
+        .bmaFileName = "ED3032Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_PINNACLE_RIDGE] = {
+        /* d30p33a: the pinnacle ridge (EoS D30P33A) */
+        .bplFileName = "ED3033A",
+        .bpcFileName = "ED3033Ac",
+        .bmaFileName = "ED3033Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_RETURN_SEA] = {
+        /* v26p02a: the return flight over the sea (EoS V26P02A) */
+        .bplFileName = "EV2602A",
+        .bpcFileName = "EV2602Ac",
+        .bmaFileName = "EV2602Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_RETURN_CLOUDS] = {
+        /* v26p03a: the return flight through clouds (EoS V26P03A) */
+        .bplFileName = "EV2603A",
+        .bpcFileName = "EV2603Ac",
+        .bmaFileName = "EV2603Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_RETURN_SHORE] = {
+        /* v26p05a: the beach panorama (EoS V26P05A) */
+        .bplFileName = "EV2605A",
+        .bpcFileName = "EV2605Ac",
+        .bmaFileName = "EV2605Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_RETURN_FALLS] = {
+        /* v26p07a: the waterfall view (EoS V26P07A) */
+        .bplFileName = "EV2607A",
+        .bpcFileName = "EV2607Ac",
+        .bmaFileName = "EV2607Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_RETURN_TOWER] = {
+        /* v26p09a: the tower from afar (EoS V26P09A) */
+        .bplFileName = "EV2609A",
+        .bpcFileName = "EV2609Ac",
+        .bmaFileName = "EV2609Am",
+        .bpaFileNames = {"EV2609A1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_RETURN_SKY] = {
+        /* v26p11a: the sky at the end (EoS V26P11A) */
+        .bplFileName = "EV2611A",
+        .bpcFileName = "EV2611Ac",
+        .bmaFileName = "EV2611Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_RETURN_ISLE] = {
+        /* v26p10a: the isle below (EoS V26P10A) */
+        .bplFileName = "EV2610A",
+        .bpcFileName = "EV2610Ac",
+        .bmaFileName = "EV2610Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };
