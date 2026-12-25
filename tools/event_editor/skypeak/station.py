@@ -102,7 +102,7 @@ def station_team(s):
         s = s.replace(station, new_station)
         team = "".join(f"    actor kind={kind} facing=NORTH x={round((x + dx) / 4) / 2:g} y={round((y + 24) / 4) / 2:g} script={g}_s0_{name}\n"
                        for kind, name, dx in ((0, "player", -14), (34, "partner", 14)))
-        scripts = "".join(f"script {g}_s0_{name}   # the free roam's {name}\n    SELECT_ANIMATION 2\n"
+        scripts = "".join(f"script {g}_s0_{name}   # the free roam's {name}\n    DEBUGINFO\n    SELECT_ANIMATION 2\n"
                           f"    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision\n    HALT\nend\n\n"
                           for name in ("player", "partner"))
         s = s.replace(f"actors {g}_s0_lives\n", f"{scripts}actors {g}_s0_lives\n{team}")
