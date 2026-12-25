@@ -984,7 +984,7 @@ script g4_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: WaitSubScreen(); (the top screen)
     # eos: worldmap_SetCamera(176); (a world map step: not ported)
     # eos: worldmap_SetArrow(176); (a world map step: not ported)
-    # eos: worldmap_BlinkMark(176); (a world map step: not ported)
+    SKY_CUTAWAY cg=WORLD_MAP_SHAYMIN_VILLAGE frames=150   # EoS worldmap_BlinkMark(176)
     # eos: dungeon_mode(175) = DMODE_OPEN;   (script variable) (the dungeon's state: the event script)
     FANFARE_PLAY 205   # EoS me_Play(6)
     MSG_INSTANT text="{CENTER_ALIGN}You can now go to\n{CENTER_ALIGN}the Shaymin Village!"   # EoS message_Mail

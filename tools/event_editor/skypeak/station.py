@@ -208,6 +208,13 @@ def station_details(s, rom_path):
     return s
 
 
+def world_map(s):
+    """EoS marks the Shaymin Village on the world map on its top screen while the message shows:
+    the map with the mark, as a cutaway behind the message."""
+    return s.replace("    # eos: worldmap_BlinkMark(176); (a world map step: not ported)\n",
+                     "    SKY_CUTAWAY cg=WORLD_MAP_SHAYMIN_VILLAGE frames=150   # EoS worldmap_BlinkMark(176)\n")
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -251,7 +258,7 @@ def main():
     s = re.sub(r"SPECIAL_TEXT SPECIAL_TEXT_TEAM_ASSEMBLY[^\n]*", "WAIT 1   # (EoS's team assembly menu: not ported)", s)
     s = C16.one_selection(s)
     s = station_team(black_prompts(s))
-    s = station_details(s, sys.argv[1])
+    s = world_map(station_details(s, sys.argv[1]))
     s = C16.black_screens(s)
     # a scene's closing main_EnterGround: hand back to the event script, don't stop
     # a scene's main_EnterGround / main_EnterDungeon (in its station script, also behind a
