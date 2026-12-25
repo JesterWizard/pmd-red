@@ -3,6 +3,7 @@
 
 from pathlib import Path
 import argparse
+import re
 import subprocess
 
 
@@ -11,6 +12,8 @@ RAW_DIR = ROOT / "data" / "map_bg"
 COMPRESSED_DIR = ROOT / "data" / "map_bg_lz"
 GBAGFX = ROOT / "tools" / "gbagfx" / "gbagfx"
 GROUND_LZ_MAGIC = b"GMLZ"
+GROUND_TILES_MAGIC = b"GTLZ"
+SKY_FILES = ROOT / "src" / "ground_map_files_sky.c"
 
 
 def lz77_decompress(data: bytes) -> bytes:
@@ -50,6 +53,37 @@ def lz77_decompress(data: bytes) -> bytes:
                 source_pos += 1
 
     return bytes(output)
+
+
+def compress_tiles(force: bool) -> None:
+    """The sky maps whose tiles all fit VRAM (those src/ground_map_files_sky.c
+    links as .bpc.tlz): their tiles are stored LZ77 and unpacked straight to
+    VRAM (src/ground_bg.c). The file is "GTLZ", the offset of the LZ77 stream,
+    the BPC without its tiles (header, chunk tables), then the stream."""
+    linked = SKY_FILES.read_text()
+    names = re.findall(r'"data/map_bg_lz/(\w+\.bpc)\.tlz"', linked)
+    for name in names:
+        raw_path = RAW_DIR / name
+        out_path = COMPRESSED_DIR / f"{name}.tlz"
+        raw = raw_path.read_bytes()
+        end = 16 + (int.from_bytes(raw[4:6], "little") - 1) * 32
+        if force or not out_path.exists() or out_path.stat().st_mtime < raw_path.stat().st_mtime:
+            tiles = out_path.with_suffix(".tmp")
+            tiles.write_bytes(raw[16:end])
+            lz = out_path.with_suffix(".tmp.lz")
+            subprocess.run([str(GBAGFX), str(tiles), str(lz)], check=True)
+            rest = raw[:16] + raw[end:]
+            rest += bytes(-len(rest) % 4)
+            out_path.write_bytes(GROUND_TILES_MAGIC + (8 + len(rest)).to_bytes(4, "little") + rest + lz.read_bytes())
+            tiles.unlink()
+            lz.unlink()
+        data = out_path.read_bytes()
+        start = int.from_bytes(data[4:8], "little")
+        body = data[8:start]
+        tiles = lz77_decompress(data[start:])
+        if data[:4] != GROUND_TILES_MAGIC or body[:16] + tiles + body[16:16 + len(raw) - end] != raw:
+            raise SystemExit(f"{out_path} does not rebuild {raw_path}; re-run with --force")
+    print(f"verified {len(names)} sky maps' compressed tiles")
 
 
 def main() -> None:
@@ -119,6 +153,8 @@ def main() -> None:
 
         raw_bytes += len(raw_data)
         compressed_bytes += len(compressed_data)
+
+    compress_tiles(args.force)
 
     saved = raw_bytes - compressed_bytes
     ratio = compressed_bytes / raw_bytes if raw_bytes else 0

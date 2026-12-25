@@ -8,12 +8,25 @@ image (`baserom.gba`, 33,554,432 bytes).
 
 ## Current size
 
-Latest measured build: **32,098,889 bytes** (30.6 MiB, 1.39 MiB free) after
-chapter 19 and the 2026-12-24 compression pass (33,343,489 before it). The
-image grows as chapters/assets land; re-measure with `ls -l pmd_red.gba`
-after any asset-adding change.
+Latest measured build: **32,327,357 bytes** (30.8 MiB, 1.17 MiB free) after
+chapter 21 and the 2026-12-25 pass (33,523,865 before it). The image grows as
+chapters/assets land; re-measure with `ls -l pmd_red.gba` after any
+asset-adding change.
 
-The pass packed three things, all LZ77:
+The 2026-12-25 pass:
+
+* EoS samples stored once (`share_samples`, tools/eos_music/sky_soundfont.py;
+  the mixer follows the pointer, src/m4a_1.s): −709,816 B. Same mixer output.
+* The sky maps whose tiles all fit VRAM link them LZ77 (`.bpc.tlz`,
+  tools/compress_ground_assets.py), unpacked straight to VRAM, no heap:
+  −432,128 B. A map load takes a frame or two longer, while the screen is
+  black.
+* Red's title screens left out (the sky build shows its own): −54,564 B.
+
+The 2026-12-24 pass (33,343,489 → 32,098,889 bytes) packed three things, all
+LZ77.
+
+
 
 * EoS dungeon tilesets (`tools/lz_tilesets.py`, at build; unpacked as a floor
   loads): −413,840 B.
@@ -56,6 +69,7 @@ The last full category attribution (at
 | 2026-12-22: chapter-3 talk LZ + level-up tables | −797,756 B |
 | 2026-12-22: one copy of identical static tables | −353,316 B |
 | 2026-12-24: LZ dungeon tilesets, object tiles, opening scenes | −1,244,600 B |
+| 2026-12-25: shared samples, LZ unstreamed map tiles, Red titles out | −1,196,508 B |
 
 Session-by-session detail (2026-08→2026-11: compression steps, runtime
 config, title backgrounds, Poké coin locality, chapter title cards,
@@ -110,6 +124,7 @@ Red/Gen-4 sprites, 34 could appear (812,754 B) and 442 could not
 | Effect graphics LZ | ~0.4 MiB | Needs decompress-on-load in effect code |
 | Ground BPL/BPA LZ | ~0.4 MiB | Memory-mapped per frame; heap attempt hung boot |
 | AX position/pose packing | ~0.8 MiB | Needs runtime format change |
+| Streamed map tiles LZ in blocks | ~1 MiB | Unpacking while scrolling; needs cache RAM |
 | Linker `--gc-sections` | ~18 KiB | Not worth the risk |
 | Exclude custom portraits/title BGs | 590,572 B / 1,892,031 B | Feature decision, not compression |
 | Sound downsampling/culling | — | Quality trade-off; no byte-identical wave duplicates found |

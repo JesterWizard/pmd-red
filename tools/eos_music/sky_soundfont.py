@@ -36,6 +36,7 @@ splits (the first split wins), key groups (kgrp voice stealing), LFOs
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -159,6 +160,26 @@ class Tone:
 
 
 SILENT_TONE = Tone("sky_wav_silent", (255, 0, 0, 0), 0, 0.0)
+
+
+def share_samples(text: str) -> str:
+    """Stores each sample once. m4a bakes a sample's pitch into its WaveData
+    header, so one sample at several pitches is several WaveData: those after
+    the first get type 1 and, in place of the samples, a pointer to the first
+    one's (src/m4a_1.s reads it). Running it on its own output changes nothing."""
+    block = re.compile(r'(?P<label>\w+):\n\t\.hword\t0x0000, (?P<flags>0x\w+)\n(?P<words>(?:\t\.word\t.*\n){3})'
+                       r'\t\.incbin\t"(?P<bin>[^"]+)"')
+    first: dict[tuple, str] = {}
+
+    def one(m):
+        loop_size = tuple(w.split()[1] for w in m["words"].splitlines()[1:])
+        label = first.setdefault((m["bin"], loop_size), m["label"])
+        if label == m["label"]:
+            return m[0]
+        return (f"{m['label']}:\n\t.hword\t0x0001, {m['flags']}\n{m['words']}"
+                f"\t.word\t{label} + 16 @ {label}'s samples")
+
+    return block.sub(one, text)
 
 
 class SoundFont:
@@ -347,5 +368,5 @@ class SoundFont:
                       f'\t.incbin\t"sound/direct_sound_samples/sky/{w.bin_name}"', ""]
             total += 16 + ((len(self.data[sid]) + 3) & ~3)
         lines += ["#endif", ""]
-        (self.root / "sound" / "songs" / self.out_name).write_text("\n".join(lines))
+        (self.root / "sound" / "songs" / self.out_name).write_text(share_samples("\n".join(lines)))
         return len(self.wavedata), total

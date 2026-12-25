@@ -131,10 +131,12 @@ static const struct CustomDebugMenuOption sCustomDebugMenuOptions[] = {
       _("Kangaskhan storage uses max 99 per\nitem. Only Stick/Gravelerock share\na stack slot. One-way."),
       &gRuntimeConfig.compact_kangaskhan_storage, CUSTOM_DEBUG_MENU_OPTION_ONE_WAY, 0,
       CUSTOM_DEBUG_MENU_EFFECT_NONE, 0 },
+#ifndef SKY_STORY /* the sky build has only its own title screens */
     { _("Title BG"), _("Custom Title Backgrounds"),
       _("Picks a random custom title-screen\nbackground instead of vanilla.\nTakes effect on the title screen."),
       &gRuntimeConfig.custom_title_backgrounds, CUSTOM_DEBUG_MENU_OPTION_TOGGLE,
       CUSTOM_DEBUG_MENU_OPTION_RESTART_REQUIRED, CUSTOM_DEBUG_MENU_EFFECT_NONE, 0 },
+#endif
     { _("Floor mods"), _("Dungeon Floor Modifiers"),
       _("Gives floors a chance at modifiers\nlike Poisonous Air, Darkness,\nElectric Terrain, or Treasure Rich.\nTakes effect on next floor gen."),
       &gRuntimeConfig.dungeon_modifiers, CUSTOM_DEBUG_MENU_OPTION_TOGGLE,

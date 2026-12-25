@@ -45,6 +45,21 @@ static void RenderChunksToBgTilemaps_3x3(MapRender *mapRender);
 
 static const PixelPos sPositionZero = {0, 0};
 
+#ifdef SKY_STORY
+/* A .bpc.tlz (tools/compress_ground_assets.py): returns the BPC without its
+ * tiles, and in *tilesLz their LZ77 stream. NULL there for a plain BPC. */
+static const u16 *SplitSkyBpc(const u16 *data, const u8 **tilesLz)
+{
+    const u8 *bytes = (const u8 *)data;
+
+    *tilesLz = NULL;
+    if (bytes[0] != 'G' || bytes[1] != 'T' || bytes[2] != 'L' || bytes[3] != 'Z')
+        return data;
+    *tilesLz = bytes + *(const u32 *)(bytes + 4);
+    return (const u16 *)(bytes + 8);
+}
+#endif
+
 /* Collision scratch: (mapHeightTiles + 8) rows × 256 bytes, capped at unkE×256.
  * Lazy-allocated at map load — GroundBg_Init no longer reserves the dual-layer max
  * (~48 KiB) before dimensions are known. */
@@ -296,6 +311,9 @@ void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
     {
         u32 bpcScratchSize = groundBg->unk544 != NULL ? (u32)groundBg->unk52C.unkE * 256 : 0;
         u32 bpcDecodedSize = GetGroundFileDecompressedSize(mapFilesPtr->bpcFileName, &gGroundFileArchive);
+#ifdef SKY_STORY
+        const u8 *tilesLz;
+#endif
         u8 bppMode = GROUND_STREAM_4BPP;
         s32 tileStrideU16 = 16; /* 4bpp: 16×u16 = 32 bytes */
 
@@ -328,6 +346,9 @@ void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
 
         bpcData = OpenGroundFileData(mapFilesPtr->bpcFileName, &gGroundFileArchive,
                                      groundBg->unk544, bpcScratchSize, &groundBg->bpcFile);
+#ifdef SKY_STORY
+        bpcData = SplitSkyBpc(bpcData, &tilesLz);
+#endif
         layerSpecs->chunkWidth = *bpcData++;
         layerSpecs->chunkHeight = *bpcData++;
         layerSpecs->numTiles = *bpcData++;
@@ -339,6 +360,27 @@ void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
         }
         layerSpecs->numChunks = *bpcData++;
 
+#ifdef SKY_STORY
+        if (tilesLz != NULL) {
+            /* The tiles unpack straight to VRAM, as CopyBpcTilesToVram lays
+             * them out: a blank tile, the map's, then filler. No heap. */
+            u16 *dst = (u16 *)(VRAM + 0x8000 + groundBg->unk52C.unk4 * 32);
+            s32 pad = groundBg->unk52C.unk6 - layerSpecs->numTiles;
+
+            _UncompressCell(groundBg->tileMappings, &groundBg->chunkDimensions, bpcData,
+                            &groundBg->unk52C, &groundBg->layerSpecs);
+            if (pad < 0)
+                FatalError(DEBUG_LOC_PTR("../ground/ground_bg.c", 0, "SkyTiles"),
+                           _("compressed map over %d tiles"), groundBg->unk52C.unk6);
+            GroundBgTileStream_Reset();
+            CpuFill16(0, dst, 32);
+            LZ77UnCompVram(tilesLz, dst + 16);
+            if (pad > 0)
+                CpuFill16(0xFFFF, dst + layerSpecs->numTiles * 16, pad * 32);
+            TRY_CLOSE_GROUND_FILE_AND_SET_NULL(groundBg->bpcFile);
+        }
+        else {
+#endif
         _UncompressCell(groundBg->tileMappings, &groundBg->chunkDimensions,
                         bpcData + ((layerSpecs->numTiles - 1) * tileStrideU16),
                         &groundBg->unk52C, &groundBg->layerSpecs);
@@ -375,6 +417,9 @@ void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
             }
             TRY_CLOSE_GROUND_FILE_AND_SET_NULL(groundBg->bpcFile);
         }
+#ifdef SKY_STORY
+        }
+#endif
     }
 
     groundBg->bplFile = OpenGroundFileAndGetFileDataPtr(mapFilesPtr->bplFileName, &gGroundFileArchive);
@@ -623,6 +668,13 @@ void sub_80A3440(GroundBg *groundBg, s32 mapFileId_, const DungeonLocation *dung
 
         bpcData = OpenGroundFileData(mapFilesPtr->bpcFileName, &gGroundFileArchive,
                                      groundBg->unk544, bpcScratchSize, &groundBg->bpcFile);
+#ifdef SKY_STORY
+        {
+            const u8 *tilesLz;
+
+            bpcData = SplitSkyBpc(bpcData, &tilesLz);
+        }
+#endif
     }
     layerSpecs->chunkWidth = *bpcData++;
     layerSpecs->chunkHeight = *bpcData++;

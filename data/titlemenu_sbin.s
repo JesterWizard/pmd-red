@@ -27,6 +27,7 @@ gUnknown_8382C04:
 .global gUnknown_8384914
 gUnknown_8384914:
 .incbin "graphics/titlemenu/titlemenu_sbin_384914_380.bin"
+#ifndef SKY_STORY /* Red's title screens: the sky build always shows its own */
 .string "pksdir0\0"
 .global gUnknown_8384C9C
 gUnknown_8384C9C:
@@ -48,6 +49,7 @@ gUnknown_838D318:
 .global gUnknown_8391C48
 gUnknown_8391C48:
 .incbin "graphics/titlemenu/titlemenu_sbin_391C48_380.bin"
+#endif
 .global gUnknown_8391FC8
 gUnknown_8391FC8:
 .string "SIRO"

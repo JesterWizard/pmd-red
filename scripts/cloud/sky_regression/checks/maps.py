@@ -420,7 +420,8 @@ def sky_map_files(t):
     sys.path.insert(0, str(root / "tools"))
     import convert_eos_ground_map as conv
     maps = sky_maps(root)
-    linked = set(re.findall(r'const u8 gFile(\w+)\[\]', (root / "src" / "ground_map_files_sky.c").read_text()))
+    files_c = (root / "src" / "ground_map_files_sky.c").read_text()
+    linked = set(re.findall(r'const u8 gFile(\w+)\[\]', files_c))
     table = (root / "src" / "ground_files_table.c").read_text()
     in_table = set(re.findall(r'\{ "(E\w+)", &gFile\1, \}', table))
     scripts = (root / "src" / "map_script_table.c").read_text()
@@ -446,6 +447,9 @@ def sky_map_files(t):
         if bma_layers != layers:
             problems.append(f"{name}: unk0 {unk0} draws {layers} layer(s), the map has {bma_layers}")
         slots = 1024 if layers == 2 else 0x380
+        # tiles stored compressed unpack straight to VRAM: they must all fit
+        if f'data/map_bg_lz/{bpc}.bpc.tlz"' in files_c and n_tiles > slots:
+            problems.append(f"{name}: {n_tiles} tiles stored compressed, {slots} slots (link the raw .bpc)")
         if n_tiles > slots:
             view = window_max(root, bpc, bma, n_tiles, FIXED_VIEWS.get(name))
             if n_tiles > STREAM_MAX_TILES or view > slots - 1 or anim:

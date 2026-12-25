@@ -575,7 +575,7 @@ def main() -> int:
                       f'\t.incbin\t"sound/direct_sound_samples/sky/{w.bin_name}"', ""]
             total += 16 + ((len(f.data[sid]) + 3) & ~3)
     lines += ["#endif", ""]
-    (SONG_DIR / "sky_se_samples.s").write_text("\n".join(lines))
+    (SONG_DIR / "sky_se_samples.s").write_text(sky_soundfont.share_samples("\n".join(lines)))
     # song table for ids FIRST..LAST
     out = [f"@ Sound effects {FIRST}..{LAST} in the sky build: the EoS SEs where",
            "@ tools/eos_music/sky_red_se_map.py maps the Red id (evidence there), else",

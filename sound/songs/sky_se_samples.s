@@ -52,11 +52,11 @@ sky_semotion_wav_014_0:
 	.align	2
 	.global	sky_semotion_wav_014_1
 sky_semotion_wav_014_1:
-	.hword	0x0000, 0x4000
+	.hword	0x0001, 0x4000
 	.word	18593873 @ 18158.08 Hz at key 60
 	.word	7 @ loop start
 	.word	7642 @ size
-	.incbin	"sound/direct_sound_samples/sky/semotion_014.bin"
+	.word	sky_semotion_wav_014_0 + 16 @ sky_semotion_wav_014_0's samples
 
 	.align	2
 	.global	sky_se000_wav_000_0
@@ -232,11 +232,11 @@ sky_se023_wav_000_0:
 	.align	2
 	.global	sky_se023_wav_000_1
 sky_se023_wav_000_1:
-	.hword	0x0000, 0x0000
+	.hword	0x0001, 0x0000
 	.word	27859324 @ 27206.37 Hz at key 60
 	.word	0 @ loop start
 	.word	6236 @ size
-	.incbin	"sound/direct_sound_samples/sky/se023_000.bin"
+	.word	sky_se023_wav_000_0 + 16 @ sky_se023_wav_000_0's samples
 
 	.align	2
 	.global	sky_se024_wav_000_0
@@ -268,11 +268,11 @@ sky_se026_wav_000_0:
 	.align	2
 	.global	sky_se026_wav_000_1
 sky_se026_wav_000_1:
-	.hword	0x0000, 0x0000
+	.hword	0x0001, 0x0000
 	.word	18593868 @ 18158.07 Hz at key 60
 	.word	0 @ loop start
 	.word	5242 @ size
-	.incbin	"sound/direct_sound_samples/sky/se026_000.bin"
+	.word	sky_se026_wav_000_0 + 16 @ sky_se026_wav_000_0's samples
 
 	.align	2
 	.global	sky_se027_wav_000_0
@@ -367,11 +367,11 @@ sky_se037_wav_000_0:
 	.align	2
 	.global	sky_se037_wav_000_1
 sky_se037_wav_000_1:
-	.hword	0x0000, 0x4000
+	.hword	0x0001, 0x4000
 	.word	18594508 @ 18158.70 Hz at key 60
 	.word	2003 @ loop start
 	.word	5567 @ size
-	.incbin	"sound/direct_sound_samples/sky/se037_000.bin"
+	.word	sky_se037_wav_000_0 + 16 @ sky_se037_wav_000_0's samples
 
 	.align	2
 	.global	sky_se038_wav_000_0
@@ -601,11 +601,11 @@ sky_se066_wav_000_0:
 	.align	2
 	.global	sky_se066_wav_000_1
 sky_se066_wav_000_1:
-	.hword	0x0000, 0x4000
+	.hword	0x0001, 0x4000
 	.word	18593873 @ 18158.08 Hz at key 60
 	.word	7 @ loop start
 	.word	7642 @ size
-	.incbin	"sound/direct_sound_samples/sky/se066_000.bin"
+	.word	sky_se066_wav_000_0 + 16 @ sky_se066_wav_000_0's samples
 
 	.align	2
 	.global	sky_se067_wav_000_0

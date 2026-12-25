@@ -184,6 +184,14 @@ _080AE3BA:
 	strb r6, [r4, o_SoundChannel_statusFlags]
 	adds r0, r3, 0
 	adds r0, o_WaveData_data
+#ifdef SKY_STORY
+	@ type 1: the samples are another WaveData's, the word here points at them
+	ldrh r2, [r3, o_WaveData_type]
+	cmp r2, 0
+	beq SoundMainRAM_StartInline
+	ldr r0, [r0]
+SoundMainRAM_StartInline:
+#endif
 	str r0, [r4, o_SoundChannel_currentPointer]
 	ldr r0, [r3, o_WaveData_size]
 	str r0, [r4, o_SoundChannel_count]
@@ -277,6 +285,13 @@ _080AE450:
 	beq _080AE484
 	adds r0, r3, 0
 	adds r0, o_WaveData_data
+#ifdef SKY_STORY
+	ldrh r1, [r3, o_WaveData_type]
+	cmp r1, 0
+	beq SoundMainRAM_LoopInline
+	ldr r0, [r0]
+SoundMainRAM_LoopInline:
+#endif
 	ldr r1, [r3, o_WaveData_loopStart]
 	adds r0, r1
 	str r0, [sp, 0xC]

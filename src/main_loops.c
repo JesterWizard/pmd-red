@@ -421,8 +421,10 @@ typedef struct TitleMenuFile
 
 static void LoadTitleScreen(void)
 {
+#ifndef SKY_STORY
     static const u8 *const sVanillaBG[3] = {"titlen0", "titlen1", "titlen2"};
     static const u8 *const sVanillaPal[3] = {"titlen0p", "titlen1p", "titlen2p"};
+#endif
     static const u8 *const sCustomBG[CUSTOM_TITLE_BG_COUNT] = {
         "ctitle0", "ctitle1", "ctitle2", "ctitle3", "ctitle4", "ctitle5",
 #ifdef SKY_STORY
@@ -439,7 +441,10 @@ static void LoadTitleScreen(void)
     s32 i, j;
     s32 rnd;
 
-    if (gRuntimeConfig.custom_title_backgrounds) {
+#ifndef SKY_STORY
+    if (gRuntimeConfig.custom_title_backgrounds)
+#endif
+    {
         const u8 *srcData;
         u32 outLen;
         u8 *buf;
@@ -493,6 +498,7 @@ static void LoadTitleScreen(void)
         CloseFile(bgFile);
         MemoryFree(buf);
     }
+#ifndef SKY_STORY
     else {
         TitleMenuFile *stru = MemoryAlloc(sizeof(TitleMenuFile), MEMALLOC_GROUP_0);
 
@@ -517,6 +523,7 @@ static void LoadTitleScreen(void)
         CloseFile(bgFile);
         MemoryFree(stru);
     }
+#endif
 }
 
 #ifdef SKY_STORY

@@ -1,7 +1,11 @@
 #include "global.h"
 #include "file_system.h"
 
+#ifdef SKY_STORY
+#define TITLE_MENU_FILES_COUNT 16   /* without Red's titlen0-2 */
+#else
 #define TITLE_MENU_FILES_COUNT 22
+#endif
 
 extern const File gTitleMenuFiles[TITLE_MENU_FILES_COUNT];
 
@@ -38,28 +42,30 @@ extern const u8 gUnknown_83A2AF4[];
 
 
 const File gTitleMenuFiles[TITLE_MENU_FILES_COUNT] = {
-    [0] = { "clmkpat", gUnknown_83801A0},
-    [1] = { "commun0", gUnknown_8380AB8},
-    [2] = { "commun0p", gUnknown_8382884},
-    [3] = { "subdef", gUnknown_8382C04},
-    [4] = { "subdefp", gUnknown_8384914},
-    [5] = { "titlen0", gUnknown_8384C9C},
-    [6] = { "titlen0p", gUnknown_8388AD0},
-    [7] = { "titlen1", gUnknown_8388E50},
-    [8] = { "titlen1p", gUnknown_838CF98},
-    [9] = { "titlen2", gUnknown_838D318},
-    [10] = { "titlen2p", gUnknown_8391C48},
-    [11] = { "tmrkpat", gUnknown_8391FC8},
-    [12] = { "wlicpat", gUnknown_83923A0},
-    [13] = { "wmapcani", gUnknown_8392638},
-    [14] = { "wmapfont", gUnknown_8392B88},
-    [15] = { "wmapmcc", gUnknown_8398A9C},
-    [16] = { "wmappal", gUnknown_8399F84},
-    [17] = { "wmapspr", gUnknown_839A304},
-    [18] = { "wmp2cani", gUnknown_839B584},
-    [19] = { "wmp2font", gUnknown_839B814},
-    [20] = { "wmp2mcc", gUnknown_83A1574},
-    [21] = { "wmp2pal", gUnknown_83A2AF4},
+    { "clmkpat", gUnknown_83801A0},
+    { "commun0", gUnknown_8380AB8},
+    { "commun0p", gUnknown_8382884},
+    { "subdef", gUnknown_8382C04},
+    { "subdefp", gUnknown_8384914},
+#ifndef SKY_STORY
+    { "titlen0", gUnknown_8384C9C},
+    { "titlen0p", gUnknown_8388AD0},
+    { "titlen1", gUnknown_8388E50},
+    { "titlen1p", gUnknown_838CF98},
+    { "titlen2", gUnknown_838D318},
+    { "titlen2p", gUnknown_8391C48},
+#endif
+    { "tmrkpat", gUnknown_8391FC8},
+    { "wlicpat", gUnknown_83923A0},
+    { "wmapcani", gUnknown_8392638},
+    { "wmapfont", gUnknown_8392B88},
+    { "wmapmcc", gUnknown_8398A9C},
+    { "wmappal", gUnknown_8399F84},
+    { "wmapspr", gUnknown_839A304},
+    { "wmp2cani", gUnknown_839B584},
+    { "wmp2font", gUnknown_839B814},
+    { "wmp2mcc", gUnknown_83A1574},
+    { "wmp2pal", gUnknown_83A2AF4},
 };
 
 UNUSED ALIGNED(4) static const char sPksDir3[] = "pksdir0";

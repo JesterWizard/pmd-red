@@ -324,7 +324,7 @@ GROUND_STORY_STAMP := $(BUILD_DIR)/.ground_story_$(GROUND_STORY_DIR)
 # SKY_STORY is tested in C files and shared headers, so every C object
 # rebuilds when the story pack flips (rare; a flip is a full C rebuild).
 # Songs and asm (song table, sky-only seq_*/sky_bgm_* songs) test SKY_STORY too.
-SKY_STORY_OBJECTS := $(C_OBJECTS) $(SONG_OBJS) $(ASM_OBJECTS)
+SKY_STORY_OBJECTS := $(C_OBJECTS) $(SONG_OBJS) $(ASM_OBJECTS) $(C_ASM_OBJECTS)
 $(if $(wildcard $(GROUND_STORY_STAMP)),,$(shell mkdir -p $(BUILD_DIR) && rm -f $(BUILD_DIR)/.ground_story_* && touch $(GROUND_STORY_STAMP)))
 DEBUG_BOOT_STAMP := $(BUILD_DIR)/.debug_boot_$(if $(DEBUG_BOOT_MAP),$(DEBUG_BOOT_MAP),none)_$(if $(DEBUG_BOOT_EVENT),$(DEBUG_BOOT_EVENT),none)_$(if $(DEBUG_BOOT_FLOOR),$(DEBUG_BOOT_FLOOR),none)_$(DEBUG_BOOT_STARTER)_$(DEBUG_BOOT_PARTNER)$(if $(DEBUG_BOOT_SEED),_seed$(DEBUG_BOOT_SEED))$(if $(DEBUG_BOOT_LEVEL),_lv$(DEBUG_BOOT_LEVEL))$(if $(DEBUG_BOOT_SCENARIO),_scn$(subst $(comma),_,$(DEBUG_BOOT_SCENARIO)))$(if $(DEBUG_EOS_ITEMS),_eositems)$(if $(DEBUG_SKY_TREASURE),_treasure$(DEBUG_SKY_TREASURE))$(if $(DEBUG_BOOT_RUNTIME),_runtime)
 # GNU make skips a missing prerequisite that has a recipe when the target already
@@ -399,7 +399,7 @@ $(GROUND_MAP_OBJECTS): $(GROUND_MAP_COMPRESSED_ASSETS)
 # Re-run the ground compressor when a raw map asset is newer than the stamp
 # (data/map_bg_lz/*.lz are committed; the script only rewrites stale ones).
 GROUND_LZ_STAMP := $(BUILD_DIR)/ground_lz.stamp
-$(GROUND_LZ_STAMP): $(GROUND_MAP_RAW_ASSETS) tools/compress_ground_assets.py | tools/gbagfx
+$(GROUND_LZ_STAMP): $(GROUND_MAP_RAW_ASSETS) tools/compress_ground_assets.py src/ground_map_files_sky.c | tools/gbagfx
 	@mkdir -p $(dir $@)
 	python3 tools/compress_ground_assets.py
 	@touch $@
