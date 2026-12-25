@@ -58,8 +58,8 @@ From EoS's arm9 dungeon list (`mappa_s.bin` list 26):
 
 | EoS | Name | Floors | Mappa list | Red slot | Tileset |
 |---|---|---|---|---|---|
-| 41 | Temporal Tower | 13 | 26, from 0 | Buried Relic | EoS 45 on 0x40 |
-| 42 | Temporal Spire | 10 | 26, from 13 | Northern Range | EoS 46 on 0x41 |
+| 41 | Temporal Tower | 13 | 26, from 0 | Buried Relic | EoS 45 on 0x3A |
+| 42 | Temporal Spire | 10 | 26, from 13 | Northern Range | EoS 46 on 0x3C |
 | 43 | Temporal Pinnacle | 1 (fixed: Dialga) | 26, from 23 | Marvelous Sea | dungeon_bg9 on 0x4B |
 
 Floors: `sky_temporal_main_floors.h`, `sky_temporal_spire_floors.h`,

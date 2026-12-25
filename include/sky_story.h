@@ -472,10 +472,11 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 #define SKY_TEMPORAL_TOWER_TILESET 0x39
 #define SKY_TEMPORAL_SUMMIT_TILESET 0x4A   /* EoS 40's fixed-floor background dungeon_bg8 */
 /* Chapter 20's (documentation/Features/SkyChapter20.md): EoS tileset 45 on
- * Red id 0x40, EoS tileset 46 on 0x41, EoS 43's fixed-floor background
+ * Red id 0x3A, EoS tileset 46 on 0x3C (below 64: ids from 64 up are
+ * pre-drawn), EoS 43's fixed-floor background
  * dungeon_bg9 on 0x4B. */
-#define SKY_TEMPORAL_MAIN_TILESET 0x40
-#define SKY_TEMPORAL_SPIRE_TILESET 0x41
+#define SKY_TEMPORAL_MAIN_TILESET 0x3A
+#define SKY_TEMPORAL_SPIRE_TILESET 0x3C
 #define SKY_TEMPORAL_PINNACLE_TILESET 0x4B
 #define SKY_BRINE_CAVE_DEEP_TILESET 0x21
 /* Marowak Dojo: EoS's own dungeon.bin tilesets (the type mazes, Explorer and
