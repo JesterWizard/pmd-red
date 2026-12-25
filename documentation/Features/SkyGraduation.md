@@ -30,7 +30,10 @@ and all used).
   way in): each scene leads into the next.
 * The Special Episodes and the postgame's free roam: after graduating, the game
   shows the demo end.
-* The scenes have not been compared side by side with the DS game.
+* The scenes have not been compared side by side with the DS game (the four
+  new maps' art is pixel-identical to EoS's).
+* A real Luminous Spring fight has not been played to the win: the test uses
+  the debug clear.
 
 ## Tests
 

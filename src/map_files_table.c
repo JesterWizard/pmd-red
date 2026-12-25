@@ -2699,11 +2699,12 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bpaFileNames = {"EP1401A1", NULL, NULL, NULL},
     },
     [MAP_FILE_ID_SKY_LUMINOUS_SPRING_2] = {
-        /* p14p01a2: the graduation exam's spring2 */
-        .bplFileName = "EP1402A",
-        .bpcFileName = "EP1402Ac",
+        /* p14p01a2: the graduation exam's spring2 (p14p01a's palettes and
+         * tiles, its own layout) */
+        .bplFileName = "EP1401A",
+        .bpcFileName = "EP1401Ac",
         .bmaFileName = "EP1402Am",
-        .bpaFileNames = {"EP1402A1", NULL, NULL, NULL},
+        .bpaFileNames = {"EP1401A1", NULL, NULL, NULL},
     },
 #endif
 };

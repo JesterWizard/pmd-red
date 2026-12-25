@@ -604,6 +604,7 @@ def render_eos_image(rom_path: Path, name: str, crop: tuple[int, int, int, int] 
                 y = i // bma.map_width_chunks * 24 + k // 3 * 8
                 out[y:y + 8, x:x + 8][t != 0] = rgb[e.pal_idx][t[t != 0]]
         return Image.fromarray(out)
+    bpc, bma, bpl, bpas = load_eos(rom, name)
     img = bma.to_pil(bpc, bpl, bpas, False, False, pal_ani=frame == 0, single_frame=frame == 0)
     if isinstance(img, list):
         img = img[frame % len(img)]
