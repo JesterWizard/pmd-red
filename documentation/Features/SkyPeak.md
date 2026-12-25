@@ -50,11 +50,14 @@ Fixed from it (`skypeak/station.py`, `eos_import.py`):
 * The hero and partner stand with Shaymin at the stations (the DS gets them
   from the free roam).
 * "Return to ...?" and "Climb Sky Peak?" are asked over black.
+* The stations' free-roam Pokémon, Kangaskhan Rock, stalls and the 8th
+  station's campfire stand where EoS has them (`station_details`: `enter.sse`
+  layers 0 and 10, and on arrival the `us31.sss` layers the script loads).
 
 Still different:
 
-* The stations' free-roam Pokémon and props (Kangaskhan rock, shop, gondola)
-  and the 8th station's campfire flame are missing.
+* The stations' free-roam Pokémon only stand: they cannot be talked to, and
+  the shops and gondola do nothing.
 * The haze over the sludge-covered summit is missing.
 * Shaymin stays in Land Forme: the Sky Forme sprite and portraits are not
   ported.

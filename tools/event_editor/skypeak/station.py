@@ -12,6 +12,10 @@ import importlib.util
 import re
 import subprocess
 import sys
+
+import ndspy.rom
+from skytemple_files.common.util import get_ppmdu_config_for_rom
+from skytemple_files.script.ssa_sse_sss.handler import SsaHandler
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -117,6 +121,91 @@ def black_prompts(s):
                   s, flags=re.M | re.S)
 
 
+# EoS's level of each station map, and the arrival groups that show the free roam's visitors
+# (the us31.sss layers their supervision_Station calls load)
+LEVELS = {"SKY_SHAYMIN_VILLAGE": "D73P11A", **{f"SKY_PEAK_STATION_{n}": f"D73P2{n}A" for n in range(1, 9)},
+          "SKY_PEAK_SUMMIT_WAY": "D73P29A"}
+ARRIVALS = {5: [47], 9: None, 12: None, 15: None, 18: None, 24: None, 27: None, 36: None}
+FACING = {"Down": "SOUTH", "DownRight": "SOUTHEAST", "Right": "EAST", "UpRight": "NORTHEAST", "Up": "NORTH",
+          "UpLeft": "NORTHWEST", "Left": "WEST", "DownLeft": "SOUTHWEST"}
+
+
+def station_details(s, rom_path):
+    """The stations' free roam: its Pokemon and props (EoS's enter.sse layers 0 and 10, and on
+    arrival the us31.sss layers the script loads), standing still."""
+    rom = ndspy.rom.NintendoDSRom.fromFile(rom_path)
+    cfg = get_ppmdu_config_for_rom(rom)
+
+    def layers(level, name):
+        return SsaHandler.deserialize(rom.getFileByName(f"SCRIPT/{level}/{name}"), scriptdata=cfg.script_data).layer_list
+
+    def place(x):
+        p = x.pos
+        return f"x={p.x_relative + (0.5 if p.x_offset == 2 else 0):g} y={p.y_relative + (0.5 if p.y_offset == 2 else 0):g}"
+
+    for m in list(re.finditer(r"^script g(\d+)_s0_station\b.*?^end$", s, re.M | re.S)):
+        group, station = int(m.group(1)), m.group(0)
+        g = f"g{group}"
+        level = next((LEVELS[n] for n in re.findall(r"SELECT_MAP (\w+)", station) if n in LEVELS), None)
+        if not level or not re.search(rf"^actors {g}_s\d+_lives$", s, re.M):
+            continue
+        enter = layers(level, "enter.sse")
+        found = [] if level == "D73P11A" else [enter[i] for i in (0, 10) if i < len(enter)]
+        if group in ARRIVALS:
+            roam = layers(level, "us31.sss")
+            loaded = ARRIVALS[group] or sorted({int(n) for n in re.findall(r"supervision_Station\((\d+)\)", station)})
+            found += [roam[i] for i in loaded if i < len(roam)]
+        here = set(re.findall(rf"actor kind=(\S+) [^\n]*script={g}_", s))
+        lives, objs, scripts = "", "", ""
+        for layer in found:
+            for i, x in enumerate(layer.actors):
+                name = x.actor.name
+                if name.startswith(("PLAYER", "ADVENTURE")):
+                    continue
+                sname = f"{g}_s0_roam{len(scripts.split('script ')) - 1}"
+                if name == "OBJECT002":
+                    objs += f"    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 {place(x)} script={sname}\n"
+                else:
+                    kind = ("SKY_LIVES_SHEIMI" if name.startswith("NPC_SHEIMI") else
+                            C16.E.ACTORS.get(name, (None, "SKY_LIVES_" + name.removeprefix("NPC_")))[1])
+                    if kind in here and not re.fullmatch(r"NPC_SHEIMI\d", name):
+                        continue
+                    facing = FACING[x.pos.direction.name] if x.pos.direction else "SOUTH"
+                    lives += f"    actor kind={kind} facing={facing} {place(x)} script={sname}   # EoS {name}\n"
+                scripts += (f"script {sname}   # EoS {name}, standing\n    DEBUGINFO\n"
+                            f"    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision\n    HALT\nend\n\n")
+            for x in layer.objects:
+                name = x.object.unique_name.rsplit("_", 1)[0]
+                if name == "NULL":
+                    continue
+                sname = f"{g}_s0_roam{len(scripts.split('script ')) - 1}"
+                objs += f"    object kind={C16.E.OBJECTS[name]} w=1 h=1 {place(x)} script={sname}\n"
+                scripts += f"script {sname}   # EoS {name}\n    DEBUGINFO\n    HALT\nend\n\n"
+        if not scripts:
+            continue
+        first = re.search(rf"^(sectors {g}\n    sector)([^\n]*)", s, re.M)
+        attrs = first.group(2)
+        if lives and f" actors={g}_s0_lives" not in attrs:
+            attrs = f" actors={g}_s0_lives" + attrs
+        if objs:
+            attrs = attrs.replace(f"actors={g}_s0_lives", f"actors={g}_s0_lives objects={g}_s0_objs") \
+                if f"actors={g}_s0_lives" in attrs else f" objects={g}_s0_objs" + attrs
+        s = s[:first.start(2)] + attrs + s[first.end(2):]
+        if lives:
+            if re.search(rf"^actors {g}_s0_lives$", s, re.M):
+                s = s.replace(f"actors {g}_s0_lives\n", f"actors {g}_s0_lives\n{lives}")
+            else:
+                s = s.replace(m.group(0), f"{m.group(0)}\n\nactors {g}_s0_lives\n{lives}end")
+        if objs:
+            s = s.replace(m.group(0), f"{m.group(0)}\n\nobjects {g}_s0_objs\n{objs}end")
+        s = s.replace(f"script {g}_s0_station", f"{scripts}script {g}_s0_station", 1)
+        # a group whose own sector 0 was empty selected nothing
+        new = re.search(rf"^script {g}_s0_station\b.*?^end$", s, re.M | re.S).group(0)
+        if "SELECT_ENTITIES" not in new:
+            s = s.replace(new, re.sub(r"(    SELECT_MAP [^\n]*\n)", r"\1    SELECT_ENTITIES group=-1 sector=0\n", new, 1))
+    return s
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -160,6 +249,7 @@ def main():
     s = re.sub(r"SPECIAL_TEXT SPECIAL_TEXT_TEAM_ASSEMBLY[^\n]*", "WAIT 1   # (EoS's team assembly menu: not ported)", s)
     s = C16.one_selection(s)
     s = station_team(black_prompts(s))
+    s = station_details(s, sys.argv[1])
     s = C16.black_screens(s)
     # a scene's closing main_EnterGround: hand back to the event script, don't stop
     # a scene's main_EnterGround / main_EnterDungeon (in its station script, also behind a

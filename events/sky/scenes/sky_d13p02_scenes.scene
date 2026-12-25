@@ -1590,11 +1590,47 @@ end
 # group 5: EoS s31a0201 (D73P11A)
 # ------------------------------------------------------------------------
 
-script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+script g5_s0_roam0   # EoS NPC_SHEIMI1, standing
     DEBUGINFO line=1594
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g5_s0_roam1   # EoS NPC_SHEIMI2, standing
+    DEBUGINFO line=1600
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g5_s0_roam2   # EoS NPC_SHEIMI3, standing
+    DEBUGINFO line=1606
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g5_s0_roam3   # EoS NPC_SHEIMI4, standing
+    DEBUGINFO line=1612
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g5_s0_roam4   # EoS NPC_SHEIMI5, standing
+    DEBUGINFO line=1618
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g5_s0_roam5   # EoS NPC_PERIPPAA1, standing
+    DEBUGINFO line=1624
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=1630
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     BGM_STOP
@@ -1759,7 +1795,7 @@ script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g5_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=1762
+    DEBUGINFO line=1798
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1786,7 +1822,7 @@ script g5_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g5_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=1789
+    DEBUGINFO line=1825
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1838,7 +1874,7 @@ script g5_s0_partner   # EoS actor ATTENDANT1, layer 0
 end
 
 script g5_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=1841
+    DEBUGINFO line=1877
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -1890,7 +1926,7 @@ script g5_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g5_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
-    DEBUGINFO line=1893
+    DEBUGINFO line=1929
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for actor NPC_KINOGASSA)
@@ -1916,7 +1952,7 @@ script g5_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
 end
 
 script g5_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
-    DEBUGINFO line=1919
+    DEBUGINFO line=1955
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -1925,7 +1961,7 @@ script g5_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
 end
 
 script g5_s0_mr_mime   # EoS actor NPC_BARIYAADO, layer 0
-    DEBUGINFO line=1928
+    DEBUGINFO line=1964
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for actor NPC_BARIYAADO)
@@ -1948,7 +1984,7 @@ script g5_s0_mr_mime   # EoS actor NPC_BARIYAADO, layer 0
 end
 
 script g5_s0_octillery   # EoS actor NPC_OKUTAN, layer 0
-    DEBUGINFO line=1951
+    DEBUGINFO line=1987
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for actor NPC_OKUTAN)
@@ -1971,13 +2007,19 @@ script g5_s0_octillery   # EoS actor NPC_OKUTAN, layer 0
 end
 
 script g5_s10_goorikii   # EoS actor NPC_GOORIKII, layer 10
-    DEBUGINFO line=1974
+    DEBUGINFO line=2010
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g5_s0_lives
+    actor kind=SKY_LIVES_SHEIMI facing=SOUTHEAST x=27.5 y=38.5 script=g5_s0_roam0   # EoS NPC_SHEIMI1
+    actor kind=SKY_LIVES_SHEIMI facing=SOUTHWEST x=49 y=29.5 script=g5_s0_roam1   # EoS NPC_SHEIMI2
+    actor kind=SKY_LIVES_SHEIMI facing=EAST x=48 y=36.5 script=g5_s0_roam2   # EoS NPC_SHEIMI3
+    actor kind=SKY_LIVES_SHEIMI facing=WEST x=61 y=35.5 script=g5_s0_roam3   # EoS NPC_SHEIMI4
+    actor kind=SKY_LIVES_SHEIMI facing=EAST x=33 y=44.5 script=g5_s0_roam4   # EoS NPC_SHEIMI5
+    actor kind=SKY_LIVES_PELIPPER facing=SOUTHEAST x=24.5 y=40.5 script=g5_s0_roam5   # EoS NPC_PERIPPAA1
     actor kind=0 facing=SOUTH x=43 y=60.5 script=g5_s0_player   # EoS PLAYER
     actor kind=34 facing=SOUTH x=38 y=57.5 script=g5_s0_partner   # EoS ATTENDANT1
     actor kind=SKY_LIVES_SHEIMI facing=NORTHWEST x=38 y=32.5 script=g5_s0_sheimi   # EoS NPC_SHEIMI
@@ -1996,7 +2038,7 @@ end
 # ------------------------------------------------------------------------
 
 script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=1999
+    DEBUGINFO line=2041
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_SHAYMIN_VILLAGE   # EoS: the scene goes on on the map as it is
@@ -2038,10 +2080,10 @@ end
 # ------------------------------------------------------------------------
 
 script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2041
+    DEBUGINFO line=2083
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     SELECT_MAP SKY_SHAYMIN_VILLAGE   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
     SET_PLACE_MODE 4
@@ -2114,10 +2156,10 @@ end
 # ------------------------------------------------------------------------
 
 script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2117
+    DEBUGINFO line=2159
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     BGM_STOP
     PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=WORRIED
@@ -2322,7 +2364,7 @@ script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g8_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=2325
+    DEBUGINFO line=2367
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2330,14 +2372,14 @@ script g8_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g8_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=2333
+    DEBUGINFO line=2375
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g8_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=2340
+    DEBUGINFO line=2382
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2360,11 +2402,71 @@ end
 # group 9: EoS s31a0601 (D73P21A)
 # ------------------------------------------------------------------------
 
+script g9_s0_roam0   # EoS NPC_PINPUKU, standing
+    DEBUGINFO line=2406
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g9_s0_roam1   # EoS NPC_WATAKKO, standing
+    DEBUGINFO line=2412
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g9_s0_roam2   # EoS NPC_DONMERU, standing
+    DEBUGINFO line=2418
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g9_s0_roam3   # EoS OBJECT002, standing
+    DEBUGINFO line=2424
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g9_s0_roam4   # EoS NPC_KAGEBOUZU, standing
+    DEBUGINFO line=2430
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g9_s0_roam5   # EoS NPC_YAMIKARASU, standing
+    DEBUGINFO line=2436
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g9_s0_roam6   # EoS NPC_BARIYAADO, standing
+    DEBUGINFO line=2442
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g9_s0_roam7   # EoS NPC_HERAKUROSU, standing
+    DEBUGINFO line=2448
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g9_s0_roam8   # EoS NPC_OKUTAN, standing
+    DEBUGINFO line=2454
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g9_s0_roam9   # EoS NPC_NYUURA, standing
+    DEBUGINFO line=2460
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2364
+    DEBUGINFO line=2466
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     BGM_STOP
     SCENARIO_CALC SCENARIO_MAIN 29 12   # EoS scenario numbers
     PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=NORMAL
@@ -2404,8 +2506,12 @@ script g9_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g9_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=28.5 y=30 script=g9_s0_roam3
+end
+
 script g9_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=2408
+    DEBUGINFO line=2514
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2421,20 +2527,29 @@ script g9_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g9_s0_player   # the free roam's player
-    DEBUGINFO line=2424
+    DEBUGINFO line=2530
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g9_s0_partner   # the free roam's partner
-    DEBUGINFO line=2431
+    DEBUGINFO line=2537
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g9_s0_lives
+    actor kind=SKY_LIVES_HAPPINY facing=EAST x=17 y=34.5 script=g9_s0_roam0   # EoS NPC_PINPUKU
+    actor kind=SKY_LIVES_JUMPLUFF facing=SOUTH x=37 y=23.5 script=g9_s0_roam1   # EoS NPC_WATAKKO
+    actor kind=SKY_LIVES_NUMEL facing=SOUTH x=23 y=22.5 script=g9_s0_roam2   # EoS NPC_DONMERU
+    actor kind=SKY_LIVES_SHUPPET facing=WEST x=40 y=29.5 script=g9_s0_roam4   # EoS NPC_KAGEBOUZU
+    actor kind=SKY_LIVES_MURKROW facing=EAST x=36 y=29.5 script=g9_s0_roam5   # EoS NPC_YAMIKARASU
+    actor kind=SKY_LIVES_MR_MIME facing=SOUTH x=20.5 y=26.5 script=g9_s0_roam6   # EoS NPC_BARIYAADO
+    actor kind=SKY_LIVES_HERACROSS facing=WEST x=37 y=34.5 script=g9_s0_roam7   # EoS NPC_HERAKUROSU
+    actor kind=SKY_LIVES_OCTILLERY facing=NORTH x=20.5 y=30 script=g9_s0_roam8   # EoS NPC_OKUTAN
+    actor kind=SKY_LIVES_SNEASEL facing=SOUTHWEST x=32.5 y=22.5 script=g9_s0_roam9   # EoS NPC_NYUURA
     actor kind=0 facing=NORTH x=27 y=39 script=g9_s0_player
     actor kind=34 facing=NORTH x=31 y=39 script=g9_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=NORTH x=28.5 y=55.5 script=g9_s0_sheimi   # EoS NPC_SHEIMI
@@ -2445,7 +2560,7 @@ end
 # ------------------------------------------------------------------------
 
 script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2448
+    DEBUGINFO line=2563
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_PEAK_STATION_1   # EoS: the scene goes on on the map as it is
@@ -2487,11 +2602,35 @@ end
 # group 11: EoS s31a0801 (D73P21A)
 # ------------------------------------------------------------------------
 
+script g11_s0_roam0   # EoS NPC_PINPUKU, standing
+    DEBUGINFO line=2606
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g11_s0_roam1   # EoS NPC_WATAKKO, standing
+    DEBUGINFO line=2612
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g11_s0_roam2   # EoS NPC_DONMERU, standing
+    DEBUGINFO line=2618
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g11_s0_roam3   # EoS OBJECT002, standing
+    DEBUGINFO line=2624
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2491
+    DEBUGINFO line=2630
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     BGM_STOP
     PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=WORRIED
@@ -2667,8 +2806,12 @@ script g11_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g11_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=28.5 y=30 script=g11_s0_roam3
+end
+
 script g11_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=2671
+    DEBUGINFO line=2814
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2682,20 +2825,23 @@ script g11_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g11_s0_player   # the free roam's player
-    DEBUGINFO line=2685
+    DEBUGINFO line=2828
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g11_s0_partner   # the free roam's partner
-    DEBUGINFO line=2692
+    DEBUGINFO line=2835
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g11_s0_lives
+    actor kind=SKY_LIVES_HAPPINY facing=EAST x=17 y=34.5 script=g11_s0_roam0   # EoS NPC_PINPUKU
+    actor kind=SKY_LIVES_JUMPLUFF facing=SOUTH x=37 y=23.5 script=g11_s0_roam1   # EoS NPC_WATAKKO
+    actor kind=SKY_LIVES_NUMEL facing=SOUTH x=23 y=22.5 script=g11_s0_roam2   # EoS NPC_DONMERU
     actor kind=0 facing=NORTH x=27 y=38.5 script=g11_s0_player
     actor kind=34 facing=NORTH x=30 y=38.5 script=g11_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=SOUTH x=28.5 y=35.5 script=g11_s0_sheimi   # EoS NPC_SHEIMI
@@ -2705,11 +2851,86 @@ end
 # group 12: EoS s31a0901 (D73P22A)
 # ------------------------------------------------------------------------
 
+script g12_s0_roam0   # EoS NPC_FUWARAIDO, standing
+    DEBUGINFO line=2855
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g12_s0_roam1   # EoS NPC_TAMATAMA, standing
+    DEBUGINFO line=2861
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g12_s0_roam2   # EoS OBJECT002, standing
+    DEBUGINFO line=2867
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g12_s0_roam3   # EoS d73p28a7
+    DEBUGINFO line=2873
+    HALT
+end
+
+script g12_s0_roam4   # EoS d73p28a9
+    DEBUGINFO line=2878
+    HALT
+end
+
+script g12_s0_roam5   # EoS d73p28a6
+    DEBUGINFO line=2883
+    HALT
+end
+
+script g12_s0_roam6   # EoS d73p28a8
+    DEBUGINFO line=2888
+    HALT
+end
+
+script g12_s0_roam7   # EoS d73p28a1
+    DEBUGINFO line=2893
+    HALT
+end
+
+script g12_s0_roam8   # EoS d73p28a1
+    DEBUGINFO line=2898
+    HALT
+end
+
+script g12_s0_roam9   # EoS d73p28a2
+    DEBUGINFO line=2903
+    HALT
+end
+
+script g12_s0_roam10   # EoS d73p28a3
+    DEBUGINFO line=2908
+    HALT
+end
+
+script g12_s0_roam11   # EoS d73p28a3
+    DEBUGINFO line=2913
+    HALT
+end
+
+script g12_s0_roam12   # EoS NPC_JIGUZAGUMA, standing
+    DEBUGINFO line=2918
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g12_s0_roam13   # EoS NPC_TAMATAMA, standing
+    DEBUGINFO line=2924
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2709
+    DEBUGINFO line=2930
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KINOGASSA id=SKY_LIVES_KINOGASSA   # the text names it
     BGM_STOP
     SCENARIO_CALC SCENARIO_MAIN 29 14   # EoS scenario numbers
@@ -2798,8 +3019,21 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g12_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=24 script=g12_s0_roam2
+    object kind=SKY_OBJ_PEAK_PROP_5 w=1 h=1 x=18 y=29 script=g12_s0_roam3
+    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g12_s0_roam4
+    object kind=SKY_OBJ_PEAK_PROP_4 w=1 h=1 x=36 y=23 script=g12_s0_roam5
+    object kind=SKY_OBJ_PEAK_PROP_6 w=1 h=1 x=18 y=37.5 script=g12_s0_roam6
+    object kind=SKY_OBJ_PEAK_PROP_1 w=1 h=1 x=39.5 y=29.5 script=g12_s0_roam7
+    object kind=SKY_OBJ_PEAK_PROP_1 w=1 h=1 x=18 y=38 script=g12_s0_roam8
+    object kind=SKY_OBJ_PEAK_PROP_2 w=1 h=1 x=21 y=22.5 script=g12_s0_roam9
+    object kind=SKY_OBJ_PEAK_PROP_3 w=1 h=1 x=39.5 y=37 script=g12_s0_roam10
+    object kind=SKY_OBJ_PEAK_PROP_3 w=1 h=1 x=37.5 y=21.5 script=g12_s0_roam11
+end
+
 script g12_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=2802
+    DEBUGINFO line=3036
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2820,7 +3054,7 @@ script g12_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g12_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
-    DEBUGINFO line=2823
+    DEBUGINFO line=3057
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 70
@@ -2832,7 +3066,7 @@ script g12_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
 end
 
 script g12_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
-    DEBUGINFO line=2835
+    DEBUGINFO line=3069
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KINOGASSA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -2869,7 +3103,7 @@ script g12_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
 end
 
 script g12_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
-    DEBUGINFO line=2872
+    DEBUGINFO line=3106
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -2883,20 +3117,24 @@ script g12_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
 end
 
 script g12_s0_player   # the free roam's player
-    DEBUGINFO line=2886
+    DEBUGINFO line=3120
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g12_s0_partner   # the free roam's partner
-    DEBUGINFO line=2893
+    DEBUGINFO line=3127
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g12_s0_lives
+    actor kind=SKY_LIVES_DRIFBLIM facing=SOUTH x=18 y=28.5 script=g12_s0_roam0   # EoS NPC_FUWARAIDO
+    actor kind=SKY_LIVES_EXEGGCUTE facing=SOUTH x=39 y=33.5 script=g12_s0_roam1   # EoS NPC_TAMATAMA
+    actor kind=SKY_LIVES_ZIGZAGOON facing=SOUTHEAST x=23.5 y=25 script=g12_s0_roam12   # EoS NPC_JIGUZAGUMA
+    actor kind=SKY_LIVES_EXEGGCUTE facing=SOUTH x=39 y=33.5 script=g12_s0_roam13   # EoS NPC_TAMATAMA
     actor kind=0 facing=NORTH x=27 y=47 script=g12_s0_player
     actor kind=34 facing=NORTH x=31 y=47 script=g12_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=NORTH x=28.5 y=54.5 script=g12_s0_sheimi   # EoS NPC_SHEIMI
@@ -2910,7 +3148,7 @@ end
 # ------------------------------------------------------------------------
 
 script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2913
+    DEBUGINFO line=3151
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_PEAK_STATION_2   # EoS: the scene goes on on the map as it is
@@ -2952,11 +3190,74 @@ end
 # group 14: EoS s31a1101 (D73P22A)
 # ------------------------------------------------------------------------
 
+script g14_s0_roam0   # EoS NPC_FUWARAIDO, standing
+    DEBUGINFO line=3194
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g14_s0_roam1   # EoS NPC_TAMATAMA, standing
+    DEBUGINFO line=3200
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g14_s0_roam2   # EoS OBJECT002, standing
+    DEBUGINFO line=3206
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g14_s0_roam3   # EoS d73p28a7
+    DEBUGINFO line=3212
+    HALT
+end
+
+script g14_s0_roam4   # EoS d73p28a9
+    DEBUGINFO line=3217
+    HALT
+end
+
+script g14_s0_roam5   # EoS d73p28a6
+    DEBUGINFO line=3222
+    HALT
+end
+
+script g14_s0_roam6   # EoS d73p28a8
+    DEBUGINFO line=3227
+    HALT
+end
+
+script g14_s0_roam7   # EoS d73p28a1
+    DEBUGINFO line=3232
+    HALT
+end
+
+script g14_s0_roam8   # EoS d73p28a1
+    DEBUGINFO line=3237
+    HALT
+end
+
+script g14_s0_roam9   # EoS d73p28a2
+    DEBUGINFO line=3242
+    HALT
+end
+
+script g14_s0_roam10   # EoS d73p28a3
+    DEBUGINFO line=3247
+    HALT
+end
+
+script g14_s0_roam11   # EoS d73p28a3
+    DEBUGINFO line=3252
+    HALT
+end
+
 script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=2956
+    DEBUGINFO line=3257
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     BGM_STOP
     PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=WORRIED
@@ -3112,8 +3413,21 @@ script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g14_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=24 script=g14_s0_roam2
+    object kind=SKY_OBJ_PEAK_PROP_5 w=1 h=1 x=18 y=29 script=g14_s0_roam3
+    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g14_s0_roam4
+    object kind=SKY_OBJ_PEAK_PROP_4 w=1 h=1 x=36 y=23 script=g14_s0_roam5
+    object kind=SKY_OBJ_PEAK_PROP_6 w=1 h=1 x=18 y=37.5 script=g14_s0_roam6
+    object kind=SKY_OBJ_PEAK_PROP_1 w=1 h=1 x=39.5 y=29.5 script=g14_s0_roam7
+    object kind=SKY_OBJ_PEAK_PROP_1 w=1 h=1 x=18 y=38 script=g14_s0_roam8
+    object kind=SKY_OBJ_PEAK_PROP_2 w=1 h=1 x=21 y=22.5 script=g14_s0_roam9
+    object kind=SKY_OBJ_PEAK_PROP_3 w=1 h=1 x=39.5 y=37 script=g14_s0_roam10
+    object kind=SKY_OBJ_PEAK_PROP_3 w=1 h=1 x=37.5 y=21.5 script=g14_s0_roam11
+end
+
 script g14_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=3116
+    DEBUGINFO line=3430
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3127,20 +3441,22 @@ script g14_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g14_s0_player   # the free roam's player
-    DEBUGINFO line=3130
+    DEBUGINFO line=3444
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g14_s0_partner   # the free roam's partner
-    DEBUGINFO line=3137
+    DEBUGINFO line=3451
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g14_s0_lives
+    actor kind=SKY_LIVES_DRIFBLIM facing=SOUTH x=18 y=28.5 script=g14_s0_roam0   # EoS NPC_FUWARAIDO
+    actor kind=SKY_LIVES_EXEGGCUTE facing=SOUTH x=39 y=33.5 script=g14_s0_roam1   # EoS NPC_TAMATAMA
     actor kind=0 facing=NORTH x=27 y=35.5 script=g14_s0_player
     actor kind=34 facing=NORTH x=30 y=35.5 script=g14_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=SOUTH x=28.5 y=32.5 script=g14_s0_sheimi   # EoS NPC_SHEIMI
@@ -3150,11 +3466,71 @@ end
 # group 15: EoS s31a1201 (D73P23A)
 # ------------------------------------------------------------------------
 
+script g15_s0_roam0   # EoS NPC_PINPUKU, standing
+    DEBUGINFO line=3470
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g15_s0_roam1   # EoS NPC_WATAKKO, standing
+    DEBUGINFO line=3476
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g15_s0_roam2   # EoS NPC_DONMERU, standing
+    DEBUGINFO line=3482
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g15_s0_roam3   # EoS OBJECT002, standing
+    DEBUGINFO line=3488
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g15_s0_roam4   # EoS NPC_BARIYAADO, standing
+    DEBUGINFO line=3494
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g15_s0_roam5   # EoS NPC_ZANGUUSU, standing
+    DEBUGINFO line=3500
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g15_s0_roam6   # EoS NPC_SANDOPAN, standing
+    DEBUGINFO line=3506
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g15_s0_roam7   # EoS NPC_SUTORAIKU, standing
+    DEBUGINFO line=3512
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g15_s0_roam8   # EoS NPC_NYUURA, standing
+    DEBUGINFO line=3518
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g15_s0_roam9   # EoS NPC_PACHIRISU, standing
+    DEBUGINFO line=3524
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3154
+    DEBUGINFO line=3530
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     BGM_STOP
     SCENARIO_CALC SCENARIO_MAIN 29 16   # EoS scenario numbers
@@ -3205,8 +3581,12 @@ script g15_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g15_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=28.5 y=30 script=g15_s0_roam3
+end
+
 script g15_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=3209
+    DEBUGINFO line=3589
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3226,20 +3606,29 @@ script g15_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g15_s0_player   # the free roam's player
-    DEBUGINFO line=3229
+    DEBUGINFO line=3609
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g15_s0_partner   # the free roam's partner
-    DEBUGINFO line=3236
+    DEBUGINFO line=3616
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g15_s0_lives
+    actor kind=SKY_LIVES_HAPPINY facing=EAST x=20 y=26.5 script=g15_s0_roam0   # EoS NPC_PINPUKU
+    actor kind=SKY_LIVES_JUMPLUFF facing=SOUTH x=37 y=25.5 script=g15_s0_roam1   # EoS NPC_WATAKKO
+    actor kind=SKY_LIVES_NUMEL facing=SOUTH x=23 y=22 script=g15_s0_roam2   # EoS NPC_DONMERU
+    actor kind=SKY_LIVES_MR_MIME facing=EAST x=18 y=36.5 script=g15_s0_roam4   # EoS NPC_BARIYAADO
+    actor kind=SKY_LIVES_ZANGOOSE facing=SOUTH x=19.5 y=29.5 script=g15_s0_roam5   # EoS NPC_ZANGUUSU
+    actor kind=SKY_LIVES_SANDSLASH facing=NORTHWEST x=22.5 y=32.5 script=g15_s0_roam6   # EoS NPC_SANDOPAN
+    actor kind=SKY_LIVES_SCYTHER facing=NORTHEAST x=16.5 y=32.5 script=g15_s0_roam7   # EoS NPC_SUTORAIKU
+    actor kind=SKY_LIVES_SNEASEL facing=SOUTH x=36 y=22.5 script=g15_s0_roam8   # EoS NPC_NYUURA
+    actor kind=SKY_LIVES_PACHIRISU facing=SOUTHWEST x=37 y=33.5 script=g15_s0_roam9   # EoS NPC_PACHIRISU
     actor kind=0 facing=NORTH x=27 y=39 script=g15_s0_player
     actor kind=34 facing=NORTH x=31 y=39 script=g15_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=NORTH x=28.5 y=55.5 script=g15_s0_sheimi   # EoS NPC_SHEIMI
@@ -3250,7 +3639,7 @@ end
 # ------------------------------------------------------------------------
 
 script g16_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3253
+    DEBUGINFO line=3642
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_PEAK_STATION_3   # EoS: the scene goes on on the map as it is
@@ -3292,11 +3681,35 @@ end
 # group 17: EoS s31a1401 (D73P23A)
 # ------------------------------------------------------------------------
 
+script g17_s0_roam0   # EoS NPC_PINPUKU, standing
+    DEBUGINFO line=3685
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g17_s0_roam1   # EoS NPC_WATAKKO, standing
+    DEBUGINFO line=3691
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g17_s0_roam2   # EoS NPC_DONMERU, standing
+    DEBUGINFO line=3697
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g17_s0_roam3   # EoS OBJECT002, standing
+    DEBUGINFO line=3703
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3296
+    DEBUGINFO line=3709
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     BGM_STOP
     PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=WORRIED
@@ -3453,8 +3866,12 @@ script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g17_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=28.5 y=30 script=g17_s0_roam3
+end
+
 script g17_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=3457
+    DEBUGINFO line=3874
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3468,20 +3885,23 @@ script g17_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g17_s0_player   # the free roam's player
-    DEBUGINFO line=3471
+    DEBUGINFO line=3888
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g17_s0_partner   # the free roam's partner
-    DEBUGINFO line=3478
+    DEBUGINFO line=3895
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g17_s0_lives
+    actor kind=SKY_LIVES_HAPPINY facing=EAST x=20 y=26.5 script=g17_s0_roam0   # EoS NPC_PINPUKU
+    actor kind=SKY_LIVES_JUMPLUFF facing=SOUTH x=37 y=25.5 script=g17_s0_roam1   # EoS NPC_WATAKKO
+    actor kind=SKY_LIVES_NUMEL facing=SOUTH x=23 y=22 script=g17_s0_roam2   # EoS NPC_DONMERU
     actor kind=0 facing=NORTH x=27 y=37.5 script=g17_s0_player
     actor kind=34 facing=NORTH x=30 y=37.5 script=g17_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=SOUTH x=28.5 y=34.5 script=g17_s0_sheimi   # EoS NPC_SHEIMI
@@ -3491,11 +3911,75 @@ end
 # group 18: EoS s31a1501 (D73P24A)
 # ------------------------------------------------------------------------
 
+script g18_s0_roam0   # EoS NPC_FUWARAIDO, standing
+    DEBUGINFO line=3915
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g18_s0_roam1   # EoS NPC_TAMATAMA, standing
+    DEBUGINFO line=3921
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g18_s0_roam2   # EoS OBJECT002, standing
+    DEBUGINFO line=3927
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g18_s0_roam3   # EoS d73p28a7
+    DEBUGINFO line=3933
+    HALT
+end
+
+script g18_s0_roam4   # EoS d73p28a9
+    DEBUGINFO line=3938
+    HALT
+end
+
+script g18_s0_roam5   # EoS d73p28a6
+    DEBUGINFO line=3943
+    HALT
+end
+
+script g18_s0_roam6   # EoS d73p28a8
+    DEBUGINFO line=3948
+    HALT
+end
+
+script g18_s0_roam7   # EoS d73p28a1
+    DEBUGINFO line=3953
+    HALT
+end
+
+script g18_s0_roam8   # EoS d73p28a2
+    DEBUGINFO line=3958
+    HALT
+end
+
+script g18_s0_roam9   # EoS d73p28a3
+    DEBUGINFO line=3963
+    HALT
+end
+
+script g18_s0_roam10   # EoS d73p28a3
+    DEBUGINFO line=3968
+    HALT
+end
+
+script g18_s0_roam11   # EoS NPC_JIGUZAGUMA, standing
+    DEBUGINFO line=3973
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3495
+    DEBUGINFO line=3979
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     UPDATE_NAME kind=ACTOR_TYPE who=OCTILLERY id=SKY_LIVES_OCTILLERY   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KUCHIITO id=SKY_LIVES_KUCHIITO   # the text names it
@@ -3651,8 +4135,20 @@ script g18_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g18_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=24 script=g18_s0_roam2
+    object kind=SKY_OBJ_PEAK_PROP_5 w=1 h=1 x=18 y=29 script=g18_s0_roam3
+    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g18_s0_roam4
+    object kind=SKY_OBJ_PEAK_PROP_4 w=1 h=1 x=36 y=23 script=g18_s0_roam5
+    object kind=SKY_OBJ_PEAK_PROP_6 w=1 h=1 x=39 y=35.5 script=g18_s0_roam6
+    object kind=SKY_OBJ_PEAK_PROP_1 w=1 h=1 x=39 y=36 script=g18_s0_roam7
+    object kind=SKY_OBJ_PEAK_PROP_2 w=1 h=1 x=21 y=22.5 script=g18_s0_roam8
+    object kind=SKY_OBJ_PEAK_PROP_3 w=1 h=1 x=16.5 y=37 script=g18_s0_roam9
+    object kind=SKY_OBJ_PEAK_PROP_3 w=1 h=1 x=37.5 y=21.5 script=g18_s0_roam10
+end
+
 script g18_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=3655
+    DEBUGINFO line=4151
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3684,7 +4180,7 @@ script g18_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g18_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
-    DEBUGINFO line=3687
+    DEBUGINFO line=4183
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=GOORIKII id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3705,7 +4201,7 @@ script g18_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
 end
 
 script g18_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
-    DEBUGINFO line=3708
+    DEBUGINFO line=4204
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KINOGASSA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3738,7 +4234,7 @@ script g18_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
 end
 
 script g18_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
-    DEBUGINFO line=3741
+    DEBUGINFO line=4237
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KUCHIITO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3768,7 +4264,7 @@ script g18_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
 end
 
 script g18_s0_octillery   # EoS actor NPC_OKUTAN, layer 0
-    DEBUGINFO line=3771
+    DEBUGINFO line=4267
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=OCTILLERY id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3791,20 +4287,23 @@ script g18_s0_octillery   # EoS actor NPC_OKUTAN, layer 0
 end
 
 script g18_s0_player   # the free roam's player
-    DEBUGINFO line=3794
+    DEBUGINFO line=4290
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g18_s0_partner   # the free roam's partner
-    DEBUGINFO line=3801
+    DEBUGINFO line=4297
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g18_s0_lives
+    actor kind=SKY_LIVES_DRIFBLIM facing=SOUTH x=18 y=28.5 script=g18_s0_roam0   # EoS NPC_FUWARAIDO
+    actor kind=SKY_LIVES_EXEGGCUTE facing=SOUTH x=40 y=31.5 script=g18_s0_roam1   # EoS NPC_TAMATAMA
+    actor kind=SKY_LIVES_ZIGZAGOON facing=SOUTHWEST x=19 y=35.5 script=g18_s0_roam11   # EoS NPC_JIGUZAGUMA
     actor kind=0 facing=NORTH x=27 y=37 script=g18_s0_player
     actor kind=34 facing=NORTH x=31 y=37 script=g18_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=NORTH x=28.5 y=50.5 script=g18_s0_sheimi   # EoS NPC_SHEIMI
@@ -3819,7 +4318,7 @@ end
 # ------------------------------------------------------------------------
 
 script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3822
+    DEBUGINFO line=4321
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_PEAK_STATION_4   # EoS: the scene goes on on the map as it is
@@ -3861,11 +4360,69 @@ end
 # group 20: EoS s31a1701 (D73P24A)
 # ------------------------------------------------------------------------
 
+script g20_s0_roam0   # EoS NPC_FUWARAIDO, standing
+    DEBUGINFO line=4364
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g20_s0_roam1   # EoS NPC_TAMATAMA, standing
+    DEBUGINFO line=4370
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g20_s0_roam2   # EoS OBJECT002, standing
+    DEBUGINFO line=4376
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g20_s0_roam3   # EoS d73p28a7
+    DEBUGINFO line=4382
+    HALT
+end
+
+script g20_s0_roam4   # EoS d73p28a9
+    DEBUGINFO line=4387
+    HALT
+end
+
+script g20_s0_roam5   # EoS d73p28a6
+    DEBUGINFO line=4392
+    HALT
+end
+
+script g20_s0_roam6   # EoS d73p28a8
+    DEBUGINFO line=4397
+    HALT
+end
+
+script g20_s0_roam7   # EoS d73p28a1
+    DEBUGINFO line=4402
+    HALT
+end
+
+script g20_s0_roam8   # EoS d73p28a2
+    DEBUGINFO line=4407
+    HALT
+end
+
+script g20_s0_roam9   # EoS d73p28a3
+    DEBUGINFO line=4412
+    HALT
+end
+
+script g20_s0_roam10   # EoS d73p28a3
+    DEBUGINFO line=4417
+    HALT
+end
+
 script g20_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3865
+    DEBUGINFO line=4422
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     BGM_STOP
     PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=WORRIED
@@ -3899,8 +4456,20 @@ script g20_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g20_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=24 script=g20_s0_roam2
+    object kind=SKY_OBJ_PEAK_PROP_5 w=1 h=1 x=18 y=29 script=g20_s0_roam3
+    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g20_s0_roam4
+    object kind=SKY_OBJ_PEAK_PROP_4 w=1 h=1 x=36 y=23 script=g20_s0_roam5
+    object kind=SKY_OBJ_PEAK_PROP_6 w=1 h=1 x=39 y=35.5 script=g20_s0_roam6
+    object kind=SKY_OBJ_PEAK_PROP_1 w=1 h=1 x=39 y=36 script=g20_s0_roam7
+    object kind=SKY_OBJ_PEAK_PROP_2 w=1 h=1 x=21 y=22.5 script=g20_s0_roam8
+    object kind=SKY_OBJ_PEAK_PROP_3 w=1 h=1 x=16.5 y=37 script=g20_s0_roam9
+    object kind=SKY_OBJ_PEAK_PROP_3 w=1 h=1 x=37.5 y=21.5 script=g20_s0_roam10
+end
+
 script g20_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=3903
+    DEBUGINFO line=4472
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -3910,20 +4479,22 @@ script g20_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g20_s0_player   # the free roam's player
-    DEBUGINFO line=3913
+    DEBUGINFO line=4482
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g20_s0_partner   # the free roam's partner
-    DEBUGINFO line=3920
+    DEBUGINFO line=4489
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g20_s0_lives
+    actor kind=SKY_LIVES_DRIFBLIM facing=SOUTH x=18 y=28.5 script=g20_s0_roam0   # EoS NPC_FUWARAIDO
+    actor kind=SKY_LIVES_EXEGGCUTE facing=SOUTH x=40 y=31.5 script=g20_s0_roam1   # EoS NPC_TAMATAMA
     actor kind=0 facing=NORTH x=27 y=35.5 script=g20_s0_player
     actor kind=34 facing=NORTH x=30 y=35.5 script=g20_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=SOUTH x=28.5 y=32.5 script=g20_s0_sheimi   # EoS NPC_SHEIMI
@@ -3933,11 +4504,69 @@ end
 # group 21: EoS s31a1801 (D73P24A)
 # ------------------------------------------------------------------------
 
+script g21_s0_roam0   # EoS NPC_FUWARAIDO, standing
+    DEBUGINFO line=4508
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g21_s0_roam1   # EoS NPC_TAMATAMA, standing
+    DEBUGINFO line=4514
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g21_s0_roam2   # EoS OBJECT002, standing
+    DEBUGINFO line=4520
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g21_s0_roam3   # EoS d73p28a7
+    DEBUGINFO line=4526
+    HALT
+end
+
+script g21_s0_roam4   # EoS d73p28a9
+    DEBUGINFO line=4531
+    HALT
+end
+
+script g21_s0_roam5   # EoS d73p28a6
+    DEBUGINFO line=4536
+    HALT
+end
+
+script g21_s0_roam6   # EoS d73p28a8
+    DEBUGINFO line=4541
+    HALT
+end
+
+script g21_s0_roam7   # EoS d73p28a1
+    DEBUGINFO line=4546
+    HALT
+end
+
+script g21_s0_roam8   # EoS d73p28a2
+    DEBUGINFO line=4551
+    HALT
+end
+
+script g21_s0_roam9   # EoS d73p28a3
+    DEBUGINFO line=4556
+    HALT
+end
+
+script g21_s0_roam10   # EoS d73p28a3
+    DEBUGINFO line=4561
+    HALT
+end
+
 script g21_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=3937
+    DEBUGINFO line=4566
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     BGM_STOP
     PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=WORRIED
     MSG_NPC who=SHEIMI text=" Oogh...\nIt's hard to make progress..."
@@ -4076,8 +4705,20 @@ script g21_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g21_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=24 script=g21_s0_roam2
+    object kind=SKY_OBJ_PEAK_PROP_5 w=1 h=1 x=18 y=29 script=g21_s0_roam3
+    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g21_s0_roam4
+    object kind=SKY_OBJ_PEAK_PROP_4 w=1 h=1 x=36 y=23 script=g21_s0_roam5
+    object kind=SKY_OBJ_PEAK_PROP_6 w=1 h=1 x=39 y=35.5 script=g21_s0_roam6
+    object kind=SKY_OBJ_PEAK_PROP_1 w=1 h=1 x=39 y=36 script=g21_s0_roam7
+    object kind=SKY_OBJ_PEAK_PROP_2 w=1 h=1 x=21 y=22.5 script=g21_s0_roam8
+    object kind=SKY_OBJ_PEAK_PROP_3 w=1 h=1 x=16.5 y=37 script=g21_s0_roam9
+    object kind=SKY_OBJ_PEAK_PROP_3 w=1 h=1 x=37.5 y=21.5 script=g21_s0_roam10
+end
+
 script g21_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=4080
+    DEBUGINFO line=4721
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4091,20 +4732,22 @@ script g21_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g21_s0_player   # the free roam's player
-    DEBUGINFO line=4094
+    DEBUGINFO line=4735
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g21_s0_partner   # the free roam's partner
-    DEBUGINFO line=4101
+    DEBUGINFO line=4742
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g21_s0_lives
+    actor kind=SKY_LIVES_DRIFBLIM facing=SOUTH x=18 y=28.5 script=g21_s0_roam0   # EoS NPC_FUWARAIDO
+    actor kind=SKY_LIVES_EXEGGCUTE facing=SOUTH x=40 y=31.5 script=g21_s0_roam1   # EoS NPC_TAMATAMA
     actor kind=0 facing=NORTH x=27 y=35.5 script=g21_s0_player
     actor kind=34 facing=NORTH x=30 y=35.5 script=g21_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=SOUTH x=28.5 y=32.5 script=g21_s0_sheimi   # EoS NPC_SHEIMI
@@ -4114,12 +4757,30 @@ end
 # group 22: EoS s31a1901 (D73P25A)
 # ------------------------------------------------------------------------
 
+script g22_s0_roam0   # EoS NPC_PINPUKU, standing
+    DEBUGINFO line=4761
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g22_s0_roam1   # EoS NPC_WATAKKO, standing
+    DEBUGINFO line=4767
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g22_s0_roam2   # EoS NPC_DONMERU, standing
+    DEBUGINFO line=4773
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g22_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=4118
+    DEBUGINFO line=4779
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=SNEASEL id=SKY_LIVES_SNEASEL   # the text names it
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=MASUKIPPA id=SKY_LIVES_MASUKIPPA   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KUCHIITO id=SKY_LIVES_KUCHIITO   # the text names it
     BGM_STOP
@@ -4225,7 +4886,7 @@ script g22_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g22_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=4228
+    DEBUGINFO line=4889
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4245,7 +4906,7 @@ script g22_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g22_s0_sneasel   # EoS actor NPC_NYUURA, layer 0
-    DEBUGINFO line=4248
+    DEBUGINFO line=4909
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SNEASEL id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4257,7 +4918,7 @@ script g22_s0_sneasel   # EoS actor NPC_NYUURA, layer 0
 end
 
 script g22_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
-    DEBUGINFO line=4260
+    DEBUGINFO line=4921
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -4267,7 +4928,7 @@ script g22_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
 end
 
 script g22_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
-    DEBUGINFO line=4270
+    DEBUGINFO line=4931
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -4276,7 +4937,7 @@ script g22_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
 end
 
 script g22_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
-    DEBUGINFO line=4279
+    DEBUGINFO line=4940
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KUCHIITO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4289,7 +4950,7 @@ script g22_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
 end
 
 script g22_s0_masukippa   # EoS actor NPC_MASUKIPPA, layer 0
-    DEBUGINFO line=4292
+    DEBUGINFO line=4953
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=MASUKIPPA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4306,7 +4967,7 @@ script g22_s0_masukippa   # EoS actor NPC_MASUKIPPA, layer 0
 end
 
 script g22_s0_masukippa2   # EoS actor NPC_MASUKIPPA2, layer 0
-    DEBUGINFO line=4309
+    DEBUGINFO line=4970
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 78
@@ -4317,7 +4978,7 @@ script g22_s0_masukippa2   # EoS actor NPC_MASUKIPPA2, layer 0
 end
 
 script g22_s0_masukippa3   # EoS actor NPC_MASUKIPPA3, layer 0
-    DEBUGINFO line=4320
+    DEBUGINFO line=4981
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 70
@@ -4330,7 +4991,7 @@ script g22_s0_masukippa3   # EoS actor NPC_MASUKIPPA3, layer 0
 end
 
 script g22_s0_masukippa4   # EoS actor NPC_MASUKIPPA4, layer 0
-    DEBUGINFO line=4333
+    DEBUGINFO line=4994
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 72
@@ -4344,7 +5005,7 @@ script g22_s0_masukippa4   # EoS actor NPC_MASUKIPPA4, layer 0
 end
 
 script g22_s0_masukippa5   # EoS actor NPC_MASUKIPPA5, layer 0
-    DEBUGINFO line=4347
+    DEBUGINFO line=5008
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 74
@@ -4358,20 +5019,23 @@ script g22_s0_masukippa5   # EoS actor NPC_MASUKIPPA5, layer 0
 end
 
 script g22_s0_player   # the free roam's player
-    DEBUGINFO line=4361
+    DEBUGINFO line=5022
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g22_s0_partner   # the free roam's partner
-    DEBUGINFO line=4368
+    DEBUGINFO line=5029
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g22_s0_lives
+    actor kind=SKY_LIVES_HAPPINY facing=SOUTH x=37 y=25.5 script=g22_s0_roam0   # EoS NPC_PINPUKU
+    actor kind=SKY_LIVES_JUMPLUFF facing=SOUTH x=25 y=22.5 script=g22_s0_roam1   # EoS NPC_WATAKKO
+    actor kind=SKY_LIVES_NUMEL facing=EAST x=20 y=28.5 script=g22_s0_roam2   # EoS NPC_DONMERU
     actor kind=0 facing=NORTH x=27 y=38 script=g22_s0_player
     actor kind=34 facing=NORTH x=31 y=38 script=g22_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=NORTH x=28.5 y=50.5 script=g22_s0_sheimi   # EoS NPC_SHEIMI
@@ -4390,11 +5054,29 @@ end
 # group 23: EoS s31a2001 (D73P25A)
 # ------------------------------------------------------------------------
 
+script g23_s0_roam0   # EoS NPC_PINPUKU, standing
+    DEBUGINFO line=5058
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g23_s0_roam1   # EoS NPC_WATAKKO, standing
+    DEBUGINFO line=5064
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g23_s0_roam2   # EoS NPC_DONMERU, standing
+    DEBUGINFO line=5070
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=4394
+    DEBUGINFO line=5076
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=MASUKIPPA id=SKY_LIVES_MASUKIPPA   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KUCHIITO id=SKY_LIVES_KUCHIITO   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KINOGASSA id=SKY_LIVES_KINOGASSA   # the text names it
@@ -4641,7 +5323,7 @@ script g23_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g23_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=4644
+    DEBUGINFO line=5326
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4676,7 +5358,7 @@ script g23_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g23_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
-    DEBUGINFO line=4679
+    DEBUGINFO line=5361
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KINOGASSA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4693,7 +5375,7 @@ script g23_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
 end
 
 script g23_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
-    DEBUGINFO line=4696
+    DEBUGINFO line=5378
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=GOORIKII id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4719,7 +5401,7 @@ script g23_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
 end
 
 script g23_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
-    DEBUGINFO line=4722
+    DEBUGINFO line=5404
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KUCHIITO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4739,7 +5421,7 @@ script g23_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
 end
 
 script g23_s1_masukippa   # EoS actor NPC_MASUKIPPA, layer 1
-    DEBUGINFO line=4742
+    DEBUGINFO line=5424
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=MASUKIPPA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4767,7 +5449,7 @@ script g23_s1_masukippa   # EoS actor NPC_MASUKIPPA, layer 1
 end
 
 script g23_s1_masukippa2   # EoS actor NPC_MASUKIPPA2, layer 1
-    DEBUGINFO line=4770
+    DEBUGINFO line=5452
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 76
@@ -4788,7 +5470,7 @@ script g23_s1_masukippa2   # EoS actor NPC_MASUKIPPA2, layer 1
 end
 
 script g23_s1_masukippa3   # EoS actor NPC_MASUKIPPA3, layer 1
-    DEBUGINFO line=4791
+    DEBUGINFO line=5473
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 86
@@ -4806,7 +5488,7 @@ script g23_s1_masukippa3   # EoS actor NPC_MASUKIPPA3, layer 1
 end
 
 script g23_s1_masukippa4   # EoS actor NPC_MASUKIPPA4, layer 1
-    DEBUGINFO line=4809
+    DEBUGINFO line=5491
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 84
@@ -4834,7 +5516,7 @@ script g23_s1_masukippa4   # EoS actor NPC_MASUKIPPA4, layer 1
 end
 
 script g23_s1_masukippa5   # EoS actor NPC_MASUKIPPA5, layer 1
-    DEBUGINFO line=4837
+    DEBUGINFO line=5519
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 80
@@ -4857,20 +5539,23 @@ script g23_s1_masukippa5   # EoS actor NPC_MASUKIPPA5, layer 1
 end
 
 script g23_s0_player   # the free roam's player
-    DEBUGINFO line=4860
+    DEBUGINFO line=5542
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g23_s0_partner   # the free roam's partner
-    DEBUGINFO line=4867
+    DEBUGINFO line=5549
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g23_s0_lives
+    actor kind=SKY_LIVES_HAPPINY facing=SOUTH x=37 y=25.5 script=g23_s0_roam0   # EoS NPC_PINPUKU
+    actor kind=SKY_LIVES_JUMPLUFF facing=SOUTH x=25 y=22.5 script=g23_s0_roam1   # EoS NPC_WATAKKO
+    actor kind=SKY_LIVES_NUMEL facing=EAST x=20 y=28.5 script=g23_s0_roam2   # EoS NPC_DONMERU
     actor kind=0 facing=NORTH x=27 y=32.5 script=g23_s0_player
     actor kind=34 facing=NORTH x=30 y=32.5 script=g23_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=SOUTH x=28.5 y=29.5 script=g23_s0_sheimi   # EoS NPC_SHEIMI
@@ -4891,11 +5576,62 @@ end
 # group 24: EoS s31a2101 (D73P26A)
 # ------------------------------------------------------------------------
 
+script g24_s0_roam0   # EoS NPC_FUWARAIDO, standing
+    DEBUGINFO line=5580
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g24_s0_roam1   # EoS NPC_TAMATAMA, standing
+    DEBUGINFO line=5586
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g24_s0_roam2   # EoS OBJECT002, standing
+    DEBUGINFO line=5592
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g24_s0_roam3   # EoS d73p28a9
+    DEBUGINFO line=5598
+    HALT
+end
+
+script g24_s0_roam4   # EoS d73p28a3
+    DEBUGINFO line=5603
+    HALT
+end
+
+script g24_s0_roam5   # EoS d73p28a1
+    DEBUGINFO line=5608
+    HALT
+end
+
+script g24_s0_roam6   # EoS NPC_ZANGUUSU, standing
+    DEBUGINFO line=5613
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g24_s0_roam7   # EoS NPC_SANDOPAN, standing
+    DEBUGINFO line=5619
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g24_s0_roam8   # EoS NPC_SUTORAIKU, standing
+    DEBUGINFO line=5625
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g24_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=4895
+    DEBUGINFO line=5631
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KINOGASSA id=SKY_LIVES_KINOGASSA   # the text names it
     BGM_STOP
     SCENARIO_CALC SCENARIO_MAIN 29 22   # EoS scenario numbers
@@ -4975,8 +5711,15 @@ script g24_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g24_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=24 script=g24_s0_roam2
+    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g24_s0_roam3
+    object kind=SKY_OBJ_PEAK_PROP_3 w=1 h=1 x=40.5 y=37 script=g24_s0_roam4
+    object kind=SKY_OBJ_PEAK_PROP_1 w=1 h=1 x=21 y=24 script=g24_s0_roam5
+end
+
 script g24_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=4979
+    DEBUGINFO line=5722
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -4988,7 +5731,7 @@ script g24_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g24_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
-    DEBUGINFO line=4991
+    DEBUGINFO line=5734
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 76
@@ -5000,7 +5743,7 @@ script g24_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
 end
 
 script g24_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
-    DEBUGINFO line=5003
+    DEBUGINFO line=5746
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KINOGASSA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5028,7 +5771,7 @@ script g24_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
 end
 
 script g24_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
-    DEBUGINFO line=5031
+    DEBUGINFO line=5774
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 74
@@ -5046,20 +5789,25 @@ script g24_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
 end
 
 script g24_s0_player   # the free roam's player
-    DEBUGINFO line=5049
+    DEBUGINFO line=5792
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g24_s0_partner   # the free roam's partner
-    DEBUGINFO line=5056
+    DEBUGINFO line=5799
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g24_s0_lives
+    actor kind=SKY_LIVES_DRIFBLIM facing=SOUTH x=18 y=28.5 script=g24_s0_roam0   # EoS NPC_FUWARAIDO
+    actor kind=SKY_LIVES_EXEGGCUTE facing=SOUTH x=40 y=32.5 script=g24_s0_roam1   # EoS NPC_TAMATAMA
+    actor kind=SKY_LIVES_ZANGOOSE facing=SOUTHEAST x=17 y=35 script=g24_s0_roam6   # EoS NPC_ZANGUUSU
+    actor kind=SKY_LIVES_SANDSLASH facing=SOUTHWEST x=21 y=35 script=g24_s0_roam7   # EoS NPC_SANDOPAN
+    actor kind=SKY_LIVES_SCYTHER facing=NORTH x=19 y=38 script=g24_s0_roam8   # EoS NPC_SUTORAIKU
     actor kind=0 facing=NORTH x=27 y=37 script=g24_s0_player
     actor kind=34 facing=NORTH x=31 y=37 script=g24_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=NORTH x=28.5 y=50.5 script=g24_s0_sheimi   # EoS NPC_SHEIMI
@@ -5073,7 +5821,7 @@ end
 # ------------------------------------------------------------------------
 
 script g25_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5076
+    DEBUGINFO line=5824
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_PEAK_STATION_6   # EoS: the scene goes on on the map as it is
@@ -5115,11 +5863,44 @@ end
 # group 26: EoS s31a2301 (D73P26A)
 # ------------------------------------------------------------------------
 
+script g26_s0_roam0   # EoS NPC_FUWARAIDO, standing
+    DEBUGINFO line=5867
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g26_s0_roam1   # EoS NPC_TAMATAMA, standing
+    DEBUGINFO line=5873
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g26_s0_roam2   # EoS OBJECT002, standing
+    DEBUGINFO line=5879
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g26_s0_roam3   # EoS d73p28a9
+    DEBUGINFO line=5885
+    HALT
+end
+
+script g26_s0_roam4   # EoS d73p28a3
+    DEBUGINFO line=5890
+    HALT
+end
+
+script g26_s0_roam5   # EoS d73p28a1
+    DEBUGINFO line=5895
+    HALT
+end
+
 script g26_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5119
+    DEBUGINFO line=5900
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     BGM_STOP
     PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=WORRIED
     MSG_NPC who=SHEIMI text=" Oogh...\nIt's hard to make progress..."
@@ -5249,8 +6030,15 @@ script g26_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g26_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=24 script=g26_s0_roam2
+    object kind=SKY_OBJ_PEAK_PROP_7 w=1 h=1 x=18 y=29 script=g26_s0_roam3
+    object kind=SKY_OBJ_PEAK_PROP_3 w=1 h=1 x=40.5 y=37 script=g26_s0_roam4
+    object kind=SKY_OBJ_PEAK_PROP_1 w=1 h=1 x=21 y=24 script=g26_s0_roam5
+end
+
 script g26_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=5253
+    DEBUGINFO line=6041
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5264,20 +6052,22 @@ script g26_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g26_s0_player   # the free roam's player
-    DEBUGINFO line=5267
+    DEBUGINFO line=6055
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g26_s0_partner   # the free roam's partner
-    DEBUGINFO line=5274
+    DEBUGINFO line=6062
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g26_s0_lives
+    actor kind=SKY_LIVES_DRIFBLIM facing=SOUTH x=18 y=28.5 script=g26_s0_roam0   # EoS NPC_FUWARAIDO
+    actor kind=SKY_LIVES_EXEGGCUTE facing=SOUTH x=40 y=32.5 script=g26_s0_roam1   # EoS NPC_TAMATAMA
     actor kind=0 facing=NORTH x=27 y=35.5 script=g26_s0_player
     actor kind=34 facing=NORTH x=30 y=35.5 script=g26_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=SOUTH x=28.5 y=32.5 script=g26_s0_sheimi   # EoS NPC_SHEIMI
@@ -5287,11 +6077,35 @@ end
 # group 27: EoS s31a2401 (D73P27A)
 # ------------------------------------------------------------------------
 
+script g27_s0_roam0   # EoS OBJECT002, standing
+    DEBUGINFO line=6081
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g27_s0_roam1   # EoS NPC_PINPUKU, standing
+    DEBUGINFO line=6087
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g27_s0_roam2   # EoS NPC_WATAKKO, standing
+    DEBUGINFO line=6093
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g27_s0_roam3   # EoS NPC_DONMERU, standing
+    DEBUGINFO line=6099
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g27_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5291
+    DEBUGINFO line=6105
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     UPDATE_NAME kind=ACTOR_TYPE who=KUCHIITO id=SKY_LIVES_KUCHIITO   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KINOGASSA id=SKY_LIVES_KINOGASSA   # the text names it
@@ -5401,8 +6215,12 @@ script g27_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g27_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=34.5 y=23 script=g27_s0_roam0
+end
+
 script g27_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=5405
+    DEBUGINFO line=6223
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5437,7 +6255,7 @@ script g27_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g27_s0_sneasel   # EoS actor NPC_NYUURA, layer 0
-    DEBUGINFO line=5440
+    DEBUGINFO line=6258
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -5446,7 +6264,7 @@ script g27_s0_sneasel   # EoS actor NPC_NYUURA, layer 0
 end
 
 script g27_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
-    DEBUGINFO line=5449
+    DEBUGINFO line=6267
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KINOGASSA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5462,7 +6280,7 @@ script g27_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
 end
 
 script g27_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
-    DEBUGINFO line=5465
+    DEBUGINFO line=6283
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -5474,7 +6292,7 @@ script g27_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
 end
 
 script g27_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
-    DEBUGINFO line=5477
+    DEBUGINFO line=6295
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KUCHIITO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5490,20 +6308,23 @@ script g27_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
 end
 
 script g27_s0_player   # the free roam's player
-    DEBUGINFO line=5493
+    DEBUGINFO line=6311
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g27_s0_partner   # the free roam's partner
-    DEBUGINFO line=5500
+    DEBUGINFO line=6318
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g27_s0_lives
+    actor kind=SKY_LIVES_HAPPINY facing=SOUTHEAST x=19 y=31.5 script=g27_s0_roam1   # EoS NPC_PINPUKU
+    actor kind=SKY_LIVES_JUMPLUFF facing=SOUTH x=37 y=29.5 script=g27_s0_roam2   # EoS NPC_WATAKKO
+    actor kind=SKY_LIVES_NUMEL facing=SOUTH x=23 y=22.5 script=g27_s0_roam3   # EoS NPC_DONMERU
     actor kind=0 facing=NORTH x=27 y=38 script=g27_s0_player
     actor kind=34 facing=NORTH x=31 y=38 script=g27_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=NORTH x=28.5 y=44.5 script=g27_s0_sheimi   # EoS NPC_SHEIMI
@@ -5518,7 +6339,7 @@ end
 # ------------------------------------------------------------------------
 
 script g28_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5521
+    DEBUGINFO line=6342
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_PEAK_STATION_7   # EoS: the scene goes on on the map as it is
@@ -5560,11 +6381,35 @@ end
 # group 29: EoS s31a2601 (D73P27A)
 # ------------------------------------------------------------------------
 
+script g29_s0_roam0   # EoS OBJECT002, standing
+    DEBUGINFO line=6385
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g29_s0_roam1   # EoS NPC_PINPUKU, standing
+    DEBUGINFO line=6391
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g29_s0_roam2   # EoS NPC_WATAKKO, standing
+    DEBUGINFO line=6397
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g29_s0_roam3   # EoS NPC_DONMERU, standing
+    DEBUGINFO line=6403
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5564
+    DEBUGINFO line=6409
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     BGM_STOP
     PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=WORRIED
     MSG_NPC who=SHEIMI text=" Oogh...\nIt's hard to make progress..."
@@ -5597,8 +6442,12 @@ script g29_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g29_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=34.5 y=23 script=g29_s0_roam0
+end
+
 script g29_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=5601
+    DEBUGINFO line=6450
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5608,20 +6457,23 @@ script g29_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g29_s0_player   # the free roam's player
-    DEBUGINFO line=5611
+    DEBUGINFO line=6460
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g29_s0_partner   # the free roam's partner
-    DEBUGINFO line=5618
+    DEBUGINFO line=6467
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g29_s0_lives
+    actor kind=SKY_LIVES_HAPPINY facing=SOUTHEAST x=19 y=31.5 script=g29_s0_roam1   # EoS NPC_PINPUKU
+    actor kind=SKY_LIVES_JUMPLUFF facing=SOUTH x=37 y=29.5 script=g29_s0_roam2   # EoS NPC_WATAKKO
+    actor kind=SKY_LIVES_NUMEL facing=SOUTH x=23 y=22.5 script=g29_s0_roam3   # EoS NPC_DONMERU
     actor kind=0 facing=NORTH x=27 y=29.5 script=g29_s0_player
     actor kind=34 facing=NORTH x=30 y=29.5 script=g29_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=SOUTH x=28.5 y=26.5 script=g29_s0_sheimi   # EoS NPC_SHEIMI
@@ -5631,11 +6483,35 @@ end
 # group 30: EoS s31a2701 (D73P27A)
 # ------------------------------------------------------------------------
 
+script g30_s0_roam0   # EoS OBJECT002, standing
+    DEBUGINFO line=6487
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g30_s0_roam1   # EoS NPC_PINPUKU, standing
+    DEBUGINFO line=6493
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g30_s0_roam2   # EoS NPC_WATAKKO, standing
+    DEBUGINFO line=6499
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g30_s0_roam3   # EoS NPC_DONMERU, standing
+    DEBUGINFO line=6505
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g30_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5635
+    DEBUGINFO line=6511
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     BGM_STOP
     PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=WORRIED
     MSG_NPC who=SHEIMI text=" Oogh...\nIt's hard to make progress..."
@@ -5745,8 +6621,12 @@ script g30_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g30_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=34.5 y=23 script=g30_s0_roam0
+end
+
 script g30_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=5749
+    DEBUGINFO line=6629
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5760,20 +6640,23 @@ script g30_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g30_s0_player   # the free roam's player
-    DEBUGINFO line=5763
+    DEBUGINFO line=6643
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g30_s0_partner   # the free roam's partner
-    DEBUGINFO line=5770
+    DEBUGINFO line=6650
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g30_s0_lives
+    actor kind=SKY_LIVES_HAPPINY facing=SOUTHEAST x=19 y=31.5 script=g30_s0_roam1   # EoS NPC_PINPUKU
+    actor kind=SKY_LIVES_JUMPLUFF facing=SOUTH x=37 y=29.5 script=g30_s0_roam2   # EoS NPC_WATAKKO
+    actor kind=SKY_LIVES_NUMEL facing=SOUTH x=23 y=22.5 script=g30_s0_roam3   # EoS NPC_DONMERU
     actor kind=0 facing=NORTH x=27 y=29.5 script=g30_s0_player
     actor kind=34 facing=NORTH x=30 y=29.5 script=g30_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=SOUTH x=28.5 y=26.5 script=g30_s0_sheimi   # EoS NPC_SHEIMI
@@ -5783,11 +6666,22 @@ end
 # group 31: EoS s31a2801 (D73P28A)
 # ------------------------------------------------------------------------
 
+script g31_s0_roam0   # EoS OBJECT002, standing
+    DEBUGINFO line=6670
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g31_s0_roam1   # EoS p19p02a1
+    DEBUGINFO line=6676
+    HALT
+end
+
 script g31_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5787
+    DEBUGINFO line=6681
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=DENRYUU id=SKY_LIVES_DENRYUU   # the text names it
     BGM_STOP
     SCENARIO_CALC SCENARIO_MAIN 29 26   # EoS scenario numbers
@@ -5884,8 +6778,13 @@ script g31_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g31_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=22.5 y=26 script=g31_s0_roam0
+    object kind=SKY_OBJ_PEAK_CAMPFIRE w=1 h=1 x=22 y=31.5 script=g31_s0_roam1
+end
+
 script g31_s0_denryuu   # EoS actor NPC_DENRYUU, layer 0
-    DEBUGINFO line=5888
+    DEBUGINFO line=6787
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DENRYUU id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5926,7 +6825,7 @@ script g31_s0_denryuu   # EoS actor NPC_DENRYUU, layer 0
 end
 
 script g31_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=5929
+    DEBUGINFO line=6828
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -5949,14 +6848,14 @@ script g31_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g31_s0_player   # the free roam's player
-    DEBUGINFO line=5952
+    DEBUGINFO line=6851
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g31_s0_partner   # the free roam's partner
-    DEBUGINFO line=5959
+    DEBUGINFO line=6858
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
@@ -5973,8 +6872,32 @@ end
 # group 32: EoS s31a2802 (D73P27A)
 # ------------------------------------------------------------------------
 
+script g32_s0_roam0   # EoS OBJECT002, standing
+    DEBUGINFO line=6876
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g32_s0_roam1   # EoS NPC_PINPUKU, standing
+    DEBUGINFO line=6882
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g32_s0_roam2   # EoS NPC_WATAKKO, standing
+    DEBUGINFO line=6888
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g32_s0_roam3   # EoS NPC_DONMERU, standing
+    DEBUGINFO line=6894
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g32_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=5977
+    DEBUGINFO line=6900
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=KUCHIITO id=SKY_LIVES_KUCHIITO   # the text names it
@@ -6031,8 +6954,12 @@ script g32_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g32_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=34.5 y=23 script=g32_s0_roam0
+end
+
 script g32_s0_sneasel   # EoS actor NPC_NYUURA, layer 0
-    DEBUGINFO line=6035
+    DEBUGINFO line=6962
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -6041,7 +6968,7 @@ script g32_s0_sneasel   # EoS actor NPC_NYUURA, layer 0
 end
 
 script g32_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
-    DEBUGINFO line=6044
+    DEBUGINFO line=6971
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -6052,7 +6979,7 @@ script g32_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
 end
 
 script g32_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
-    DEBUGINFO line=6055
+    DEBUGINFO line=6982
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 70
@@ -6065,7 +6992,7 @@ script g32_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
 end
 
 script g32_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
-    DEBUGINFO line=6068
+    DEBUGINFO line=6995
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KUCHIITO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6081,7 +7008,7 @@ script g32_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
 end
 
 script g32_s0_denryuu   # EoS actor NPC_DENRYUU, layer 0
-    DEBUGINFO line=6084
+    DEBUGINFO line=7011
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DENRYUU id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6100,6 +7027,9 @@ script g32_s0_denryuu   # EoS actor NPC_DENRYUU, layer 0
 end
 
 actors g32_s0_lives
+    actor kind=SKY_LIVES_HAPPINY facing=SOUTHEAST x=19 y=31.5 script=g32_s0_roam1   # EoS NPC_PINPUKU
+    actor kind=SKY_LIVES_JUMPLUFF facing=SOUTH x=37 y=29.5 script=g32_s0_roam2   # EoS NPC_WATAKKO
+    actor kind=SKY_LIVES_NUMEL facing=SOUTH x=23 y=22.5 script=g32_s0_roam3   # EoS NPC_DONMERU
     actor kind=SKY_LIVES_SNEASEL facing=SOUTH x=21.5 y=23.5 script=g32_s0_sneasel   # EoS NPC_NYUURA
     actor kind=SKY_LIVES_KINOGASSA facing=NORTHEAST x=18.5 y=26.5 script=g32_s0_kinogassa   # EoS NPC_KINOGASSA
     actor kind=SKY_LIVES_GOORIKII facing=NORTH x=22.5 y=26.5 script=g32_s0_goorikii   # EoS NPC_GOORIKII
@@ -6111,12 +7041,23 @@ end
 # group 33: EoS s31a2803 (D73P28A)
 # ------------------------------------------------------------------------
 
+script g33_s0_roam0   # EoS OBJECT002, standing
+    DEBUGINFO line=7045
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g33_s0_roam1   # EoS p19p02a1
+    DEBUGINFO line=7051
+    HALT
+end
+
 script g33_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6115
+    DEBUGINFO line=7056
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=SNEASEL id=SKY_LIVES_SNEASEL   # the text names it
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KUCHIITO id=SKY_LIVES_KUCHIITO   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KINOGASSA id=SKY_LIVES_KINOGASSA   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=DENRYUU id=SKY_LIVES_DENRYUU   # the text names it
@@ -6262,8 +7203,13 @@ script g33_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g33_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=22.5 y=26 script=g33_s0_roam0
+    object kind=SKY_OBJ_PEAK_CAMPFIRE w=1 h=1 x=22 y=31.5 script=g33_s0_roam1
+end
+
 script g33_s0_denryuu   # EoS actor NPC_DENRYUU, layer 0
-    DEBUGINFO line=6266
+    DEBUGINFO line=7212
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=DENRYUU id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6276,7 +7222,7 @@ script g33_s0_denryuu   # EoS actor NPC_DENRYUU, layer 0
 end
 
 script g33_s1_sheimi   # EoS actor NPC_SHEIMI, layer 1
-    DEBUGINFO line=6279
+    DEBUGINFO line=7225
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6292,7 +7238,7 @@ script g33_s1_sheimi   # EoS actor NPC_SHEIMI, layer 1
 end
 
 script g33_s1_sneasel   # EoS actor NPC_NYUURA, layer 1
-    DEBUGINFO line=6295
+    DEBUGINFO line=7241
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SNEASEL id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6317,7 +7263,7 @@ script g33_s1_sneasel   # EoS actor NPC_NYUURA, layer 1
 end
 
 script g33_s1_kinogassa   # EoS actor NPC_KINOGASSA, layer 1
-    DEBUGINFO line=6320
+    DEBUGINFO line=7266
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KINOGASSA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6334,7 +7280,7 @@ script g33_s1_kinogassa   # EoS actor NPC_KINOGASSA, layer 1
 end
 
 script g33_s1_goorikii   # EoS actor NPC_GOORIKII, layer 1
-    DEBUGINFO line=6337
+    DEBUGINFO line=7283
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 72
@@ -6353,7 +7299,7 @@ script g33_s1_goorikii   # EoS actor NPC_GOORIKII, layer 1
 end
 
 script g33_s1_kuchiito   # EoS actor NPC_KUCHIITO, layer 1
-    DEBUGINFO line=6356
+    DEBUGINFO line=7302
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KUCHIITO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6389,7 +7335,7 @@ end
 # ------------------------------------------------------------------------
 
 script g34_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6392
+    DEBUGINFO line=7338
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_PEAK_STATION_8   # EoS: the scene goes on on the map as it is
@@ -6439,11 +7385,28 @@ end
 # group 35: EoS s31a3001 (D73P28A)
 # ------------------------------------------------------------------------
 
+script g35_s0_roam0   # EoS OBJECT002, standing
+    DEBUGINFO line=7389
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g35_s0_roam1   # EoS NPC_DENRYUU, standing
+    DEBUGINFO line=7395
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g35_s0_roam2   # EoS p19p02a1
+    DEBUGINFO line=7401
+    HALT
+end
+
 script g35_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6443
+    DEBUGINFO line=7406
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     BGM_STOP
     PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=WORRIED
     MSG_NPC who=SHEIMI text=" Oogh...\nIt's hard to make progress..."
@@ -6546,8 +7509,13 @@ script g35_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g35_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=22.5 y=26 script=g35_s0_roam0
+    object kind=SKY_OBJ_PEAK_CAMPFIRE w=1 h=1 x=22 y=31.5 script=g35_s0_roam2
+end
+
 script g35_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=6550
+    DEBUGINFO line=7518
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6561,20 +7529,21 @@ script g35_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g35_s0_player   # the free roam's player
-    DEBUGINFO line=6564
+    DEBUGINFO line=7532
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g35_s0_partner   # the free roam's partner
-    DEBUGINFO line=6571
+    DEBUGINFO line=7539
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g35_s0_lives
+    actor kind=SKY_LIVES_DENRYUU facing=NORTHWEST x=40 y=35.5 script=g35_s0_roam1   # EoS NPC_DENRYUU
     actor kind=0 facing=NORTH x=28 y=35.5 script=g35_s0_player
     actor kind=34 facing=NORTH x=31 y=35.5 script=g35_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=SOUTH x=29.5 y=32.5 script=g35_s0_sheimi   # EoS NPC_SHEIMI
@@ -6584,11 +7553,23 @@ end
 # group 36: EoS s31a3101 (D73P29A)
 # ------------------------------------------------------------------------
 
+script g36_s0_roam0   # EoS OBJECT002, standing
+    DEBUGINFO line=7557
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g36_s0_roam1   # EoS NPC_DERIBAADO, standing
+    DEBUGINFO line=7563
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g36_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6588
+    DEBUGINFO line=7569
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     BGM_STOP
     SCENARIO_CALC SCENARIO_MAIN 29 28   # EoS scenario numbers
     PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=NORMAL
@@ -6644,8 +7625,12 @@ script g36_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g36_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=33.5 y=25 script=g36_s0_roam0
+end
+
 script g36_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=6648
+    DEBUGINFO line=7633
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6673,20 +7658,21 @@ script g36_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g36_s0_player   # the free roam's player
-    DEBUGINFO line=6676
+    DEBUGINFO line=7661
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g36_s0_partner   # the free roam's partner
-    DEBUGINFO line=6683
+    DEBUGINFO line=7668
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g36_s0_lives
+    actor kind=SKY_LIVES_DELIBIRD facing=SOUTH x=22 y=28.5 script=g36_s0_roam1   # EoS NPC_DERIBAADO
     actor kind=0 facing=NORTH x=27 y=36 script=g36_s0_player
     actor kind=34 facing=NORTH x=31 y=36 script=g36_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=NORTH x=28.5 y=51.5 script=g36_s0_sheimi   # EoS NPC_SHEIMI
@@ -6697,7 +7683,7 @@ end
 # ------------------------------------------------------------------------
 
 script g37_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6700
+    DEBUGINFO line=7686
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_PEAK_SUMMIT_WAY   # EoS: the scene goes on on the map as it is
@@ -6739,11 +7725,23 @@ end
 # group 38: EoS s31a3301 (D73P29A)
 # ------------------------------------------------------------------------
 
+script g38_s0_roam0   # EoS OBJECT002, standing
+    DEBUGINFO line=7729
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g38_s0_roam1   # EoS NPC_DERIBAADO, standing
+    DEBUGINFO line=7735
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g38_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6743
+    DEBUGINFO line=7741
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     BGM_STOP
     PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=WORRIED
     MSG_NPC who=SHEIMI text=" Oogh...\nIt's hard to make progress..."
@@ -6790,8 +7788,12 @@ script g38_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g38_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=33.5 y=25 script=g38_s0_roam0
+end
+
 script g38_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=6794
+    DEBUGINFO line=7796
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -6801,20 +7803,21 @@ script g38_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g38_s0_player   # the free roam's player
-    DEBUGINFO line=6804
+    DEBUGINFO line=7806
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g38_s0_partner   # the free roam's partner
-    DEBUGINFO line=6811
+    DEBUGINFO line=7813
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g38_s0_lives
+    actor kind=SKY_LIVES_DELIBIRD facing=SOUTH x=22 y=28.5 script=g38_s0_roam1   # EoS NPC_DERIBAADO
     actor kind=0 facing=NORTH x=27 y=35.5 script=g38_s0_player
     actor kind=34 facing=NORTH x=30 y=35.5 script=g38_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=SOUTH x=28.5 y=32.5 script=g38_s0_sheimi   # EoS NPC_SHEIMI
@@ -6825,10 +7828,10 @@ end
 # ------------------------------------------------------------------------
 
 script g39_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=6828
+    DEBUGINFO line=7831
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KUCHIITO id=SKY_LIVES_KUCHIITO   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KINOGASSA id=SKY_LIVES_KINOGASSA   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=BETOBETON id=SKY_LIVES_BETOBETON   # the text names it
@@ -7040,7 +8043,7 @@ script g39_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g39_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=7043
+    DEBUGINFO line=8046
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7071,7 +8074,7 @@ script g39_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g39_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
-    DEBUGINFO line=7074
+    DEBUGINFO line=8077
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KINOGASSA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7106,7 +8109,7 @@ script g39_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
 end
 
 script g39_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
-    DEBUGINFO line=7109
+    DEBUGINFO line=8112
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 72
@@ -7137,7 +8140,7 @@ script g39_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
 end
 
 script g39_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
-    DEBUGINFO line=7140
+    DEBUGINFO line=8143
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KUCHIITO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7168,7 +8171,7 @@ script g39_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
 end
 
 script g39_s1_betobetaa   # EoS actor NPC_BETOBETAA, layer 1
-    DEBUGINFO line=7171
+    DEBUGINFO line=8174
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BETOBETAA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7185,7 +8188,7 @@ script g39_s1_betobetaa   # EoS actor NPC_BETOBETAA, layer 1
 end
 
 script g39_s1_betobetaa2   # EoS actor NPC_BETOBETAA2, layer 1
-    DEBUGINFO line=7188
+    DEBUGINFO line=8191
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 84
@@ -7201,7 +8204,7 @@ script g39_s1_betobetaa2   # EoS actor NPC_BETOBETAA2, layer 1
 end
 
 script g39_s1_betobetaa3   # EoS actor NPC_BETOBETAA3, layer 1
-    DEBUGINFO line=7204
+    DEBUGINFO line=8207
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 78
@@ -7210,7 +8213,7 @@ script g39_s1_betobetaa3   # EoS actor NPC_BETOBETAA3, layer 1
 end
 
 script g39_s1_betobetaa4   # EoS actor NPC_BETOBETAA4, layer 1
-    DEBUGINFO line=7213
+    DEBUGINFO line=8216
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 86
@@ -7219,7 +8222,7 @@ script g39_s1_betobetaa4   # EoS actor NPC_BETOBETAA4, layer 1
 end
 
 script g39_s1_betobetaa5   # EoS actor NPC_BETOBETAA5, layer 1
-    DEBUGINFO line=7222
+    DEBUGINFO line=8225
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 80
@@ -7228,7 +8231,7 @@ script g39_s1_betobetaa5   # EoS actor NPC_BETOBETAA5, layer 1
 end
 
 script g39_s1_betobeton   # EoS actor NPC_BETOBETON, layer 1
-    DEBUGINFO line=7231
+    DEBUGINFO line=8234
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BETOBETON id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7238,7 +8241,7 @@ script g39_s1_betobeton   # EoS actor NPC_BETOBETON, layer 1
 end
 
 script g39_s1_betobeton2   # EoS actor NPC_BETOBETON2, layer 1
-    DEBUGINFO line=7241
+    DEBUGINFO line=8244
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 90
@@ -7247,7 +8250,7 @@ script g39_s1_betobeton2   # EoS actor NPC_BETOBETON2, layer 1
 end
 
 script g39_s1_betobeton3   # EoS actor NPC_BETOBETON3, layer 1
-    DEBUGINFO line=7250
+    DEBUGINFO line=8253
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 92
@@ -7281,11 +8284,23 @@ end
 # group 40: EoS s31a3501 (D73P29A)
 # ------------------------------------------------------------------------
 
+script g40_s0_roam0   # EoS OBJECT002, standing
+    DEBUGINFO line=8288
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g40_s0_roam1   # EoS NPC_DERIBAADO, standing
+    DEBUGINFO line=8294
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g40_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=7285
+    DEBUGINFO line=8300
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     BGM_STOP
     PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=PAINED
     MSG_NPC who=SHEIMI text=" Oogh... They're much stronger\nthan I thought..."
@@ -7318,8 +8333,12 @@ script g40_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+objects g40_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=33.5 y=25 script=g40_s0_roam0
+end
+
 script g40_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=7322
+    DEBUGINFO line=8341
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7329,20 +8348,21 @@ script g40_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g40_s0_player   # the free roam's player
-    DEBUGINFO line=7332
+    DEBUGINFO line=8351
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g40_s0_partner   # the free roam's partner
-    DEBUGINFO line=7339
+    DEBUGINFO line=8358
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g40_s0_lives
+    actor kind=SKY_LIVES_DELIBIRD facing=SOUTH x=22 y=28.5 script=g40_s0_roam1   # EoS NPC_DERIBAADO
     actor kind=0 facing=NORTH x=27 y=35.5 script=g40_s0_player
     actor kind=34 facing=NORTH x=30 y=35.5 script=g40_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=SOUTH x=28.5 y=32.5 script=g40_s0_sheimi   # EoS NPC_SHEIMI
@@ -7353,7 +8373,7 @@ end
 # ------------------------------------------------------------------------
 
 script g41_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=7356
+    DEBUGINFO line=8376
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=BETOBETON id=SKY_LIVES_BETOBETON   # the text names it
@@ -7404,35 +8424,35 @@ script g41_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g41_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=7407
+    DEBUGINFO line=8427
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g41_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
-    DEBUGINFO line=7414
+    DEBUGINFO line=8434
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g41_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
-    DEBUGINFO line=7421
+    DEBUGINFO line=8441
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g41_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
-    DEBUGINFO line=7428
+    DEBUGINFO line=8448
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g41_s1_betobetaa   # EoS actor NPC_BETOBETAA, layer 1
-    DEBUGINFO line=7435
+    DEBUGINFO line=8455
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BETOBETAA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7440,35 +8460,35 @@ script g41_s1_betobetaa   # EoS actor NPC_BETOBETAA, layer 1
 end
 
 script g41_s1_betobetaa2   # EoS actor NPC_BETOBETAA2, layer 1
-    DEBUGINFO line=7443
+    DEBUGINFO line=8463
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g41_s1_betobetaa3   # EoS actor NPC_BETOBETAA3, layer 1
-    DEBUGINFO line=7450
+    DEBUGINFO line=8470
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g41_s1_betobetaa4   # EoS actor NPC_BETOBETAA4, layer 1
-    DEBUGINFO line=7457
+    DEBUGINFO line=8477
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g41_s1_betobetaa5   # EoS actor NPC_BETOBETAA5, layer 1
-    DEBUGINFO line=7464
+    DEBUGINFO line=8484
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g41_s1_betobeton   # EoS actor NPC_BETOBETON, layer 1
-    DEBUGINFO line=7471
+    DEBUGINFO line=8491
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BETOBETON id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7476,14 +8496,14 @@ script g41_s1_betobeton   # EoS actor NPC_BETOBETON, layer 1
 end
 
 script g41_s1_betobeton2   # EoS actor NPC_BETOBETON2, layer 1
-    DEBUGINFO line=7479
+    DEBUGINFO line=8499
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g41_s1_betobeton3   # EoS actor NPC_BETOBETON3, layer 1
-    DEBUGINFO line=7486
+    DEBUGINFO line=8506
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 64
@@ -7516,10 +8536,10 @@ end
 # ------------------------------------------------------------------------
 
 script g42_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=7519
+    DEBUGINFO line=8539
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KUCHIITO id=SKY_LIVES_KUCHIITO   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KINOGASSA id=SKY_LIVES_KINOGASSA   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=BETOBETAA id=SKY_LIVES_BETOBETAA   # the text names it
@@ -7817,7 +8837,7 @@ script g42_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g42_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=7820
+    DEBUGINFO line=8840
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7849,7 +8869,7 @@ script g42_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g42_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
-    DEBUGINFO line=7852
+    DEBUGINFO line=8872
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KINOGASSA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7875,7 +8895,7 @@ script g42_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
 end
 
 script g42_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
-    DEBUGINFO line=7878
+    DEBUGINFO line=8898
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 88
@@ -7900,7 +8920,7 @@ script g42_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
 end
 
 script g42_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
-    DEBUGINFO line=7903
+    DEBUGINFO line=8923
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KUCHIITO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7931,7 +8951,7 @@ script g42_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
 end
 
 script g42_s1_betobetaa   # EoS actor NPC_BETOBETAA, layer 1
-    DEBUGINFO line=7934
+    DEBUGINFO line=8954
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=BETOBETAA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -7954,7 +8974,7 @@ script g42_s1_betobetaa   # EoS actor NPC_BETOBETAA, layer 1
 end
 
 script g42_s1_betobetaa2   # EoS actor NPC_BETOBETAA2, layer 1
-    DEBUGINFO line=7957
+    DEBUGINFO line=8977
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 66
@@ -7982,7 +9002,7 @@ script g42_s1_betobetaa2   # EoS actor NPC_BETOBETAA2, layer 1
 end
 
 script g42_s1_betobetaa3   # EoS actor NPC_BETOBETAA3, layer 1
-    DEBUGINFO line=7985
+    DEBUGINFO line=9005
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 70
@@ -8004,7 +9024,7 @@ script g42_s1_betobetaa3   # EoS actor NPC_BETOBETAA3, layer 1
 end
 
 script g42_s1_betobetaa4   # EoS actor NPC_BETOBETAA4, layer 1
-    DEBUGINFO line=8007
+    DEBUGINFO line=9027
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 72
@@ -8029,7 +9049,7 @@ script g42_s1_betobetaa4   # EoS actor NPC_BETOBETAA4, layer 1
 end
 
 script g42_s1_betobetaa5   # EoS actor NPC_BETOBETAA5, layer 1
-    DEBUGINFO line=8032
+    DEBUGINFO line=9052
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 76
@@ -8055,7 +9075,7 @@ script g42_s1_betobetaa5   # EoS actor NPC_BETOBETAA5, layer 1
 end
 
 script g42_s1_betobeton   # EoS actor NPC_BETOBETON, layer 1
-    DEBUGINFO line=8058
+    DEBUGINFO line=9078
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 68
@@ -8078,7 +9098,7 @@ script g42_s1_betobeton   # EoS actor NPC_BETOBETON, layer 1
 end
 
 script g42_s1_betobeton2   # EoS actor NPC_BETOBETON2, layer 1
-    DEBUGINFO line=8081
+    DEBUGINFO line=9101
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 74
@@ -8100,7 +9120,7 @@ script g42_s1_betobeton2   # EoS actor NPC_BETOBETON2, layer 1
 end
 
 script g42_s1_betobeton3   # EoS actor NPC_BETOBETON3, layer 1
-    DEBUGINFO line=8103
+    DEBUGINFO line=9123
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     AWAIT_CUE 78
@@ -8144,7 +9164,7 @@ end
 # ------------------------------------------------------------------------
 
 script g43_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=8147
+    DEBUGINFO line=9167
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=KINOGASSA id=SKY_LIVES_KINOGASSA   # the text names it
@@ -8180,10 +9200,10 @@ end
 # ------------------------------------------------------------------------
 
 script g44_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=8183
+    DEBUGINFO line=9203
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KUCHIITO id=SKY_LIVES_KUCHIITO   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KINOGASSA id=SKY_LIVES_KINOGASSA   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=GOORIKII id=SKY_LIVES_GOORIKII   # the text names it
@@ -8275,7 +9295,7 @@ script g44_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g44_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=8278
+    DEBUGINFO line=9298
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8288,7 +9308,7 @@ script g44_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g44_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
-    DEBUGINFO line=8291
+    DEBUGINFO line=9311
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KINOGASSA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8317,7 +9337,7 @@ script g44_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
 end
 
 script g44_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
-    DEBUGINFO line=8320
+    DEBUGINFO line=9340
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=GOORIKII id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8340,7 +9360,7 @@ script g44_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
 end
 
 script g44_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
-    DEBUGINFO line=8343
+    DEBUGINFO line=9363
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KUCHIITO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8375,7 +9395,7 @@ end
 # ------------------------------------------------------------------------
 
 script g45_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=8378
+    DEBUGINFO line=9398
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=KINOGASSA id=SKY_LIVES_KINOGASSA   # the text names it
@@ -8406,10 +9426,10 @@ end
 # ------------------------------------------------------------------------
 
 script g46_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=8409
+    DEBUGINFO line=9429
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KUCHIITO id=SKY_LIVES_KUCHIITO   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=KINOGASSA id=SKY_LIVES_KINOGASSA   # the text names it
     UPDATE_NAME kind=ACTOR_TYPE who=GOORIKII id=SKY_LIVES_GOORIKII   # the text names it
@@ -8568,7 +9588,7 @@ script g46_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g46_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=8571
+    DEBUGINFO line=9591
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8594,7 +9614,7 @@ script g46_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g46_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
-    DEBUGINFO line=8597
+    DEBUGINFO line=9617
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KINOGASSA id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8610,7 +9630,7 @@ script g46_s0_kinogassa   # EoS actor NPC_KINOGASSA, layer 0
 end
 
 script g46_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
-    DEBUGINFO line=8613
+    DEBUGINFO line=9633
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=GOORIKII id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8624,7 +9644,7 @@ script g46_s0_goorikii   # EoS actor NPC_GOORIKII, layer 0
 end
 
 script g46_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
-    DEBUGINFO line=8627
+    DEBUGINFO line=9647
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=KUCHIITO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8650,7 +9670,7 @@ script g46_s0_kuchiito   # EoS actor NPC_KUCHIITO, layer 0
 end
 
 script g46_s1_sheimi   # EoS actor NPC_SHEIMI_FC, layer 1
-    DEBUGINFO line=8653
+    DEBUGINFO line=9673
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8680,10 +9700,10 @@ end
 # ------------------------------------------------------------------------
 
 script g47_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=8683
+    DEBUGINFO line=9703
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     # eos: back2_SetMode(5); (the top screen)
     SELECT_MAP SKY_SHAYMIN_PEAK_NIGHT
     # eos: supervision_Acting(0); (only the camera's performer)
@@ -8731,7 +9751,7 @@ end
 # ------------------------------------------------------------------------
 
 script g48_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=8734
+    DEBUGINFO line=9754
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -8850,7 +9870,7 @@ script g48_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g48_s0_player   # EoS actor PLAYER, layer 0
-    DEBUGINFO line=8853
+    DEBUGINFO line=9873
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8913,7 +9933,7 @@ script g48_s0_player   # EoS actor PLAYER, layer 0
 end
 
 script g48_s0_partner   # EoS actor ATTENDANT1, layer 0
-    DEBUGINFO line=8916
+    DEBUGINFO line=9936
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -8990,7 +10010,7 @@ end
 # ------------------------------------------------------------------------
 
 script g49_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=8993
+    DEBUGINFO line=10013
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_PEAK_STATION_5   # EoS: the scene goes on on the map as it is
@@ -9032,11 +10052,29 @@ end
 # group 50: EoS s31a3901 (D73P25A)
 # ------------------------------------------------------------------------
 
+script g50_s0_roam0   # EoS NPC_PINPUKU, standing
+    DEBUGINFO line=10056
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g50_s0_roam1   # EoS NPC_WATAKKO, standing
+    DEBUGINFO line=10062
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+script g50_s0_roam2   # EoS NPC_DONMERU, standing
+    DEBUGINFO line=10068
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g50_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9036
+    DEBUGINFO line=10074
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
-    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI_FC   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=SHEIMI id=SKY_LIVES_SHEIMI   # the text names it
     BGM_STOP
     PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=WORRIED
     MSG_NPC who=SHEIMI text=" Oogh...\nIt's hard to make progress..."
@@ -9162,7 +10200,7 @@ script g50_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g50_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
-    DEBUGINFO line=9165
+    DEBUGINFO line=10203
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=SHEIMI id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -9176,20 +10214,23 @@ script g50_s0_sheimi   # EoS actor NPC_SHEIMI, layer 0
 end
 
 script g50_s0_player   # the free roam's player
-    DEBUGINFO line=9179
+    DEBUGINFO line=10217
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 script g50_s0_partner   # the free roam's partner
-    DEBUGINFO line=9186
+    DEBUGINFO line=10224
     SELECT_ANIMATION 2
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     HALT
 end
 
 actors g50_s0_lives
+    actor kind=SKY_LIVES_HAPPINY facing=SOUTH x=37 y=25.5 script=g50_s0_roam0   # EoS NPC_PINPUKU
+    actor kind=SKY_LIVES_JUMPLUFF facing=SOUTH x=25 y=22.5 script=g50_s0_roam1   # EoS NPC_WATAKKO
+    actor kind=SKY_LIVES_NUMEL facing=EAST x=20 y=28.5 script=g50_s0_roam2   # EoS NPC_DONMERU
     actor kind=0 facing=NORTH x=27 y=31.5 script=g50_s0_player
     actor kind=34 facing=NORTH x=30 y=31.5 script=g50_s0_partner
     actor kind=SKY_LIVES_SHEIMI facing=SOUTH x=28.5 y=28.5 script=g50_s0_sheimi   # EoS NPC_SHEIMI
@@ -9200,7 +10241,7 @@ end
 # ------------------------------------------------------------------------
 
 script g51_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
-    DEBUGINFO line=9203
+    DEBUGINFO line=10244
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
@@ -9229,7 +10270,7 @@ script g51_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
 end
 
 script g51_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
-    DEBUGINFO line=9232
+    DEBUGINFO line=10273
     SELECT_ANIMATION 2
     UPDATE_NAME kind=ACTOR_SELF who=CHIMECHO id=0x0
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
@@ -9344,7 +10385,7 @@ sectors g8
 end
 
 sectors g9
-    sector actors=g9_s0_lives station=9
+    sector actors=g9_s0_lives objects=g9_s0_objs station=9
 end
 
 sectors g10
@@ -9352,11 +10393,11 @@ sectors g10
 end
 
 sectors g11
-    sector actors=g11_s0_lives station=11
+    sector actors=g11_s0_lives objects=g11_s0_objs station=11
 end
 
 sectors g12
-    sector actors=g12_s0_lives station=12
+    sector actors=g12_s0_lives objects=g12_s0_objs station=12
 end
 
 sectors g13
@@ -9364,11 +10405,11 @@ sectors g13
 end
 
 sectors g14
-    sector actors=g14_s0_lives station=14
+    sector actors=g14_s0_lives objects=g14_s0_objs station=14
 end
 
 sectors g15
-    sector actors=g15_s0_lives station=15
+    sector actors=g15_s0_lives objects=g15_s0_objs station=15
 end
 
 sectors g16
@@ -9376,11 +10417,11 @@ sectors g16
 end
 
 sectors g17
-    sector actors=g17_s0_lives station=17
+    sector actors=g17_s0_lives objects=g17_s0_objs station=17
 end
 
 sectors g18
-    sector actors=g18_s0_lives station=18
+    sector actors=g18_s0_lives objects=g18_s0_objs station=18
 end
 
 sectors g19
@@ -9388,11 +10429,11 @@ sectors g19
 end
 
 sectors g20
-    sector actors=g20_s0_lives station=20
+    sector actors=g20_s0_lives objects=g20_s0_objs station=20
 end
 
 sectors g21
-    sector actors=g21_s0_lives station=21
+    sector actors=g21_s0_lives objects=g21_s0_objs station=21
 end
 
 sectors g22
@@ -9405,7 +10446,7 @@ sectors g23
 end
 
 sectors g24
-    sector actors=g24_s0_lives station=24
+    sector actors=g24_s0_lives objects=g24_s0_objs station=24
 end
 
 sectors g25
@@ -9413,11 +10454,11 @@ sectors g25
 end
 
 sectors g26
-    sector actors=g26_s0_lives station=26
+    sector actors=g26_s0_lives objects=g26_s0_objs station=26
 end
 
 sectors g27
-    sector actors=g27_s0_lives station=27
+    sector actors=g27_s0_lives objects=g27_s0_objs station=27
 end
 
 sectors g28
@@ -9425,23 +10466,23 @@ sectors g28
 end
 
 sectors g29
-    sector actors=g29_s0_lives station=29
+    sector actors=g29_s0_lives objects=g29_s0_objs station=29
 end
 
 sectors g30
-    sector actors=g30_s0_lives station=30
+    sector actors=g30_s0_lives objects=g30_s0_objs station=30
 end
 
 sectors g31
-    sector actors=g31_s0_lives station=31
+    sector actors=g31_s0_lives objects=g31_s0_objs station=31
 end
 
 sectors g32
-    sector actors=g32_s0_lives station=32
+    sector actors=g32_s0_lives objects=g32_s0_objs station=32
 end
 
 sectors g33
-    sector actors=g33_s0_lives station=33
+    sector actors=g33_s0_lives objects=g33_s0_objs station=33
     sector actors=g33_s1_lives
 end
 
@@ -9450,11 +10491,11 @@ sectors g34
 end
 
 sectors g35
-    sector actors=g35_s0_lives station=35
+    sector actors=g35_s0_lives objects=g35_s0_objs station=35
 end
 
 sectors g36
-    sector actors=g36_s0_lives station=36
+    sector actors=g36_s0_lives objects=g36_s0_objs station=36
 end
 
 sectors g37
@@ -9462,7 +10503,7 @@ sectors g37
 end
 
 sectors g38
-    sector actors=g38_s0_lives station=38
+    sector actors=g38_s0_lives objects=g38_s0_objs station=38
 end
 
 sectors g39
@@ -9471,7 +10512,7 @@ sectors g39
 end
 
 sectors g40
-    sector actors=g40_s0_lives station=40
+    sector actors=g40_s0_lives objects=g40_s0_objs station=40
 end
 
 sectors g41

@@ -215,6 +215,16 @@ extern const RGB_Struct gD31p31a1Pal[];
 extern const SiroArchive gAxP14p01a1;
 extern const RGB_Struct gP14p01a1Pal[];
 extern const SiroArchive gAxStrawbed;
+extern const SiroArchive gAxPeakprop1;
+extern const RGB_Struct gPeakprop1Pal[];
+extern const SiroArchive gAxPeakprop2;
+extern const SiroArchive gAxPeakprop3;
+extern const SiroArchive gAxPeakprop4;
+extern const SiroArchive gAxPeakprop5;
+extern const SiroArchive gAxPeakprop6;
+extern const SiroArchive gAxPeakprop7;
+extern const SiroArchive gAxPeakfire;
+extern const RGB_Struct gPeakfirePal[];
 #endif
 extern const SiroArchive gAxFlag00;
 extern const RGB_Struct gFlag01Pal[];

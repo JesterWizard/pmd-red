@@ -158,6 +158,14 @@
 #define SKY_OBJ_D31P31A1         191 /* EoS GROUND/d31p31a1.wan: graduation exam: the clearing's object */
 #define SKY_OBJ_P14P01A1         192 /* EoS GROUND/p14p01a1.wan: graduation exam: Luminous Spring's light */
 #define SKY_OBJ_H02P99A1         193 /* EoS GROUND/h02p99a1.wan: Sharpedo Bluff: the team's straw beds */
+#define SKY_OBJ_PEAK_PROP_1      194 /* EoS GROUND/d73p28a1.wan: Sky Peak station prop */
+#define SKY_OBJ_PEAK_PROP_2      195 /* EoS GROUND/d73p28a2.wan: Sky Peak station prop */
+#define SKY_OBJ_PEAK_PROP_3      196 /* EoS GROUND/d73p28a3.wan: Sky Peak station prop */
+#define SKY_OBJ_PEAK_PROP_4      197 /* EoS GROUND/d73p28a6.wan: Sky Peak station prop */
+#define SKY_OBJ_PEAK_PROP_5      198 /* EoS GROUND/d73p28a7.wan: Sky Peak station prop */
+#define SKY_OBJ_PEAK_PROP_6      199 /* EoS GROUND/d73p28a8.wan: Sky Peak station prop */
+#define SKY_OBJ_PEAK_PROP_7      200 /* EoS GROUND/d73p28a9.wan: Sky Peak station prop */
+#define SKY_OBJ_PEAK_CAMPFIRE    201 /* EoS GROUND/p19p02a1.wan: Sky Peak 8th station campfire */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -318,9 +326,16 @@
 #define SKY_LIVES_BETOBETON        273
 #define SKY_LIVES_BETOBETON2       274
 #define SKY_LIVES_BETOBETON3       275
+#define SKY_LIVES_HAPPINY           276 /* NPC_PINPUKU (Sky Peak's stations) */
+#define SKY_LIVES_JUMPLUFF          277 /* NPC_WATAKKO (Sky Peak's stations) */
+#define SKY_LIVES_NUMEL             278 /* NPC_DONMERU (Sky Peak's stations) */
+#define SKY_LIVES_DELIBIRD          279 /* NPC_DERIBAADO (Sky Peak's stations) */
+#define SKY_LIVES_DRIFBLIM          280 /* NPC_FUWARAIDO (Sky Peak's stations) */
+#define SKY_LIVES_EXEGGCUTE         281 /* NPC_TAMATAMA (Sky Peak's stations) */
+#define SKY_LIVES_PELIPPER          282 /* NPC_PERIPPAA1 (Sky Peak's stations) */
 /* Kinds from 256 on: GroundLivesData.kind is a u16 in the sky build, so the
  * next actor takes the next number (SKY_LIVES_KIND_COUNT with it). 178 is free. */
-#define SKY_LIVES_KIND_COUNT 129
+#define SKY_LIVES_KIND_COUNT 136
 
 #ifndef __ASSEMBLER__
 #include "global.h"

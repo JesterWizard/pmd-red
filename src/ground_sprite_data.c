@@ -123,6 +123,8 @@ const char *const gUnknown_81178F4[] = {
     "v26p10a1c", /* 116: 0x174 */
     "d31p31a1c", /* 117: 0x175 */
     "p14p01a1c", /* 118: 0x176 */
+    "peakprop1c", /* 119: 0x177 */
+    "peakfirec", /* 120: 0x178 */
 #endif
     NULL
 };
@@ -462,6 +464,22 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 4, 0x176, "p14p01a1p" },
     /* Sharpedo Bluff: the team's straw beds (EoS GROUND/h02p99a1.wan) */
     { 2, 0x004, "strawbedp" },
+    /* Sky Peak station prop (EoS GROUND/d73p28a1.wan) */
+    { 3, 0x177, "peakprop1p" },
+    /* Sky Peak station prop (EoS GROUND/d73p28a2.wan) */
+    { 5, 0x177, "peakprop2p" },
+    /* Sky Peak station prop (EoS GROUND/d73p28a3.wan) */
+    { 2, 0x177, "peakprop3p" },
+    /* Sky Peak station prop (EoS GROUND/d73p28a6.wan) */
+    { 2, 0x177, "peakprop4p" },
+    /* Sky Peak station prop (EoS GROUND/d73p28a7.wan) */
+    { 2, 0x177, "peakprop5p" },
+    /* Sky Peak station prop (EoS GROUND/d73p28a8.wan) */
+    { 2, 0x177, "peakprop6p" },
+    /* Sky Peak station prop (EoS GROUND/d73p28a9.wan) */
+    { 1, 0x177, "peakprop7p" },
+    /* Sky Peak 8th station campfire (EoS GROUND/p19p02a1.wan) */
+    { 2, 0x178, "peakfirep" },
 #endif
     { -1, 0x000, NULL }
 };

@@ -145,4 +145,12 @@
 #include "data/ornament/d31p31a1.h"
 #include "data/ornament/p14p01a1.h"
 #include "data/ornament/strawbed.h"
+#include "data/ornament/peakprop1.h"
+#include "data/ornament/peakprop2.h"
+#include "data/ornament/peakprop3.h"
+#include "data/ornament/peakprop4.h"
+#include "data/ornament/peakprop5.h"
+#include "data/ornament/peakprop6.h"
+#include "data/ornament/peakprop7.h"
+#include "data/ornament/peakfire.h"
 #endif
