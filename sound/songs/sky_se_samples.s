@@ -671,6 +671,33 @@ sky_se073_wav_000_0:
 	.incbin	"sound/direct_sound_samples/sky/se073_000.bin"
 
 	.align	2
+	.global	sky_se074_wav_000_0
+sky_se074_wav_000_0:
+	.hword	0x0000, 0x4000
+	.word	18593146 @ 18157.37 Hz at key 60
+	.word	73 @ loop start
+	.word	8257 @ size
+	.incbin	"sound/direct_sound_samples/sky/se074_000.bin"
+
+	.align	2
+	.global	sky_se075_wav_000_0
+sky_se075_wav_000_0:
+	.hword	0x0000, 0x4000
+	.word	18591454 @ 18155.72 Hz at key 60
+	.word	151 @ loop start
+	.word	7438 @ size
+	.incbin	"sound/direct_sound_samples/sky/se075_000.bin"
+
+	.align	2
+	.global	sky_se076_wav_000_0
+sky_se076_wav_000_0:
+	.hword	0x0000, 0x4000
+	.word	18592101 @ 18156.35 Hz at key 60
+	.word	67 @ loop start
+	.word	10090 @ size
+	.incbin	"sound/direct_sound_samples/sky/se076_000.bin"
+
+	.align	2
 	.global	sky_se077_wav_000_0
 sky_se077_wav_000_0:
 	.hword	0x0000, 0x0000
@@ -705,6 +732,15 @@ sky_se081_wav_000_0:
 	.word	1446 @ loop start
 	.word	5779 @ size
 	.incbin	"sound/direct_sound_samples/sky/se081_000.bin"
+
+	.align	2
+	.global	sky_se086_wav_000_0
+sky_se086_wav_000_0:
+	.hword	0x0000, 0x4000
+	.word	24818872 @ 24237.18 Hz at key 60
+	.word	242 @ loop start
+	.word	8567 @ size
+	.incbin	"sound/direct_sound_samples/sky/se086_000.bin"
 
 	.align	2
 	.global	sky_se123_wav_000_0

@@ -2940,6 +2940,126 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Luminous Spring"),
     },
+    [MAP_SKY_SHAYMIN_WAY] = {
+        /* EoS V37P01A: Sky Peak: the way there; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SHAYMIN_WAY,
+        .unk6 = -1,
+        .text = _("Sky Peak"),
+    },
+    [MAP_SKY_SHAYMIN_PEAK_SKY] = {
+        /* EoS V37P02A: the flower field under the sky; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SHAYMIN_PEAK_SKY,
+        .unk6 = -1,
+        .text = _("Sky Peak Summit"),
+    },
+    [MAP_SKY_SHAYMIN_PEAK_NIGHT] = {
+        /* EoS V37P03A: the flower field above the clouds; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SHAYMIN_PEAK_NIGHT,
+        .unk6 = -1,
+        .text = _("Sky Peak Summit"),
+    },
+    [MAP_SKY_SHAYMIN_VILLAGE] = {
+        /* EoS D73P11A: Shaymin Village; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SHAYMIN_VILLAGE,
+        .unk6 = -1,
+        .text = _("Shaymin Village"),
+    },
+    [MAP_SKY_PEAK_STATION_1] = {
+        /* EoS D73P21A: Sky Peak 2nd station */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PEAK_STATION_1,
+        .unk6 = -1,
+        .text = _("2nd Station Clearing"),
+    },
+    [MAP_SKY_PEAK_STATION_2] = {
+        /* EoS D73P22A: Sky Peak 3rd station */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PEAK_STATION_2,
+        .unk6 = -1,
+        .text = _("3rd Station Clearing"),
+    },
+    [MAP_SKY_PEAK_STATION_3] = {
+        /* EoS D73P23A: Sky Peak 4th station */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PEAK_STATION_3,
+        .unk6 = -1,
+        .text = _("4th Station Clearing"),
+    },
+    [MAP_SKY_PEAK_STATION_4] = {
+        /* EoS D73P24A: Sky Peak 5th station */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PEAK_STATION_4,
+        .unk6 = -1,
+        .text = _("5th Station Clearing"),
+    },
+    [MAP_SKY_PEAK_STATION_5] = {
+        /* EoS D73P25A: Sky Peak 6th station */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PEAK_STATION_5,
+        .unk6 = -1,
+        .text = _("6th Station Clearing"),
+    },
+    [MAP_SKY_PEAK_STATION_6] = {
+        /* EoS D73P26A: Sky Peak 7th station */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PEAK_STATION_6,
+        .unk6 = -1,
+        .text = _("7th Station Clearing"),
+    },
+    [MAP_SKY_PEAK_STATION_7] = {
+        /* EoS D73P27A: Sky Peak 8th station */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PEAK_STATION_7,
+        .unk6 = -1,
+        .text = _("8th Station Clearing"),
+    },
+    [MAP_SKY_PEAK_STATION_8] = {
+        /* EoS D73P28A: Sky Peak 9th station; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PEAK_STATION_8,
+        .unk6 = -1,
+        .text = _("9th Station Clearing"),
+    },
+    [MAP_SKY_PEAK_SUMMIT_WAY] = {
+        /* EoS D73P29A: Sky Peak summit way */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PEAK_SUMMIT_WAY,
+        .unk6 = -1,
+        .text = _("Final Station Clearing"),
+    },
+    [MAP_SKY_PEAK_SUMMIT_GROUND] = {
+        /* EoS D73P31A: Sky Peak summit; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PEAK_SUMMIT_GROUND,
+        .unk6 = -1,
+        .text = _("Sky Peak Summit"),
+    },
+    [MAP_SKY_PEAK_SUMMIT_SLUDGE] = {
+        /* EoS D73P41A: Sky Peak summit, fouled */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PEAK_SUMMIT_SLUDGE,
+        .unk6 = -1,
+        .text = _("Sky Peak Summit"),
+    },
     [MAP_SKY_RETURN_ISLE] = {
         /* EoS V26P10A: the isle below (EoS V26P10A); unk0 6: dual BG layers */
         .unk0 = 6,
@@ -4290,6 +4410,33 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .mapFileTableId = MAP_FILE_ID_SKY_FUTURE_VIEW,
         .unk6 = -1,
         .text = _("???"),
+    },
+    [MAP_SKY_CROSSROADS_PEAK] = {
+        /* MAP_SKY_CROSSROADS's files; a map id of its own so that SELECT_MAP
+         * selects Sky Peak's station (gs208) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CROSSROADS,
+        .unk6 = -1,
+        .text = _("Crossroads"),
+    },
+    [MAP_SKY_SPINDA_CAFE_PEAK] = {
+        /* MAP_SKY_SPINDA_CAFE_EV's files; a map id of its own so that SELECT_MAP
+         * selects Sky Peak's station (gs208) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SPINDA_CAFE,
+        .unk6 = -1,
+        .text = _("Spinda's Café"),
+    },
+    [MAP_SKY_BLUFF_INSIDE_PEAK] = {
+        /* MAP_SKY_BLUFF_INSIDE's files; a map id of its own so that SELECT_MAP
+         * selects Sky Peak's station (gs208) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BLUFF_INSIDE,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
     },
 #endif
 };

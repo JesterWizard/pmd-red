@@ -191,22 +191,22 @@ song seq_486,  4,  4
 song seq_487,  5,  5
 song sky_se_1903,  5,  5    @ 488: SE_NUM_EVENT_MAIN01_WARP
 song seq_489,  5,  5
-song seq_490,  5,  5
-song seq_491,  5,  5
-song seq_492,  5,  5
+song sky_se_2b02,  5,  5    @ 490: SE_NUM_EV_S30_MASKIPPA_01_3
+song sky_se_2b03,  5,  5    @ 491: SE_NUM_EV_S30_BETOBETA_01
+song sky_se_2b04,  5,  5    @ 492: SE_NUM_EV_S30_BETOBETA_02_2
 song seq_493,  5,  5
-song seq_494,  5,  5
-song seq_495,  5,  5
-song empty_song,  0,  0
-song seq_497,  3,  3
-song seq_498,  3,  3
-song seq_499,  5,  5
+song sky_se_2b05,  5,  5    @ 494: SE_NUM_EV_S30_BETOBETA_THREAT_2
+song sky_se_2b06,  5,  5    @ 495: SE_NUM_EV_S30_SYAYMIN_01
+song sky_se_2b07,  5,  5    @ 496: SE_NUM_EV_S30_SYAYMIN_02
+song seq_497,  5,  5
+song sky_se_2b08,  5,  5    @ 498: SE_NUM_EV_S30_SYAYMIN_03
+song sky_se_2b09,  5,  5    @ 499: SE_NUM_EV_S30_SYAYMIN_TOP
 song seq_500,  5,  5
 song seq_501,  5,  5
 song seq_502,  5,  5
-song seq_503,  5,  5
+song sky_se_2b0a,  5,  5    @ 503: SE_NUM_EV_S30_SYAYMIN_CHANGE
 song seq_504,  5,  5
-song seq_505,  5,  5
+song sky_se_2b0b,  5,  5    @ 505: SE_NUM_EV_S30_SYAYMIN_FRY
 song seq_506,  5,  5
 song seq_507,  5,  5
 song seq_508,  5,  5

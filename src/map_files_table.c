@@ -2706,5 +2706,110 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EP1402Am",
         .bpaFileNames = {"EP1401A1", NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_SHAYMIN_WAY] = {
+        /* v37p01a: Sky Peak: the way there */
+        .bplFileName = "EV3701A",
+        .bpcFileName = "EV3701Ac",
+        .bmaFileName = "EV3701Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_SHAYMIN_PEAK_SKY] = {
+        /* v37p02a: the flower field under the sky */
+        .bplFileName = "EV3702A",
+        .bpcFileName = "EV3702Ac",
+        .bmaFileName = "EV3702Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_SHAYMIN_PEAK_NIGHT] = {
+        /* v37p03a: the flower field above the clouds */
+        .bplFileName = "EV3703A",
+        .bpcFileName = "EV3703Ac",
+        .bmaFileName = "EV3703Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_SHAYMIN_VILLAGE] = {
+        /* d73p11a: Shaymin Village */
+        .bplFileName = "ED7311A",
+        .bpcFileName = "ED7311Ac",
+        .bmaFileName = "ED7311Am",
+        .bpaFileNames = {"ED7311A1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_PEAK_STATION_1] = {
+        /* d73p21a: Sky Peak 2nd station */
+        .bplFileName = "ED7321A",
+        .bpcFileName = "ED7321Ac",
+        .bmaFileName = "ED7321Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_PEAK_STATION_2] = {
+        /* d73p22a: Sky Peak 3rd station */
+        .bplFileName = "ED7322A",
+        .bpcFileName = "ED7322Ac",
+        .bmaFileName = "ED7322Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_PEAK_STATION_3] = {
+        /* d73p23a: Sky Peak 4th station */
+        .bplFileName = "ED7323A",
+        .bpcFileName = "ED7323Ac",
+        .bmaFileName = "ED7323Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_PEAK_STATION_4] = {
+        /* d73p24a: Sky Peak 5th station */
+        .bplFileName = "ED7324A",
+        .bpcFileName = "ED7324Ac",
+        .bmaFileName = "ED7324Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_PEAK_STATION_5] = {
+        /* d73p25a: Sky Peak 6th station */
+        .bplFileName = "ED7325A",
+        .bpcFileName = "ED7325Ac",
+        .bmaFileName = "ED7325Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_PEAK_STATION_6] = {
+        /* d73p26a: Sky Peak 7th station */
+        .bplFileName = "ED7326A",
+        .bpcFileName = "ED7326Ac",
+        .bmaFileName = "ED7326Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_PEAK_STATION_7] = {
+        /* d73p27a: Sky Peak 8th station */
+        .bplFileName = "ED7327A",
+        .bpcFileName = "ED7327Ac",
+        .bmaFileName = "ED7327Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_PEAK_STATION_8] = {
+        /* d73p28a: Sky Peak 9th station */
+        .bplFileName = "ED7328A",
+        .bpcFileName = "ED7328Ac",
+        .bmaFileName = "ED7328Am",
+        .bpaFileNames = {"ED7328A1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_PEAK_SUMMIT_WAY] = {
+        /* d73p29a: Sky Peak summit way */
+        .bplFileName = "ED7329A",
+        .bpcFileName = "ED7329Ac",
+        .bmaFileName = "ED7329Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_PEAK_SUMMIT_GROUND] = {
+        /* d73p31a: Sky Peak summit */
+        .bplFileName = "ED7331A",
+        .bpcFileName = "ED7331Ac",
+        .bmaFileName = "ED7331Am",
+        .bpaFileNames = {"ED7331A1", NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_PEAK_SUMMIT_SLUDGE] = {
+        /* d73p41a: Sky Peak summit, fouled */
+        .bplFileName = "ED7341A",
+        .bpcFileName = "ED7341Ac",
+        .bmaFileName = "ED7341Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

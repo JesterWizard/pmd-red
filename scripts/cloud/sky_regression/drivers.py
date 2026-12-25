@@ -2391,6 +2391,27 @@ def graduation(run):
     yield from d.idle(60)
 
 
+def skypeak(run):
+    """Sky Peak's scenes from the start (DEBUG_BOOT_EVENT=SKY_PEAK_START
+    DEBUG_BOOT_SCENARIO=29,5): all of EoS's S31 scripts to the demo end. Posts
+    "peak_done": the scenes' maps on the way, and where it ended."""
+    d = D(run)
+    game = run.game
+    maps, reset = set(), []
+
+    def done(f):
+        if f.n % 20 == 0:
+            name = game.map_name(f)
+            if name.startswith("MAP_LOGO") and "MAP_SKY_SPINDA_CAFE_PEAK" in maps:
+                reset.append(f.n)   # the game restarted: a crash
+            maps.add(name)
+        return bool(reset) or (game.map_name(f) in CROSSROADS and game.ground_free(f))
+
+    f = yield from ch3_story(d, done, free_frames=None, limit=300000)
+    d.post("peak_done", (f is not None and not reset, sorted(m for m in maps if m and m.startswith("MAP_")), game.map_name(d.f)))
+    yield from d.idle(60)
+
+
 def gradfaint(run):
     """Beaten back out of Mystifying Forest (DEBUG_BOOT_EVENT=
     SKY_GRAD_GETOUT_EVENT DEBUG_BOOT_SCENARIO=29,3): s01p0401, s01p0501 and

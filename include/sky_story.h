@@ -298,9 +298,29 @@
 #define SKY_LIVES_OMASTAR2        254 /* NPC_OMUSUTAA2 */
 /* Chapter 20 (documentation/Features/SkyChapter20.md): Primal Dialga */
 #define SKY_LIVES_DARK_DIARUGA    255 /* NPC_DARK_DIARUGA (also NPC_DIARUGA: one kind byte) */
+/* Sky Peak (documentation/Features/SkyPeak.md) */
+#define SKY_LIVES_SHEIMI           257
+#define SKY_LIVES_SHEIMI_FC        258
+#define SKY_LIVES_KINOGASSA        259
+#define SKY_LIVES_GOORIKII         260
+#define SKY_LIVES_KUCHIITO         261
+#define SKY_LIVES_DENRYUU          262
+#define SKY_LIVES_MASUKIPPA        263
+#define SKY_LIVES_MASUKIPPA2       264
+#define SKY_LIVES_MASUKIPPA3       265
+#define SKY_LIVES_MASUKIPPA4       266
+#define SKY_LIVES_MASUKIPPA5       267
+#define SKY_LIVES_BETOBETAA        268
+#define SKY_LIVES_BETOBETAA2       269
+#define SKY_LIVES_BETOBETAA3       270
+#define SKY_LIVES_BETOBETAA4       271
+#define SKY_LIVES_BETOBETAA5       272
+#define SKY_LIVES_BETOBETON        273
+#define SKY_LIVES_BETOBETON2       274
+#define SKY_LIVES_BETOBETON3       275
 /* Kinds from 256 on: GroundLivesData.kind is a u16 in the sky build, so the
  * next actor takes the next number (SKY_LIVES_KIND_COUNT with it). 178 is free. */
-#define SKY_LIVES_KIND_COUNT 110
+#define SKY_LIVES_KIND_COUNT 129
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -644,6 +664,23 @@ extern u8 gSkyBossExp;
 #define SE_SKY_EVENT_EFF_SHINKA              459 /* SE_NUM_EVENT_EFF_SHINKA (0x140F) */
 #define SE_SKY_EVENT_SUB01_ANA_02            460 /* SE_NUM_EVENT_SUB01_ANA_02 (0x1F02) */
 #define SE_SKY_EVENT_SUB01_TAIATARI          462 /* SE_NUM_EVENT_SUB01_TAIATARI (0x1F06) */
+#define SE_SKY_EV_S30_MASKIPPA_01_3          490 /* SE_NUM_EV_S30_MASKIPPA_01_3 (0x2b02) */
+#define SE_SKY_EV_S30_BETOBETA_01            491 /* SE_NUM_EV_S30_BETOBETA_01 (0x2b03) */
+#define SE_SKY_EV_S30_BETOBETA_02_2          492 /* SE_NUM_EV_S30_BETOBETA_02_2 (0x2b04) */
+#define SE_SKY_EV_S30_BETOBETA_THREAT_2      494 /* SE_NUM_EV_S30_BETOBETA_THREAT_2 (0x2b05) */
+#define SE_SKY_EV_S30_SYAYMIN_01             495 /* SE_NUM_EV_S30_SYAYMIN_01 (0x2b06) */
+#define SE_SKY_EV_S30_SYAYMIN_02             496 /* SE_NUM_EV_S30_SYAYMIN_02 (0x2b07) */
+#define SE_SKY_EV_S30_SYAYMIN_03             498 /* SE_NUM_EV_S30_SYAYMIN_03 (0x2b08) */
+#define SE_SKY_EV_S30_SYAYMIN_TOP            499 /* SE_NUM_EV_S30_SYAYMIN_TOP (0x2b09) */
+#define SE_SKY_EV_S30_SYAYMIN_CHANGE         503 /* SE_NUM_EV_S30_SYAYMIN_CHANGE (0x2b0a) */
+#define SE_SKY_EV_S30_SYAYMIN_FRY            505 /* SE_NUM_EV_S30_SYAYMIN_FRY (0x2b0b) */
+#define MUS_SKY_SHAYMIN_VILLAGE              1012 /* EoS BGM_SHAYMIN_VILLAGE (Sky Jukebox) */
+#define MUS_SKY_SKY_PEAK_FOREST              1013 /* EoS BGM_SKY_PEAK_FOREST (Sky Jukebox) */
+#define MUS_SKY_SKY_PEAK_CAVE                1014 /* EoS BGM_SKY_PEAK_CAVE (Sky Jukebox) */
+#define MUS_SKY_SKY_PEAK_PRAIRIE             1015 /* EoS BGM_SKY_PEAK_PRAIRIE (Sky Jukebox) */
+#define MUS_SKY_SKY_PEAK_SNOWFIELD           1017 /* EoS BGM_SKY_PEAK_SNOWFIELD (Sky Jukebox) */
+#define MUS_SKY_SKY_PEAK_FINAL_PASS          1018 /* EoS BGM_SKY_PEAK_FINAL_PASS (Sky Jukebox) */
+#define MUS_SKY_SYMPATHY                     1035 /* EoS BGM_SYMPATHY (Sky Jukebox) */
 #define MUS_SKY_GROWING_ANXIETY             948 /* EoS BGM_GROWING_ANXIETY */
 #define MUS_SKY_OH_NO                       949 /* EoS BGM_OH_NO */
 #define MUS_SKY_TIME_GEAR_REMIX             951 /* EoS BGM_TIME_GEAR_REMIX */
@@ -1459,6 +1496,8 @@ void GroundMap_SkyBackEffect(s32 effect);
  * EVENT_S01_01 .. _12. */
 #define SKY_GRAD_START                   EVENT_S05E01A_L002
 #define SKY_GRAD_GETOUT_EVENT            EVENT_S08E01A_L003
+/* Sky Peak's scenes (src/data/ground/sky/sky_peak_events.h): EoS EVENT_S31. */
+#define SKY_PEAK_START                   EVENT_S05E01A_L002L
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
  * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending

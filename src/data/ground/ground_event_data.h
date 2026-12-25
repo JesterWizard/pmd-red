@@ -2128,6 +2128,7 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L002[] = { /* 0x8125270
 #include "sky/sky_ch19_events.h"
 #include "sky/sky_ch20_events.h"
 #include "sky/sky_graduation_events.h"
+#include "sky/sky_peak_events.h"
 #include "sky/sky_ch21_events.h"
 #include "sky/sky_cafe_events.h"
 
@@ -6351,7 +6352,11 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
 #else
     [EVENT_S05E01A_L002] =           { EVENT_S05E01A_L002,           SCRIPT_TYPE_12, _("EVENT_S05E01A_L002"),           s_script_EVENT_S05E01A_L002           },
 #endif
+#ifdef SKY_STORY
+    [EVENT_S05E01A_L002L] = { EVENT_S05E01A_L002L, SCRIPT_TYPE_10, _("EVENT_S05E01A_L002L"), s_script_SKY_PEAK_START },
+#else
     [EVENT_S05E01A_L002L] =          { EVENT_S05E01A_L002L,          SCRIPT_TYPE_12, _("EVENT_S05E01A_L002L"),          s_script_EVENT_S05E01A_L002L          },
+#endif
     [EVENT_S06E01A_START] =          { EVENT_S06E01A_START,          SCRIPT_TYPE_11, _("EVENT_S06E01A_START"),          s_script_EVENT_S06E01A_START          },
     [EVENT_S06E01A_CONTINUE] =       { EVENT_S06E01A_CONTINUE,       SCRIPT_TYPE_11, _("EVENT_S06E01A_CONTINUE"),       s_script_EVENT_S06E01A_CONTINUE       },
     [EVENT_S06E01A_END] =            { EVENT_S06E01A_END,            SCRIPT_TYPE_11, _("EVENT_S06E01A_END"),            s_script_EVENT_S06E01A_END            },

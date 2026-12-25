@@ -579,6 +579,24 @@ enum GroundMapID
     MAP_SKY_MYSTIFYING_DEPTHS,  /* EoS D31P41A: the graduation exam's depths */
     MAP_SKY_LUMINOUS_SPRING,  /* EoS P14P01A: the graduation exam's spring */
     MAP_SKY_LUMINOUS_SPRING_2,  /* EoS P14P01A2: the graduation exam's spring2 */
+    MAP_SKY_SHAYMIN_WAY,  /* EoS V37P01A: Sky Peak: the way there */
+    MAP_SKY_SHAYMIN_PEAK_SKY,  /* EoS V37P02A: the flower field under the sky */
+    MAP_SKY_SHAYMIN_PEAK_NIGHT,  /* EoS V37P03A: the flower field above the clouds */
+    MAP_SKY_SHAYMIN_VILLAGE,  /* EoS D73P11A: Shaymin Village */
+    MAP_SKY_PEAK_STATION_1,  /* EoS D73P21A: Sky Peak 2nd station */
+    MAP_SKY_PEAK_STATION_2,  /* EoS D73P22A: Sky Peak 3rd station */
+    MAP_SKY_PEAK_STATION_3,  /* EoS D73P23A: Sky Peak 4th station */
+    MAP_SKY_PEAK_STATION_4,  /* EoS D73P24A: Sky Peak 5th station */
+    MAP_SKY_PEAK_STATION_5,  /* EoS D73P25A: Sky Peak 6th station */
+    MAP_SKY_PEAK_STATION_6,  /* EoS D73P26A: Sky Peak 7th station */
+    MAP_SKY_PEAK_STATION_7,  /* EoS D73P27A: Sky Peak 8th station */
+    MAP_SKY_PEAK_STATION_8,  /* EoS D73P28A: Sky Peak 9th station */
+    MAP_SKY_PEAK_SUMMIT_WAY,  /* EoS D73P29A: Sky Peak summit way */
+    MAP_SKY_PEAK_SUMMIT_GROUND,  /* EoS D73P31A: Sky Peak summit */
+    MAP_SKY_PEAK_SUMMIT_SLUDGE,  /* EoS D73P41A: Sky Peak summit, fouled */
+    MAP_SKY_SPINDA_CAFE_PEAK,
+    MAP_SKY_BLUFF_INSIDE_PEAK,
+    MAP_SKY_CROSSROADS_PEAK,
     MAP_SKY_GUILD_B2F_GRAD,  /* MAP_SKY_GUILD_B2F's files, on station gs207 */
     MAP_SKY_TREASURE_TOWN_SQUARE_GRAD,  /* MAP_SKY_TREASURE_TOWN_SQUARE's files, on station gs207 */
     MAP_SKY_BLUFF_INSIDE_GRAD,  /* MAP_SKY_BLUFF_INSIDE's files, on station gs207 */

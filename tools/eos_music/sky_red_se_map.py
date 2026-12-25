@@ -595,6 +595,16 @@ SE_MAP = {
     454: (0x210A, "SE_NUM_EVENT_MAIN26_WHITEOUT: a white-out (EoS se_Play(8458))"),
     455: (0x210B, "SE_NUM_EVENT_MAIN26_DISAPPEAR: vanishing (EoS se_Play(8459))"),
     456: (0x210E, "SE_NUM_EVENT_MAIN26_HAGURUMA_01: the gear turns (EoS se_Play(8462))"),
+    490: (0x2b02, "SE_NUM_EV_S30_MASKIPPA_01_3: Sky Peak (EoS se_Play(11010))"),
+    491: (0x2b03, "SE_NUM_EV_S30_BETOBETA_01: Sky Peak (EoS se_Play(11011))"),
+    492: (0x2b04, "SE_NUM_EV_S30_BETOBETA_02_2: Sky Peak (EoS se_Play(11012))"),
+    494: (0x2b05, "SE_NUM_EV_S30_BETOBETA_THREAT_2: Sky Peak (EoS se_Play(11013))"),
+    495: (0x2b06, "SE_NUM_EV_S30_SYAYMIN_01: Sky Peak (EoS se_Play(11014))"),
+    496: (0x2b07, "SE_NUM_EV_S30_SYAYMIN_02: Sky Peak (EoS se_Play(11015))"),
+    498: (0x2b08, "SE_NUM_EV_S30_SYAYMIN_03: Sky Peak (EoS se_Play(11016))"),
+    499: (0x2b09, "SE_NUM_EV_S30_SYAYMIN_TOP: Sky Peak (EoS se_Play(11017))"),
+    503: (0x2b0a, "SE_NUM_EV_S30_SYAYMIN_CHANGE: Sky Peak (EoS se_Play(11018))"),
+    505: (0x2b0b, "SE_NUM_EV_S30_SYAYMIN_FRY: Sky Peak (EoS se_Play(11019))"),
 }
 
 # Music player (song table player fields) for the SEs put in slots that are
@@ -606,6 +616,7 @@ SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *rang
 # took its place (on player 4, an actor's motion sound did), so it has player 7
 # (SE6), which no other song uses, as EoS plays its SEs on channels of their
 # own. m09a0701 stops it by its id (FANFARE_STOP2).
+SCENE_SE_PLAYERS.update({r: 5 for r in range(490, 506)})   # Sky Peak
 SCENE_SE_PLAYERS[576] = 7
 # Scene SEs in those slots that loop as EoS's do (the script stops them: se_FadeOut / se_Stop)
 SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571, 572, 579, 591, 322, 326, 373, 381, 438, 450}
