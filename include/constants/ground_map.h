@@ -597,6 +597,7 @@ enum GroundMapID
     MAP_SKY_SPINDA_CAFE_PEAK,
     MAP_SKY_BLUFF_INSIDE_PEAK,
     MAP_SKY_CROSSROADS_PEAK,
+    MAP_SKY_WORLD_MAP_PEAK,  /* MAP_SKY_WORLD_MAP's files, on station gs208 */
     MAP_SKY_GUILD_B2F_GRAD,  /* MAP_SKY_GUILD_B2F's files, on station gs207 */
     MAP_SKY_TREASURE_TOWN_SQUARE_GRAD,  /* MAP_SKY_TREASURE_TOWN_SQUARE's files, on station gs207 */
     MAP_SKY_BLUFF_INSIDE_GRAD,  /* MAP_SKY_BLUFF_INSIDE's files, on station gs207 */

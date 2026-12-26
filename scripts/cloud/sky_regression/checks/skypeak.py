@@ -3,12 +3,32 @@
 from harness import check, expect
 
 
-@check("skypeak", "Sky Peak's scenes play through to the demo end")
+@check("skypeak", "Sky Peak plays from the café up every clearing to the cleansed summit")
 def peak_scenes(t):
     yield from t.wait_event("peak_done")
     done, maps, where = t.run.data["peak_done"]
     need = {"MAP_SKY_SHAYMIN_VILLAGE", "MAP_SKY_PEAK_STATION_1", "MAP_SKY_PEAK_STATION_8",
-            "MAP_SKY_PEAK_SUMMIT_SLUDGE", "MAP_SKY_SHAYMIN_PEAK_SKY"}
+            "MAP_SKY_PEAK_SUMMIT_SLUDGE", "MAP_SKY_SHAYMIN_PEAK_SKY", "MAP_SKY_WORLD_MAP_PEAK"}
     expect(done, f"stuck or reset on {where}; saw {maps}")
     expect(need <= set(maps), f"not shown: {sorted(need - set(maps))}")
-    return f"{len(maps)} maps, ended on {where}"
+    expect(where == ((29, 31), "MAP_SKY_PEAK_STATION_5"), f"ended at {where}, not the 5th Station at (29, 31)")
+    return f"{len(maps)} maps, ended on {where[1]} at {where[0]}"
+
+
+@check("peakroam", "Sky Peak's prompts: No stays in the free roam, Yes goes on; a talk and the rock")
+def peak_roam_prompts(t):
+    yield from t.wait_event("peak_roam_done")
+    at_start, after_no, talked, where = t.run.data["peak_roam_done"]
+    expect(at_start == ((29, 11), "MAP_SKY_SHAYMIN_VILLAGE"), f"booted at {at_start}")
+    expect(after_no == ((29, 11), "MAP_SKY_SHAYMIN_VILLAGE"), f"answering No left the village: {after_no}")
+    expect(talked, "Happiny's talk ('dropped my item') never showed")
+    expect(where[1] == "MAP_SKY_PEAK_STATION_1", f"ended on {where}")
+    return f"No kept {after_no}, Yes reached {where}, Happiny talked"
+
+
+@check("peakgondola", "Drifblim's gondola rides from the 2nd Station Clearing to the village")
+def peak_gondola_ride(t):
+    yield from t.wait_event("peak_gondola_done")
+    sc, where = t.run.data["peak_gondola_done"]
+    expect(where == "MAP_SKY_SHAYMIN_VILLAGE", f"the ride ended on {where} at {sc}")
+    return f"rode to {where} at {sc}"

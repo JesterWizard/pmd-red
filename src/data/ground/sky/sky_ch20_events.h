@@ -31,7 +31,7 @@ static const struct ScriptCommand s_script_SKY_CH20_START[] = {
     EXECUTE_SUBSTATION(MAP_SKY_CLOUD_SEA_CH20_1, 12, 0),         /* m25a0402 */
     EXECUTE_SUBSTATION(MAP_SKY_CLOUD_SEA_CH20_2, 13, 0),         /* m25a0404 */
     EXECUTE_SUBSTATION(MAP_SKY_TOWER_CLOUDS_CH20, 14, 0),        /* m25a0405 */
-    EXECUTE_SUBSTATION(MAP_SKY_RAINBOW_STONESHIP, 15, 0),        /* m25a0501 ((26, 2)) */
+    EXECUTE_SUBSTATION(MAP_SKY_RAINBOW_STONESHIP, 15, 0),        /* m25a0501: the Stoneship */
     SKY_CH3_FREE_ROAM(MAP_SKY_RAINBOW_STONESHIP, 1),
 };
 
@@ -74,7 +74,7 @@ static const struct ScriptCommand s_script_SKY_CH20_GETOUT[] = {
   LABEL(4),   /* Spire cleared: to the pinnacle */
     SET_RESCUE_CONQUERED(RESCUE_DUNGEON_NORTHERN_RANGE),
     JUMPIF_SCENE_GT(SCENARIO_MAIN, 26, 5, /* to label */ 5),
-    EXECUTE_SUBSTATION(MAP_SKY_PINNACLE_APPROACH, 21, 0),        /* m25a1101 ((26, 6)): into EoS 43 */
+    EXECUTE_SUBSTATION(MAP_SKY_PINNACLE_APPROACH, 21, 0),        /* m25a1101: into EoS 43 */
     HALT,
   LABEL(5),   /* Spire cleared again */
     EXECUTE_SUBSTATION(MAP_SKY_PINNACLE_APPROACH, 22, 0),        /* m25a1201: into EoS 43 */
@@ -86,7 +86,7 @@ static const struct ScriptCommand s_script_SKY_CH20_GETOUT[] = {
   LABEL(2),   /* Tower cleared: the approach (EVENT_M25_08) */
     SET_RESCUE_CONQUERED(RESCUE_DUNGEON_BURIED_RELIC),
     JUMPIF_SCENE_GT(SCENARIO_MAIN, 26, 3, /* to label */ 3),
-    EXECUTE_SUBSTATION(MAP_SKY_TEMPORAL_APPROACH, 18, 0),        /* m25a0801 ((26, 4)) */
+    EXECUTE_SUBSTATION(MAP_SKY_TEMPORAL_APPROACH, 18, 0),        /* m25a0801: the approach */
   LABEL(3),
     SKY_CH3_FREE_ROAM(MAP_SKY_TEMPORAL_APPROACH, 1),
   LABEL(6),   /* the Pinnacle (43, on Marvelous Sea) */

@@ -55,7 +55,10 @@ CH17 = "src/data/ground/sky/sky_ch17_events.h"
 CH17B = "src/data/ground/sky/sky_ch17b_events.h"
 CH18 = "src/data/ground/sky/sky_ch18_events.h"
 CH19 = "src/data/ground/sky/sky_ch19_events.h"
+CH20 = "src/data/ground/sky/sky_ch20_events.h"
+CH21 = "src/data/ground/sky/sky_ch21_events.h"
 CAFE = "src/data/ground/sky/sky_cafe_events.h"
+PEAK = "src/data/ground/sky/sky_peak_events.h"
 SCENES = {
     "d01p01": "events/sky/scenes/sky_d01p01_scenes.scene",   # gs178, chapter 1
     "d01p02": "events/sky/scenes/sky_d01p02_scenes.scene",   # gs179, Beach Cave's pit
@@ -82,7 +85,10 @@ SCENES = {
     "d11p02": "events/sky/scenes/sky_d11p02_scenes.scene",   # gs202, chapter 18
     "d11p03": "events/sky/scenes/sky_d11p03_scenes.scene",   # gs203, chapter 18's Brine Cave
     "d12p01": "events/sky/scenes/sky_d12p01_scenes.scene",   # gs204, chapter 19
+    "d12p02": "events/sky/scenes/sky_d12p02_scenes.scene",   # gs205, chapter 20
+    "d12p04": "events/sky/scenes/sky_d12p04_scenes.scene",   # gs206, chapter 21
     "d08p02": "events/sky/scenes/sky_d08p02_scenes.scene",   # gs194, Spinda's Café's story
+    "d13p02": "events/sky/scenes/sky_d13p02_scenes.scene",   # gs208, Sky Peak
 }
 STATION_FILE = {"gs178": "d01p01", "gs179": "d01p02", "gs180": "d02p01", "gs181": "d02p02",
                 "gs182": "d03p01", "gs184": "d04p01", "gs185": "d04p02",
@@ -91,7 +97,7 @@ STATION_FILE = {"gs178": "d01p01", "gs179": "d01p02", "gs180": "d02p01", "gs181"
                 "gs197": "d09p03", "gs198": "d10p01",
                 "gs199": "d10p02", "gs200": "d10p03", "gs201": "d11p01",
                 "gs202": "d11p02",
-                "gs203": "d11p03", "gs204": "d12p01"}
+                "gs203": "d11p03", "gs204": "d12p01", "gs205": "d12p02", "gs206": "d12p04", "gs208": "d13p02"}
 # chapter 1's scene names (its scene file lists them in a header table)
 CH1_NAMES = {
     ("d01p01", 4): ("m01a0101", "Storm at sea"), ("d01p01", 5): ("m01a0103", "Washed ashore"),
@@ -173,7 +179,13 @@ SCENARIO_AT = {("SKY_DRENCHED_BLUFF_FAINTED", 21): (3, 4), ("SKY_DRENCHED_BLUFF_
                ("SKY_CH18_GETOUT", "m23a0601"): (24, 2), ("SKY_CH18_GETOUT", "m23a0701"): (24, 2),
                ("SKY_CH18_GETOUT", "m23a0801"): (24, 3), ("SKY_CH18_GETOUT", "m23a0901"): (24, 3),
                # Spinda's Café's story: one event, three of EoS's coroutines (S30_01 .. _03)
-               ("SKY_CAFE_STORY", 2): (7, 2), ("SKY_CAFE_STORY", 4): (8, 4)}
+               ("SKY_CAFE_STORY", 2): (7, 2), ("SKY_CAFE_STORY", 4): (8, 4),
+               # Sky Peak's branches: the summit way's first way on (s31a3401 at
+               # (29, 29)), the village's climb prompt (at the village), the
+               # summit way's way back
+               ("SKY_CH19_TOWER_ON", 27): (25, 4),
+               ("SKY_PEAK_CLIMB", 39): (29, 29), ("SKY_PEAK_CLIMB", 65): (29, 10),
+               ("SKY_PEAK_RETURN", 75): (29, 29)}
 # scenes listed under another chapter than their list's ((list, group): chapter)
 CHAPTER_AT = {("SKY_CAFE_STORY", g): 6 for g in range(2, 8)}
 
@@ -288,6 +300,17 @@ LISTS = [
     (18, "After the dungeons", CH18, "SKY_CH18_GETOUT", (24, 1), "d11p03", False),
     (19, "The Hidden Land: the farewell", CH19, "SKY_CH19_START", (24, 0), "d12p01", True),
     (19, "Out of the Hidden Land", CH19, "SKY_CH19_GETOUT", (24, 1), "d12p01", False),
+    (19, "The Hidden Land: the way on", CH19, "SKY_CH19_ON", (25, 1), "d12p01", False),
+    (19, "The tower entrance: the way on", CH19, "SKY_CH19_TOWER_ON", (25, 2), "d12p01", False),
+    (20, "The summit: Dialga", CH20, "SKY_CH20_START", (26, 0), "d12p02", False),
+    (20, "The Stoneship: the way on", CH20, "SKY_CH20_ON", (26, 2), "d12p02", False),
+    (20, "The tower approach: the way on", CH20, "SKY_CH20_TOWER_ON", (26, 4), "d12p02", False),
+    (20, "Out of the Temporal Tower", CH20, "SKY_CH20_GETOUT", (26, 2), "d12p02", False),
+    (21, "The flight home", CH21, "SKY_CH21_START", (27, 0), "d12p04", False),
+    (29, "Sky Peak: the café", PEAK, "SKY_PEAK_START", (29, 5), "d13p02", False),
+    (29, "Sky Peak: the way on", PEAK, "SKY_PEAK_CLIMB", None, "d13p02", False),
+    (29, "Sky Peak: the way back", PEAK, "SKY_PEAK_RETURN", None, "d13p02", False),
+    (29, "Sky Peak: the gondola", PEAK, "SKY_PEAK_GONDOLA", None, "d13p02", False),
 ]
 # the dungeons, by their debug events: (chapter, name, script id, before which list)
 DUNGEONS = [
@@ -361,7 +384,7 @@ PRELUDE = re.compile(r"UPDATE_VARINT\(CALC_SET, GROUND_ENTER(?:_LINK)?,|SET_RESC
 ENTRY_LABEL = 250   # the label a scene's script jumps to in its list (no list uses it)
 # the lists whose scenes after a jump back are played by jumping into the whole
 # list (their scenarios checked in SCENARIO_AT); the others skip those scenes
-JUMP_IN = {"SKY_CH6_ADDRESS", "SKY_CH6B_ADDRESS", "SKY_CH7_GETOUT"}
+JUMP_IN = {"SKY_CH6_ADDRESS", "SKY_CH6B_ADDRESS", "SKY_CH7_GETOUT", "SKY_CH19_GETOUT", "SKY_CH20_GETOUT"}
 
 
 def labels_ok(tail: list[str]) -> bool:

@@ -233,7 +233,7 @@ C_SRCS_IN := $(wildcard $(C_SUBDIR)/*.c $(C_SUBDIR)/*/*.c $(C_SUBDIR)/*/*/*.c)
 C_SOURCES := $(foreach src,$(C_SRCS_IN),$(if $(findstring .inc.c,$(src)),,$(src)))
 # Sky-only C files added after the vanilla ROM was pinned: even an empty object
 # moves the vanilla link, so the other builds leave them out.
-SKY_ONLY_C_SOURCES := $(C_SUBDIR)/sky_cg_gallery.c $(C_SUBDIR)/sky_storm.c $(C_SUBDIR)/sky_flood.c $(C_SUBDIR)/sky_portal_glow.c $(C_SUBDIR)/sky_geyser.c $(C_SUBDIR)/sky_world_map.c $(C_SUBDIR)/sky_confetti.c $(C_SUBDIR)/sky_gas.c $(C_SUBDIR)/sky_debug_scene.c $(C_SUBDIR)/sky_scream.c $(C_SUBDIR)/sky_actor_effect.c $(C_SUBDIR)/sky_dungeon_talk.c $(C_SUBDIR)/sky_opening.c $(C_SUBDIR)/sky_boss_wipe.c \
+SKY_ONLY_C_SOURCES := $(C_SUBDIR)/sky_cg_gallery.c $(C_SUBDIR)/sky_storm.c $(C_SUBDIR)/sky_flood.c $(C_SUBDIR)/sky_portal_glow.c $(C_SUBDIR)/sky_geyser.c $(C_SUBDIR)/sky_world_map.c $(C_SUBDIR)/sky_confetti.c $(C_SUBDIR)/sky_gas.c $(C_SUBDIR)/sky_fog.c $(C_SUBDIR)/sky_debug_scene.c $(C_SUBDIR)/sky_scream.c $(C_SUBDIR)/sky_actor_effect.c $(C_SUBDIR)/sky_dungeon_talk.c $(C_SUBDIR)/sky_opening.c $(C_SUBDIR)/sky_boss_wipe.c \
 	$(C_SUBDIR)/dungeon_cutscene_mt_bristle.c $(C_SUBDIR)/sky_sentry_duty.c $(C_SUBDIR)/dungeon_cutscene_steam_cave.c $(C_SUBDIR)/dungeon_cutscene_amp_clearing.c $(C_SUBDIR)/dungeon_cutscene_underground_lake.c $(C_SUBDIR)/dungeon_cutscene_crystal_lake.c $(C_SUBDIR)/dungeon_cutscene_spiritomb.c $(C_SUBDIR)/dungeon_cutscene_brine_pit.c \
 	$(C_SUBDIR)/sky_eos_items.c $(C_SUBDIR)/sky_assembly.c \
 	$(C_SUBDIR)/sky_treasure.c $(C_SUBDIR)/sky_appraisal.c $(C_SUBDIR)/sky_swap.c $(C_SUBDIR)/sky_exclusive.c $(C_SUBDIR)/sky_day_care.c \
@@ -678,7 +678,7 @@ $(C_BUILDDIR)/sky_cutaways.o $(C_BUILDDIR)/sky_cutaways_data.o $(C_BUILDDIR)/sky
 # The debug menu's Scenes (src/sky_debug_scene.c): a script for each EoS scene,
 # from the story's event lists and the scene files.
 SKY_DEBUG_SCENE_INPUTS := tools/make_sky_debug_scenes.py src/data/ground/ground_event_data.h \
-	$(wildcard src/data/ground/sky/sky_ch*_events.h) $(SKY_SCENE_SOURCES)
+	$(wildcard src/data/ground/sky/sky_ch*_events.h) src/data/ground/sky/sky_peak_events.h src/data/ground/sky/sky_cafe_events.h $(SKY_SCENE_SOURCES)
 $(SKY_GEN_DIR)/sky_debug_scenes.h: $(SKY_DEBUG_SCENE_INPUTS)
 	@mkdir -p $(dir $@)
 	python3 tools/make_sky_debug_scenes.py $@

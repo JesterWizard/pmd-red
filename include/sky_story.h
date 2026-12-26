@@ -689,6 +689,7 @@ extern u8 gSkyBossExp;
 #define SE_SKY_EV_S30_SYAYMIN_TOP            499 /* SE_NUM_EV_S30_SYAYMIN_TOP (0x2b09) */
 #define SE_SKY_EV_S30_SYAYMIN_CHANGE         503 /* SE_NUM_EV_S30_SYAYMIN_CHANGE (0x2b0a) */
 #define SE_SKY_EV_S30_SYAYMIN_FRY            505 /* SE_NUM_EV_S30_SYAYMIN_FRY (0x2b0b) */
+#define SE_SKY_EV_S30_BOXOPEN                506 /* SE_NUM_EV_S30_BOXOPEN (0x2b0d): a Sky Gift opens (the stations' talks) */
 #define MUS_SKY_SHAYMIN_VILLAGE              1012 /* EoS BGM_SHAYMIN_VILLAGE (Sky Jukebox) */
 #define MUS_SKY_SKY_PEAK_FOREST              1013 /* EoS BGM_SKY_PEAK_FOREST (Sky Jukebox) */
 #define MUS_SKY_SKY_PEAK_CAVE                1014 /* EoS BGM_SKY_PEAK_CAVE (Sky Jukebox) */
@@ -1035,6 +1036,15 @@ void SkyFlood_Draw(void);
 void SkyPortalGlow_Start(s32 top);
 void SkyPortalGlow_Stop(void);
 void SkyPortalGlow_Draw(void);
+/* Sky Peak's summit haze and its star/sparkles (src/sky_fog.c): SKY_FOG(on)
+ * (EoS back_SetWeather(11) / SpecialActing(34)), SKY_STAR(frames)
+ * (SpecialActing(16)), SKY_SLUDGE_SPARKLE(frames) (back_SetEffect(17)). */
+void SkyFog_Start(s32 on);
+void SkyStar_Start(s32 frames);
+void SkySludgeSparkle_Start(s32 frames);
+void SkyFog_Stop(void);
+void SkyFog_Draw(void);
+bool8 SkyFog_Active(void);
 /* The geyser's foam cap and column (src/sky_geyser.c): SKY_GEYSER(mode). */
 #define SKY_GEYSER_OFF    0
 #define SKY_GEYSER_RIDE   1
@@ -1511,8 +1521,13 @@ void GroundMap_SkyBackEffect(s32 effect);
  * EVENT_S01_01 .. _12. */
 #define SKY_GRAD_START                   EVENT_S05E01A_L002
 #define SKY_GRAD_GETOUT_EVENT            EVENT_S08E01A_L003
-/* Sky Peak's scenes (src/data/ground/sky/sky_peak_events.h): EoS EVENT_S31. */
+/* Sky Peak's scenes (src/data/ground/sky/sky_peak_events.h): EoS EVENT_S31.
+ * The free roams' way-on events run in Red's friend-area dismissal variants
+ * EVENT_S08E01A_L008A .. _C (never referenced in the sky build): */
 #define SKY_PEAK_START                   EVENT_S05E01A_L002L
+#define SKY_PEAK_CLIMB_EVENT             EVENT_S08E01A_L008A   /* a station's upper exit: on to the next clearing */
+#define SKY_PEAK_RETURN_EVENT            EVENT_S08E01A_L008B   /* a lower exit answered Yes */
+#define SKY_PEAK_GONDOLA_EVENT           EVENT_S08E01A_L008C   /* Drifblim's gondola (EVENT_LOCAL: the destination; 9 the assembly post) */
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
  * into the crossroads at (6, 2)-(6, 3), (7, 2) and (8, 4). In Red's post-ending

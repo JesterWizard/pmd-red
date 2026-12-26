@@ -207,7 +207,7 @@ song seq_502,  5,  5
 song sky_se_2b0a,  5,  5    @ 503: SE_NUM_EV_S30_SYAYMIN_CHANGE
 song seq_504,  5,  5
 song sky_se_2b0b,  5,  5    @ 505: SE_NUM_EV_S30_SYAYMIN_FRY
-song seq_506,  5,  5
+song sky_se_2b0d,  5,  5    @ 506: SE_NUM_EV_S30_BOXOPEN
 song seq_507,  5,  5
 song seq_508,  5,  5
 song seq_509,  5,  5

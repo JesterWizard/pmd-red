@@ -1175,5 +1175,6 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_CROSSROADS_PEAK] = &gGroundScript_gs208,
     [MAP_SKY_SPINDA_CAFE_PEAK] = &gGroundScript_gs208,
     [MAP_SKY_BLUFF_INSIDE_PEAK] = &gGroundScript_gs208,
+    [MAP_SKY_WORLD_MAP_PEAK] = &gGroundScript_gs208,
 #endif
 };

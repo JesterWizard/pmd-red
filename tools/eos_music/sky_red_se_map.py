@@ -605,6 +605,7 @@ SE_MAP = {
     499: (0x2b09, "SE_NUM_EV_S30_SYAYMIN_TOP: Sky Peak (EoS se_Play(11017))"),
     503: (0x2b0a, "SE_NUM_EV_S30_SYAYMIN_CHANGE: Sky Peak (EoS se_Play(11018))"),
     505: (0x2b0b, "SE_NUM_EV_S30_SYAYMIN_FRY: Sky Peak (EoS se_Play(11019))"),
+    506: (0x2b0d, "SE_NUM_EV_S30_BOXOPEN: Sky Peak, a Sky Gift opening (EoS se_Play(11021))"),
 }
 
 # Music player (song table player fields) for the SEs put in slots that are
@@ -616,7 +617,7 @@ SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *rang
 # took its place (on player 4, an actor's motion sound did), so it has player 7
 # (SE6), which no other song uses, as EoS plays its SEs on channels of their
 # own. m09a0701 stops it by its id (FANFARE_STOP2).
-SCENE_SE_PLAYERS.update({r: 5 for r in range(490, 506)})   # Sky Peak
+SCENE_SE_PLAYERS.update({r: 5 for r in range(490, 507)})   # Sky Peak
 SCENE_SE_PLAYERS[576] = 7
 # Scene SEs in those slots that loop as EoS's do (the script stops them: se_FadeOut / se_Stop)
 SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571, 572, 579, 591, 322, 326, 373, 381, 438, 450}
