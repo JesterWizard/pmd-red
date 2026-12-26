@@ -270,6 +270,18 @@
  * `top` px down the screen, rushing in from the right; 0 stops it. No wait. */
 #define SKY_FLOOD(top)                  SPECIAL_PROCESS(0x7F, top)
 #define SKY_PORTAL_GLOW(top)            SPECIAL_PROCESS(0x8A, top)
+/* Sky Peak's summit haze (src/sky_fog.c, EoS back_SetWeather(11) and
+ * supervision_SpecialActing(34) on the fouled summit): drifting fog banks
+ * over the map; FALSE stops. No wait. */
+#define SKY_FOG(on)                     SPECIAL_PROCESS(0x8B, on)
+/* The starburst over the restored sky (src/sky_fog.c, EoS
+ * supervision_SpecialActing(16, 20, 120)): shines for `frames` frames;
+ * 0 stops it (EoS SpecialActing(3)). No wait. */
+#define SKY_STAR(frames)                SPECIAL_PROCESS(0x8C, frames)
+/* The sludge dissolving at the cleansing (src/sky_fog.c, EoS
+ * back_SetEffect(17, 180)): twinkling sparkles for `frames` frames;
+ * 0 stops. No wait. */
+#define SKY_SLUDGE_SPARKLE(frames)       SPECIAL_PROCESS(0x8D, frames)
 /* The geyser under the team (src/sky_geyser.c, EoS SpecialActing(8)): in the
  * hero's script, SKY_GEYSER_RIDE (the cap follows this actor), _LET_GO (the
  * cap sinks), _OFF. No wait. */

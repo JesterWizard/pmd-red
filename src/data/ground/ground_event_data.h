@@ -6419,9 +6419,15 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_S08E01A_L007] =           { EVENT_S08E01A_L007,           SCRIPT_TYPE_12, _("EVENT_S08E01A_L007"),           s_script_EVENT_S08E01A_L007           },
     [EVENT_S08E01A_L008] =           { EVENT_S08E01A_L008,           SCRIPT_TYPE_10, _("EVENT_S08E01A_L008"),           s_script_EVENT_S08E01A_L008           },
     [EVENT_S08E01A_L008L] =          { EVENT_S08E01A_L008L,          SCRIPT_TYPE_12, _("EVENT_S08E01A_L008L"),          s_script_EVENT_S08E01A_L008L          },
+#ifdef SKY_STORY
+    [EVENT_S08E01A_L008A] =          { EVENT_S08E01A_L008A,          SCRIPT_TYPE_10, _("EVENT_S08E01A_L008A"),          s_script_SKY_PEAK_CLIMB          },
+    [EVENT_S08E01A_L008B] =          { EVENT_S08E01A_L008B,          SCRIPT_TYPE_10, _("EVENT_S08E01A_L008B"),          s_script_SKY_PEAK_RETURN          },
+    [EVENT_S08E01A_L008C] =          { EVENT_S08E01A_L008C,          SCRIPT_TYPE_10, _("EVENT_S08E01A_L008C"),          s_script_SKY_PEAK_GONDOLA          },
+#else
     [EVENT_S08E01A_L008A] =          { EVENT_S08E01A_L008A,          SCRIPT_TYPE_10, _("EVENT_S08E01A_L008A"),          s_script_EVENT_S08E01A_L008A          },
     [EVENT_S08E01A_L008B] =          { EVENT_S08E01A_L008B,          SCRIPT_TYPE_10, _("EVENT_S08E01A_L008B"),          s_script_EVENT_S08E01A_L008B          },
     [EVENT_S08E01A_L008C] =          { EVENT_S08E01A_L008C,          SCRIPT_TYPE_10, _("EVENT_S08E01A_L008C"),          s_script_EVENT_S08E01A_L008C          },
+#endif
     [EVENT_S09E01A_START] =          { EVENT_S09E01A_START,          SCRIPT_TYPE_11, _("EVENT_S09E01A_START"),          s_script_EVENT_S09E01A_START          },
     [EVENT_S09E01A_END] =            { EVENT_S09E01A_END,            SCRIPT_TYPE_11, _("EVENT_S09E01A_END"),            s_script_EVENT_S09E01A_END            },
 #ifdef SKY_STORY

@@ -4420,6 +4420,15 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Crossroads"),
     },
+    [MAP_SKY_WORLD_MAP_PEAK] = {
+        /* MAP_SKY_WORLD_MAP's files; a map id of its own so that SELECT_MAP
+         * selects Sky Peak's station (gs208) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_WORLD_MAP,
+        .unk6 = -1,
+        .text = _("Treasure Town"),
+    },
     [MAP_SKY_SPINDA_CAFE_PEAK] = {
         /* MAP_SKY_SPINDA_CAFE_EV's files; a map id of its own so that SELECT_MAP
          * selects Sky Peak's station (gs208) */

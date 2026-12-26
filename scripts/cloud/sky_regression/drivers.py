@@ -2396,24 +2396,145 @@ def graduation(run):
     yield from d.idle(30)
 
 
+def _peak_roam_at(game, map_name):
+    return lambda f: game.map_name(f) == map_name and game.ground_free(f)
+
+
+def _peak_walk_exit(d, game, tx, ty):
+    """Walk into an upper-exit trigger (the GETOUT fires: control is lost).
+    Step south out of the trigger first (after a "No" the hero stands in it,
+    and only entering fires it)."""
+    yield from ch3_goto(d, tx, ty + 6, limit=2500)
+    yield from ch3_goto(d, tx, ty, stop=lambda f: not game.ground_free(f), limit=2500)
+
+
 def skypeak(run):
-    """Sky Peak's scenes from the start (DEBUG_BOOT_EVENT=SKY_PEAK_START
-    DEBUG_BOOT_SCENARIO=29,5): all of EoS's S31 scripts to the demo end. Posts
-    "peak_done": the scenes' maps on the way, and where it ended."""
+    """Sky Peak from the start (DEBUG_BOOT_EVENT=SKY_PEAK_START
+    DEBUG_BOOT_SCENARIO=29,5): the café, the village free roam, and up every
+    station clearing (walking to each upper exit, "Would you like to go on?")
+    to the fouled summit, the cleansing and the 5th Station Clearing's free
+    roam at (29, 31). Posts "peak_done": whether it got there, the maps seen,
+    and where it ended."""
     d = D(run)
     game = run.game
     maps, reset = set(), []
 
-    def done(f):
+    def track(f):
         if f.n % 20 == 0:
             name = game.map_name(f)
-            if name.startswith("MAP_LOGO") and "MAP_SKY_SPINDA_CAFE_PEAK" in maps:
+            if name and name.startswith("MAP_LOGO") and "MAP_SKY_SPINDA_CAFE_PEAK" in maps:
                 reset.append(f.n)   # the game restarted: a crash
-            maps.add(name)
-        return bool(reset) or (game.map_name(f) in CROSSROADS and game.ground_free(f))
+            if name:
+                maps.add(name)
+        return bool(reset)
 
-    f = yield from ch3_story(d, done, free_frames=None, limit=300000)
-    d.post("peak_done", (f is not None and not reset, sorted(m for m in maps if m and m.startswith("MAP_")), game.map_name(d.f)))
+    def climb_to(map_name, tx, ty, sub=None):
+        yield from _peak_walk_exit(d, game, tx, ty)
+        cond = _peak_roam_at(game, map_name)
+        if sub is not None:
+            base = cond
+            cond = lambda f: base(f) and game.scenario(f) == sub  # noqa: E731
+        return (yield from ch3_story(d, lambda f: track(f) or cond(f), free_frames=None, limit=150000))
+
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    yield from ch3_story(d, lambda f: track(f) or _peak_roam_at(game, "MAP_SKY_SHAYMIN_VILLAGE")(f),
+                         free_frames=None, limit=250000)
+    for map_name, tx, ty in (("MAP_SKY_PEAK_STATION_1", 42, 14), ("MAP_SKY_PEAK_STATION_2", 26, 15),
+                             ("MAP_SKY_PEAK_STATION_3", 26, 15), ("MAP_SKY_PEAK_STATION_4", 26, 15),
+                             ("MAP_SKY_PEAK_STATION_5", 26, 15), ("MAP_SKY_PEAK_STATION_6", 26, 12),
+                             ("MAP_SKY_PEAK_STATION_7", 26, 15), ("MAP_SKY_PEAK_STATION_8", 26, 12),
+                             ("MAP_SKY_PEAK_SUMMIT_WAY", 26, 12)):
+        yield from climb_to(map_name, tx, ty)
+        if reset:
+            break
+    done = not reset
+    if done:
+        # the summit way again (the fouled summit seen: (29, 30)), then up to
+        # the cleansing and the 5th Station Clearing at (29, 31)
+        f = yield from climb_to("MAP_SKY_PEAK_SUMMIT_WAY", 26, 12, sub=(29, 30))
+        done = f is not None and not reset
+    if done:
+        f = yield from climb_to("MAP_SKY_PEAK_STATION_5", 26, 12, sub=(29, 31))
+        done = f is not None and not reset
+    d.post("peak_done", (done, sorted(m for m in maps if m.startswith("MAP_")),
+                         (game.scenario(d.f), game.map_name(d.f))))
+    yield from d.idle(60)
+
+
+def peak_roam(run):
+    """Sky Peak's free roam prompts (DEBUG_BOOT_EVENT=SKY_PEAK_START
+    DEBUG_BOOT_SCENARIO=29,11: the village free roam): the climb question
+    answered No stays at the village with its scenario; answered Yes goes on
+    to the 1st Station Clearing, where Happiny talks and the rock offers its
+    save. Posts "peak_roam_done"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    yield from ch3_story(d, _peak_roam_at(game, "MAP_SKY_SHAYMIN_VILLAGE"), free_frames=None, limit=120000)
+    at_start = (game.scenario(d.f), game.map_name(d.f))
+    # the climb question, answered No (B): back to the village free roam, (29, 11) kept
+    yield from _peak_walk_exit(d, game, 44, 14)
+    for _ in range(3000):   # until the question is up
+        f = yield from d.step(0)
+        if f.text and "Climb Sky Peak" in f.text:
+            break
+    yield from d.idle(45)   # the print done, the menu taking input
+    yield from d.press("DOWN", 4, 10)   # the cursor off Yes, onto No
+    yield from d.press("A", 4, 30)
+    yield from ch3_story(d, _peak_roam_at(game, "MAP_SKY_SHAYMIN_VILLAGE"), free_frames=None, limit=60000)
+    after_no = (game.scenario(d.f), game.map_name(d.f))
+    # answered Yes (A): on to the 1st Station Clearing
+    yield from _peak_walk_exit(d, game, 44, 14)
+    yield from ch3_story(d, _peak_roam_at(game, "MAP_SKY_PEAK_STATION_1"), free_frames=None, limit=200000)
+    # Happiny (17, 34): talk to her, through to the exchange's notice
+    def free_again(map_name, needle=None):
+        """Stop once a box has opened and closed again on map_name (recording
+        any frame whose text carries needle)."""
+        opened = []
+
+        def cond(f):
+            if needle and f.text and needle in f.text:
+                saw.append(f.text)
+            if not game.ground_free(f):
+                opened.append(True)
+            return bool(opened) and game.ground_free(f) and game.map_name(f) == map_name
+
+        return cond
+
+    saw = []
+    yield from ch3_goto(d, 24, 39, limit=2500)   # the west cliffs block her south side; come from the east
+    yield from ch3_goto(d, 24, 34, limit=2500)
+    yield from ch3_goto(d, 18, 34, limit=2500)
+    yield from d.press("LEFT", 4, 6)
+    yield from d.press("A", 4, 12)
+    yield from d.idle(30)
+    yield from ch3_story(d, free_again("MAP_SKY_PEAK_STATION_1", "dropped"), free_frames=None, limit=120000)
+    # the rock (28, 30): its save prompt, answered through
+    yield from ch3_goto(d, 28, 32, limit=2500)
+    yield from d.press("UP", 4, 6)
+    yield from d.press("A", 4, 12)
+    yield from d.idle(30)
+    yield from ch3_story(d, free_again("MAP_SKY_PEAK_STATION_1"), free_frames=None, limit=60000)
+    d.post("peak_roam_done", (at_start, after_no, bool(saw), (game.scenario(d.f), game.map_name(d.f))))
+    yield from d.idle(60)
+
+
+def peak_gondola(run):
+    """Drifblim's gondola (DEBUG_BOOT_EVENT=SKY_PEAK_START
+    DEBUG_BOOT_SCENARIO=29,15: the 2nd Station Clearing's free roam): ride
+    from the 2nd Station Clearing to Shaymin Village (s31a0501) and its free
+    roam. Posts "peak_gondola_done"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    yield from ch3_story(d, _peak_roam_at(game, "MAP_SKY_PEAK_STATION_2"), free_frames=None, limit=120000)
+    yield from ch3_goto(d, 24, 35, limit=2500)   # the west cliffs block the direct row; round by the south
+    yield from ch3_goto(d, 18, 35, limit=2500)
+    yield from ch3_goto(d, 18, 30, limit=2500)
+    yield from d.press("UP", 4, 6)
+    yield from d.press("A", 4, 12)
+    yield from ch3_story(d, _peak_roam_at(game, "MAP_SKY_SHAYMIN_VILLAGE"), free_frames=None, limit=150000)
+    d.post("peak_gondola_done", (game.scenario(d.f), game.map_name(d.f)))
     yield from d.idle(60)
 
 

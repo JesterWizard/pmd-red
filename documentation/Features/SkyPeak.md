@@ -1,11 +1,12 @@
-# Sky demake: Sky Peak (in progress)
+# Sky demake: Sky Peak
 
 EoS's Sky Peak story, its S31 scripts (`EVENT_S31_01` ..): Spinda's Café hears
 of the mountain, Mr. Mime's road, Shaymin Village, the station clearings with
 Shaymin and the other teams, the fouled summit and its flower field.
 
 A Continue after the graduation exam starts it (scenario (29, 5),
-`src/ground_main.c`); its end sets (29, 6). Also
+`src/ground_main.c`); the cleansing sets (29, 31), and Continue from there
+goes to the 5th Station Clearing's free roam. Also
 `make DEBUG_BOOT_EVENT=SKY_PEAK_START DEBUG_BOOT_SCENARIO=29,5`.
 
 ## Pieces
@@ -13,35 +14,71 @@ A Continue after the graduation exam starts it (scenario (29, 5),
 | Piece | Where |
 |---|---|
 | Scenes (51, station gs208, in play order) | `events/sky/scenes/sky_d13p02_scenes.scene` (`tools/event_editor/skypeak/station.py`) |
-| Event flow (scenes back to back) | `src/data/ground/sky/sky_peak_events.h` (`SKY_PEAK_START`) |
-| Maps (15) | `MAP_SKY_SHAYMIN_*`, `MAP_SKY_PEAK_STATION_1` .. `_8`, `MAP_SKY_PEAK_SUMMIT_*`; the station clearings are drawn from EoS's dungeon tilesets (`convert_eos_ground_map.py --dungeon`) |
+| Event flow | `src/data/ground/sky/sky_peak_events.h`: `SKY_PEAK_START` (the café to the village, then Continue by scenario), `SKY_PEAK_CLIMB` (a way on), `SKY_PEAK_RETURN` (a way back answered Yes), `SKY_PEAK_GONDOLA` (Drifblim's rides and the assembly post) |
+| Free roams (gs208 groups 53-63) | the village, the eight station clearings, the summit way and the crossroads: walking, the `us31`/`enterNN` talks by scenario, the Kangaskhan Rock, the station props, the gondola, the village's signs (`skypeak/station.py`'s `add_roams`) |
+| Prompt scenes stripped of their questions (65-75) | the GETOUT scripts in the roams ask (over black, as EoS); "No" stays in the roam, "Yes" plays the stripped scene |
+| The world map (group 52) | s31a0104's mark moment as its own group on `MAP_SKY_WORLD_MAP_PEAK`: the marked map with the message over it (`SKY_WORLD_MARK`, mark 176 at (371, 163) from EoS's arm9 placements) |
+| Maps (16) | `MAP_SKY_SHAYMIN_*`, `MAP_SKY_PEAK_STATION_1` .. `_8`, `MAP_SKY_PEAK_SUMMIT_*`, `MAP_SKY_WORLD_MAP_PEAK`; the station clearings are drawn from EoS's dungeon tilesets (`convert_eos_ground_map.py --dungeon`) |
 | Actors | lives kinds 257 on (`include/sky_story.h`): Shaymin, Breloom, Machoke, Mawile, Ampharos, the Carnivine, Grimer and Muk |
+| Effects | `src/sky_fog.c` (`SKY_FOG` the summit haze, `SKY_STAR` the restored sky's starburst, `SKY_SLUDGE_SPARKLE` at the cleansing), drawn from code (`tools/make_sky_fog_fx.py`) |
 | Music | the Sky Jukebox's songs (1012..1018, 1035) |
-| Sound effects | ten, in Red story ids 490..505 (`tools/eos_music/sky_red_se_map.py`) |
+| Sound effects | eleven, in Red story ids 490..506 (`tools/eos_music/sky_red_se_map.py`; 506 the Sky Gift box opening, 0x2B0D) |
+| Debug menu scenes | `tools/make_sky_debug_scenes.py`'s Sky Peak lists (chapters 19-21's lists and the rest of chapter 19's are there too) |
+
+## Free roam and prompts
+
+Each clearing's arrival scene ends in its free roam (group 53 the village,
+54-61 the 1st-8th Station Clearings, 62 the summit way, 63 the crossroads).
+The upper exit asks "Would you like to go on?" (EoS's enter01; the village's
+north exit asks s31a0401's "Climb Sky Peak?"); "Yes" plays the next
+clearing's arrival scenes (the dungeon between left out, as before), "No"
+stays. The lower exit asks the return scene's question; "Yes" plays it
+(stripped) and s31a0501 at the village, "No" stays. The village's south exit
+goes to the crossroads roam (north back to the village, south on to Treasure
+Town's square). Drifblim's gondola (the village and the 2nd/4th/6th
+clearings) rides to the village and the unlocked gondola clearings, playing
+their arrival scenes; the village's assembly-post sign plays s31a4001.
 
 ## Not ported
 
-* The dungeons (EoS 111..122, the ten climbs): each scene leads into the next.
-* The station clearings' free roam and their "return?" prompts (either answer goes on).
-* EoS's extra party members and two adventurers on the first station (no
-  lines; the demake's team is two).
-* The talk with the Pokémon at the stations.
-* Chimecho's team assembly menu (the team stays the hero and partner).
-* The summit's cleansing: EoS's objects for it (`GROUND/d73p41a1`-`6`,
-  `v37p03a1`) reset the game when selected on the GBA, so they are left out.
+* The dungeons (EoS 111..122, the ten climbs) and their boss fights: the way
+  on plays the next clearing's arrival scenes. The beaten-back-in-a-dungeon
+  scenes at the clearings without a gondola stop are not played (no
+  dungeons to be beaten in).
+* Shaymin's Sky Forme: the sprite and portraits are not ported; he stays in
+  Land Forme.
 * EoS's special poses of the new actors (animation 13 on): their sprites do
   not have them (selecting one reads past the table), so they stand idle.
-
+* EoS's extra party members and two adventurers on the first station (no
+  lines; the demake's team is two), and Chimecho's team assembly menu itself
+  (the team stays the hero and partner; the sign plays s31a4001 with the
+  menu stubbed).
+* The station Pokémon's item exchanges and the Sky Gift sending (EoS's item
+  tables): the talks play up to the exchange, then "This service is not in
+  this demo." (chapter 3's swap-shop precedent). Nothing is given or taken.
+* The summit's cleansing objects (`GROUND/d73p41a1`-`6`, `v37p03a1`): they
+  reset the game when selected on the GBA, so they are left out.
+* A free roam on the fouled summit and the cleansed summit ground (scene
+  maps only), and the crossroads' west and east exits.
+* The top screen's white-outs in s31a3701 (as in every chapter).
 
 ## Tests
 
-`skypeak` plays every scene from the debug boot to the demo end.
+* `skypeak` plays from the debug boot (29, 5): the café (the world map group
+  among them), up every clearing by walking to its upper exit, the fouled
+  summit twice, the cleansing, to the 5th Station Clearing at (29, 31).
+* `peakroam` (boot (29, 11), the village roam): the climb question answered
+  No (stays, (29, 11) kept) and Yes (on to the 1st Station), Happiny's talk,
+  the rock's save.
+* `peakgondola` (boot (29, 15), the 2nd Station Clearing): Drifblim's
+  gondola to Shaymin Village.
+* `skypeak_sprites_linked`, `peakroam_sprites_linked`,
+  `peakgondola_sprites_linked` (no left-out sprite opened).
 
 ## Demake's own
 
-* The violet haze on the sludge-covered summit (`summit_haze`).
-* The Shaymin Village's mark on the world map is a still picture shown before
-  the message (`world_map`); station cameras keep the team above the text box
+* The summit haze, star and cleansing sparkles, drawn from code
+  (`src/sky_fog.c`); station cameras keep the team above the text box
   (`clear_of_text`).
 
 ## Compared with the DS
@@ -63,8 +100,8 @@ Fixed from it (`skypeak/station.py`, `eos_import.py`):
 
 Still different:
 
-* The stations' free-roam Pokémon only stand: they cannot be talked to, and
-  the shops and gondola do nothing.
 * Shaymin stays in Land Forme: the Sky Forme sprite and portraits are not
   ported.
 * The DS's dungeon floors and boss fights (and their messages) are not ported.
+* The summit haze is drawn from code (drifting fog banks), not EoS's own
+  weather sprites.

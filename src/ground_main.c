@@ -550,6 +550,7 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
             SkyScream_Draw();
             SkyFlood_Draw();      /* before the actors' effects: the bathers' water over the flood (never both) */
             SkyPortalGlow_Draw();
+            SkyFog_Draw();
             SkyWorldMap_Draw();
             SkyConfetti_Draw();
             SkyGas_Draw();
@@ -570,6 +571,7 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
         SkyScream_Stop();
         SkyFlood_Stop();
         SkyPortalGlow_Stop();
+        SkyFog_Stop();
         SkyGeyser_Stop();
         SkyWorldMap_Stop();
         SkyActorEffect_StopAll();

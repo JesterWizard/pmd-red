@@ -242,6 +242,9 @@ class Run:
                     boot.write(self.emu, self.syms, self.boot)
                 f = Frame(self.emu, self.syms, self.game, self.frame)
                 f.busy = busy
+                if os.environ.get("SKY_REG_TRACE") and self.frame % 1000 == 0:
+                    print(f"TRACE frame={self.frame} map={self.game.map_name(f)} hero={self.game.hero_tile(f)} "
+                          f"scn={self.game.scenario(f)} free={self.game.ground_free(f)} text={(f.text or '')[:40]!r}", flush=True)
                 last = f
                 try:
                     keys = driver.send(f)

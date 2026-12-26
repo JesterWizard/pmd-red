@@ -81,7 +81,7 @@ static const struct ScriptCommand s_script_SKY_CH19_GETOUT[] = {
   LABEL(4),   /* Hidden Highland cleared: the ascent (EoS EVENT_M24_08) */
     SET_RESCUE_CONQUERED(RESCUE_DUNGEON_JOYOUS_TOWER),
     EXECUTE_SUBSTATION(MAP_SKY_TEMPORAL_TOWER_MID, 22, 0),       /* m24a0801 */
-    EXECUTE_SUBSTATION(MAP_SKY_TEMPORAL_TOWER_UP, 23, 0),        /* m24a0802 ((25, 4)) */
+    EXECUTE_SUBSTATION(MAP_SKY_TEMPORAL_TOWER_UP, 23, 0),        /* m24a0802: the tower interior */
     EXECUTE_SUBSTATION(MAP_SKY_TEMPORAL_TOWER_PEAK, 24, 0),      /* m24a0803 */
     EXECUTE_SUBSTATION(MAP_SKY_TEMPORAL_SUMMIT, 25, 0),          /* m24a0804: into EoS 40 */
     HALT,
