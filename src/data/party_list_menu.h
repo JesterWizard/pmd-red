@@ -78,15 +78,29 @@ ALIGNED(4) static const u8 sUnknown_80DD594[] = _(
 	"{CENTER_ALIGN}The {COLOR GREEN}{MOVE_ITEM_1}{RESET} was\n"
 	"{CENTER_ALIGN}handed over. ");
 
+#ifdef SKY_STORY
+ALIGNED(4) static const u8 sUnknown_80DD5B8[] = _(
+	"{CENTER_ALIGN}The {COLOR GREEN}{MOVE_ITEM_1}{RESET} was\n"
+	"{CENTER_ALIGN}handed over.{EXTRA_MSG}"
+	"{CENTER_ALIGN}The {COLOR GREEN}{MOVE_ITEM_0}{RESET} was\n"
+	"{CENTER_ALIGN}returned to the Treasure Bag.");
+#else
 ALIGNED(4) static const u8 sUnknown_80DD5B8[] = _(
 	"{CENTER_ALIGN}The {COLOR GREEN}{MOVE_ITEM_1}{RESET} was\n"
 	"{CENTER_ALIGN}handed over.{EXTRA_MSG}"
 	"{CENTER_ALIGN}The {COLOR GREEN}{MOVE_ITEM_0}{RESET} was\n"
 	"{CENTER_ALIGN}returned to the Toolbox.");
+#endif
 
+#ifdef SKY_STORY
+ALIGNED(4) static const u8 sUnknown_80DD60C[] = _(
+	"{CENTER_ALIGN}The {COLOR GREEN}{MOVE_ITEM_0}{RESET} was\n"
+	"{CENTER_ALIGN}returned to the Treasure Bag.");
+#else
 ALIGNED(4) static const u8 sUnknown_80DD60C[] = _(
 	"{CENTER_ALIGN}The {COLOR GREEN}{MOVE_ITEM_0}{RESET} was\n"
 	"{CENTER_ALIGN}returned to the Toolbox.");
+#endif
 
 ALIGNED(4) static const u8 sUnknown_80DD63C[] = _(
 	"{CENTER_ALIGN}The {COLOR GREEN}{MOVE_ITEM_0}{RESET} was\n"

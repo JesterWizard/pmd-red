@@ -644,7 +644,11 @@ const u8 *const gUnknown_810DEF8 = _("Type:{UNK_MACRO_3E M3E_44}{COLOR CYAN}{POK
 const u8 *const gUnknown_810DF1C = _("Type:{UNK_MACRO_3E M3E_44}{COLOR CYAN}{POKEMON_0}{RESET} ");
 const u8 *const gUnknown_810DF34 = _("Ability:{UNK_MACRO_3E M3E_44}{COLOR CYAN}{POKEMON_0}{RESET} ");
 const u8 *const gUnknown_810DF50 = _("{UNK_MACRO_3E M3E_44}{COLOR CYAN}{POKEMON_1}{RESET}");
+#ifdef SKY_STORY
+const u8 *const gUnknown_810DF78 = _("No statuses");
+#else
 const u8 *const gUnknown_810DF78 = _("No status problems");
+#endif
 const u8 *const gUnknown_810DF84 = _("No IQ");
 const u8 *const gUnknown_810DF98 = _("Size:{UNK_MACRO_3E M3E_82}{POKEMON_0}");
 const u8 *const gUnknown_810DFB4 = _("Joined rescue team at:");

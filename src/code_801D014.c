@@ -665,10 +665,9 @@ static void sub_801D894(void)
     LoadTeamRankBadge(2, 8, 6);
 
 #ifdef SKY_STORY
-    /* EoS's field menu panel: the rank and the points to the next one on the
-     * left, play time and money on the right */
+    /* EoS's field menu panel: the rank with the money at its right, then the
+     * points to the next rank */
     {
-        u32 hours, minutes, seconds;
         s32 toNext = GetPtsToNextRank();
 
         PrintStringOnWindow(32, 4, GetTeamRankString(GetRescueTeamRank()), 2, 0);
@@ -679,14 +678,9 @@ static void sub_801D894(void)
         else {
             PrintStringOnWindow(32, 18, sSkyBestRank, 2, 0);
         }
-        DeconstructPlayTime(gPlayTimeRef, &hours, &minutes, &seconds);
-        gFormatArgs[0] = hours;
-        gFormatArgs[1] = minutes;
-        gFormatArgs[2] = seconds;
-        PrintFormattedStringOnWindow(136, 4, sSkyPlayTime, 2, 0);
         SanitizeTeamMoney();
         gFormatArgs[0] = gTeamInventoryRef->teamMoney;
-        PrintFormattedStringOnWindow(136, 18, sFmtMoneyCyan, 2, 0);
+        PrintFormattedStringOnWindow(136, 4, sSkyRankMoney, 2, 0);
         sub_80073E0(2);
         return;
     }

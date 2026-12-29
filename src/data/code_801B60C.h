@@ -46,13 +46,25 @@ ALIGNED(4) static const u8 sFmtReceive1000Instead[] = _(
     "{CENTER_ALIGN}You've already acquired it.{EXTRA_MSG}{CENTER_ALIGN}Sorry to see that...{EXTRA_MSG}{CENTER_ALIGN}In its place, {COLOR YELLOW_N}{POKEMON_0}{RESET},\n"
     "{CENTER_ALIGN}you can have {COLOR CYAN_G}1,000{RESET} {POKE}.");
 
+#ifdef SKY_STORY
+ALIGNED(4) static const u8 sFmtFullSoSentToStorage[] = _(
+    "{CENTER_ALIGN}Your Treasure Bag is full.\n"
+    "{CENTER_ALIGN}The item was sent to storage.");
+#else
 ALIGNED(4) static const u8 sFmtFullSoSentToStorage[] = _(
     "{CENTER_ALIGN}Your Toolbox is full.\n"
     "{CENTER_ALIGN}The item was sent to storage.");
+#endif
 
+#ifdef SKY_STORY
+ALIGNED(4) static const u8 sFmtFullSoPrompt[] = _(
+    "{CENTER_ALIGN}Your Treasure Bag is full.\n"
+    "{CENTER_ALIGN}What would you like to do?");
+#else
 ALIGNED(4) static const u8 sFmtFullSoPrompt[] = _(
     "{CENTER_ALIGN}Your Toolbox is full.\n"
     "{CENTER_ALIGN}What would you like to do?");
+#endif
 
 ALIGNED(4) static const u8 sFmtConfirmThrowAway[] = _(
     "{CENTER_ALIGN}Is it OK to throw away\n"
@@ -70,7 +82,11 @@ ALIGNED(4) static const u8 sFmtDiscardedForReceive[] = _(
     "{CENTER_ALIGN}The {COLOR GREEN}{MOVE_ITEM_1}{RESET} was discarded\n"
     "{CENTER_ALIGN}to get the {COLOR GREEN}{MOVE_ITEM_0}{RESET}.");
 
+#ifdef SKY_STORY
+ALIGNED(4) static const u8 sTrashToolboxItem[] = _("Trash Bag Item");
+#else
 ALIGNED(4) static const u8 sTrashToolboxItem[] = _("Trash Toolbox Item");
+#endif
 ALIGNED(4) static const u8 sTrashReceivedItem[] = _("Trash Received Item");
 ALIGNED(4) static const u8 sStorage[] = _("Storage");
 ALIGNED(4) static const u8 sTrash[] = _("Trash");

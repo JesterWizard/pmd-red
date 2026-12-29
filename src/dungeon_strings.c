@@ -142,7 +142,11 @@ const u8 *const gUnknown_80F8A84 = _("You can't move!");
 const u8 *const gUnknown_80F8AB0 = _("You can't move while you're rooted!");
 const u8 *const gUnknown_80F8ADC = _("You can't move while wrapping a foe!");
 const u8 *const gUnknown_80F8B0C = _("The foe has you wrapped! You can't move!");
+#ifdef SKY_STORY
+const u8 *const gUnknown_80F8B24 = _("You have no items.");
+#else
 const u8 *const gUnknown_80F8B24 = _("There are no items.");
+#endif
 const u8 *const gText_AcuteSnifferItemCount = _("{POKEMON_0} sniffed around.\nThere seem to be {VALUE_0} items on this floor.");
 const u8 *const gUnknown_80F8B40 = _("The move {MOVE_ITEM_0} was set.");
 const u8 *const gUnknown_80F8B64 = _("The move {MOVE_ITEM_0} was deselected.");
@@ -161,9 +165,17 @@ const u8 *const gUnknown_80F8CE8 = _("The {MOVE_ITEM_0} was set.\nHold {L_BUTTON
 const u8 *const gUnknown_80F8D04 = _("Equipped the item {MOVE_ITEM_0}.");
 const u8 *const gUnknown_80F8D20 = _("The {MOVE_ITEM_0} was deselected.");
 const u8 *const gUnknown_80F8D44 = _("The item {MOVE_ITEM_0} was given\nto {POKEMON_1}.");
+#ifdef SKY_STORY
+const u8 *const gUnknown_80F8D60 = _("The Treasure Bag is full.");
+#else
 const u8 *const gUnknown_80F8D60 = _("The Toolbox is full.");
+#endif
 const u8 *const gUnknown_80F8D7C = _("{POKEMON_0} returned\nthe {MOVE_ITEM_0}.");
+#ifdef SKY_STORY
+const u8 *const gUnknown_80F8DB4 = _("The {MOVE_ITEM_0} was exchanged for\nthe {MOVE_ITEM_1} in the Treasure Bag.");
+#else
 const u8 *const gUnknown_80F8DB4 = _("The {MOVE_ITEM_0} was exchanged for\nthe {MOVE_ITEM_1} in the Toolbox.");
+#endif
 const u8 *const gUnknown_80F8DB8 = _("{POKEMON_1} used the {MOVE_ITEM_0}\nit was holding!");
 const u8 *const gUnknown_80F8DE0 = _("");
 const u8 *const gUnknown_80F8E04 = _("It can't be put down here.");
@@ -182,10 +194,18 @@ const u8 *const gMonSteppedOnItem = _("{POKEMON_0} stepped on\nthe {MOVE_ITEM_0}
 const u8 *const gMonTerrifiedCouldntPickUpItem = _("{POKEMON_0} is terrified.\nIt didn't pick up the {MOVE_ITEM_0}.");
 const u8 *const gMonCouldntPickUpItem = _("{POKEMON_0} couldn't pick up\nthe {MOVE_ITEM_0}.");
 const u8 *const gPickedUpItem2 = _("Picked up the {MOVE_ITEM_0}.");
+#ifdef SKY_STORY
+const u8 *const gPickedUpItemToolbox = _("Picked up the {MOVE_ITEM_0} and\nput it in the Treasure Bag.");
+#else
 const u8 *const gPickedUpItemToolbox = _("Picked up the {MOVE_ITEM_0} and\nput it in the Toolbox.");
+#endif
 const u8 *const gPickedUpItem = _("Picked up the {MOVE_ITEM_0}.");
 const u8 *const gMonPickedUpItem2 = _("{POKEMON_0} picked up\nthe {MOVE_ITEM_0}.");
+#ifdef SKY_STORY
+const u8 *const gMonPickedUpItemToolbox = _("{POKEMON_0} picked up the\n{MOVE_ITEM_0} and put it in the Treasure Bag.");
+#else
 const u8 *const gMonPickedUpItemToolbox = _("{POKEMON_0} picked up the\n{MOVE_ITEM_0} and put it in the Toolbox.");
+#endif
 const u8 *const gMonPickedUpItem = _("{POKEMON_0} picked up\nthe {MOVE_ITEM_0}.");
 const u8 *const gSayFarewellQ = _("Say farewell to {POKEMON_0}?\nIt will be gone from the team forever.");
 const u8 *const gSendMonBackWithItemQ = _("Send {POKEMON_0} back?\n{POKEMON_0}'s hold item will be lost.");
@@ -405,7 +425,11 @@ const u8 *const gUnknown_80FA370 = _("A mission has been completed!\nWould you l
 const u8 *const gUnknown_80FA394 = _("Do you really want to leave?");
 const u8 *const gUnknown_80FA3B8 = _("Continue with your adventure?");
 const u8 *const gUnknown_80FA408 = _("You're holding a delivery item.\nReturn to the base without continuing?");
+#ifdef SKY_STORY
+const u8 *const gUnknown_80FA448 = _("The {MOVE_ITEM_0} isn't in the Treasure Bag.\nIt couldn't be delivered.");
+#else
 const u8 *const gUnknown_80FA448 = _("The {MOVE_ITEM_0} isn't in the Toolbox.\nIt couldn't be delivered.");
+#endif
 const u8 *const gUnknown_80FA464 = _("{POKEMON_1} can't talk now.");
 const u8 *const gUnknown_80FA4D4 = _("Yes! {POKEMON_2} was successfully\nescorted!\n{POKEMON_2} is delighted!");
 const u8 *const gJobEscortThankYouMsg = _("{POKEMON_2}: Thank you!");
@@ -903,7 +927,11 @@ const u8 *const gUnknown_80FDF00 = _("Will the linked moves be forgotten,\ninclu
 const u8 *const gUnknown_80FDF40 = _("Only four moves may be learned!\nWill a move be forgotten?");
 const u8 *const gUnknown_80FDF70 = _("The move {MOVE_ITEM_0} will be\nforgotten.\nIs that OK?");
 const u8 *const gUnknown_80FDFB8 = _("The chosen Pokémon will leave the Friend\nArea forever.\nIs that OK?");
+#ifdef SKY_STORY
+const u8 *const gUnknown_80FDFE8 = _("Shift moves:{UNK_MACRO_3E}112.{R_BUTTON}+{DPAD}\nSwitch set moves:{UNK_MACRO_3E}112.{SELECT_BUTTON}");
+#else
 const u8 *const gUnknown_80FDFE8 = _("{R_BUTTON} + {DPAD}: Shift moves\n{SELECT_BUTTON}: Switch set moves");
+#endif
 const u8 *const gUnknown_80FE008 = _("{POKEMON_0} can't talk just now.");
 const u8 *const gUnknown_80FE034 = _("There are no items that can be trawled!");
 const u8 *const gUnknown_80FE060 = _("All unclaimed items were drawn close!");

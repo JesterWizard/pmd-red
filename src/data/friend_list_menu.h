@@ -40,15 +40,29 @@ ALIGNED(4) static const u8 sItemHandedOver[] = _(
 	"{CENTER_ALIGN}The {COLOR GREEN}{MOVE_ITEM_1}{RESET} was\n"
 	"{CENTER_ALIGN}handed over. ");
 
+#ifdef SKY_STORY
+ALIGNED(4) static const u8 sItemExchanged[] = _(
+	"{CENTER_ALIGN}The {COLOR GREEN}{MOVE_ITEM_1}{RESET} was\n"
+	"{CENTER_ALIGN}handed over.{EXTRA_MSG}"
+	"{CENTER_ALIGN}The {COLOR GREEN}{MOVE_ITEM_0}{RESET} was\n"
+	"{CENTER_ALIGN}returned to the Treasure Bag.");
+#else
 ALIGNED(4) static const u8 sItemExchanged[] = _(
 	"{CENTER_ALIGN}The {COLOR GREEN}{MOVE_ITEM_1}{RESET} was\n"
 	"{CENTER_ALIGN}handed over.{EXTRA_MSG}"
 	"{CENTER_ALIGN}The {COLOR GREEN}{MOVE_ITEM_0}{RESET} was\n"
 	"{CENTER_ALIGN}returned to the Toolbox.");
+#endif
 
+#ifdef SKY_STORY
+ALIGNED(4) static const u8 sReturnedToToolbox[] = _(
+	"{CENTER_ALIGN}The {COLOR GREEN}{MOVE_ITEM_0}{RESET} was\n"
+	"{CENTER_ALIGN}returned to the Treasure Bag.");
+#else
 ALIGNED(4) static const u8 sReturnedToToolbox[] = _(
 	"{CENTER_ALIGN}The {COLOR GREEN}{MOVE_ITEM_0}{RESET} was\n"
 	"{CENTER_ALIGN}returned to the Toolbox.");
+#endif
 
 ALIGNED(4) static const u8 sLeftOnStandby[] = _(
     "{CENTER_ALIGN}{POKEMON_1} left the team to remain\n"
