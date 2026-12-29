@@ -7,6 +7,10 @@
 #include "ground_bg.h"
 #include "ground_map.h"
 #include "memory.h"
+#ifdef SKY_STORY
+#include "map_files_table.h"
+#include "sky_story.h"
+#endif
 
 typedef struct unkStruct_3001B74
 {
@@ -99,6 +103,19 @@ void GroundWeather_Select(s16 param_1)
         return;
     }
 
+#ifdef SKY_STORY
+    if (iVar2 == SKY_WEATHER_HAZE) {
+        /* the fouled summit's cloud banks (tools/make_sky_haze.py), looping */
+        sub_80A2FBC(gUnknown_3001B78, MAP_FILE_ID_SKY_PEAK_HAZE);
+        gUnknown_3001B74->unk4 = 0;
+        gUnknown_3001B74->unkC.x = 0;
+        gUnknown_3001B74->unkC.y = 0;
+        sub_80A3BB0(gUnknown_3001B78, 1);
+        gUnknown_2026E4E = SKY_HAZE_ALPHA;
+        return;
+    }
+#endif
+
     pVar1 = gUnknown_811E5F4[iVar3];
     sub_80A2FBC(gUnknown_3001B78, pVar1[1]);
 
@@ -155,6 +172,24 @@ void sub_80A60D8(void)
 {
     if (gUnknown_3001B74->unk2 == 0)
         return;
+
+#ifdef SKY_STORY
+    if (gUnknown_3001B74->unk0 == SKY_WEATHER_HAZE) {
+        /* drifting slowly over the summit, with the camera */
+        PixelPos pixPos;
+
+        gUnknown_3001B74->unk4++;
+        gUnknown_3001B74->unkC.x += gUnknown_3001B74->unk4 / 4;
+        gUnknown_3001B74->unk4 &= 3;
+        sub_80A4580(gUnknown_3001B78, 0, &gUnknown_3001B74->unkC);
+        sub_80A56C0(&pixPos);
+        pixPos.x -= gUnknown_3001B74->unkC.x;
+        sub_80A4580(gUnknown_3001B78, 0, &pixPos);
+        SetCameraPositionForLayer(gUnknown_3001B78, 0, &pixPos);
+        sub_80A4764(gUnknown_3001B78);
+        return;
+    }
+#endif
 
     switch ((s16)(gUnknown_3001B74->unk0 + 1)) {
         case 10: {

@@ -871,6 +871,7 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_PEAK_SUMMIT_WAY] = &gGroundScript_gs208,
     [MAP_SKY_PEAK_SUMMIT_GROUND] = &gGroundScript_gs208,
     [MAP_SKY_PEAK_SUMMIT_SLUDGE] = &gGroundScript_gs208,
+    [MAP_SKY_PEAK_HAZE] = &gGroundScript_gs208,
     [MAP_SKY_FUTURE_VIEW_GRAD] = &gGroundScript_gs207,
     [MAP_SKY_BLUFF_VIEW_GRAD] = &gGroundScript_gs207,
     [MAP_SKY_BLUFF_INSIDE_GRAD] = &gGroundScript_gs207,

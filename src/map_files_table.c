@@ -2811,5 +2811,12 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "ED7341Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_PEAK_HAZE] = {
+        /* w03a: the summit haze layer (weather, never a map) */
+        .bplFileName = "EHAZE1A",
+        .bpcFileName = "EHAZE1Ac",
+        .bmaFileName = "EHAZE1Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

@@ -506,6 +506,10 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 #define SKY_BRINE_SEA_CAVE_TILESET 0x36
 #define SKY_LOWER_BRINE_TILESET 0x37
 #define SKY_BRINE_PIT_TILESET 0x46
+/* EoS back_SetWeather(11) on the fouled summit: the weather kind
+ * src/ground_weather.c draws the cloud-bank layer for, and its BLDALPHA. */
+#define SKY_WEATHER_HAZE 17
+#define SKY_HAZE_ALPHA 0x0709
 #define SKY_PEAK_SUMMIT_TILESET 0x4C   /* EoS 122's fixed-floor background dungeon_bg25 */
 #define SKY_EOS_PEAK_STATION_TILESET 142   /* EoS 121's dungeon.bin tileset */
 /* Chapter 19's (documentation/Features/SkyChapter19.md): the Hidden Land draws

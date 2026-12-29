@@ -594,6 +594,7 @@ enum GroundMapID
     MAP_SKY_PEAK_SUMMIT_WAY,  /* EoS D73P29A: Sky Peak summit way */
     MAP_SKY_PEAK_SUMMIT_GROUND,  /* EoS D73P31A: Sky Peak summit */
     MAP_SKY_PEAK_SUMMIT_SLUDGE,  /* EoS D73P41A: Sky Peak summit, fouled */
+    MAP_SKY_PEAK_HAZE,  /* EoS W03A: the summit haze layer (weather, never a map) */
     MAP_SKY_SPINDA_CAFE_PEAK,
     MAP_SKY_BLUFF_INSIDE_PEAK,
     MAP_SKY_CROSSROADS_PEAK,

@@ -86,6 +86,18 @@ static void AllocCollisionScratch(GroundBg *groundBg, const BmaHeader *bmaHeader
     groundBg->unk544 = MemoryAlloc(bytes, MEMALLOC_GROUP_6);
 }
 
+/* The tile streamer (src/ground_bg_tile_stream.c) belongs to the map's
+ * GroundBg: the weather layer (tiles from 0x380, src/ground_weather.c) must
+ * leave it alone, or loading weather over a streamed map (Sky Peak's fouled
+ * summit) stops the map's tiles. Red's maps are never streamed. */
+#ifdef SKY_STORY
+#define IS_WEATHER_BG(bg) ((bg)->unk52C.unk4 == 0x380)
+#define RESET_MAP_STREAM(bg) do { if (!IS_WEATHER_BG(bg)) GroundBgTileStream_Reset(); } while (0)
+#else
+#define IS_WEATHER_BG(bg) FALSE
+#define RESET_MAP_STREAM(bg) GroundBgTileStream_Reset()
+#endif
+
 void GroundBg_Init(GroundBg *groundBg, const SubStruct_52C *a1)
 {
     SubStruct_0 *unk0Ptr;
@@ -162,7 +174,7 @@ void GroundBg_FreeAll(GroundBg *groundBg)
         ClearGroundMap8bppMaps();
         ReloadFontSheet();
     }
-    GroundBgTileStream_Reset();
+    RESET_MAP_STREAM(groundBg);
     CloseOpenedFiles(groundBg);
     TRY_FREE_AND_SET_NULL(groundBg->unk544);
     FREE_AND_SET_NULL(groundBg->tileMappings);
@@ -214,7 +226,7 @@ void sub_80A2E64(GroundBg *groundBg)
     SubStruct_0 *unk0Ptr;
     s32 unk0Id, unk3E0Id;
 
-    GroundBgTileStream_Reset();
+    RESET_MAP_STREAM(groundBg);
     CloseOpenedFiles(groundBg);
     groundBg->mapFileId = -1;
     groundBg->chunkDimensions = 0;
@@ -372,7 +384,7 @@ void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
             if (pad < 0)
                 FatalError(DEBUG_LOC_PTR("../ground/ground_bg.c", 0, "SkyTiles"),
                            _("compressed map over %d tiles"), groundBg->unk52C.unk6);
-            GroundBgTileStream_Reset();
+            RESET_MAP_STREAM(groundBg);
             CpuFill16(0, dst, 32);
             LZ77UnCompVram(tilesLz, dst + 16);
             if (pad > 0)
@@ -399,7 +411,7 @@ void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
             }
         }
         else {
-            GroundBgTileStream_Reset();
+            RESET_MAP_STREAM(groundBg);
             if (bppMode == GROUND_STREAM_8BPP) {
                 /* Rare: fits in VRAM — copy 8bpp tiles above font chrome (slot 128+). */
                 s32 id, i;
@@ -613,7 +625,7 @@ void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
     }
 
     sub_80A3BB0(groundBg, 0);
-    if (GroundBgTileStream_IsActive()) {
+    if (!IS_WEATHER_BG(groundBg) && GroundBgTileStream_IsActive()) {
         /* Do NOT Remap/Flush at sUnknownPosition — café windows there can exceed
          * the 640-slot 8bpp pool, thrash the cache, and leave font-alias garbage
          * for the first real camera rebuild. Publish blanks; first sub_80A4764
@@ -1692,7 +1704,7 @@ void sub_80A4764(GroundBg *groundBg)
     mapRender = groundBg->mapRender;
     map478 = groundBg->cameraPixelPosition;
     {
-        bool8 streamActive = GroundBgTileStream_IsActive();
+        bool8 streamActive = !IS_WEATHER_BG(groundBg) && GroundBgTileStream_IsActive();
         bool8 streamRebuild;
 
         /* Update camera/tile positions first so NeedsRebuild sees this frame. */

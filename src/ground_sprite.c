@@ -135,6 +135,10 @@ static bool8 GroundSprite_ActorsBehindFrontLayer(s16 map)
      * splashes take lives flag 0x80000. */
     if (map == MAP_SKY_LAPRAS_SIDE_CH19)
         return TRUE;
+    /* Sky Peak's fouled summit: the haze (the weather layer, on BG2) is over
+     * the actors, as EoS's cloud banks are. */
+    if (map == MAP_SKY_PEAK_SUMMIT_SLUDGE)
+        return TRUE;
     if (map >= MAP_SKY_STORM_SEA && map < MAP_COUNT)
         return FALSE;
     return sub_80A4D48(map);

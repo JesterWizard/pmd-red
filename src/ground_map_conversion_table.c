@@ -3060,6 +3060,14 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Sky Peak Summit"),
     },
+    [MAP_SKY_PEAK_HAZE] = {
+        /* EoS W03A: the summit haze layer (weather, never a map) */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_PEAK_HAZE,
+        .unk6 = -1,
+        .text = _("Sky Peak"),
+    },
     [MAP_SKY_RETURN_ISLE] = {
         /* EoS V26P10A: the isle below (EoS V26P10A); unk0 6: dual BG layers */
         .unk0 = 6,

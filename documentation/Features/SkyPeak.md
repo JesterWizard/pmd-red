@@ -20,7 +20,10 @@ goes to the 5th Station Clearing's free roam. Also
 | The world map (group 52) | s31a0104's mark moment as its own group on `MAP_SKY_WORLD_MAP_PEAK`: the marked map with the message over it (`SKY_WORLD_MARK`, mark 176 at (371, 163) from EoS's arm9 placements) |
 | Maps (16) | `MAP_SKY_SHAYMIN_*`, `MAP_SKY_PEAK_STATION_1` .. `_8`, `MAP_SKY_PEAK_SUMMIT_*`, `MAP_SKY_WORLD_MAP_PEAK`; the station clearings are drawn from EoS's dungeon tilesets (`convert_eos_ground_map.py --dungeon`) |
 | Actors | lives kinds 257 on (`include/sky_story.h`): Shaymin, Breloom, Machoke, Mawile, Ampharos, the Carnivine, Grimer and Muk |
-| Effects | `src/sky_fog.c` (`SKY_FOG` the summit haze, `SKY_STAR` the restored sky's starburst, `SKY_SLUDGE_SPARKLE` at the cleansing), drawn from code (`tools/make_sky_fog_fx.py`) |
+| Effects | `src/sky_fog.c`: `SKY_STAR` (the restored sky's starburst) and `SKY_SLUDGE_SPARKLE` (the cleansing), drawn from code (`tools/make_sky_fog_fx.py`) |
+| Summit haze | `SKY_FOG` puts EoS's cloud-bank weather layer (MAP_BG/w03a, `tools/make_sky_haze.py` → map files `EHAZE1A`) on the ground mode's weather BG (`SKY_WEATHER_HAZE`, `src/ground_weather.c`), blended over the map and the actors (`ground_sprite.c` puts them under it on the sludge map). The weather BG leaves the map's tile streamer alone (`ground_bg.c`, `IS_WEATHER_BG`) |
+| Fights | the 5th Station Clearing (Carnivines) and the fouled summit (Muk, Grimers), with Mawile and Machoke or Breloom as guests: fixed floors `src/data/sky_peak_{station,summit}_floors.h`, tilesets `..._tileset.h` |
+| Shaymin Sky Forme | sprite `src/data/ax/shayminsky.h` (`axw52`) and face `graphics/portraits/shaymin/Special2` |
 | Music | the Sky Jukebox's songs (1012..1018, 1035) |
 | Sound effects | eleven, in Red story ids 490..506 (`tools/eos_music/sky_red_se_map.py`; 506 the Sky Gift box opening, 0x2B0D) |
 | Debug menu scenes | `tools/make_sky_debug_scenes.py`'s Sky Peak lists (chapters 19-21's lists and the rest of chapter 19's are there too) |
@@ -41,12 +44,10 @@ their arrival scenes; the village's assembly-post sign plays s31a4001.
 
 ## Not ported
 
-* The dungeons (EoS 111..122, the ten climbs) and their boss fights: the way
-  on plays the next clearing's arrival scenes. The beaten-back-in-a-dungeon
-  scenes at the clearings without a gondola stop are not played (no
-  dungeons to be beaten in).
-* Shaymin's Sky Forme: the sprite and portraits are not ported; he stays in
-  Land Forme.
+* The climbing dungeons (EoS 111..120): the way on plays the next clearing's
+  arrival scenes. The beaten-back-in-a-dungeon scenes at the clearings
+  without a gondola stop are not played.
+* The third member of Team Frontier in the fights: the party holds four.
 * EoS's special poses of the new actors (animation 13 on): their sprites do
   not have them (selecting one reads past the table), so they stand idle.
 * EoS's extra party members and two adventurers on the first station (no
@@ -66,7 +67,8 @@ their arrival scenes; the village's assembly-post sign plays s31a4001.
 
 * `skypeak` plays from the debug boot (29, 5): the café (the world map group
   among them), up every clearing by walking to its upper exit, the fouled
-  summit twice, the cleansing, to the 5th Station Clearing at (29, 31).
+  summit twice (both fights, one of them lost first), the cleansing, to the
+  5th Station Clearing at (29, 31).
 * `peakroam` (boot (29, 11), the village roam): the climb question answered
   No (stays, (29, 11) kept) and Yes (on to the 1st Station), Happiny's talk,
   the rock's save.
@@ -77,8 +79,8 @@ their arrival scenes; the village's assembly-post sign plays s31a4001.
 
 ## Demake's own
 
-* The summit haze, star and cleansing sparkles, drawn from code
-  (`src/sky_fog.c`); station cameras keep the team above the text box
+* The summit star and cleansing sparkles, drawn from code (`src/sky_fog.c`);
+  station cameras keep the team above the text box
   (`clear_of_text`).
 
 ## Compared with the DS
@@ -106,8 +108,6 @@ Fixed from it (`skypeak/station.py`, `eos_import.py`):
 
 Still different:
 
-* Shaymin stays in Land Forme: the Sky Forme sprite and portraits are not
-  ported.
-* The DS's dungeon floors and boss fights (and their messages) are not ported.
-* The summit haze is drawn from code (drifting fog banks), not EoS's own
-  weather sprites.
+* The climbing dungeons are not ported.
+* The haze is a smaller tile of EoS's cloud layer (120x64, one palette), tinted
+  in the palette.
