@@ -46,6 +46,22 @@ static void RenderChunksToBgTilemaps_3x3(MapRender *mapRender);
 static const PixelPos sPositionZero = {0, 0};
 
 #ifdef SKY_STORY
+/* A .bpc.tpk (tools/pack_stream_tiles.py): returns the BPC without its tiles,
+ * and in *uniqueTiles and *refs its tiles stored once up to flips. NULL there
+ * for any other BPC. */
+static const u16 *SplitPackedBpc(const u16 *data, const u8 **uniqueTiles, const u16 **refs)
+{
+    const u8 *bytes = (const u8 *)data;
+
+    *uniqueTiles = NULL;
+    *refs = NULL;
+    if (bytes[0] != 'G' || bytes[1] != 'T' || bytes[2] != 'P' || bytes[3] != 'K')
+        return data;
+    *uniqueTiles = bytes + *(const u32 *)(bytes + 4);
+    *refs = (const u16 *)(bytes + *(const u32 *)(bytes + 8));
+    return (const u16 *)(bytes + 12);
+}
+
 /* A .bpc.tlz (tools/compress_ground_assets.py): returns the BPC without its
  * tiles, and in *tilesLz their LZ77 stream. NULL there for a plain BPC. */
 static const u16 *SplitSkyBpc(const u16 *data, const u8 **tilesLz)
@@ -325,6 +341,8 @@ void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
         u32 bpcDecodedSize = GetGroundFileDecompressedSize(mapFilesPtr->bpcFileName, &gGroundFileArchive);
 #ifdef SKY_STORY
         const u8 *tilesLz;
+        const u8 *uniqueTiles;
+        const u16 *tileRefs;
 #endif
         u8 bppMode = GROUND_STREAM_4BPP;
         s32 tileStrideU16 = 16; /* 4bpp: 16×u16 = 32 bytes */
@@ -360,6 +378,7 @@ void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
                                      groundBg->unk544, bpcScratchSize, &groundBg->bpcFile);
 #ifdef SKY_STORY
         bpcData = SplitSkyBpc(bpcData, &tilesLz);
+        bpcData = SplitPackedBpc(bpcData, &uniqueTiles, &tileRefs);
 #endif
         layerSpecs->chunkWidth = *bpcData++;
         layerSpecs->chunkHeight = *bpcData++;
@@ -373,7 +392,15 @@ void sub_80A2FBC(GroundBg *groundBg, s32 mapFileId_)
         layerSpecs->numChunks = *bpcData++;
 
 #ifdef SKY_STORY
-        if (tilesLz != NULL) {
+        if (uniqueTiles != NULL) {
+            _UncompressCell(groundBg->tileMappings, &groundBg->chunkDimensions, bpcData,
+                            &groundBg->unk52C, &groundBg->layerSpecs);
+            if (!GroundBgTileStream_InstallPacked(tileRefs, uniqueTiles, layerSpecs->numTiles, groundBg->unk52C.unk6))
+                FatalError(DEBUG_LOC_PTR("../ground/ground_bg.c", 0, "SkyTiles"),
+                           _("packed map under %d tiles"), groundBg->unk52C.unk6);
+            TRY_CLOSE_GROUND_FILE_AND_SET_NULL(groundBg->bpcFile);
+        }
+        else if (tilesLz != NULL) {
             /* The tiles unpack straight to VRAM, as CopyBpcTilesToVram lays
              * them out: a blank tile, the map's, then filler. No heap. */
             u16 *dst = (u16 *)(VRAM + 0x8000 + groundBg->unk52C.unk4 * 32);
@@ -683,8 +710,11 @@ void sub_80A3440(GroundBg *groundBg, s32 mapFileId_, const DungeonLocation *dung
 #ifdef SKY_STORY
         {
             const u8 *tilesLz;
+            const u8 *uniqueTiles;
+            const u16 *tileRefs;
 
             bpcData = SplitSkyBpc(bpcData, &tilesLz);
+            bpcData = SplitPackedBpc(bpcData, &uniqueTiles, &tileRefs);
         }
 #endif
     }

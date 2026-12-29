@@ -53,7 +53,7 @@ void GroundBgTileStream_ClearAnim(void);
 void GroundBgTileStream_SetAnim(const void *streamBpa);
 /* once a ground frame (sub_80A4764): advance the animations */
 void GroundBgTileStream_TickAnim(void);
-#define GROUND_STREAM_RESET_ANIM() GroundBgTileStream_ClearAnim()
+#define GROUND_STREAM_RESET_ANIM() do { GroundBgTileStream_ClearAnim(); GroundBgTileStream_ClearPacked(); } while (0)
 #else
 #define GROUND_STREAM_RESET_ANIM() do { } while (0)
 #endif
@@ -78,6 +78,19 @@ bool8 GroundBgTileStream_Install(const u16 *tileData, s32 numTiles, s32 vramSlot
 bool8 GroundBgTileStream_InstallOwned(void *ownedBase, const u16 *tileData, s32 numTiles, s32 vramSlots, u8 bppMode);
 
 bool8 GroundBgTileStream_InstallRom(const u16 *tileData, s32 numTiles, s32 vramSlots, u8 bppMode);
+
+#ifdef SKY_STORY
+/* A packed map's tile ref (tools/pack_stream_tiles.py): the unique tile's
+ * index and the flips that make the map's tile from it. */
+#define STREAM_REF_INDEX 0x3FFF
+#define STREAM_REF_HFLIP 0x4000
+#define STREAM_REF_VFLIP 0x8000
+
+/* A streamed 4bpp map kept as unique tiles and refs, both in ROM. FALSE when
+ * its tiles fit VRAM (not packed by the tool). */
+bool8 GroundBgTileStream_InstallPacked(const u16 *refs, const u8 *uniqueTiles, s32 numTiles, s32 vramSlots);
+void GroundBgTileStream_ClearPacked(void);
+#endif
 
 bool8 GroundBgTileStream_NeedsRebuild(GroundBg *groundBg);
 

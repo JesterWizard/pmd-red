@@ -283,7 +283,7 @@ ROMS = {
     "graduation": dict(vars=["DEBUG_BOOT_EVENT=SKY_GRAD_START", "DEBUG_BOOT_SCENARIO=29,0"],
                        driver=drivers.graduation, frames=600000,
                        what="the graduation exam: Mystifying Forest, Luminous Spring, the evolution"),
-    "skypeak": dict(vars=["DEBUG_BOOT_EVENT=SKY_PEAK_START", "DEBUG_BOOT_SCENARIO=29,5"],
+    "skypeak": dict(vars=["DEBUG_BOOT_EVENT=SKY_PEAK_START", "DEBUG_BOOT_SCENARIO=29,5", "DEBUG_BOOT_SEED=7"],
                     driver=drivers.skypeak, frames=900000,
                     what="Sky Peak: the café, the village and station free roams up to the cleansed summit"),
     "peakroam": dict(vars=["DEBUG_BOOT_EVENT=SKY_PEAK_START", "DEBUG_BOOT_SCENARIO=29,11"],

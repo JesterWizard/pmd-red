@@ -28,10 +28,11 @@ The 2026-12-29 pass:
 
 * Identical sky map files linked once (`tools/dedupe_ground_maps.py`; rerun
   after adding maps): −132,144 B.
-* SpriteCollab portraits that are not PMD2's art left out of the sky build
-  (`tools/find_non_pmd2_portraits.py`): −229,784 B.
-
-Free after both: 1,313,407 B.
+* The streamed sky maps store each tile once, flips included
+  (`tools/pack_stream_tiles.py`, `.bpc.tpk`): the streamer flips a tile while
+  copying it to VRAM (src/ground_bg_tile_stream.c), no extra RAM. Same pixels
+  (the tool rebuilds every map's tiles to check). −1,122,904 B. After adding a
+  streamed map, `python3 tools/pack_stream_tiles.py --link`.
 
 The 2026-12-25 pass:
 

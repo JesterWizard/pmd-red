@@ -49,6 +49,7 @@ def watch_map(t, names, what, watch=WATCH_FRAMES):
     syms = t.syms
     want = None
     seen_frames, checked, changed, frames_on, dropped = {}, 0, 0, 0, 0
+    static_checked, pool = 0, b""
     last_vram, last_loops = {}, None
     while frames_on < watch:
         f = yield from t.next(what)
@@ -60,6 +61,7 @@ def watch_map(t, names, what, watch=WATCH_FRAMES):
             bpc, bpas = map_files(name)
             expect(bpas, f"{name}: no stream BPA in gMapFilesTable")
             want = expected_tiles(bpc, bpas[0])
+            pool = (ROOT / "data/map_bg" / f"{bpc}.bpc").read_bytes()
         loops = t.game.loops(f)
         if last_loops is not None and frames_on >= LOAD_FRAMES:
             dropped += max(0, 1 - (loops - last_loops))
@@ -98,6 +100,17 @@ def watch_map(t, names, what, watch=WATCH_FRAMES):
                 if (first + k) in last_vram and last_vram[first + k] != vram:
                     changed += 1
                 last_vram[first + k] = vram
+        # every other tile the view holds, as the map has it: a packed map
+        # (tools/pack_stream_tiles.py) flips it on the way to VRAM
+        sources = struct.unpack("<1024H", f.read(syms["sSlotToSource"], 2048))
+        animated = {first + k for first, (nt, _) in want.items() for k in range(nt)}
+        for slot, source in enumerate(sources):
+            if not source or source in animated or struct.unpack_from("<H", stamps, slot * 2)[0] != clock:
+                continue
+            static_checked += 1
+            if vram_all[slot * 32:(slot + 1) * 32] != pool[16 + (source - 1) * 32:16 + source * 32]:
+                t.snap(f, "tile")
+                fail(f"{name}: tile {source} in VRAM slot {slot} is not the map's")
     for first, (nt, frames) in want.items():
         got = seen_frames.get(first, set())
         expect(got == set(range(len(frames))), f"group {first}: frames {sorted(got)} seen, "
@@ -107,6 +120,7 @@ def watch_map(t, names, what, watch=WATCH_FRAMES):
     rate = dropped / max(1, frames_on - LOAD_FRAMES)
     expect(rate <= DROPPED_MAX, f"{dropped} dropped frames in {frames_on - LOAD_FRAMES} ({100 * rate:.1f}%)")
     return (f"{frames_on} frames: {checked} on-screen animated tiles checked against their frame, "
+            f"{static_checked} other tiles against the map, "
             f"{changed} changes seen, frames {sorted(set().union(*seen_frames.values()))}; "
             f"{dropped} dropped frames after the first {LOAD_FRAMES}")
 

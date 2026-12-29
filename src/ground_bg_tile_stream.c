@@ -121,7 +121,7 @@ static void BuildFreeList(s32 vramSlots)
 }
 
 #ifdef SKY_STORY
-static EWRAM_INIT bool8 sAdoptPicture = FALSE;
+static EWRAM_INIT bool8 sAdoptPicture = FALSE; static EWRAM_DATA const u16 *sTileRefs = NULL; /* packed maps */
 #endif
 
 static void ClearVramPool(s32 vramSlots)
@@ -295,6 +295,46 @@ static const u8 *StreamTileGfx(u16 sourceId)
     return sTileGfx + (sourceId - 1) * sTileBytes;
 }
 
+/* A packed map's tile (tools/pack_stream_tiles.py): sTileGfx holds each tile
+ * once up to flips, sTileRefs[id - 1] is its index there and the flips. ARM
+ * code in IWRAM, as it runs for every upload in VBlank. */
+__attribute__((section("iwram_init"), target("arm"), noinline))
+static void CopyPackedTile(const u32 *src, u32 *dst, u32 flags)
+{
+    s32 i;
+    s32 step = 1;
+
+    if (flags & STREAM_REF_VFLIP) {
+        src += 7;
+        step = -1;
+    }
+    for (i = 0; i < 8; i++, src += step) {
+        u32 row = *src;
+
+        if (flags & STREAM_REF_HFLIP) {
+            row = (row >> 24) | ((row >> 8) & 0xFF00) | ((row << 8) & 0xFF0000) | (row << 24);
+            row = ((row & 0x0F0F0F0F) << 4) | ((row >> 4) & 0x0F0F0F0F);
+        }
+        dst[i] = row;
+    }
+}
+
+static void StreamCopyTile(u16 sourceId, void *dst)
+{
+    const u8 *gfx = StreamTileGfx(sourceId);
+
+    if (sTileRefs != NULL && gfx == sTileGfx + (sourceId - 1) * sTileBytes) {
+        u32 ref = sTileRefs[sourceId - 1];
+
+        gfx = sTileGfx + (ref & STREAM_REF_INDEX) * 32;
+        if (ref & ~STREAM_REF_INDEX) {
+            CopyPackedTile((const u32 *)gfx, dst, ref);
+            return;
+        }
+    }
+    CpuFastCopy(gfx, dst, sTileBytes);
+}
+
 void GroundBgTileStream_ClearAnim(void)
 {
     sNumAnimGroups = 0;
@@ -400,16 +440,17 @@ static void StreamAnim_Flush(void)
         if (!grp->dirty)
             continue;
         grp->dirty = FALSE;
-        gfx = (grp->frame == 0) ? sTileGfx + (grp->firstSource - 1) * 32
+        gfx = (grp->frame == 0) ? sTileGfx + (sTileRefs != NULL ? sTileRefs[grp->firstSource - 1]
+                                                               : grp->firstSource - 1) * 32
                                 : grp->frames + (grp->frame - 1) * grp->numTiles * 32;
         sFreeCount += StreamAnim_Reupload(sSourceToSlot + grp->firstSource, sSlotToSource, sSlotStamp,
                                           sFreeBits, sClock, gfx, grp->numTiles, (u8 *)sVramBase);
     }
 }
 
-#define STREAM_TILE_GFX(sourceId) StreamTileGfx(sourceId)
+#define STREAM_COPY_TILE(sourceId, dst) StreamCopyTile(sourceId, dst)
 #else
-#define STREAM_TILE_GFX(sourceId) (sTileGfx + ((sourceId) - 1) * sTileBytes)
+#define STREAM_COPY_TILE(sourceId, dst) CpuFastCopy(sTileGfx + ((sourceId) - 1) * sTileBytes, dst, sTileBytes)
 #endif
 
 static void QueueUpload(u16 sourceId, u16 slot)
@@ -420,9 +461,7 @@ static void QueueUpload(u16 sourceId, u16 slot)
         sUploadCount++;
         return;
     }
-    CpuFastCopy(STREAM_TILE_GFX(sourceId),
-                (void *)(sVramBase + slot * sTileBytes),
-                sTileBytes);
+    STREAM_COPY_TILE(sourceId, (void *)(sVramBase + slot * sTileBytes));
 }
 
 void GroundBgTileStream_FlushUploads(void)
@@ -441,9 +480,7 @@ void GroundBgTileStream_FlushUploads(void)
         u16 sourceId = sUploadSource[i];
         u16 slot = sUploadSlot[i];
 
-        CpuFastCopy(STREAM_TILE_GFX(sourceId),
-                    (void *)(sVramBase + slot * sTileBytes),
-                    sTileBytes);
+        STREAM_COPY_TILE(sourceId, (void *)(sVramBase + slot * sTileBytes));
     }
     sUploadCount = 0;
     sOnScreenClock = sClock;
@@ -706,7 +743,8 @@ static void AdoptPicture(u16 **tilemaps, s32 numTilemaps)
         for (i = 0; i < STREAM_VISIBLE_TILEMAP_ENTRIES; i++) {
             u16 sourceId = tilemaps[t][i] & 0x0FFF;
             u16 slot = shown[i] & 0x03FF;
-            const u32 *old, *new;
+            const u32 *old;
+            u32 new[64 / 4]; /* an 8bpp tile's size */
 
             if (slot < sFirstSlot || slot >= sVramSlots)
                 continue;
@@ -715,7 +753,7 @@ static void AdoptPicture(u16 **tilemaps, s32 numTilemaps)
              || sSourceToSlot[sourceId] != 0 || sSlotToSource[slot] != 0)
                 continue;
             old = (const u32 *)(sVramBase + slot * sTileBytes);
-            new = (const u32 *)STREAM_TILE_GFX(sourceId);
+            StreamCopyTile(sourceId, new);
             for (w = 0; w < sTileBytes / 4; w++) {
                 if (old[w] != new[w])
                     break;
@@ -777,3 +815,18 @@ void GroundBgTileStream_RemapVisibleTilemaps(GroundBg *groundBg)
     sCachedTileY = groundBg->mapRender[0].tilePos.y;
     sPrimed = TRUE;
 }
+
+#ifdef SKY_STORY
+bool8 GroundBgTileStream_InstallPacked(const u16 *refs, const u8 *uniqueTiles, s32 numTiles, s32 vramSlots)
+{
+    if (!ActivateStream((const u16 *)uniqueTiles, numTiles, vramSlots, NULL, GROUND_STREAM_4BPP))
+        return FALSE;
+    sTileRefs = refs;
+    return TRUE;
+}
+
+void GroundBgTileStream_ClearPacked(void)
+{
+    sTileRefs = NULL;
+}
+#endif

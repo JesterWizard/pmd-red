@@ -406,9 +406,10 @@ $(GROUND_MAP_OBJECTS): $(GROUND_MAP_COMPRESSED_ASSETS)
 # Re-run the ground compressor when a raw map asset is newer than the stamp
 # (data/map_bg_lz/*.lz are committed; the script only rewrites stale ones).
 GROUND_LZ_STAMP := $(BUILD_DIR)/ground_lz.stamp
-$(GROUND_LZ_STAMP): $(GROUND_MAP_RAW_ASSETS) tools/compress_ground_assets.py src/ground_map_files_sky.c | tools/gbagfx
+$(GROUND_LZ_STAMP): $(GROUND_MAP_RAW_ASSETS) $(wildcard data/map_bg_anim/*) tools/compress_ground_assets.py tools/pack_stream_tiles.py src/ground_map_files_sky.c | tools/gbagfx
 	@mkdir -p $(dir $@)
 	python3 tools/compress_ground_assets.py
+	python3 tools/pack_stream_tiles.py
 	@touch $@
 $(GROUND_MAP_OBJECTS): $(GROUND_LZ_STAMP)
 GROUND_ALIAS_STAMP := $(BUILD_DIR)/ground_aliases.stamp
