@@ -8,7 +8,7 @@
 typedef struct unkStruct_203B3F0
 {
     /* 0x0 */ u32 state;
-    /* 0x4 */ u8 id;
+    /* 0x4 */ ItemId id;
     /* 0x8 */ u32 menuAction;
     /* 0xC */ MenuItem menuItems[8];
     MenuStruct unk4C;

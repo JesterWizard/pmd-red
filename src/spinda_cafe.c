@@ -122,7 +122,7 @@ static bool8 AddJuiceOffense(Pokemon *mon, s32 which, s32 amount);
 static bool8 BoostRandomOffense(Pokemon *mon, s32 amount);
 static bool8 ApplyJoySeedLevelUp(Pokemon *mon);
 static bool8 ApplyGinsengBoost(Pokemon *mon);
-static void ApplyPermanentJuiceEffect(Pokemon *mon, u8 itemId);
+static void ApplyPermanentJuiceEffect(Pokemon *mon, ItemId itemId);
 static void ApplyMiracleBonus(Pokemon *mon);
 static void ShowNextStatSystemMessage(void);
 static void ShowNextIqSkillMessage(void);
@@ -570,7 +570,7 @@ static bool8 ApplyGinsengBoost(Pokemon *mon)
     return boosted;
 }
 
-static void ApplyPermanentJuiceEffect(Pokemon *mon, u8 itemId)
+static void ApplyPermanentJuiceEffect(Pokemon *mon, ItemId itemId)
 {
     Gummi gummi;
 
@@ -656,7 +656,7 @@ static void ApplyMiracleBonus(Pokemon *mon)
 static void ApplyJuiceDrink(Pokemon *mon)
 {
     s32 iqBefore;
-    u8 itemId;
+    ItemId itemId;
     const JuiceGoodFeelingEntry *goodEntry = NULL;
 
     sJuiceWork->goodFeeling = FALSE;

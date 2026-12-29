@@ -19,7 +19,7 @@ typedef struct unkStruct_203B20C
     u8 unk4[4];
     /* 0x8 */ Item item;
     /* 0xC */ u32 itemIndex;
-    /* 0x10 */ u8 id;
+    /* 0x10 */ ItemId id;
     /* 0x14 */ u32 menuAction1;
     /* 0x18 */ u32 menuAction2;
     /* 0x1C */ u32 menuAction3;

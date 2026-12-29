@@ -7,7 +7,7 @@
 // size: 0x8
 typedef struct unkStruct_8035D94
 {
-    u8 itemIndex;
+    ItemId itemIndex;
     s32 numItems;
 } unkStruct_8035D94;
 

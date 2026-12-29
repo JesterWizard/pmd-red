@@ -178,6 +178,11 @@ u16 sub_8044DC8(Item *param_1)
   if (param_1->id == ITEM_SWITCH_BOX) {
     return 0x35;
   }
+#ifdef SKY_STORY
+  else if (SkyMore_IsSellOnly(param_1->id)) {
+    return 0;
+  }
+#endif
   else {
     return gUnknown_80F6964[GetItemCategory(param_1->id)];
   }
@@ -270,7 +275,7 @@ bool8 CanSubMenuItemBeChosen(s32 itemId)
         return gDungeonSubMenu[itemId].canBeChosen;
 }
 
-void AddActionToDungeonSubMenu(u16 actionId, u8 param_2)
+void AddActionToDungeonSubMenu(u16 actionId, ItemId param_2)
 {
   s32 index;
 

@@ -5,8 +5,8 @@
 #include "debug.h"
 
 #ifdef SKY_STORY
-/* 0x40 given up to the longer item storage (ids up to ITEM_MORE_LAST) */
-#define HEAP_SIZE 0x23FC0
+/* 0x80 given up to the longer item storage and 16-bit item ids */
+#define HEAP_SIZE 0x23F80
 #else
 #define HEAP_SIZE 0x24000
 #endif

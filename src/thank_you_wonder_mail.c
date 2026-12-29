@@ -1228,7 +1228,7 @@ void nullsub_131(void)
 
 void UpdateThankYouMailText(void)
 {
-  u8 itemIndex;
+  ItemId itemIndex;
   char *monName;
   u8 buffer1 [80];
   u8 buffer2 [80];

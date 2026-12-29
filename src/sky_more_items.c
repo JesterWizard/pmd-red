@@ -47,6 +47,12 @@ static s32 HeldParam(Entity *entity)
     return sMoreItems[GetEntInfo(entity)->heldItem.id - ITEM_MORE_FIRST][1];
 }
 
+/* EoS's sell-only things (evolution items, Mystery Part...) have no Use. */
+bool8 SkyMore_IsSellOnly(ItemId id)
+{
+    return Kind(id) == MORE_SELL;
+}
+
 u8 SkyMore_UsedTmQuantity(ItemId id)
 {
     if (id >= ITEM_MORE_TM_FIRST && id < ITEM_MORE_TM_FIRST + NUM_MORE_TMS)

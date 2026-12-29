@@ -10,7 +10,7 @@ typedef struct unkStruct_203B22C
 {
     /* 0x0 */ s32 state;
     /* 0x4 */ u32 teamItemIndex;
-    /* 0x8 */ u8 id; // item index
+    /* 0x8 */ ItemId id; // item index
     /* 0xA */ u16 moveID; // item move??
     /* 0xC */ Move moves[MAX_MON_MOVES * 2];
     /* 0x4C */ s32 monsAbleToLearnMove; // number of party members able to learn move

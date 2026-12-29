@@ -76,7 +76,7 @@ writes them (`include/constants/sky_more_items.h`, `src/data/sky_more_items.h`,
 | Golden Mask .. Sky Melodica (instruments, treasures) | Held by the leader: recruiting up (most for one type only) |
 | Miracle and Wonder Chest | Held: a quarter more Exp. |
 | IQ Booster | Held: half the floors start with a little IQ |
-| Evolution items, Gracidea, Mystery Part, Secret Slab, Wonder Egg, Lost Loot | Only sell |
+| Evolution items, Gracidea, Mystery Part, Secret Slab, Wonder Egg, Lost Loot | Only sell; no Use in the dungeon menu |
 | 44 TMs | Teach their move to the species EoS lets learn it; the HMs EoS lists as TMs (Cut, Fly, ...) are Red's |
 
 Item descriptions say what they do here, which is simpler than EoS in places.

@@ -3993,7 +3993,6 @@ def delivery_send(run):
     run.emu.write(base + 0x144, moved)
     yield from d.idle(30)
     yield from d.hold("UP", 30)
-    print("LIVES", game.lives_positions(d.f), flush=True)
     yield from d.press("UP+A", 4, 60)
     said = []
 

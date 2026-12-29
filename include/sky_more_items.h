@@ -9,6 +9,7 @@
 struct Entity;
 
 /* A used TM keeps which TM it was in its quantity (Red's: id - 125). */
+bool8 SkyMore_IsSellOnly(ItemId id);
 u8 SkyMore_UsedTmQuantity(ItemId id);
 ItemId SkyMore_UsedTmId(u8 quantity);
 

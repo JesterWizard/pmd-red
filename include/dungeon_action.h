@@ -8,7 +8,7 @@
 typedef struct SubMenuAction
 {
     u16 actionId;
-    u8 unk2;
+    ItemId unk2;
     bool8 canBeChosen;
 } SubMenuAction;
 
@@ -26,7 +26,7 @@ void sub_8044DF0(Entity *entity, s32 index, u32 unused);
 void sub_8044E24(Entity *entity,s32 index,u32 unused);
 const u8 *GetDungeonSubMenuItemString(s32 param_1);
 bool8 CanSubMenuItemBeChosen(s32 itemId);
-void AddActionToDungeonSubMenu(u16 actionId, u8 param_2);
+void AddActionToDungeonSubMenu(u16 actionId, ItemId param_2);
 s32 ActionToDungeonSubMenuId(u16 actionId);
 void SetActionUnusableInDungeonSubMenu(u16 actionId);
 bool8 IsNotAttacking(Entity *param_1, bool8 param_2);

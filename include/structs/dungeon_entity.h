@@ -223,7 +223,7 @@ typedef struct EntityInfo
     /* 0x5C */ u8 types[2];
     /* 0x5E */ u8 abilities[2];
     /* 0x60 */ Item heldItem;
-    /* 0x64 */ u8 unk64;
+    /* 0x64 */ ItemId unk64; // last held item seen
     /* 0x68 */ DungeonPos prevPos[NUM_PREV_POS];
     /* 0x78 */ AITarget aiTarget;
     // Bitwise flags corresponding to selected IQ skills.
