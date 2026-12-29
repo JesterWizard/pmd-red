@@ -832,6 +832,8 @@ const File gMonsterFiles[MONSTER_FILES_COUNT] = {
     /* extra sprite files (sorted after "ax528", before "kao"): the angry
      * Wigglytuff (EoS NPC_DARK_PUKURIN), opened by its actor kind */
     [MONSTER_SHAYMIN] = { "axw40", &gAxWigglytuffangrysky,},
+    /* Shaymin's Sky Forme (EoS NPC_SHEIMI_FC), opened by its actor kind */
+    [MONSTER_SHAYMIN + 1] = { "axw52", &gAxShayminsky,},
 #endif
     [423 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao001", gKaoBulbasaur,},
     [424 + SKY_GEN4_AX_COUNT + SKY_EXTRA_AX_COUNT] = { "kao004", gKaoCharmander,},

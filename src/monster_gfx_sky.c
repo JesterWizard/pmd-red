@@ -216,6 +216,7 @@
 #include "data/ax/zangoosesky.h"
 #include "data/ax/cameruptsky.h"
 #include "data/ax/wigglytuffangrysky.h"
+#include "data/ax/shayminsky.h"
 #endif
 #ifndef SKY_DROP_ax_turtwig
 #include "data/ax/turtwig.h"

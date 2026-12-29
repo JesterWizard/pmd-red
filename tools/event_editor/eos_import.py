@@ -2466,7 +2466,12 @@ class Translator:
         self.speaker = who
         if who:
             self.need_name(who)
-        return self.portrait(who, a[1][1], a[2][1], rows)
+        face = a[1][1]
+        if a[0][1].endswith("SHEIMI_FC") and face.endswith("FACE_NORMAL"):
+            # Sky Shaymin's face (EoS md 535 has only this one) is Shaymin's
+            # Special2 on the GBA (tools/make_sky_gen4_portraits.py)
+            face = "FACE_SPECIAL2"
+        return self.portrait(who, face, a[2][1], rows)
 
     def c_message_FacePositionOffset(self, s, a, me, rows, nxt):
         # EoS nudges a face by (dx, dy) from its place; the GBA's places are laid out for its

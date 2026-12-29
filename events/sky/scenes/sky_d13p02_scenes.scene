@@ -9653,7 +9653,7 @@ script g46_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 80 0   # -> SHEIMI (waits until it is ready)
     AWAIT_CUE 81   # <- SHEIMI done
     WAIT 30
-    PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=NORMAL
+    PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=SPECIAL2
     MSG_NPC who=SHEIMI text=" I just touch the flower like this,\nand I can change Forme temporarily."
     TEXTBOX_CLEAR
     SKY_CAMERA_MOVE dy=-24 speed=256   # EoS MovePositionOffset<performer 0>(1, 0, -24);
@@ -9807,7 +9807,7 @@ script g47_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     WAIT 30
-    PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=NORMAL
+    PORTRAIT place=LEFT_BOTTOM_2 who=SHEIMI emotion=SPECIAL2
     MSG_NPC who=SHEIMI text=" That's right. Flying is so\nmuch fun!"
     MSG_NPC who=SHEIMI text=" It's not much, but this is\na gift from me to you!"
     MSG_NPC who=SHEIMI text=" All right, let's soar down to the\nbase of the mountain!"

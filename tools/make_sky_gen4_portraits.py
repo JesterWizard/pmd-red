@@ -65,6 +65,9 @@ SKY_RED_SPECIES = {  # folder: national dex
 # as she has her own sprite (src/data/ax/wobbuffetsky.h); the future's Celebi
 # (NPC_SEREBII, md 279) is pink (src/data/ax/celebisky.h).
 SKY_RED_MD = {"wobbuffet": 829, "celebi": 279}
+# Gen 4 species with another form's face in a spare slot: (EoS md id, EoS
+# emotion, file name). Sky Shaymin (md 535, NPC_SHEIMI_FC) has only Normal.
+GEN4_EXTRA_FACES = {"shaymin": [(535, 0, "Special2")]}
 GEN4_H = ROOT / "include" / "constants" / "sky_gen4.h"
 EMOTIONS = ["Normal", "Happy", "Pained", "Angry", "Worried", "Sad", "Crying",
             "Shouting", "TearyEye", "Determined", "Joyous", "Inspired", "Surprised"]
@@ -116,6 +119,11 @@ def main() -> int:
             img = kao.get(by_dex[dex] - 1, 2 * e)
             if img is None:
                 continue
+            img.get().convert("RGBA").save(folder / f"{emo}.png")
+            n += 1
+        for md_id, e, emo in GEN4_EXTRA_FACES.get(name.lower(), []):
+            img = kao.get(md_id - 1, 2 * e)
+            assert img is not None, (name, md_id, e)
             img.get().convert("RGBA").save(folder / f"{emo}.png")
             n += 1
         (folder / "credits.txt").write_text("Explorers of Sky portraits (Chunsoft / The Pokémon Company), "

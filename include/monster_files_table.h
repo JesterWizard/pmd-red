@@ -4,7 +4,7 @@
 /* Sky build: the Gen 4 sprites ax424.. sort right after ax423. */
 #ifdef SKY_STORY
 #define SKY_GEN4_AX_COUNT SKY_GEN4_MONSTER_COUNT
-#define SKY_EXTRA_AX_COUNT 1   /* axw40: the angry Wigglytuff */
+#define SKY_EXTRA_AX_COUNT 2   /* axw40: the angry Wigglytuff, axw52: Sky Shaymin */
 #else
 #define SKY_GEN4_AX_COUNT 0
 #define SKY_EXTRA_AX_COUNT 0

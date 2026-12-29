@@ -15321,8 +15321,10 @@ static const u8 sShayminInspiredPal[] = INCBIN_U8("graphics/portraits/shaymin/In
 static const u8 sShayminInspiredGfx[] = INCBIN_U8("graphics/portraits/shaymin/Inspired.at4px");
 static const u8 sShayminSurprisedPal[] = INCBIN_U8("graphics/portraits/shaymin/Surprised.pal");
 static const u8 sShayminSurprisedGfx[] = INCBIN_U8("graphics/portraits/shaymin/Surprised.at4px");
+static const u8 sShayminSpecial2Pal[] = INCBIN_U8("graphics/portraits/shaymin/Special2.pal");
+static const u8 sShayminSpecial2Gfx[] = INCBIN_U8("graphics/portraits/shaymin/Special2.at4px");
 
-static const PortraitGfx sShayminPortraits = {
+static const PortraitGfxSky sShayminPortraits = {
     .sprites = {
         { (const RGB_Struct *)sShayminNormalPal, sShayminNormalGfx },
         { (const RGB_Struct *)sShayminHappyPal, sShayminHappyGfx },
@@ -15337,6 +15339,12 @@ static const PortraitGfx sShayminPortraits = {
         { NULL, NULL },
         { (const RGB_Struct *)sShayminInspiredPal, sShayminInspiredGfx },
         { (const RGB_Struct *)sShayminSurprisedPal, sShayminSurprisedGfx },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { NULL, NULL },
+        { (const RGB_Struct *)sShayminSpecial2Pal, sShayminSpecial2Gfx },
     },
 };
 
@@ -17469,7 +17477,7 @@ const CustomPortraitMask gCustomPortraitMasks[CUSTOM_PORTRAIT_COUNT] = {
     0x0001, /* darkrai */
 #endif
 #ifdef SKY_STORY
-    0x1A9F, /* shaymin */
+    0x41A9F, /* shaymin */
 #endif
 };
 

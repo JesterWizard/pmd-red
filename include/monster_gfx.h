@@ -605,6 +605,7 @@ extern const SiroArchive gAxTorkoalsky;
 extern const SiroArchive gAxZangoosesky;
 extern const SiroArchive gAxCameruptsky;
 extern const SiroArchive gAxWigglytuffangrysky;
+extern const SiroArchive gAxShayminsky;
 extern const SiroArchive gAxDecoy;
 extern const SiroArchive gAxStatue;
 extern const SiroArchive gAxRayquazaCutscene;

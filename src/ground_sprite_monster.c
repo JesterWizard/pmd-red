@@ -27,6 +27,9 @@ void sub_80A7428(struct UnkGroundSpriteStruct *ptr, s32 a1_, s32 monsterId_, s32
     /* the angry Wigglytuff (EoS NPC_DARK_PUKURIN): Wigglytuff on a sprite file of its own */
     if (a1 == SKY_LIVES_WIGGLYTUFF_ANGRY)
         sprintf(name, "axw40");
+    /* Shaymin's Sky Forme (EoS NPC_SHEIMI_FC): the same, on its own file */
+    if (a1 == SKY_LIVES_SHEIMI_FC)
+        sprintf(name, "axw52");
 #endif
     file = OpenFile(name, &gMonsterFileArchive);
     GetFileDataPtr(file, 0); // Unused return value
