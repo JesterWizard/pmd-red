@@ -56,8 +56,9 @@ items it does not list a weight of 0, so the AI does not use these.
 
 ## The rest of EoS's items (ids 505-632)
 
-With these, every EoS item but Poké (Red has it) and the Foe-Hold Orb (Red's
-Petrify Orb) is in the sky build. `tools/make_sky_more_items.py baserom.nds`
+With these, the sky build has every EoS item apart from Exclusive Items: of
+those it has only the ones below (species you can start as); the type ones and
+other species' are not ported. (EoS's Foe-Hold Orb is Red's Petrify Orb.) `tools/make_sky_more_items.py baserom.nds`
 writes them (`include/constants/sky_more_items.h`, `src/data/sky_more_items.h`,
 `data/item/item_*_sky_more.*`); the logic is `src/sky_more_items.c`.
 
