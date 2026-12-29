@@ -50,14 +50,6 @@ SKY_GEN4_H = ROOT / "include" / "constants" / "sky_gen4.h"
 # Koffing), exported by tools/make_sky_gen4_portraits.py. In the sky build they
 # replace the species' Red / SpriteCollab faces; other builds never see them.
 SKY_RED_DIR = ROOT / "graphics" / "portraits_sky"
-# Explorers of Sky demake: SpriteCollab faces that are not PMD2's art
-# (tools/find_non_pmd2_portraits.py). The sky build leaves them out; their
-# slots show the species' Normal face.
-NOT_PMD2_TXT = ROOT / "tools" / "portraits_not_pmd2.txt"
-NOT_PMD2: set[tuple[str, ...]] = {
-    tuple(line.split()) for line in (NOT_PMD2_TXT.read_text().splitlines() if NOT_PMD2_TXT.exists() else [])
-    if line and not line.startswith("#")
-}
 RAW_BASE = "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait"
 
 # Game emotion slot → SpriteCollab filename (standard 13-emotion kao layout)
@@ -480,16 +472,8 @@ def generate_c(species_emotions: dict[str, list[str]],
             base = f"{base_dir}/{folder}/{emo}"
             if emo in local:
                 lines.append("#ifdef SKY_EOS_ASSETS")
-            fan_made = not prefix and (folder, emo) in NOT_PMD2
-            if fan_made:
-                lines.append("#ifndef SKY_STORY")
             lines.append(f"static const u8 {label}Pal[] = INCBIN_U8(\"{base}.pal\");")
             lines.append(f"static const u8 {label}Gfx[] = INCBIN_U8(\"{base}.at4px\");")
-            if fan_made:
-                lines.append("#else")
-                lines.append(f"#define {label}Pal s{camel_name}NormalPal")
-                lines.append(f"#define {label}Gfx s{camel_name}NormalGfx")
-                lines.append("#endif")
             if emo in local:
                 lines.append("#endif")
         lines.append("")
@@ -588,8 +572,6 @@ def stamp_inputs_fresh(stamp: Path) -> bool:
         return False
     stamp_mtime = stamp.stat().st_mtime
     if Path(__file__).stat().st_mtime > stamp_mtime:
-        return False
-    if NOT_PMD2_TXT.exists() and NOT_PMD2_TXT.stat().st_mtime > stamp_mtime:
         return False
     if not OUT_DIR.exists():
         return False
