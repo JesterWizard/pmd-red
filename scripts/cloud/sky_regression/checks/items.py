@@ -12,9 +12,11 @@ from harness import check, expect
 # struct EosItemsTest's fields, in order (src/sky_eos_items.c)
 FIELDS = ["floors", "slotRoundTrip", "heldRoundTrip", "violentAtk", "violentSpAtk", "slip", "slipTerrain",
           "floorWater", "dropeye", "dropeyeCamera", "xEye", "orenDamage", "allMachSpeed", "pureStairsDist",
-          "doughPiles", "categoryOk", "floorPoke", "viaStairsDist"]
+          "doughPiles", "categoryOk", "floorPoke", "viaStairsDist", "vileDef", "lookalikeBits"]
 STATUS_SLIP = STATUS_DROPEYE = 4
 STATUS_CROSS_EYED = 2
+LOOKALIKES = ["Vile Seed", "Gravelyrock", "No-Slip Cap", "Gone Pebble", "Wander Gummi", "Gaggle Specs",
+              "Y-Ray Specs", "Sky Gift"]   # ids 497-504
 MAX_STAT_STAGE = 20
 CROSSABLE_TERRAIN_LIQUID = 1
 EOS_ITEMS = ["X-Eye Seed", "Pure Seed", "Violent Seed", "Dropeye Seed", "Reviser Seed", "Slip Seed", "Via Seed",
@@ -40,7 +42,8 @@ def items_effects(t):
     errs = []
     want = dict(floors=1, slotRoundTrip=1, heldRoundTrip=1, categoryOk=1, violentAtk=MAX_STAT_STAGE,
                 violentSpAtk=MAX_STAT_STAGE, slip=STATUS_SLIP, dropeye=STATUS_DROPEYE, dropeyeCamera=1,
-                xEye=STATUS_CROSS_EYED, orenDamage=10)
+                xEye=STATUS_CROSS_EYED, orenDamage=10,
+                vileDef=0, lookalikeBits=7)
     for k, v in want.items():
         if r[k] != v:
             errs.append(f"{k} {r[k]}, expected {v}")
@@ -78,3 +81,20 @@ def items_table(t):
     ids = [int(m) for m in re.findall(r"#define ITEM_(?:X_EYE_SEED|FOE_SEAL_ORB|GORGEOUS_BOX|SINISTER_BOX) (\d+)", consts)]
     expect(ids == [245, 259, 260, 271], f"ITEM_X_EYE_SEED / FOE_SEAL_ORB / GORGEOUS_BOX / SINISTER_BOX {ids}")
     return f"{len(got)} items: {got[0]} .. {got[-1]}"
+
+
+@check("tools", "EoS's lookalike items and the Sky Gift are ids 497-504, and the EoS floors carry them")
+def lookalike_table(t):
+    names = (ROOT / "data/item/item_names_sky_lookalike.s").read_text()
+    got = re.findall(r"^\.string \"([^\"\\]+)", names, re.M)
+    expect(got == LOOKALIKES, f"names {got}")
+    consts = (ROOT / "include/constants/item.h").read_text()
+    ids = [int(m) for m in re.findall(r"#define ITEM_(?:VILE_SEED|SKY_GIFT) (\d+)", consts)]
+    expect(ids == [497, 504], f"ITEM_VILE_SEED / ITEM_SKY_GIFT {ids}")
+    floors = "".join(p.read_text() for p in (ROOT / "src/data").glob("sky_*_floors.h"))
+    left = sorted({n for n in LOOKALIKES if f"left out: {n}" in floors})
+    expect(not left, f"floors still leave out {left}")
+    missing = [c for c in ("VILE_SEED", "GRAVELYROCK", "NOSLIP_CAP", "GONE_PEBBLE", "WANDER_GUMMI",
+                           "GAGGLE_SPECS", "YRAY_SPECS", "SKY_GIFT") if f"ITEM_{c}," not in floors]
+    expect(not missing, f"no floor spawns {missing}")
+    return f"{len(got)} items on the EoS floors"

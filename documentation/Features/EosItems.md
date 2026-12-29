@@ -22,6 +22,25 @@ and stays byte-identical (the regression suite's `vanilla_sha1`).
 | 258 | All-Hit Orb | Focus Energy on the team in the room (critical hits) |
 | 259 | Foe-Seal Orb | Pauses the room's enemies (Red's pause turns) |
 
+Ids 497-504 (after the Exclusive Items, so no saved id moves) are EoS's
+lookalike items, its Vile Seed and the Sky Gift:
+
+| Id | Item | Effect |
+|---|---|---|
+| 497 | Vile Seed | Defense and Sp. Def. to their lowest, a little belly |
+| 498 | Gravelyrock | Eaten: belly; raises Bonsly's and Sudowoodo's IQ |
+| 499 | No-Slip Cap | Held: 1% a turn an item in the bag gets sticky |
+| 500 | Gone Pebble | Used: enduring ("sobs") |
+| 501 | Wander Gummi | Eaten: blinker |
+| 502 | Gaggle Specs | Held: foes hit the holder more (as the Detect Band, reversed) |
+| 503 | Y-Ray Specs | Leader: no items or enemies on the map; anyone else: blinker |
+| 504 | Sky Gift | Nothing to use (no friend delivery); sells |
+
+The floors spawn them past the per-id spawn tables from the EoS floor lists
+(`SkyStory_GetExtraFloorItem`, `src/sky_story.c`). Storage counts 498-504 are
+saved in their own chunk after the runtime config (`SaveSkyStorage`, a magic
+byte: an older save has none). EoS's No-Stick Cap is Red's.
+
 EoS's Foe-Hold Orb is Red's Petrify Orb (EoS renamed it).
 
 Ids 260-271 are EoS's twelve treasure boxes (Gorgeous, Heavy, Shiny, Nifty,

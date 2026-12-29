@@ -26,6 +26,23 @@
 #include "text_1.h"
 #include "trap.h"
 #include "run_dungeon.h"
+#ifdef SKY_STORY
+#include "constants/item.h"
+#include "dungeon_items.h"
+
+/* Y-Ray Specs (EoS): the leader holding them sees no items or enemies on the
+ * map. NULL: an item. */
+static bool8 LeaderHoldsYRay(Entity *entity)
+{
+    Entity *leader = gDungeon->teamPokemon[0];
+
+    if (entity != NULL && !GetEntInfo(entity)->isNotTeamMember)
+        return FALSE;
+    return EntityIsValid(leader) && HasHeldItem(leader, ITEM_YRAY_SPECS);
+}
+#else
+#define LeaderHoldsYRay(entity) FALSE
+#endif
 
 struct UnkStruct1
 {
@@ -346,7 +363,8 @@ void DrawMinimapTile(s32 x, s32 y)
             Entity *entity = tile->monster;
             if (entity != NULL) {
                 s32 entType = GetEntityType(entity);
-                if (gShowMonsterDotsInDungeonMap && entType == ENTITY_MONSTER && ShouldMinimapDisplayEntity(entity)) {
+                if (gShowMonsterDotsInDungeonMap && entType == ENTITY_MONSTER && ShouldMinimapDisplayEntity(entity)
+                    && !LeaderHoldsYRay(entity)) {
                     EntityInfo *entInfo = GetEntInfo(entity);
                     if (IsExperienceLocked(entInfo->joinedAt.id) || entInfo->monsterBehavior == 1 || entInfo->monsterBehavior == 4) {
                         mapGfxType = MAP_GFX_ALLY;
@@ -377,7 +395,7 @@ void DrawMinimapTile(s32 x, s32 y)
                 if (!tileKnown) {
                     mapGfxType = MAP_GFX_NOTHING;
                     if (entType == ENTITY_ITEM) {
-                        if ((showItems || (tile->spawnOrVisibilityFlags.spawn & SPAWN_FLAG_ITEM)) && terrainType != TERRAIN_TYPE_WALL) {
+                        if (!LeaderHoldsYRay(NULL) && (showItems || (tile->spawnOrVisibilityFlags.spawn & SPAWN_FLAG_ITEM)) && terrainType != TERRAIN_TYPE_WALL) {
                             mapGfxType = MAP_GFX_ITEM;
                         }
                     }
@@ -395,7 +413,7 @@ void DrawMinimapTile(s32 x, s32 y)
 
                 if (lookForMapObject) {
                     if (entType == ENTITY_ITEM) {
-                        if ((showItems || (tile->spawnOrVisibilityFlags.spawn & SPAWN_FLAG_ITEM)) && terrainType != TERRAIN_TYPE_WALL) {
+                        if (!LeaderHoldsYRay(NULL) && (showItems || (tile->spawnOrVisibilityFlags.spawn & SPAWN_FLAG_ITEM)) && terrainType != TERRAIN_TYPE_WALL) {
                             mapGfxType = MAP_GFX_ITEM;
                             lookForMapObject = FALSE;
                         }

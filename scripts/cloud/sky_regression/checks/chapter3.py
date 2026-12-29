@@ -435,7 +435,12 @@ def ch3_job_boards(t):
         t.snap(f, name)
         expect(shown is not None, f"{name}: no job list (legs {t.run.data.get('board_legs')})")
         lists.append(name)
-    return "both boards show their job lists"
+    # (4, 7): jobs only where the story has been (Beach Cave, Drenched Bluff, Mt. Bristle), ranked as EoS
+    base = f.u32(t.syms["gUnknown_203B490"])
+    jobs = [f.read(base + 0x50 + i * 0x14, 8) for i in range(8)]
+    places = sorted({(j[4], j[5]) for j in jobs if j[0]})
+    expect(places and all(d in (0, 1, 2) for d, _ in places), f"board jobs in {places}")
+    return f"both boards show their job lists; jobs on {places}"
 
 
 @check("bristle", "Pictures of the night (m03a1302 to m03a1314) every 20 frames, for comparing with EoS")

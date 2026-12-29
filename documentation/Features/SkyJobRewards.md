@@ -44,3 +44,30 @@ pays an outlaw's bounty at the Outlaw Notice Board.
 - **Test**: `make DEBUG_BOOT_EVENT=SKY_JOB_REWARD_DEBUG_EVENT` (two jobs done in
   Drenched Bluff by `SKY_DEBUG_JOBS_DONE`, special process 0x85); the
   `jobreward` ROM's `job_rewards` check.
+
+## Which jobs the boards post
+
+As in EoS, a dungeon takes jobs once the story has cleared it
+(`SkyStory_JobDungeons`, `src/sky_story.c`), and each floor has EoS's job rank
+(`src/data/sky_mission_ranks.h`, from `tools/make_sky_mission_ranks.py`), so
+rank, reward and outlaw level follow the story rather than Red's slot.
+
+| Story past | Added to the boards |
+|---|---|
+| start | Beach Cave, Drenched Bluff |
+| (4, 6) | Mt. Bristle |
+| (6, 6) | Waterfall Cave |
+| (8, 2) | Apple Woods |
+| (13, 0) | Craggy Coast, Mt. Horn, Foggy Forest, Steam Cave, Upper Steam Cave |
+| (13, 9) | Amp Plains, Far Amp Plains |
+| (14, 5) | Northern Desert |
+| (15, 3) | Quicksand Cave, Quicksand Pit |
+| (16, 1) | Crystal Cave |
+| (16, 3) | Crystal Crossing |
+
+The crossroads reaches every one; those after (13, 0) that are not on its first
+list are under "Farther places...".
+
+Not posted: EoS's side paths (Side, Rock and Forest Path), whose floors all
+have rank 1 in its table; the fixed boss floors; and the dungeons after
+chapter 12, which the crossroads cannot return to in this demake.

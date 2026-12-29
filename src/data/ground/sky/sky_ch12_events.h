@@ -119,6 +119,7 @@ static const struct ScriptCommand s_script_SKY_CH12_GETOUT[] = {
     CAMERA_MOVE_TO_PLAYER(384),   /* EoS CORO_EVENT_END_MAPIN */
     SKY_CH12_CRYSTAL_ROOM(1),                                   /* EoS main_SetGround(LEVEL_D16P31A) */
   LABEL(3),   /* Crystal Crossing */
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 16, 3, /* to label */ 9),   /* a job run after the story's */
     SET_PLACE_MODE(1),
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
     JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 4),

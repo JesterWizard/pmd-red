@@ -48,9 +48,8 @@ their arrival scenes; the village's assembly-post sign plays s31a4001.
 
 * The beaten-back-in-a-dungeon scenes at the clearings (a lost climb goes to
   the departure clearing's free roam).
-* In the climbs: No-Slip Cap, Gaggle Specs, Gravelyrock, Gone Pebble, Wander
-  Gummi and the Sky Gift are left out of the floors (no Red counterpart) and
-  the Foe-Hold Orb is the Petrify Orb.
+* In the climbs the Foe-Hold Orb is the Petrify Orb (the lookalike items and
+  the Sky Gift are on the floors: EosItems.md).
 * The third member of Team Frontier in the fights: the party holds four.
 * EoS's special poses of the new actors (animation 13 on): their sprites do
   not have them (selecting one reads past the table), so they stand idle.

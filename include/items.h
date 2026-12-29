@@ -127,6 +127,10 @@ void WriteHeldItemBits(DataSerializer *, BulkItem *);
 void ReadItemSlotBits(DataSerializer *, Item *);
 void WriteItemSlotBits(DataSerializer *, Item *);
 s32 RestoreTeamInventory(u8 *, u32 size);
+#ifdef SKY_STORY
+void SaveSkyStorage(u8 *buffer);
+void RestoreSkyStorage(const u8 *buffer);
+#endif
 s32 SaveTeamInventory(u8 *, u32 size);
 s32 GetItemPossessionCount(ItemId id);
 s32 WriteHighDecimal(s32, u8 *strbuf, u8);

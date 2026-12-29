@@ -896,6 +896,16 @@ static const struct {
     { DUNGEON_MAGMA_CAVERN, 14, 5 },       /* Northern Desert */
     { DUNGEON_SKY_TOWER_SUMMIT, 15, 3 },   /* Quicksand Cave */
     { DUNGEON_STORMY_SEA, 16, 1 },         /* Crystal Cave */
+    /* the expedition's dungeons, once the team is back at the guild (EoS marks
+     * them as they are cleared); the crossroads' "Farther places" */
+    { DUNGEON_MT_THUNDER, 13, 0 },         /* Craggy Coast */
+    { DUNGEON_GREAT_CANYON, 13, 0 },       /* Mt. Horn */
+    { DUNGEON_MT_BLAZE, 13, 0 },           /* Foggy Forest */
+    { DUNGEON_FROSTY_FOREST, 13, 0 },      /* Steam Cave */
+    { DUNGEON_FROSTY_GROTTO, 13, 0 },      /* Upper Steam Cave */
+    { DUNGEON_MT_FREEZE_PEAK, 13, 9 },     /* Far Amp Plains */
+    { DUNGEON_UPROAR_FOREST, 15, 3 },      /* Quicksand Pit */
+    { DUNGEON_SILVER_TRENCH, 16, 3 },      /* Crystal Crossing */
 };
 
 s32 SkyStory_JobDungeons(u8 *out)
@@ -1066,10 +1076,29 @@ void SkyStory_ApplyFloorItemOverrides(void)
         dst->categoryValues[i] = fl->categories[i];
     for (i = 0; i < NUMBER_OF_SPAWN_ITEM_IDS; i++)
         dst->itemValues[i] = 0;
-    for (it = fl->items; it->value != 0; it++)
-        dst->itemValues[it->item] = it->value;
+    for (it = fl->items; it->value != 0; it++) {
+        if (it->item < NUMBER_OF_SPAWN_ITEM_IDS)
+            dst->itemValues[it->item] = it->value;
+    }
     sSkyGuaranteedItems[0] = fl->guaranteed[0];
     sSkyGuaranteedItems[1] = fl->guaranteed[1];
+}
+
+/* The floor list's ids past the spawn tables (the lookalikes): their
+ * cumulative weights follow the rest of their category's, so they answer a
+ * roll no other item of the category took. */
+ItemId SkyStory_GetExtraFloorItem(s32 category, s32 rand)
+{
+    const struct SkyFloor *fl = EosFloor();
+    const struct SkyItemWeight *it;
+
+    if (fl == NULL)
+        return ITEM_NOTHING;
+    for (it = fl->items; it->value != 0; it++) {
+        if (it->item >= NUMBER_OF_SPAWN_ITEM_IDS && GetItemCategory(it->item) == category && it->value >= rand)
+            return it->item;
+    }
+    return ITEM_NOTHING;
 }
 
 ItemId SkyStory_TakeGuaranteedItem(ItemId itemId)

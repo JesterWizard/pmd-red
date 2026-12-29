@@ -2750,6 +2750,7 @@ gUnknown_8306570:
 #ifdef SKY_STORY
 #include "item/item_descriptions_sky.s"
 #include "item/item_descriptions_sky_excl.s"
+#include "item/item_descriptions_sky_lookalike.s"
 #endif
 .align 2,0
 
@@ -2760,6 +2761,7 @@ gUnknown_830CC28:
 #ifdef SKY_STORY
 #include "item/item_data_sky.inc"
 #include "item/item_data_sky_excl.inc"
+#include "item/item_data_sky_lookalike.inc"
 #endif
 
 @ Address 0x30ea28
@@ -2767,6 +2769,7 @@ gUnknown_830CC28:
 #ifdef SKY_STORY
 #include "item/item_names_sky.s"
 #include "item/item_names_sky_excl.s"
+#include "item/item_names_sky_lookalike.s"
 #endif
 .global gUnknown_830F66C
 gUnknown_830F66C:

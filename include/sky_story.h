@@ -415,6 +415,7 @@ bool8 SkyStory_IsPeakFight(u8 dungeonId);
 #define SKY_PEAK_CLIMB_DUNGEON        DUNGEON_UNOWN_RELIC
 #define SKY_PEAK_CLIMB_FLAG           EVENT_T01P02
 const u8 *SkyStory_GetDungeonName(u8 dungeonId);
+ItemId SkyStory_GetExtraFloorItem(s32 category, s32 rand);
 /* Called after the floor's item lists are loaded (SetFloorItemMonsterSpawns). */
 void SkyStory_ApplyFloorItemOverrides(void);
 /* Floor item placement: EoS's guaranteed items take the first normal spots. */

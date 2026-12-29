@@ -218,6 +218,10 @@ void sub_80479B8(bool8 param_1, bool8 param_2, u8 param_3, Entity *pokemon, Enti
             case ITEM_DOUGH_SEED:
             case ITEM_MIX_ELIXIR:
             case ITEM_OREN_BERRY:
+            case ITEM_VILE_SEED:
+            case ITEM_GRAVELYROCK:
+            case ITEM_GONE_PEBBLE:
+            case ITEM_WANDER_GUMMI:
 #endif
                 ApplyBerrySeedEffect(pokemon, target, item, param_3);
                 break;

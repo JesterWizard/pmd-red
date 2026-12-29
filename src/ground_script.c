@@ -80,7 +80,12 @@ static EWRAM_DATA bool8 gAnyScriptLocked = FALSE;
 static ALIGNED(4) EWRAM_DATA bool8 gScriptLocks[SCRIPT_LOCKS_ARR_COUNT + 7] = { FALSE };
 static ALIGNED(4) EWRAM_DATA bool8 gScriptLockConds[SCRIPT_LOCKS_ARR_COUNT + 7] = { FALSE };
 static EWRAM_DATA u32 gUnlockBranchLabels[SCRIPT_LOCKS_ARR_COUNT + 1] = { 0 };
+#ifdef SKY_STORY
+/* the crossroads' lists are longer than Red's 8 choices (they page); EWRAM is full */
+static IWRAM_DATA MenuItem gChoices[16] = { 0 };
+#else
 static EWRAM_DATA MenuItem gChoices[9] = { 0 };
+#endif
 static EWRAM_DATA u8 sPokeNameBuffer[POKEMON_NAME_LENGTH + 2] = { 0 };
 static EWRAM_DATA u32 gUnknown_2039DA4 = 0;
 static EWRAM_DATA u16 gUnknown_2039DA8 = 0;

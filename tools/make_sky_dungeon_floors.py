@@ -60,21 +60,14 @@ EOS_TRIP_TRAP = 22
 # EoS item name -> Red item constant, where the names differ or Red has a
 # stand-in. None: Red has no such item (left out).
 ITEM_EOS_TO_RED = {
-    "Vile Seed": None,   # no Red counterpart: left out
-    "Gravelyrock": None,
-    "No-Slip Cap": None,   # chapter 18: EoS equipment Red has no item for
-    "No-Stick Cap": None,
-    "Gone Pebble": None,
-    "Wander Gummi": None,
-    "Gaggle Specs": None,
-    "Y-Ray Specs": None,
-    "Sky Gift": None,   # Sky Peak (EoS 121, 122)
+    # EoS's lookalikes and the Sky Gift are the sky build's items 497-504
+    "No-Slip Cap": "ITEM_NOSLIP_CAP",
+    "No-Stick Cap": "ITEM_NOSTICK_CAP",   # Red's item
+    "Y-Ray Specs": "ITEM_YRAY_SPECS",
     # EoS's own items (X-Eye Seed .. Foe-Seal Orb) are Red items 245-259 in the
     # sky build (documentation/Features/EosItems.md): no entry, same names.
     "Foe-Hold Orb": "ITEM_PETRIFY_ORB",   # EoS renamed Red's Petrify Orb
     "Poké": "ITEM_POKE",
-    "Vile Seed": None,
-    "Gravelyrock": None,
 }
 
 # Red fixedmap codes (PlaceFixedRoomTile) for EoS's fixed-floor tile rules.
@@ -252,6 +245,10 @@ def main() -> int:
     # the sky build's EoS items (ids 245 on: data/item/item_data_sky.inc)
     sky_cats = re.findall(r"^\.byte (CATEGORY_\w+)", (ROOT / "data/item/item_data_sky.inc").read_text(), re.M)
     red_cat.update({len(item_data) + i: c for i, c in enumerate(sky_cats)})
+    look_cats = re.findall(r"^\.byte (CATEGORY_\w+)",
+                           (ROOT / "data/item/item_data_sky_lookalike.inc").read_text(), re.M)
+    first_look = items["ITEM_VILE_SEED"]
+    red_cat.update({first_look + i: c for i, c in enumerate(look_cats)})
     cats = constants("include/constants/item.h", "CATEGORY_")
     cats.pop("CATEGORY_7", None)
     cat_by_id = {v: k for k, v in cats.items()}

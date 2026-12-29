@@ -114,6 +114,7 @@ static const struct ScriptCommand s_script_SKY_CH11_GETOUT[] = {
     SET_RESCUE_CONQUERED(RESCUE_DUNGEON_SKY_TOWER),
     SKY_CH11_REST_STOP,
   LABEL(4),   /* Quicksand Pit: at (15, 2) EoS EVENT_M14_06, later _07 */
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 15, 3, /* to label */ 9),   /* a job run after the story's */
     SET_PLACE_MODE(1),
     JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 7),
   LABEL(8),   /* EoS EVENT_M14_04 (MAIN14_02YARARETA): fainted in Quicksand Pit or at the lake */

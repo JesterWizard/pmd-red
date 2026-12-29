@@ -8,6 +8,8 @@
 
 // Eaten, drunk or thrown: TRUE if itemId is one of EoS's foods.
 bool8 EosItems_ApplyFood(Entity *user, Entity *target, ItemId itemId);
+// EoS's lookalike held items (No-Slip Cap, Y-Ray Specs), at a turn's end.
+void EosItems_HeldItemTurn(Entity *entity);
 // EoS's orbs: TRUE if itemId is one; EosItems_UseOrb_Async returns whether the orb is used up.
 bool8 EosItems_IsOrb(ItemId itemId);
 bool8 EosItems_UseOrb_Async(Entity *user, ItemId itemId);

@@ -208,6 +208,13 @@ ItemId GetRandomFloorItem(s32 spawnType)
             return i;
         }
     }
+#ifdef SKY_STORY
+    if (spawnType == ITEM_SPAWN_NORMAL) {
+        ItemId extra = SkyStory_GetExtraFloorItem(category, rand);
+        if (extra != ITEM_NOTHING)
+            return extra;
+    }
+#endif
 
     return ITEM_POKE;
 }

@@ -272,6 +272,7 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
     CHOICE label=11 text="{JOB_MARK_APPLE_WOODS}Apple Woods"
     CHOICE label=14 text="*{ICON_STORY_DUNGEON}Amp Plains"
+    CHOICE label=26 text="{ICON_BLANK_MARK}Farther places..."
     CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 14
@@ -288,6 +289,7 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     CHOICE label=11 text="{JOB_MARK_APPLE_WOODS}Apple Woods"
     CHOICE label=14 text="{JOB_MARK_AMP_PLAINS}Amp Plains"
     CHOICE label=17 text="*{ICON_STORY_DUNGEON}Northern Desert"
+    CHOICE label=26 text="{ICON_BLANK_MARK}Farther places..."
     CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 16
@@ -299,6 +301,7 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
     CHOICE label=11 text="{JOB_MARK_APPLE_WOODS}Apple Woods"
     CHOICE label=14 text="{JOB_MARK_AMP_PLAINS}Amp Plains"
+    CHOICE label=26 text="{ICON_BLANK_MARK}Farther places..."
     CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 17
@@ -316,6 +319,7 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     CHOICE label=14 text="{JOB_MARK_AMP_PLAINS}Amp Plains"
     CHOICE label=17 text="{JOB_MARK_NORTHERN_DESERT}Northern Desert"
     CHOICE label=19 text="*{ICON_STORY_DUNGEON}Quicksand Cave"
+    CHOICE label=26 text="{ICON_BLANK_MARK}Farther places..."
     CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 19
@@ -334,6 +338,7 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     CHOICE label=17 text="{JOB_MARK_NORTHERN_DESERT}Northern Desert"
     CHOICE label=19 text="{JOB_MARK_QUICKSAND_CAVE}Quicksand Cave"
     CHOICE label=21 text="*{ICON_STORY_DUNGEON}Crystal Cave"
+    CHOICE label=26 text="{ICON_BLANK_MARK}Farther places..."
     CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 21
@@ -341,6 +346,10 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     EXECUTE_FUNCTION SKY_CRYSTAL_CAVE_ENTER_EVENT   # as the story's triggers: the event changes the map under this script
     HALT
   LABEL 22
+    # chapter 13 (17, x): Crystal Cave is the story's again (EoS EVENT_M16_02)
+    JUMPIF_SCENE_GT SCENARIO_MAIN 17 9 45
+    JUMPIF_SCENE_GT SCENARIO_MAIN 16 9 47
+    JUMPIF_SCENE_GT SCENARIO_MAIN 16 3 45
     ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
     CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
     CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
@@ -353,6 +362,39 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     CHOICE label=19 text="{JOB_MARK_QUICKSAND_CAVE}Quicksand Cave"
     CHOICE label=23 text="{JOB_MARK_CRYSTAL_CAVE}Crystal Cave"
     CHOICE label=21 text="*{ICON_STORY_DUNGEON}Crystal Crossing"
+    CHOICE label=26 text="{ICON_BLANK_MARK}Farther places..."
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
+    JUMP_LABEL 3
+  LABEL 45
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
+    CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
+    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
+    CHOICE label=6 text="{JOB_MARK_WATERFALL_CAVE}Waterfall Cave"
+    CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
+    CHOICE label=11 text="{JOB_MARK_APPLE_WOODS}Apple Woods"
+    CHOICE label=14 text="{JOB_MARK_AMP_PLAINS}Amp Plains"
+    CHOICE label=17 text="{JOB_MARK_NORTHERN_DESERT}Northern Desert"
+    CHOICE label=19 text="{JOB_MARK_QUICKSAND_CAVE}Quicksand Cave"
+    CHOICE label=23 text="{JOB_MARK_CRYSTAL_CAVE}Crystal Cave"
+    CHOICE label=46 text="{JOB_MARK_CRYSTAL_CROSSING}Crystal Crossing"
+    CHOICE label=26 text="{ICON_BLANK_MARK}Farther places..."
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
+    JUMP_LABEL 3
+  LABEL 47
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
+    CHOICE label=2 text="{JOB_MARK_TINY_WOODS}Beach Cave"
+    CHOICE label=1 text="{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff"
+    CHOICE label=0 text="{JOB_MARK_MT_STEEL}Mt. Bristle"
+    CHOICE label=6 text="{JOB_MARK_WATERFALL_CAVE}Waterfall Cave"
+    CHOICE label=12 text="{ICON_BLANK_MARK}Hot Spring"
+    CHOICE label=11 text="{JOB_MARK_APPLE_WOODS}Apple Woods"
+    CHOICE label=14 text="{JOB_MARK_AMP_PLAINS}Amp Plains"
+    CHOICE label=17 text="{JOB_MARK_NORTHERN_DESERT}Northern Desert"
+    CHOICE label=19 text="{JOB_MARK_QUICKSAND_CAVE}Quicksand Cave"
+    CHOICE label=46 text="{JOB_MARK_CRYSTAL_CROSSING}Crystal Crossing"
+    CHOICE label=21 text="*{ICON_STORY_DUNGEON}Crystal Cave"
+    CHOICE label=26 text="{ICON_BLANK_MARK}Farther places..."
     CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
     JUMP_LABEL 3
   LABEL 23
@@ -408,6 +450,84 @@ script g5_cross_exploration control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS P0
     HALT
   LABEL 25
     EXECUTE_FUNCTION SKY_CH17B_ROADS_EVENT
+    HALT
+  LABEL 26
+    JUMPIF_SCENE_GT SCENARIO_MAIN 15 3 28
+    JUMPIF_SCENE_GT SCENARIO_MAIN 13 9 27
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
+    CHOICE label=31 text="{JOB_MARK_CRAGGY_COAST}Craggy Coast"
+    CHOICE label=32 text="{JOB_MARK_MT_HORN}Mt. Horn"
+    CHOICE label=33 text="{JOB_MARK_FOGGY_FOREST}Foggy Forest"
+    CHOICE label=34 text="{JOB_MARK_STEAM_CAVE}Steam Cave"
+    CHOICE label=35 text="{JOB_MARK_UPPER_STEAM_CAVE}Upper Steam Cave"
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
+    JUMP_LABEL 3
+  LABEL 27
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
+    CHOICE label=31 text="{JOB_MARK_CRAGGY_COAST}Craggy Coast"
+    CHOICE label=32 text="{JOB_MARK_MT_HORN}Mt. Horn"
+    CHOICE label=33 text="{JOB_MARK_FOGGY_FOREST}Foggy Forest"
+    CHOICE label=34 text="{JOB_MARK_STEAM_CAVE}Steam Cave"
+    CHOICE label=35 text="{JOB_MARK_UPPER_STEAM_CAVE}Upper Steam Cave"
+    CHOICE label=36 text="{JOB_MARK_FAR_AMP_PLAINS}Far Amp Plains"
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
+    JUMP_LABEL 3
+  LABEL 28
+    ASK2 flag=FALSE default=-1 who=-1 text="{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?"
+    CHOICE label=31 text="{JOB_MARK_CRAGGY_COAST}Craggy Coast"
+    CHOICE label=32 text="{JOB_MARK_MT_HORN}Mt. Horn"
+    CHOICE label=33 text="{JOB_MARK_FOGGY_FOREST}Foggy Forest"
+    CHOICE label=34 text="{JOB_MARK_STEAM_CAVE}Steam Cave"
+    CHOICE label=35 text="{JOB_MARK_UPPER_STEAM_CAVE}Upper Steam Cave"
+    CHOICE label=36 text="{JOB_MARK_FAR_AMP_PLAINS}Far Amp Plains"
+    CHOICE label=37 text="{JOB_MARK_QUICKSAND_PIT}Quicksand Pit"
+    CHOICE label=3 text="{ICON_BLANK_MARK}Cancel"
+    JUMP_LABEL 3
+  LABEL 31
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 60
+    CMD_UNK_AF RESCUE_DUNGEON_MT_THUNDER TRUE
+    NEXT_DUNGEON frames=30 dungeon=MT_THUNDER
+    HALT
+  LABEL 32
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 60
+    CMD_UNK_AF RESCUE_DUNGEON_GREAT_CANYON TRUE
+    NEXT_DUNGEON frames=30 dungeon=GREAT_CANYON
+    HALT
+  LABEL 33
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 60
+    CMD_UNK_AF RESCUE_DUNGEON_MT_BLAZE TRUE
+    NEXT_DUNGEON frames=30 dungeon=MT_BLAZE
+    HALT
+  LABEL 34
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 60
+    CMD_UNK_AF RESCUE_DUNGEON_FROSTY_FOREST TRUE
+    NEXT_DUNGEON frames=30 dungeon=FROSTY_FOREST
+    HALT
+  LABEL 35
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 60
+    NEXT_DUNGEON frames=30 dungeon=FROSTY_GROTTO
+    HALT
+  LABEL 36
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 60
+    NEXT_DUNGEON frames=30 dungeon=MT_FREEZE_PEAK
+    HALT
+  LABEL 37
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 60
+    CMD_UNK_AF RESCUE_DUNGEON_UPROAR_FOREST TRUE
+    NEXT_DUNGEON frames=30 dungeon=UPROAR_FOREST
+    HALT
+  LABEL 46
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 60
+    CMD_UNK_AF RESCUE_DUNGEON_SILVER_TRENCH TRUE
+    NEXT_DUNGEON frames=30 dungeon=SILVER_TRENCH
     HALT
 end
 

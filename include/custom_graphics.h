@@ -40,7 +40,7 @@
 /* The dungeons the story opens later: Waterfall Cave, Apple Woods, Amp Plains,
  * Northern Desert, Quicksand Cave, Crystal Cave (src/custom_graphics.c) */
 #define SKY_MARK_LATE_JOB_CHR 0x8760
-#define SKY_MARK_LATE_JOB_COUNT 6
+#define SKY_MARK_LATE_JOB_COUNT 14
 /* EoS's buttons under a list (charmap SKY_ICON_*): list, close, page left, page right */
 #define SKY_ICON_LIST_CHR 0x8759
 #define SKY_ICON_CLOSE_CHR 0x875A

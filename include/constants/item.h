@@ -323,7 +323,20 @@
 
 #ifdef SKY_STORY
 #include "constants/sky_exclusive_items.h"
-#define NUMBER_OF_ITEM_IDS (ITEM_EXCL_LAST + 1) /* sky_exclusive_items.h */
+/* EoS's lookalike items and the Sky Gift, after the Exclusive Items (ids saves
+ * hold do not move; floors spawn them past NUMBER_OF_SPAWN_ITEM_IDS through
+ * the EoS floor lists, src/sky_story.c). */
+#define ITEM_VILE_SEED 497
+#define ITEM_GRAVELYROCK 498
+#define ITEM_NOSLIP_CAP 499
+#define ITEM_GONE_PEBBLE 500
+#define ITEM_WANDER_GUMMI 501
+#define ITEM_GAGGLE_SPECS 502
+#define ITEM_YRAY_SPECS 503
+#define ITEM_SKY_GIFT 504
+#define ITEM_FIRST_LOOKALIKE ITEM_VILE_SEED
+#define ITEM_LAST_LOOKALIKE ITEM_SKY_GIFT
+#define NUMBER_OF_ITEM_IDS (ITEM_LAST_LOOKALIKE + 1)
 #else
 #define NUMBER_OF_ITEM_IDS (ITEM_WONDER_GUMMI + 1)
 #endif
@@ -353,7 +366,10 @@
 #ifdef SKY_STORY
 /* The ids past 480 (Exclusive Items) are saved after the chunk's money, in
  * the bytes it has spare, as 4-bit counts: the save layout does not move. */
-#define STORAGE_SIZE 498
+#define STORAGE_CHUNK_SIZE 498 /* the ids the team inventory chunk holds */
+#define STORAGE_SIZE 505       /* and the lookalikes, in their own chunk (src/save.c) */
+/* magic byte, then a count per lookalike id */
+#define SKY_STORAGE_SAVE_SIZE (1 + STORAGE_SIZE - STORAGE_CHUNK_SIZE)
 #define STORAGE_EXTRA_BITS 4
 #define STORAGE_EXTRA_MAX 15
 #else

@@ -98,3 +98,14 @@ def bluff_bush(t):
     expect(at and at[1] >= 20, f"the hero walked into the greenery, to {at}")
     expect(not text.strip() and free, f"A at the greenery: {text!r} (free roam: {free})")
     return f"stopped at {at}; A: nothing"
+
+
+@check("farther", "After chapter 12 the crossroads' list has \"Farther places...\": the expedition's dungeons; "
+                  "Mt. Horn is entered as a plain run (Red's Great Canyon slot)")
+def farther_places(t):
+    f = yield from t.wait_event("farther_list")
+    t.snap(f, "farther_list")
+    f = yield from t.wait_event("farther_dungeon")
+    where = t.game.dungeon_location(f)
+    expect(where == (7, 1), f"entered {where}, not Mt. Horn 1F")
+    return "Mt. Horn 1F"

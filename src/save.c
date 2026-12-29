@@ -285,6 +285,10 @@ u32 ReadSaveFromPak(u32 *a)
             saveStatus = 3;
         }
         r4 += ACHIEVEMENTS_SAVE_SIZE;
+#ifdef SKY_STORY
+        /* after the Spinda's Café and runtime config chunks */
+        RestoreSkyStorage(r4 + SPINDA_CAFE_SAVE_SIZE + RUNTIME_CONFIG_SAVE_SIZE);
+#endif
         r1 = RestoreSpindaCafeData(r4, SPINDA_CAFE_SAVE_SIZE);
 #ifdef SKY_STORY
         /* Saves from before the daily Offer hold only the first 4 bytes. */
@@ -406,6 +410,9 @@ u32 WriteSavetoPak(s32 *param_1, u32 param_2)
   array_ptr += SPINDA_CAFE_SAVE_SIZE;
   SaveRuntimeConfig(array_ptr, RUNTIME_CONFIG_SAVE_SIZE);
   array_ptr += RUNTIME_CONFIG_SAVE_SIZE;
+#ifdef SKY_STORY
+  SaveSkyStorage(array_ptr);
+#endif
 
   saveStatus1 = WriteSaveSector(param_1, (u8 *)playerSave, sizeof(struct UnkStruct_sub_8011DAC));
   saveStatus2 = WriteSaveSector(param_1, (u8 *)playerSave, sizeof(struct UnkStruct_sub_8011DAC));

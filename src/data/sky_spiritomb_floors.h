@@ -19,17 +19,17 @@ static const struct SkyItemWeight sSpiritombRoomItems1[] = {
     { ITEM_STAMINA_BAND, 7895 },
     { ITEM_SPECIAL_BAND, 9474 },
     { ITEM_ZINC_BAND, 10000 },
-    { ITEM_HEAL_SEED, 680 },
-    { ITEM_ORAN_BERRY, 3062 },
-    { ITEM_REVIVER_SEED, 3401 },
-    { ITEM_HUNGER_SEED, 4081 },
-    { ITEM_PECHA_BERRY, 5102 },
-    { ITEM_CHERI_BERRY, 5442 },
-    { ITEM_SLEEP_SEED, 6122 },
-    { ITEM_WARP_SEED, 6598 },
-    { ITEM_BLAST_SEED, 7278 },
-    { ITEM_STUN_SEED, 7959 },
-    { ITEM_MAX_ELIXIR, 8571 },
+    { ITEM_HEAL_SEED, 658 },
+    { ITEM_ORAN_BERRY, 2961 },
+    { ITEM_REVIVER_SEED, 3289 },
+    { ITEM_HUNGER_SEED, 3947 },
+    { ITEM_PECHA_BERRY, 4934 },
+    { ITEM_CHERI_BERRY, 5263 },
+    { ITEM_SLEEP_SEED, 5921 },
+    { ITEM_WARP_SEED, 6381 },
+    { ITEM_BLAST_SEED, 7039 },
+    { ITEM_STUN_SEED, 7697 },
+    { ITEM_MAX_ELIXIR, 8289 },
     { ITEM_APPLE, 10000 },
     { ITEM_POKE, 10000 },
     { ITEM_TM_FOCUS_PUNCH, 678 },
@@ -82,14 +82,15 @@ static const struct SkyItemWeight sSpiritombRoomItems1[] = {
     { ITEM_ITEMIZER_ORB, 7500 },
     { ITEM_HURL_ORB, 7857 },
     { ITEM_MOBILE_ORB, 8214 },
-    { ITEM_X_EYE_SEED, 8979 },
-    { ITEM_PURE_SEED, 9660 },
-    { ITEM_VIOLENT_SEED, 10000 },
+    { ITEM_X_EYE_SEED, 8684 },
+    { ITEM_PURE_SEED, 9342 },
+    { ITEM_VIOLENT_SEED, 9671 },
     { ITEM_SPURN_ORB, 8571 },
     { ITEM_ALL_MACH_ORB, 8929 },
     { ITEM_FOE_FEAR_ORB, 9286 },
     { ITEM_ALL_HIT_ORB, 9643 },
     { ITEM_FOE_SEAL_ORB, 10000 },
+    { ITEM_VILE_SEED, 10000 },
     { 0, 0 },
 };
 /* B1F: EoS fixed floor 7 (22x17) in Red's fixedmap encoding: # wall, . floor, B boss,
@@ -158,7 +159,6 @@ static const struct SkyFloor sSpiritombRoomFloors[sSpiritombRoomFloorCount] = {
 };
 
 /* Approximations:
- *  - left out: Vile Seed (EoS item 94, Red has none)
  *  - left out: TM Roost (EoS item 238, Red has none)
  *  - left out: TM Focus Blast (EoS item 239, Red has none)
  *  - left out: TM Energy Ball (EoS item 240, Red has none)

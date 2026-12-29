@@ -1565,9 +1565,34 @@ static bool8 AddKecleonWareItem(ItemId itemIndex)
 /* the chunk's bits: 23 per bag slot, 15 per shop item, the money, the storage */
 _Static_assert(INVENTORY_SIZE * 23 + STORAGE_BASE_SIZE * STORAGE_QUANTITY_BITS
                + (MAX_KECLEON_ITEM_SHOP_ITEMS + MAX_KECLEON_WARE_SHOP_ITEMS) * 15 + 48
-               + (STORAGE_SIZE - STORAGE_BASE_SIZE) * STORAGE_EXTRA_BITS <= TEAM_INVENTORY_SAVE_SIZE * 8,
+               + (STORAGE_CHUNK_SIZE - STORAGE_BASE_SIZE) * STORAGE_EXTRA_BITS <= TEAM_INVENTORY_SAVE_SIZE * 8,
                "the team inventory outgrew its save chunk");
 _Static_assert(NUMBER_OF_ITEM_IDS <= STORAGE_SIZE, "an item id storage cannot hold");
+#endif
+
+#ifdef SKY_STORY
+#define SKY_STORAGE_MAGIC 0xA5
+
+/* The lookalikes' storage counts, a chunk of their own after the others: the
+ * team inventory's chunk is full. A save from before them has no magic. */
+void SaveSkyStorage(u8 *buffer)
+{
+    s32 i;
+
+    *buffer++ = SKY_STORAGE_MAGIC;
+    for (i = STORAGE_CHUNK_SIZE; i < STORAGE_SIZE; i++)
+        *buffer++ = gTeamInventoryRef->teamStorage[i];
+}
+
+void RestoreSkyStorage(const u8 *buffer)
+{
+    s32 i;
+
+    if (*buffer++ != SKY_STORAGE_MAGIC)
+        return;
+    for (i = STORAGE_CHUNK_SIZE; i < STORAGE_SIZE; i++, buffer++)
+        gTeamInventoryRef->teamStorage[i] = min(*buffer, STORAGE_EXTRA_MAX);
+}
 #endif
 
 // arm9.bin::0205F474
@@ -1594,7 +1619,7 @@ s32 SaveTeamInventory(u8* unk0, u32 size)
     WriteBits(&seri, &gTeamInventoryRef->teamMoney, 24);
     WriteBits(&seri, &gTeamInventoryRef->teamSavings, 24);
 #ifdef SKY_STORY
-    for (i = STORAGE_BASE_SIZE; i < STORAGE_SIZE; i++)
+    for (i = STORAGE_BASE_SIZE; i < STORAGE_CHUNK_SIZE; i++)
         WriteBits(&seri, &gTeamInventoryRef->teamStorage[i], STORAGE_EXTRA_BITS);
 #endif
 
@@ -1632,7 +1657,9 @@ s32 RestoreTeamInventory(u8 *unk0, u32 size)
     ReadBits(&seri, &gTeamInventoryRef->teamSavings, 24);
 #ifdef SKY_STORY
     /* zero in a save from before them (the writer clears the chunk) */
-    for (i = STORAGE_BASE_SIZE; i < STORAGE_SIZE; i++) {
+    for (i = STORAGE_CHUNK_SIZE; i < STORAGE_SIZE; i++)
+        gTeamInventoryRef->teamStorage[i] = 0;   /* RestoreSkyStorage's */
+    for (i = STORAGE_BASE_SIZE; i < STORAGE_CHUNK_SIZE; i++) {
         gTeamInventoryRef->teamStorage[i] = 0;
         ReadBits(&seri, &gTeamInventoryRef->teamStorage[i], STORAGE_EXTRA_BITS);
     }

@@ -59,7 +59,7 @@ typedef struct BulkItem
 
 /* Item/BulkItem are 4 bytes under ARM -mstructure-size-boundary=32 (3/2 payload + pad).
  * With INVENTORY_SIZE 48 + u8 teamStorage[480]: size 0x2D8; money at 0x2D0
- * (sky build, teamStorage[498]: size 0x2EC; money at 0x2E4). */
+ * (sky build, teamStorage[505]: size 0x2F4; money at 0x2EC). */
 typedef struct TeamInventory
 {
     /* 0x0 */ Item teamItems[INVENTORY_SIZE];

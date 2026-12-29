@@ -47,6 +47,9 @@
 #include "dungeon_8041AD0.h"
 #include "dungeon_entity_movement.h"
 #include "dungeon_main.h"
+#ifdef SKY_STORY
+#include "sky_eos_items.h"
+#endif
 
 void DoEndOfTurnEffects_Async(Entity *entity)
 {
@@ -64,6 +67,9 @@ void DoEndOfTurnEffects_Async(Entity *entity)
         entityInfo->practiceSwingerBoost--;
     sub_805229C();
     sub_807E8F0(entity);
+#ifdef SKY_STORY
+    EosItems_HeldItemTurn(entity);
+#endif
     if (HasHeldItem(entity, ITEM_WARP_SCARF)) {
         if (++entityInfo->turnsSinceWarpScarfActivation >= WARP_SCARF_ACTIVATION_CHANCES_COUNT)
             entityInfo->turnsSinceWarpScarfActivation = WARP_SCARF_ACTIVATION_CHANCES_COUNT - 1;

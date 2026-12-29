@@ -19,24 +19,25 @@ static const struct SkyItemWeight sLuminousSpringItems1[] = {
     { ITEM_IRON_THORN, 8000 },
     { ITEM_SILVER_SPIKE, 10000 },
     { ITEM_GRAVELEROCK, 10000 },
-    { ITEM_HEAL_RIBBON, 416 },
-    { ITEM_TWIST_BAND, 1250 },
-    { ITEM_SCOPE_LENS, 2083 },
-    { ITEM_PATSY_BAND, 2916 },
-    { ITEM_PERSIM_BAND, 3332 },
-    { ITEM_POWER_BAND, 3749 },
-    { ITEM_PECHA_SCARF, 4166 },
-    { ITEM_INSOMNISCOPE, 5000 },
-    { ITEM_WARP_SCARF, 5416 },
-    { ITEM_SNEAK_SCARF, 5833 },
-    { ITEM_RACKET_BAND, 6250 },
-    { ITEM_DEF_SCARF, 6667 },
-    { ITEM_STAMINA_BAND, 7083 },
-    { ITEM_SPECIAL_BAND, 7499 },
-    { ITEM_ZINC_BAND, 7916 },
+    { ITEM_HEAL_RIBBON, 378 },
+    { ITEM_TWIST_BAND, 1136 },
+    { ITEM_SCOPE_LENS, 1893 },
+    { ITEM_PATSY_BAND, 2651 },
+    { ITEM_NOSTICK_CAP, 3409 },
+    { ITEM_PERSIM_BAND, 3787 },
+    { ITEM_POWER_BAND, 4166 },
+    { ITEM_PECHA_SCARF, 4545 },
+    { ITEM_INSOMNISCOPE, 5303 },
+    { ITEM_WARP_SCARF, 5681 },
+    { ITEM_SNEAK_SCARF, 6060 },
+    { ITEM_RACKET_BAND, 6439 },
+    { ITEM_DEF_SCARF, 6818 },
+    { ITEM_STAMINA_BAND, 7196 },
+    { ITEM_SPECIAL_BAND, 7575 },
+    { ITEM_ZINC_BAND, 7954 },
     { ITEM_DETECT_BAND, 8333 },
-    { ITEM_LOCKON_SPECS, 8750 },
-    { ITEM_PASS_SCARF, 10000 },
+    { ITEM_LOCKON_SPECS, 8712 },
+    { ITEM_PASS_SCARF, 9848 },
     { ITEM_ORAN_BERRY, 1852 },
     { ITEM_EYEDROP_SEED, 2160 },
     { ITEM_REVIVER_SEED, 2469 },
@@ -51,24 +52,24 @@ static const struct SkyItemWeight sLuminousSpringItems1[] = {
     { ITEM_WARP_SEED, 7468 },
     { ITEM_CHESTO_BERRY, 7777 },
     { ITEM_MAX_ELIXIR, 8333 },
-    { ITEM_APPLE, 3703 },
-    { ITEM_WHITE_GUMMI, 4074 },
-    { ITEM_RED_GUMMI, 4445 },
-    { ITEM_BLUE_GUMMI, 4815 },
-    { ITEM_GRASS_GUMMI, 5185 },
-    { ITEM_YELLOW_GUMMI, 5556 },
-    { ITEM_CLEAR_GUMMI, 5926 },
-    { ITEM_ORANGE_GUMMI, 6297 },
-    { ITEM_PINK_GUMMI, 6667 },
-    { ITEM_BROWN_GUMMI, 7037 },
-    { ITEM_SKY_GUMMI, 7408 },
-    { ITEM_GOLD_GUMMI, 7779 },
-    { ITEM_GREEN_GUMMI, 8148 },
-    { ITEM_GRAY_GUMMI, 8519 },
-    { ITEM_PURPLE_GUMMI, 8890 },
-    { ITEM_ROYAL_GUMMI, 9260 },
-    { ITEM_BLACK_GUMMI, 9630 },
-    { ITEM_SILVER_GUMMI, 10000 },
+    { ITEM_APPLE, 3676 },
+    { ITEM_WHITE_GUMMI, 4044 },
+    { ITEM_RED_GUMMI, 4412 },
+    { ITEM_BLUE_GUMMI, 4779 },
+    { ITEM_GRASS_GUMMI, 5147 },
+    { ITEM_YELLOW_GUMMI, 5515 },
+    { ITEM_CLEAR_GUMMI, 5882 },
+    { ITEM_ORANGE_GUMMI, 6250 },
+    { ITEM_PINK_GUMMI, 6618 },
+    { ITEM_BROWN_GUMMI, 6985 },
+    { ITEM_SKY_GUMMI, 7353 },
+    { ITEM_GOLD_GUMMI, 7721 },
+    { ITEM_GREEN_GUMMI, 8088 },
+    { ITEM_GRAY_GUMMI, 8456 },
+    { ITEM_PURPLE_GUMMI, 8824 },
+    { ITEM_ROYAL_GUMMI, 9191 },
+    { ITEM_BLACK_GUMMI, 9559 },
+    { ITEM_SILVER_GUMMI, 9926 },
     { ITEM_POKE, 10000 },
     { ITEM_TM_FOCUS_PUNCH, 454 },
     { ITEM_TM_DRAGON_CLAW, 683 },
@@ -159,6 +160,11 @@ static const struct SkyItemWeight sLuminousSpringItems1[] = {
     { ITEM_FOE_FEAR_ORB, 9556 },
     { ITEM_ALL_HIT_ORB, 9778 },
     { ITEM_FOE_SEAL_ORB, 10000 },
+    { ITEM_GRAVELYROCK, 10000 },
+    { ITEM_NOSLIP_CAP, 9924 },
+    { ITEM_GONE_PEBBLE, 5000 },
+    { ITEM_WANDER_GUMMI, 10000 },
+    { ITEM_GAGGLE_SPECS, 10000 },
     { 0, 0 },
 };
 /* 1F: EoS fixed floor 11 (18x16) in Red's fixedmap encoding: # wall, . floor, B boss,
@@ -229,7 +235,7 @@ static const struct SkyFloor sLuminousSpringFloors[sLuminousSpringFloorCount] = 
         .props = { 0, 8, 180, 32, 0, 20, 6, 9, 6, 0, 5, 0, 0, 0, 0, 5, 6, 14, 11, 15, 6, 6, 0, 50, 8, 0, 0, 0 },
         .spawns = sLuminousSpringSpawns1, .spawnCount = ARRAY_COUNT(sLuminousSpringSpawns1),
         .traps = { 379, 2652, 3409, 4167, 0, 0, 4924, 5303, 5985, 6364, 6743, 7500, 7879, 8106, 8485, 9243, 0, 0, 10000, 0 },
-        .categories = { 862, 1724, 3879, 4311, 5000, 5690, 8707, 0, 0, 10000, 0, 0 },
+        .categories = { 855, 1709, 3846, 4274, 4957, 5641, 8632, 0, 8718, 10000, 0, 0 },
         .items = sLuminousSpringItems1,
         .guaranteed = { 0 },
         .room = sLuminousSpringRoom1, .bosses = sLuminousSpringBosses1, .bossCount = 9,
@@ -238,12 +244,6 @@ static const struct SkyFloor sLuminousSpringFloors[sLuminousSpringFloorCount] = 
 };
 
 /* Approximations:
- *  - left out: No-Slip Cap (EoS item 13, Red has none)
- *  - left out: Gaggle Specs (EoS item 15, Red has none)
- *  - left out: No-Stick Cap (EoS item 21, Red has none)
- *  - left out: Gravelyrock (EoS item 137, Red has none)
- *  - left out: Gone Pebble (EoS item 167, Red has none)
- *  - left out: Wander Gummi (EoS item 168, Red has none)
  *  - left out: TM Roost (EoS item 238, Red has none)
  *  - left out: TM Focus Blast (EoS item 239, Red has none)
  *  - left out: TM Energy Ball (EoS item 240, Red has none)
@@ -270,7 +270,6 @@ static const struct SkyFloor sLuminousSpringFloors[sLuminousSpringFloorCount] = 
  *  - left out: TM Natural Gift (EoS item 275, Red has none)
  *  - left out: TM Poison Jab (EoS item 276, Red has none)
  *  - left out: TM Grass Knot (EoS item 278, Red has none)
- *  - 1F: CATEGORY_OTHER has no Red items, left out
  *  - 1F: the floor's spawn list has MONSTER_WIGGLYTUFF L44; the room's boss is L50 (its spawn stats), which the GBA spawns
  *  - 1F: the floor's spawn list has MONSTER_CHATOT L51; the room's boss is L45 (its spawn stats), which the GBA spawns
  *  - 1F: the floor's spawn list has MONSTER_SUNFLORA L44; the room's boss is L35 (its spawn stats), which the GBA spawns

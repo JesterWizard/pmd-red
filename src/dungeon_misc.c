@@ -1547,7 +1547,11 @@ void sub_806A6E8(Entity *entity)
             }
         }
         else {
-            if (info->heldItem.id == ITEM_X_RAY_SPECS || info->unk64 == ITEM_X_RAY_SPECS) {
+            if (info->heldItem.id == ITEM_X_RAY_SPECS || info->unk64 == ITEM_X_RAY_SPECS
+#ifdef SKY_STORY
+                || info->heldItem.id == ITEM_YRAY_SPECS || info->unk64 == ITEM_YRAY_SPECS
+#endif
+            ) {
                 UpdateCamera(1);
                 UpdateMinimap();
             }

@@ -41,12 +41,16 @@
 #include "move_orb_actions_1.h"
 #include "move_orb_effects_1.h"
 #include "move_orb_effects_2.h"
+#include "move_orb_effects_4.h"
+#include "constants/monster.h"
+#include "constants/sky_gen4.h"
 #include "structs/map.h"
 #include "structs/str_dungeon.h"
 #include "warp_target.h"
 
 #define OREN_BERRY_DAMAGE 10 // EoS overlay10
 #define DOUGH_SEED_POKE_PILES 4
+#define NOSLIP_STICKY_CHANCE 1 // % a turn (EoS: "occasionally")
 
 // A team member ate a Dough Seed: the next floor gets more Poke.
 static EWRAM_DATA bool8 sDoughSeedEaten = FALSE;
@@ -137,6 +141,33 @@ bool8 EosItems_ApplyFood(Entity *user, Entity *target, ItemId itemId)
             else
                 TryDisplayDungeonLoggableMessage3_Async(user, target, gUnknown_80F89F4);
             return TRUE;
+        case ITEM_VILE_SEED:
+            LowerDefensiveStat(user, target, gStatIndexAtkDef, 20, TRUE, TRUE);
+            LowerDefensiveStat(user, target, gStatIndexSpecial, 20, TRUE, TRUE);
+            sub_8078B5C(user, target, 5, 0, TRUE);
+            return TRUE;
+        case ITEM_GRAVELYROCK:
+            if (EntityIsValid(target)) {
+                EntityInfo *info = GetEntInfo(target);
+
+                sub_8078B5C(user, target, 20, 0, TRUE);
+                if ((info->id == MONSTER_SUDOWOODO || info->id == MONSTER_BONSLY) && info->IQ < 999) {
+                    info->IQ++;
+                    SubstitutePlaceholderStringTags(gFormatBuffer_Monsters[0], target, 0);
+                    TryDisplayDungeonLoggableMessage3_Async(user, target, _("{POKEMON_0}'s IQ rose!"));
+                }
+            }
+            return TRUE;
+        case ITEM_GONE_PEBBLE:
+            if (EntityIsValid(target)) {
+                SubstitutePlaceholderStringTags(gFormatBuffer_Monsters[0], target, 0);
+                TryDisplayDungeonLoggableMessage3_Async(user, target, _("{POKEMON_0} remembered something\nand sobbed!"));
+                EndureStatusTarget(user, target);
+            }
+            return TRUE;
+        case ITEM_WANDER_GUMMI:
+            BlindTarget(user, target);
+            return TRUE;
         case ITEM_OREN_BERRY:
             if (EntityIsValid(target)) {
                 SubstitutePlaceholderStringTags(gFormatBuffer_Monsters[0], target, 0);
@@ -146,6 +177,32 @@ bool8 EosItems_ApplyFood(Entity *user, Entity *target, ItemId itemId)
             return TRUE;
     }
     return FALSE;
+}
+
+// EoS's lookalike held items, once a turn (dungeon_turn_effects.c).
+void EosItems_HeldItemTurn(Entity *entity)
+{
+    EntityInfo *info = GetEntInfo(entity);
+
+    if (info->isNotTeamMember)
+        return;
+    if (HasHeldItem(entity, ITEM_NOSLIP_CAP) && DungeonRandInt(100) < NOSLIP_STICKY_CHANCE) {
+        s32 ids[INVENTORY_SIZE];
+        s32 count = 0, i;
+
+        for (i = 0; i < INVENTORY_SIZE; i++) {
+            Item *item = &gTeamInventoryRef->teamItems[i];
+            if (ItemExists(item) && IsNotSpecialItem(item->id) && !(item->flags & ITEM_FLAG_STICKY))
+                ids[count++] = i;
+        }
+        if (count != 0) {
+            gTeamInventoryRef->teamItems[ids[DungeonRandInt(count)]].flags |= ITEM_FLAG_STICKY;
+            TryDisplayDungeonLoggableMessage3_Async(entity, entity, _("An item in the bag got sticky!"));
+        }
+    }
+    if (!info->isTeamLeader && HasHeldItem(entity, ITEM_YRAY_SPECS)
+        && info->blinkerClassStatus.status != STATUS_BLINKER)
+        BlindTarget(entity, entity);
 }
 
 bool8 EosItems_IsOrb(ItemId itemId)
@@ -290,6 +347,9 @@ struct EosItemsTest {
     u8 categoryOk;      // categories / action types of ids 245-259 as data/item/item_data_sky.inc
     u8 floorPoke;       // every Poke pile on floor 2
     u8 viaStairsDist;   // the leader's distance to the stairs after the Via Seed (from the stairs)
+    u8 vileDef;         // defensive stage after the Vile Seed
+    u8 lookalikeBits;   // 1: the Gone Pebble's enduring; 2: the Wander Gummi's blinker; 4: the Sky
+                        // Gift's storage count saved and read back
 };
 EWRAM_DATA struct EosItemsTest gEosItemsTest = {0};
 
@@ -414,5 +474,31 @@ void EosItems_DebugSelfTest_Async(void)
     gEosItemsTest.viaStairsDist = EntityIsValid(leader) ? Dist(leader->pos, gDungeon->stairsSpawn) : 0xFF;
 
     EosItems_ApplyFood(leader, leader, ITEM_DOUGH_SEED);
+
+    EosItems_ApplyFood(leader, leader, ITEM_VILE_SEED);
+    gEosItemsTest.vileDef = info->defensiveStages[0];
+    info->defensiveStages[0] = info->defensiveStages[1] = DEFAULT_STAT_STAGE;
+    EosItems_ApplyFood(leader, leader, ITEM_GONE_PEBBLE);
+    gEosItemsTest.lookalikeBits = info->reflectClassStatus.status == STATUS_ENDURING;
+    info->reflectClassStatus.status = 0;
+    EosItems_ApplyFood(leader, leader, ITEM_WANDER_GUMMI);
+    if (info->blinkerClassStatus.status == STATUS_BLINKER)
+        gEosItemsTest.lookalikeBits |= 2;
+    info->blinkerClassStatus.status = 0;
+    UpdateStatusIconFlags(leader);
+    UpdateCamera(1);
+    UpdateMinimap();
+    {
+        u8 buf[SKY_STORAGE_SAVE_SIZE];
+        u8 had = gTeamInventoryRef->teamStorage[ITEM_SKY_GIFT];
+
+        gTeamInventoryRef->teamStorage[ITEM_SKY_GIFT] = 3;
+        SaveSkyStorage(buf);
+        gTeamInventoryRef->teamStorage[ITEM_SKY_GIFT] = 0;
+        RestoreSkyStorage(buf);
+        if (gTeamInventoryRef->teamStorage[ITEM_SKY_GIFT] == 3)
+            gEosItemsTest.lookalikeBits |= 4;
+        gTeamInventoryRef->teamStorage[ITEM_SKY_GIFT] = had;
+    }
 }
 #endif

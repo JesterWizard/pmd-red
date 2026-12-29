@@ -97,6 +97,7 @@ def main() -> int:
         ("ACHIEVEMENTS_SAVE_SIZE", ach_size),
         ("SPINDA_CAFE_SAVE_SIZE", cafe_size),
         ("runtime config", runtime_config_size),
+        ("sky lookalike storage", 1 + read_define(item_h, "STORAGE_SIZE") - read_define(item_h, "STORAGE_CHUNK_SIZE")),
     ]
     blob = sum(c[1] for c in chunks)
     unk448 = unk448_size()

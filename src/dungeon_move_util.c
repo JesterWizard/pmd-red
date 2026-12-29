@@ -772,6 +772,11 @@ s32 GetAccuracyPercent(Entity *attacker, Entity *target, Move *move, s32 accurac
     if (HasHeldItem(target, ITEM_DETECT_BAND)) {
         accuracy -= gDetectBandAccuracyDebuffValue;
     }
+#ifdef SKY_STORY
+    if (HasHeldItem(target, ITEM_GAGGLE_SPECS)) {   // stands out (EoS)
+        accuracy += gDetectBandAccuracyDebuffValue;
+    }
+#endif
     if (IqSkillIsEnabled(target, IQ_QUICK_DODGER)) {
         accuracy -= gIqQuickDodgerAccuracyDebuffValue;
     }

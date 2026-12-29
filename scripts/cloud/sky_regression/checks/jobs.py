@@ -11,7 +11,7 @@ import struct
 from harness import check, expect, fail
 from probes import count_color
 
-MONEY_OFF = 0x2E4         # TeamInventory.teamMoney (include/structs/str_items.h)
+MONEY_OFF = 0x2EC         # TeamInventory.teamMoney (include/structs/str_items.h)
 JOB_SLOTS_OFF = 0xF0      # unkStruct_203B490.jobSlots (include/code_80958E8.h)
 MAIL_SIZE = 0x14          # WonderMail
 # unkDungeon644: dungeonLocation at 0x644, missionKind 0x34 into it
@@ -99,9 +99,10 @@ def job_rewards(t):
         if t.game.map_name(f) == "MAP_SKY_GUILD_MESS_HALL":
             break
     expect(len(seen) == len(LINES), f"saw {seen}, missing {[w for w, _ in LINES[len(seen):]]}")
-    expect(shares == [200, 100], f"the team's shares {shares}, expected [200, 100] (a tenth of 2,000 and 1,000 Poké)")
+    expect(shares == [300, 200], f"the team's shares {shares}, expected [300, 200] (a tenth of 3,000 and 2,000 Poké: "
+           "EoS ranks Drenched Bluff B3F-B4F D)")
     money = f.s32(inv + MONEY_OFF)
-    expect(money - money0 == 300, f"the team's money went from {money0} to {money}, expected +300")
+    expect(money - money0 == 500, f"the team's money went from {money0} to {money}, expected +500")
     jobs = f.u32(t.syms["gUnknown_203B490"]) + JOB_SLOTS_OFF
     left = [f.u8(jobs + i * MAIL_SIZE) for i in range(2)]
     expect(left == [0, 0], f"the job slots' mail types after the rewards {left}, expected both empty")

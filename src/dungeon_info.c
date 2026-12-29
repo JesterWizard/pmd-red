@@ -2867,8 +2867,25 @@ static void AppendWithNewLines(u8 *dst, const u8 *src)
     *dst = '\0';
 }
 
+#ifdef SKY_STORY
+struct SkyMissionRanks {
+    const u8 *ranks;   /* floor 1 first */
+    u8 count;
+};
+#include "data/sky_mission_ranks.h"
+#endif
+
 u32 GetDungeonLocMissionDifficulty(DungeonLocation *dungeon)
 {
+#ifdef SKY_STORY
+    /* EoS's ranks for the dungeons its jobs are in (Red's slots' own would not fit the story) */
+    if (dungeon->id < ARRAY_COUNT(sSkyMissionRanks) && sSkyMissionRanks[dungeon->id].count != 0
+        && dungeon->floor != 0) {
+        const struct SkyMissionRanks *r = &sSkyMissionRanks[dungeon->id];
+
+        return r->ranks[min(dungeon->floor, r->count) - 1];
+    }
+#endif
     if (dungeon->id < DUNGEON_OUT_ON_RESCUE && dungeon->floor < sDungeonFloorCount[dungeon->id]) {
         return sDungeonMissionDifficulty[dungeon->id][dungeon->floor];
     }

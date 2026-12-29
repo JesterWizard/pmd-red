@@ -18,14 +18,14 @@ static const struct SkySpawn sPeakClimb4Spawns1[] = {
 static const struct SkyItemWeight sPeakClimb4Items1[] = {
     { ITEM_IRON_THORN, 10000 },
     { ITEM_GRAVELEROCK, 10000 },
-    { ITEM_PERSIM_BAND, 1251 },
-    { ITEM_POWER_BAND, 2500 },
-    { ITEM_PECHA_SCARF, 3751 },
-    { ITEM_INSOMNISCOPE, 5000 },
-    { ITEM_DEF_SCARF, 6251 },
-    { ITEM_STAMINA_BAND, 7500 },
-    { ITEM_SPECIAL_BAND, 8751 },
-    { ITEM_ZINC_BAND, 10000 },
+    { ITEM_PERSIM_BAND, 1191 },
+    { ITEM_POWER_BAND, 2381 },
+    { ITEM_PECHA_SCARF, 3572 },
+    { ITEM_INSOMNISCOPE, 4762 },
+    { ITEM_DEF_SCARF, 5953 },
+    { ITEM_STAMINA_BAND, 7143 },
+    { ITEM_SPECIAL_BAND, 8334 },
+    { ITEM_ZINC_BAND, 9524 },
     { ITEM_ORAN_BERRY, 2222 },
     { ITEM_EYEDROP_SEED, 2778 },
     { ITEM_REVIVER_SEED, 3667 },
@@ -36,7 +36,7 @@ static const struct SkyItemWeight sPeakClimb4Items1[] = {
     { ITEM_TOTTER_SEED, 7000 },
     { ITEM_CHESTO_BERRY, 7556 },
     { ITEM_MAX_ELIXIR, 9222 },
-    { ITEM_APPLE, 10000 },
+    { ITEM_APPLE, 9804 },
     { ITEM_POKE, 10000 },
     { ITEM_SEE_TRAP_ORB, 588 },
     { ITEM_WARP_ORB, 1176 },
@@ -60,6 +60,12 @@ static const struct SkyItemWeight sPeakClimb4Items1[] = {
     { ITEM_FOE_FEAR_ORB, 8824 },
     { ITEM_ALL_HIT_ORB, 9412 },
     { ITEM_FOE_SEAL_ORB, 10000 },
+    { ITEM_GRAVELYROCK, 10000 },
+    { ITEM_NOSLIP_CAP, 9762 },
+    { ITEM_GONE_PEBBLE, 833 },
+    { ITEM_WANDER_GUMMI, 1667 },
+    { ITEM_GAGGLE_SPECS, 10000 },
+    { ITEM_SKY_GIFT, 10000 },
     { 0, 0 },
 };
 static const struct SkySpawn sPeakClimb4Spawns2[] = {
@@ -82,14 +88,14 @@ static const struct SkySpawn sPeakClimb4Spawns2[] = {
 static const struct SkyItemWeight sPeakClimb4Items2[] = {
     { ITEM_IRON_THORN, 10000 },
     { ITEM_GRAVELEROCK, 10000 },
-    { ITEM_PERSIM_BAND, 1251 },
-    { ITEM_POWER_BAND, 2500 },
-    { ITEM_PECHA_SCARF, 3751 },
-    { ITEM_INSOMNISCOPE, 5000 },
-    { ITEM_DEF_SCARF, 6251 },
-    { ITEM_STAMINA_BAND, 7500 },
-    { ITEM_SPECIAL_BAND, 8751 },
-    { ITEM_ZINC_BAND, 10000 },
+    { ITEM_PERSIM_BAND, 1191 },
+    { ITEM_POWER_BAND, 2381 },
+    { ITEM_PECHA_SCARF, 3572 },
+    { ITEM_INSOMNISCOPE, 4762 },
+    { ITEM_DEF_SCARF, 5953 },
+    { ITEM_STAMINA_BAND, 7143 },
+    { ITEM_SPECIAL_BAND, 8334 },
+    { ITEM_ZINC_BAND, 9524 },
     { ITEM_ORAN_BERRY, 2222 },
     { ITEM_EYEDROP_SEED, 2778 },
     { ITEM_REVIVER_SEED, 3667 },
@@ -100,7 +106,7 @@ static const struct SkyItemWeight sPeakClimb4Items2[] = {
     { ITEM_TOTTER_SEED, 7000 },
     { ITEM_CHESTO_BERRY, 7556 },
     { ITEM_MAX_ELIXIR, 9222 },
-    { ITEM_APPLE, 10000 },
+    { ITEM_APPLE, 9804 },
     { ITEM_POKE, 10000 },
     { ITEM_SEE_TRAP_ORB, 588 },
     { ITEM_WARP_ORB, 1176 },
@@ -124,6 +130,12 @@ static const struct SkyItemWeight sPeakClimb4Items2[] = {
     { ITEM_FOE_FEAR_ORB, 8824 },
     { ITEM_ALL_HIT_ORB, 9412 },
     { ITEM_FOE_SEAL_ORB, 10000 },
+    { ITEM_GRAVELYROCK, 10000 },
+    { ITEM_NOSLIP_CAP, 9762 },
+    { ITEM_GONE_PEBBLE, 833 },
+    { ITEM_WANDER_GUMMI, 1667 },
+    { ITEM_GAGGLE_SPECS, 10000 },
+    { ITEM_SKY_GIFT, 10000 },
     { 0, 0 },
 };
 static const struct SkySpawn sPeakClimb4Spawns3[] = {
@@ -146,14 +158,14 @@ static const struct SkySpawn sPeakClimb4Spawns3[] = {
 static const struct SkyItemWeight sPeakClimb4Items3[] = {
     { ITEM_IRON_THORN, 10000 },
     { ITEM_GRAVELEROCK, 10000 },
-    { ITEM_PERSIM_BAND, 1251 },
-    { ITEM_POWER_BAND, 2500 },
-    { ITEM_PECHA_SCARF, 3751 },
-    { ITEM_INSOMNISCOPE, 5000 },
-    { ITEM_DEF_SCARF, 6251 },
-    { ITEM_STAMINA_BAND, 7500 },
-    { ITEM_SPECIAL_BAND, 8751 },
-    { ITEM_ZINC_BAND, 10000 },
+    { ITEM_PERSIM_BAND, 1191 },
+    { ITEM_POWER_BAND, 2381 },
+    { ITEM_PECHA_SCARF, 3572 },
+    { ITEM_INSOMNISCOPE, 4762 },
+    { ITEM_DEF_SCARF, 5953 },
+    { ITEM_STAMINA_BAND, 7143 },
+    { ITEM_SPECIAL_BAND, 8334 },
+    { ITEM_ZINC_BAND, 9524 },
     { ITEM_ORAN_BERRY, 2222 },
     { ITEM_EYEDROP_SEED, 2778 },
     { ITEM_REVIVER_SEED, 3667 },
@@ -164,7 +176,7 @@ static const struct SkyItemWeight sPeakClimb4Items3[] = {
     { ITEM_TOTTER_SEED, 7000 },
     { ITEM_CHESTO_BERRY, 7556 },
     { ITEM_MAX_ELIXIR, 9222 },
-    { ITEM_APPLE, 10000 },
+    { ITEM_APPLE, 9804 },
     { ITEM_POKE, 10000 },
     { ITEM_SEE_TRAP_ORB, 588 },
     { ITEM_WARP_ORB, 1176 },
@@ -188,6 +200,12 @@ static const struct SkyItemWeight sPeakClimb4Items3[] = {
     { ITEM_FOE_FEAR_ORB, 8824 },
     { ITEM_ALL_HIT_ORB, 9412 },
     { ITEM_FOE_SEAL_ORB, 10000 },
+    { ITEM_GRAVELYROCK, 10000 },
+    { ITEM_NOSLIP_CAP, 9762 },
+    { ITEM_GONE_PEBBLE, 833 },
+    { ITEM_WANDER_GUMMI, 1667 },
+    { ITEM_GAGGLE_SPECS, 10000 },
+    { ITEM_SKY_GIFT, 10000 },
     { 0, 0 },
 };
 
@@ -196,7 +214,7 @@ static const struct SkyFloor sPeakClimb4Floors[sPeakClimb4FloorCount] = {
         .props = { 0, 10, 142, 101, 0, 30, 4, 8, 5, 1, 5, 1, 0, 0, 0, 4, 8, 10, 0, 15, 4, 11, 0, 50, 8, 0, 0, 0 },
         .spawns = sPeakClimb4Spawns1, .spawnCount = ARRAY_COUNT(sPeakClimb4Spawns1),
         .traps = { 316, 632, 0, 1265, 0, 0, 1898, 2215, 2784, 3544, 4177, 4493, 5126, 5316, 5569, 6202, 6835, 9367, 10000, 0 },
-        .categories = { 1072, 1429, 3571, 5000, 5357, 0, 8214, 0, 0, 10000, 0, 0 },
+        .categories = { 1042, 1389, 3472, 4861, 5208, 0, 7986, 0, 8264, 10000, 0, 0 },
         .items = sPeakClimb4Items1,
         .guaranteed = { 0 },
     },
@@ -204,7 +222,7 @@ static const struct SkyFloor sPeakClimb4Floors[sPeakClimb4FloorCount] = {
         .props = { 0, 10, 142, 101, 0, 30, 4, 8, 5, 1, 5, 1, 0, 0, 0, 4, 8, 11, 0, 15, 4, 11, 0, 50, 8, 0, 0, 0 },
         .spawns = sPeakClimb4Spawns2, .spawnCount = ARRAY_COUNT(sPeakClimb4Spawns2),
         .traps = { 316, 632, 0, 1265, 0, 0, 1898, 2215, 2784, 3544, 4177, 4493, 5126, 5316, 5569, 6202, 6835, 9367, 10000, 0 },
-        .categories = { 1072, 1429, 3571, 5000, 5357, 0, 8214, 0, 0, 10000, 0, 0 },
+        .categories = { 1042, 1389, 3472, 4861, 5208, 0, 7986, 0, 8264, 10000, 0, 0 },
         .items = sPeakClimb4Items2,
         .guaranteed = { 0 },
     },
@@ -212,21 +230,12 @@ static const struct SkyFloor sPeakClimb4Floors[sPeakClimb4FloorCount] = {
         .props = { 0, 10, 142, 101, 0, 30, 4, 8, 5, 1, 5, 1, 0, 0, 0, 4, 8, 12, 0, 15, 4, 11, 0, 50, 8, 0, 0, 0 },
         .spawns = sPeakClimb4Spawns3, .spawnCount = ARRAY_COUNT(sPeakClimb4Spawns3),
         .traps = { 316, 632, 0, 1265, 0, 0, 1898, 2215, 2784, 3544, 4177, 4493, 5126, 5316, 5569, 6202, 6835, 9367, 10000, 0 },
-        .categories = { 1072, 1429, 3571, 5000, 5357, 0, 8214, 0, 0, 10000, 0, 0 },
+        .categories = { 1042, 1389, 3472, 4861, 5208, 0, 7986, 0, 8264, 10000, 0, 0 },
         .items = sPeakClimb4Items3,
         .guaranteed = { 0 },
     },
 };
 
 /* Approximations:
- *  - left out: No-Slip Cap (EoS item 13, Red has none)
- *  - left out: Gaggle Specs (EoS item 15, Red has none)
- *  - left out: Gravelyrock (EoS item 137, Red has none)
- *  - left out: Gone Pebble (EoS item 167, Red has none)
- *  - left out: Wander Gummi (EoS item 168, Red has none)
- *  - left out: Sky Gift (EoS item 180, Red has none)
  *  - stand-in: Foe-Hold Orb (EoS item 355) -> ITEM_PETRIFY_ORB
- *  - 1F: CATEGORY_OTHER has no Red items, left out
- *  - 2F: CATEGORY_OTHER has no Red items, left out
- *  - 3F: CATEGORY_OTHER has no Red items, left out
  */

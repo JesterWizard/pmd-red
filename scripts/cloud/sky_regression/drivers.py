@@ -2713,10 +2713,12 @@ def ch17spring(run):
     yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
     yield from ch3_settle(d)
     yield from ch3_goto(d, None, 24.5)
-    yield from ch3_walk(d, "RIGHT", 400, not_free)
+    for _ in range(12):
+        yield from d.hold("RIGHT", 40)
+        if "Where would" in (d.f.text or ""):
+            break
     yield from d.idle(30)
-    yield from d.press("LEFT", 4, 30)   # (the walk's held RIGHT turned to the list's second page)
-    for k in ("DOWN", "DOWN", "A"):   # (the cursor stays on its row: the third)
+    for k in ("DOWN", "DOWN", "DOWN", "DOWN", "A"):   # (no story dungeon now: from the top)
         yield from d.press(k, 4, 30)
     yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_HOT_SPRING_CH3" and game.ground_free(f))
     yield from ch3_settle(d)
@@ -3910,3 +3912,31 @@ def recycle(run):
             break
     d.post("recycle_end", game.ground_free(d.f))
     yield from d.idle(30)
+
+
+def farther(run):
+    """The crossroads' list once chapter 12 is done (DEBUG_BOOT_EVENT=
+    SKY_FREE_ROAM_DEBUG_EVENT DEBUG_BOOT_SCENARIO=16,4): east, "Farther
+    places..." (the second page, UP twice), then Mt. Horn (the second). Posts
+    "farther_list" (the submenu's text) and "farther_dungeon"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_goto(d, 43, None)
+    for _ in range(12):
+        yield from d.hold("RIGHT", 40)
+        if "Where would" in (d.f.text or ""):
+            break
+    yield from d.idle(30)
+    for k in ("RIGHT", "UP", "UP", "A"):   # the second page
+        yield from d.press(k, 4, 30)
+    yield from d.idle(60)
+    d.post("farther_list")
+    yield from d.press("DOWN", 4, 30)
+    yield from d.press("A", 4, 30)
+    yield from d.mash_until(lambda f: game.in_dungeon(f))
+    yield from d.idle(30)
+    d.post("farther_dungeon")
+    yield from d.idle(60)
