@@ -982,12 +982,22 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_UNOWN_RELIC] = {
+#ifdef SKY_STORY
+        /* Sky Peak's climbs (documentation/Features/SkyPeak.md) */
+        .mapID1 = MAP_SKY_PEAK_STATION_1,
+        .mapID2 = MAP_SKY_PEAK_STATION_1,
+        .mapID3 = MAP_SKY_PEAK_STATION_1,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_PEAK_FIGHT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_R00E01A,
+#endif
         .dungeonID = DUNGEON_UNOWN_RELIC,
         .rescueDungeonID = -1,
         .unk10 = 1,

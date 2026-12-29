@@ -160,6 +160,16 @@ struct SkyFloor {
 #include "data/sky_deep_dusk_forest_floors.h"
 #include "data/sky_dojo_maze_floors.h"
 #include "data/sky_dojo_extra_floors.h"
+#include "data/sky_peak_climb_1_floors.h"
+#include "data/sky_peak_climb_2_floors.h"
+#include "data/sky_peak_climb_3_floors.h"
+#include "data/sky_peak_climb_4_floors.h"
+#include "data/sky_peak_climb_5_floors.h"
+#include "data/sky_peak_climb_6_floors.h"
+#include "data/sky_peak_climb_7_floors.h"
+#include "data/sky_peak_climb_8_floors.h"
+#include "data/sky_peak_climb_9_floors.h"
+#include "data/sky_peak_climb_10_floors.h"
 
 _Static_assert(sizeof(FloorProperties) == 0x1C, "FloorProperties is EoS's floor layout (0x00-0x1B)");
 
@@ -403,7 +413,7 @@ static const struct SkyDungeon sBrinePit = {
 /* Sky Peak's two fights (documentation/Features/SkyPeak.md): EoS 121's fixed
  * floor (the 5th Station Clearing's Carnivine, tileset 142) on Red's
  * Waterfall Pond and EoS 122's (the summit's Grimer and Muk, dungeon_bg25)
- * on Red's Oddity Cave. The climbing dungeons (111-120) are not ported. */
+ * on Red's Oddity Cave. */
 static const struct SkyDungeon sPeakStation = {
     sPeakStationFloors, sPeakStationFloorCount, SKY_BEACH_CAVE_TILESET,
     FIXED_ROOM_MT_STEEL_SKARMORY, 0, MUS_SKY_BOSS_BATTLE, 0, 0,
@@ -414,6 +424,54 @@ static const struct SkyDungeon sPeakSummit = {
     sPeakSummitFloors, sPeakSummitFloorCount, SKY_PEAK_SUMMIT_TILESET,
     FIXED_ROOM_MT_STEEL_SKARMORY, 0, MUS_SKY_BOSS_BATTLE,
 };
+
+/* Sky Peak's ten climbs (EoS 111..120), all on Red's Unown Relic: the climb
+ * scripts name the one in SKY_PEAK_CLIMB_FLAG (src/data/ground/sky/
+ * sky_peak_events.h). Music: EoS's mappa songs. */
+#define PEAK_CLIMB(n, ts, song) { sPeakClimb##n##Floors, sPeakClimb##n##FloorCount, \
+    SKY_BEACH_CAVE_TILESET, FIXED_ROOM_NONE, 0, MUS_SKY_SKY_PEAK_##song, 0, 0, ts }
+static const struct SkyDungeon sPeakClimbs[] = {
+    PEAK_CLIMB(1, 11, FOREST),
+    PEAK_CLIMB(2, 105, FOREST),
+    PEAK_CLIMB(3, 66, CAVE),
+    PEAK_CLIMB(4, 142, PRAIRIE),
+    PEAK_CLIMB(5, 142, PRAIRIE),
+    PEAK_CLIMB(6, 106, COAST),
+    PEAK_CLIMB(7, 143, SNOWFIELD),
+    PEAK_CLIMB(8, 143, SNOWFIELD),
+    PEAK_CLIMB(9, 94, FINAL_PASS),
+    PEAK_CLIMB(10, 32, FINAL_PASS),
+};
+
+static s32 PeakClimb(void)
+{
+    s32 i;
+
+    for (i = 0; i < (s32)ARRAY_COUNT(sPeakClimbs); i++) {
+        if (GetScriptVarArrayValue(NULL, SKY_PEAK_CLIMB_FLAG, i))
+            return i;
+    }
+    return 0;
+}
+
+/* The climbs' names (EoS's), in place of the Red slot's; NULL elsewhere. */
+const u8 *SkyStory_GetDungeonName(u8 dungeonId)
+{
+    static const u8 *const sNames[] = {
+        _("1st Station Pass"),
+        _("2nd Station Pass"),
+        _("3rd Station Pass"),
+        _("4th Station Pass"),
+        _("5th Station Pass"),
+        _("6th Station Pass"),
+        _("7th Station Pass"),
+        _("8th Station Pass"),
+        _("9th Station Pass"),
+        _("Sky Peak Summit Pass"),
+    };
+
+    return dungeonId == SKY_PEAK_CLIMB_DUNGEON ? sNames[PeakClimb()] : NULL;
+}
 
 /* Chapter 19 (documentation/Features/SkyChapter19.md): the Hidden Land
  * (EoS 38, tileset 42, mappa music 28) on Red's Far-Off Sea, the Temporal
@@ -743,6 +801,8 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sLowerBrine;
     if (dungeonId == DUNGEON_MURKY_CAVE)
         return &sBrinePit;
+    if (dungeonId == SKY_PEAK_CLIMB_DUNGEON)
+        return &sPeakClimbs[PeakClimb()];
     if (dungeonId == DUNGEON_WATERFALL_POND)
         return &sPeakStation;
     if (dungeonId == DUNGEON_ODDITY_CAVE)

@@ -2388,11 +2388,19 @@ const u8 gUnknown_8108EC0[] = {
 
 const u8 *GetDungeonName1(u8 dungeon)
 {
+#ifdef SKY_STORY
+    if (SkyStory_GetDungeonName(dungeon) != NULL)
+        return SkyStory_GetDungeonName(dungeon);
+#endif
     return gDungeonNames[dungeon].name1;
 }
 
 const u8 *GetDungeonName2(u8 dungeon)
 {
+#ifdef SKY_STORY
+    if (SkyStory_GetDungeonName(dungeon) != NULL)
+        return SkyStory_GetDungeonName(dungeon);
+#endif
     return gDungeonNames[dungeon].name2;
 }
 
@@ -2414,6 +2422,10 @@ bool8 IsStairDirectionUp(u8 dungeon)
         return SkyStory_GoesUp(dungeon);
     if (SkyStory_IsAppleWoods(dungeon) || SkyStory_IsMtBristle(dungeon))
         return TRUE;
+#endif
+#ifdef SKY_STORY
+    if (dungeon == SKY_PEAK_CLIMB_DUNGEON)
+        return TRUE;   /* up the mountain: 1F on */
 #endif
     return gDungeons[dungeon].stairDirectionUp;
 }
@@ -2466,7 +2478,8 @@ s8 GetRescuesAllowed(u8 dungeon)
 {
 #ifdef SKY_STORY
     /* the graduation exam: losing is the story's (no SOS), as in EoS */
-    if (dungeon == DUNGEON_DESERT_REGION || dungeon == DUNGEON_FANTASY_STRAIT || SkyStory_IsPeakFight(dungeon))
+    if (dungeon == DUNGEON_DESERT_REGION || dungeon == DUNGEON_FANTASY_STRAIT || SkyStory_IsPeakFight(dungeon)
+        || dungeon == SKY_PEAK_CLIMB_DUNGEON)
         return -1;
 #endif
     return gDungeons[dungeon].rescuesAllowed;
@@ -2535,24 +2548,31 @@ void GeneralizeMazeDungeonLoc(DungeonLocation *dst, const DungeonLocation *src)
     }
 }
 
+/* the sky build's climbs share a slot: their name comes from GetDungeonName1 */
+#ifdef SKY_STORY
+#define DUNGEON_NAME1(id) GetDungeonName1(id)
+#else
+#define DUNGEON_NAME1(id) gDungeonNames[id].name1
+#endif
+
 void PrintYellowDungeonNametoBuffer(u8 *buffer, DungeonLocation *dungeonLocation)
 {
-    sprintfStatic(buffer, _("{color YELLOW_D}%s{reset}"), gDungeonNames[dungeonLocation->id].name1);
+    sprintfStatic(buffer, _("{color YELLOW_D}%s{reset}"), DUNGEON_NAME1(dungeonLocation->id));
 }
 
 void PrintDungeonLocationtoBuffer(u8 *buffer, DungeonLocation *dungeonLocation)
 {
     if (IsStairDirectionUp(dungeonLocation->id)){
-        sprintfStatic(buffer, _("{color YELLOW_D}%s{reset}　{color CYAN}%d{reset}F"), gDungeonNames[dungeonLocation->id].name1, dungeonLocation->floor); //_F
+        sprintfStatic(buffer, _("{color YELLOW_D}%s{reset}　{color CYAN}%d{reset}F"), DUNGEON_NAME1(dungeonLocation->id), dungeonLocation->floor); //_F
     }
     else {
-        sprintfStatic(buffer, _("{color YELLOW_D}%s{reset}　B{color CYAN}%d{reset}F"), gDungeonNames[dungeonLocation->id].name1, dungeonLocation->floor); // B _F
+        sprintfStatic(buffer, _("{color YELLOW_D}%s{reset}　B{color CYAN}%d{reset}F"), DUNGEON_NAME1(dungeonLocation->id), dungeonLocation->floor); // B _F
     }
 }
 
 void CopyDungeonName1toBuffer(u8 *buffer, DungeonLocation *dungeonLocation)
 {
-    strncpy(buffer, gDungeonNames[dungeonLocation->id].name1, 0x50);
+    strncpy(buffer, DUNGEON_NAME1(dungeonLocation->id), 0x50);
 }
 
 s32 GetDungeonFloorCount(u8 dungeon)

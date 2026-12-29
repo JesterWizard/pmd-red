@@ -409,6 +409,12 @@ s32 SkyStory_SpriteUnits(s32 species, s32 bodySize);
 s32 SkyStory_GetEosFloorCount(u8 dungeonId);
 void SkyStory_AddGuestMember(u8 dungeonId);
 bool8 SkyStory_IsPeakFight(u8 dungeonId);
+/* Sky Peak's climbs (EoS 111..120): one Red dungeon slot, the climb picked by
+ * a bit of Red's EVENT_T01P02 (Pokémon Square's flags, unused in the sky
+ * build; no save-layout change). */
+#define SKY_PEAK_CLIMB_DUNGEON        DUNGEON_UNOWN_RELIC
+#define SKY_PEAK_CLIMB_FLAG           EVENT_T01P02
+const u8 *SkyStory_GetDungeonName(u8 dungeonId);
 /* Called after the floor's item lists are loaded (SetFloorItemMonsterSpawns). */
 void SkyStory_ApplyFloorItemOverrides(void);
 /* Floor item placement: EoS's guaranteed items take the first normal spots. */
@@ -511,6 +517,7 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 #define SKY_WEATHER_HAZE 17
 #define SKY_HAZE_ALPHA 0x0709
 #define SKY_PEAK_SUMMIT_TILESET 0x4C   /* EoS 122's fixed-floor background dungeon_bg25 */
+/* the climbs' dungeon.bin tilesets are EoS's own numbers (11, 105 ..) */
 #define SKY_EOS_PEAK_STATION_TILESET 142   /* EoS 121's dungeon.bin tileset */
 /* Chapter 19's (documentation/Features/SkyChapter19.md): the Hidden Land draws
  * EoS tileset 42 on Red id 0x38, the Temporal Tower (Hidden Highland) EoS
@@ -701,6 +708,7 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_SKY_PEAK_FOREST              1013 /* EoS BGM_SKY_PEAK_FOREST (Sky Jukebox) */
 #define MUS_SKY_SKY_PEAK_CAVE                1014 /* EoS BGM_SKY_PEAK_CAVE (Sky Jukebox) */
 #define MUS_SKY_SKY_PEAK_PRAIRIE             1015 /* EoS BGM_SKY_PEAK_PRAIRIE (Sky Jukebox) */
+#define MUS_SKY_SKY_PEAK_COAST               1016 /* EoS BGM_SKY_PEAK_COAST (Sky Jukebox) */
 #define MUS_SKY_SKY_PEAK_SNOWFIELD           1017 /* EoS BGM_SKY_PEAK_SNOWFIELD (Sky Jukebox) */
 #define MUS_SKY_SKY_PEAK_FINAL_PASS          1018 /* EoS BGM_SKY_PEAK_FINAL_PASS (Sky Jukebox) */
 #define MUS_SKY_SYMPATHY                     1035 /* EoS BGM_SYMPATHY (Sky Jukebox) */

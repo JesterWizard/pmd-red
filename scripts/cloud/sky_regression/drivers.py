@@ -385,7 +385,23 @@ def bluff(run):
     yield from d.idle(30)
 
 
-def _walk_run(d, prefix, limit=BLUFF_FLOOR_LIMIT):
+def _face_foe(d):
+    """Turn the leader to a wild Pokémon beside them, if any."""
+    import struct
+    game = d.run.game
+    x, y = game.leader_pos(d.f)
+    for m in game.pokemon(d.f):
+        dx, dy = m["pos"][0] - x, m["pos"][1] - y
+        if max(abs(dx), abs(dy)) == 1:
+            way = {(0, 1): 0, (1, 1): 1, (1, 0): 2, (1, -1): 3, (0, -1): 4, (-1, -1): 5, (-1, 0): 6, (-1, 1): 7}[dx, dy]
+            base = d.f.u32(d.run.syms["gDungeon"])
+            info = d.f.u32(d.f.u32(base + game._dungeon_offsets(d.f)[0]) + 0x70)
+            d.run.emu.write(info + 0x46, struct.pack("<B", way))
+            return True
+    return False
+
+
+def _walk_run(d, prefix, limit=BLUFF_FLOOR_LIMIT, attack=False):
     """One dungeon run, as `bluff`: each floor to its stairs; on a floor with
     no stairs (a boss room) to the nearest wild Pokémon, which is attacked.
     Posts "<prefix>floor_<n>" when the leader first waits for input on floor
@@ -413,18 +429,33 @@ def _walk_run(d, prefix, limit=BLUFF_FLOOR_LIMIT):
                 break
             floor, floor_start = game.dungeon_location(d.f)[1], d.n
             d._saw_stairs = False
+            d._on_stairs = 0
             d.post(f"{prefix}floor_{floor}", game.dungeon_location(d.f))
             continue
         if d.n - floor_start > limit:
-            d.post(f"{prefix}stuck")
+            d.post(f"{prefix}stuck", (game.dungeon_location(d.f), game.leader_pos(d.f), game.stairs_pos(d.f)))
             break
+        if attack and _face_foe(d):   # (a monster house: clear it first)
+            yield from d.press("A", 4, 30)
+            continue
         m = game.dungeon_map(f)
         p = tuple(game.leader_pos(f))
-        # the leader on the stairs hides them ('L'): a floor once seen with
-        # stairs is no boss floor
+        stairs = game.stairs_pos(f) if attack else None
+        if stairs and stairs != p and max(abs(stairs[0] - p[0]), abs(stairs[1] - p[1])) > 1:
+            # a shortcut: the stairs beside the leader (a floor's walk is
+            # long, and a monster house longer)
+            for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+                if m[p[1] + dy][p[0] + dx] in ".,":
+                    game.move_stairs(f, d.run.emu, (p[0] + dx, p[1] + dy))
+                    yield from d.step(0)
+                    break
+            continue
+        if stairs and stairs != p:   # (a Pokémon on the stairs hides them)
+            x, y = stairs
+            m[y] = m[y][:x] + "S" + m[y][x + 1:]
         d._saw_stairs = getattr(d, "_saw_stairs", False) or any("S" in row for row in m)
-        boss = not d._saw_stairs
-        path = _path(m, p, "m" if boss else "S")
+        boss = not d._saw_stairs and not stairs
+        path = None if stairs == p else _path(m, p, "m" if boss else "S")
         if boss and f"{prefix}fight" not in d.run.events:
             d.post(f"{prefix}fight")
         if path is None:
@@ -434,7 +465,15 @@ def _walk_run(d, prefix, limit=BLUFF_FLOOR_LIMIT):
             # back to Proceed, A
             on_stairs = getattr(d, "_on_stairs", 0) + 1
             d._on_stairs = on_stairs
-            if not boss and on_stairs % 3 == 0:
+            if attack and on_stairs % 6 == 0:
+                # the menu is closed for good: step off, and the path leads
+                # back onto the stairs (which opens it again)
+                for c, key in WALK.items():
+                    n = (p[0] + c[0], p[1] + c[1])
+                    if c[0] * c[1] == 0 and m[n[1]][n[0]] in ".,o":
+                        yield from d.press(key, 12, 30)
+                        break
+            elif not boss and on_stairs % 3 == 0 and not attack:
                 for k in ("B", "B", "A", "UP", "UP", "A"):
                     yield from d.press(k, 4, 20)
             else:
@@ -451,7 +490,9 @@ def _walk_run(d, prefix, limit=BLUFF_FLOOR_LIMIT):
             yield from d.step(keys)
             n += 1
         if tuple(game.leader_pos(d.f)) == p and game.in_dungeon(d.f):
-            # blocked: facing a Pokémon (or the stairs menu is up): A
+            # blocked: facing a Pokémon (or the stairs menu is up): A, the
+            # leader turned to a wild Pokémon beside them
+            _face_foe(d)
             yield from d.press("A", 4, 30)
 
 
@@ -2408,6 +2449,34 @@ def _peak_walk_exit(d, game, tx, ty):
     yield from ch3_goto(d, tx, ty, stop=lambda f: not game.ground_free(f), limit=2500)
 
 
+def _peak_climb(d, prefix):
+    """Walk a Sky Peak climb (inside it, waiting for input) to its end: the
+    team kept full, wild Pokémon on 1 HP, long floors cut short by
+    `_walk_run`. Returns (climb 0..9, the last floor seen)."""
+    import struct
+    run, game = d.run, d.run.game
+    which = [k for k in range(10) if game.array_bit(d.f, "EVENT_T01P02", k)]
+    floors = set()
+    step = d.step
+
+    def guarded(keys=0):
+        f = yield from step(keys)
+        if f.n % 16 == 0 and game.in_dungeon(f):
+            base = f.u32(run.syms["gDungeon"])
+            team = base + game._dungeon_offsets(f)[0]
+            floors.add(game.dungeon_location(f)[1])
+            for k in range(20):
+                e = f.u32(team + 4 * k)
+                if e and f.u32(e) == 1:
+                    run.emu.write(f.u32(e + 0x70) + 0xE, struct.pack("<h", 999 if k < 4 else 1))
+        return f
+
+    d.step = guarded
+    yield from _walk_run(d, prefix, limit=20000, attack=True)
+    d.step = step
+    return which[0] if which else None, max(floors, default=0)
+
+
 def skypeak(run):
     """Sky Peak from the start (DEBUG_BOOT_EVENT=SKY_PEAK_START
     DEBUG_BOOT_SCENARIO=29,5): the café, the village free roam, and up every
@@ -2434,6 +2503,11 @@ def skypeak(run):
                           and game.input_waits(f) > 0)
 
     fights = []   # (dungeon, monsters on the team, foes, foes left)
+    climbs = []   # (climb 0..9, floors walked, tileset-bearing dungeon id)
+
+    def climb():
+        yield from ch3_story(d, lambda f: track(f) or inside(57)(f), free_frames=None, limit=150000)
+        climbs.append((yield from _peak_climb(d, f"climb{len(climbs)}_")))
 
     def fight(dungeon, lose=False):
         import struct
@@ -2461,6 +2535,7 @@ def skypeak(run):
             yield from ch3_goto(d, 31, 27, limit=2500)
             yield from ch3_goto(d, 31, 18, limit=2500)
         yield from _peak_walk_exit(d, game, tx, ty)
+        yield from climb()
         if dungeon is not None:
             yield from fight(dungeon, lose)
         cond = _peak_roam_at(game, map_name)
@@ -2472,13 +2547,25 @@ def skypeak(run):
     yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
     yield from ch3_story(d, lambda f: track(f) or _peak_roam_at(game, "MAP_SKY_SHAYMIN_VILLAGE")(f),
                          free_frames=None, limit=250000)
+    # the first climb lost: back to the village, where it set out
+    yield from _peak_walk_exit(d, game, 42, 14)
+    yield from fight(57, lose=True)
+    fights.pop()
+    f = yield from ch3_story(d, lambda f: track(f) or _peak_roam_at(game, "MAP_SKY_SHAYMIN_VILLAGE")(f),
+                             free_frames=None, limit=60000)
+    d.post("peak_climb_lost", (f is not None, game.map_name(d.f), game.scenario(d.f)))
     for map_name, tx, ty in (("MAP_SKY_PEAK_STATION_1", 42, 14), ("MAP_SKY_PEAK_STATION_2", 26, 15),
                              ("MAP_SKY_PEAK_STATION_3", 26, 15), ("MAP_SKY_PEAK_STATION_4", 26, 15),
                              ("MAP_SKY_PEAK_STATION_5", 26, 15), ("MAP_SKY_PEAK_STATION_6", 26, 12),
                              ("MAP_SKY_PEAK_STATION_7", 26, 15), ("MAP_SKY_PEAK_STATION_8", 26, 12),
                              ("MAP_SKY_PEAK_SUMMIT_WAY", 26, 12)):
         # the 5th Station Clearing's arrival leads into the Carnivine fight
-        yield from climb_to(map_name, tx, ty, dungeon=56 if map_name == "MAP_SKY_PEAK_STATION_5" else None)
+        f = yield from climb_to(map_name, tx, ty, dungeon=56 if map_name == "MAP_SKY_PEAK_STATION_5" else None)
+        d.post(f"peak_at_{map_name}", (f is not None, game.map_name(d.f), game.scenario(d.f), game.in_dungeon(d.f),
+                                       game.dungeon_location(d.f) if game.in_dungeon(d.f) else None,
+                                       list(climbs)))
+        if f is None:
+            reset.append(d.n)
         if reset:
             break
     done = not reset
@@ -2491,6 +2578,7 @@ def skypeak(run):
         f = yield from climb_to("MAP_SKY_PEAK_STATION_5", 26, 12, sub=(29, 31), dungeon=43)
         done = f is not None and not reset
     d.post("peak_fights", fights)
+    d.post("peak_climbs", climbs)
     d.post("peak_done", (done, sorted(m for m in maps if m.startswith("MAP_")),
                          (game.scenario(d.f), game.map_name(d.f))))
     yield from d.idle(60)
@@ -2520,6 +2608,9 @@ def peak_roam(run):
     after_no = (game.scenario(d.f), game.map_name(d.f))
     # answered Yes (A): on to the 1st Station Clearing
     yield from _peak_walk_exit(d, game, 44, 14)
+    yield from ch3_story(d, lambda f: (game.in_dungeon(f) and game.dungeon_location(f)[0] == 57
+                                       and game.input_waits(f) > 0), free_frames=None, limit=150000)
+    yield from _peak_climb(d, "climb_")
     yield from ch3_story(d, _peak_roam_at(game, "MAP_SKY_PEAK_STATION_1"), free_frames=None, limit=200000)
     # Happiny (17, 34): talk to her, through to the exchange's notice
     def free_again(map_name, needle=None):

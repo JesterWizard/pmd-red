@@ -72,6 +72,13 @@
 #include "lz_tilesets/sky_brine_pit_tileset.h"
 #include "lz_tilesets/sky_peak_station_tileset.h"
 #include "lz_tilesets/sky_peak_summit_tileset.h"
+#include "lz_tilesets/sky_peak_ts11_tileset.h"
+#include "lz_tilesets/sky_peak_ts105_tileset.h"
+#include "lz_tilesets/sky_peak_ts66_tileset.h"
+#include "lz_tilesets/sky_peak_ts106_tileset.h"
+#include "lz_tilesets/sky_peak_ts143_tileset.h"
+#include "lz_tilesets/sky_peak_ts94_tileset.h"
+#include "lz_tilesets/sky_peak_ts32_tileset.h"
 #include "lz_tilesets/sky_hidden_land_tileset.h"
 #include "lz_tilesets/sky_temporal_tower_tileset.h"
 #include "lz_tilesets/sky_temporal_summit_tileset.h"
@@ -216,6 +223,13 @@ DOJO_FILES(sDojoGhost);
 DOJO_FILES(sDojoExplorer);
 DOJO_FILES(sDojoFinal);
 DOJO_FILES(sPeakStation);
+DOJO_FILES(sPeakTs11);
+DOJO_FILES(sPeakTs105);
+DOJO_FILES(sPeakTs66);
+DOJO_FILES(sPeakTs106);
+DOJO_FILES(sPeakTs143);
+DOJO_FILES(sPeakTs94);
+DOJO_FILES(sPeakTs32);
 #undef DOJO_FILES
 
 #define LOAD_DOJO(prefix) do { \
@@ -277,6 +291,13 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sBrinePitBgPaletteFile || file == &sBrinePitBgAnimFile
         || file == &sPeakSummitPaletteFile || file == &sPeakSummitAnimFile
         || file == &sPeakStationPaletteFile || file == &sPeakStationAnimFile
+        || file == &sPeakTs11PaletteFile || file == &sPeakTs11AnimFile
+        || file == &sPeakTs105PaletteFile || file == &sPeakTs105AnimFile
+        || file == &sPeakTs66PaletteFile || file == &sPeakTs66AnimFile
+        || file == &sPeakTs106PaletteFile || file == &sPeakTs106AnimFile
+        || file == &sPeakTs143PaletteFile || file == &sPeakTs143AnimFile
+        || file == &sPeakTs94PaletteFile || file == &sPeakTs94AnimFile
+        || file == &sPeakTs32PaletteFile || file == &sPeakTs32AnimFile
         || file == &sDuskForestPaletteFile || file == &sDuskForestAnimFile
         || file == &sDuskForestDeepPaletteFile || file == &sDuskForestDeepAnimFile
         || file == &sDeepDuskForestPaletteFile || file == &sDeepDuskForestAnimFile
@@ -321,6 +342,13 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         case SKY_EOS_DOJO_EXPLORER_TILESET: LOAD_DOJO(sDojoExplorer); break;
         case SKY_EOS_DOJO_FINAL_TILESET: LOAD_DOJO(sDojoFinal); break;
         case SKY_EOS_PEAK_STATION_TILESET: LOAD_DOJO(sPeakStation); break;
+        case 11: LOAD_DOJO(sPeakTs11); break;
+        case 105: LOAD_DOJO(sPeakTs105); break;
+        case 66: LOAD_DOJO(sPeakTs66); break;
+        case 106: LOAD_DOJO(sPeakTs106); break;
+        case 143: LOAD_DOJO(sPeakTs143); break;
+        case 94: LOAD_DOJO(sPeakTs94); break;
+        case 32: LOAD_DOJO(sPeakTs32); break;
         default: break;
     }
     if (gDungeon->tileset == SKY_MT_BRISTLE_PEAK_TILESET) {

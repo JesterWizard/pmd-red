@@ -22,6 +22,7 @@ goes to the 5th Station Clearing's free roam. Also
 | Actors | lives kinds 257 on (`include/sky_story.h`): Shaymin, Breloom, Machoke, Mawile, Ampharos, the Carnivine, Grimer and Muk |
 | Effects | `src/sky_fog.c`: `SKY_STAR` (the restored sky's starburst) and `SKY_SLUDGE_SPARKLE` (the cleansing), drawn from code (`tools/make_sky_fog_fx.py`) |
 | Summit haze | `SKY_FOG` puts EoS's cloud-bank weather layer (MAP_BG/w03a, `tools/make_sky_haze.py` → map files `EHAZE1A`) on the ground mode's weather BG (`SKY_WEATHER_HAZE`, `src/ground_weather.c`), blended over the map and the actors (`ground_sprite.c` puts them under it on the sludge map). The weather BG leaves the map's tile streamer alone (`ground_bg.c`, `IS_WEATHER_BG`) |
+| Climbs | EoS 111..120: ten dungeons on Red's Unown Relic, the climb picked by a bit of `EVENT_T01P02` (`SKY_PEAK_CLIMB_FLAG`); floors `src/data/sky_peak_climb_N_floors.h` (3,3,3,3,4,4,4,4,5,5), tilesets `sky_peak_tsN_tileset.h`, names and table `src/sky_story.c` |
 | Fights | the 5th Station Clearing (Carnivines) and the fouled summit (Muk, Grimers), with Mawile and Machoke or Breloom as guests: fixed floors `src/data/sky_peak_{station,summit}_floors.h`, tilesets `..._tileset.h` |
 | Shaymin Sky Forme | sprite `src/data/ax/shayminsky.h` (`axw52`) and face `graphics/portraits/shaymin/Special2` |
 | Music | the Sky Jukebox's songs (1012..1018, 1035) |
@@ -33,8 +34,9 @@ goes to the 5th Station Clearing's free roam. Also
 Each clearing's arrival scene ends in its free roam (group 53 the village,
 54-61 the 1st-8th Station Clearings, 62 the summit way, 63 the crossroads).
 The upper exit asks "Would you like to go on?" (EoS's enter01; the village's
-north exit asks s31a0401's "Climb Sky Peak?"); "Yes" plays the next
-clearing's arrival scenes (the dungeon between left out, as before), "No"
+north exit asks s31a0401's "Climb Sky Peak?"); "Yes" goes into the climb
+(EoS's dungeon between the two clearings) and, won, plays the next
+clearing's arrival scenes; lost, the team is back where it set out. "No"
 stays. The lower exit asks the return scene's question; "Yes" plays it
 (stripped) and s31a0501 at the village, "No" stays. The village's south exit
 goes to the crossroads roam (north back to the village, south on to Treasure
@@ -44,9 +46,11 @@ their arrival scenes; the village's assembly-post sign plays s31a4001.
 
 ## Not ported
 
-* The climbing dungeons (EoS 111..120): the way on plays the next clearing's
-  arrival scenes. The beaten-back-in-a-dungeon scenes at the clearings
-  without a gondola stop are not played.
+* The beaten-back-in-a-dungeon scenes at the clearings (a lost climb goes to
+  the departure clearing's free roam).
+* In the climbs: No-Slip Cap, Gaggle Specs, Gravelyrock, Gone Pebble, Wander
+  Gummi and the Sky Gift are left out of the floors (no Red counterpart) and
+  the Foe-Hold Orb is the Petrify Orb.
 * The third member of Team Frontier in the fights: the party holds four.
 * EoS's special poses of the new actors (animation 13 on): their sprites do
   not have them (selecting one reads past the table), so they stand idle.
@@ -66,7 +70,8 @@ their arrival scenes; the village's assembly-post sign plays s31a4001.
 ## Tests
 
 * `skypeak` plays from the debug boot (29, 5): the café (the world map group
-  among them), up every clearing by walking to its upper exit, the fouled
+  among them), up every clearing by walking to its upper exit and through its
+  climb (all floors, the stairs moved beside the leader), the fouled
   summit twice (both fights, one of them lost first), the cleansing, to the
   5th Station Clearing at (29, 31).
 * `peakroam` (boot (29, 11), the village roam): the climb question answered
@@ -108,6 +113,5 @@ Fixed from it (`skypeak/station.py`, `eos_import.py`):
 
 Still different:
 
-* The climbing dungeons are not ported.
 * The haze is a smaller tile of EoS's cloud layer (120x64, one palette), tinted
   in the palette.

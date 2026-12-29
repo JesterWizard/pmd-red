@@ -45,3 +45,21 @@ def peak_fights(t):
     expect(won[2] >= 2, f"summit fight: {won[2]} foes")
     # (a fight lost goes elsewhere: peak_scenes' end shows both were won)
     return f"teams of {[f[1] for f in fights]}; foes {carnivine[2]} and {won[2]}"
+
+
+@check("skypeak", "Sky Peak's climbs (EoS 111..120): each way on is a dungeon up to its last stairs")
+def peak_climbs(t):
+    yield from t.wait_event("peak_climbs")
+    climbs = t.run.data["peak_climbs"]
+    floors = (3, 3, 3, 3, 4, 4, 4, 4, 5, 5)
+    want = [(k, floors[k]) for k in range(10)] + [(9, 5)]   # the summit climbed again after the loss
+    expect([tuple(c) for c in climbs] == want, f"climbs (climb, floors walked) were {climbs}")
+    return f"{len(climbs)} climbs, floors {[c[1] for c in climbs]}"
+
+
+@check("skypeak", "Sky Peak: a climb lost goes back to where it set out")
+def peak_climb_lost(t):
+    yield from t.wait_event("peak_climb_lost")
+    back, where, sc = t.run.data["peak_climb_lost"]
+    expect(back and where == "MAP_SKY_SHAYMIN_VILLAGE" and sc == (29, 11), f"ended on {where} at {sc}")
+    return f"back in the village at {sc}"

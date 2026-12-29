@@ -5,16 +5,16 @@
  * In Red's slot EVENT_S05E01A_L002L (include/sky_story.h). A Continue after
  * the graduation exam starts it (src/ground_main.c).
  *
- * The climbing dungeons between the clearings (EoS 111..120) are not ported,
- * only the two boss fights (EoS 121, 122: s_script_SKY_PEAK_FIGHT): the
- * way on at a clearing ("Would you like to go on?", EoS's enter01; the
- * village's north exit asks s31a0401's question in the free roam) plays the
- * next clearing's arrival scenes, as the demake's linear chain did. The
+ * Each way on at a clearing ("Would you like to go on?", EoS's enter01; the
+ * village's north exit asks s31a0401's question in the free roam) is one of
+ * EoS's climbing dungeons (111..120) and then the next clearing's arrival
+ * scenes; the two boss fights are EoS 121 and 122 (s_script_SKY_PEAK_FIGHT
+ * plays what follows every dungeon). The
  * way back asks the return scene's question in the free roam (the stripped
  * scenes, groups 65..75, play on "Yes"); "No" stays in the free roam.
  * Drifblim's gondola rides to the village and the 2nd/4th/6th clearings
  * play their gondola-arrival scenes. The beaten-back-in-a-dungeon scenes
- * at the clearings without a gondola stop are not played (no dungeons).
+ * at the clearings without a gondola stop are not played.
  */
 static const struct ScriptCommand s_script_SKY_PEAK_START[] = {
     DEBUGINFO_O(14480),
@@ -65,10 +65,9 @@ static const struct ScriptCommand s_script_SKY_PEAK_START[] = {
 };
 
 /* The way on (EoS's enter01 at each clearing; the village's north exit,
- * s31a0401 stripped of its question): the next clearing's arrival scenes,
- * the dungeon between left out. At the summit way the first way on is the
- * fouled summit (s31a3401) and back (s31a3501); the second is the
- * cleansing (s31a3601, s31a3701 ..) to the 5th Station Clearing. */
+ * s31a0401 stripped of its question): the climb to the next clearing
+ * (EoS 111..120, SKY_PEAK_CLIMB_DUNGEON); s_script_SKY_PEAK_FIGHT plays what
+ * follows it. */
 static const struct ScriptCommand s_script_SKY_PEAK_CLIMB[] = {
     DEBUGINFO_O(14481),
     SET_PLACE_MODE(1),
@@ -82,54 +81,69 @@ static const struct ScriptCommand s_script_SKY_PEAK_CLIMB[] = {
     JUMPIF_EQUAL(GROUND_ENTER, MAP_SKY_PEAK_STATION_7, /* to label */ 8),
     JUMPIF_EQUAL(GROUND_ENTER, MAP_SKY_PEAK_STATION_8, /* to label */ 9),
     /* the summit way */
-    JUMPIF_SCENE_GT(SCENARIO_MAIN, 29, 29, /* to label */ 10),
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_SLUDGE, 39, 0),        /* s31a3401 */
-    NEXT_DUNGEON(30, SCRIPT_DUNGEON_ODDITY_CAVE),                 /* the summit fight */
+    CLEAR_ARRAY(SKY_PEAK_CLIMB_FLAG),
+    SET_ARRAYVAL(SKY_PEAK_CLIMB_FLAG, 9, 1),
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_UNOWN_RELIC),   /* EoS 120 */
     HALT,
-  LABEL(10),   /* the cleansing */
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_SLUDGE, 41, 0),        /* s31a3601 */
-    NEXT_DUNGEON(30, SCRIPT_DUNGEON_ODDITY_CAVE),
-    HALT,
-  LABEL(1),   /* the village: s31a0401 after its question, then the 1st Station */
+  LABEL(1),   /* the village: s31a0401 after its question */
     EXECUTE_SUBSTATION(MAP_SKY_SHAYMIN_VILLAGE, 65, 0),           /* s31a0401: stripped (its question asked in the free roam) */
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_1, 9, 0),             /* s31a0601 */
-    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_1, 1),
+    CLEAR_ARRAY(SKY_PEAK_CLIMB_FLAG),
+    SET_ARRAYVAL(SKY_PEAK_CLIMB_FLAG, 0, 1),
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_UNOWN_RELIC),   /* EoS 111 */
+    HALT,
   LABEL(2),
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_2, 12, 0),            /* s31a0901 */
-    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_2, 1),
+    CLEAR_ARRAY(SKY_PEAK_CLIMB_FLAG),
+    SET_ARRAYVAL(SKY_PEAK_CLIMB_FLAG, 1, 1),
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_UNOWN_RELIC),   /* EoS 112 */
+    HALT,
   LABEL(3),
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_3, 15, 0),            /* s31a1201 */
-    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_3, 1),
+    CLEAR_ARRAY(SKY_PEAK_CLIMB_FLAG),
+    SET_ARRAYVAL(SKY_PEAK_CLIMB_FLAG, 2, 1),
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_UNOWN_RELIC),   /* EoS 113 */
+    HALT,
   LABEL(4),
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_4, 18, 0),            /* s31a1501 */
-    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_4, 1),
+    CLEAR_ARRAY(SKY_PEAK_CLIMB_FLAG),
+    SET_ARRAYVAL(SKY_PEAK_CLIMB_FLAG, 3, 1),
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_UNOWN_RELIC),   /* EoS 114 */
+    HALT,
   LABEL(5),
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_5, 22, 0),            /* s31a1901 */
-    NEXT_DUNGEON(30, SCRIPT_DUNGEON_WATERFALL_POND),              /* the Carnivine fight */
+    CLEAR_ARRAY(SKY_PEAK_CLIMB_FLAG),
+    SET_ARRAYVAL(SKY_PEAK_CLIMB_FLAG, 4, 1),
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_UNOWN_RELIC),   /* EoS 115 */
     HALT,
   LABEL(6),
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_6, 24, 0),            /* s31a2101 */
-    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_6, 1),
+    CLEAR_ARRAY(SKY_PEAK_CLIMB_FLAG),
+    SET_ARRAYVAL(SKY_PEAK_CLIMB_FLAG, 5, 1),
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_UNOWN_RELIC),   /* EoS 116 */
+    HALT,
   LABEL(7),
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_7, 27, 0),            /* s31a2401 */
-    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_7, 1),
+    CLEAR_ARRAY(SKY_PEAK_CLIMB_FLAG),
+    SET_ARRAYVAL(SKY_PEAK_CLIMB_FLAG, 6, 1),
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_UNOWN_RELIC),   /* EoS 117 */
+    HALT,
   LABEL(8),
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_8, 31, 0),            /* s31a2801 */
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_7, 32, 0),            /* s31a2802 */
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_8, 33, 0),            /* s31a2803 */
-    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_8, 1),
+    CLEAR_ARRAY(SKY_PEAK_CLIMB_FLAG),
+    SET_ARRAYVAL(SKY_PEAK_CLIMB_FLAG, 7, 1),
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_UNOWN_RELIC),   /* EoS 118 */
+    HALT,
   LABEL(9),
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_WAY, 36, 0),           /* s31a3101 */
-    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_SUMMIT_WAY, 1),
+    CLEAR_ARRAY(SKY_PEAK_CLIMB_FLAG),
+    SET_ARRAYVAL(SKY_PEAK_CLIMB_FLAG, 8, 1),
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_UNOWN_RELIC),   /* EoS 119 */
+    HALT,
 };
 
-/* Out of the two boss fights (EoS 121 and 122). Beaten at the 5th Station,
- * the team is back at the 4th (the way up plays the arrival and the fight
- * again); beaten at the summit, s31a3501 sends it back to the summit way
- * (whose way up is s31a3601 and the fight again). */
+/* Out of a climb or a boss fight (EoS 111..122). A climb won plays the next
+ * clearing's arrival; lost, the team is back where it set out. The 5th
+ * Station's arrival goes on into the Carnivine (121); the summit climb into
+ * the fouled summit (s31a3401, or s31a3601 the second time) and Muk (122).
+ * Beaten at the 5th Station, the team is back at the 4th; beaten at the
+ * summit, s31a3501 sends it back to the summit way. */
 static const struct ScriptCommand s_script_SKY_PEAK_FIGHT[] = {
     DEBUGINFO_O(14484),
     SET_PLACE_MODE(1),
+    JUMPIF_EQUAL(DUNGEON_ENTER, SCRIPT_DUNGEON_UNOWN_RELIC, /* to label */ 4),
+    JUMPIF_EQUAL(DUNGEON_ENTER_INDEX, SCRIPT_DUNGEON_UNOWN_RELIC, /* to label */ 4),
     JUMPIF_EQUAL(DUNGEON_ENTER, SCRIPT_DUNGEON_ODDITY_CAVE, /* to label */ 1),
     JUMPIF_EQUAL(DUNGEON_ENTER_INDEX, SCRIPT_DUNGEON_ODDITY_CAVE, /* to label */ 1),
     JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 2),
@@ -151,13 +165,86 @@ static const struct ScriptCommand s_script_SKY_PEAK_FIGHT[] = {
     EXECUTE_SUBSTATION(MAP_SKY_BLUFF_INSIDE_PEAK, 48, 0),         /* s31a3707 */
     EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_5, 50, 0),            /* s31a3901 */
     SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_5, 1),
+  LABEL(4),   /* out of a climb */
+    JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 5),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 1, /* to label */ 11),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 2, /* to label */ 12),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 3, /* to label */ 13),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 4, /* to label */ 14),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 5, /* to label */ 15),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 6, /* to label */ 16),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 7, /* to label */ 17),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 8, /* to label */ 18),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 9, /* to label */ 19),
+    SKY_CH3_FREE_ROAM(MAP_SKY_SHAYMIN_VILLAGE, 1),
+  LABEL(11),
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_1, 1),
+  LABEL(12),
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_2, 1),
+  LABEL(13),
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_3, 1),
+  LABEL(14),
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_4, 1),
+  LABEL(15),
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_5, 1),
+  LABEL(16),
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_6, 1),
+  LABEL(17),
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_7, 1),
+  LABEL(18),
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_8, 1),
+  LABEL(19),
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_SUMMIT_WAY, 1),
+  LABEL(5),   /* the climb won */
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 1, /* to label */ 21),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 2, /* to label */ 22),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 3, /* to label */ 23),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 4, /* to label */ 24),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 5, /* to label */ 25),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 6, /* to label */ 26),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 7, /* to label */ 27),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 8, /* to label */ 28),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 9, /* to label */ 29),
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_1, 9, 0),            /* s31a0601 */
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_1, 1),
+  LABEL(21),
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_2, 12, 0),            /* s31a0901 */
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_2, 1),
+  LABEL(22),
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_3, 15, 0),            /* s31a1201 */
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_3, 1),
+  LABEL(23),
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_4, 18, 0),            /* s31a1501 */
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_4, 1),
+  LABEL(24),
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_5, 22, 0),            /* s31a1901 */
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_WATERFALL_POND),              /* the Carnivine fight */
+    HALT,
+  LABEL(25),
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_6, 24, 0),            /* s31a2101 */
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_6, 1),
+  LABEL(26),
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_7, 27, 0),            /* s31a2401 */
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_7, 1),
+  LABEL(27),
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_8, 31, 0),            /* s31a2801 */
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_7, 32, 0),            /* s31a2802 */
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_8, 33, 0),            /* s31a2803 */
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_8, 1),
+  LABEL(28),
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_WAY, 36, 0),            /* s31a3101 */
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_SUMMIT_WAY, 1),
+  LABEL(29),   /* the summit */
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 29, 29, /* to label */ 6),
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_SLUDGE, 39, 0),        /* s31a3401 */
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_ODDITY_CAVE),                 /* the summit fight */
+    HALT,
+  LABEL(6),   /* the cleansing */
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_SLUDGE, 41, 0),        /* s31a3601 */
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_ODDITY_CAVE),
+    HALT,
 };
 
-/* The way back answered Yes (the return scenes stripped of their
- * questions, then s31a0501 at the village, as EoS's gondola arrivals play
- * it): from a clearing to the village; from the village (south exit) to
- * the crossroads; from the crossroads (EVENT_LOCAL: 1 to Treasure Town,
- * 0 back to the village). */
 static const struct ScriptCommand s_script_SKY_PEAK_RETURN[] = {
     DEBUGINFO_O(14482),
     SET_PLACE_MODE(1),

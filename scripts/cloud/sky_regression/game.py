@@ -373,6 +373,27 @@ class GameInfo:
             rows.append("".join(row))
         return rows
 
+    def stairs_pos(self, f):
+        """The floor's stairs tile (dungeon_map hides it under a Pokémon), or
+        None."""
+        base = f.u32(self.syms["gDungeon"])
+        tiles = self._dungeon_offsets(f)[1]
+        raw = f.read(base, 0x14000)
+        for i, t in enumerate(struct.unpack_from("<%dI" % (32 * 56), raw, tiles)):
+            if struct.unpack_from("<H", raw, t - base)[0] & 0x200:
+                return i % 56, i // 56
+        return None
+
+    def move_stairs(self, f, emu, to):
+        """Move the floor's stairs to the tile `to` (a driver's shortcut
+        across a floor)."""
+        base = f.u32(self.syms["gDungeon"])
+        tiles = base + self._dungeon_offsets(f)[1]
+        for (x, y), on in ((self.stairs_pos(f), False), (to, True)):
+            t = f.u32(tiles + 4 * (y * 56 + x))
+            flags = f.u16(t)
+            emu.write(t, struct.pack("<H", flags | 0x200 if on else flags & ~0x200))
+
     def dungeon_location(self, f):
         """(dungeon id, floor) of gDungeon->unk644.dungeonLocation (Dungeon
         offset 0x644; include/structs/str_dungeon.h)."""
