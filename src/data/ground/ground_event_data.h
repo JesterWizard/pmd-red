@@ -6416,7 +6416,11 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_S08E01A_L005B] =          { EVENT_S08E01A_L005B,          SCRIPT_TYPE_10, _("EVENT_S08E01A_L005B"),          s_script_EVENT_S08E01A_L005B          },
     [EVENT_S08E01A_L006] =           { EVENT_S08E01A_L006,           SCRIPT_TYPE_10, _("EVENT_S08E01A_L006"),           s_script_EVENT_S08E01A_L006           },
     [EVENT_S08E01A_L006L] =          { EVENT_S08E01A_L006L,          SCRIPT_TYPE_12, _("EVENT_S08E01A_L006L"),          s_script_EVENT_S08E01A_L006L          },
+#ifdef SKY_STORY
+    [EVENT_S08E01A_L007] =           { EVENT_S08E01A_L007,           SCRIPT_TYPE_10, _("EVENT_S08E01A_L007"),           s_script_SKY_PEAK_FIGHT          },
+#else
     [EVENT_S08E01A_L007] =           { EVENT_S08E01A_L007,           SCRIPT_TYPE_12, _("EVENT_S08E01A_L007"),           s_script_EVENT_S08E01A_L007           },
+#endif
     [EVENT_S08E01A_L008] =           { EVENT_S08E01A_L008,           SCRIPT_TYPE_10, _("EVENT_S08E01A_L008"),           s_script_EVENT_S08E01A_L008           },
     [EVENT_S08E01A_L008L] =          { EVENT_S08E01A_L008L,          SCRIPT_TYPE_12, _("EVENT_S08E01A_L008L"),          s_script_EVENT_S08E01A_L008L          },
 #ifdef SKY_STORY

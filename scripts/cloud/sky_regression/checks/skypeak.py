@@ -32,3 +32,16 @@ def peak_gondola_ride(t):
     sc, where = t.run.data["peak_gondola_done"]
     expect(where == "MAP_SKY_SHAYMIN_VILLAGE", f"the ride ended on {where} at {sc}")
     return f"rode to {where} at {sc}"
+
+
+@check("skypeak", "Sky Peak's two fights: Carnivine won with Team Frontier, the summit lost then won")
+def peak_fights(t):
+    yield from t.wait_event("peak_fights")
+    fights = t.run.data["peak_fights"]
+    expect([f[0] for f in fights] == [56, 43, 43], f"fights were {fights}")
+    expect(all(f[1] >= 3 for f in fights), f"no guest on the team: {fights}")
+    carnivine, lost, won = fights
+    expect(carnivine[2] == 5, f"Carnivine fight: {carnivine[2]} foes, not EoS's five")
+    expect(won[2] >= 2, f"summit fight: {won[2]} foes")
+    # (a fight lost goes elsewhere: peak_scenes' end shows both were won)
+    return f"teams of {[f[1] for f in fights]}; foes {carnivine[2]} and {won[2]}"

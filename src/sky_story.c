@@ -118,6 +118,8 @@ struct SkyFloor {
 #include "data/sky_luminous_spring_floors.h"
 #include "data/sky_lower_brine_floors.h"
 #include "data/sky_brine_pit_floors.h"
+#include "data/sky_peak_station_floors.h"
+#include "data/sky_peak_summit_floors.h"
 #include "data/sky_hidden_land_floors.h"
 #include "data/sky_temporal_tower_floors.h"
 #include "data/sky_temporal_summit_floors.h"
@@ -398,6 +400,21 @@ static const struct SkyDungeon sBrinePit = {
     MUS_SKY_BOSS_BATTLE,
 };
 
+/* Sky Peak's two fights (documentation/Features/SkyPeak.md): EoS 121's fixed
+ * floor (the 5th Station Clearing's Carnivine, tileset 142) on Red's
+ * Waterfall Pond and EoS 122's (the summit's Grimer and Muk, dungeon_bg25)
+ * on Red's Oddity Cave. The climbing dungeons (111-120) are not ported. */
+static const struct SkyDungeon sPeakStation = {
+    sPeakStationFloors, sPeakStationFloorCount, SKY_BEACH_CAVE_TILESET,
+    FIXED_ROOM_MT_STEEL_SKARMORY, 0, MUS_SKY_BOSS_BATTLE, 0, 0,
+    SKY_EOS_PEAK_STATION_TILESET,
+};
+
+static const struct SkyDungeon sPeakSummit = {
+    sPeakSummitFloors, sPeakSummitFloorCount, SKY_PEAK_SUMMIT_TILESET,
+    FIXED_ROOM_MT_STEEL_SKARMORY, 0, MUS_SKY_BOSS_BATTLE,
+};
+
 /* Chapter 19 (documentation/Features/SkyChapter19.md): the Hidden Land
  * (EoS 38, tileset 42, mappa music 28) on Red's Far-Off Sea, the Temporal
  * Tower (EoS 39, tileset 43, mappa music 29) on Red's Joyous Tower. */
@@ -594,6 +611,11 @@ bool8 SkyStory_IsChapter14Dungeon(u8 dungeonId)
         || dungeonId == DUNGEON_DARKNIGHT_RELIC;
 }
 
+bool8 SkyStory_IsPeakFight(u8 dungeonId)
+{
+    return dungeonId == DUNGEON_WATERFALL_POND || dungeonId == DUNGEON_ODDITY_CAVE;
+}
+
 bool8 SkyStory_IsBrinePit(u8 dungeonId)
 {
     return dungeonId == DUNGEON_MURKY_CAVE;
@@ -721,6 +743,10 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sLowerBrine;
     if (dungeonId == DUNGEON_MURKY_CAVE)
         return &sBrinePit;
+    if (dungeonId == DUNGEON_WATERFALL_POND)
+        return &sPeakStation;
+    if (dungeonId == DUNGEON_ODDITY_CAVE)
+        return &sPeakSummit;
     if (dungeonId == DUNGEON_FAR_OFF_SEA)
         return &sHiddenLand;
     if (dungeonId == DUNGEON_JOYOUS_TOWER)
@@ -886,22 +912,21 @@ static void ApplyEosFloor(const struct SkyDungeon *d, const struct SkyFloor *fl)
     }
 }
 
-/* EoS chapter 19: Grovyle goes with the team through the Hidden Land, the
- * Hidden Highland and into the summit fight, as a guest: not recruited, not
- * saved, gone when the dungeon ends (Red's client slot, 0x55AA). His level and
- * stats are the partner's. Called once, as a new run sets up the team. */
-void SkyStory_AddGuestMember(u8 dungeonId)
-{
-    static const u16 sMoves[MAX_MON_MOVES] = {MOVE_LEAF_BLADE, MOVE_QUICK_ATTACK, MOVE_FURY_CUTTER, MOVE_DETECT};
-    Pokemon *partner = GetPartnerMon();
-    Pokemon guest;
-    s32 i, slot = -1, bodySize = GetBodySize(MONSTER_GROVYLE);
+/* A guest of the story: with the team for one dungeon, not recruited, not
+ * saved, gone when it ends (Red's client slot, 0x55AA). NULL stats: the
+ * partner's level and stats. Nothing happens without a free team slot. */
+struct SkyGuest {
+    s16 species;
+    u8 level;
+    s16 hp;
+    u8 atk, spAtk, def, spDef;
+    u16 moves[MAX_MON_MOVES];
+};
 
-    if (dungeonId != DUNGEON_FAR_OFF_SEA && dungeonId != DUNGEON_JOYOUS_TOWER
-        && dungeonId != DUNGEON_WESTERN_CAVE)
-        return;
-    if (partner == NULL)
-        return;
+static void AddGuest(const Pokemon *partner, u8 dungeonId, const struct SkyGuest *g)
+{
+    Pokemon guest;
+    s32 i, slot = -1, bodySize = GetBodySize(g->species);
 
     for (i = 0; i < MAX_TEAM_MEMBERS; i++) {
         DungeonMon *mon = &gRecruitedPokemonRef->dungeonTeam[i];
@@ -915,18 +940,56 @@ void SkyStory_AddGuestMember(u8 dungeonId)
         return;
 
     guest = *partner;
-    guest.speciesNum = MONSTER_GROVYLE;
+    guest.speciesNum = g->species;
     guest.isTeamLeader = FALSE;
     guest.dungeonLocation.id = dungeonId;   /* not "partner" or "client" */
     guest.dungeonLocation.floor = 0;
+    if (g->level != 0) {
+        guest.level = g->level;
+        guest.pokeHP = g->hp;
+        guest.offense.att[0] = g->atk;
+        guest.offense.att[1] = g->spAtk;
+        guest.offense.def[0] = g->def;
+        guest.offense.def[1] = g->spDef;
+    }
     for (i = 0; i < MAX_MON_MOVES; i++)
-        InitPokemonMove(&guest.moves[i], sMoves[i]);
-    BoundedCopyStringtoBuffer(guest.name, GetMonSpecies(MONSTER_GROVYLE), POKEMON_NAME_LENGTH);
+        InitPokemonMove(&guest.moves[i], g->moves[i]);
+    BoundedCopyStringtoBuffer(guest.name, GetMonSpecies(g->species), POKEMON_NAME_LENGTH);
 
     PokemonToDungeonMon(&gRecruitedPokemonRef->dungeonTeam[slot], &guest, UNK_RECRUITED_POKEMON_ID_55AA);
     gRecruitedPokemonRef->dungeonTeam[slot].flags = POKEMON_FLAG_EXISTS | POKEMON_FLAG_ON_TEAM;
     gRecruitedPokemonRef->dungeonTeam[slot].unkC = slot;
     ZeroOutItem(&gRecruitedPokemonRef->dungeonTeam[slot].itemSlot);
+}
+
+/* EoS chapter 19: Grovyle goes with the team through the Hidden Land, the
+ * Hidden Highland and into the summit fight. Sky Peak: Team Frontier fights
+ * beside the team (EoS fixed floors 28 / 29's allies, with their EoS stats;
+ * as many as the team has room for). Called once, as a new run sets up the
+ * team. */
+void SkyStory_AddGuestMember(u8 dungeonId)
+{
+    static const struct SkyGuest sGrovyle = {
+        MONSTER_GROVYLE, 0, 0, 0, 0, 0, 0, {MOVE_LEAF_BLADE, MOVE_QUICK_ATTACK, MOVE_FURY_CUTTER, MOVE_DETECT},
+    };
+    static const struct SkyGuest sFrontier[] = {
+        { MONSTER_MAWILE, 30, 200, 120, 120, 120, 120, {MOVE_BITE, MOVE_CRUNCH, MOVE_VICEGRIP, MOVE_FAKE_TEARS} },
+        { MONSTER_MACHOKE, 55, 200, 65, 60, 50, 50, {MOVE_KARATE_CHOP, MOVE_CROSS_CHOP, MOVE_SEISMIC_TOSS, MOVE_REVENGE} },
+        { MONSTER_BRELOOM, 55, 200, 65, 60, 50, 50, {MOVE_MACH_PUNCH, MOVE_SKY_UPPERCUT, MOVE_MEGA_DRAIN, MOVE_STUN_SPORE} },
+    };
+    Pokemon *partner = GetPartnerMon();
+    s32 i;
+
+    if (partner == NULL)
+        return;
+    if (dungeonId == DUNGEON_FAR_OFF_SEA || dungeonId == DUNGEON_JOYOUS_TOWER
+        || dungeonId == DUNGEON_WESTERN_CAVE) {
+        AddGuest(partner, dungeonId, &sGrovyle);
+    }
+    else if (SkyStory_IsPeakFight(dungeonId)) {
+        for (i = 0; i < ARRAY_COUNT(sFrontier); i++)
+            AddGuest(partner, dungeonId, &sFrontier[i]);
+    }
 }
 
 void SkyStory_ApplyFloorItemOverrides(void)

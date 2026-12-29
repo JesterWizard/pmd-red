@@ -408,6 +408,7 @@ s32 SkyStory_SpriteUnits(s32 species, s32 bodySize);
  * 0 for any other. */
 s32 SkyStory_GetEosFloorCount(u8 dungeonId);
 void SkyStory_AddGuestMember(u8 dungeonId);
+bool8 SkyStory_IsPeakFight(u8 dungeonId);
 /* Called after the floor's item lists are loaded (SetFloorItemMonsterSpawns). */
 void SkyStory_ApplyFloorItemOverrides(void);
 /* Floor item placement: EoS's guaranteed items take the first normal spots. */
@@ -505,6 +506,8 @@ void SkyStory_PatchFixedMap(struct OpenedFile *file);
 #define SKY_BRINE_SEA_CAVE_TILESET 0x36
 #define SKY_LOWER_BRINE_TILESET 0x37
 #define SKY_BRINE_PIT_TILESET 0x46
+#define SKY_PEAK_SUMMIT_TILESET 0x4C   /* EoS 122's fixed-floor background dungeon_bg25 */
+#define SKY_EOS_PEAK_STATION_TILESET 142   /* EoS 121's dungeon.bin tileset */
 /* Chapter 19's (documentation/Features/SkyChapter19.md): the Hidden Land draws
  * EoS tileset 42 on Red id 0x38, the Temporal Tower (Hidden Highland) EoS
  * tileset 43 on 0x39. */
@@ -1527,6 +1530,7 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_PEAK_START                   EVENT_S05E01A_L002L
 #define SKY_PEAK_CLIMB_EVENT             EVENT_S08E01A_L008A   /* a station's upper exit: on to the next clearing */
 #define SKY_PEAK_RETURN_EVENT            EVENT_S08E01A_L008B   /* a lower exit answered Yes */
+#define SKY_PEAK_FIGHT_EVENT             EVENT_S08E01A_L007    /* out of a boss fight */
 #define SKY_PEAK_GONDOLA_EVENT           EVENT_S08E01A_L008C   /* Drifblim's gondola (EVENT_LOCAL: the destination; 9 the assembly post) */
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits

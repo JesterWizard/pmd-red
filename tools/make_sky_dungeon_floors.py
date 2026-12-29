@@ -68,6 +68,7 @@ ITEM_EOS_TO_RED = {
     "Wander Gummi": None,
     "Gaggle Specs": None,
     "Y-Ray Specs": None,
+    "Sky Gift": None,   # Sky Peak (EoS 121, 122)
     # EoS's own items (X-Eye Seed .. Foe-Seal Orb) are Red items 245-259 in the
     # sky build (documentation/Features/EosItems.md): no entry, same names.
     "Foe-Hold Orb": "ITEM_PETRIFY_ORB",   # EoS renamed Red's Petrify Orb
@@ -79,6 +80,7 @@ ITEM_EOS_TO_RED = {
 # Red fixedmap codes (PlaceFixedRoomTile) for EoS's fixed-floor tile rules.
 RED_FLOOR = 60        # floor, room 0 (sFixedRoomEntities[44]: nothing on it), as in Red's boss rooms
 RED_WALL = 2          # impassable wall
+RED_SECONDARY = 66    # secondary terrain (sFixedRoomEntities[50]: water)
 RED_PLAYER_SPAWN = 4  # gDungeon->playerSpawn (a room without one fails generation)
 RED_TEAM = [22, 23, 24, 25, 26, 27]  # team slots 1-6 (gDungeon->unkE220: leader, partner, ...)
 EOS_TILE_TO_RED = {0x00: RED_FLOOR, 0x02: RED_WALL, 0x04: RED_TEAM[0], 0x60: RED_TEAM[1],
@@ -88,7 +90,8 @@ EOS_TILE_TO_RED = {0x00: RED_FLOOR, 0x02: RED_WALL, 0x04: RED_TEAM[0], 0x60: RED
                    0x63: RED_FLOOR,
                    # Quicksand Pit's depths (fixed floor 5): the quicksand around Mesprit's
                    # arena ("Chasm, Hallway; Impassable"); the background draws it
-                   0x0A: RED_WALL, 0x0B: RED_FLOOR}
+                   0x0A: RED_WALL, 0x0B: RED_FLOOR,
+                   0x05: RED_SECONDARY}   # Sky Peak's rooms (fixed floors 28, 29)
 
 
 def constants(path, prefix):
@@ -131,7 +134,7 @@ def encode_fixedmap(w, h, codes):
     return out
 
 
-def fixed_floor(rom, cfg, fid, boss_codes, species, note, rows_kept=0):
+def fixed_floor(rom, cfg, fid, boss_codes, species, note, rows_kept=0, allies=()):
     """EoS fixed floor `fid` -> (Red fixedmap bytes, [(species, EoS entity,
     Red code, spawn stats)], the room as text rows)."""
     from skytemple_files.dungeon_data.fixed_bin.model import EntityRule, TileRule
@@ -144,14 +147,15 @@ def fixed_floor(rom, cfg, fid, boss_codes, species, note, rows_kept=0):
     mons = Tables.get_monster_spawn_list(ov29, cfg)
     stats = Tables.get_monster_spawn_stats_table(ov10, cfg)
     ff = fixed.fixed_floors[fid]
-    used = sorted({a.entity_rule_id for a in ff.actions if isinstance(a, EntityRule)})
+    used = sorted({a.entity_rule_id for a in ff.actions if isinstance(a, EntityRule)} - set(allies))
     if len(boss_codes) != len(used):
         raise SystemExit(f"fixed floor {fid}: {len(used)} entities {used}, --boss-codes gives {len(boss_codes)}")
     code_of = dict(zip(used, boss_codes))
     grid = []
     for a in ff.actions:
         if isinstance(a, EntityRule):
-            grid.append(code_of[a.entity_rule_id])
+            # an ally (EoS ALLY_HELP) joins the team instead (SkyStory_AddGuestMember)
+            grid.append(code_of.get(a.entity_rule_id, RED_FLOOR))
         elif isinstance(a, TileRule) and a.tr_type.value in EOS_TILE_TO_RED:
             grid.append(EOS_TILE_TO_RED[a.tr_type.value])
         else:
@@ -206,6 +210,8 @@ def main() -> int:
     ap.add_argument("name", help="C name prefix, e.g. sMtBristle")
     ap.add_argument("--boss-codes", default="",
                     help="for a fixed floor: the Red room code of each EoS entity, e.g. 16 or 18,19")
+    ap.add_argument("--allies", default="",
+                    help="for a fixed floor: EoS entity ids that fight for the team: left out of the room")
     ap.add_argument("--room-rows", type=int, default=0,
                     help="for a fixed floor: keep only its first N rows (Red's map: room at y 5, 32 rows)")
     ap.add_argument("--floors", default="",
@@ -402,7 +408,8 @@ def main() -> int:
 
         # a fixed floor: the room, its bosses, a spawn list at their levels
         if lay.fixed_floor_id:
-            room, bosses, rows = fixed_floor(rom, cfg, lay.fixed_floor_id, boss_codes, species, note, args.room_rows)
+            room, bosses, rows = fixed_floor(rom, cfg, lay.fixed_floor_id, boss_codes, species, note, args.room_rows,
+                                            [int(c) for c in args.allies.split(",") if c])
             w(f"/* {label(n)}: EoS fixed floor {lay.fixed_floor_id} ({len(rows[0])}x{len(rows)}) in Red's fixedmap "
               f"encoding: # wall, . floor, B boss,")
             w(" * L leader, P partner, 3-6 the other team slots, S the player spawn.")

@@ -2412,8 +2412,9 @@ def skypeak(run):
     """Sky Peak from the start (DEBUG_BOOT_EVENT=SKY_PEAK_START
     DEBUG_BOOT_SCENARIO=29,5): the café, the village free roam, and up every
     station clearing (walking to each upper exit, "Would you like to go on?")
-    to the fouled summit, the cleansing and the 5th Station Clearing's free
-    roam at (29, 31). Posts "peak_done": whether it got there, the maps seen,
+    with the Carnivine fight at the 5th; the summit fight lost, then won;
+    the cleansing and the 5th Station Clearing's free roam at (29, 31). Posts
+    "peak_fights" (per fight: dungeon, team size, foes, foes left). Posts "peak_done": whether it got there, the maps seen,
     and where it ended."""
     d = D(run)
     game = run.game
@@ -2428,11 +2429,40 @@ def skypeak(run):
                 maps.add(name)
         return bool(reset)
 
-    def climb_to(map_name, tx, ty, sub=None):
+    def inside(dungeon):
+        return lambda f: (game.in_dungeon(f) and game.dungeon_location(f)[0] == dungeon
+                          and game.input_waits(f) > 0)
+
+    fights = []   # (dungeon, monsters on the team, foes, foes left)
+
+    def fight(dungeon, lose=False):
+        import struct
+        yield from ch3_story(d, lambda f: track(f) or inside(dungeon)(f), free_frames=None, limit=150000)
+        yield from d.idle(200)
+        base = d.f.u32(run.syms["gDungeon"])
+        team = base + game._dungeon_offsets(d.f)[0]
+        members = sum(1 for k in range(4) if d.f.u32(team + 4 * k) and d.f.u32(d.f.u32(team + 4 * k)))
+        if lose:
+            info = d.f.u32(d.f.u32(team) + 0x70)
+            run.emu.write(info + 0xE, struct.pack("<h", 1))   # EntityInfo.HP
+            for k in range(9000):
+                if k % 8 == 0:   # face down, at nobody (A at a guest ahead only talks)
+                    run.emu.write(info + 0x46, struct.pack("<B", 0))
+                yield from d.step("A" if k % 8 == 0 else 0)
+                if not game.in_dungeon(d.f):
+                    break
+            fights.append((dungeon, members, None, None))
+        else:
+            fought = yield from _beat_room(d)
+            fights.append((dungeon, members) + fought)
+
+    def climb_to(map_name, tx, ty, sub=None, dungeon=None, lose=False):
         if map_name == "MAP_SKY_PEAK_STATION_6":   # the 5th Station's Jumpluff is in the straight line
             yield from ch3_goto(d, 31, 27, limit=2500)
             yield from ch3_goto(d, 31, 18, limit=2500)
         yield from _peak_walk_exit(d, game, tx, ty)
+        if dungeon is not None:
+            yield from fight(dungeon, lose)
         cond = _peak_roam_at(game, map_name)
         if sub is not None:
             base = cond
@@ -2447,18 +2477,20 @@ def skypeak(run):
                              ("MAP_SKY_PEAK_STATION_5", 26, 15), ("MAP_SKY_PEAK_STATION_6", 26, 12),
                              ("MAP_SKY_PEAK_STATION_7", 26, 15), ("MAP_SKY_PEAK_STATION_8", 26, 12),
                              ("MAP_SKY_PEAK_SUMMIT_WAY", 26, 12)):
-        yield from climb_to(map_name, tx, ty)
+        # the 5th Station Clearing's arrival leads into the Carnivine fight
+        yield from climb_to(map_name, tx, ty, dungeon=56 if map_name == "MAP_SKY_PEAK_STATION_5" else None)
         if reset:
             break
     done = not reset
     if done:
-        # the summit way again (the fouled summit seen: (29, 30)), then up to
-        # the cleansing and the 5th Station Clearing at (29, 31)
-        f = yield from climb_to("MAP_SKY_PEAK_SUMMIT_WAY", 26, 12, sub=(29, 30))
+        # up to the fouled summit and beaten there: s31a3501 to the summit way (29, 30)
+        f = yield from climb_to("MAP_SKY_PEAK_SUMMIT_WAY", 26, 12, sub=(29, 30), dungeon=43, lose=True)
         done = f is not None and not reset
     if done:
-        f = yield from climb_to("MAP_SKY_PEAK_STATION_5", 26, 12, sub=(29, 31))
+        # up again (s31a3601), the fight won: the cleansing to the 5th Station Clearing
+        f = yield from climb_to("MAP_SKY_PEAK_STATION_5", 26, 12, sub=(29, 31), dungeon=43)
         done = f is not None and not reset
+    d.post("peak_fights", fights)
     d.post("peak_done", (done, sorted(m for m in maps if m.startswith("MAP_")),
                          (game.scenario(d.f), game.map_name(d.f))))
     yield from d.idle(60)

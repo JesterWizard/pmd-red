@@ -70,6 +70,8 @@
 #include "lz_tilesets/sky_brine_sea_cave_tileset.h"
 #include "lz_tilesets/sky_lower_brine_tileset.h"
 #include "lz_tilesets/sky_brine_pit_tileset.h"
+#include "lz_tilesets/sky_peak_station_tileset.h"
+#include "lz_tilesets/sky_peak_summit_tileset.h"
 #include "lz_tilesets/sky_hidden_land_tileset.h"
 #include "lz_tilesets/sky_temporal_tower_tileset.h"
 #include "lz_tilesets/sky_temporal_summit_tileset.h"
@@ -187,6 +189,8 @@ static const OpenedFile sLuminousSpringPaletteFile = { NULL, sLuminousSpringPale
 static const OpenedFile sLuminousSpringAnimFile = { NULL, sLuminousSpringAnim };
 static const OpenedFile sBrinePitBgPaletteFile = { NULL, sBrinePitBgPalette };
 static const OpenedFile sBrinePitBgAnimFile = { NULL, sBrinePitBgAnim };
+static const OpenedFile sPeakSummitPaletteFile = { NULL, sPeakSummitPalette };
+static const OpenedFile sPeakSummitAnimFile = { NULL, sPeakSummitAnim };
 static const OpenedFile sDuskForestPaletteFile = { NULL, sDuskForestPalette };
 static const OpenedFile sDuskForestAnimFile = { NULL, sDuskForestAnim };
 static const OpenedFile sDuskForestDeepPaletteFile = { NULL, sDuskForestDeepPalette };
@@ -211,6 +215,7 @@ DOJO_FILES(sDojoDragon);
 DOJO_FILES(sDojoGhost);
 DOJO_FILES(sDojoExplorer);
 DOJO_FILES(sDojoFinal);
+DOJO_FILES(sPeakStation);
 #undef DOJO_FILES
 
 #define LOAD_DOJO(prefix) do { \
@@ -270,6 +275,8 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sMystifyingForestPaletteFile || file == &sMystifyingForestAnimFile
         || file == &sLuminousSpringPaletteFile || file == &sLuminousSpringAnimFile
         || file == &sBrinePitBgPaletteFile || file == &sBrinePitBgAnimFile
+        || file == &sPeakSummitPaletteFile || file == &sPeakSummitAnimFile
+        || file == &sPeakStationPaletteFile || file == &sPeakStationAnimFile
         || file == &sDuskForestPaletteFile || file == &sDuskForestAnimFile
         || file == &sDuskForestDeepPaletteFile || file == &sDuskForestDeepAnimFile
         || file == &sDeepDuskForestPaletteFile || file == &sDeepDuskForestAnimFile
@@ -313,6 +320,7 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         case SKY_EOS_DOJO_GHOST_TILESET: LOAD_DOJO(sDojoGhost); break;
         case SKY_EOS_DOJO_EXPLORER_TILESET: LOAD_DOJO(sDojoExplorer); break;
         case SKY_EOS_DOJO_FINAL_TILESET: LOAD_DOJO(sDojoFinal); break;
+        case SKY_EOS_PEAK_STATION_TILESET: LOAD_DOJO(sPeakStation); break;
         default: break;
     }
     if (gDungeon->tileset == SKY_MT_BRISTLE_PEAK_TILESET) {
@@ -690,6 +698,17 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         *animFile = (OpenedFile *)&sMystifyingForestAnimFile;
         return;
     }
+    if (gDungeon->tileset == SKY_PEAK_SUMMIT_TILESET) {
+        /* the fouled Sky Peak summit: fixed-floor background dungeon_bg25 */
+        LZ77UnCompVram(sPeakSummitTilesLz, (void *)0x06008000);
+        LZ77UnCompVram(sPeakSummitChunksLz, cel);
+        LZ77UnCompVram(sPeakSummitEmapLz, cex);
+        if (sPeakSummitTilesSize > 0x200 * 0x20)
+            SkyStory_RelocateGridTiles(sPeakSummitTilesSize / 0x20);
+        *paletteFile = (OpenedFile *)&sPeakSummitPaletteFile;
+        *animFile = (OpenedFile *)&sPeakSummitAnimFile;
+        return;
+    }
     if (gDungeon->tileset == SKY_LUMINOUS_SPRING_TILESET) {
         /* Luminous Spring (EoS 45): fixed-floor background dungeon_bg10 (the
          * grid tiles move after them, as for the Summit). */
@@ -797,7 +816,7 @@ u8 SkyStory_BackgroundChunk(const u8 *emap, s32 x, s32 y)
     if (gDungeon->tileset == SKY_MT_BRISTLE_PEAK_TILESET || gDungeon->tileset == SKY_STEAM_CAVE_PEAK_TILESET
         || gDungeon->tileset == SKY_UNDERGROUND_LAKE_TILESET || gDungeon->tileset == SKY_CRYSTAL_LAKE_TILESET
         || gDungeon->tileset == SKY_TEMPORAL_SUMMIT_TILESET || gDungeon->tileset == SKY_TEMPORAL_PINNACLE_TILESET
-        || gDungeon->tileset == SKY_BRINE_PIT_TILESET
+        || gDungeon->tileset == SKY_BRINE_PIT_TILESET || gDungeon->tileset == SKY_PEAK_SUMMIT_TILESET
         || gDungeon->tileset == SKY_LUMINOUS_SPRING_TILESET) {
         if (x > 23)
             x = 21 + (x - 21) % 3;

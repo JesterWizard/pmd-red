@@ -5,7 +5,8 @@
  * In Red's slot EVENT_S05E01A_L002L (include/sky_story.h). A Continue after
  * the graduation exam starts it (src/ground_main.c).
  *
- * The dungeons between the clearings (EoS 111..122) are not ported: the
+ * The climbing dungeons between the clearings (EoS 111..120) are not ported,
+ * only the two boss fights (EoS 121, 122: s_script_SKY_PEAK_FIGHT): the
  * way on at a clearing ("Would you like to go on?", EoS's enter01; the
  * village's north exit asks s31a0401's question in the free roam) plays the
  * next clearing's arrival scenes, as the demake's linear chain did. The
@@ -83,19 +84,12 @@ static const struct ScriptCommand s_script_SKY_PEAK_CLIMB[] = {
     /* the summit way */
     JUMPIF_SCENE_GT(SCENARIO_MAIN, 29, 29, /* to label */ 10),
     EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_SLUDGE, 39, 0),        /* s31a3401 */
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_WAY, 40, 0),           /* s31a3501 */
-    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_SUMMIT_WAY, 1),
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_ODDITY_CAVE),                 /* the summit fight */
+    HALT,
   LABEL(10),   /* the cleansing */
     EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_SLUDGE, 41, 0),        /* s31a3601 */
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_SLUDGE, 42, 0),        /* s31a3701: the cleansing */
-    EXECUTE_SUBSTATION(MAP_SKY_SHAYMIN_PEAK_SKY, 43, 0),          /* s31a3702 */
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_GROUND, 44, 0),        /* s31a3703 */
-    EXECUTE_SUBSTATION(MAP_SKY_SHAYMIN_PEAK_NIGHT, 45, 0),        /* s31a3704 */
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_GROUND, 46, 0),        /* s31a3705 */
-    EXECUTE_SUBSTATION(MAP_SKY_SHAYMIN_PEAK_NIGHT, 47, 0),        /* s31a3706 */
-    EXECUTE_SUBSTATION(MAP_SKY_BLUFF_INSIDE_PEAK, 48, 0),         /* s31a3707 */
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_5, 50, 0),            /* s31a3901 */
-    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_5, 1),
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_ODDITY_CAVE),
+    HALT,
   LABEL(1),   /* the village: s31a0401 after its question, then the 1st Station */
     EXECUTE_SUBSTATION(MAP_SKY_SHAYMIN_VILLAGE, 65, 0),           /* s31a0401: stripped (its question asked in the free roam) */
     EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_1, 9, 0),             /* s31a0601 */
@@ -111,8 +105,8 @@ static const struct ScriptCommand s_script_SKY_PEAK_CLIMB[] = {
     SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_4, 1),
   LABEL(5),
     EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_5, 22, 0),            /* s31a1901 */
-    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_5, 23, 0),            /* s31a2001 */
-    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_5, 1),
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_WATERFALL_POND),              /* the Carnivine fight */
+    HALT,
   LABEL(6),
     EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_6, 24, 0),            /* s31a2101 */
     SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_6, 1),
@@ -127,6 +121,36 @@ static const struct ScriptCommand s_script_SKY_PEAK_CLIMB[] = {
   LABEL(9),
     EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_WAY, 36, 0),           /* s31a3101 */
     SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_SUMMIT_WAY, 1),
+};
+
+/* Out of the two boss fights (EoS 121 and 122). Beaten at the 5th Station,
+ * the team is back at the 4th (the way up plays the arrival and the fight
+ * again); beaten at the summit, s31a3501 sends it back to the summit way
+ * (whose way up is s31a3601 and the fight again). */
+static const struct ScriptCommand s_script_SKY_PEAK_FIGHT[] = {
+    DEBUGINFO_O(14484),
+    SET_PLACE_MODE(1),
+    JUMPIF_EQUAL(DUNGEON_ENTER, SCRIPT_DUNGEON_ODDITY_CAVE, /* to label */ 1),
+    JUMPIF_EQUAL(DUNGEON_ENTER_INDEX, SCRIPT_DUNGEON_ODDITY_CAVE, /* to label */ 1),
+    JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 2),
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_4, 1),
+  LABEL(2),
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_5, 23, 0),            /* s31a2001 */
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_5, 1),
+  LABEL(1),
+    JUMPIF_EQUAL(START_MODE, STARTMODE_DUNGEON_WON, /* to label */ 3),
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_WAY, 40, 0),           /* s31a3501 */
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_SUMMIT_WAY, 1),
+  LABEL(3),   /* the summit cleansed */
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_SLUDGE, 42, 0),        /* s31a3701: the cleansing */
+    EXECUTE_SUBSTATION(MAP_SKY_SHAYMIN_PEAK_SKY, 43, 0),          /* s31a3702 */
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_GROUND, 44, 0),        /* s31a3703 */
+    EXECUTE_SUBSTATION(MAP_SKY_SHAYMIN_PEAK_NIGHT, 45, 0),        /* s31a3704 */
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_GROUND, 46, 0),        /* s31a3705 */
+    EXECUTE_SUBSTATION(MAP_SKY_SHAYMIN_PEAK_NIGHT, 47, 0),        /* s31a3706 */
+    EXECUTE_SUBSTATION(MAP_SKY_BLUFF_INSIDE_PEAK, 48, 0),         /* s31a3707 */
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_5, 50, 0),            /* s31a3901 */
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_5, 1),
 };
 
 /* The way back answered Yes (the return scenes stripped of their

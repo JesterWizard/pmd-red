@@ -960,13 +960,23 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_WATERFALL_POND] = {
+#ifdef SKY_STORY
+        /* Sky Peak's boss fight (documentation/Features/SkyPeak.md) */
+        .mapID1 = MAP_SKY_PEAK_STATION_5,
+        .mapID2 = MAP_SKY_PEAK_STATION_5,
+        .mapID3 = MAP_SKY_PEAK_STATION_5,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_PEAK_FIGHT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_R00E01A,
-        .dungeonID = DUNGEON_WATERFALL_POND,
+        #endif
+.dungeonID = DUNGEON_WATERFALL_POND,
         .rescueDungeonID = -1,
         .unk10 = 1,
         .unk11 = TRUE,
@@ -1041,13 +1051,23 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_ODDITY_CAVE] = {
+#ifdef SKY_STORY
+        /* Sky Peak's boss fight (documentation/Features/SkyPeak.md) */
+        .mapID1 = MAP_SKY_PEAK_SUMMIT_SLUDGE,
+        .mapID2 = MAP_SKY_PEAK_SUMMIT_SLUDGE,
+        .mapID3 = MAP_SKY_PEAK_SUMMIT_SLUDGE,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_PEAK_FIGHT_EVENT,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
         .scriptID1 = -1,
         .scriptID2 = -1,
         .scriptID3 = GETOUT_D43E01A,
-        .dungeonID = DUNGEON_ODDITY_CAVE,
+        #endif
+.dungeonID = DUNGEON_ODDITY_CAVE,
         .rescueDungeonID = -1,
         .unk10 = 1,
         .unk11 = TRUE,
@@ -1653,7 +1673,8 @@ s16 sub_80A2750(s16 scriptDungeon)
      * Deep Dusk Forests are on slots of the range below; their results must
      * name them (DUNGEON_ENTER), not SCRIPT_DUNGEON_81 */
     if (scriptDungeon == SCRIPT_DUNGEON_SOLAR_CAVE || scriptDungeon == SCRIPT_DUNGEON_DARKNIGHT_RELIC
-        || scriptDungeon == SCRIPT_DUNGEON_SOUTHERN_CAVERN || scriptDungeon == SCRIPT_DUNGEON_WYVERN_HILL)
+        || scriptDungeon == SCRIPT_DUNGEON_SOUTHERN_CAVERN || scriptDungeon == SCRIPT_DUNGEON_WYVERN_HILL
+        || scriptDungeon == SCRIPT_DUNGEON_WATERFALL_POND || scriptDungeon == SCRIPT_DUNGEON_ODDITY_CAVE)
         return 1;
 #endif
     if (scriptDungeon >= SCRIPT_DUNGEON_DESERT_REGION && scriptDungeon <= SCRIPT_DUNGEON_FANTASY_STRAIT)

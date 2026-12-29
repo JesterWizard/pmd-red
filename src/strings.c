@@ -946,7 +946,11 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
 #else
     [DUNGEON_UPROAR_FOREST] = { _("Uproar Forest"), _("Uproar Forest")},
 #endif
+#ifdef SKY_STORY
+    [DUNGEON_ODDITY_CAVE] = { _("Sky Peak Summit"), _("Sky Peak Summit")},   /* Sky Peak's boss fight */
+#else
     [DUNGEON_ODDITY_CAVE] = { _("Oddity Cave"), _("Oddity Cave")},
+#endif
 #ifdef SKY_STORY
     [DUNGEON_REMAINS_ISLAND] = { _("Lower Brine Cave"), _("Lower Brine Cave")},   /* chapter 18 */
 #else
@@ -971,7 +975,11 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
 #endif
     [DUNGEON_D54] = { _("D54"), _("D54")},
     [DUNGEON_POISON_MAZE] = { _("Fantasy Strait"), _("Fantasy Strait")},
+#ifdef SKY_STORY
+    [DUNGEON_WATERFALL_POND] = { _("Sky Peak"), _("Sky Peak")},   /* Sky Peak's boss fight */
+#else
     [DUNGEON_WATERFALL_POND] = { _("Waterfall Pond"), _("Waterfall Pond")},
+#endif
     [DUNGEON_UNOWN_RELIC] = { _("Unown Relic"), _("Unown Relic")},
 #ifdef SKY_STORY
     [DUNGEON_JOYOUS_TOWER] = { _("Hidden Highland"), _("Hidden Highland")},   /* chapter 19: EoS 39 */
