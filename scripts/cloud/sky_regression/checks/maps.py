@@ -456,6 +456,11 @@ def sky_map_files(t):
     linked = set(re.findall(r'const u8 gFile(\w+)\[\]', files_c))
     table = (root / "src" / "ground_files_table.c").read_text()
     in_table = set(re.findall(r'\{ "(E\w+)", &gFile\1, \}', table))
+    # a duplicate file: its entry uses the kept symbol (tools/dedupe_ground_maps.py;
+    # the build checks the two are still identical)
+    aliased = {n for n in re.findall(r'\{ "(E\w+)", &gFile\w+, \}, /\* alias:', table)}
+    linked |= aliased
+    in_table |= aliased
     scripts = (root / "src" / "map_script_table.c").read_text()
     problems, notes = [], []
     for name, (unk0, bpl, bpc, bma, bpas) in maps.items():

@@ -24,6 +24,15 @@ it. A file that reads scripts defines `SCRIPT_CONSUMER`
 units). `tools/check_script_pack.py` (in the regression suite) reads every
 command back from the ROM and compares it with the compiler's.
 
+The 2026-12-29 pass:
+
+* Identical sky map files linked once (`tools/dedupe_ground_maps.py`; rerun
+  after adding maps): −132,144 B.
+* SpriteCollab portraits that are not PMD2's art left out of the sky build
+  (`tools/find_non_pmd2_portraits.py`): −229,784 B.
+
+Free after both: 1,313,407 B.
+
 The 2026-12-25 pass:
 
 * EoS samples stored once (`share_samples`, tools/eos_music/sky_soundfont.py;

@@ -92,30 +92,90 @@ const SiroArchive gCustomKaoSkyBulbasaur = { "SIRO", &sSkyBulbasaurPortraits };
 
 static const u8 sIvysaurNormalPal[] = INCBIN_U8("graphics/portraits/ivysaur/Normal.pal");
 static const u8 sIvysaurNormalGfx[] = INCBIN_U8("graphics/portraits/ivysaur/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sIvysaurHappyPal[] = INCBIN_U8("graphics/portraits/ivysaur/Happy.pal");
 static const u8 sIvysaurHappyGfx[] = INCBIN_U8("graphics/portraits/ivysaur/Happy.at4px");
+#else
+#define sIvysaurHappyPal sIvysaurNormalPal
+#define sIvysaurHappyGfx sIvysaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sIvysaurPainedPal[] = INCBIN_U8("graphics/portraits/ivysaur/Pained.pal");
 static const u8 sIvysaurPainedGfx[] = INCBIN_U8("graphics/portraits/ivysaur/Pained.at4px");
+#else
+#define sIvysaurPainedPal sIvysaurNormalPal
+#define sIvysaurPainedGfx sIvysaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sIvysaurAngryPal[] = INCBIN_U8("graphics/portraits/ivysaur/Angry.pal");
 static const u8 sIvysaurAngryGfx[] = INCBIN_U8("graphics/portraits/ivysaur/Angry.at4px");
+#else
+#define sIvysaurAngryPal sIvysaurNormalPal
+#define sIvysaurAngryGfx sIvysaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sIvysaurWorriedPal[] = INCBIN_U8("graphics/portraits/ivysaur/Worried.pal");
 static const u8 sIvysaurWorriedGfx[] = INCBIN_U8("graphics/portraits/ivysaur/Worried.at4px");
+#else
+#define sIvysaurWorriedPal sIvysaurNormalPal
+#define sIvysaurWorriedGfx sIvysaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sIvysaurSadPal[] = INCBIN_U8("graphics/portraits/ivysaur/Sad.pal");
 static const u8 sIvysaurSadGfx[] = INCBIN_U8("graphics/portraits/ivysaur/Sad.at4px");
+#else
+#define sIvysaurSadPal sIvysaurNormalPal
+#define sIvysaurSadGfx sIvysaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sIvysaurCryingPal[] = INCBIN_U8("graphics/portraits/ivysaur/Crying.pal");
 static const u8 sIvysaurCryingGfx[] = INCBIN_U8("graphics/portraits/ivysaur/Crying.at4px");
+#else
+#define sIvysaurCryingPal sIvysaurNormalPal
+#define sIvysaurCryingGfx sIvysaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sIvysaurShoutingPal[] = INCBIN_U8("graphics/portraits/ivysaur/Shouting.pal");
 static const u8 sIvysaurShoutingGfx[] = INCBIN_U8("graphics/portraits/ivysaur/Shouting.at4px");
+#else
+#define sIvysaurShoutingPal sIvysaurNormalPal
+#define sIvysaurShoutingGfx sIvysaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sIvysaurTearyEyePal[] = INCBIN_U8("graphics/portraits/ivysaur/TearyEye.pal");
 static const u8 sIvysaurTearyEyeGfx[] = INCBIN_U8("graphics/portraits/ivysaur/TearyEye.at4px");
+#else
+#define sIvysaurTearyEyePal sIvysaurNormalPal
+#define sIvysaurTearyEyeGfx sIvysaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sIvysaurDeterminedPal[] = INCBIN_U8("graphics/portraits/ivysaur/Determined.pal");
 static const u8 sIvysaurDeterminedGfx[] = INCBIN_U8("graphics/portraits/ivysaur/Determined.at4px");
+#else
+#define sIvysaurDeterminedPal sIvysaurNormalPal
+#define sIvysaurDeterminedGfx sIvysaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sIvysaurJoyousPal[] = INCBIN_U8("graphics/portraits/ivysaur/Joyous.pal");
 static const u8 sIvysaurJoyousGfx[] = INCBIN_U8("graphics/portraits/ivysaur/Joyous.at4px");
+#else
+#define sIvysaurJoyousPal sIvysaurNormalPal
+#define sIvysaurJoyousGfx sIvysaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sIvysaurInspiredPal[] = INCBIN_U8("graphics/portraits/ivysaur/Inspired.pal");
 static const u8 sIvysaurInspiredGfx[] = INCBIN_U8("graphics/portraits/ivysaur/Inspired.at4px");
+#else
+#define sIvysaurInspiredPal sIvysaurNormalPal
+#define sIvysaurInspiredGfx sIvysaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sIvysaurSurprisedPal[] = INCBIN_U8("graphics/portraits/ivysaur/Surprised.pal");
 static const u8 sIvysaurSurprisedGfx[] = INCBIN_U8("graphics/portraits/ivysaur/Surprised.at4px");
+#else
+#define sIvysaurSurprisedPal sIvysaurNormalPal
+#define sIvysaurSurprisedGfx sIvysaurNormalGfx
+#endif
 
 static const PortraitGfx sIvysaurPortraits = {
     .sprites = {
@@ -139,30 +199,90 @@ const SiroArchive gCustomKaoIvysaur = { "SIRO", &sIvysaurPortraits };
 
 static const u8 sVenusaurNormalPal[] = INCBIN_U8("graphics/portraits/venusaur/Normal.pal");
 static const u8 sVenusaurNormalGfx[] = INCBIN_U8("graphics/portraits/venusaur/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sVenusaurHappyPal[] = INCBIN_U8("graphics/portraits/venusaur/Happy.pal");
 static const u8 sVenusaurHappyGfx[] = INCBIN_U8("graphics/portraits/venusaur/Happy.at4px");
+#else
+#define sVenusaurHappyPal sVenusaurNormalPal
+#define sVenusaurHappyGfx sVenusaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVenusaurPainedPal[] = INCBIN_U8("graphics/portraits/venusaur/Pained.pal");
 static const u8 sVenusaurPainedGfx[] = INCBIN_U8("graphics/portraits/venusaur/Pained.at4px");
+#else
+#define sVenusaurPainedPal sVenusaurNormalPal
+#define sVenusaurPainedGfx sVenusaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVenusaurAngryPal[] = INCBIN_U8("graphics/portraits/venusaur/Angry.pal");
 static const u8 sVenusaurAngryGfx[] = INCBIN_U8("graphics/portraits/venusaur/Angry.at4px");
+#else
+#define sVenusaurAngryPal sVenusaurNormalPal
+#define sVenusaurAngryGfx sVenusaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVenusaurWorriedPal[] = INCBIN_U8("graphics/portraits/venusaur/Worried.pal");
 static const u8 sVenusaurWorriedGfx[] = INCBIN_U8("graphics/portraits/venusaur/Worried.at4px");
+#else
+#define sVenusaurWorriedPal sVenusaurNormalPal
+#define sVenusaurWorriedGfx sVenusaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVenusaurSadPal[] = INCBIN_U8("graphics/portraits/venusaur/Sad.pal");
 static const u8 sVenusaurSadGfx[] = INCBIN_U8("graphics/portraits/venusaur/Sad.at4px");
+#else
+#define sVenusaurSadPal sVenusaurNormalPal
+#define sVenusaurSadGfx sVenusaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVenusaurCryingPal[] = INCBIN_U8("graphics/portraits/venusaur/Crying.pal");
 static const u8 sVenusaurCryingGfx[] = INCBIN_U8("graphics/portraits/venusaur/Crying.at4px");
+#else
+#define sVenusaurCryingPal sVenusaurNormalPal
+#define sVenusaurCryingGfx sVenusaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVenusaurShoutingPal[] = INCBIN_U8("graphics/portraits/venusaur/Shouting.pal");
 static const u8 sVenusaurShoutingGfx[] = INCBIN_U8("graphics/portraits/venusaur/Shouting.at4px");
+#else
+#define sVenusaurShoutingPal sVenusaurNormalPal
+#define sVenusaurShoutingGfx sVenusaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVenusaurTearyEyePal[] = INCBIN_U8("graphics/portraits/venusaur/TearyEye.pal");
 static const u8 sVenusaurTearyEyeGfx[] = INCBIN_U8("graphics/portraits/venusaur/TearyEye.at4px");
+#else
+#define sVenusaurTearyEyePal sVenusaurNormalPal
+#define sVenusaurTearyEyeGfx sVenusaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVenusaurDeterminedPal[] = INCBIN_U8("graphics/portraits/venusaur/Determined.pal");
 static const u8 sVenusaurDeterminedGfx[] = INCBIN_U8("graphics/portraits/venusaur/Determined.at4px");
+#else
+#define sVenusaurDeterminedPal sVenusaurNormalPal
+#define sVenusaurDeterminedGfx sVenusaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVenusaurJoyousPal[] = INCBIN_U8("graphics/portraits/venusaur/Joyous.pal");
 static const u8 sVenusaurJoyousGfx[] = INCBIN_U8("graphics/portraits/venusaur/Joyous.at4px");
+#else
+#define sVenusaurJoyousPal sVenusaurNormalPal
+#define sVenusaurJoyousGfx sVenusaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVenusaurInspiredPal[] = INCBIN_U8("graphics/portraits/venusaur/Inspired.pal");
 static const u8 sVenusaurInspiredGfx[] = INCBIN_U8("graphics/portraits/venusaur/Inspired.at4px");
+#else
+#define sVenusaurInspiredPal sVenusaurNormalPal
+#define sVenusaurInspiredGfx sVenusaurNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVenusaurSurprisedPal[] = INCBIN_U8("graphics/portraits/venusaur/Surprised.pal");
 static const u8 sVenusaurSurprisedGfx[] = INCBIN_U8("graphics/portraits/venusaur/Surprised.at4px");
+#else
+#define sVenusaurSurprisedPal sVenusaurNormalPal
+#define sVenusaurSurprisedGfx sVenusaurNormalGfx
+#endif
 
 static const PortraitGfx sVenusaurPortraits = {
     .sprites = {
@@ -271,30 +391,90 @@ const SiroArchive gCustomKaoSkyCharmander = { "SIRO", &sSkyCharmanderPortraits }
 
 static const u8 sCharmeleonNormalPal[] = INCBIN_U8("graphics/portraits/charmeleon/Normal.pal");
 static const u8 sCharmeleonNormalGfx[] = INCBIN_U8("graphics/portraits/charmeleon/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sCharmeleonHappyPal[] = INCBIN_U8("graphics/portraits/charmeleon/Happy.pal");
 static const u8 sCharmeleonHappyGfx[] = INCBIN_U8("graphics/portraits/charmeleon/Happy.at4px");
+#else
+#define sCharmeleonHappyPal sCharmeleonNormalPal
+#define sCharmeleonHappyGfx sCharmeleonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCharmeleonPainedPal[] = INCBIN_U8("graphics/portraits/charmeleon/Pained.pal");
 static const u8 sCharmeleonPainedGfx[] = INCBIN_U8("graphics/portraits/charmeleon/Pained.at4px");
+#else
+#define sCharmeleonPainedPal sCharmeleonNormalPal
+#define sCharmeleonPainedGfx sCharmeleonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCharmeleonAngryPal[] = INCBIN_U8("graphics/portraits/charmeleon/Angry.pal");
 static const u8 sCharmeleonAngryGfx[] = INCBIN_U8("graphics/portraits/charmeleon/Angry.at4px");
+#else
+#define sCharmeleonAngryPal sCharmeleonNormalPal
+#define sCharmeleonAngryGfx sCharmeleonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCharmeleonWorriedPal[] = INCBIN_U8("graphics/portraits/charmeleon/Worried.pal");
 static const u8 sCharmeleonWorriedGfx[] = INCBIN_U8("graphics/portraits/charmeleon/Worried.at4px");
+#else
+#define sCharmeleonWorriedPal sCharmeleonNormalPal
+#define sCharmeleonWorriedGfx sCharmeleonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCharmeleonSadPal[] = INCBIN_U8("graphics/portraits/charmeleon/Sad.pal");
 static const u8 sCharmeleonSadGfx[] = INCBIN_U8("graphics/portraits/charmeleon/Sad.at4px");
+#else
+#define sCharmeleonSadPal sCharmeleonNormalPal
+#define sCharmeleonSadGfx sCharmeleonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCharmeleonCryingPal[] = INCBIN_U8("graphics/portraits/charmeleon/Crying.pal");
 static const u8 sCharmeleonCryingGfx[] = INCBIN_U8("graphics/portraits/charmeleon/Crying.at4px");
+#else
+#define sCharmeleonCryingPal sCharmeleonNormalPal
+#define sCharmeleonCryingGfx sCharmeleonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCharmeleonShoutingPal[] = INCBIN_U8("graphics/portraits/charmeleon/Shouting.pal");
 static const u8 sCharmeleonShoutingGfx[] = INCBIN_U8("graphics/portraits/charmeleon/Shouting.at4px");
+#else
+#define sCharmeleonShoutingPal sCharmeleonNormalPal
+#define sCharmeleonShoutingGfx sCharmeleonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCharmeleonTearyEyePal[] = INCBIN_U8("graphics/portraits/charmeleon/TearyEye.pal");
 static const u8 sCharmeleonTearyEyeGfx[] = INCBIN_U8("graphics/portraits/charmeleon/TearyEye.at4px");
+#else
+#define sCharmeleonTearyEyePal sCharmeleonNormalPal
+#define sCharmeleonTearyEyeGfx sCharmeleonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCharmeleonDeterminedPal[] = INCBIN_U8("graphics/portraits/charmeleon/Determined.pal");
 static const u8 sCharmeleonDeterminedGfx[] = INCBIN_U8("graphics/portraits/charmeleon/Determined.at4px");
+#else
+#define sCharmeleonDeterminedPal sCharmeleonNormalPal
+#define sCharmeleonDeterminedGfx sCharmeleonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCharmeleonJoyousPal[] = INCBIN_U8("graphics/portraits/charmeleon/Joyous.pal");
 static const u8 sCharmeleonJoyousGfx[] = INCBIN_U8("graphics/portraits/charmeleon/Joyous.at4px");
+#else
+#define sCharmeleonJoyousPal sCharmeleonNormalPal
+#define sCharmeleonJoyousGfx sCharmeleonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCharmeleonInspiredPal[] = INCBIN_U8("graphics/portraits/charmeleon/Inspired.pal");
 static const u8 sCharmeleonInspiredGfx[] = INCBIN_U8("graphics/portraits/charmeleon/Inspired.at4px");
+#else
+#define sCharmeleonInspiredPal sCharmeleonNormalPal
+#define sCharmeleonInspiredGfx sCharmeleonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCharmeleonSurprisedPal[] = INCBIN_U8("graphics/portraits/charmeleon/Surprised.pal");
 static const u8 sCharmeleonSurprisedGfx[] = INCBIN_U8("graphics/portraits/charmeleon/Surprised.at4px");
+#else
+#define sCharmeleonSurprisedPal sCharmeleonNormalPal
+#define sCharmeleonSurprisedGfx sCharmeleonNormalGfx
+#endif
 
 static const PortraitGfx sCharmeleonPortraits = {
     .sprites = {
@@ -322,22 +502,57 @@ static const u8 sCharizardHappyPal[] = INCBIN_U8("graphics/portraits/charizard/H
 static const u8 sCharizardHappyGfx[] = INCBIN_U8("graphics/portraits/charizard/Happy.at4px");
 static const u8 sCharizardPainedPal[] = INCBIN_U8("graphics/portraits/charizard/Pained.pal");
 static const u8 sCharizardPainedGfx[] = INCBIN_U8("graphics/portraits/charizard/Pained.at4px");
+#ifndef SKY_STORY
 static const u8 sCharizardAngryPal[] = INCBIN_U8("graphics/portraits/charizard/Angry.pal");
 static const u8 sCharizardAngryGfx[] = INCBIN_U8("graphics/portraits/charizard/Angry.at4px");
+#else
+#define sCharizardAngryPal sCharizardNormalPal
+#define sCharizardAngryGfx sCharizardNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCharizardWorriedPal[] = INCBIN_U8("graphics/portraits/charizard/Worried.pal");
 static const u8 sCharizardWorriedGfx[] = INCBIN_U8("graphics/portraits/charizard/Worried.at4px");
+#else
+#define sCharizardWorriedPal sCharizardNormalPal
+#define sCharizardWorriedGfx sCharizardNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCharizardSadPal[] = INCBIN_U8("graphics/portraits/charizard/Sad.pal");
 static const u8 sCharizardSadGfx[] = INCBIN_U8("graphics/portraits/charizard/Sad.at4px");
+#else
+#define sCharizardSadPal sCharizardNormalPal
+#define sCharizardSadGfx sCharizardNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCharizardCryingPal[] = INCBIN_U8("graphics/portraits/charizard/Crying.pal");
 static const u8 sCharizardCryingGfx[] = INCBIN_U8("graphics/portraits/charizard/Crying.at4px");
+#else
+#define sCharizardCryingPal sCharizardNormalPal
+#define sCharizardCryingGfx sCharizardNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCharizardShoutingPal[] = INCBIN_U8("graphics/portraits/charizard/Shouting.pal");
 static const u8 sCharizardShoutingGfx[] = INCBIN_U8("graphics/portraits/charizard/Shouting.at4px");
+#else
+#define sCharizardShoutingPal sCharizardNormalPal
+#define sCharizardShoutingGfx sCharizardNormalGfx
+#endif
 static const u8 sCharizardTearyEyePal[] = INCBIN_U8("graphics/portraits/charizard/TearyEye.pal");
 static const u8 sCharizardTearyEyeGfx[] = INCBIN_U8("graphics/portraits/charizard/TearyEye.at4px");
+#ifndef SKY_STORY
 static const u8 sCharizardDeterminedPal[] = INCBIN_U8("graphics/portraits/charizard/Determined.pal");
 static const u8 sCharizardDeterminedGfx[] = INCBIN_U8("graphics/portraits/charizard/Determined.at4px");
+#else
+#define sCharizardDeterminedPal sCharizardNormalPal
+#define sCharizardDeterminedGfx sCharizardNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCharizardJoyousPal[] = INCBIN_U8("graphics/portraits/charizard/Joyous.pal");
 static const u8 sCharizardJoyousGfx[] = INCBIN_U8("graphics/portraits/charizard/Joyous.at4px");
+#else
+#define sCharizardJoyousPal sCharizardNormalPal
+#define sCharizardJoyousGfx sCharizardNormalGfx
+#endif
 static const u8 sCharizardSurprisedPal[] = INCBIN_U8("graphics/portraits/charizard/Surprised.pal");
 static const u8 sCharizardSurprisedGfx[] = INCBIN_U8("graphics/portraits/charizard/Surprised.at4px");
 
@@ -448,30 +663,90 @@ const SiroArchive gCustomKaoSkySquirtle = { "SIRO", &sSkySquirtlePortraits };
 
 static const u8 sWartortleNormalPal[] = INCBIN_U8("graphics/portraits/wartortle/Normal.pal");
 static const u8 sWartortleNormalGfx[] = INCBIN_U8("graphics/portraits/wartortle/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sWartortleHappyPal[] = INCBIN_U8("graphics/portraits/wartortle/Happy.pal");
 static const u8 sWartortleHappyGfx[] = INCBIN_U8("graphics/portraits/wartortle/Happy.at4px");
+#else
+#define sWartortleHappyPal sWartortleNormalPal
+#define sWartortleHappyGfx sWartortleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sWartortlePainedPal[] = INCBIN_U8("graphics/portraits/wartortle/Pained.pal");
 static const u8 sWartortlePainedGfx[] = INCBIN_U8("graphics/portraits/wartortle/Pained.at4px");
+#else
+#define sWartortlePainedPal sWartortleNormalPal
+#define sWartortlePainedGfx sWartortleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sWartortleAngryPal[] = INCBIN_U8("graphics/portraits/wartortle/Angry.pal");
 static const u8 sWartortleAngryGfx[] = INCBIN_U8("graphics/portraits/wartortle/Angry.at4px");
+#else
+#define sWartortleAngryPal sWartortleNormalPal
+#define sWartortleAngryGfx sWartortleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sWartortleWorriedPal[] = INCBIN_U8("graphics/portraits/wartortle/Worried.pal");
 static const u8 sWartortleWorriedGfx[] = INCBIN_U8("graphics/portraits/wartortle/Worried.at4px");
+#else
+#define sWartortleWorriedPal sWartortleNormalPal
+#define sWartortleWorriedGfx sWartortleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sWartortleSadPal[] = INCBIN_U8("graphics/portraits/wartortle/Sad.pal");
 static const u8 sWartortleSadGfx[] = INCBIN_U8("graphics/portraits/wartortle/Sad.at4px");
+#else
+#define sWartortleSadPal sWartortleNormalPal
+#define sWartortleSadGfx sWartortleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sWartortleCryingPal[] = INCBIN_U8("graphics/portraits/wartortle/Crying.pal");
 static const u8 sWartortleCryingGfx[] = INCBIN_U8("graphics/portraits/wartortle/Crying.at4px");
+#else
+#define sWartortleCryingPal sWartortleNormalPal
+#define sWartortleCryingGfx sWartortleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sWartortleShoutingPal[] = INCBIN_U8("graphics/portraits/wartortle/Shouting.pal");
 static const u8 sWartortleShoutingGfx[] = INCBIN_U8("graphics/portraits/wartortle/Shouting.at4px");
+#else
+#define sWartortleShoutingPal sWartortleNormalPal
+#define sWartortleShoutingGfx sWartortleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sWartortleTearyEyePal[] = INCBIN_U8("graphics/portraits/wartortle/TearyEye.pal");
 static const u8 sWartortleTearyEyeGfx[] = INCBIN_U8("graphics/portraits/wartortle/TearyEye.at4px");
+#else
+#define sWartortleTearyEyePal sWartortleNormalPal
+#define sWartortleTearyEyeGfx sWartortleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sWartortleDeterminedPal[] = INCBIN_U8("graphics/portraits/wartortle/Determined.pal");
 static const u8 sWartortleDeterminedGfx[] = INCBIN_U8("graphics/portraits/wartortle/Determined.at4px");
+#else
+#define sWartortleDeterminedPal sWartortleNormalPal
+#define sWartortleDeterminedGfx sWartortleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sWartortleJoyousPal[] = INCBIN_U8("graphics/portraits/wartortle/Joyous.pal");
 static const u8 sWartortleJoyousGfx[] = INCBIN_U8("graphics/portraits/wartortle/Joyous.at4px");
+#else
+#define sWartortleJoyousPal sWartortleNormalPal
+#define sWartortleJoyousGfx sWartortleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sWartortleInspiredPal[] = INCBIN_U8("graphics/portraits/wartortle/Inspired.pal");
 static const u8 sWartortleInspiredGfx[] = INCBIN_U8("graphics/portraits/wartortle/Inspired.at4px");
+#else
+#define sWartortleInspiredPal sWartortleNormalPal
+#define sWartortleInspiredGfx sWartortleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sWartortleSurprisedPal[] = INCBIN_U8("graphics/portraits/wartortle/Surprised.pal");
 static const u8 sWartortleSurprisedGfx[] = INCBIN_U8("graphics/portraits/wartortle/Surprised.at4px");
+#else
+#define sWartortleSurprisedPal sWartortleNormalPal
+#define sWartortleSurprisedGfx sWartortleNormalGfx
+#endif
 
 static const PortraitGfx sWartortlePortraits = {
     .sprites = {
@@ -495,28 +770,83 @@ const SiroArchive gCustomKaoWartortle = { "SIRO", &sWartortlePortraits };
 
 static const u8 sBlastoiseNormalPal[] = INCBIN_U8("graphics/portraits/blastoise/Normal.pal");
 static const u8 sBlastoiseNormalGfx[] = INCBIN_U8("graphics/portraits/blastoise/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sBlastoiseHappyPal[] = INCBIN_U8("graphics/portraits/blastoise/Happy.pal");
 static const u8 sBlastoiseHappyGfx[] = INCBIN_U8("graphics/portraits/blastoise/Happy.at4px");
+#else
+#define sBlastoiseHappyPal sBlastoiseNormalPal
+#define sBlastoiseHappyGfx sBlastoiseNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlastoisePainedPal[] = INCBIN_U8("graphics/portraits/blastoise/Pained.pal");
 static const u8 sBlastoisePainedGfx[] = INCBIN_U8("graphics/portraits/blastoise/Pained.at4px");
+#else
+#define sBlastoisePainedPal sBlastoiseNormalPal
+#define sBlastoisePainedGfx sBlastoiseNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlastoiseAngryPal[] = INCBIN_U8("graphics/portraits/blastoise/Angry.pal");
 static const u8 sBlastoiseAngryGfx[] = INCBIN_U8("graphics/portraits/blastoise/Angry.at4px");
+#else
+#define sBlastoiseAngryPal sBlastoiseNormalPal
+#define sBlastoiseAngryGfx sBlastoiseNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlastoiseWorriedPal[] = INCBIN_U8("graphics/portraits/blastoise/Worried.pal");
 static const u8 sBlastoiseWorriedGfx[] = INCBIN_U8("graphics/portraits/blastoise/Worried.at4px");
+#else
+#define sBlastoiseWorriedPal sBlastoiseNormalPal
+#define sBlastoiseWorriedGfx sBlastoiseNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlastoiseSadPal[] = INCBIN_U8("graphics/portraits/blastoise/Sad.pal");
 static const u8 sBlastoiseSadGfx[] = INCBIN_U8("graphics/portraits/blastoise/Sad.at4px");
+#else
+#define sBlastoiseSadPal sBlastoiseNormalPal
+#define sBlastoiseSadGfx sBlastoiseNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlastoiseCryingPal[] = INCBIN_U8("graphics/portraits/blastoise/Crying.pal");
 static const u8 sBlastoiseCryingGfx[] = INCBIN_U8("graphics/portraits/blastoise/Crying.at4px");
+#else
+#define sBlastoiseCryingPal sBlastoiseNormalPal
+#define sBlastoiseCryingGfx sBlastoiseNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlastoiseShoutingPal[] = INCBIN_U8("graphics/portraits/blastoise/Shouting.pal");
 static const u8 sBlastoiseShoutingGfx[] = INCBIN_U8("graphics/portraits/blastoise/Shouting.at4px");
+#else
+#define sBlastoiseShoutingPal sBlastoiseNormalPal
+#define sBlastoiseShoutingGfx sBlastoiseNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlastoiseTearyEyePal[] = INCBIN_U8("graphics/portraits/blastoise/TearyEye.pal");
 static const u8 sBlastoiseTearyEyeGfx[] = INCBIN_U8("graphics/portraits/blastoise/TearyEye.at4px");
+#else
+#define sBlastoiseTearyEyePal sBlastoiseNormalPal
+#define sBlastoiseTearyEyeGfx sBlastoiseNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlastoiseDeterminedPal[] = INCBIN_U8("graphics/portraits/blastoise/Determined.pal");
 static const u8 sBlastoiseDeterminedGfx[] = INCBIN_U8("graphics/portraits/blastoise/Determined.at4px");
+#else
+#define sBlastoiseDeterminedPal sBlastoiseNormalPal
+#define sBlastoiseDeterminedGfx sBlastoiseNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlastoiseJoyousPal[] = INCBIN_U8("graphics/portraits/blastoise/Joyous.pal");
 static const u8 sBlastoiseJoyousGfx[] = INCBIN_U8("graphics/portraits/blastoise/Joyous.at4px");
+#else
+#define sBlastoiseJoyousPal sBlastoiseNormalPal
+#define sBlastoiseJoyousGfx sBlastoiseNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlastoiseSurprisedPal[] = INCBIN_U8("graphics/portraits/blastoise/Surprised.pal");
 static const u8 sBlastoiseSurprisedGfx[] = INCBIN_U8("graphics/portraits/blastoise/Surprised.at4px");
+#else
+#define sBlastoiseSurprisedPal sBlastoiseNormalPal
+#define sBlastoiseSurprisedGfx sBlastoiseNormalGfx
+#endif
 
 static const PortraitGfx sBlastoisePortraits = {
     .sprites = {
@@ -1030,30 +1360,90 @@ const SiroArchive gCustomKaoSkyPikachu = { "SIRO", &sSkyPikachuPortraits };
 
 static const u8 sRaichuNormalPal[] = INCBIN_U8("graphics/portraits/raichu/Normal.pal");
 static const u8 sRaichuNormalGfx[] = INCBIN_U8("graphics/portraits/raichu/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sRaichuHappyPal[] = INCBIN_U8("graphics/portraits/raichu/Happy.pal");
 static const u8 sRaichuHappyGfx[] = INCBIN_U8("graphics/portraits/raichu/Happy.at4px");
+#else
+#define sRaichuHappyPal sRaichuNormalPal
+#define sRaichuHappyGfx sRaichuNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sRaichuPainedPal[] = INCBIN_U8("graphics/portraits/raichu/Pained.pal");
 static const u8 sRaichuPainedGfx[] = INCBIN_U8("graphics/portraits/raichu/Pained.at4px");
+#else
+#define sRaichuPainedPal sRaichuNormalPal
+#define sRaichuPainedGfx sRaichuNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sRaichuAngryPal[] = INCBIN_U8("graphics/portraits/raichu/Angry.pal");
 static const u8 sRaichuAngryGfx[] = INCBIN_U8("graphics/portraits/raichu/Angry.at4px");
+#else
+#define sRaichuAngryPal sRaichuNormalPal
+#define sRaichuAngryGfx sRaichuNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sRaichuWorriedPal[] = INCBIN_U8("graphics/portraits/raichu/Worried.pal");
 static const u8 sRaichuWorriedGfx[] = INCBIN_U8("graphics/portraits/raichu/Worried.at4px");
+#else
+#define sRaichuWorriedPal sRaichuNormalPal
+#define sRaichuWorriedGfx sRaichuNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sRaichuSadPal[] = INCBIN_U8("graphics/portraits/raichu/Sad.pal");
 static const u8 sRaichuSadGfx[] = INCBIN_U8("graphics/portraits/raichu/Sad.at4px");
+#else
+#define sRaichuSadPal sRaichuNormalPal
+#define sRaichuSadGfx sRaichuNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sRaichuCryingPal[] = INCBIN_U8("graphics/portraits/raichu/Crying.pal");
 static const u8 sRaichuCryingGfx[] = INCBIN_U8("graphics/portraits/raichu/Crying.at4px");
+#else
+#define sRaichuCryingPal sRaichuNormalPal
+#define sRaichuCryingGfx sRaichuNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sRaichuShoutingPal[] = INCBIN_U8("graphics/portraits/raichu/Shouting.pal");
 static const u8 sRaichuShoutingGfx[] = INCBIN_U8("graphics/portraits/raichu/Shouting.at4px");
+#else
+#define sRaichuShoutingPal sRaichuNormalPal
+#define sRaichuShoutingGfx sRaichuNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sRaichuTearyEyePal[] = INCBIN_U8("graphics/portraits/raichu/TearyEye.pal");
 static const u8 sRaichuTearyEyeGfx[] = INCBIN_U8("graphics/portraits/raichu/TearyEye.at4px");
+#else
+#define sRaichuTearyEyePal sRaichuNormalPal
+#define sRaichuTearyEyeGfx sRaichuNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sRaichuDeterminedPal[] = INCBIN_U8("graphics/portraits/raichu/Determined.pal");
 static const u8 sRaichuDeterminedGfx[] = INCBIN_U8("graphics/portraits/raichu/Determined.at4px");
+#else
+#define sRaichuDeterminedPal sRaichuNormalPal
+#define sRaichuDeterminedGfx sRaichuNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sRaichuJoyousPal[] = INCBIN_U8("graphics/portraits/raichu/Joyous.pal");
 static const u8 sRaichuJoyousGfx[] = INCBIN_U8("graphics/portraits/raichu/Joyous.at4px");
+#else
+#define sRaichuJoyousPal sRaichuNormalPal
+#define sRaichuJoyousGfx sRaichuNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sRaichuInspiredPal[] = INCBIN_U8("graphics/portraits/raichu/Inspired.pal");
 static const u8 sRaichuInspiredGfx[] = INCBIN_U8("graphics/portraits/raichu/Inspired.at4px");
+#else
+#define sRaichuInspiredPal sRaichuNormalPal
+#define sRaichuInspiredGfx sRaichuNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sRaichuSurprisedPal[] = INCBIN_U8("graphics/portraits/raichu/Surprised.pal");
 static const u8 sRaichuSurprisedGfx[] = INCBIN_U8("graphics/portraits/raichu/Surprised.at4px");
+#else
+#define sRaichuSurprisedPal sRaichuNormalPal
+#define sRaichuSurprisedGfx sRaichuNormalGfx
+#endif
 
 static const PortraitGfx sRaichuPortraits = {
     .sprites = {
@@ -1970,30 +2360,90 @@ const SiroArchive gCustomKaoSkyMeowth = { "SIRO", &sSkyMeowthPortraits };
 
 static const u8 sPersianNormalPal[] = INCBIN_U8("graphics/portraits/persian/Normal.pal");
 static const u8 sPersianNormalGfx[] = INCBIN_U8("graphics/portraits/persian/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sPersianHappyPal[] = INCBIN_U8("graphics/portraits/persian/Happy.pal");
 static const u8 sPersianHappyGfx[] = INCBIN_U8("graphics/portraits/persian/Happy.at4px");
+#else
+#define sPersianHappyPal sPersianNormalPal
+#define sPersianHappyGfx sPersianNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sPersianPainedPal[] = INCBIN_U8("graphics/portraits/persian/Pained.pal");
 static const u8 sPersianPainedGfx[] = INCBIN_U8("graphics/portraits/persian/Pained.at4px");
+#else
+#define sPersianPainedPal sPersianNormalPal
+#define sPersianPainedGfx sPersianNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sPersianAngryPal[] = INCBIN_U8("graphics/portraits/persian/Angry.pal");
 static const u8 sPersianAngryGfx[] = INCBIN_U8("graphics/portraits/persian/Angry.at4px");
+#else
+#define sPersianAngryPal sPersianNormalPal
+#define sPersianAngryGfx sPersianNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sPersianWorriedPal[] = INCBIN_U8("graphics/portraits/persian/Worried.pal");
 static const u8 sPersianWorriedGfx[] = INCBIN_U8("graphics/portraits/persian/Worried.at4px");
+#else
+#define sPersianWorriedPal sPersianNormalPal
+#define sPersianWorriedGfx sPersianNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sPersianSadPal[] = INCBIN_U8("graphics/portraits/persian/Sad.pal");
 static const u8 sPersianSadGfx[] = INCBIN_U8("graphics/portraits/persian/Sad.at4px");
+#else
+#define sPersianSadPal sPersianNormalPal
+#define sPersianSadGfx sPersianNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sPersianCryingPal[] = INCBIN_U8("graphics/portraits/persian/Crying.pal");
 static const u8 sPersianCryingGfx[] = INCBIN_U8("graphics/portraits/persian/Crying.at4px");
+#else
+#define sPersianCryingPal sPersianNormalPal
+#define sPersianCryingGfx sPersianNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sPersianShoutingPal[] = INCBIN_U8("graphics/portraits/persian/Shouting.pal");
 static const u8 sPersianShoutingGfx[] = INCBIN_U8("graphics/portraits/persian/Shouting.at4px");
+#else
+#define sPersianShoutingPal sPersianNormalPal
+#define sPersianShoutingGfx sPersianNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sPersianTearyEyePal[] = INCBIN_U8("graphics/portraits/persian/TearyEye.pal");
 static const u8 sPersianTearyEyeGfx[] = INCBIN_U8("graphics/portraits/persian/TearyEye.at4px");
+#else
+#define sPersianTearyEyePal sPersianNormalPal
+#define sPersianTearyEyeGfx sPersianNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sPersianDeterminedPal[] = INCBIN_U8("graphics/portraits/persian/Determined.pal");
 static const u8 sPersianDeterminedGfx[] = INCBIN_U8("graphics/portraits/persian/Determined.at4px");
+#else
+#define sPersianDeterminedPal sPersianNormalPal
+#define sPersianDeterminedGfx sPersianNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sPersianJoyousPal[] = INCBIN_U8("graphics/portraits/persian/Joyous.pal");
 static const u8 sPersianJoyousGfx[] = INCBIN_U8("graphics/portraits/persian/Joyous.at4px");
+#else
+#define sPersianJoyousPal sPersianNormalPal
+#define sPersianJoyousGfx sPersianNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sPersianInspiredPal[] = INCBIN_U8("graphics/portraits/persian/Inspired.pal");
 static const u8 sPersianInspiredGfx[] = INCBIN_U8("graphics/portraits/persian/Inspired.at4px");
+#else
+#define sPersianInspiredPal sPersianNormalPal
+#define sPersianInspiredGfx sPersianNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sPersianSurprisedPal[] = INCBIN_U8("graphics/portraits/persian/Surprised.pal");
 static const u8 sPersianSurprisedGfx[] = INCBIN_U8("graphics/portraits/persian/Surprised.at4px");
+#else
+#define sPersianSurprisedPal sPersianNormalPal
+#define sPersianSurprisedGfx sPersianNormalGfx
+#endif
 
 static const PortraitGfx sPersianPortraits = {
     .sprites = {
@@ -2091,30 +2541,90 @@ const SiroArchive gCustomKaoSkyPsyduck = { "SIRO", &sSkyPsyduckPortraits };
 
 static const u8 sGolduckNormalPal[] = INCBIN_U8("graphics/portraits/golduck/Normal.pal");
 static const u8 sGolduckNormalGfx[] = INCBIN_U8("graphics/portraits/golduck/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sGolduckHappyPal[] = INCBIN_U8("graphics/portraits/golduck/Happy.pal");
 static const u8 sGolduckHappyGfx[] = INCBIN_U8("graphics/portraits/golduck/Happy.at4px");
+#else
+#define sGolduckHappyPal sGolduckNormalPal
+#define sGolduckHappyGfx sGolduckNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGolduckPainedPal[] = INCBIN_U8("graphics/portraits/golduck/Pained.pal");
 static const u8 sGolduckPainedGfx[] = INCBIN_U8("graphics/portraits/golduck/Pained.at4px");
+#else
+#define sGolduckPainedPal sGolduckNormalPal
+#define sGolduckPainedGfx sGolduckNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGolduckAngryPal[] = INCBIN_U8("graphics/portraits/golduck/Angry.pal");
 static const u8 sGolduckAngryGfx[] = INCBIN_U8("graphics/portraits/golduck/Angry.at4px");
+#else
+#define sGolduckAngryPal sGolduckNormalPal
+#define sGolduckAngryGfx sGolduckNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGolduckWorriedPal[] = INCBIN_U8("graphics/portraits/golduck/Worried.pal");
 static const u8 sGolduckWorriedGfx[] = INCBIN_U8("graphics/portraits/golduck/Worried.at4px");
+#else
+#define sGolduckWorriedPal sGolduckNormalPal
+#define sGolduckWorriedGfx sGolduckNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGolduckSadPal[] = INCBIN_U8("graphics/portraits/golduck/Sad.pal");
 static const u8 sGolduckSadGfx[] = INCBIN_U8("graphics/portraits/golduck/Sad.at4px");
+#else
+#define sGolduckSadPal sGolduckNormalPal
+#define sGolduckSadGfx sGolduckNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGolduckCryingPal[] = INCBIN_U8("graphics/portraits/golduck/Crying.pal");
 static const u8 sGolduckCryingGfx[] = INCBIN_U8("graphics/portraits/golduck/Crying.at4px");
+#else
+#define sGolduckCryingPal sGolduckNormalPal
+#define sGolduckCryingGfx sGolduckNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGolduckShoutingPal[] = INCBIN_U8("graphics/portraits/golduck/Shouting.pal");
 static const u8 sGolduckShoutingGfx[] = INCBIN_U8("graphics/portraits/golduck/Shouting.at4px");
+#else
+#define sGolduckShoutingPal sGolduckNormalPal
+#define sGolduckShoutingGfx sGolduckNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGolduckTearyEyePal[] = INCBIN_U8("graphics/portraits/golduck/TearyEye.pal");
 static const u8 sGolduckTearyEyeGfx[] = INCBIN_U8("graphics/portraits/golduck/TearyEye.at4px");
+#else
+#define sGolduckTearyEyePal sGolduckNormalPal
+#define sGolduckTearyEyeGfx sGolduckNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGolduckDeterminedPal[] = INCBIN_U8("graphics/portraits/golduck/Determined.pal");
 static const u8 sGolduckDeterminedGfx[] = INCBIN_U8("graphics/portraits/golduck/Determined.at4px");
+#else
+#define sGolduckDeterminedPal sGolduckNormalPal
+#define sGolduckDeterminedGfx sGolduckNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGolduckJoyousPal[] = INCBIN_U8("graphics/portraits/golduck/Joyous.pal");
 static const u8 sGolduckJoyousGfx[] = INCBIN_U8("graphics/portraits/golduck/Joyous.at4px");
+#else
+#define sGolduckJoyousPal sGolduckNormalPal
+#define sGolduckJoyousGfx sGolduckNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGolduckInspiredPal[] = INCBIN_U8("graphics/portraits/golduck/Inspired.pal");
 static const u8 sGolduckInspiredGfx[] = INCBIN_U8("graphics/portraits/golduck/Inspired.at4px");
+#else
+#define sGolduckInspiredPal sGolduckNormalPal
+#define sGolduckInspiredGfx sGolduckNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGolduckSurprisedPal[] = INCBIN_U8("graphics/portraits/golduck/Surprised.pal");
 static const u8 sGolduckSurprisedGfx[] = INCBIN_U8("graphics/portraits/golduck/Surprised.at4px");
+#else
+#define sGolduckSurprisedPal sGolduckNormalPal
+#define sGolduckSurprisedGfx sGolduckNormalGfx
+#endif
 
 static const PortraitGfx sGolduckPortraits = {
     .sprites = {
@@ -2498,30 +3008,90 @@ const SiroArchive gCustomKaoSkyMachop = { "SIRO", &sSkyMachopPortraits };
 
 static const u8 sMachokeNormalPal[] = INCBIN_U8("graphics/portraits/machoke/Normal.pal");
 static const u8 sMachokeNormalGfx[] = INCBIN_U8("graphics/portraits/machoke/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sMachokeHappyPal[] = INCBIN_U8("graphics/portraits/machoke/Happy.pal");
 static const u8 sMachokeHappyGfx[] = INCBIN_U8("graphics/portraits/machoke/Happy.at4px");
+#else
+#define sMachokeHappyPal sMachokeNormalPal
+#define sMachokeHappyGfx sMachokeNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMachokePainedPal[] = INCBIN_U8("graphics/portraits/machoke/Pained.pal");
 static const u8 sMachokePainedGfx[] = INCBIN_U8("graphics/portraits/machoke/Pained.at4px");
+#else
+#define sMachokePainedPal sMachokeNormalPal
+#define sMachokePainedGfx sMachokeNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMachokeAngryPal[] = INCBIN_U8("graphics/portraits/machoke/Angry.pal");
 static const u8 sMachokeAngryGfx[] = INCBIN_U8("graphics/portraits/machoke/Angry.at4px");
+#else
+#define sMachokeAngryPal sMachokeNormalPal
+#define sMachokeAngryGfx sMachokeNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMachokeWorriedPal[] = INCBIN_U8("graphics/portraits/machoke/Worried.pal");
 static const u8 sMachokeWorriedGfx[] = INCBIN_U8("graphics/portraits/machoke/Worried.at4px");
+#else
+#define sMachokeWorriedPal sMachokeNormalPal
+#define sMachokeWorriedGfx sMachokeNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMachokeSadPal[] = INCBIN_U8("graphics/portraits/machoke/Sad.pal");
 static const u8 sMachokeSadGfx[] = INCBIN_U8("graphics/portraits/machoke/Sad.at4px");
+#else
+#define sMachokeSadPal sMachokeNormalPal
+#define sMachokeSadGfx sMachokeNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMachokeCryingPal[] = INCBIN_U8("graphics/portraits/machoke/Crying.pal");
 static const u8 sMachokeCryingGfx[] = INCBIN_U8("graphics/portraits/machoke/Crying.at4px");
+#else
+#define sMachokeCryingPal sMachokeNormalPal
+#define sMachokeCryingGfx sMachokeNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMachokeShoutingPal[] = INCBIN_U8("graphics/portraits/machoke/Shouting.pal");
 static const u8 sMachokeShoutingGfx[] = INCBIN_U8("graphics/portraits/machoke/Shouting.at4px");
+#else
+#define sMachokeShoutingPal sMachokeNormalPal
+#define sMachokeShoutingGfx sMachokeNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMachokeTearyEyePal[] = INCBIN_U8("graphics/portraits/machoke/TearyEye.pal");
 static const u8 sMachokeTearyEyeGfx[] = INCBIN_U8("graphics/portraits/machoke/TearyEye.at4px");
+#else
+#define sMachokeTearyEyePal sMachokeNormalPal
+#define sMachokeTearyEyeGfx sMachokeNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMachokeDeterminedPal[] = INCBIN_U8("graphics/portraits/machoke/Determined.pal");
 static const u8 sMachokeDeterminedGfx[] = INCBIN_U8("graphics/portraits/machoke/Determined.at4px");
+#else
+#define sMachokeDeterminedPal sMachokeNormalPal
+#define sMachokeDeterminedGfx sMachokeNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMachokeJoyousPal[] = INCBIN_U8("graphics/portraits/machoke/Joyous.pal");
 static const u8 sMachokeJoyousGfx[] = INCBIN_U8("graphics/portraits/machoke/Joyous.at4px");
+#else
+#define sMachokeJoyousPal sMachokeNormalPal
+#define sMachokeJoyousGfx sMachokeNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMachokeInspiredPal[] = INCBIN_U8("graphics/portraits/machoke/Inspired.pal");
 static const u8 sMachokeInspiredGfx[] = INCBIN_U8("graphics/portraits/machoke/Inspired.at4px");
+#else
+#define sMachokeInspiredPal sMachokeNormalPal
+#define sMachokeInspiredGfx sMachokeNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMachokeSurprisedPal[] = INCBIN_U8("graphics/portraits/machoke/Surprised.pal");
 static const u8 sMachokeSurprisedGfx[] = INCBIN_U8("graphics/portraits/machoke/Surprised.at4px");
+#else
+#define sMachokeSurprisedPal sMachokeNormalPal
+#define sMachokeSurprisedGfx sMachokeNormalGfx
+#endif
 
 static const PortraitGfx sMachokePortraits = {
     .sprites = {
@@ -3597,30 +4167,90 @@ const SiroArchive gCustomKaoSkyCubone = { "SIRO", &sSkyCubonePortraits };
 #ifndef SKY_STORY
 static const u8 sMarowakNormalPal[] = INCBIN_U8("graphics/portraits/marowak/Normal.pal");
 static const u8 sMarowakNormalGfx[] = INCBIN_U8("graphics/portraits/marowak/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sMarowakHappyPal[] = INCBIN_U8("graphics/portraits/marowak/Happy.pal");
 static const u8 sMarowakHappyGfx[] = INCBIN_U8("graphics/portraits/marowak/Happy.at4px");
+#else
+#define sMarowakHappyPal sMarowakNormalPal
+#define sMarowakHappyGfx sMarowakNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarowakPainedPal[] = INCBIN_U8("graphics/portraits/marowak/Pained.pal");
 static const u8 sMarowakPainedGfx[] = INCBIN_U8("graphics/portraits/marowak/Pained.at4px");
+#else
+#define sMarowakPainedPal sMarowakNormalPal
+#define sMarowakPainedGfx sMarowakNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarowakAngryPal[] = INCBIN_U8("graphics/portraits/marowak/Angry.pal");
 static const u8 sMarowakAngryGfx[] = INCBIN_U8("graphics/portraits/marowak/Angry.at4px");
+#else
+#define sMarowakAngryPal sMarowakNormalPal
+#define sMarowakAngryGfx sMarowakNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarowakWorriedPal[] = INCBIN_U8("graphics/portraits/marowak/Worried.pal");
 static const u8 sMarowakWorriedGfx[] = INCBIN_U8("graphics/portraits/marowak/Worried.at4px");
+#else
+#define sMarowakWorriedPal sMarowakNormalPal
+#define sMarowakWorriedGfx sMarowakNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarowakSadPal[] = INCBIN_U8("graphics/portraits/marowak/Sad.pal");
 static const u8 sMarowakSadGfx[] = INCBIN_U8("graphics/portraits/marowak/Sad.at4px");
+#else
+#define sMarowakSadPal sMarowakNormalPal
+#define sMarowakSadGfx sMarowakNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarowakCryingPal[] = INCBIN_U8("graphics/portraits/marowak/Crying.pal");
 static const u8 sMarowakCryingGfx[] = INCBIN_U8("graphics/portraits/marowak/Crying.at4px");
+#else
+#define sMarowakCryingPal sMarowakNormalPal
+#define sMarowakCryingGfx sMarowakNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarowakShoutingPal[] = INCBIN_U8("graphics/portraits/marowak/Shouting.pal");
 static const u8 sMarowakShoutingGfx[] = INCBIN_U8("graphics/portraits/marowak/Shouting.at4px");
+#else
+#define sMarowakShoutingPal sMarowakNormalPal
+#define sMarowakShoutingGfx sMarowakNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarowakTearyEyePal[] = INCBIN_U8("graphics/portraits/marowak/TearyEye.pal");
 static const u8 sMarowakTearyEyeGfx[] = INCBIN_U8("graphics/portraits/marowak/TearyEye.at4px");
+#else
+#define sMarowakTearyEyePal sMarowakNormalPal
+#define sMarowakTearyEyeGfx sMarowakNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarowakDeterminedPal[] = INCBIN_U8("graphics/portraits/marowak/Determined.pal");
 static const u8 sMarowakDeterminedGfx[] = INCBIN_U8("graphics/portraits/marowak/Determined.at4px");
+#else
+#define sMarowakDeterminedPal sMarowakNormalPal
+#define sMarowakDeterminedGfx sMarowakNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarowakJoyousPal[] = INCBIN_U8("graphics/portraits/marowak/Joyous.pal");
 static const u8 sMarowakJoyousGfx[] = INCBIN_U8("graphics/portraits/marowak/Joyous.at4px");
+#else
+#define sMarowakJoyousPal sMarowakNormalPal
+#define sMarowakJoyousGfx sMarowakNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarowakInspiredPal[] = INCBIN_U8("graphics/portraits/marowak/Inspired.pal");
 static const u8 sMarowakInspiredGfx[] = INCBIN_U8("graphics/portraits/marowak/Inspired.at4px");
+#else
+#define sMarowakInspiredPal sMarowakNormalPal
+#define sMarowakInspiredGfx sMarowakNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarowakSurprisedPal[] = INCBIN_U8("graphics/portraits/marowak/Surprised.pal");
 static const u8 sMarowakSurprisedGfx[] = INCBIN_U8("graphics/portraits/marowak/Surprised.at4px");
+#else
+#define sMarowakSurprisedPal sMarowakNormalPal
+#define sMarowakSurprisedGfx sMarowakNormalGfx
+#endif
 
 static const PortraitGfx sMarowakPortraits = {
     .sprites = {
@@ -4486,30 +5116,90 @@ const SiroArchive gCustomKaoSkyEevee = { "SIRO", &sSkyEeveePortraits };
 
 static const u8 sVaporeonNormalPal[] = INCBIN_U8("graphics/portraits/vaporeon/Normal.pal");
 static const u8 sVaporeonNormalGfx[] = INCBIN_U8("graphics/portraits/vaporeon/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sVaporeonHappyPal[] = INCBIN_U8("graphics/portraits/vaporeon/Happy.pal");
 static const u8 sVaporeonHappyGfx[] = INCBIN_U8("graphics/portraits/vaporeon/Happy.at4px");
+#else
+#define sVaporeonHappyPal sVaporeonNormalPal
+#define sVaporeonHappyGfx sVaporeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVaporeonPainedPal[] = INCBIN_U8("graphics/portraits/vaporeon/Pained.pal");
 static const u8 sVaporeonPainedGfx[] = INCBIN_U8("graphics/portraits/vaporeon/Pained.at4px");
+#else
+#define sVaporeonPainedPal sVaporeonNormalPal
+#define sVaporeonPainedGfx sVaporeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVaporeonAngryPal[] = INCBIN_U8("graphics/portraits/vaporeon/Angry.pal");
 static const u8 sVaporeonAngryGfx[] = INCBIN_U8("graphics/portraits/vaporeon/Angry.at4px");
+#else
+#define sVaporeonAngryPal sVaporeonNormalPal
+#define sVaporeonAngryGfx sVaporeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVaporeonWorriedPal[] = INCBIN_U8("graphics/portraits/vaporeon/Worried.pal");
 static const u8 sVaporeonWorriedGfx[] = INCBIN_U8("graphics/portraits/vaporeon/Worried.at4px");
+#else
+#define sVaporeonWorriedPal sVaporeonNormalPal
+#define sVaporeonWorriedGfx sVaporeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVaporeonSadPal[] = INCBIN_U8("graphics/portraits/vaporeon/Sad.pal");
 static const u8 sVaporeonSadGfx[] = INCBIN_U8("graphics/portraits/vaporeon/Sad.at4px");
+#else
+#define sVaporeonSadPal sVaporeonNormalPal
+#define sVaporeonSadGfx sVaporeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVaporeonCryingPal[] = INCBIN_U8("graphics/portraits/vaporeon/Crying.pal");
 static const u8 sVaporeonCryingGfx[] = INCBIN_U8("graphics/portraits/vaporeon/Crying.at4px");
+#else
+#define sVaporeonCryingPal sVaporeonNormalPal
+#define sVaporeonCryingGfx sVaporeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVaporeonShoutingPal[] = INCBIN_U8("graphics/portraits/vaporeon/Shouting.pal");
 static const u8 sVaporeonShoutingGfx[] = INCBIN_U8("graphics/portraits/vaporeon/Shouting.at4px");
+#else
+#define sVaporeonShoutingPal sVaporeonNormalPal
+#define sVaporeonShoutingGfx sVaporeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVaporeonTearyEyePal[] = INCBIN_U8("graphics/portraits/vaporeon/TearyEye.pal");
 static const u8 sVaporeonTearyEyeGfx[] = INCBIN_U8("graphics/portraits/vaporeon/TearyEye.at4px");
+#else
+#define sVaporeonTearyEyePal sVaporeonNormalPal
+#define sVaporeonTearyEyeGfx sVaporeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVaporeonDeterminedPal[] = INCBIN_U8("graphics/portraits/vaporeon/Determined.pal");
 static const u8 sVaporeonDeterminedGfx[] = INCBIN_U8("graphics/portraits/vaporeon/Determined.at4px");
+#else
+#define sVaporeonDeterminedPal sVaporeonNormalPal
+#define sVaporeonDeterminedGfx sVaporeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVaporeonJoyousPal[] = INCBIN_U8("graphics/portraits/vaporeon/Joyous.pal");
 static const u8 sVaporeonJoyousGfx[] = INCBIN_U8("graphics/portraits/vaporeon/Joyous.at4px");
+#else
+#define sVaporeonJoyousPal sVaporeonNormalPal
+#define sVaporeonJoyousGfx sVaporeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVaporeonInspiredPal[] = INCBIN_U8("graphics/portraits/vaporeon/Inspired.pal");
 static const u8 sVaporeonInspiredGfx[] = INCBIN_U8("graphics/portraits/vaporeon/Inspired.at4px");
+#else
+#define sVaporeonInspiredPal sVaporeonNormalPal
+#define sVaporeonInspiredGfx sVaporeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sVaporeonSurprisedPal[] = INCBIN_U8("graphics/portraits/vaporeon/Surprised.pal");
 static const u8 sVaporeonSurprisedGfx[] = INCBIN_U8("graphics/portraits/vaporeon/Surprised.at4px");
+#else
+#define sVaporeonSurprisedPal sVaporeonNormalPal
+#define sVaporeonSurprisedGfx sVaporeonNormalGfx
+#endif
 
 static const PortraitGfx sVaporeonPortraits = {
     .sprites = {
@@ -4533,30 +5223,90 @@ const SiroArchive gCustomKaoVaporeon = { "SIRO", &sVaporeonPortraits };
 
 static const u8 sJolteonNormalPal[] = INCBIN_U8("graphics/portraits/jolteon/Normal.pal");
 static const u8 sJolteonNormalGfx[] = INCBIN_U8("graphics/portraits/jolteon/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sJolteonHappyPal[] = INCBIN_U8("graphics/portraits/jolteon/Happy.pal");
 static const u8 sJolteonHappyGfx[] = INCBIN_U8("graphics/portraits/jolteon/Happy.at4px");
+#else
+#define sJolteonHappyPal sJolteonNormalPal
+#define sJolteonHappyGfx sJolteonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sJolteonPainedPal[] = INCBIN_U8("graphics/portraits/jolteon/Pained.pal");
 static const u8 sJolteonPainedGfx[] = INCBIN_U8("graphics/portraits/jolteon/Pained.at4px");
+#else
+#define sJolteonPainedPal sJolteonNormalPal
+#define sJolteonPainedGfx sJolteonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sJolteonAngryPal[] = INCBIN_U8("graphics/portraits/jolteon/Angry.pal");
 static const u8 sJolteonAngryGfx[] = INCBIN_U8("graphics/portraits/jolteon/Angry.at4px");
+#else
+#define sJolteonAngryPal sJolteonNormalPal
+#define sJolteonAngryGfx sJolteonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sJolteonWorriedPal[] = INCBIN_U8("graphics/portraits/jolteon/Worried.pal");
 static const u8 sJolteonWorriedGfx[] = INCBIN_U8("graphics/portraits/jolteon/Worried.at4px");
+#else
+#define sJolteonWorriedPal sJolteonNormalPal
+#define sJolteonWorriedGfx sJolteonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sJolteonSadPal[] = INCBIN_U8("graphics/portraits/jolteon/Sad.pal");
 static const u8 sJolteonSadGfx[] = INCBIN_U8("graphics/portraits/jolteon/Sad.at4px");
+#else
+#define sJolteonSadPal sJolteonNormalPal
+#define sJolteonSadGfx sJolteonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sJolteonCryingPal[] = INCBIN_U8("graphics/portraits/jolteon/Crying.pal");
 static const u8 sJolteonCryingGfx[] = INCBIN_U8("graphics/portraits/jolteon/Crying.at4px");
+#else
+#define sJolteonCryingPal sJolteonNormalPal
+#define sJolteonCryingGfx sJolteonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sJolteonShoutingPal[] = INCBIN_U8("graphics/portraits/jolteon/Shouting.pal");
 static const u8 sJolteonShoutingGfx[] = INCBIN_U8("graphics/portraits/jolteon/Shouting.at4px");
+#else
+#define sJolteonShoutingPal sJolteonNormalPal
+#define sJolteonShoutingGfx sJolteonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sJolteonTearyEyePal[] = INCBIN_U8("graphics/portraits/jolteon/TearyEye.pal");
 static const u8 sJolteonTearyEyeGfx[] = INCBIN_U8("graphics/portraits/jolteon/TearyEye.at4px");
+#else
+#define sJolteonTearyEyePal sJolteonNormalPal
+#define sJolteonTearyEyeGfx sJolteonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sJolteonDeterminedPal[] = INCBIN_U8("graphics/portraits/jolteon/Determined.pal");
 static const u8 sJolteonDeterminedGfx[] = INCBIN_U8("graphics/portraits/jolteon/Determined.at4px");
+#else
+#define sJolteonDeterminedPal sJolteonNormalPal
+#define sJolteonDeterminedGfx sJolteonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sJolteonJoyousPal[] = INCBIN_U8("graphics/portraits/jolteon/Joyous.pal");
 static const u8 sJolteonJoyousGfx[] = INCBIN_U8("graphics/portraits/jolteon/Joyous.at4px");
+#else
+#define sJolteonJoyousPal sJolteonNormalPal
+#define sJolteonJoyousGfx sJolteonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sJolteonInspiredPal[] = INCBIN_U8("graphics/portraits/jolteon/Inspired.pal");
 static const u8 sJolteonInspiredGfx[] = INCBIN_U8("graphics/portraits/jolteon/Inspired.at4px");
+#else
+#define sJolteonInspiredPal sJolteonNormalPal
+#define sJolteonInspiredGfx sJolteonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sJolteonSurprisedPal[] = INCBIN_U8("graphics/portraits/jolteon/Surprised.pal");
 static const u8 sJolteonSurprisedGfx[] = INCBIN_U8("graphics/portraits/jolteon/Surprised.at4px");
+#else
+#define sJolteonSurprisedPal sJolteonNormalPal
+#define sJolteonSurprisedGfx sJolteonNormalGfx
+#endif
 
 static const PortraitGfx sJolteonPortraits = {
     .sprites = {
@@ -4580,30 +5330,90 @@ const SiroArchive gCustomKaoJolteon = { "SIRO", &sJolteonPortraits };
 
 static const u8 sFlareonNormalPal[] = INCBIN_U8("graphics/portraits/flareon/Normal.pal");
 static const u8 sFlareonNormalGfx[] = INCBIN_U8("graphics/portraits/flareon/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sFlareonHappyPal[] = INCBIN_U8("graphics/portraits/flareon/Happy.pal");
 static const u8 sFlareonHappyGfx[] = INCBIN_U8("graphics/portraits/flareon/Happy.at4px");
+#else
+#define sFlareonHappyPal sFlareonNormalPal
+#define sFlareonHappyGfx sFlareonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFlareonPainedPal[] = INCBIN_U8("graphics/portraits/flareon/Pained.pal");
 static const u8 sFlareonPainedGfx[] = INCBIN_U8("graphics/portraits/flareon/Pained.at4px");
+#else
+#define sFlareonPainedPal sFlareonNormalPal
+#define sFlareonPainedGfx sFlareonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFlareonAngryPal[] = INCBIN_U8("graphics/portraits/flareon/Angry.pal");
 static const u8 sFlareonAngryGfx[] = INCBIN_U8("graphics/portraits/flareon/Angry.at4px");
+#else
+#define sFlareonAngryPal sFlareonNormalPal
+#define sFlareonAngryGfx sFlareonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFlareonWorriedPal[] = INCBIN_U8("graphics/portraits/flareon/Worried.pal");
 static const u8 sFlareonWorriedGfx[] = INCBIN_U8("graphics/portraits/flareon/Worried.at4px");
+#else
+#define sFlareonWorriedPal sFlareonNormalPal
+#define sFlareonWorriedGfx sFlareonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFlareonSadPal[] = INCBIN_U8("graphics/portraits/flareon/Sad.pal");
 static const u8 sFlareonSadGfx[] = INCBIN_U8("graphics/portraits/flareon/Sad.at4px");
+#else
+#define sFlareonSadPal sFlareonNormalPal
+#define sFlareonSadGfx sFlareonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFlareonCryingPal[] = INCBIN_U8("graphics/portraits/flareon/Crying.pal");
 static const u8 sFlareonCryingGfx[] = INCBIN_U8("graphics/portraits/flareon/Crying.at4px");
+#else
+#define sFlareonCryingPal sFlareonNormalPal
+#define sFlareonCryingGfx sFlareonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFlareonShoutingPal[] = INCBIN_U8("graphics/portraits/flareon/Shouting.pal");
 static const u8 sFlareonShoutingGfx[] = INCBIN_U8("graphics/portraits/flareon/Shouting.at4px");
+#else
+#define sFlareonShoutingPal sFlareonNormalPal
+#define sFlareonShoutingGfx sFlareonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFlareonTearyEyePal[] = INCBIN_U8("graphics/portraits/flareon/TearyEye.pal");
 static const u8 sFlareonTearyEyeGfx[] = INCBIN_U8("graphics/portraits/flareon/TearyEye.at4px");
+#else
+#define sFlareonTearyEyePal sFlareonNormalPal
+#define sFlareonTearyEyeGfx sFlareonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFlareonDeterminedPal[] = INCBIN_U8("graphics/portraits/flareon/Determined.pal");
 static const u8 sFlareonDeterminedGfx[] = INCBIN_U8("graphics/portraits/flareon/Determined.at4px");
+#else
+#define sFlareonDeterminedPal sFlareonNormalPal
+#define sFlareonDeterminedGfx sFlareonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFlareonJoyousPal[] = INCBIN_U8("graphics/portraits/flareon/Joyous.pal");
 static const u8 sFlareonJoyousGfx[] = INCBIN_U8("graphics/portraits/flareon/Joyous.at4px");
+#else
+#define sFlareonJoyousPal sFlareonNormalPal
+#define sFlareonJoyousGfx sFlareonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFlareonInspiredPal[] = INCBIN_U8("graphics/portraits/flareon/Inspired.pal");
 static const u8 sFlareonInspiredGfx[] = INCBIN_U8("graphics/portraits/flareon/Inspired.at4px");
+#else
+#define sFlareonInspiredPal sFlareonNormalPal
+#define sFlareonInspiredGfx sFlareonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFlareonSurprisedPal[] = INCBIN_U8("graphics/portraits/flareon/Surprised.pal");
 static const u8 sFlareonSurprisedGfx[] = INCBIN_U8("graphics/portraits/flareon/Surprised.at4px");
+#else
+#define sFlareonSurprisedPal sFlareonNormalPal
+#define sFlareonSurprisedGfx sFlareonNormalGfx
+#endif
 
 static const PortraitGfx sFlareonPortraits = {
     .sprites = {
@@ -5057,30 +5867,90 @@ const SiroArchive gCustomKaoSkyChikorita = { "SIRO", &sSkyChikoritaPortraits };
 
 static const u8 sBayleefNormalPal[] = INCBIN_U8("graphics/portraits/bayleef/Normal.pal");
 static const u8 sBayleefNormalGfx[] = INCBIN_U8("graphics/portraits/bayleef/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sBayleefHappyPal[] = INCBIN_U8("graphics/portraits/bayleef/Happy.pal");
 static const u8 sBayleefHappyGfx[] = INCBIN_U8("graphics/portraits/bayleef/Happy.at4px");
+#else
+#define sBayleefHappyPal sBayleefNormalPal
+#define sBayleefHappyGfx sBayleefNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBayleefPainedPal[] = INCBIN_U8("graphics/portraits/bayleef/Pained.pal");
 static const u8 sBayleefPainedGfx[] = INCBIN_U8("graphics/portraits/bayleef/Pained.at4px");
+#else
+#define sBayleefPainedPal sBayleefNormalPal
+#define sBayleefPainedGfx sBayleefNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBayleefAngryPal[] = INCBIN_U8("graphics/portraits/bayleef/Angry.pal");
 static const u8 sBayleefAngryGfx[] = INCBIN_U8("graphics/portraits/bayleef/Angry.at4px");
+#else
+#define sBayleefAngryPal sBayleefNormalPal
+#define sBayleefAngryGfx sBayleefNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBayleefWorriedPal[] = INCBIN_U8("graphics/portraits/bayleef/Worried.pal");
 static const u8 sBayleefWorriedGfx[] = INCBIN_U8("graphics/portraits/bayleef/Worried.at4px");
+#else
+#define sBayleefWorriedPal sBayleefNormalPal
+#define sBayleefWorriedGfx sBayleefNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBayleefSadPal[] = INCBIN_U8("graphics/portraits/bayleef/Sad.pal");
 static const u8 sBayleefSadGfx[] = INCBIN_U8("graphics/portraits/bayleef/Sad.at4px");
+#else
+#define sBayleefSadPal sBayleefNormalPal
+#define sBayleefSadGfx sBayleefNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBayleefCryingPal[] = INCBIN_U8("graphics/portraits/bayleef/Crying.pal");
 static const u8 sBayleefCryingGfx[] = INCBIN_U8("graphics/portraits/bayleef/Crying.at4px");
+#else
+#define sBayleefCryingPal sBayleefNormalPal
+#define sBayleefCryingGfx sBayleefNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBayleefShoutingPal[] = INCBIN_U8("graphics/portraits/bayleef/Shouting.pal");
 static const u8 sBayleefShoutingGfx[] = INCBIN_U8("graphics/portraits/bayleef/Shouting.at4px");
+#else
+#define sBayleefShoutingPal sBayleefNormalPal
+#define sBayleefShoutingGfx sBayleefNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBayleefTearyEyePal[] = INCBIN_U8("graphics/portraits/bayleef/TearyEye.pal");
 static const u8 sBayleefTearyEyeGfx[] = INCBIN_U8("graphics/portraits/bayleef/TearyEye.at4px");
+#else
+#define sBayleefTearyEyePal sBayleefNormalPal
+#define sBayleefTearyEyeGfx sBayleefNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBayleefDeterminedPal[] = INCBIN_U8("graphics/portraits/bayleef/Determined.pal");
 static const u8 sBayleefDeterminedGfx[] = INCBIN_U8("graphics/portraits/bayleef/Determined.at4px");
+#else
+#define sBayleefDeterminedPal sBayleefNormalPal
+#define sBayleefDeterminedGfx sBayleefNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBayleefJoyousPal[] = INCBIN_U8("graphics/portraits/bayleef/Joyous.pal");
 static const u8 sBayleefJoyousGfx[] = INCBIN_U8("graphics/portraits/bayleef/Joyous.at4px");
+#else
+#define sBayleefJoyousPal sBayleefNormalPal
+#define sBayleefJoyousGfx sBayleefNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBayleefInspiredPal[] = INCBIN_U8("graphics/portraits/bayleef/Inspired.pal");
 static const u8 sBayleefInspiredGfx[] = INCBIN_U8("graphics/portraits/bayleef/Inspired.at4px");
+#else
+#define sBayleefInspiredPal sBayleefNormalPal
+#define sBayleefInspiredGfx sBayleefNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBayleefSurprisedPal[] = INCBIN_U8("graphics/portraits/bayleef/Surprised.pal");
 static const u8 sBayleefSurprisedGfx[] = INCBIN_U8("graphics/portraits/bayleef/Surprised.at4px");
+#else
+#define sBayleefSurprisedPal sBayleefNormalPal
+#define sBayleefSurprisedGfx sBayleefNormalGfx
+#endif
 
 static const PortraitGfx sBayleefPortraits = {
     .sprites = {
@@ -5104,30 +5974,90 @@ const SiroArchive gCustomKaoBayleef = { "SIRO", &sBayleefPortraits };
 
 static const u8 sMeganiumNormalPal[] = INCBIN_U8("graphics/portraits/meganium/Normal.pal");
 static const u8 sMeganiumNormalGfx[] = INCBIN_U8("graphics/portraits/meganium/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sMeganiumHappyPal[] = INCBIN_U8("graphics/portraits/meganium/Happy.pal");
 static const u8 sMeganiumHappyGfx[] = INCBIN_U8("graphics/portraits/meganium/Happy.at4px");
+#else
+#define sMeganiumHappyPal sMeganiumNormalPal
+#define sMeganiumHappyGfx sMeganiumNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMeganiumPainedPal[] = INCBIN_U8("graphics/portraits/meganium/Pained.pal");
 static const u8 sMeganiumPainedGfx[] = INCBIN_U8("graphics/portraits/meganium/Pained.at4px");
+#else
+#define sMeganiumPainedPal sMeganiumNormalPal
+#define sMeganiumPainedGfx sMeganiumNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMeganiumAngryPal[] = INCBIN_U8("graphics/portraits/meganium/Angry.pal");
 static const u8 sMeganiumAngryGfx[] = INCBIN_U8("graphics/portraits/meganium/Angry.at4px");
+#else
+#define sMeganiumAngryPal sMeganiumNormalPal
+#define sMeganiumAngryGfx sMeganiumNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMeganiumWorriedPal[] = INCBIN_U8("graphics/portraits/meganium/Worried.pal");
 static const u8 sMeganiumWorriedGfx[] = INCBIN_U8("graphics/portraits/meganium/Worried.at4px");
+#else
+#define sMeganiumWorriedPal sMeganiumNormalPal
+#define sMeganiumWorriedGfx sMeganiumNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMeganiumSadPal[] = INCBIN_U8("graphics/portraits/meganium/Sad.pal");
 static const u8 sMeganiumSadGfx[] = INCBIN_U8("graphics/portraits/meganium/Sad.at4px");
+#else
+#define sMeganiumSadPal sMeganiumNormalPal
+#define sMeganiumSadGfx sMeganiumNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMeganiumCryingPal[] = INCBIN_U8("graphics/portraits/meganium/Crying.pal");
 static const u8 sMeganiumCryingGfx[] = INCBIN_U8("graphics/portraits/meganium/Crying.at4px");
+#else
+#define sMeganiumCryingPal sMeganiumNormalPal
+#define sMeganiumCryingGfx sMeganiumNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMeganiumShoutingPal[] = INCBIN_U8("graphics/portraits/meganium/Shouting.pal");
 static const u8 sMeganiumShoutingGfx[] = INCBIN_U8("graphics/portraits/meganium/Shouting.at4px");
+#else
+#define sMeganiumShoutingPal sMeganiumNormalPal
+#define sMeganiumShoutingGfx sMeganiumNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMeganiumTearyEyePal[] = INCBIN_U8("graphics/portraits/meganium/TearyEye.pal");
 static const u8 sMeganiumTearyEyeGfx[] = INCBIN_U8("graphics/portraits/meganium/TearyEye.at4px");
+#else
+#define sMeganiumTearyEyePal sMeganiumNormalPal
+#define sMeganiumTearyEyeGfx sMeganiumNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMeganiumDeterminedPal[] = INCBIN_U8("graphics/portraits/meganium/Determined.pal");
 static const u8 sMeganiumDeterminedGfx[] = INCBIN_U8("graphics/portraits/meganium/Determined.at4px");
+#else
+#define sMeganiumDeterminedPal sMeganiumNormalPal
+#define sMeganiumDeterminedGfx sMeganiumNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMeganiumJoyousPal[] = INCBIN_U8("graphics/portraits/meganium/Joyous.pal");
 static const u8 sMeganiumJoyousGfx[] = INCBIN_U8("graphics/portraits/meganium/Joyous.at4px");
+#else
+#define sMeganiumJoyousPal sMeganiumNormalPal
+#define sMeganiumJoyousGfx sMeganiumNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMeganiumInspiredPal[] = INCBIN_U8("graphics/portraits/meganium/Inspired.pal");
 static const u8 sMeganiumInspiredGfx[] = INCBIN_U8("graphics/portraits/meganium/Inspired.at4px");
+#else
+#define sMeganiumInspiredPal sMeganiumNormalPal
+#define sMeganiumInspiredGfx sMeganiumNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMeganiumSurprisedPal[] = INCBIN_U8("graphics/portraits/meganium/Surprised.pal");
 static const u8 sMeganiumSurprisedGfx[] = INCBIN_U8("graphics/portraits/meganium/Surprised.at4px");
+#else
+#define sMeganiumSurprisedPal sMeganiumNormalPal
+#define sMeganiumSurprisedGfx sMeganiumNormalGfx
+#endif
 
 static const PortraitGfx sMeganiumPortraits = {
     .sprites = {
@@ -5236,30 +6166,90 @@ const SiroArchive gCustomKaoSkyCyndaquil = { "SIRO", &sSkyCyndaquilPortraits };
 
 static const u8 sQuilavaNormalPal[] = INCBIN_U8("graphics/portraits/quilava/Normal.pal");
 static const u8 sQuilavaNormalGfx[] = INCBIN_U8("graphics/portraits/quilava/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sQuilavaHappyPal[] = INCBIN_U8("graphics/portraits/quilava/Happy.pal");
 static const u8 sQuilavaHappyGfx[] = INCBIN_U8("graphics/portraits/quilava/Happy.at4px");
+#else
+#define sQuilavaHappyPal sQuilavaNormalPal
+#define sQuilavaHappyGfx sQuilavaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sQuilavaPainedPal[] = INCBIN_U8("graphics/portraits/quilava/Pained.pal");
 static const u8 sQuilavaPainedGfx[] = INCBIN_U8("graphics/portraits/quilava/Pained.at4px");
+#else
+#define sQuilavaPainedPal sQuilavaNormalPal
+#define sQuilavaPainedGfx sQuilavaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sQuilavaAngryPal[] = INCBIN_U8("graphics/portraits/quilava/Angry.pal");
 static const u8 sQuilavaAngryGfx[] = INCBIN_U8("graphics/portraits/quilava/Angry.at4px");
+#else
+#define sQuilavaAngryPal sQuilavaNormalPal
+#define sQuilavaAngryGfx sQuilavaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sQuilavaWorriedPal[] = INCBIN_U8("graphics/portraits/quilava/Worried.pal");
 static const u8 sQuilavaWorriedGfx[] = INCBIN_U8("graphics/portraits/quilava/Worried.at4px");
+#else
+#define sQuilavaWorriedPal sQuilavaNormalPal
+#define sQuilavaWorriedGfx sQuilavaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sQuilavaSadPal[] = INCBIN_U8("graphics/portraits/quilava/Sad.pal");
 static const u8 sQuilavaSadGfx[] = INCBIN_U8("graphics/portraits/quilava/Sad.at4px");
+#else
+#define sQuilavaSadPal sQuilavaNormalPal
+#define sQuilavaSadGfx sQuilavaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sQuilavaCryingPal[] = INCBIN_U8("graphics/portraits/quilava/Crying.pal");
 static const u8 sQuilavaCryingGfx[] = INCBIN_U8("graphics/portraits/quilava/Crying.at4px");
+#else
+#define sQuilavaCryingPal sQuilavaNormalPal
+#define sQuilavaCryingGfx sQuilavaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sQuilavaShoutingPal[] = INCBIN_U8("graphics/portraits/quilava/Shouting.pal");
 static const u8 sQuilavaShoutingGfx[] = INCBIN_U8("graphics/portraits/quilava/Shouting.at4px");
+#else
+#define sQuilavaShoutingPal sQuilavaNormalPal
+#define sQuilavaShoutingGfx sQuilavaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sQuilavaTearyEyePal[] = INCBIN_U8("graphics/portraits/quilava/TearyEye.pal");
 static const u8 sQuilavaTearyEyeGfx[] = INCBIN_U8("graphics/portraits/quilava/TearyEye.at4px");
+#else
+#define sQuilavaTearyEyePal sQuilavaNormalPal
+#define sQuilavaTearyEyeGfx sQuilavaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sQuilavaDeterminedPal[] = INCBIN_U8("graphics/portraits/quilava/Determined.pal");
 static const u8 sQuilavaDeterminedGfx[] = INCBIN_U8("graphics/portraits/quilava/Determined.at4px");
+#else
+#define sQuilavaDeterminedPal sQuilavaNormalPal
+#define sQuilavaDeterminedGfx sQuilavaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sQuilavaJoyousPal[] = INCBIN_U8("graphics/portraits/quilava/Joyous.pal");
 static const u8 sQuilavaJoyousGfx[] = INCBIN_U8("graphics/portraits/quilava/Joyous.at4px");
+#else
+#define sQuilavaJoyousPal sQuilavaNormalPal
+#define sQuilavaJoyousGfx sQuilavaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sQuilavaInspiredPal[] = INCBIN_U8("graphics/portraits/quilava/Inspired.pal");
 static const u8 sQuilavaInspiredGfx[] = INCBIN_U8("graphics/portraits/quilava/Inspired.at4px");
+#else
+#define sQuilavaInspiredPal sQuilavaNormalPal
+#define sQuilavaInspiredGfx sQuilavaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sQuilavaSurprisedPal[] = INCBIN_U8("graphics/portraits/quilava/Surprised.pal");
 static const u8 sQuilavaSurprisedGfx[] = INCBIN_U8("graphics/portraits/quilava/Surprised.at4px");
+#else
+#define sQuilavaSurprisedPal sQuilavaNormalPal
+#define sQuilavaSurprisedGfx sQuilavaNormalGfx
+#endif
 
 static const PortraitGfx sQuilavaPortraits = {
     .sprites = {
@@ -5283,30 +6273,90 @@ const SiroArchive gCustomKaoQuilava = { "SIRO", &sQuilavaPortraits };
 
 static const u8 sTyphlosionNormalPal[] = INCBIN_U8("graphics/portraits/typhlosion/Normal.pal");
 static const u8 sTyphlosionNormalGfx[] = INCBIN_U8("graphics/portraits/typhlosion/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sTyphlosionHappyPal[] = INCBIN_U8("graphics/portraits/typhlosion/Happy.pal");
 static const u8 sTyphlosionHappyGfx[] = INCBIN_U8("graphics/portraits/typhlosion/Happy.at4px");
+#else
+#define sTyphlosionHappyPal sTyphlosionNormalPal
+#define sTyphlosionHappyGfx sTyphlosionNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sTyphlosionPainedPal[] = INCBIN_U8("graphics/portraits/typhlosion/Pained.pal");
 static const u8 sTyphlosionPainedGfx[] = INCBIN_U8("graphics/portraits/typhlosion/Pained.at4px");
+#else
+#define sTyphlosionPainedPal sTyphlosionNormalPal
+#define sTyphlosionPainedGfx sTyphlosionNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sTyphlosionAngryPal[] = INCBIN_U8("graphics/portraits/typhlosion/Angry.pal");
 static const u8 sTyphlosionAngryGfx[] = INCBIN_U8("graphics/portraits/typhlosion/Angry.at4px");
+#else
+#define sTyphlosionAngryPal sTyphlosionNormalPal
+#define sTyphlosionAngryGfx sTyphlosionNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sTyphlosionWorriedPal[] = INCBIN_U8("graphics/portraits/typhlosion/Worried.pal");
 static const u8 sTyphlosionWorriedGfx[] = INCBIN_U8("graphics/portraits/typhlosion/Worried.at4px");
+#else
+#define sTyphlosionWorriedPal sTyphlosionNormalPal
+#define sTyphlosionWorriedGfx sTyphlosionNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sTyphlosionSadPal[] = INCBIN_U8("graphics/portraits/typhlosion/Sad.pal");
 static const u8 sTyphlosionSadGfx[] = INCBIN_U8("graphics/portraits/typhlosion/Sad.at4px");
+#else
+#define sTyphlosionSadPal sTyphlosionNormalPal
+#define sTyphlosionSadGfx sTyphlosionNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sTyphlosionCryingPal[] = INCBIN_U8("graphics/portraits/typhlosion/Crying.pal");
 static const u8 sTyphlosionCryingGfx[] = INCBIN_U8("graphics/portraits/typhlosion/Crying.at4px");
+#else
+#define sTyphlosionCryingPal sTyphlosionNormalPal
+#define sTyphlosionCryingGfx sTyphlosionNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sTyphlosionShoutingPal[] = INCBIN_U8("graphics/portraits/typhlosion/Shouting.pal");
 static const u8 sTyphlosionShoutingGfx[] = INCBIN_U8("graphics/portraits/typhlosion/Shouting.at4px");
+#else
+#define sTyphlosionShoutingPal sTyphlosionNormalPal
+#define sTyphlosionShoutingGfx sTyphlosionNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sTyphlosionTearyEyePal[] = INCBIN_U8("graphics/portraits/typhlosion/TearyEye.pal");
 static const u8 sTyphlosionTearyEyeGfx[] = INCBIN_U8("graphics/portraits/typhlosion/TearyEye.at4px");
+#else
+#define sTyphlosionTearyEyePal sTyphlosionNormalPal
+#define sTyphlosionTearyEyeGfx sTyphlosionNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sTyphlosionDeterminedPal[] = INCBIN_U8("graphics/portraits/typhlosion/Determined.pal");
 static const u8 sTyphlosionDeterminedGfx[] = INCBIN_U8("graphics/portraits/typhlosion/Determined.at4px");
+#else
+#define sTyphlosionDeterminedPal sTyphlosionNormalPal
+#define sTyphlosionDeterminedGfx sTyphlosionNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sTyphlosionJoyousPal[] = INCBIN_U8("graphics/portraits/typhlosion/Joyous.pal");
 static const u8 sTyphlosionJoyousGfx[] = INCBIN_U8("graphics/portraits/typhlosion/Joyous.at4px");
+#else
+#define sTyphlosionJoyousPal sTyphlosionNormalPal
+#define sTyphlosionJoyousGfx sTyphlosionNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sTyphlosionInspiredPal[] = INCBIN_U8("graphics/portraits/typhlosion/Inspired.pal");
 static const u8 sTyphlosionInspiredGfx[] = INCBIN_U8("graphics/portraits/typhlosion/Inspired.at4px");
+#else
+#define sTyphlosionInspiredPal sTyphlosionNormalPal
+#define sTyphlosionInspiredGfx sTyphlosionNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sTyphlosionSurprisedPal[] = INCBIN_U8("graphics/portraits/typhlosion/Surprised.pal");
 static const u8 sTyphlosionSurprisedGfx[] = INCBIN_U8("graphics/portraits/typhlosion/Surprised.at4px");
+#else
+#define sTyphlosionSurprisedPal sTyphlosionNormalPal
+#define sTyphlosionSurprisedGfx sTyphlosionNormalGfx
+#endif
 
 static const PortraitGfx sTyphlosionPortraits = {
     .sprites = {
@@ -5415,30 +6465,90 @@ const SiroArchive gCustomKaoSkyTotodile = { "SIRO", &sSkyTotodilePortraits };
 
 static const u8 sCroconawNormalPal[] = INCBIN_U8("graphics/portraits/croconaw/Normal.pal");
 static const u8 sCroconawNormalGfx[] = INCBIN_U8("graphics/portraits/croconaw/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sCroconawHappyPal[] = INCBIN_U8("graphics/portraits/croconaw/Happy.pal");
 static const u8 sCroconawHappyGfx[] = INCBIN_U8("graphics/portraits/croconaw/Happy.at4px");
+#else
+#define sCroconawHappyPal sCroconawNormalPal
+#define sCroconawHappyGfx sCroconawNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCroconawPainedPal[] = INCBIN_U8("graphics/portraits/croconaw/Pained.pal");
 static const u8 sCroconawPainedGfx[] = INCBIN_U8("graphics/portraits/croconaw/Pained.at4px");
+#else
+#define sCroconawPainedPal sCroconawNormalPal
+#define sCroconawPainedGfx sCroconawNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCroconawAngryPal[] = INCBIN_U8("graphics/portraits/croconaw/Angry.pal");
 static const u8 sCroconawAngryGfx[] = INCBIN_U8("graphics/portraits/croconaw/Angry.at4px");
+#else
+#define sCroconawAngryPal sCroconawNormalPal
+#define sCroconawAngryGfx sCroconawNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCroconawWorriedPal[] = INCBIN_U8("graphics/portraits/croconaw/Worried.pal");
 static const u8 sCroconawWorriedGfx[] = INCBIN_U8("graphics/portraits/croconaw/Worried.at4px");
+#else
+#define sCroconawWorriedPal sCroconawNormalPal
+#define sCroconawWorriedGfx sCroconawNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCroconawSadPal[] = INCBIN_U8("graphics/portraits/croconaw/Sad.pal");
 static const u8 sCroconawSadGfx[] = INCBIN_U8("graphics/portraits/croconaw/Sad.at4px");
+#else
+#define sCroconawSadPal sCroconawNormalPal
+#define sCroconawSadGfx sCroconawNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCroconawCryingPal[] = INCBIN_U8("graphics/portraits/croconaw/Crying.pal");
 static const u8 sCroconawCryingGfx[] = INCBIN_U8("graphics/portraits/croconaw/Crying.at4px");
+#else
+#define sCroconawCryingPal sCroconawNormalPal
+#define sCroconawCryingGfx sCroconawNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCroconawShoutingPal[] = INCBIN_U8("graphics/portraits/croconaw/Shouting.pal");
 static const u8 sCroconawShoutingGfx[] = INCBIN_U8("graphics/portraits/croconaw/Shouting.at4px");
+#else
+#define sCroconawShoutingPal sCroconawNormalPal
+#define sCroconawShoutingGfx sCroconawNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCroconawTearyEyePal[] = INCBIN_U8("graphics/portraits/croconaw/TearyEye.pal");
 static const u8 sCroconawTearyEyeGfx[] = INCBIN_U8("graphics/portraits/croconaw/TearyEye.at4px");
+#else
+#define sCroconawTearyEyePal sCroconawNormalPal
+#define sCroconawTearyEyeGfx sCroconawNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCroconawDeterminedPal[] = INCBIN_U8("graphics/portraits/croconaw/Determined.pal");
 static const u8 sCroconawDeterminedGfx[] = INCBIN_U8("graphics/portraits/croconaw/Determined.at4px");
+#else
+#define sCroconawDeterminedPal sCroconawNormalPal
+#define sCroconawDeterminedGfx sCroconawNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCroconawJoyousPal[] = INCBIN_U8("graphics/portraits/croconaw/Joyous.pal");
 static const u8 sCroconawJoyousGfx[] = INCBIN_U8("graphics/portraits/croconaw/Joyous.at4px");
+#else
+#define sCroconawJoyousPal sCroconawNormalPal
+#define sCroconawJoyousGfx sCroconawNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCroconawInspiredPal[] = INCBIN_U8("graphics/portraits/croconaw/Inspired.pal");
 static const u8 sCroconawInspiredGfx[] = INCBIN_U8("graphics/portraits/croconaw/Inspired.at4px");
+#else
+#define sCroconawInspiredPal sCroconawNormalPal
+#define sCroconawInspiredGfx sCroconawNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCroconawSurprisedPal[] = INCBIN_U8("graphics/portraits/croconaw/Surprised.pal");
 static const u8 sCroconawSurprisedGfx[] = INCBIN_U8("graphics/portraits/croconaw/Surprised.at4px");
+#else
+#define sCroconawSurprisedPal sCroconawNormalPal
+#define sCroconawSurprisedGfx sCroconawNormalGfx
+#endif
 
 static const PortraitGfx sCroconawPortraits = {
     .sprites = {
@@ -5462,30 +6572,90 @@ const SiroArchive gCustomKaoCroconaw = { "SIRO", &sCroconawPortraits };
 
 static const u8 sFeraligatrNormalPal[] = INCBIN_U8("graphics/portraits/feraligatr/Normal.pal");
 static const u8 sFeraligatrNormalGfx[] = INCBIN_U8("graphics/portraits/feraligatr/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sFeraligatrHappyPal[] = INCBIN_U8("graphics/portraits/feraligatr/Happy.pal");
 static const u8 sFeraligatrHappyGfx[] = INCBIN_U8("graphics/portraits/feraligatr/Happy.at4px");
+#else
+#define sFeraligatrHappyPal sFeraligatrNormalPal
+#define sFeraligatrHappyGfx sFeraligatrNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFeraligatrPainedPal[] = INCBIN_U8("graphics/portraits/feraligatr/Pained.pal");
 static const u8 sFeraligatrPainedGfx[] = INCBIN_U8("graphics/portraits/feraligatr/Pained.at4px");
+#else
+#define sFeraligatrPainedPal sFeraligatrNormalPal
+#define sFeraligatrPainedGfx sFeraligatrNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFeraligatrAngryPal[] = INCBIN_U8("graphics/portraits/feraligatr/Angry.pal");
 static const u8 sFeraligatrAngryGfx[] = INCBIN_U8("graphics/portraits/feraligatr/Angry.at4px");
+#else
+#define sFeraligatrAngryPal sFeraligatrNormalPal
+#define sFeraligatrAngryGfx sFeraligatrNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFeraligatrWorriedPal[] = INCBIN_U8("graphics/portraits/feraligatr/Worried.pal");
 static const u8 sFeraligatrWorriedGfx[] = INCBIN_U8("graphics/portraits/feraligatr/Worried.at4px");
+#else
+#define sFeraligatrWorriedPal sFeraligatrNormalPal
+#define sFeraligatrWorriedGfx sFeraligatrNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFeraligatrSadPal[] = INCBIN_U8("graphics/portraits/feraligatr/Sad.pal");
 static const u8 sFeraligatrSadGfx[] = INCBIN_U8("graphics/portraits/feraligatr/Sad.at4px");
+#else
+#define sFeraligatrSadPal sFeraligatrNormalPal
+#define sFeraligatrSadGfx sFeraligatrNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFeraligatrCryingPal[] = INCBIN_U8("graphics/portraits/feraligatr/Crying.pal");
 static const u8 sFeraligatrCryingGfx[] = INCBIN_U8("graphics/portraits/feraligatr/Crying.at4px");
+#else
+#define sFeraligatrCryingPal sFeraligatrNormalPal
+#define sFeraligatrCryingGfx sFeraligatrNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFeraligatrShoutingPal[] = INCBIN_U8("graphics/portraits/feraligatr/Shouting.pal");
 static const u8 sFeraligatrShoutingGfx[] = INCBIN_U8("graphics/portraits/feraligatr/Shouting.at4px");
+#else
+#define sFeraligatrShoutingPal sFeraligatrNormalPal
+#define sFeraligatrShoutingGfx sFeraligatrNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFeraligatrTearyEyePal[] = INCBIN_U8("graphics/portraits/feraligatr/TearyEye.pal");
 static const u8 sFeraligatrTearyEyeGfx[] = INCBIN_U8("graphics/portraits/feraligatr/TearyEye.at4px");
+#else
+#define sFeraligatrTearyEyePal sFeraligatrNormalPal
+#define sFeraligatrTearyEyeGfx sFeraligatrNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFeraligatrDeterminedPal[] = INCBIN_U8("graphics/portraits/feraligatr/Determined.pal");
 static const u8 sFeraligatrDeterminedGfx[] = INCBIN_U8("graphics/portraits/feraligatr/Determined.at4px");
+#else
+#define sFeraligatrDeterminedPal sFeraligatrNormalPal
+#define sFeraligatrDeterminedGfx sFeraligatrNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFeraligatrJoyousPal[] = INCBIN_U8("graphics/portraits/feraligatr/Joyous.pal");
 static const u8 sFeraligatrJoyousGfx[] = INCBIN_U8("graphics/portraits/feraligatr/Joyous.at4px");
+#else
+#define sFeraligatrJoyousPal sFeraligatrNormalPal
+#define sFeraligatrJoyousGfx sFeraligatrNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFeraligatrInspiredPal[] = INCBIN_U8("graphics/portraits/feraligatr/Inspired.pal");
 static const u8 sFeraligatrInspiredGfx[] = INCBIN_U8("graphics/portraits/feraligatr/Inspired.at4px");
+#else
+#define sFeraligatrInspiredPal sFeraligatrNormalPal
+#define sFeraligatrInspiredGfx sFeraligatrNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sFeraligatrSurprisedPal[] = INCBIN_U8("graphics/portraits/feraligatr/Surprised.pal");
 static const u8 sFeraligatrSurprisedGfx[] = INCBIN_U8("graphics/portraits/feraligatr/Surprised.at4px");
+#else
+#define sFeraligatrSurprisedPal sFeraligatrNormalPal
+#define sFeraligatrSurprisedGfx sFeraligatrNormalGfx
+#endif
 
 static const PortraitGfx sFeraligatrPortraits = {
     .sprites = {
@@ -6484,30 +7654,90 @@ const SiroArchive gCustomKaoQuagsire = { "SIRO", &sQuagsirePortraits };
 
 static const u8 sEspeonNormalPal[] = INCBIN_U8("graphics/portraits/espeon/Normal.pal");
 static const u8 sEspeonNormalGfx[] = INCBIN_U8("graphics/portraits/espeon/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sEspeonHappyPal[] = INCBIN_U8("graphics/portraits/espeon/Happy.pal");
 static const u8 sEspeonHappyGfx[] = INCBIN_U8("graphics/portraits/espeon/Happy.at4px");
+#else
+#define sEspeonHappyPal sEspeonNormalPal
+#define sEspeonHappyGfx sEspeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sEspeonPainedPal[] = INCBIN_U8("graphics/portraits/espeon/Pained.pal");
 static const u8 sEspeonPainedGfx[] = INCBIN_U8("graphics/portraits/espeon/Pained.at4px");
+#else
+#define sEspeonPainedPal sEspeonNormalPal
+#define sEspeonPainedGfx sEspeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sEspeonAngryPal[] = INCBIN_U8("graphics/portraits/espeon/Angry.pal");
 static const u8 sEspeonAngryGfx[] = INCBIN_U8("graphics/portraits/espeon/Angry.at4px");
+#else
+#define sEspeonAngryPal sEspeonNormalPal
+#define sEspeonAngryGfx sEspeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sEspeonWorriedPal[] = INCBIN_U8("graphics/portraits/espeon/Worried.pal");
 static const u8 sEspeonWorriedGfx[] = INCBIN_U8("graphics/portraits/espeon/Worried.at4px");
+#else
+#define sEspeonWorriedPal sEspeonNormalPal
+#define sEspeonWorriedGfx sEspeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sEspeonSadPal[] = INCBIN_U8("graphics/portraits/espeon/Sad.pal");
 static const u8 sEspeonSadGfx[] = INCBIN_U8("graphics/portraits/espeon/Sad.at4px");
+#else
+#define sEspeonSadPal sEspeonNormalPal
+#define sEspeonSadGfx sEspeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sEspeonCryingPal[] = INCBIN_U8("graphics/portraits/espeon/Crying.pal");
 static const u8 sEspeonCryingGfx[] = INCBIN_U8("graphics/portraits/espeon/Crying.at4px");
+#else
+#define sEspeonCryingPal sEspeonNormalPal
+#define sEspeonCryingGfx sEspeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sEspeonShoutingPal[] = INCBIN_U8("graphics/portraits/espeon/Shouting.pal");
 static const u8 sEspeonShoutingGfx[] = INCBIN_U8("graphics/portraits/espeon/Shouting.at4px");
+#else
+#define sEspeonShoutingPal sEspeonNormalPal
+#define sEspeonShoutingGfx sEspeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sEspeonTearyEyePal[] = INCBIN_U8("graphics/portraits/espeon/TearyEye.pal");
 static const u8 sEspeonTearyEyeGfx[] = INCBIN_U8("graphics/portraits/espeon/TearyEye.at4px");
+#else
+#define sEspeonTearyEyePal sEspeonNormalPal
+#define sEspeonTearyEyeGfx sEspeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sEspeonDeterminedPal[] = INCBIN_U8("graphics/portraits/espeon/Determined.pal");
 static const u8 sEspeonDeterminedGfx[] = INCBIN_U8("graphics/portraits/espeon/Determined.at4px");
+#else
+#define sEspeonDeterminedPal sEspeonNormalPal
+#define sEspeonDeterminedGfx sEspeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sEspeonJoyousPal[] = INCBIN_U8("graphics/portraits/espeon/Joyous.pal");
 static const u8 sEspeonJoyousGfx[] = INCBIN_U8("graphics/portraits/espeon/Joyous.at4px");
+#else
+#define sEspeonJoyousPal sEspeonNormalPal
+#define sEspeonJoyousGfx sEspeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sEspeonInspiredPal[] = INCBIN_U8("graphics/portraits/espeon/Inspired.pal");
 static const u8 sEspeonInspiredGfx[] = INCBIN_U8("graphics/portraits/espeon/Inspired.at4px");
+#else
+#define sEspeonInspiredPal sEspeonNormalPal
+#define sEspeonInspiredGfx sEspeonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sEspeonSurprisedPal[] = INCBIN_U8("graphics/portraits/espeon/Surprised.pal");
 static const u8 sEspeonSurprisedGfx[] = INCBIN_U8("graphics/portraits/espeon/Surprised.at4px");
+#else
+#define sEspeonSurprisedPal sEspeonNormalPal
+#define sEspeonSurprisedGfx sEspeonNormalGfx
+#endif
 
 static const PortraitGfx sEspeonPortraits = {
     .sprites = {
@@ -6531,30 +7761,90 @@ const SiroArchive gCustomKaoEspeon = { "SIRO", &sEspeonPortraits };
 
 static const u8 sUmbreonNormalPal[] = INCBIN_U8("graphics/portraits/umbreon/Normal.pal");
 static const u8 sUmbreonNormalGfx[] = INCBIN_U8("graphics/portraits/umbreon/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sUmbreonHappyPal[] = INCBIN_U8("graphics/portraits/umbreon/Happy.pal");
 static const u8 sUmbreonHappyGfx[] = INCBIN_U8("graphics/portraits/umbreon/Happy.at4px");
+#else
+#define sUmbreonHappyPal sUmbreonNormalPal
+#define sUmbreonHappyGfx sUmbreonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sUmbreonPainedPal[] = INCBIN_U8("graphics/portraits/umbreon/Pained.pal");
 static const u8 sUmbreonPainedGfx[] = INCBIN_U8("graphics/portraits/umbreon/Pained.at4px");
+#else
+#define sUmbreonPainedPal sUmbreonNormalPal
+#define sUmbreonPainedGfx sUmbreonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sUmbreonAngryPal[] = INCBIN_U8("graphics/portraits/umbreon/Angry.pal");
 static const u8 sUmbreonAngryGfx[] = INCBIN_U8("graphics/portraits/umbreon/Angry.at4px");
+#else
+#define sUmbreonAngryPal sUmbreonNormalPal
+#define sUmbreonAngryGfx sUmbreonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sUmbreonWorriedPal[] = INCBIN_U8("graphics/portraits/umbreon/Worried.pal");
 static const u8 sUmbreonWorriedGfx[] = INCBIN_U8("graphics/portraits/umbreon/Worried.at4px");
+#else
+#define sUmbreonWorriedPal sUmbreonNormalPal
+#define sUmbreonWorriedGfx sUmbreonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sUmbreonSadPal[] = INCBIN_U8("graphics/portraits/umbreon/Sad.pal");
 static const u8 sUmbreonSadGfx[] = INCBIN_U8("graphics/portraits/umbreon/Sad.at4px");
+#else
+#define sUmbreonSadPal sUmbreonNormalPal
+#define sUmbreonSadGfx sUmbreonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sUmbreonCryingPal[] = INCBIN_U8("graphics/portraits/umbreon/Crying.pal");
 static const u8 sUmbreonCryingGfx[] = INCBIN_U8("graphics/portraits/umbreon/Crying.at4px");
+#else
+#define sUmbreonCryingPal sUmbreonNormalPal
+#define sUmbreonCryingGfx sUmbreonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sUmbreonShoutingPal[] = INCBIN_U8("graphics/portraits/umbreon/Shouting.pal");
 static const u8 sUmbreonShoutingGfx[] = INCBIN_U8("graphics/portraits/umbreon/Shouting.at4px");
+#else
+#define sUmbreonShoutingPal sUmbreonNormalPal
+#define sUmbreonShoutingGfx sUmbreonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sUmbreonTearyEyePal[] = INCBIN_U8("graphics/portraits/umbreon/TearyEye.pal");
 static const u8 sUmbreonTearyEyeGfx[] = INCBIN_U8("graphics/portraits/umbreon/TearyEye.at4px");
+#else
+#define sUmbreonTearyEyePal sUmbreonNormalPal
+#define sUmbreonTearyEyeGfx sUmbreonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sUmbreonDeterminedPal[] = INCBIN_U8("graphics/portraits/umbreon/Determined.pal");
 static const u8 sUmbreonDeterminedGfx[] = INCBIN_U8("graphics/portraits/umbreon/Determined.at4px");
+#else
+#define sUmbreonDeterminedPal sUmbreonNormalPal
+#define sUmbreonDeterminedGfx sUmbreonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sUmbreonJoyousPal[] = INCBIN_U8("graphics/portraits/umbreon/Joyous.pal");
 static const u8 sUmbreonJoyousGfx[] = INCBIN_U8("graphics/portraits/umbreon/Joyous.at4px");
+#else
+#define sUmbreonJoyousPal sUmbreonNormalPal
+#define sUmbreonJoyousGfx sUmbreonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sUmbreonInspiredPal[] = INCBIN_U8("graphics/portraits/umbreon/Inspired.pal");
 static const u8 sUmbreonInspiredGfx[] = INCBIN_U8("graphics/portraits/umbreon/Inspired.at4px");
+#else
+#define sUmbreonInspiredPal sUmbreonNormalPal
+#define sUmbreonInspiredGfx sUmbreonNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sUmbreonSurprisedPal[] = INCBIN_U8("graphics/portraits/umbreon/Surprised.pal");
 static const u8 sUmbreonSurprisedGfx[] = INCBIN_U8("graphics/portraits/umbreon/Surprised.at4px");
+#else
+#define sUmbreonSurprisedPal sUmbreonNormalPal
+#define sUmbreonSurprisedGfx sUmbreonNormalGfx
+#endif
 
 static const PortraitGfx sUmbreonPortraits = {
     .sprites = {
@@ -8182,28 +9472,78 @@ const SiroArchive gCustomKaoSkyTreecko = { "SIRO", &sSkyTreeckoPortraits };
 #ifndef SKY_STORY
 static const u8 sGrovyleNormalPal[] = INCBIN_U8("graphics/portraits/grovyle/Normal.pal");
 static const u8 sGrovyleNormalGfx[] = INCBIN_U8("graphics/portraits/grovyle/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sGrovyleHappyPal[] = INCBIN_U8("graphics/portraits/grovyle/Happy.pal");
 static const u8 sGrovyleHappyGfx[] = INCBIN_U8("graphics/portraits/grovyle/Happy.at4px");
+#else
+#define sGrovyleHappyPal sGrovyleNormalPal
+#define sGrovyleHappyGfx sGrovyleNormalGfx
+#endif
 static const u8 sGrovylePainedPal[] = INCBIN_U8("graphics/portraits/grovyle/Pained.pal");
 static const u8 sGrovylePainedGfx[] = INCBIN_U8("graphics/portraits/grovyle/Pained.at4px");
+#ifndef SKY_STORY
 static const u8 sGrovyleAngryPal[] = INCBIN_U8("graphics/portraits/grovyle/Angry.pal");
 static const u8 sGrovyleAngryGfx[] = INCBIN_U8("graphics/portraits/grovyle/Angry.at4px");
+#else
+#define sGrovyleAngryPal sGrovyleNormalPal
+#define sGrovyleAngryGfx sGrovyleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGrovyleWorriedPal[] = INCBIN_U8("graphics/portraits/grovyle/Worried.pal");
 static const u8 sGrovyleWorriedGfx[] = INCBIN_U8("graphics/portraits/grovyle/Worried.at4px");
+#else
+#define sGrovyleWorriedPal sGrovyleNormalPal
+#define sGrovyleWorriedGfx sGrovyleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGrovyleSadPal[] = INCBIN_U8("graphics/portraits/grovyle/Sad.pal");
 static const u8 sGrovyleSadGfx[] = INCBIN_U8("graphics/portraits/grovyle/Sad.at4px");
+#else
+#define sGrovyleSadPal sGrovyleNormalPal
+#define sGrovyleSadGfx sGrovyleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGrovyleCryingPal[] = INCBIN_U8("graphics/portraits/grovyle/Crying.pal");
 static const u8 sGrovyleCryingGfx[] = INCBIN_U8("graphics/portraits/grovyle/Crying.at4px");
+#else
+#define sGrovyleCryingPal sGrovyleNormalPal
+#define sGrovyleCryingGfx sGrovyleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGrovyleShoutingPal[] = INCBIN_U8("graphics/portraits/grovyle/Shouting.pal");
 static const u8 sGrovyleShoutingGfx[] = INCBIN_U8("graphics/portraits/grovyle/Shouting.at4px");
+#else
+#define sGrovyleShoutingPal sGrovyleNormalPal
+#define sGrovyleShoutingGfx sGrovyleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGrovyleTearyEyePal[] = INCBIN_U8("graphics/portraits/grovyle/TearyEye.pal");
 static const u8 sGrovyleTearyEyeGfx[] = INCBIN_U8("graphics/portraits/grovyle/TearyEye.at4px");
+#else
+#define sGrovyleTearyEyePal sGrovyleNormalPal
+#define sGrovyleTearyEyeGfx sGrovyleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGrovyleDeterminedPal[] = INCBIN_U8("graphics/portraits/grovyle/Determined.pal");
 static const u8 sGrovyleDeterminedGfx[] = INCBIN_U8("graphics/portraits/grovyle/Determined.at4px");
+#else
+#define sGrovyleDeterminedPal sGrovyleNormalPal
+#define sGrovyleDeterminedGfx sGrovyleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGrovyleJoyousPal[] = INCBIN_U8("graphics/portraits/grovyle/Joyous.pal");
 static const u8 sGrovyleJoyousGfx[] = INCBIN_U8("graphics/portraits/grovyle/Joyous.at4px");
+#else
+#define sGrovyleJoyousPal sGrovyleNormalPal
+#define sGrovyleJoyousGfx sGrovyleNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sGrovyleInspiredPal[] = INCBIN_U8("graphics/portraits/grovyle/Inspired.pal");
 static const u8 sGrovyleInspiredGfx[] = INCBIN_U8("graphics/portraits/grovyle/Inspired.at4px");
+#else
+#define sGrovyleInspiredPal sGrovyleNormalPal
+#define sGrovyleInspiredGfx sGrovyleNormalGfx
+#endif
 static const u8 sGrovyleSurprisedPal[] = INCBIN_U8("graphics/portraits/grovyle/Surprised.pal");
 static const u8 sGrovyleSurprisedGfx[] = INCBIN_U8("graphics/portraits/grovyle/Surprised.at4px");
 
@@ -8268,30 +9608,90 @@ const SiroArchive gCustomKaoSkyGrovyle = { "SIRO", &sSkyGrovylePortraits };
 
 static const u8 sSceptileNormalPal[] = INCBIN_U8("graphics/portraits/sceptile/Normal.pal");
 static const u8 sSceptileNormalGfx[] = INCBIN_U8("graphics/portraits/sceptile/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sSceptileHappyPal[] = INCBIN_U8("graphics/portraits/sceptile/Happy.pal");
 static const u8 sSceptileHappyGfx[] = INCBIN_U8("graphics/portraits/sceptile/Happy.at4px");
+#else
+#define sSceptileHappyPal sSceptileNormalPal
+#define sSceptileHappyGfx sSceptileNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSceptilePainedPal[] = INCBIN_U8("graphics/portraits/sceptile/Pained.pal");
 static const u8 sSceptilePainedGfx[] = INCBIN_U8("graphics/portraits/sceptile/Pained.at4px");
+#else
+#define sSceptilePainedPal sSceptileNormalPal
+#define sSceptilePainedGfx sSceptileNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSceptileAngryPal[] = INCBIN_U8("graphics/portraits/sceptile/Angry.pal");
 static const u8 sSceptileAngryGfx[] = INCBIN_U8("graphics/portraits/sceptile/Angry.at4px");
+#else
+#define sSceptileAngryPal sSceptileNormalPal
+#define sSceptileAngryGfx sSceptileNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSceptileWorriedPal[] = INCBIN_U8("graphics/portraits/sceptile/Worried.pal");
 static const u8 sSceptileWorriedGfx[] = INCBIN_U8("graphics/portraits/sceptile/Worried.at4px");
+#else
+#define sSceptileWorriedPal sSceptileNormalPal
+#define sSceptileWorriedGfx sSceptileNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSceptileSadPal[] = INCBIN_U8("graphics/portraits/sceptile/Sad.pal");
 static const u8 sSceptileSadGfx[] = INCBIN_U8("graphics/portraits/sceptile/Sad.at4px");
+#else
+#define sSceptileSadPal sSceptileNormalPal
+#define sSceptileSadGfx sSceptileNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSceptileCryingPal[] = INCBIN_U8("graphics/portraits/sceptile/Crying.pal");
 static const u8 sSceptileCryingGfx[] = INCBIN_U8("graphics/portraits/sceptile/Crying.at4px");
+#else
+#define sSceptileCryingPal sSceptileNormalPal
+#define sSceptileCryingGfx sSceptileNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSceptileShoutingPal[] = INCBIN_U8("graphics/portraits/sceptile/Shouting.pal");
 static const u8 sSceptileShoutingGfx[] = INCBIN_U8("graphics/portraits/sceptile/Shouting.at4px");
+#else
+#define sSceptileShoutingPal sSceptileNormalPal
+#define sSceptileShoutingGfx sSceptileNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSceptileTearyEyePal[] = INCBIN_U8("graphics/portraits/sceptile/TearyEye.pal");
 static const u8 sSceptileTearyEyeGfx[] = INCBIN_U8("graphics/portraits/sceptile/TearyEye.at4px");
+#else
+#define sSceptileTearyEyePal sSceptileNormalPal
+#define sSceptileTearyEyeGfx sSceptileNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSceptileDeterminedPal[] = INCBIN_U8("graphics/portraits/sceptile/Determined.pal");
 static const u8 sSceptileDeterminedGfx[] = INCBIN_U8("graphics/portraits/sceptile/Determined.at4px");
+#else
+#define sSceptileDeterminedPal sSceptileNormalPal
+#define sSceptileDeterminedGfx sSceptileNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSceptileJoyousPal[] = INCBIN_U8("graphics/portraits/sceptile/Joyous.pal");
 static const u8 sSceptileJoyousGfx[] = INCBIN_U8("graphics/portraits/sceptile/Joyous.at4px");
+#else
+#define sSceptileJoyousPal sSceptileNormalPal
+#define sSceptileJoyousGfx sSceptileNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSceptileInspiredPal[] = INCBIN_U8("graphics/portraits/sceptile/Inspired.pal");
 static const u8 sSceptileInspiredGfx[] = INCBIN_U8("graphics/portraits/sceptile/Inspired.at4px");
+#else
+#define sSceptileInspiredPal sSceptileNormalPal
+#define sSceptileInspiredGfx sSceptileNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSceptileSurprisedPal[] = INCBIN_U8("graphics/portraits/sceptile/Surprised.pal");
 static const u8 sSceptileSurprisedGfx[] = INCBIN_U8("graphics/portraits/sceptile/Surprised.at4px");
+#else
+#define sSceptileSurprisedPal sSceptileNormalPal
+#define sSceptileSurprisedGfx sSceptileNormalGfx
+#endif
 
 static const PortraitGfx sSceptilePortraits = {
     .sprites = {
@@ -8400,30 +9800,90 @@ const SiroArchive gCustomKaoSkyTorchic = { "SIRO", &sSkyTorchicPortraits };
 
 static const u8 sCombuskenNormalPal[] = INCBIN_U8("graphics/portraits/combusken/Normal.pal");
 static const u8 sCombuskenNormalGfx[] = INCBIN_U8("graphics/portraits/combusken/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sCombuskenHappyPal[] = INCBIN_U8("graphics/portraits/combusken/Happy.pal");
 static const u8 sCombuskenHappyGfx[] = INCBIN_U8("graphics/portraits/combusken/Happy.at4px");
+#else
+#define sCombuskenHappyPal sCombuskenNormalPal
+#define sCombuskenHappyGfx sCombuskenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCombuskenPainedPal[] = INCBIN_U8("graphics/portraits/combusken/Pained.pal");
 static const u8 sCombuskenPainedGfx[] = INCBIN_U8("graphics/portraits/combusken/Pained.at4px");
+#else
+#define sCombuskenPainedPal sCombuskenNormalPal
+#define sCombuskenPainedGfx sCombuskenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCombuskenAngryPal[] = INCBIN_U8("graphics/portraits/combusken/Angry.pal");
 static const u8 sCombuskenAngryGfx[] = INCBIN_U8("graphics/portraits/combusken/Angry.at4px");
+#else
+#define sCombuskenAngryPal sCombuskenNormalPal
+#define sCombuskenAngryGfx sCombuskenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCombuskenWorriedPal[] = INCBIN_U8("graphics/portraits/combusken/Worried.pal");
 static const u8 sCombuskenWorriedGfx[] = INCBIN_U8("graphics/portraits/combusken/Worried.at4px");
+#else
+#define sCombuskenWorriedPal sCombuskenNormalPal
+#define sCombuskenWorriedGfx sCombuskenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCombuskenSadPal[] = INCBIN_U8("graphics/portraits/combusken/Sad.pal");
 static const u8 sCombuskenSadGfx[] = INCBIN_U8("graphics/portraits/combusken/Sad.at4px");
+#else
+#define sCombuskenSadPal sCombuskenNormalPal
+#define sCombuskenSadGfx sCombuskenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCombuskenCryingPal[] = INCBIN_U8("graphics/portraits/combusken/Crying.pal");
 static const u8 sCombuskenCryingGfx[] = INCBIN_U8("graphics/portraits/combusken/Crying.at4px");
+#else
+#define sCombuskenCryingPal sCombuskenNormalPal
+#define sCombuskenCryingGfx sCombuskenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCombuskenShoutingPal[] = INCBIN_U8("graphics/portraits/combusken/Shouting.pal");
 static const u8 sCombuskenShoutingGfx[] = INCBIN_U8("graphics/portraits/combusken/Shouting.at4px");
+#else
+#define sCombuskenShoutingPal sCombuskenNormalPal
+#define sCombuskenShoutingGfx sCombuskenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCombuskenTearyEyePal[] = INCBIN_U8("graphics/portraits/combusken/TearyEye.pal");
 static const u8 sCombuskenTearyEyeGfx[] = INCBIN_U8("graphics/portraits/combusken/TearyEye.at4px");
+#else
+#define sCombuskenTearyEyePal sCombuskenNormalPal
+#define sCombuskenTearyEyeGfx sCombuskenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCombuskenDeterminedPal[] = INCBIN_U8("graphics/portraits/combusken/Determined.pal");
 static const u8 sCombuskenDeterminedGfx[] = INCBIN_U8("graphics/portraits/combusken/Determined.at4px");
+#else
+#define sCombuskenDeterminedPal sCombuskenNormalPal
+#define sCombuskenDeterminedGfx sCombuskenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCombuskenJoyousPal[] = INCBIN_U8("graphics/portraits/combusken/Joyous.pal");
 static const u8 sCombuskenJoyousGfx[] = INCBIN_U8("graphics/portraits/combusken/Joyous.at4px");
+#else
+#define sCombuskenJoyousPal sCombuskenNormalPal
+#define sCombuskenJoyousGfx sCombuskenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCombuskenInspiredPal[] = INCBIN_U8("graphics/portraits/combusken/Inspired.pal");
 static const u8 sCombuskenInspiredGfx[] = INCBIN_U8("graphics/portraits/combusken/Inspired.at4px");
+#else
+#define sCombuskenInspiredPal sCombuskenNormalPal
+#define sCombuskenInspiredGfx sCombuskenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sCombuskenSurprisedPal[] = INCBIN_U8("graphics/portraits/combusken/Surprised.pal");
 static const u8 sCombuskenSurprisedGfx[] = INCBIN_U8("graphics/portraits/combusken/Surprised.at4px");
+#else
+#define sCombuskenSurprisedPal sCombuskenNormalPal
+#define sCombuskenSurprisedGfx sCombuskenNormalGfx
+#endif
 
 static const PortraitGfx sCombuskenPortraits = {
     .sprites = {
@@ -8447,30 +9907,90 @@ const SiroArchive gCustomKaoCombusken = { "SIRO", &sCombuskenPortraits };
 
 static const u8 sBlazikenNormalPal[] = INCBIN_U8("graphics/portraits/blaziken/Normal.pal");
 static const u8 sBlazikenNormalGfx[] = INCBIN_U8("graphics/portraits/blaziken/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sBlazikenHappyPal[] = INCBIN_U8("graphics/portraits/blaziken/Happy.pal");
 static const u8 sBlazikenHappyGfx[] = INCBIN_U8("graphics/portraits/blaziken/Happy.at4px");
+#else
+#define sBlazikenHappyPal sBlazikenNormalPal
+#define sBlazikenHappyGfx sBlazikenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlazikenPainedPal[] = INCBIN_U8("graphics/portraits/blaziken/Pained.pal");
 static const u8 sBlazikenPainedGfx[] = INCBIN_U8("graphics/portraits/blaziken/Pained.at4px");
+#else
+#define sBlazikenPainedPal sBlazikenNormalPal
+#define sBlazikenPainedGfx sBlazikenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlazikenAngryPal[] = INCBIN_U8("graphics/portraits/blaziken/Angry.pal");
 static const u8 sBlazikenAngryGfx[] = INCBIN_U8("graphics/portraits/blaziken/Angry.at4px");
+#else
+#define sBlazikenAngryPal sBlazikenNormalPal
+#define sBlazikenAngryGfx sBlazikenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlazikenWorriedPal[] = INCBIN_U8("graphics/portraits/blaziken/Worried.pal");
 static const u8 sBlazikenWorriedGfx[] = INCBIN_U8("graphics/portraits/blaziken/Worried.at4px");
+#else
+#define sBlazikenWorriedPal sBlazikenNormalPal
+#define sBlazikenWorriedGfx sBlazikenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlazikenSadPal[] = INCBIN_U8("graphics/portraits/blaziken/Sad.pal");
 static const u8 sBlazikenSadGfx[] = INCBIN_U8("graphics/portraits/blaziken/Sad.at4px");
+#else
+#define sBlazikenSadPal sBlazikenNormalPal
+#define sBlazikenSadGfx sBlazikenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlazikenCryingPal[] = INCBIN_U8("graphics/portraits/blaziken/Crying.pal");
 static const u8 sBlazikenCryingGfx[] = INCBIN_U8("graphics/portraits/blaziken/Crying.at4px");
+#else
+#define sBlazikenCryingPal sBlazikenNormalPal
+#define sBlazikenCryingGfx sBlazikenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlazikenShoutingPal[] = INCBIN_U8("graphics/portraits/blaziken/Shouting.pal");
 static const u8 sBlazikenShoutingGfx[] = INCBIN_U8("graphics/portraits/blaziken/Shouting.at4px");
+#else
+#define sBlazikenShoutingPal sBlazikenNormalPal
+#define sBlazikenShoutingGfx sBlazikenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlazikenTearyEyePal[] = INCBIN_U8("graphics/portraits/blaziken/TearyEye.pal");
 static const u8 sBlazikenTearyEyeGfx[] = INCBIN_U8("graphics/portraits/blaziken/TearyEye.at4px");
+#else
+#define sBlazikenTearyEyePal sBlazikenNormalPal
+#define sBlazikenTearyEyeGfx sBlazikenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlazikenDeterminedPal[] = INCBIN_U8("graphics/portraits/blaziken/Determined.pal");
 static const u8 sBlazikenDeterminedGfx[] = INCBIN_U8("graphics/portraits/blaziken/Determined.at4px");
+#else
+#define sBlazikenDeterminedPal sBlazikenNormalPal
+#define sBlazikenDeterminedGfx sBlazikenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlazikenJoyousPal[] = INCBIN_U8("graphics/portraits/blaziken/Joyous.pal");
 static const u8 sBlazikenJoyousGfx[] = INCBIN_U8("graphics/portraits/blaziken/Joyous.at4px");
+#else
+#define sBlazikenJoyousPal sBlazikenNormalPal
+#define sBlazikenJoyousGfx sBlazikenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlazikenInspiredPal[] = INCBIN_U8("graphics/portraits/blaziken/Inspired.pal");
 static const u8 sBlazikenInspiredGfx[] = INCBIN_U8("graphics/portraits/blaziken/Inspired.at4px");
+#else
+#define sBlazikenInspiredPal sBlazikenNormalPal
+#define sBlazikenInspiredGfx sBlazikenNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sBlazikenSurprisedPal[] = INCBIN_U8("graphics/portraits/blaziken/Surprised.pal");
 static const u8 sBlazikenSurprisedGfx[] = INCBIN_U8("graphics/portraits/blaziken/Surprised.at4px");
+#else
+#define sBlazikenSurprisedPal sBlazikenNormalPal
+#define sBlazikenSurprisedGfx sBlazikenNormalGfx
+#endif
 
 static const PortraitGfx sBlazikenPortraits = {
     .sprites = {
@@ -8579,30 +10099,90 @@ const SiroArchive gCustomKaoSkyMudkip = { "SIRO", &sSkyMudkipPortraits };
 
 static const u8 sMarshtompNormalPal[] = INCBIN_U8("graphics/portraits/marshtomp/Normal.pal");
 static const u8 sMarshtompNormalGfx[] = INCBIN_U8("graphics/portraits/marshtomp/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sMarshtompHappyPal[] = INCBIN_U8("graphics/portraits/marshtomp/Happy.pal");
 static const u8 sMarshtompHappyGfx[] = INCBIN_U8("graphics/portraits/marshtomp/Happy.at4px");
+#else
+#define sMarshtompHappyPal sMarshtompNormalPal
+#define sMarshtompHappyGfx sMarshtompNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarshtompPainedPal[] = INCBIN_U8("graphics/portraits/marshtomp/Pained.pal");
 static const u8 sMarshtompPainedGfx[] = INCBIN_U8("graphics/portraits/marshtomp/Pained.at4px");
+#else
+#define sMarshtompPainedPal sMarshtompNormalPal
+#define sMarshtompPainedGfx sMarshtompNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarshtompAngryPal[] = INCBIN_U8("graphics/portraits/marshtomp/Angry.pal");
 static const u8 sMarshtompAngryGfx[] = INCBIN_U8("graphics/portraits/marshtomp/Angry.at4px");
+#else
+#define sMarshtompAngryPal sMarshtompNormalPal
+#define sMarshtompAngryGfx sMarshtompNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarshtompWorriedPal[] = INCBIN_U8("graphics/portraits/marshtomp/Worried.pal");
 static const u8 sMarshtompWorriedGfx[] = INCBIN_U8("graphics/portraits/marshtomp/Worried.at4px");
+#else
+#define sMarshtompWorriedPal sMarshtompNormalPal
+#define sMarshtompWorriedGfx sMarshtompNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarshtompSadPal[] = INCBIN_U8("graphics/portraits/marshtomp/Sad.pal");
 static const u8 sMarshtompSadGfx[] = INCBIN_U8("graphics/portraits/marshtomp/Sad.at4px");
+#else
+#define sMarshtompSadPal sMarshtompNormalPal
+#define sMarshtompSadGfx sMarshtompNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarshtompCryingPal[] = INCBIN_U8("graphics/portraits/marshtomp/Crying.pal");
 static const u8 sMarshtompCryingGfx[] = INCBIN_U8("graphics/portraits/marshtomp/Crying.at4px");
+#else
+#define sMarshtompCryingPal sMarshtompNormalPal
+#define sMarshtompCryingGfx sMarshtompNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarshtompShoutingPal[] = INCBIN_U8("graphics/portraits/marshtomp/Shouting.pal");
 static const u8 sMarshtompShoutingGfx[] = INCBIN_U8("graphics/portraits/marshtomp/Shouting.at4px");
+#else
+#define sMarshtompShoutingPal sMarshtompNormalPal
+#define sMarshtompShoutingGfx sMarshtompNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarshtompTearyEyePal[] = INCBIN_U8("graphics/portraits/marshtomp/TearyEye.pal");
 static const u8 sMarshtompTearyEyeGfx[] = INCBIN_U8("graphics/portraits/marshtomp/TearyEye.at4px");
+#else
+#define sMarshtompTearyEyePal sMarshtompNormalPal
+#define sMarshtompTearyEyeGfx sMarshtompNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarshtompDeterminedPal[] = INCBIN_U8("graphics/portraits/marshtomp/Determined.pal");
 static const u8 sMarshtompDeterminedGfx[] = INCBIN_U8("graphics/portraits/marshtomp/Determined.at4px");
+#else
+#define sMarshtompDeterminedPal sMarshtompNormalPal
+#define sMarshtompDeterminedGfx sMarshtompNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarshtompJoyousPal[] = INCBIN_U8("graphics/portraits/marshtomp/Joyous.pal");
 static const u8 sMarshtompJoyousGfx[] = INCBIN_U8("graphics/portraits/marshtomp/Joyous.at4px");
+#else
+#define sMarshtompJoyousPal sMarshtompNormalPal
+#define sMarshtompJoyousGfx sMarshtompNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarshtompInspiredPal[] = INCBIN_U8("graphics/portraits/marshtomp/Inspired.pal");
 static const u8 sMarshtompInspiredGfx[] = INCBIN_U8("graphics/portraits/marshtomp/Inspired.at4px");
+#else
+#define sMarshtompInspiredPal sMarshtompNormalPal
+#define sMarshtompInspiredGfx sMarshtompNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sMarshtompSurprisedPal[] = INCBIN_U8("graphics/portraits/marshtomp/Surprised.pal");
 static const u8 sMarshtompSurprisedGfx[] = INCBIN_U8("graphics/portraits/marshtomp/Surprised.at4px");
+#else
+#define sMarshtompSurprisedPal sMarshtompNormalPal
+#define sMarshtompSurprisedGfx sMarshtompNormalGfx
+#endif
 
 static const PortraitGfx sMarshtompPortraits = {
     .sprites = {
@@ -8626,30 +10206,90 @@ const SiroArchive gCustomKaoMarshtomp = { "SIRO", &sMarshtompPortraits };
 
 static const u8 sSwampertNormalPal[] = INCBIN_U8("graphics/portraits/swampert/Normal.pal");
 static const u8 sSwampertNormalGfx[] = INCBIN_U8("graphics/portraits/swampert/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sSwampertHappyPal[] = INCBIN_U8("graphics/portraits/swampert/Happy.pal");
 static const u8 sSwampertHappyGfx[] = INCBIN_U8("graphics/portraits/swampert/Happy.at4px");
+#else
+#define sSwampertHappyPal sSwampertNormalPal
+#define sSwampertHappyGfx sSwampertNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSwampertPainedPal[] = INCBIN_U8("graphics/portraits/swampert/Pained.pal");
 static const u8 sSwampertPainedGfx[] = INCBIN_U8("graphics/portraits/swampert/Pained.at4px");
+#else
+#define sSwampertPainedPal sSwampertNormalPal
+#define sSwampertPainedGfx sSwampertNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSwampertAngryPal[] = INCBIN_U8("graphics/portraits/swampert/Angry.pal");
 static const u8 sSwampertAngryGfx[] = INCBIN_U8("graphics/portraits/swampert/Angry.at4px");
+#else
+#define sSwampertAngryPal sSwampertNormalPal
+#define sSwampertAngryGfx sSwampertNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSwampertWorriedPal[] = INCBIN_U8("graphics/portraits/swampert/Worried.pal");
 static const u8 sSwampertWorriedGfx[] = INCBIN_U8("graphics/portraits/swampert/Worried.at4px");
+#else
+#define sSwampertWorriedPal sSwampertNormalPal
+#define sSwampertWorriedGfx sSwampertNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSwampertSadPal[] = INCBIN_U8("graphics/portraits/swampert/Sad.pal");
 static const u8 sSwampertSadGfx[] = INCBIN_U8("graphics/portraits/swampert/Sad.at4px");
+#else
+#define sSwampertSadPal sSwampertNormalPal
+#define sSwampertSadGfx sSwampertNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSwampertCryingPal[] = INCBIN_U8("graphics/portraits/swampert/Crying.pal");
 static const u8 sSwampertCryingGfx[] = INCBIN_U8("graphics/portraits/swampert/Crying.at4px");
+#else
+#define sSwampertCryingPal sSwampertNormalPal
+#define sSwampertCryingGfx sSwampertNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSwampertShoutingPal[] = INCBIN_U8("graphics/portraits/swampert/Shouting.pal");
 static const u8 sSwampertShoutingGfx[] = INCBIN_U8("graphics/portraits/swampert/Shouting.at4px");
+#else
+#define sSwampertShoutingPal sSwampertNormalPal
+#define sSwampertShoutingGfx sSwampertNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSwampertTearyEyePal[] = INCBIN_U8("graphics/portraits/swampert/TearyEye.pal");
 static const u8 sSwampertTearyEyeGfx[] = INCBIN_U8("graphics/portraits/swampert/TearyEye.at4px");
+#else
+#define sSwampertTearyEyePal sSwampertNormalPal
+#define sSwampertTearyEyeGfx sSwampertNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSwampertDeterminedPal[] = INCBIN_U8("graphics/portraits/swampert/Determined.pal");
 static const u8 sSwampertDeterminedGfx[] = INCBIN_U8("graphics/portraits/swampert/Determined.at4px");
+#else
+#define sSwampertDeterminedPal sSwampertNormalPal
+#define sSwampertDeterminedGfx sSwampertNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSwampertJoyousPal[] = INCBIN_U8("graphics/portraits/swampert/Joyous.pal");
 static const u8 sSwampertJoyousGfx[] = INCBIN_U8("graphics/portraits/swampert/Joyous.at4px");
+#else
+#define sSwampertJoyousPal sSwampertNormalPal
+#define sSwampertJoyousGfx sSwampertNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSwampertInspiredPal[] = INCBIN_U8("graphics/portraits/swampert/Inspired.pal");
 static const u8 sSwampertInspiredGfx[] = INCBIN_U8("graphics/portraits/swampert/Inspired.at4px");
+#else
+#define sSwampertInspiredPal sSwampertNormalPal
+#define sSwampertInspiredGfx sSwampertNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSwampertSurprisedPal[] = INCBIN_U8("graphics/portraits/swampert/Surprised.pal");
 static const u8 sSwampertSurprisedGfx[] = INCBIN_U8("graphics/portraits/swampert/Surprised.at4px");
+#else
+#define sSwampertSurprisedPal sSwampertNormalPal
+#define sSwampertSurprisedGfx sSwampertNormalGfx
+#endif
 
 static const PortraitGfx sSwampertPortraits = {
     .sprites = {
@@ -9929,30 +11569,90 @@ const SiroArchive gCustomKaoSkySkitty = { "SIRO", &sSkySkittyPortraits };
 
 static const u8 sDelcattyNormalPal[] = INCBIN_U8("graphics/portraits/delcatty/Normal.pal");
 static const u8 sDelcattyNormalGfx[] = INCBIN_U8("graphics/portraits/delcatty/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sDelcattyHappyPal[] = INCBIN_U8("graphics/portraits/delcatty/Happy.pal");
 static const u8 sDelcattyHappyGfx[] = INCBIN_U8("graphics/portraits/delcatty/Happy.at4px");
+#else
+#define sDelcattyHappyPal sDelcattyNormalPal
+#define sDelcattyHappyGfx sDelcattyNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sDelcattyPainedPal[] = INCBIN_U8("graphics/portraits/delcatty/Pained.pal");
 static const u8 sDelcattyPainedGfx[] = INCBIN_U8("graphics/portraits/delcatty/Pained.at4px");
+#else
+#define sDelcattyPainedPal sDelcattyNormalPal
+#define sDelcattyPainedGfx sDelcattyNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sDelcattyAngryPal[] = INCBIN_U8("graphics/portraits/delcatty/Angry.pal");
 static const u8 sDelcattyAngryGfx[] = INCBIN_U8("graphics/portraits/delcatty/Angry.at4px");
+#else
+#define sDelcattyAngryPal sDelcattyNormalPal
+#define sDelcattyAngryGfx sDelcattyNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sDelcattyWorriedPal[] = INCBIN_U8("graphics/portraits/delcatty/Worried.pal");
 static const u8 sDelcattyWorriedGfx[] = INCBIN_U8("graphics/portraits/delcatty/Worried.at4px");
+#else
+#define sDelcattyWorriedPal sDelcattyNormalPal
+#define sDelcattyWorriedGfx sDelcattyNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sDelcattySadPal[] = INCBIN_U8("graphics/portraits/delcatty/Sad.pal");
 static const u8 sDelcattySadGfx[] = INCBIN_U8("graphics/portraits/delcatty/Sad.at4px");
+#else
+#define sDelcattySadPal sDelcattyNormalPal
+#define sDelcattySadGfx sDelcattyNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sDelcattyCryingPal[] = INCBIN_U8("graphics/portraits/delcatty/Crying.pal");
 static const u8 sDelcattyCryingGfx[] = INCBIN_U8("graphics/portraits/delcatty/Crying.at4px");
+#else
+#define sDelcattyCryingPal sDelcattyNormalPal
+#define sDelcattyCryingGfx sDelcattyNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sDelcattyShoutingPal[] = INCBIN_U8("graphics/portraits/delcatty/Shouting.pal");
 static const u8 sDelcattyShoutingGfx[] = INCBIN_U8("graphics/portraits/delcatty/Shouting.at4px");
+#else
+#define sDelcattyShoutingPal sDelcattyNormalPal
+#define sDelcattyShoutingGfx sDelcattyNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sDelcattyTearyEyePal[] = INCBIN_U8("graphics/portraits/delcatty/TearyEye.pal");
 static const u8 sDelcattyTearyEyeGfx[] = INCBIN_U8("graphics/portraits/delcatty/TearyEye.at4px");
+#else
+#define sDelcattyTearyEyePal sDelcattyNormalPal
+#define sDelcattyTearyEyeGfx sDelcattyNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sDelcattyDeterminedPal[] = INCBIN_U8("graphics/portraits/delcatty/Determined.pal");
 static const u8 sDelcattyDeterminedGfx[] = INCBIN_U8("graphics/portraits/delcatty/Determined.at4px");
+#else
+#define sDelcattyDeterminedPal sDelcattyNormalPal
+#define sDelcattyDeterminedGfx sDelcattyNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sDelcattyJoyousPal[] = INCBIN_U8("graphics/portraits/delcatty/Joyous.pal");
 static const u8 sDelcattyJoyousGfx[] = INCBIN_U8("graphics/portraits/delcatty/Joyous.at4px");
+#else
+#define sDelcattyJoyousPal sDelcattyNormalPal
+#define sDelcattyJoyousGfx sDelcattyNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sDelcattyInspiredPal[] = INCBIN_U8("graphics/portraits/delcatty/Inspired.pal");
 static const u8 sDelcattyInspiredGfx[] = INCBIN_U8("graphics/portraits/delcatty/Inspired.at4px");
+#else
+#define sDelcattyInspiredPal sDelcattyNormalPal
+#define sDelcattyInspiredGfx sDelcattyNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sDelcattySurprisedPal[] = INCBIN_U8("graphics/portraits/delcatty/Surprised.pal");
 static const u8 sDelcattySurprisedGfx[] = INCBIN_U8("graphics/portraits/delcatty/Surprised.at4px");
+#else
+#define sDelcattySurprisedPal sDelcattyNormalPal
+#define sDelcattySurprisedGfx sDelcattyNormalGfx
+#endif
 
 static const PortraitGfx sDelcattyPortraits = {
     .sprites = {
@@ -10641,28 +12341,73 @@ const SiroArchive gCustomKaoGrumpig = { "SIRO", &sGrumpigPortraits };
 #ifndef SKY_STORY
 static const u8 sSpindaNormalPal[] = INCBIN_U8("graphics/portraits/spinda/Normal.pal");
 static const u8 sSpindaNormalGfx[] = INCBIN_U8("graphics/portraits/spinda/Normal.at4px");
+#ifndef SKY_STORY
 static const u8 sSpindaHappyPal[] = INCBIN_U8("graphics/portraits/spinda/Happy.pal");
 static const u8 sSpindaHappyGfx[] = INCBIN_U8("graphics/portraits/spinda/Happy.at4px");
+#else
+#define sSpindaHappyPal sSpindaNormalPal
+#define sSpindaHappyGfx sSpindaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSpindaPainedPal[] = INCBIN_U8("graphics/portraits/spinda/Pained.pal");
 static const u8 sSpindaPainedGfx[] = INCBIN_U8("graphics/portraits/spinda/Pained.at4px");
+#else
+#define sSpindaPainedPal sSpindaNormalPal
+#define sSpindaPainedGfx sSpindaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSpindaAngryPal[] = INCBIN_U8("graphics/portraits/spinda/Angry.pal");
 static const u8 sSpindaAngryGfx[] = INCBIN_U8("graphics/portraits/spinda/Angry.at4px");
+#else
+#define sSpindaAngryPal sSpindaNormalPal
+#define sSpindaAngryGfx sSpindaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSpindaWorriedPal[] = INCBIN_U8("graphics/portraits/spinda/Worried.pal");
 static const u8 sSpindaWorriedGfx[] = INCBIN_U8("graphics/portraits/spinda/Worried.at4px");
+#else
+#define sSpindaWorriedPal sSpindaNormalPal
+#define sSpindaWorriedGfx sSpindaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSpindaSadPal[] = INCBIN_U8("graphics/portraits/spinda/Sad.pal");
 static const u8 sSpindaSadGfx[] = INCBIN_U8("graphics/portraits/spinda/Sad.at4px");
+#else
+#define sSpindaSadPal sSpindaNormalPal
+#define sSpindaSadGfx sSpindaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSpindaCryingPal[] = INCBIN_U8("graphics/portraits/spinda/Crying.pal");
 static const u8 sSpindaCryingGfx[] = INCBIN_U8("graphics/portraits/spinda/Crying.at4px");
+#else
+#define sSpindaCryingPal sSpindaNormalPal
+#define sSpindaCryingGfx sSpindaNormalGfx
+#endif
 static const u8 sSpindaShoutingPal[] = INCBIN_U8("graphics/portraits/spinda/Shouting.pal");
 static const u8 sSpindaShoutingGfx[] = INCBIN_U8("graphics/portraits/spinda/Shouting.at4px");
+#ifndef SKY_STORY
 static const u8 sSpindaTearyEyePal[] = INCBIN_U8("graphics/portraits/spinda/TearyEye.pal");
 static const u8 sSpindaTearyEyeGfx[] = INCBIN_U8("graphics/portraits/spinda/TearyEye.at4px");
+#else
+#define sSpindaTearyEyePal sSpindaNormalPal
+#define sSpindaTearyEyeGfx sSpindaNormalGfx
+#endif
+#ifndef SKY_STORY
 static const u8 sSpindaDeterminedPal[] = INCBIN_U8("graphics/portraits/spinda/Determined.pal");
 static const u8 sSpindaDeterminedGfx[] = INCBIN_U8("graphics/portraits/spinda/Determined.at4px");
+#else
+#define sSpindaDeterminedPal sSpindaNormalPal
+#define sSpindaDeterminedGfx sSpindaNormalGfx
+#endif
 static const u8 sSpindaJoyousPal[] = INCBIN_U8("graphics/portraits/spinda/Joyous.pal");
 static const u8 sSpindaJoyousGfx[] = INCBIN_U8("graphics/portraits/spinda/Joyous.at4px");
+#ifndef SKY_STORY
 static const u8 sSpindaInspiredPal[] = INCBIN_U8("graphics/portraits/spinda/Inspired.pal");
 static const u8 sSpindaInspiredGfx[] = INCBIN_U8("graphics/portraits/spinda/Inspired.at4px");
+#else
+#define sSpindaInspiredPal sSpindaNormalPal
+#define sSpindaInspiredGfx sSpindaNormalGfx
+#endif
 static const u8 sSpindaSurprisedPal[] = INCBIN_U8("graphics/portraits/spinda/Surprised.pal");
 static const u8 sSpindaSurprisedGfx[] = INCBIN_U8("graphics/portraits/spinda/Surprised.at4px");
 

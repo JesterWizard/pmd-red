@@ -795,10 +795,8 @@ extern const u8 gFileED1311Am[];
 extern const u8 gFileED1411A[];
 extern const u8 gFileED1411Ac[];
 extern const u8 gFileED1411Am[];
-extern const u8 gFileEW0002A[];
 extern const u8 gFileEW0002Ac[];
 extern const u8 gFileEW0002Am[];
-extern const u8 gFileEW0003A[];
 extern const u8 gFileEW0003Ac[];
 extern const u8 gFileEW0003Am[];
 extern const u8 gFileED1412A[];
@@ -814,7 +812,6 @@ extern const u8 gFileEV1403Am[];
 extern const u8 gFileEV1404A[];
 extern const u8 gFileEV1404Ac[];
 extern const u8 gFileEV1404Am[];
-extern const u8 gFileEW0004A[];
 extern const u8 gFileEW0004Ac[];
 extern const u8 gFileEW0004Am[];
 extern const u8 gFileED1611A[];
@@ -847,11 +844,8 @@ extern const u8 gFileEV1501Am[];
 extern const u8 gFileEV1502A[];
 extern const u8 gFileEV1502Ac[];
 extern const u8 gFileEV1502Am[];
-extern const u8 gFileEW0005A[];
 extern const u8 gFileEW0005Ac[];
 extern const u8 gFileEW0005Am[];
-extern const u8 gFileEP0103A[];
-extern const u8 gFileEP0103A1[];
 extern const u8 gFileEP0103Ac[];
 extern const u8 gFileEP0103Am[];
 extern const u8 gFileET0101A1[];
@@ -941,9 +935,6 @@ extern const u8 gFileEH0199D1[];
 extern const u8 gFileEH0199Dc[];
 extern const u8 gFileEH0199Dm[];
 extern const u8 gFileEH0199E[];
-extern const u8 gFileEH0199E1[];
-extern const u8 gFileEH0199Ec[];
-extern const u8 gFileEH0199Em[];
 extern const u8 gFileEH0299A[];
 extern const u8 gFileEH0299A1[];
 extern const u8 gFileEH0299Ac[];
@@ -971,8 +962,6 @@ extern const u8 gFileEV2102A[];
 extern const u8 gFileEV2102Ac[];
 extern const u8 gFileEV2102Am[];
 extern const u8 gFileEV2102B[];
-extern const u8 gFileEV2102Bc[];
-extern const u8 gFileEV2102Bm[];
 extern const u8 gFileEV2203A[];
 extern const u8 gFileEV2203Ac[];
 extern const u8 gFileEV2203Am[];
@@ -1134,11 +1123,7 @@ extern const u8 gFileED7322Am[];
 extern const u8 gFileED7323A[];
 extern const u8 gFileED7323Ac[];
 extern const u8 gFileED7323Am[];
-extern const u8 gFileED7324A[];
-extern const u8 gFileED7324Ac[];
 extern const u8 gFileED7324Am[];
-extern const u8 gFileED7325A[];
-extern const u8 gFileED7325Ac[];
 extern const u8 gFileED7325Am[];
 extern const u8 gFileED7326A[];
 extern const u8 gFileED7326Ac[];
@@ -3202,11 +3187,11 @@ const File gGroundFiles[GROUND_FILES_COUNT] = {
     [592] = { "ED7323A", &gFileED7323A, },
     [593] = { "ED7323Ac", &gFileED7323Ac, },
     [594] = { "ED7323Am", &gFileED7323Am, },
-    [595] = { "ED7324A", &gFileED7324A, },
-    [596] = { "ED7324Ac", &gFileED7324Ac, },
+    [595] = { "ED7324A", &gFileED7323A, }, /* alias: data/map_bg/ED7324A.bpl */
+    [596] = { "ED7324Ac", &gFileED7323Ac, }, /* alias: data/map_bg/ED7324Ac.bpc */
     [597] = { "ED7324Am", &gFileED7324Am, },
-    [598] = { "ED7325A", &gFileED7325A, },
-    [599] = { "ED7325Ac", &gFileED7325Ac, },
+    [598] = { "ED7325A", &gFileED7323A, }, /* alias: data/map_bg/ED7325A.bpl */
+    [599] = { "ED7325Ac", &gFileED7323Ac, }, /* alias: data/map_bg/ED7325Ac.bpc */
     [600] = { "ED7325Am", &gFileED7325Am, },
     [601] = { "ED7326A", &gFileED7326A, },
     [602] = { "ED7326Ac", &gFileED7326Ac, },
@@ -3288,9 +3273,9 @@ const File gGroundFiles[GROUND_FILES_COUNT] = {
     [678] = { "EH0199Dc", &gFileEH0199Dc, },
     [679] = { "EH0199Dm", &gFileEH0199Dm, },
     [680] = { "EH0199E", &gFileEH0199E, },
-    [681] = { "EH0199E1", &gFileEH0199E1, },
-    [682] = { "EH0199Ec", &gFileEH0199Ec, },
-    [683] = { "EH0199Em", &gFileEH0199Em, },
+    [681] = { "EH0199E1", &gFileEH0199D1, }, /* alias: data/map_bg_anim/EH0199E1.bpa */
+    [682] = { "EH0199Ec", &gFileEH0199Dc, }, /* alias: data/map_bg/EH0199Ec.bpc */
+    [683] = { "EH0199Em", &gFileEH0199Dm, }, /* alias: data/map_bg_lz/EH0199Em.bma.lz */
     [684] = { "EH0299A", &gFileEH0299A, },
     [685] = { "EH0299A1", &gFileEH0299A1, },
     [686] = { "EH0299Ac", &gFileEH0299Ac, },
@@ -3310,8 +3295,8 @@ const File gGroundFiles[GROUND_FILES_COUNT] = {
     [700] = { "EP0102A1", &gFileEP0102A1, },
     [701] = { "EP0102Ac", &gFileEP0102Ac, },
     [702] = { "EP0102Am", &gFileEP0102Am, },
-    [703] = { "EP0103A", &gFileEP0103A, },
-    [704] = { "EP0103A1", &gFileEP0103A1, },
+    [703] = { "EP0103A", &gFileEP0101A, }, /* alias: data/map_bg/EP0103A.bpl */
+    [704] = { "EP0103A1", &gFileEP0101A1, }, /* alias: data/map_bg_anim/EP0103A1.bpa */
     [705] = { "EP0103Ac", &gFileEP0103Ac, },
     [706] = { "EP0103Am", &gFileEP0103Am, },
     [707] = { "EP0104A", &gFileEP0104A, },
@@ -3516,8 +3501,8 @@ const File gGroundFiles[GROUND_FILES_COUNT] = {
     [906] = { "EV2102Ac", &gFileEV2102Ac, },
     [907] = { "EV2102Am", &gFileEV2102Am, },
     [908] = { "EV2102B", &gFileEV2102B, },
-    [909] = { "EV2102Bc", &gFileEV2102Bc, },
-    [910] = { "EV2102Bm", &gFileEV2102Bm, },
+    [909] = { "EV2102Bc", &gFileEV2102Ac, }, /* alias: data/map_bg_lz/EV2102Bc.bpc.tlz */
+    [910] = { "EV2102Bm", &gFileEV2102Am, }, /* alias: data/map_bg_lz/EV2102Bm.bma.lz */
     [911] = { "EV2203A", &gFileEV2203A, },
     [912] = { "EV2203Ac", &gFileEV2203Ac, },
     [913] = { "EV2203Am", &gFileEV2203Am, },
@@ -3583,16 +3568,16 @@ const File gGroundFiles[GROUND_FILES_COUNT] = {
     [973] = { "EV3703A", &gFileEV3703A, },
     [974] = { "EV3703Ac", &gFileEV3703Ac, },
     [975] = { "EV3703Am", &gFileEV3703Am, },
-    [976] = { "EW0002A", &gFileEW0002A, },
+    [976] = { "EW0002A", &gFileES0101A, }, /* alias: data/map_bg/EW0002A.bpl */
     [977] = { "EW0002Ac", &gFileEW0002Ac, },
     [978] = { "EW0002Am", &gFileEW0002Am, },
-    [979] = { "EW0003A", &gFileEW0003A, },
+    [979] = { "EW0003A", &gFileES0101A, }, /* alias: data/map_bg/EW0003A.bpl */
     [980] = { "EW0003Ac", &gFileEW0003Ac, },
     [981] = { "EW0003Am", &gFileEW0003Am, },
-    [982] = { "EW0004A", &gFileEW0004A, },
+    [982] = { "EW0004A", &gFileES0101A, }, /* alias: data/map_bg/EW0004A.bpl */
     [983] = { "EW0004Ac", &gFileEW0004Ac, },
     [984] = { "EW0004Am", &gFileEW0004Am, },
-    [985] = { "EW0005A", &gFileEW0005A, },
+    [985] = { "EW0005A", &gFileES0101A, }, /* alias: data/map_bg/EW0005A.bpl */
     [986] = { "EW0005Ac", &gFileEW0005Ac, },
     [987] = { "EW0005Am", &gFileEW0005Am, },
     [988] = { "EX1602A", &gFileEX1602A, },

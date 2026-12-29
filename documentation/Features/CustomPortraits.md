@@ -23,6 +23,12 @@ Toggle: `gRuntimeConfig.custom_portraits` in [`configs/runtime.c`](../../configs
 | `TRUE` (default) | Prefer `ckaoNNN` from `gCustomPortraitArchive` when that pack has the emotion; otherwise vanilla `kaoNNN`. Single-emotion loaders (`GetDialogueSpriteDataPtrForEmotion`, etc.) fall back to vanilla if the custom file fails to open or lacks that emotion’s gfx. |
 | `FALSE` | Vanilla `kaoNNN` / `dialogueSprites` only |
 
+**Sky demake:** only faces that are PMD2's own art are linked. The rest
+(listed in `tools/portraits_not_pmd2.txt`, written by
+`tools/find_non_pmd2_portraits.py baserom.nds`) are the other emotions of the
+starter evolutions and similar, which PMD2 does not have; those slots show the
+species' Normal face.
+
 Portraits credit the SpriteCollab contributors listed in each folder’s `credits.txt`.
 
 ---
