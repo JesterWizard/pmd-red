@@ -126,7 +126,10 @@ def black_prompts(s):
 # (the us31.sss layers their supervision_Station calls load)
 LEVELS = {"SKY_SHAYMIN_VILLAGE": "D73P11A", **{f"SKY_PEAK_STATION_{n}": f"D73P2{n}A" for n in range(1, 9)},
           "SKY_PEAK_SUMMIT_WAY": "D73P29A"}
-ARRIVALS = {5: [47], 9: None, 12: None, 15: None, 18: None, 24: None, 27: None, 36: None}
+ARRIVALS = {5: [47], 9: None, 12: None, 15: None, 18: None, 20: None, 24: None, 27: None, 36: None}
+# The odd stations' stall keepers and the summit way's Delibird are for the free roam
+# only: EoS's scenes do not show them.
+ROAM_ONLY = ("NPC_PINPUKU", "NPC_WATAKKO", "NPC_DONMERU", "NPC_DERIBAADO")
 FACING = {"Down": "SOUTH", "DownRight": "SOUTHEAST", "Right": "EAST", "UpRight": "NORTHEAST", "Up": "NORTH",
           "UpLeft": "NORTHWEST", "Left": "WEST", "DownLeft": "SOUTHWEST"}
 
@@ -161,7 +164,7 @@ def station_details(s, rom_path):
         for layer in found:
             for i, x in enumerate(layer.actors):
                 name = x.actor.name
-                if name.startswith(("PLAYER", "ADVENTURE")):
+                if name.startswith(("PLAYER", "ADVENTURE")) or name in ROAM_ONLY:
                     continue
                 sname = f"{g}_s0_roam{len(scripts.split('script ')) - 1}"
                 if name == "OBJECT002":
@@ -218,7 +221,8 @@ def world_map(s):
 
 def clear_of_text(s):
     """The team stands where the text box does not cover it: a station camera that leaves them
-    low is moved down, which raises everyone on screen."""
+    low is moved down, which raises everyone on screen, but never so far that the scene's
+    other Pokemon leave the top of it."""
     for m in list(re.finditer(r"^script (g\d+)_s0_station\b.*?^end$", s, re.M | re.S)):
         g, station = m.group(1), m.group(0)
         cam = re.search(r"SKY_CAMERA_SET x=\d+ y=(\d+)", station)
@@ -228,8 +232,10 @@ def clear_of_text(s):
         low = max(int(float(y) * 8) for y in team) - int(cam.group(1))
         if not 100 < low < 200:
             continue
+        others = [int(float(y) * 8) for y in re.findall(rf"actor kind=\S+ [^\n]* y=([\d.]+) script={g}_\w+", s)]
+        move = max(0, min(low - 96, min(others) - 24 - int(cam.group(1))))
         s = s.replace(station, re.sub(r"(SKY_CAMERA_SET x=\d+ y=)(\d+)",
-                                      lambda c: f"{c.group(1)}{int(c.group(2)) + low - 96}", station))
+                                      lambda c: f"{c.group(1)}{int(c.group(2)) + move}", station, count=1))
     return s
 
 
@@ -838,24 +844,50 @@ def insert_group(s, body, rows, g):
 def split_worldmap(s):
     """g4 (s31a0104) at its world map moment: the scene stops at the fade-out,
     group 52 shows the marked world map with the message over it (as chapter
-    4's g6), and group 64 goes on in the cafe."""
+    4's g6), and group 64 goes on in the cafe. Each actor's script is cut at
+    the same moment: the cues sent before it stay in g4, the rest go to g64."""
     chunk = group_chunk(s, 4)
-    lines = chunk.split("\n")
-    i = next(k for k, ln in enumerate(lines) if "# eos: worldmap_SetMode(4);" in ln)
-    head = lines[:i]
-    a = next(k for k, ln in enumerate(head) if ln.startswith("script g4_s0_station"))
-    g4 = "\n".join(head[:a] + head[a:i] + ["    RET", "end", ""])
-    # group 64: the rest of the scene, in the cafe as it loads fresh
-    names = [ln for ln in head[a:] if ln.strip().startswith("UPDATE_NAME")]
-    r = next(k for k, ln in enumerate(lines) if ln.strip().startswith("AWAIT_CUE_COND 68"))
-    tail = lines[r:]
-    g64_lines = [f"# group 64: EoS s31a0104 (P01P01A) continued, after the world map (skypeak/station.py)", "",
-                 "script g64_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07",
-                 "    DEBUGINFO", "    SET_PLACE_MODE 1", "    FADE_OUT wait=TRUE frames=0"] + names + [
-                 "    SELECT_MAP SKY_SPINDA_CAFE_PEAK", "    SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)"] + tail
-    g64 = "\n".join(x.replace("g4_", "g64_") for x in g64_lines)
-    g64 = g64.replace("     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)",
-                      "    SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)")
+    blocks = re.findall(r"^script (g4_\w+)([^\n]*)\n(.*?)^end$", chunk, re.M | re.S)
+    station = blocks[0][2].rstrip("\n").split("\n")
+    assert blocks[0][0] == "g4_s0_station"
+    i = next(k for k, ln in enumerate(station) if "# eos: worldmap_SetMode(4);" in ln)
+    r = next(k for k in range(i, len(station)) if station[k].strip().startswith("AWAIT_CUE_COND 68"))
+    head, tail = station[:i], station[r:]
+    # ALERT_CUE and the station's AWAIT_CUE_COND each release one AWAIT_CUE
+    alerts = [ln.split()[1] for ln in head if ln.strip().startswith(("ALERT_CUE ", "AWAIT_CUE_COND "))]
+    names = [ln for ln in station if ln.strip().startswith("UPDATE_NAME")]
+
+    def script(name, attrs, body):
+        return "\n".join([f"script {name}{attrs}"] + body + ["end", ""])
+
+    # the cafe's loading lines again: every layer of actors, and the camera
+    load = [ln for ln in head if ln.strip().startswith(("SELECT_LIVES", "SKY_CAMERA_SET"))]
+    load = load[:next((k + 1 for k, ln in enumerate(load) if ln.strip().startswith("SKY_CAMERA")), len(load))]
+    g4 = [script(blocks[0][0], blocks[0][1], head + ["    RET"])]
+    g64 = [script("g64_s0_station", blocks[0][1],
+                  ["    DEBUGINFO", "    SET_PLACE_MODE 1", "    FADE_OUT wait=TRUE frames=0"] + names +
+                  ["    SELECT_MAP SKY_SPINDA_CAFE_PEAK",
+                   "    SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)"] + load + tail)]
+    for name, attrs, body in blocks[1:]:
+        lines = body.rstrip("\n").split("\n")
+        waits = [k for k, ln in enumerate(lines) if ln.strip().startswith("AWAIT_CUE ")]
+        first = waits[0] if waits else len(lines)
+        done = alerts.count(lines[first].split()[1]) if waits else 0
+        cut = waits[done] if done < len(waits) else len(lines)
+        setup, before, after = lines[:first], lines[first:cut], lines[cut:]
+        # up to the next wait, which the fade-out never ends
+        g4.append(script(name, attrs, setup + before + after[:1] + ["    HALT"]))
+        state = {}   # the pose the cues before the map left it in
+        for ln in before:
+            op = ln.split()[0]
+            if op in ("SELECT_ANIMATION", "EMOTION_EFFECT") or op.startswith("ROTATE_TO"):
+                state["ROTATE" if op.startswith("ROTATE") else op] = ln
+        g64.append(script(name.replace("g4_", "g64_"), attrs, setup + list(state.values()) + (after or ["    HALT"])))
+    lives = re.findall(r"^actors g4_\w+\n.*?^end$", chunk, re.M | re.S)
+    g4 += [x + "\n" for x in lives]
+    g64 += [x.replace("g4_", "g64_") + "\n" for x in lives]
+    g4 = "# group 4: " + chunk.split("# group 4: ", 1)[1].split("\nscript ", 1)[0] + "\n" + "\n".join(g4)
+    g64 = "\n".join([f"# group 64: EoS s31a0104 (P01P01A) continued, after the world map (skypeak/station.py)", ""] + g64)
     # the world map group itself
     g52 = """# group 52: EoS s31a0104 (S01P01A)
 # ------------------------------------------------------------------------
@@ -884,12 +916,9 @@ end
     a = s.index("# group 4:")
     b = s.index("# group 5:", a)
     s = s[:a] + g4 + "\n# " + "-" * 72 + "\n" + g52 + "# " + "-" * 72 + "\n" + g64 + "\n" + s[b:]
-    # group 64's actors and objects are g4's, renamed (in the chunk above);
-    # its sectors block is g4's, renamed; g4's own is left empty (its actors
-    # went with the continuation)
+    # group 64's actors and objects are g4's, renamed
     sec64 = sectors_block(s, 4).replace("g4_", "g64_").replace("sectors g4\n", "sectors g64\n") \
         .replace("station=4", "station=64")
-    s = re.sub(r"^sectors g4\n.*?^end$", "sectors g4\n    sector station=4\nend", s, count=1, flags=re.M | re.S)
     a = s.index("\ngroups\n")
     s = s[:a] + "\n" + sec64 + "\nsectors g52\n    sector station=52\nend\n" + s[a:]
     for g in (52, 64):

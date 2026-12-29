@@ -2429,6 +2429,9 @@ def skypeak(run):
         return bool(reset)
 
     def climb_to(map_name, tx, ty, sub=None):
+        if map_name == "MAP_SKY_PEAK_STATION_6":   # the 5th Station's Jumpluff is in the straight line
+            yield from ch3_goto(d, 31, 27, limit=2500)
+            yield from ch3_goto(d, 31, 18, limit=2500)
         yield from _peak_walk_exit(d, game, tx, ty)
         cond = _peak_roam_at(game, map_name)
         if sub is not None:

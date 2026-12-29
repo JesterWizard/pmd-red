@@ -97,6 +97,12 @@ Fixed from it (`skypeak/station.py`, `eos_import.py`):
 * The stations' free-roam Pokémon, Kangaskhan Rock, stalls and the 8th
   station's campfire stand where EoS has them (`station_details`: `enter.sse`
   layers 0 and 10, and on arrival the `us31.sss` layers the script loads).
+* The odd stations' stall keepers and the summit way's Delibird are in the
+  free roams only, as on the DS (`ROAM_ONLY`); the 4th station's arrival
+  after the 1701 scene brings Zigzagoon and Octillery.
+* The café keeps its crowd up to the world map and brings it back after it
+  (`split_worldmap` cuts each actor's script at the same moment as the
+  station's). Without the actors' half the café scene hung.
 
 Still different:
 
