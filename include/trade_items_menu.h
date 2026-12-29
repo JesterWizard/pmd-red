@@ -33,7 +33,7 @@ enum TradeItemsModes
 
 struct TradeItem
 {
-    u8 itemId;
+    ItemId itemId; /* u16 in the sky build; still 8 bytes */
     u32 quantity; // number of items?
 };
 

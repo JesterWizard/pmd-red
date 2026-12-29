@@ -13,6 +13,7 @@
 static EWRAM_INIT unkStruct_203B22C *sUnknown_203B22C = {NULL};
 
 #include "data/code_801AFA4.h"
+#include "sky_more_items.h"
 
 static s32 GetNumMonsAbleToLearnItemMove(void);
 static void nullsub_37(void);
@@ -92,7 +93,11 @@ static void sub_801B080(void)
         case 2:
             sub_8094060(sUnknown_203B22C->moves, sUnknown_203B22C->pokeStruct->moves);
             if (!IsHMItem(sUnknown_203B22C->id) && !gRuntimeConfig.infinite_tms) {
+#ifdef SKY_STORY
+                gTeamInventoryRef->teamItems[sUnknown_203B22C->teamItemIndex].quantity = SkyMore_UsedTmQuantity(sUnknown_203B22C->id);
+#else
                 gTeamInventoryRef->teamItems[sUnknown_203B22C->teamItemIndex].quantity = sUnknown_203B22C->id - 125;
+#endif
                 gTeamInventoryRef->teamItems[sUnknown_203B22C->teamItemIndex].id = ITEM_TM_USED_TM;
             }
             PlaySound(312);

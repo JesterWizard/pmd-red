@@ -13,7 +13,7 @@
 struct unkStruct_203B244
 {
     u32 unk0;
-    /* 0x4 */ u8 itemIDs[STORAGE_MENU_MAX_ENTRIES];
+    /* 0x4 */ ItemId itemIDs[STORAGE_MENU_MAX_ENTRIES];
     /* selection flags indexed by menu entry, not item id */
     u8 selected[STORAGE_MENU_MAX_ENTRIES];
     MenuHeaderWindow unk4B4;
@@ -21,7 +21,7 @@ struct unkStruct_203B244
 
 bool8 sub_801C8C4(s32, s32, DungeonPos *, u32);
 u32 sub_801CA08(bool8);
-u8 sub_801CB24(void);
+ItemId sub_801CB24(void);
 void sub_801CB5C(bool8);
 void sub_801CBB8(void);
 void sub_801CCD8(void);

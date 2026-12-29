@@ -34,6 +34,7 @@
 #endif
 #include "dungeon_mon_spawn.h"
 #include "move_orb_effects_3.h"
+#include "sky_more_items.h"
 
 static EWRAM_DATA s32 sNewAtkStats[2] = {0, 0};
 static EWRAM_DATA s32 sNewDefStats[2] = {0, 0};
@@ -66,6 +67,9 @@ void AddExpPoints(Entity *pokemon, Entity *target, s32 exp)
     exp *= gRuntimeConfig.exp_multiplier;
   if (IqSkillIsEnabled(target, IQ_EXP_ELITE))
     exp = (exp * 6) / 5;
+#ifdef SKY_STORY
+  exp = SkyMore_ExpBonus(target, exp);
+#endif
 
 #ifdef SKY_STORY
   if (SkyExcl_Has(target, EXCL_EXP))

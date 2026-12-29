@@ -181,6 +181,16 @@ u32 ReadSaveSector(s32 *a, u8 *dest, s32 size)
         return READ_SAVE_FAILED;
     }
     if (ValidateChecksum(dest, size)) {
+#ifdef SKY_STORY
+        /* a player save from before the sky storage chunk (the same sectors) */
+        const s32 before = sizeof(struct UnkStruct_sub_8011DAC)
+                           - (SAVE_CHUNKS_SIZE - SAVE_CHUNKS_SIZE_BEFORE_SKY_STORAGE);
+
+        if (size == sizeof(struct UnkStruct_sub_8011DAC) && !ValidateChecksum(dest, before)) {
+            MemoryClear8(dest + before, size - before);
+            return READ_SAVE_VALID;
+        }
+#endif
         return READ_SAVE_CHECKSUM_ERROR;
     }
     return READ_SAVE_VALID;
@@ -411,6 +421,10 @@ u32 WriteSavetoPak(s32 *param_1, u32 param_2)
   SaveRuntimeConfig(array_ptr, RUNTIME_CONFIG_SAVE_SIZE);
   array_ptr += RUNTIME_CONFIG_SAVE_SIZE;
 #ifdef SKY_STORY
+  _Static_assert(RECRUITED_POKEMON_SAVE_SIZE + 150 * 4 + TEAM_INVENTORY_SAVE_SIZE + 0x10 + 8 + ADVENTURE_SAVE_SIZE
+                     + 0x594 + MAIL_INFO_SAVE_SIZE + ACHIEVEMENTS_SAVE_SIZE + SPINDA_CAFE_SAVE_SIZE
+                     + RUNTIME_CONFIG_SAVE_SIZE + SKY_STORAGE_SAVE_SIZE <= SAVE_CHUNKS_SIZE,
+                 "the save chunks overflow unk448");
   SaveSkyStorage(array_ptr);
 #endif
 

@@ -14,6 +14,7 @@
 #include "dungeon_strings.h"
 #include "pokemon.h"
 #include "items.h"
+#include "sky_more_items.h"
 #include "structs/str_item_text.h"
 #include "dungeon_action.h"
 #include "dungeon_items.h"
@@ -216,12 +217,20 @@ void sub_8044E24(Entity *entity,s32 index,u32 unused)
           item = *itemPtr;
           pos = &info->action.actionParameters[index].itemPos;
           RemoveGroundItem(pos,1);
+#ifdef SKY_STORY
+          item.quantity = SkyMore_UsedTmQuantity(itemPtr->id);
+#else
           item.quantity = itemPtr->id - 125;
+#endif
           item.id = ITEM_TM_USED_TM;
           SpawnItem(pos,&item,1);
         }
         else {
+#ifdef SKY_STORY
+          itemPtr->quantity = SkyMore_UsedTmQuantity(itemPtr->id);
+#else
           itemPtr->quantity = itemPtr->id - 125;
+#endif
           itemPtr->id = ITEM_TM_USED_TM;
         }
       }

@@ -36,6 +36,7 @@
 #include "dungeon_recruit_release_menu.h"
 #include "move_orb_effects_5.h"
 #include "adventure_info.h"
+#include "sky_more_items.h"
 
 static void nullsub_96(Entity *pokemon,Entity *target);
 static void sub_806F910(void);
@@ -162,6 +163,9 @@ bool8 TryRecruitMonster(Entity *attacker, Entity *target)
 
     if (HasHeldItem(attacker, ITEM_FRIEND_BOW))
         recruitRate += gFriendBowRecruitRateUpValue;
+#ifdef SKY_STORY
+    recruitRate += SkyMore_RecruitBonus(attacker, target, gFriendBowRecruitRateUpValue);
+#endif
 
     recruitRate += gRecruitRateByLevel[attackerInfo->level];
     if (gRuntimeConfig.recruit_rate_boost)

@@ -5514,6 +5514,17 @@ static const unkStruct_80CE37C gUnknown_80CE37C[NUMBER_OF_ITEM_IDS] = {
     [ITEM_GAGGLE_SPECS] = { .unk0 = 0, .unk2 = 8 },
     [ITEM_YRAY_SPECS] = { .unk0 = 0, .unk2 = 8 },
     [ITEM_SKY_GIFT] = { .unk0 = 21, .unk2 = 8 },
+    /* the rest of EoS's items (sky_more_items.h): treasures and held items as
+     * the Link Box, the foods as a seed, the throwables as Red's, the TMs */
+    [ITEM_MORE_FIRST ... ITEM_MORE_TM_FIRST - 1] = { .unk0 = 21, .unk2 = 8 },
+    [ITEM_GOLD_THORN] = { .unk0 = 0, .unk2 = 9 },
+    [ITEM_RARE_FOSSIL] = { .unk0 = 0, .unk2 = 10 },
+    [ITEM_GABITE_SCALE] = { .unk0 = 407, .unk2 = 407 },
+    [ITEM_GOLDEN_SEED] = { .unk0 = 407, .unk2 = 407 },
+    [ITEM_VANISH_SEED] = { .unk0 = 407, .unk2 = 407 },
+    [ITEM_NECTAR] = { .unk0 = 407, .unk2 = 407 },
+    [ITEM_GOLDEN_APPLE] = { .unk0 = 407, .unk2 = 407 },
+    [ITEM_MORE_TM_FIRST ... ITEM_MORE_LAST] = { .unk0 = 411, .unk2 = 8 },
     [ITEM_GORGEOUS_BOX] = { .unk0 =  21, .unk2 =   8 },
     [ITEM_HEAVY_BOX] = { .unk0 =  21, .unk2 =   8 },
     [ITEM_SHINY_BOX] = { .unk0 =  21, .unk2 =   8 },

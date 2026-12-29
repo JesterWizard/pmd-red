@@ -83,7 +83,7 @@ static void AllureSeedItemAction(Entity *, Entity *);
 static void EyedropSeedItemAction(Entity *, Entity *);
 static void BlinkerSeedItemAction(Entity *, Entity *);
 static void DoomSeedItemAction(Entity *, Entity *);
-static void sub_80482FC(Entity *, Entity *, u32, u8);
+static void sub_80482FC(Entity *, Entity *, u32, ItemId);
 static bool8 ApplyBerrySeedEffect(Entity *pokemon, Entity *target, Item *item, u8 param_3);
 static bool8 IsNaturalGifterItem(ItemId itemId);
 static void SpreadNaturalGifterEffects(Entity *pokemon, Entity *eater, Item *item, u8 param_3);
@@ -184,6 +184,14 @@ void sub_80479B8(bool8 param_1, bool8 param_2, u8 param_3, Entity *pokemon, Enti
             case ITEM_GEO_PEBBLE:
                 sub_8048340(pokemon,target,gGeoPebbleThrownDmgValue);
                 break;
+#ifdef SKY_STORY
+            case ITEM_GOLD_THORN:
+                sub_80482FC(pokemon,target,gSilverSpikePPValue,ITEM_GOLD_THORN);
+                break;
+            case ITEM_RARE_FOSSIL:
+                sub_8048340(pokemon,target,gGeoPebbleThrownDmgValue);
+                break;
+#endif
             case ITEM_GRAVELEROCK:
                 sub_8048340(pokemon,target,gGravelerockThrownDmgValue);
                 break;
@@ -222,6 +230,11 @@ void sub_80479B8(bool8 param_1, bool8 param_2, u8 param_3, Entity *pokemon, Enti
             case ITEM_GRAVELYROCK:
             case ITEM_GONE_PEBBLE:
             case ITEM_WANDER_GUMMI:
+            case ITEM_GABITE_SCALE:
+            case ITEM_GOLDEN_SEED:
+            case ITEM_VANISH_SEED:
+            case ITEM_NECTAR:
+            case ITEM_GOLDEN_APPLE:
 #endif
                 ApplyBerrySeedEffect(pokemon, target, item, param_3);
                 break;
@@ -393,6 +406,37 @@ static bool8 IsNaturalGifterItem(ItemId itemId)
 
 static bool8 ApplyBerrySeedEffect(Entity *pokemon, Entity *target, Item *item, u8 param_3)
 {
+#ifdef SKY_STORY
+    /* EoS's foods past the lookalikes (sky_more_items.h) */
+    switch (item->id) {
+        case ITEM_GABITE_SCALE:
+            HealSeedItemAction(pokemon, target, param_3);
+            return TRUE;
+        case ITEM_GOLDEN_SEED:
+            LevelUpTarget(pokemon, target, 5, 1, 1);
+            return TRUE;
+        case ITEM_VANISH_SEED:
+            InvisibleStatusTarget(pokemon, target);
+            return TRUE;
+        case ITEM_NECTAR: {
+            EntityInfo *info = GetEntInfo(target);
+
+            if (!info->isNotTeamMember && !IsExperienceLocked(info->joinedAt.id) && info->IQ < 999) {
+                s32 before = info->IQ;
+
+                info->IQ = min(info->IQ + 4, 999);
+                SubstitutePlaceholderStringTags(gFormatBuffer_Monsters[0], target, 0);
+                TryDisplayDungeonLoggableMessage3_Async(pokemon, target, _("{POKEMON_0}'s IQ rose!"));
+                LoadIQSkills(target);
+                DisplayMsgIfNewIqSkillLearned(info, before);
+            }
+            return TRUE;
+        }
+        case ITEM_GOLDEN_APPLE:
+            sub_80487CC(pokemon, target, 999, 50);
+            return TRUE;
+    }
+#endif
     switch (item->id) {
         case ITEM_HEAL_SEED:
             HealSeedItemAction(pokemon, target, param_3);
@@ -494,7 +538,7 @@ static void SleepSeedItemAction(Entity *pokemon, Entity *target)
     SleepStatusTarget(pokemon, target, CalculateStatusTurns(target, gSleepTurnRange, TRUE), TRUE);
 }
 
-static void sub_80482FC(Entity *pokemon, Entity *target, u32 pp, u8 param_4)
+static void sub_80482FC(Entity *pokemon, Entity *target, u32 pp, ItemId param_4)
 {
     Move move;
     s24_8 modifier = IntToF248(1);

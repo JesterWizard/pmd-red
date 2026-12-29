@@ -1083,3 +1083,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # Shaymin's Delivery Service and the replies at the café, on top
+    subprocess.run([sys.executable, str(Path(__file__).parent / "sky_gift.py")], check=True)

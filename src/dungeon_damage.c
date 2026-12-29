@@ -59,6 +59,7 @@
 #include "achievements.h"
 #include "effect_main.h"
 #include "moves.h"
+#include "sky_more_items.h"
 
 #define SKY_EXCL_HP 10
 #define SKY_EXCL_TREASURE_PERCENT 15
@@ -1445,6 +1446,7 @@ void CalcDamage(Entity *attacker, Entity *target, u8 moveType, s32 movePower, s3
             rand = DungeonRandInt(100);
 #ifdef SKY_STORY
         SkyExcl_AddStats(attacker, target, splitIndex, &atkStat, &defStat, arg_10);
+        SkyMore_AddStats(attacker, target, splitIndex, &atkStat, &defStat, arg_10);
 #endif
         if (splitIndex == 0) {
             if (HasHeldItem(attacker, ITEM_POWER_BAND)) {

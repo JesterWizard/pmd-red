@@ -23,6 +23,7 @@
 #include "code_800D090.h"
 #include "string_format.h"
 #include "items.h"
+#include "sky_more_items.h"
 #include "structs/map.h"
 #include "trap.h"
 #include "math.h"
@@ -178,6 +179,7 @@ void CreateFloorItems(void)
     }
 #ifdef SKY_STORY
     EosItems_SpawnDoughSeedPoke();
+    SkyMore_NewFloor();
 #endif
 }
 

@@ -4,7 +4,12 @@
 #include "cpu.h"
 #include "debug.h"
 
+#ifdef SKY_STORY
+/* 0x40 given up to the longer item storage (ids up to ITEM_MORE_LAST) */
+#define HEAP_SIZE 0x23FC0
+#else
 #define HEAP_SIZE 0x24000
+#endif
 
 // size: 0x8
 struct HeapSettings

@@ -1819,6 +1819,9 @@ def ch14(run):
     yield from d.idle(60)
 
 
+STORED = ((497, 9), (504, 3), (505, 4), (632, 15))     # lookalikes; the rest of EoS's items
+
+
 def ch14way(run):
     """The way out (DEBUG_BOOT_EVENT=SKY_CH14_AFTER_SAVE_EVENT
     DEBUG_BOOT_SCENARIO=18,2): EVENT_M17_03_05 after its save to the free roam
@@ -1835,6 +1838,11 @@ def ch14way(run):
     yield from d.mash_until(way_in)
     yield from ch3_settle(d)
     d.post("ch14_way_in", (game.scenario(d.f), game.map_name(d.f)))
+    # storage past the team inventory's save chunk (SaveSkyStorage), checked
+    # after the Continue below
+    inv = d.f.u32(run.syms["gTeamInventoryRef"])
+    for item, count in STORED:
+        run.emu.write(inv + 0xC0 + item, bytes([count]))
     yield from ch3_goto(d, None, 24.5)
     yield from ch3_goto(d, 54.5, None)
     yield from ch3_walk(d, "UP", 60, not_free)
@@ -1846,6 +1854,8 @@ def ch14way(run):
     yield from d.idle(120)
     yield from d.reset_and_continue("ch14_rock_continued", way_in)
     yield from ch3_settle(d)
+    inv = d.f.u32(run.syms["gTeamInventoryRef"])
+    d.post("ch14_storage", [(item, d.f.u8(inv + 0xC0 + item)) for item, _ in STORED])
     yield from ch3_goto(d, None, 24.5)
     yield from ch3_goto(d, 48.5, None)
     yield from ch3_walk(d, "UP", 400, asks("Are you ready"))
@@ -3939,4 +3949,110 @@ def farther(run):
     yield from d.mash_until(lambda f: game.in_dungeon(f))
     yield from d.idle(30)
     d.post("farther_dungeon")
+    yield from d.idle(60)
+
+
+# Shaymin's Delivery Service and Spinda's replies (include/sky_delivery.h)
+ITEM_SKY_GIFT = 504
+GIFT_SENT_OFF, GIFT_ARRIVED_OFF = 236, 238     # SKY_GIFT_SENT / _ARRIVED in gScriptVarBuffer
+
+
+def _gift_var(d, off, value=None):
+    addr = d.run.syms["gScriptVarBuffer"] + off
+    if value is None:
+        return d.f.u16(addr)
+    d.run.emu.write(addr, value.to_bytes(2, "little"))
+
+
+def delivery_send(run):
+    """Sky Peak's village free roam (29, 11), the scenario then poked to
+    (29, 31) (the service open): a Sky Gift in the bag, talk to Shaymin at the
+    desk, Send it to Diglett. Posts "delivery_sent" (the texts, the sent bits,
+    the bag)."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    yield from ch3_story(d, _peak_roam_at(game, "MAP_SKY_SHAYMIN_VILLAGE"), free_frames=None, limit=120000)
+    game.scenario(d.f)
+    vid = game._var_ids["SCENARIO_MAIN"]
+    info = d.f.read(run.syms["gScriptVarInfo"] + 16 * vid, 8)
+    off = int.from_bytes(info[4:6], "little")
+    run.emu.write(run.syms["gScriptVarBuffer"] + off, bytes([29]))
+    run.emu.write(run.syms["gScriptVarBuffer"] + off + (2 if int.from_bytes(info[:2], "little") >= 4 else 1),
+                  bytes([31]))
+    # the first bag slot: an existing Sky Gift
+    inv = d.f.u32(run.syms["gTeamInventoryRef"])
+    run.emu.write(inv, bytes([1, 0]) + ITEM_SKY_GIFT.to_bytes(2, "little"))
+    # the hero placed just south of Shaymin's desk (the village's paths wind
+    # round; the walk there is not what this checks)
+    base = d.f.u32(run.syms["gGroundLives"])
+    x, y = game.hero_tile(d.f)
+    pos = d.f.read(base + 0x144, 16)
+    moved = b"".join(struct.pack("<i", v + round(((27.5, 41.0)[k % 2] - (x, y)[k % 2]) * 8 * 256))
+                     for k, v in enumerate(struct.unpack("<4i", pos)))
+    run.emu.write(base + 0x144, moved)
+    yield from d.idle(30)
+    yield from d.hold("UP", 30)
+    print("LIVES", game.lives_positions(d.f), flush=True)
+    yield from d.press("UP+A", 4, 60)
+    said = []
+
+    def upto(needle, limit=3000):
+        for _ in range(limit):
+            text = game.textbox_text(d.f)
+            if text and (not said or said[-1] != text):
+                said.append(text)
+            if needle in text.replace("\n", " "):
+                return True
+            yield from d.press("A", 4, 20)
+        return False
+
+    steps = [("Send a", ()), ("Who will you send", ("A",)), ("Is it OK", ("DOWN", "DOWN", "A")),
+             ("Anything else", ("A",))]
+    for needle, keys in steps:
+        for k in keys:
+            yield from d.press(k, 4, 20)
+        found = yield from upto(needle, 40)
+        if not found:
+            break
+        yield from d.idle(60)
+    yield from d.press("DOWN", 4, 20)
+    yield from d.press("A", 4, 60)
+    for _ in range(10):
+        if game.ground_free(d.f):
+            break
+        yield from d.press("A", 4, 30)
+    d.post("delivery_sent", (said, _gift_var(d, GIFT_SENT_OFF), game.bag_items(d.f), game.ground_free(d.f)))
+    yield from d.idle(60)
+
+
+def delivery_reply(run):
+    """Spinda's Café with Diglett's reply waiting (the arrived bit poked):
+    talking to Spinda hands it over. Posts "delivery_reply"."""
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 24.5)
+    yield from ch3_goto(d, 12.5, None)
+    yield from ch3_goto(d, None, 28.5)
+    yield from ch3_through(d, 18, None)
+    yield from ch3_settle(d)
+    yield from ch3_goto(d, None, 23.5)
+    yield from ch3_goto(d, 32, None)
+    _gift_var(d, GIFT_SENT_OFF, 1 << 2)
+    _gift_var(d, GIFT_ARRIVED_OFF, 1 << 2)
+    before = game.bag_items(d.f)
+    yield from d.hold("UP", 30)
+    yield from d.press("UP+A", 4, 60)
+    said = []
+    for _ in range(60):
+        text = game.textbox_text(d.f)
+        if text and (not said or said[-1] != text):
+            said.append(text)
+        if "Juice Bar" in text:
+            break
+        yield from d.press("A", 4, 40)
+    d.post("delivery_reply", (said, _gift_var(d, GIFT_SENT_OFF), _gift_var(d, GIFT_ARRIVED_OFF),
+                              before, game.bag_items(d.f)))
     yield from d.idle(60)

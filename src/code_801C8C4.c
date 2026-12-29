@@ -138,7 +138,7 @@ u32 sub_801CA08(bool8 a0)
     }
 }
 
-u8 sub_801CB24(void)
+ItemId sub_801CB24(void)
 {
     return sUnknown_203B244->itemIDs[GET_CURRENT_MENU_ENTRY(sUnknown_203B244->unk4B4.m.input)];
 }
@@ -238,7 +238,7 @@ void sub_801CCD8(void)
 
 static u32 sub_801CE58(void)
 {
-    u8 uVar1;
+    ItemId uVar1;
     s32 orderL;
     s32 orderR;
     s32 itemCount;

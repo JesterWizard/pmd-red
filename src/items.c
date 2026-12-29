@@ -6,6 +6,7 @@
 #include "code_800D090.h"
 #include "def_filearchives.h"
 #include "items.h"
+#include "sky_more_items.h"
 #include "moves.h"
 #include "pokemon.h"
 #include "random.h"
@@ -1007,7 +1008,11 @@ u32 sub_80913E0(Item* slot, u32 windowId, STATUSTEXTS(statuses))
 
     if (slot->id == ITEM_TM_USED_TM) {
         // empty TM
+#ifdef SKY_STORY
+        BufferItemName(gFormatBuffer_Items[0], SkyMore_UsedTmId(slot->quantity), NULL);
+#else
         BufferItemName(gFormatBuffer_Items[0], (u8)(slot->quantity + 125), NULL);
+#endif
     }
 
     sub_80073B8(windowId);
@@ -1571,27 +1576,43 @@ _Static_assert(NUMBER_OF_ITEM_IDS <= STORAGE_SIZE, "an item id storage cannot ho
 #endif
 
 #ifdef SKY_STORY
-#define SKY_STORAGE_MAGIC 0xA5
+#define SKY_STORAGE_MAGIC_LOOKALIKES 0xA5 /* a save from before the rest: 498-504 only */
+#define SKY_STORAGE_MAGIC 0xA6
 
-/* The lookalikes' storage counts, a chunk of their own after the others: the
- * team inventory's chunk is full. A save from before them has no magic. */
+/* The counts of the ids past the team inventory's chunk (it is full), a chunk
+ * of their own after the others: the lookalikes a byte each, the rest of EoS's
+ * items (505 on) 4 bits each. An older save has no magic. */
 void SaveSkyStorage(u8 *buffer)
 {
     s32 i;
 
     *buffer++ = SKY_STORAGE_MAGIC;
-    for (i = STORAGE_CHUNK_SIZE; i < STORAGE_SIZE; i++)
+    for (i = STORAGE_CHUNK_SIZE; i < SKY_STORAGE_LOOKALIKE_END; i++)
         *buffer++ = gTeamInventoryRef->teamStorage[i];
+    for (; i < STORAGE_SIZE; i += 2) {
+        u8 high = i + 1 < STORAGE_SIZE ? gTeamInventoryRef->teamStorage[i + 1] : 0;
+
+        *buffer++ = min(gTeamInventoryRef->teamStorage[i], STORAGE_EXTRA_MAX)
+                  | (min(high, STORAGE_EXTRA_MAX) << STORAGE_EXTRA_BITS);
+    }
 }
 
 void RestoreSkyStorage(const u8 *buffer)
 {
     s32 i;
+    u8 magic = *buffer++;
 
-    if (*buffer++ != SKY_STORAGE_MAGIC)
+    if (magic != SKY_STORAGE_MAGIC && magic != SKY_STORAGE_MAGIC_LOOKALIKES)
         return;
-    for (i = STORAGE_CHUNK_SIZE; i < STORAGE_SIZE; i++, buffer++)
+    for (i = STORAGE_CHUNK_SIZE; i < SKY_STORAGE_LOOKALIKE_END; i++, buffer++)
         gTeamInventoryRef->teamStorage[i] = min(*buffer, STORAGE_EXTRA_MAX);
+    if (magic == SKY_STORAGE_MAGIC_LOOKALIKES)
+        return;
+    for (; i < STORAGE_SIZE; i += 2, buffer++) {
+        gTeamInventoryRef->teamStorage[i] = *buffer & STORAGE_EXTRA_MAX;
+        if (i + 1 < STORAGE_SIZE)
+            gTeamInventoryRef->teamStorage[i + 1] = *buffer >> STORAGE_EXTRA_BITS;
+    }
 }
 #endif
 
@@ -1673,10 +1694,10 @@ s32 RestoreTeamInventory(u8 *unk0, u32 size)
 
 #ifdef SKY_STORY
 /* Item ids past 255 (EoS's items) keep the save layout: an id is still
- * written in 8 bits. An item slot's id bit 8 rides in its flags
- * (ITEM_FLAG_ID_HIGH, never set before); a held item (no flags) marks it with
- * quantity HELD_ITEM_ID_HIGH_QTY, which no older save has (quantities top at
- * 99), and holds those items singly. */
+ * written in 8 bits. An item slot's id bits 8 and 9 ride in its flags
+ * (ITEM_FLAG_ID_HIGH, ITEM_FLAG_ID_HIGH2, never set before); a held item (no
+ * flags) marks them with a quantity no older save has (quantities top at 99):
+ * 127, 126 or 125 for ids from 256, 512 or 768, held singly. */
 #define HELD_ITEM_ID_HIGH_QTY 127
 
 #endif
@@ -1693,8 +1714,8 @@ void ReadHeldItemBits(DataSerializer *a1, BulkItem *item)
     ReadBits(a1, &item->quantity, 7);
 #ifdef SKY_STORY
     item->id = id;
-    if (item->quantity == HELD_ITEM_ID_HIGH_QTY) {
-        item->id |= 0x100;
+    if (item->quantity > HELD_ITEM_ID_HIGH_QTY - 3) {
+        item->id |= (HELD_ITEM_ID_HIGH_QTY + 1 - item->quantity) << 8;
         item->quantity = 1;
     }
 #endif
@@ -1705,7 +1726,7 @@ void WriteHeldItemBits(DataSerializer *a1, BulkItem *item)
 {
 #ifdef SKY_STORY
     u8 id = item->id;
-    u8 quantity = (item->id > 0xFF) ? HELD_ITEM_ID_HIGH_QTY : item->quantity;
+    u8 quantity = (item->id > 0xFF) ? HELD_ITEM_ID_HIGH_QTY + 1 - (item->id >> 8) : item->quantity;
 
     WriteBits(a1, &id, 8);
     WriteBits(a1, &quantity, 7);
@@ -1727,10 +1748,7 @@ void ReadItemSlotBits(DataSerializer *a1, Item *slot)
 #ifdef SKY_STORY
     ReadBits(a1, &id, 8);
     slot->id = id;
-    if (slot->flags & ITEM_FLAG_ID_HIGH) {
-        slot->id |= 0x100;
-        slot->flags &= ~ITEM_FLAG_ID_HIGH;
-    }
+    ItemIdHighBits_FromFlags(slot);
 #else
     ReadBits(a1, &slot->id, 8);
 #endif
@@ -1740,7 +1758,7 @@ void ReadItemSlotBits(DataSerializer *a1, Item *slot)
 void WriteItemSlotBits(DataSerializer *a1, Item *slot)
 {
 #ifdef SKY_STORY
-    u8 flags = slot->flags | ((slot->id > 0xFF) ? ITEM_FLAG_ID_HIGH : 0);
+    u8 flags = ItemIdHighBits_Flags(slot);
     u8 id = slot->id;
 
     WriteBits(a1, &flags, 8);

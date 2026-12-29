@@ -336,7 +336,10 @@
 #define ITEM_SKY_GIFT 504
 #define ITEM_FIRST_LOOKALIKE ITEM_VILE_SEED
 #define ITEM_LAST_LOOKALIKE ITEM_SKY_GIFT
-#define NUMBER_OF_ITEM_IDS (ITEM_LAST_LOOKALIKE + 1)
+/* The rest of EoS's items (TMs, stones, bows, treasures: ids 505 on, past the
+ * 9 bits the lookalikes fit; tools/make_sky_more_items.py). */
+#include "constants/sky_more_items.h"
+#define NUMBER_OF_ITEM_IDS (ITEM_MORE_LAST + 1)
 #else
 #define NUMBER_OF_ITEM_IDS (ITEM_WONDER_GUMMI + 1)
 #endif
@@ -360,16 +363,18 @@
 #define BAG_PAGES_MAX 6
 
 /* Kangaskhan storage: u8 count per item id. Sized for future catalog growth
- * (up to 480 ids; Item.id is u16, saves carry 9 bits: ids up to 511);
+ * (up to 480 ids; Item.id is u16, saves carry 10 bits: ids up to 1023);
  * NUMBER_OF_ITEM_IDS remains the live catalog size. */
 #define STORAGE_BASE_SIZE 480 /* 8-bit counts in the save */
 #ifdef SKY_STORY
 /* The ids past 480 (Exclusive Items) are saved after the chunk's money, in
  * the bytes it has spare, as 4-bit counts: the save layout does not move. */
 #define STORAGE_CHUNK_SIZE 498 /* the ids the team inventory chunk holds */
-#define STORAGE_SIZE 505       /* and the lookalikes, in their own chunk (src/save.c) */
-/* magic byte, then a count per lookalike id */
-#define SKY_STORAGE_SAVE_SIZE (1 + STORAGE_SIZE - STORAGE_CHUNK_SIZE)
+#define STORAGE_SIZE 633       /* and the lookalikes and the rest, in their own chunk */
+/* magic byte, a count per lookalike id (to 504), then 4-bit counts from 505 */
+#define SKY_STORAGE_LOOKALIKE_END 505
+#define SKY_STORAGE_SAVE_SIZE (1 + SKY_STORAGE_LOOKALIKE_END - STORAGE_CHUNK_SIZE \
+                               + (STORAGE_SIZE - SKY_STORAGE_LOOKALIKE_END + 1) / 2)
 #define STORAGE_EXTRA_BITS 4
 #define STORAGE_EXTRA_MAX 15
 #else

@@ -24373,6 +24373,99 @@ script g17_talk_enter06   # EoS P01P04A enter06 (NPC_PATCHIIRU)
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
   LABEL 2   # scenario (7, 2), (7, 3), (7, 4), (7, 5), (7, 6), (8, 0), (8, 1), (8, 2), (8, 3), (8, 4), (8, 7), (8, 8), (8, 9), (9, 0), (9, 1), (12, 0), (12, 1), (12, 2), (12, 3), (12, 4), (12, 5), (12, 6), (12, 7), (12, 8), (12, 9), (13, 0), (13, 1), (13, 2), (13, 3), (13, 4), (13, 5), (13, 6), (13, 7), (13, 8), (13, 9), (14, 0), (14, 1), (14, 2), (14, 3), (14, 4), (14, 5), (14, 6), (14, 7), (14, 8), (14, 9), (15, 0), (15, 1), (15, 2), (15, 3), (15, 4), (15, 5), (15, 6), (15, 7), (15, 8), (15, 9), (16, 0), (16, 1), (16, 2), (16, 3), (16, 4), (16, 5), (16, 6), (16, 7), (16, 8), (16, 9)
+  LABEL 90   # Shaymin's Delivery Service's replies (EoS us3111)
+    SKY_GIFT op=40
+    COND_EQUAL 0 91
+    COND_EQUAL 2 92
+    COND_EQUAL 10 100
+    COND_EQUAL 11 101
+    COND_EQUAL 12 102
+    COND_EQUAL 13 103
+    COND_EQUAL 14 104
+    COND_EQUAL 15 105
+    COND_EQUAL 16 106
+    COND_EQUAL 17 107
+    COND_EQUAL 18 108
+    COND_EQUAL 19 109
+    COND_EQUAL 20 110
+    JUMP_LABEL 91
+  LABEL 92
+    MSG_NPC who=TALK_A text=" There is a package here for you,\nbut your Treasure Bag is full."
+    TEXTBOX_CLEAR
+    JUMP_LABEL 91
+  LABEL 100
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Guildmaster!"
+    MSG_INSTANT text="{CENTER_ALIGN}Thank you for\nthe {COLOR PINK}Sky Gift{RESET}!"
+    MSG_INSTANT text="{CENTER_ALIGN}I am so happy!\nEven though it wasn't a Perfect Apple!"
+    MSG_INSTANT text="{CENTER_ALIGN}Please accept this token of thanks.\n--Wigglytuff"
+    JUMP_LABEL 93
+  LABEL 101
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Chatot!"
+    MSG_INSTANT text="{CENTER_ALIGN}Thanks for the {COLOR PINK}Sky Gift{RESET}!"
+    MSG_INSTANT text="{CENTER_ALIGN}I was honestly surprised to\nsee a gift from you."
+    MSG_INSTANT text="{CENTER_ALIGN}This is my thank-you.\n--Chatot"
+    JUMP_LABEL 93
+  LABEL 102
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Diglett!"
+    MSG_INSTANT text="{CENTER_ALIGN}Thank you so very much for the\n{COLOR PINK}Sky Gift{RESET}!"
+    MSG_INSTANT text="{CENTER_ALIGN}Please accept this thank-you.\n--Diglett"
+    JUMP_LABEL 93
+  LABEL 103
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Dugtrio!"
+    MSG_INSTANT text="{CENTER_ALIGN}Thank you so much for the\n{COLOR PINK}Sky Gift{RESET}!"
+    MSG_INSTANT text="{CENTER_ALIGN}Here's a thanks!\n--Dugtrio"
+    JUMP_LABEL 93
+  LABEL 104
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Sunflora!"
+    MSG_INSTANT text="{CENTER_ALIGN}A {COLOR PINK}Sky Gift{RESET}? For me?\nThank you!"
+    MSG_INSTANT text="{CENTER_ALIGN}Here's something in return.\n--Sunflora"
+    JUMP_LABEL 93
+  LABEL 105
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Loudred!"
+    MSG_INSTANT text="{CENTER_ALIGN}WHOA! A {COLOR PINK}SKY GIFT{RESET}!\nTHANK YOU!"
+    MSG_INSTANT text="{CENTER_ALIGN}THIS IS FOR YOU!\n--Loudred"
+    JUMP_LABEL 93
+  LABEL 106
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Corphish!"
+    MSG_INSTANT text="{CENTER_ALIGN}Hey, hey! Thanks for the\n{COLOR PINK}Sky Gift{RESET}!"
+    MSG_INSTANT text="{CENTER_ALIGN}Take this, hey!\n--Corphish"
+    JUMP_LABEL 93
+  LABEL 107
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Chimecho!"
+    MSG_INSTANT text="{CENTER_ALIGN}Thank you for the lovely\n{COLOR PINK}Sky Gift{RESET}!"
+    MSG_INSTANT text="{CENTER_ALIGN}Please take this.\n--Chimecho"
+    JUMP_LABEL 93
+  LABEL 108
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Bidoof!"
+    MSG_INSTANT text="{CENTER_ALIGN}Golly! A {COLOR PINK}Sky Gift{RESET}!\nThank you, yup yup!"
+    MSG_INSTANT text="{CENTER_ALIGN}Here's something back!\n--Bidoof"
+    JUMP_LABEL 93
+  LABEL 109
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Croagunk!"
+    MSG_INSTANT text="{CENTER_ALIGN}Meh-heh-heh! A {COLOR PINK}Sky Gift{RESET}..."
+    MSG_INSTANT text="{CENTER_ALIGN}A fair trade.\n--Croagunk"
+    JUMP_LABEL 93
+  LABEL 110
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from {NAME_1}!"
+    MSG_INSTANT text="{CENTER_ALIGN}Thank you for the {COLOR PINK}Sky Gift{RESET}!"
+    MSG_INSTANT text="{CENTER_ALIGN}I'm so glad we're a team.\n--{NAME_1}"
+    JUMP_LABEL 93
+  LABEL 93
+    MSG_INSTANT text="{CENTER_ALIGN}Inside was the\n{CENTER_ALIGN}{COLOR GREEN}{MOVE_ITEM_0}{RESET}!"
+    TEXTBOX_CLEAR
+    JUMP_LABEL 90
+  LABEL 91
     SPECIAL_TEXT SPECIAL_TEXT_SPINDA_JUICE_BAR 0 0   # EoS CORO_EVENT_S30_07: Red's Juice Bar
     COND_EQUAL -1 5   # result -1: left (a result's COND must follow its SPECIAL_TEXT: after a LABEL it is skipped)
   LABEL 4
@@ -28441,6 +28534,99 @@ script g17_talk_um0727   # EoS P01P04A um0727 (NPC_PATCHIIRU)
     TEXTBOX_CLEAR
     JUMP_SCRIPT END_TALK
   LABEL 2   # scenario (7, 2), (7, 3), (7, 4), (7, 5), (7, 6), (8, 0), (8, 1), (8, 2), (8, 3), (8, 4), (8, 7), (8, 8), (8, 9), (9, 0), (9, 1), (12, 0), (12, 1), (12, 2), (12, 3), (12, 4), (12, 5), (12, 6), (12, 7), (12, 8), (12, 9), (13, 0), (13, 1), (13, 2), (13, 3), (13, 4), (13, 5), (13, 6), (13, 7), (13, 8), (13, 9), (14, 0), (14, 1), (14, 2), (14, 3), (14, 4), (14, 5), (14, 6), (14, 7), (14, 8), (14, 9), (15, 0), (15, 1), (15, 2), (15, 3), (15, 4), (15, 5), (15, 6), (15, 7), (15, 8), (15, 9), (16, 0), (16, 1), (16, 2), (16, 3), (16, 4), (16, 5), (16, 6), (16, 7), (16, 8), (16, 9)
+  LABEL 90   # Shaymin's Delivery Service's replies (EoS us3111)
+    SKY_GIFT op=40
+    COND_EQUAL 0 91
+    COND_EQUAL 2 92
+    COND_EQUAL 10 100
+    COND_EQUAL 11 101
+    COND_EQUAL 12 102
+    COND_EQUAL 13 103
+    COND_EQUAL 14 104
+    COND_EQUAL 15 105
+    COND_EQUAL 16 106
+    COND_EQUAL 17 107
+    COND_EQUAL 18 108
+    COND_EQUAL 19 109
+    COND_EQUAL 20 110
+    JUMP_LABEL 91
+  LABEL 92
+    MSG_NPC who=TALK_A text=" There is a package here for you,\nbut your Treasure Bag is full."
+    TEXTBOX_CLEAR
+    JUMP_LABEL 91
+  LABEL 100
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Guildmaster!"
+    MSG_INSTANT text="{CENTER_ALIGN}Thank you for\nthe {COLOR PINK}Sky Gift{RESET}!"
+    MSG_INSTANT text="{CENTER_ALIGN}I am so happy!\nEven though it wasn't a Perfect Apple!"
+    MSG_INSTANT text="{CENTER_ALIGN}Please accept this token of thanks.\n--Wigglytuff"
+    JUMP_LABEL 93
+  LABEL 101
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Chatot!"
+    MSG_INSTANT text="{CENTER_ALIGN}Thanks for the {COLOR PINK}Sky Gift{RESET}!"
+    MSG_INSTANT text="{CENTER_ALIGN}I was honestly surprised to\nsee a gift from you."
+    MSG_INSTANT text="{CENTER_ALIGN}This is my thank-you.\n--Chatot"
+    JUMP_LABEL 93
+  LABEL 102
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Diglett!"
+    MSG_INSTANT text="{CENTER_ALIGN}Thank you so very much for the\n{COLOR PINK}Sky Gift{RESET}!"
+    MSG_INSTANT text="{CENTER_ALIGN}Please accept this thank-you.\n--Diglett"
+    JUMP_LABEL 93
+  LABEL 103
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Dugtrio!"
+    MSG_INSTANT text="{CENTER_ALIGN}Thank you so much for the\n{COLOR PINK}Sky Gift{RESET}!"
+    MSG_INSTANT text="{CENTER_ALIGN}Here's a thanks!\n--Dugtrio"
+    JUMP_LABEL 93
+  LABEL 104
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Sunflora!"
+    MSG_INSTANT text="{CENTER_ALIGN}A {COLOR PINK}Sky Gift{RESET}? For me?\nThank you!"
+    MSG_INSTANT text="{CENTER_ALIGN}Here's something in return.\n--Sunflora"
+    JUMP_LABEL 93
+  LABEL 105
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Loudred!"
+    MSG_INSTANT text="{CENTER_ALIGN}WHOA! A {COLOR PINK}SKY GIFT{RESET}!\nTHANK YOU!"
+    MSG_INSTANT text="{CENTER_ALIGN}THIS IS FOR YOU!\n--Loudred"
+    JUMP_LABEL 93
+  LABEL 106
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Corphish!"
+    MSG_INSTANT text="{CENTER_ALIGN}Hey, hey! Thanks for the\n{COLOR PINK}Sky Gift{RESET}!"
+    MSG_INSTANT text="{CENTER_ALIGN}Take this, hey!\n--Corphish"
+    JUMP_LABEL 93
+  LABEL 107
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Chimecho!"
+    MSG_INSTANT text="{CENTER_ALIGN}Thank you for the lovely\n{COLOR PINK}Sky Gift{RESET}!"
+    MSG_INSTANT text="{CENTER_ALIGN}Please take this.\n--Chimecho"
+    JUMP_LABEL 93
+  LABEL 108
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Bidoof!"
+    MSG_INSTANT text="{CENTER_ALIGN}Golly! A {COLOR PINK}Sky Gift{RESET}!\nThank you, yup yup!"
+    MSG_INSTANT text="{CENTER_ALIGN}Here's something back!\n--Bidoof"
+    JUMP_LABEL 93
+  LABEL 109
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from Croagunk!"
+    MSG_INSTANT text="{CENTER_ALIGN}Meh-heh-heh! A {COLOR PINK}Sky Gift{RESET}..."
+    MSG_INSTANT text="{CENTER_ALIGN}A fair trade.\n--Croagunk"
+    JUMP_LABEL 93
+  LABEL 110
+    MSG_NPC who=TALK_A text=" Oh! There is a package here\nfor you!"
+    MSG_INSTANT text="{CENTER_ALIGN}It's a gift from {NAME_1}!"
+    MSG_INSTANT text="{CENTER_ALIGN}Thank you for the {COLOR PINK}Sky Gift{RESET}!"
+    MSG_INSTANT text="{CENTER_ALIGN}I'm so glad we're a team.\n--{NAME_1}"
+    JUMP_LABEL 93
+  LABEL 93
+    MSG_INSTANT text="{CENTER_ALIGN}Inside was the\n{CENTER_ALIGN}{COLOR GREEN}{MOVE_ITEM_0}{RESET}!"
+    TEXTBOX_CLEAR
+    JUMP_LABEL 90
+  LABEL 91
     SPECIAL_TEXT SPECIAL_TEXT_SPINDA_JUICE_BAR 0 0   # EoS CORO_EVENT_S30_07: Red's Juice Bar
     COND_EQUAL -1 5   # result -1: left (a result's COND must follow its SPECIAL_TEXT: after a LABEL it is skipped)
   LABEL 4

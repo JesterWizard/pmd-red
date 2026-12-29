@@ -426,6 +426,8 @@ enum ScriptVarId
      * past Red's (232+), which older saves hold as zeros (no Egg). */
     /* 0x55 */ SKY_EGG_SPECIES,
     /* 0x56 */ SKY_EGG_DAYS,
+    /* 0x57 */ SKY_GIFT_SENT,
+    /* 0x58 */ SKY_GIFT_ARRIVED,
 #endif
     SCRIPT_VARS_COUNT,
     /* 0x400 */ LOCAL0 = 0x400,

@@ -57,9 +57,10 @@ their arrival scenes; the village's assembly-post sign plays s31a4001.
   lines; the demake's team is two), and Chimecho's team assembly menu itself
   (the team stays the hero and partner; the sign plays s31a4001 with the
   menu stubbed).
-* The station Pokémon's item exchanges and the Sky Gift sending (EoS's item
-  tables): the talks play up to the exchange, then "This service is not in
-  this demo." (chapter 3's swap-shop precedent). Nothing is given or taken.
+* The station Pokémon's item exchanges (EoS's item tables): the talks play up
+  to the exchange, then "This service is not in this demo." (chapter 3's
+  swap-shop precedent). Nothing is given or taken. (Sky Gifts can be sent:
+  [EosItems.md](EosItems.md).)
 * The summit's cleansing objects (`GROUND/d73p41a1`-`6`, `v37p03a1`): they
   reset the game when selected on the GBA, so they are left out.
 * A free roam on the fouled summit and the cleansed summit ground (scene

@@ -63,6 +63,7 @@
 #include "data_script.h"
 #include "palette_fade_util.h"
 #include "sky_story.h"
+#include "sky_delivery.h"
 #include "bg_control.h"
 
 // For gScriptLocks, gScriptLockConds, gUnlockBranchLabels
@@ -4480,6 +4481,8 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
                 SkyCamera_SetView(hero.x / 256 - DISPLAY_WIDTH / 2, hero.y / 256 - DISPLAY_HEIGHT / 2);
             return 0;
         }
+        case 0x8E:
+            return SkyDelivery_Script(r2);
         case 0x7E:
             /* SKY_SENTRY_DUTY(mode): EoS QUIZ01 */
             SetScriptVarValue(NULL, EVENT_LOCAL, SkySentryDuty_Play_Async((s32)r2));

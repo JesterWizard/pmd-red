@@ -93,11 +93,13 @@ def main() -> int:
         ("friend areas", 0x8),
         ("adventure (ADVENTURE_SAVE_SIZE)", read_define(ROOT / "include/save.h", "ADVENTURE_SAVE_SIZE")),
         ("exclusive/unk", 0x594),
-        ("mail", 0x221),
+        ("mail", read_define(ROOT / "include/constants/mailbox.h", "MAIL_INFO_SAVE_SIZE")),
         ("ACHIEVEMENTS_SAVE_SIZE", ach_size),
         ("SPINDA_CAFE_SAVE_SIZE", cafe_size),
         ("runtime config", runtime_config_size),
-        ("sky lookalike storage", 1 + read_define(item_h, "STORAGE_SIZE") - read_define(item_h, "STORAGE_CHUNK_SIZE")),
+        ("sky lookalike storage",  # SKY_STORAGE_SAVE_SIZE: bytes, then 4 bits an id
+         1 + read_define(item_h, "SKY_STORAGE_LOOKALIKE_END") - read_define(item_h, "STORAGE_CHUNK_SIZE")
+         + (read_define(item_h, "STORAGE_SIZE") - read_define(item_h, "SKY_STORAGE_LOOKALIKE_END") + 1) // 2),
     ]
     blob = sum(c[1] for c in chunks)
     unk448 = unk448_size()

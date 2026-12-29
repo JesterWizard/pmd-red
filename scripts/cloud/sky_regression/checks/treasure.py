@@ -8,7 +8,7 @@ import re
 
 from harness import check, expect
 
-MONEY_OFF = 0x2EC          # TeamInventory.teamMoney (include/structs/str_items.h)
+MONEY_OFF = 0x36C          # TeamInventory.teamMoney (include/structs/str_items.h)
 ITEM_FIRST_BOX, ITEM_LAST_BOX = 260, 271
 FEE = 150                  # SKY_APPRAISAL_FEE
 

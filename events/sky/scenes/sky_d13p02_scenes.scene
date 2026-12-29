@@ -11340,18 +11340,241 @@ script g53_talk_us3106   # EoS D73P11A us3106 (NPC_SHEIMI1)
     MSG_NPC who=TALK_A text=" We are a delivery service that\nwill send {COLOR PINK}Sky Gift{RESET}s to your friends for you."
     MSG_NPC who=TALK_A text=" To a person you like, or to\nsomeone that's helped you..."
     MSG_NPC who=TALK_A text=" Anytime you want to send a gift,\nyou can count on Shaymin's Delivery Service\nto get it there! ♪"
+  LABEL 8
     ASK2 flag=FALSE default=-1 who=TALK_A text=" Send a {COLOR PINK}Sky Gift{RESET} to a friend?"
     CHOICE label=5 text="Send"
-    CHOICE label=1 text="Info"
-    CHOICE label=1 text="Cancel"
-    JUMP_LABEL 1   # (B / no choice)
-  LABEL 5
+    CHOICE label=6 text="Info"
+    CHOICE label=7 text="Cancel"
+    JUMP_LABEL 7
+  LABEL 6
+    MSG_NPC who=TALK_A text=" Shaymin's Delivery Service will\nsend {COLOR PINK}Sky Gift{RESET}s to your friends for you."
+    MSG_NPC who=TALK_A text=" Handing out gifts in person is so\nvery exciting..."
+    MSG_NPC who=TALK_A text=" But delivering a gift that is\nunexpected is also a wonderful surprise,\ndon't you think?"
+    MSG_NPC who=TALK_A text=" To a person you like, or to\nsomeone that's helped you..."
+    MSG_NPC who=TALK_A text=" If the person you sent a gift to\nsends a reply in return..."
+    MSG_NPC who=TALK_A text=" We'll pass that reply on to\nSpinda to deliver, so please check with him,\nOK?"
+    JUMP_LABEL 8
+  LABEL 7
+    MSG_NPC who=TALK_A text=" Come back anytime you want to\nsend a gift!"
     TEXTBOX_CLEAR
-  LABEL 0
-  LABEL 1
-    TEXTBOX_CLEAR
-    MSG_INSTANT text="{CENTER_ALIGN}This service is not in this demo."
     JUMP_SCRIPT END_TALK
+  LABEL 5
+    SKY_GIFT op=0   # a Sky Gift in the bag?
+    COND_EQUAL 1 9
+    MSG_NPC who=TALK_A text=" You don't have a {COLOR PINK}Sky Gift{RESET}\nin your Treasure Bag."
+    JUMP_LABEL 7
+  LABEL 9
+    ASK2 flag=FALSE default=-1 who=TALK_A text=" Who will you send it to?"
+    CHOICE label=10 text="Guildmaster"
+    CHOICE label=11 text="Chatot"
+    CHOICE label=12 text="Diglett"
+    CHOICE label=13 text="Dugtrio"
+    CHOICE label=14 text="Sunflora"
+    CHOICE label=15 text="Loudred"
+    CHOICE label=16 text="Corphish"
+    CHOICE label=62 text="More"
+    JUMP_LABEL 7
+  LABEL 62
+    ASK2 flag=FALSE default=-1 who=TALK_A text=" Who will you send it to?"
+    CHOICE label=17 text="Chimecho"
+    CHOICE label=18 text="Bidoof"
+    CHOICE label=19 text="Croagunk"
+    CHOICE label=20 text="{NAME_1}"
+    CHOICE label=9 text="Back"
+    CHOICE label=7 text="Cancel"
+    JUMP_LABEL 7
+  LABEL 10
+    SKY_GIFT op=1
+    COND_EQUAL 2 50
+    ASK2 flag=FALSE default=-1 who=TALK_A text=" Is it OK to send it to\nGuildmaster?"
+    CHOICE label=30 text="Yes"
+    CHOICE label=9 text="No"
+    JUMP_LABEL 9
+  LABEL 30
+    SKY_GIFT op=21
+    MSG_NPC who=TALK_A text=" OK. That's one {COLOR PINK}Sky Gift{RESET}, to be\nsent to Guildmaster!"
+    JUMP_LABEL 61
+  LABEL 50
+    MSG_NPC who=TALK_A text=" We are currently sending a gift\nto Guildmaster."
+    MSG_NPC who=TALK_A text=" Maybe there will be a reply, so\nplease wait a little while to send another one."
+    MSG_NPC who=TALK_A text=" If there is any reply, Spinda will\ndeliver it. Please check with him."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 11
+    SKY_GIFT op=2
+    COND_EQUAL 2 51
+    ASK2 flag=FALSE default=-1 who=TALK_A text=" Is it OK to send it to\nChatot?"
+    CHOICE label=31 text="Yes"
+    CHOICE label=9 text="No"
+    JUMP_LABEL 9
+  LABEL 31
+    SKY_GIFT op=22
+    MSG_NPC who=TALK_A text=" OK. That's one {COLOR PINK}Sky Gift{RESET}, to be\nsent to Chatot!"
+    JUMP_LABEL 61
+  LABEL 51
+    MSG_NPC who=TALK_A text=" We are currently sending a gift\nto Chatot."
+    MSG_NPC who=TALK_A text=" Maybe there will be a reply, so\nplease wait a little while to send another one."
+    MSG_NPC who=TALK_A text=" If there is any reply, Spinda will\ndeliver it. Please check with him."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 12
+    SKY_GIFT op=3
+    COND_EQUAL 2 52
+    ASK2 flag=FALSE default=-1 who=TALK_A text=" Is it OK to send it to\nDiglett?"
+    CHOICE label=32 text="Yes"
+    CHOICE label=9 text="No"
+    JUMP_LABEL 9
+  LABEL 32
+    SKY_GIFT op=23
+    MSG_NPC who=TALK_A text=" OK. That's one {COLOR PINK}Sky Gift{RESET}, to be\nsent to Diglett!"
+    JUMP_LABEL 61
+  LABEL 52
+    MSG_NPC who=TALK_A text=" We are currently sending a gift\nto Diglett."
+    MSG_NPC who=TALK_A text=" Maybe there will be a reply, so\nplease wait a little while to send another one."
+    MSG_NPC who=TALK_A text=" If there is any reply, Spinda will\ndeliver it. Please check with him."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 13
+    SKY_GIFT op=4
+    COND_EQUAL 2 53
+    ASK2 flag=FALSE default=-1 who=TALK_A text=" Is it OK to send it to\nDugtrio?"
+    CHOICE label=33 text="Yes"
+    CHOICE label=9 text="No"
+    JUMP_LABEL 9
+  LABEL 33
+    SKY_GIFT op=24
+    MSG_NPC who=TALK_A text=" OK. That's one {COLOR PINK}Sky Gift{RESET}, to be\nsent to Dugtrio!"
+    JUMP_LABEL 61
+  LABEL 53
+    MSG_NPC who=TALK_A text=" We are currently sending a gift\nto Dugtrio."
+    MSG_NPC who=TALK_A text=" Maybe there will be a reply, so\nplease wait a little while to send another one."
+    MSG_NPC who=TALK_A text=" If there is any reply, Spinda will\ndeliver it. Please check with him."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 14
+    SKY_GIFT op=5
+    COND_EQUAL 2 54
+    ASK2 flag=FALSE default=-1 who=TALK_A text=" Is it OK to send it to\nSunflora?"
+    CHOICE label=34 text="Yes"
+    CHOICE label=9 text="No"
+    JUMP_LABEL 9
+  LABEL 34
+    SKY_GIFT op=25
+    MSG_NPC who=TALK_A text=" OK. That's one {COLOR PINK}Sky Gift{RESET}, to be\nsent to Sunflora!"
+    JUMP_LABEL 61
+  LABEL 54
+    MSG_NPC who=TALK_A text=" We are currently sending a gift\nto Sunflora."
+    MSG_NPC who=TALK_A text=" Maybe there will be a reply, so\nplease wait a little while to send another one."
+    MSG_NPC who=TALK_A text=" If there is any reply, Spinda will\ndeliver it. Please check with him."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 15
+    SKY_GIFT op=6
+    COND_EQUAL 2 55
+    ASK2 flag=FALSE default=-1 who=TALK_A text=" Is it OK to send it to\nLoudred?"
+    CHOICE label=35 text="Yes"
+    CHOICE label=9 text="No"
+    JUMP_LABEL 9
+  LABEL 35
+    SKY_GIFT op=26
+    MSG_NPC who=TALK_A text=" OK. That's one {COLOR PINK}Sky Gift{RESET}, to be\nsent to Loudred!"
+    JUMP_LABEL 61
+  LABEL 55
+    MSG_NPC who=TALK_A text=" We are currently sending a gift\nto Loudred."
+    MSG_NPC who=TALK_A text=" Maybe there will be a reply, so\nplease wait a little while to send another one."
+    MSG_NPC who=TALK_A text=" If there is any reply, Spinda will\ndeliver it. Please check with him."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 16
+    SKY_GIFT op=7
+    COND_EQUAL 2 56
+    ASK2 flag=FALSE default=-1 who=TALK_A text=" Is it OK to send it to\nCorphish?"
+    CHOICE label=36 text="Yes"
+    CHOICE label=9 text="No"
+    JUMP_LABEL 9
+  LABEL 36
+    SKY_GIFT op=27
+    MSG_NPC who=TALK_A text=" OK. That's one {COLOR PINK}Sky Gift{RESET}, to be\nsent to Corphish!"
+    JUMP_LABEL 61
+  LABEL 56
+    MSG_NPC who=TALK_A text=" We are currently sending a gift\nto Corphish."
+    MSG_NPC who=TALK_A text=" Maybe there will be a reply, so\nplease wait a little while to send another one."
+    MSG_NPC who=TALK_A text=" If there is any reply, Spinda will\ndeliver it. Please check with him."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 17
+    SKY_GIFT op=8
+    COND_EQUAL 2 57
+    ASK2 flag=FALSE default=-1 who=TALK_A text=" Is it OK to send it to\nChimecho?"
+    CHOICE label=37 text="Yes"
+    CHOICE label=9 text="No"
+    JUMP_LABEL 9
+  LABEL 37
+    SKY_GIFT op=28
+    MSG_NPC who=TALK_A text=" OK. That's one {COLOR PINK}Sky Gift{RESET}, to be\nsent to Chimecho!"
+    JUMP_LABEL 61
+  LABEL 57
+    MSG_NPC who=TALK_A text=" We are currently sending a gift\nto Chimecho."
+    MSG_NPC who=TALK_A text=" Maybe there will be a reply, so\nplease wait a little while to send another one."
+    MSG_NPC who=TALK_A text=" If there is any reply, Spinda will\ndeliver it. Please check with him."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 18
+    SKY_GIFT op=9
+    COND_EQUAL 2 58
+    ASK2 flag=FALSE default=-1 who=TALK_A text=" Is it OK to send it to\nBidoof?"
+    CHOICE label=38 text="Yes"
+    CHOICE label=9 text="No"
+    JUMP_LABEL 9
+  LABEL 38
+    SKY_GIFT op=29
+    MSG_NPC who=TALK_A text=" OK. That's one {COLOR PINK}Sky Gift{RESET}, to be\nsent to Bidoof!"
+    JUMP_LABEL 61
+  LABEL 58
+    MSG_NPC who=TALK_A text=" We are currently sending a gift\nto Bidoof."
+    MSG_NPC who=TALK_A text=" Maybe there will be a reply, so\nplease wait a little while to send another one."
+    MSG_NPC who=TALK_A text=" If there is any reply, Spinda will\ndeliver it. Please check with him."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 19
+    SKY_GIFT op=10
+    COND_EQUAL 2 59
+    ASK2 flag=FALSE default=-1 who=TALK_A text=" Is it OK to send it to\nCroagunk?"
+    CHOICE label=39 text="Yes"
+    CHOICE label=9 text="No"
+    JUMP_LABEL 9
+  LABEL 39
+    SKY_GIFT op=30
+    MSG_NPC who=TALK_A text=" OK. That's one {COLOR PINK}Sky Gift{RESET}, to be\nsent to Croagunk!"
+    JUMP_LABEL 61
+  LABEL 59
+    MSG_NPC who=TALK_A text=" We are currently sending a gift\nto Croagunk."
+    MSG_NPC who=TALK_A text=" Maybe there will be a reply, so\nplease wait a little while to send another one."
+    MSG_NPC who=TALK_A text=" If there is any reply, Spinda will\ndeliver it. Please check with him."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 20
+    SKY_GIFT op=11
+    COND_EQUAL 2 60
+    ASK2 flag=FALSE default=-1 who=TALK_A text=" Is it OK to send it to\n{NAME_1}?"
+    CHOICE label=40 text="Yes"
+    CHOICE label=9 text="No"
+    JUMP_LABEL 9
+  LABEL 40
+    SKY_GIFT op=31
+    MSG_NPC who=TALK_A text=" OK. That's one {COLOR PINK}Sky Gift{RESET}, to be\nsent to {NAME_1}!"
+    JUMP_LABEL 61
+  LABEL 60
+    MSG_NPC who=TALK_A text=" We are currently sending a gift\nto {NAME_1}."
+    MSG_NPC who=TALK_A text=" Maybe there will be a reply, so\nplease wait a little while to send another one."
+    MSG_NPC who=TALK_A text=" If there is any reply, Spinda will\ndeliver it. Please check with him."
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+  LABEL 61
+    ASK2 flag=FALSE default=-1 who=TALK_A text=" Anything else we can do?"
+    CHOICE label=5 text="Yes"
+    CHOICE label=7 text="No"
+    JUMP_LABEL 7
 end
 
 script g53_talk_us3107   # EoS D73P11A us3107 (NPC_SHEIMI2)
@@ -11566,10 +11789,6 @@ actors g53_s2_lives
     actor kind=SKY_LIVES_SHUPPET facing=WEST x=35 y=35.5 script=peak_stand script2=g53_talk_us3123   # EoS D73P11A us31.sss L43 NPC_KAGEBOUZU
     actor kind=SKY_LIVES_MURKROW facing=EAST x=31 y=35.5 script=peak_stand script2=g53_talk_us3124   # EoS D73P11A us31.sss L43 NPC_YAMIKARASU
     actor kind=SKY_LIVES_SHEIMI facing=SOUTHEAST x=27.5 y=38.5 script=peak_stand script2=g53_talk_us3106   # EoS D73P11A us31.sss L47 NPC_SHEIMI1
-    actor kind=SKY_LIVES_SHEIMI facing=SOUTHWEST x=49 y=29.5 script=peak_stand script2=g53_talk_us3107   # EoS D73P11A us31.sss L47 NPC_SHEIMI2
-    actor kind=SKY_LIVES_SHEIMI facing=EAST x=48 y=36.5 script=peak_stand script2=g53_talk_us3108   # EoS D73P11A us31.sss L47 NPC_SHEIMI3
-    actor kind=SKY_LIVES_SHEIMI facing=WEST x=61 y=35.5 script=peak_stand script2=g53_talk_us3110   # EoS D73P11A us31.sss L47 NPC_SHEIMI4
-    actor kind=SKY_LIVES_SHEIMI facing=EAST x=33 y=44.5 script=peak_stand script2=g53_talk_us3112   # EoS D73P11A us31.sss L47 NPC_SHEIMI5
     actor kind=SKY_LIVES_PELIPPER facing=SOUTHEAST x=24.5 y=40.5 script=peak_stand script2=g53_talk_us3117   # EoS D73P11A us31.sss L47 NPC_PERIPPAA1
 end
 
@@ -11773,10 +11992,6 @@ actors g53_s3_lives
     actor kind=SKY_LIVES_POLITOED facing=NORTHWEST x=52 y=44.5 script=peak_stand script2=g53_talk_us3121   # EoS D73P11A us31.sss L40 NPC_NYOROTONO
     actor kind=SKY_LIVES_LEDYBA facing=NORTHEAST x=47 y=44.5 script=peak_stand script2=g53_talk_us3122   # EoS D73P11A us31.sss L40 NPC_REDIBA
     actor kind=SKY_LIVES_SHEIMI facing=SOUTHEAST x=27.5 y=38.5 script=peak_stand script2=g53_talk_us3106   # EoS D73P11A us31.sss L47 NPC_SHEIMI1
-    actor kind=SKY_LIVES_SHEIMI facing=SOUTHWEST x=49 y=29.5 script=peak_stand script2=g53_talk_us3107   # EoS D73P11A us31.sss L47 NPC_SHEIMI2
-    actor kind=SKY_LIVES_SHEIMI facing=EAST x=48 y=36.5 script=peak_stand script2=g53_talk_us3108   # EoS D73P11A us31.sss L47 NPC_SHEIMI3
-    actor kind=SKY_LIVES_SHEIMI facing=WEST x=61 y=35.5 script=peak_stand script2=g53_talk_us3110   # EoS D73P11A us31.sss L47 NPC_SHEIMI4
-    actor kind=SKY_LIVES_SHEIMI facing=EAST x=33 y=44.5 script=peak_stand script2=g53_talk_us3112   # EoS D73P11A us31.sss L47 NPC_SHEIMI5
     actor kind=SKY_LIVES_PELIPPER facing=SOUTHEAST x=24.5 y=40.5 script=peak_stand script2=g53_talk_us3117   # EoS D73P11A us31.sss L47 NPC_PERIPPAA1
 end
 

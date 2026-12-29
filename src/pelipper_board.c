@@ -23,6 +23,7 @@
 #include "constants/wonder_mail.h"
 #ifdef SKY_STORY
 #include "sky_treasure.h"
+#include "sky_delivery.h"
 #endif
 
 EWRAM_INIT struct unkStruct_203B308 *gPelipperBoard = {NULL};
@@ -115,6 +116,7 @@ void SkyBoards_NewDay(void)
 {
     sSkyBoardsStale = TRUE;
     SkyTreasure_NewDay();   /* Chansey's Egg: a day closer to hatching */
+    SkyDelivery_NewDay();   /* Sky Gifts on their way */
 }
 #endif
 

@@ -59,7 +59,7 @@ typedef struct BulkItem
 
 /* Item/BulkItem are 4 bytes under ARM -mstructure-size-boundary=32 (3/2 payload + pad).
  * With INVENTORY_SIZE 48 + u8 teamStorage[480]: size 0x2D8; money at 0x2D0
- * (sky build, teamStorage[505]: size 0x2F4; money at 0x2EC). */
+ * (sky build, teamStorage[633]: size 0x374; money at 0x36C). */
 typedef struct TeamInventory
 {
     /* 0x0 */ Item teamItems[INVENTORY_SIZE];
@@ -83,8 +83,27 @@ enum ItemFlag
     /* Serialized only (saves, quicksaves, mail): the item id's bit 8. Item ids
      * past 255 keep every save layout: the 8 bits of flags written before
      * never had this bit set. */
-    ITEM_FLAG_ID_HIGH = 1 << 7
+    ITEM_FLAG_ID_HIGH = 1 << 7,
+    ITEM_FLAG_ID_HIGH2 = 1 << 6 /* bit 9, likewise */
 };
+
+#ifdef SKY_STORY
+/* the serialized flags of an item (its id's bits 8-9 added), and back */
+static inline u8 ItemIdHighBits_Flags(const Item *item)
+{
+    return item->flags | ((item->id & 0x100) ? ITEM_FLAG_ID_HIGH : 0)
+                       | ((item->id & 0x200) ? ITEM_FLAG_ID_HIGH2 : 0);
+}
+
+static inline void ItemIdHighBits_FromFlags(Item *item)
+{
+    if (item->flags & ITEM_FLAG_ID_HIGH)
+        item->id |= 0x100;
+    if (item->flags & ITEM_FLAG_ID_HIGH2)
+        item->id |= 0x200;
+    item->flags &= ~(ITEM_FLAG_ID_HIGH | ITEM_FLAG_ID_HIGH2);
+}
+#endif
 
 enum ItemAIFlag
 {

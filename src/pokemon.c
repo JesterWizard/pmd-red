@@ -24,6 +24,7 @@
 #include "custom_portraits.h"
 #include "sky_story.h"
 #include "structs/str_mon_portrait.h"
+#include "sky_more_items.h"
 
 static EWRAM_DATA MonsterDataEntry *sMonsterParameters = {NULL}; // B=02135090
 static EWRAM_DATA OpenedFile *sMonsterParametersFile = {NULL};
@@ -1320,6 +1321,9 @@ bool8 CanMonLearnMove(u16 moveID, s16 _species)
   if (species == MONSTER_MUNCHLAX) return 0;
 #endif
   if (moveID == MOVE_STRUGGLE) return 0;
+#ifdef SKY_STORY
+  if (SkyMore_TmCanLearn(moveID, species)) return 1;
+#endif
 
   learnsetPtr = GetLevelUpMoves(_species);
   while (*learnsetPtr) {

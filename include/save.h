@@ -31,13 +31,16 @@ enum
  * MOVE_FLAGS_U32STORAGE), so the chunk and unk448 grow with it. */
 #ifdef SKY_STORY
 #define ADVENTURE_SAVE_SIZE 0x140
-#define SAVE_CHUNKS_SIZE 0x5A80
+/* the last 0x80 hold the sky storage chunk (SaveSkyStorage). A save from
+ * before it is that much shorter: ReadSaveSector still takes it. */
+#define SAVE_CHUNKS_SIZE 0x5B00
+#define SAVE_CHUNKS_SIZE_BEFORE_SKY_STORAGE 0x5A80
 #else
 #define ADVENTURE_SAVE_SIZE 0x100
 #define SAVE_CHUNKS_SIZE 0x5A00
 #endif
 
-// size: 0x5E4C (sky build: 0x5ECC) (unk448 includes the runtime-config record in its tail)
+// size: 0x5E4C (sky build: 0x5F4C) (unk448 includes the runtime-config record in its tail)
 struct UnkStruct_sub_8011DAC
 {
     u8 fill000[0x4];

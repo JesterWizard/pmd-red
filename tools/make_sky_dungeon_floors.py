@@ -249,6 +249,12 @@ def main() -> int:
                            (ROOT / "data/item/item_data_sky_lookalike.inc").read_text(), re.M)
     first_look = items["ITEM_VILE_SEED"]
     red_cat.update({first_look + i: c for i, c in enumerate(look_cats)})
+    # the rest of EoS's items (sky_more_items.h)
+    more = constants("include/constants/sky_more_items.h", "ITEM_")
+    items.update(more)
+    more_cats = re.findall(r"^\.byte (CATEGORY_\w+)",
+                           (ROOT / "data/item/item_data_sky_more.inc").read_text(), re.M)
+    red_cat.update({more["ITEM_MORE_FIRST"] + i: c for i, c in enumerate(more_cats)})
     cats = constants("include/constants/item.h", "CATEGORY_")
     cats.pop("CATEGORY_7", None)
     cat_by_id = {v: k for k, v in cats.items()}
@@ -283,6 +289,10 @@ def main() -> int:
         c = const_name(n, "ITEM_")
         if c not in items and "ITEM_TM_" + c[len("ITEM_"):] in items:
             c = "ITEM_TM_" + c[len("ITEM_"):]   # EoS's TMs are named for their move; Red's ITEM_TM_<move>
+        if c not in items and "ITEM_HM_" + c[len("ITEM_"):] in items:
+            c = "ITEM_HM_" + c[len("ITEM_"):]   # Red's HMs
+        if c not in items and n in ("!-Stone", "?-Stone"):
+            c = "ITEM_EMARK_STONE" if n[0] == "!" else "ITEM_QMARK_STONE"
         if c not in items and 188 <= eos_id <= 292:
             note(f"left out: TM {n} (EoS item {eos_id}, Red has none)")   # EoS's TMs: Gen 4 moves Red has no TM of
             return None, n

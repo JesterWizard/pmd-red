@@ -305,6 +305,8 @@
 /* Test hook (SKY_JOB_REWARD_DEBUG_EVENT): two jobs done in Drenched Bluff,
  * an outlaw and a rescue (SkyJobs_DebugDone, src/code_80958E8.c). */
 #define SKY_DEBUG_JOBS_DONE()           SPECIAL_PROCESS(0x85, 0)
+/* Shaymin's Delivery Service (sky_delivery.h's ops): the result picks a COND */
+#define SKY_GIFT(op)                    SPECIAL_PROCESS(0x8E, op)
 /* In an actor's script: loop EoS's effect (SKY_EFFECT_*) over this actor, its
  * attach point dy pixels above the actor's centre; SKY_EFFECT_NONE stops it
  * (EoS SetEffect<actor>(EFFECT_..., 3)). No wait. */

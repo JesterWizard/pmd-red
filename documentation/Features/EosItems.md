@@ -34,10 +34,10 @@ lookalike items, its Vile Seed and the Sky Gift:
 | 501 | Wander Gummi | Eaten: blinker |
 | 502 | Gaggle Specs | Held: foes hit the holder more (as the Detect Band, reversed) |
 | 503 | Y-Ray Specs | Leader: no items or enemies on the map; anyone else: blinker |
-| 504 | Sky Gift | Nothing to use (no friend delivery); sells |
+| 504 | Sky Gift | Sent to friends at Shaymin's Delivery Service (below); sells |
 
 The floors spawn them past the per-id spawn tables from the EoS floor lists
-(`SkyStory_GetExtraFloorItem`, `src/sky_story.c`). Storage counts 498-504 are
+(`SkyStory_GetExtraFloorItem`, `src/sky_story.c`). Storage counts past 497 are
 saved in their own chunk after the runtime config (`SaveSkyStorage`, a magic
 byte: an older save has none). EoS's No-Stick Cap is Red's.
 
@@ -53,6 +53,45 @@ with EoS's weights, including EoS's guaranteed Oren Berry on Drenched Bluff
 B5F. Before this, X-Eye Seed stood in as a Totter Seed and the rest were left
 out. As in Red, the AI's item weights (`dungeon_ai_item_weight.c`) give
 items it does not list a weight of 0, so the AI does not use these.
+
+## The rest of EoS's items (ids 505-632)
+
+With these, every EoS item but Poké (Red has it) and the Foe-Hold Orb (Red's
+Petrify Orb) is in the sky build. `tools/make_sky_more_items.py baserom.nds`
+writes them (`include/constants/sky_more_items.h`, `src/data/sky_more_items.h`,
+`data/item/item_*_sky_more.*`); the logic is `src/sky_more_items.c`.
+
+| Items | Effect in the demake |
+|---|---|
+| Gold Thorn, Rare Fossil | Thrown, as the Silver Spike and the Geo Pebble |
+| Gabite Scale | Heals (as a Heal Seed) |
+| Golden Seed | 5 levels |
+| Vanish Seed | Invisible |
+| Nectar | IQ up |
+| Golden Apple | Belly full, and its maximum up |
+| 16 Bows | Held: all four stats up a little |
+| Space Globe | Held: Attack and Sp. Atk. up a lot |
+| 28 Unown stones | Held by the stone's Unown: attack up |
+| Golden Mask .. Sky Melodica (instruments, treasures) | Held by the leader: recruiting up (most for one type only) |
+| Miracle and Wonder Chest | Held: a quarter more Exp. |
+| IQ Booster | Held: half the floors start with a little IQ |
+| Evolution items, Gracidea, Mystery Part, Secret Slab, Wonder Egg, Lost Loot | Only sell |
+| 44 TMs | Teach their move to the species EoS lets learn it; the HMs EoS lists as TMs (Cut, Fly, ...) are Red's |
+
+Item descriptions say what they do here, which is simpler than EoS in places.
+The EoS floor lists spawn the TMs (and any of the others they list) as EoS
+does; the other new items are not on floors and come from Sky Gift replies.
+
+## Sky Gifts and friend delivery
+
+At Shaymin's Delivery Service (the village, after Sky Peak is open) you send
+a Sky Gift from the bag to one of 11 friends, one on the way to each at a
+time. Each day that passes, a gift on its way arrives with a 70% chance (EoS's
+odds); Spinda then hands over the reply and an item at the café, if the bag
+has room. The item is rolled from the demake's own table
+(`src/sky_delivery.c`): EoS's reward table is not ported. The talk is written
+by `tools/event_editor/skypeak/sky_gift.py`; the state is the script variables
+`SKY_GIFT_SENT` and `SKY_GIFT_ARRIVED`.
 
 ## Item ids past 255
 
@@ -70,7 +109,12 @@ bit rides in a bit the old format never set:
 - a held item (no flags): quantity 127 (`HELD_ITEM_ID_HIGH_QTY`), which no
   older save has (quantities stop at 99). Such an item is held singly.
 
-So ids up to 511 fit, and older saves load unchanged. The item achievements'
+Ids from 512 on use a second bit (`ITEM_FLAG_ID_HIGH2`, flags bit 6; held
+items: quantity 126 or 125), so ids up to 1023 fit and older saves load
+unchanged. Storage counts of the new items are saved in 4 bits (at most 15),
+under a new magic byte; the old record still loads. The chunk is the last
+0x80 of `unk448` (sky `SAVE_CHUNKS_SIZE` 0x5B00); a save from before it still
+loads (`ReadSaveSector` checks its shorter checksum). The item achievements'
 bit array (`itemsEverGot`, a bit per id below 256) leaves ids 256 and up out.
 
 ## Exclusive Items

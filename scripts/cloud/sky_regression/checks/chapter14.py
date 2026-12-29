@@ -106,3 +106,11 @@ def ch14_spiritomb(t):
     yield from t.wait_event("ch14c_chapter15")
     sc, where = t.run.data["ch14c_chapter15"]
     return f"saved; chapter 15 on {where} at {sc}"
+
+
+@check("ch14way", "Storage of EoS's later items (ids 497-632) survives a save and Continue")
+def ch14_storage(t):
+    yield from t.wait_event("ch14_storage")
+    got = [tuple(x) for x in t.run.data["ch14_storage"]]
+    expect(got == [(497, 9), (504, 3), (505, 4), (632, 15)], f"after Continue: {got}")
+    return "kept"

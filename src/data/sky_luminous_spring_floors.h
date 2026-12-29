@@ -71,50 +71,50 @@ static const struct SkyItemWeight sLuminousSpringItems1[] = {
     { ITEM_BLACK_GUMMI, 9559 },
     { ITEM_SILVER_GUMMI, 9926 },
     { ITEM_POKE, 10000 },
-    { ITEM_TM_FOCUS_PUNCH, 454 },
-    { ITEM_TM_DRAGON_CLAW, 683 },
-    { ITEM_TM_WATER_PULSE, 1137 },
-    { ITEM_TM_CALM_MIND, 1365 },
-    { ITEM_TM_ROAR, 1593 },
-    { ITEM_TM_TOXIC, 1821 },
-    { ITEM_TM_BULK_UP, 2048 },
-    { ITEM_TM_BULLET_SEED, 2105 },
-    { ITEM_TM_HIDDEN_POWER, 2332 },
-    { ITEM_TM_TAUNT, 2389 },
-    { ITEM_TM_ICE_BEAM, 2617 },
-    { ITEM_TM_BLIZZARD, 2844 },
-    { ITEM_TM_HYPER_BEAM, 3015 },
-    { ITEM_TM_LIGHT_SCREEN, 3470 },
-    { ITEM_TM_PROTECT, 3697 },
-    { ITEM_TM_GIGA_DRAIN, 3926 },
-    { ITEM_TM_SAFEGUARD, 4153 },
-    { ITEM_TM_SOLARBEAM, 4266 },
-    { ITEM_TM_IRON_TAIL, 4323 },
-    { ITEM_TM_THUNDERBOLT, 4437 },
-    { ITEM_TM_THUNDER, 4664 },
-    { ITEM_TM_RETURN, 4767 },
-    { ITEM_TM_DIG, 4881 },
-    { ITEM_TM_PSYCHIC, 5109 },
-    { ITEM_TM_SHADOW_BALL, 5221 },
-    { ITEM_TM_BRICK_BREAK, 5677 },
+    { ITEM_TM_FOCUS_PUNCH, 270 },
+    { ITEM_TM_DRAGON_CLAW, 406 },
+    { ITEM_TM_WATER_PULSE, 676 },
+    { ITEM_TM_CALM_MIND, 811 },
+    { ITEM_TM_ROAR, 947 },
+    { ITEM_TM_TOXIC, 1082 },
+    { ITEM_TM_BULK_UP, 1217 },
+    { ITEM_TM_BULLET_SEED, 1251 },
+    { ITEM_TM_HIDDEN_POWER, 1386 },
+    { ITEM_TM_TAUNT, 1420 },
+    { ITEM_TM_ICE_BEAM, 1555 },
+    { ITEM_TM_BLIZZARD, 1690 },
+    { ITEM_TM_HYPER_BEAM, 1792 },
+    { ITEM_TM_LIGHT_SCREEN, 2062 },
+    { ITEM_TM_PROTECT, 2197 },
+    { ITEM_TM_GIGA_DRAIN, 2333 },
+    { ITEM_TM_SAFEGUARD, 2468 },
+    { ITEM_TM_SOLARBEAM, 2535 },
+    { ITEM_TM_IRON_TAIL, 2569 },
+    { ITEM_TM_THUNDERBOLT, 2637 },
+    { ITEM_TM_THUNDER, 2772 },
+    { ITEM_TM_RETURN, 2833 },
+    { ITEM_TM_DIG, 2901 },
+    { ITEM_TM_PSYCHIC, 3036 },
+    { ITEM_TM_SHADOW_BALL, 3103 },
+    { ITEM_TM_BRICK_BREAK, 3374 },
     { ITEM_EVASION_ORB, 222 },
-    { ITEM_TM_REFLECT, 6132 },
-    { ITEM_TM_SHOCK_WAVE, 6416 },
-    { ITEM_TM_FLAMETHROWER, 6872 },
-    { ITEM_TM_SLUDGE_BOMB, 7156 },
-    { ITEM_TM_FIRE_BLAST, 7611 },
+    { ITEM_TM_REFLECT, 3644 },
+    { ITEM_TM_SHOCK_WAVE, 3813 },
+    { ITEM_TM_FLAMETHROWER, 4084 },
+    { ITEM_TM_SLUDGE_BOMB, 4253 },
+    { ITEM_TM_FIRE_BLAST, 4523 },
     { ITEM_ROCKY_ORB, 444 },
-    { ITEM_TM_AERIAL_ACE, 7839 },
-    { ITEM_TM_TORMENT, 8067 },
-    { ITEM_TM_FACADE, 8179 },
-    { ITEM_TM_SECRET_POWER, 8294 },
-    { ITEM_TM_REST, 8748 },
-    { ITEM_TM_ATTRACT, 8977 },
-    { ITEM_TM_THIEF, 9090 },
-    { ITEM_TM_STEEL_WING, 9261 },
+    { ITEM_TM_AERIAL_ACE, 4659 },
+    { ITEM_TM_TORMENT, 4794 },
+    { ITEM_TM_FACADE, 4861 },
+    { ITEM_TM_SECRET_POWER, 4929 },
+    { ITEM_TM_REST, 5199 },
+    { ITEM_TM_ATTRACT, 5335 },
+    { ITEM_TM_THIEF, 5402 },
+    { ITEM_TM_STEEL_WING, 5504 },
     { ITEM_SNATCH_ORB, 667 },
-    { ITEM_TM_OVERHEAT, 9431 },
-    { ITEM_TM_WIDE_SLASH, 9660 },
+    { ITEM_TM_OVERHEAT, 5605 },
+    { ITEM_TM_WIDE_SLASH, 5741 },
     { ITEM_SEE_TRAP_ORB, 889 },
     { ITEM_MUG_ORB, 1111 },
     { ITEM_REBOUND_ORB, 1333 },
@@ -141,13 +141,15 @@ static const struct SkyItemWeight sLuminousSpringItems1[] = {
     { ITEM_TRAPBUST_ORB, 7333 },
     { ITEM_ROLLCALL_ORB, 7778 },
     { ITEM_IDENTIFY_ORB, 8000 },
-    { ITEM_TM_VACUUM_CUT, 10000 },
+    { ITEM_TM_VACUUM_CUT, 5943 },
     { ITEM_SHOCKER_ORB, 8222 },
     { ITEM_SIZEBUST_ORB, 8444 },
     { ITEM_HURL_ORB, 8667 },
     { ITEM_MOBILE_ORB, 8889 },
     { ITEM_STAIRS_ORB, 9111 },
     { ITEM_LONGTOSS_ORB, 9333 },
+    { ITEM_HM_FLASH, 6146 },
+    { ITEM_HM_DIVE, 6417 },
     { ITEM_X_EYE_SEED, 8951 },
     { ITEM_PURE_SEED, 9568 },
     { ITEM_DROPEYE_SEED, 9630 },
@@ -165,6 +167,30 @@ static const struct SkyItemWeight sLuminousSpringItems1[] = {
     { ITEM_GONE_PEBBLE, 5000 },
     { ITEM_WANDER_GUMMI, 10000 },
     { ITEM_GAGGLE_SPECS, 10000 },
+    { ITEM_TM_ROOST, 6552 },
+    { ITEM_TM_FOCUS_BLAST, 6688 },
+    { ITEM_TM_ENERGY_BALL, 6958 },
+    { ITEM_TM_FALSE_SWIPE, 7093 },
+    { ITEM_TM_BRINE, 7228 },
+    { ITEM_TM_EMBARGO, 7499 },
+    { ITEM_TM_EXPLOSION, 7634 },
+    { ITEM_TM_SHADOW_CLAW, 7668 },
+    { ITEM_TM_PAYBACK, 7803 },
+    { ITEM_TM_RECYCLE, 8074 },
+    { ITEM_TM_GIGA_IMPACT, 8107 },
+    { ITEM_TM_ROCK_POLISH, 8141 },
+    { ITEM_TM_THUNDER_WAVE, 8411 },
+    { ITEM_TM_GYRO_BALL, 8546 },
+    { ITEM_TM_SWORDS_DANCE, 8817 },
+    { ITEM_TM_STEALTH_ROCK, 8952 },
+    { ITEM_TM_PSYCH_UP, 9087 },
+    { ITEM_TM_CAPTIVATE, 9222 },
+    { ITEM_TM_ROCK_SLIDE, 9358 },
+    { ITEM_TM_X_SCISSOR, 9493 },
+    { ITEM_TM_SLEEP_TALK, 9696 },
+    { ITEM_TM_NATURAL_GIFT, 9831 },
+    { ITEM_TM_POISON_JAB, 9966 },
+    { ITEM_TM_GRASS_KNOT, 10000 },
     { 0, 0 },
 };
 /* 1F: EoS fixed floor 11 (18x16) in Red's fixedmap encoding: # wall, . floor, B boss,
@@ -244,32 +270,6 @@ static const struct SkyFloor sLuminousSpringFloors[sLuminousSpringFloorCount] = 
 };
 
 /* Approximations:
- *  - left out: TM Roost (EoS item 238, Red has none)
- *  - left out: TM Focus Blast (EoS item 239, Red has none)
- *  - left out: TM Energy Ball (EoS item 240, Red has none)
- *  - left out: TM False Swipe (EoS item 241, Red has none)
- *  - left out: TM Brine (EoS item 242, Red has none)
- *  - left out: TM Embargo (EoS item 250, Red has none)
- *  - left out: TM Explosion (EoS item 251, Red has none)
- *  - left out: TM Shadow Claw (EoS item 252, Red has none)
- *  - left out: TM Payback (EoS item 253, Red has none)
- *  - left out: TM Recycle (EoS item 254, Red has none)
- *  - left out: TM Giga Impact (EoS item 255, Red has none)
- *  - left out: TM Rock Polish (EoS item 256, Red has none)
- *  - left out: TM Dive (EoS item 261, Red has none)
- *  - left out: TM Flash (EoS item 262, Red has none)
- *  - left out: TM Thunder Wave (EoS item 265, Red has none)
- *  - left out: TM Gyro Ball (EoS item 266, Red has none)
- *  - left out: TM Swords Dance (EoS item 267, Red has none)
- *  - left out: TM Stealth Rock (EoS item 268, Red has none)
- *  - left out: TM Psych Up (EoS item 269, Red has none)
- *  - left out: TM Captivate (EoS item 270, Red has none)
- *  - left out: TM Rock Slide (EoS item 272, Red has none)
- *  - left out: TM X-Scissor (EoS item 273, Red has none)
- *  - left out: TM Sleep Talk (EoS item 274, Red has none)
- *  - left out: TM Natural Gift (EoS item 275, Red has none)
- *  - left out: TM Poison Jab (EoS item 276, Red has none)
- *  - left out: TM Grass Knot (EoS item 278, Red has none)
  *  - 1F: the floor's spawn list has MONSTER_WIGGLYTUFF L44; the room's boss is L50 (its spawn stats), which the GBA spawns
  *  - 1F: the floor's spawn list has MONSTER_CHATOT L51; the room's boss is L45 (its spawn stats), which the GBA spawns
  *  - 1F: the floor's spawn list has MONSTER_SUNFLORA L44; the room's boss is L35 (its spawn stats), which the GBA spawns

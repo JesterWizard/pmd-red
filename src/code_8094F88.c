@@ -424,17 +424,14 @@ void sub_8095774(DataSerializer * a, unkStruct_203B480 *b)
     ReadBits(a, &b->playerName, 10 * 8);
 #ifdef SKY_STORY
     {
-        /* the id's bit 8 in the flags (ITEM_FLAG_ID_HIGH): the mail keeps its layout */
+        /* the id's bits 8-9 in the flags: the mail keeps its layout */
         u8 id = 0;
 
         ReadBits(a, &b->item.flags, 8);
         ReadBits(a, &b->item.quantity, 8);
         ReadBits(a, &id, 8);
         b->item.id = id;
-        if (b->item.flags & ITEM_FLAG_ID_HIGH) {
-            b->item.id |= 0x100;
-            b->item.flags &= ~ITEM_FLAG_ID_HIGH;
-        }
+        ItemIdHighBits_FromFlags(&b->item);
     }
 #else
     ReadBits(a, &b->item.flags, 8);
@@ -466,7 +463,7 @@ void sub_8095824(DataSerializer * a, unkStruct_203B480 *b)
     WriteBits(a, &b->playerName, 10 * 8);
 #ifdef SKY_STORY
     {
-        u8 flags = b->item.flags | ((b->item.id > 0xFF) ? ITEM_FLAG_ID_HIGH : 0);
+        u8 flags = ItemIdHighBits_Flags(&b->item);
         u8 id = b->item.id;
 
         WriteBits(a, &flags, 8);

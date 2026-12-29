@@ -98,3 +98,17 @@ def lookalike_table(t):
                            "GAGGLE_SPECS", "YRAY_SPECS", "SKY_GIFT") if f"ITEM_{c}," not in floors]
     expect(not missing, f"no floor spawns {missing}")
     return f"{len(got)} items on the EoS floors"
+
+
+@check("tools", "the rest of EoS's items are ids 505-632 (with 44 new TMs), and the floors spawn them")
+def more_items_table(t):
+    consts = (ROOT / "include/constants/sky_more_items.h").read_text()
+    ids = dict((n, int(v)) for n, v in re.findall(r"#define (ITEM_\w+) (\d+)\b", consts))
+    expect(ids["ITEM_MORE_FIRST"] == 505 and ids["ITEM_MORE_LAST"] == 632, "ITEM_MORE_FIRST / LAST")
+    names = (ROOT / "data/item/item_names_sky_more.s").read_text().count(".string ")
+    expect(names == 128, f"{names} names")
+    floors = "".join(p.read_text() for p in (ROOT / "src/data").glob("sky_*_floors.h"))
+    expect("left out: TM" not in floors, "floors still leave TMs out")
+    spawned = [c for c in ids if f"{{ {c}," in floors and ids[c] >= 505]
+    expect("ITEM_TM_ROOST" in spawned, "no floor spawns TM Roost")
+    return f"{names} items; the floors spawn {len(spawned)} of them"

@@ -10,6 +10,7 @@
 #include "dungeon_strings.h"
 #include "run_dungeon.h"
 #include "items.h"
+#include "sky_more_items.h"
 
 void SetUpDungeonExitData(s16 dungeonExitReason_, Entity *target, Entity *entity)
 {
@@ -65,6 +66,12 @@ void SetUpDungeonExitData(s16 dungeonExitReason_, Entity *target, Entity *entity
         if (entityInfo->heldItem.id == ITEM_ZINC_BAND) {
             exitSummary->spDefBoost += gZincBandBoost;
         }
+#ifdef SKY_STORY
+        exitSummary->attBoost += SkyMore_SummaryBoost(entityInfo->heldItem.id);
+        exitSummary->spAttBoost += SkyMore_SummaryBoost(entityInfo->heldItem.id);
+        exitSummary->defBoost += SkyMore_SummaryBoost(entityInfo->heldItem.id);
+        exitSummary->spDefBoost += SkyMore_SummaryBoost(entityInfo->heldItem.id);
+#endif
     }
 }
 
