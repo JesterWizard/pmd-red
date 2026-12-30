@@ -6050,7 +6050,7 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
     [EVENT_M01E08A_L003] =           { EVENT_M01E08A_L003,          SCRIPT_TYPE_10, _("EVENT_M01E08A_L003"),            s_script_SKY_CH7_START                },
     [EVENT_M01E08A_L004] =           { EVENT_M01E08A_L004,          SCRIPT_TYPE_10, _("EVENT_M01E08A_L004"),            s_script_SKY_COAST_CAMP_DEBUG         },
     [EVENT_M01E08A_L005] =           { EVENT_M01E08A_L005,          SCRIPT_TYPE_10, _("EVENT_M01E08A_L005"),            s_script_SKY_HORN_CAMP_DEBUG          },
-    [EVENT_M01E08A_T001] =           { EVENT_M01E08A_T001,           SCRIPT_TYPE_10, _("EVENT_M01E08A_T001"),           s_script_EVENT_M01E08A_T001           },
+    [EVENT_M01E08A_T001] =           { EVENT_M01E08A_T001,           SCRIPT_TYPE_10, _("EVENT_M01E08A_T001"),           s_script_SKY_ASSEMBLY                 },
     [EVENT_M01E08A_T002] =           { EVENT_M01E08A_T002,           SCRIPT_TYPE_10, _("EVENT_M01E08A_T002"),           s_script_EVENT_M01E08A_T002           },
 #else
 #line 5486

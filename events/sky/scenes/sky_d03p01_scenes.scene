@@ -1014,13 +1014,13 @@ script g4_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_GUILD_DUSK_CH4
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SELECT_OBJECTS group=-1 sector=1   # the two totem poles (EoS enter.sse)
     SKY_CAMERA_SET x=118 y=112   # the pan's last view (EoS's centre: (124, 120))
     # eos: screen2_FlushOut(1, 0, 8, 0, 0, 0); (the top screen)
     SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback)
     # eos: screen2_FadeIn(0, 30); (the top screen)
     WAIT 1   # the actors take their poses; the pan draws them
-    SKY_CUTAWAY cg=GUILD_SKY_SCROLL frames=90   # EoS: the top screen's picture over the map: pan down to it
-    FADE_IN wait=TRUE frames=0   # the pan ends on this exact view
+    FADE_IN wait=TRUE frames=30   # already on the hill (the pan is the partner's first visit only)
     SET_PLACE_MODE 4
     AWAIT_CUE_COND 64 0   # -> PARTNER (waits until it is ready)
     # eos: message_ResetActor(); (no speaker)
@@ -1082,6 +1082,7 @@ script g5_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     # eos: camera2_SetPositionMark(Position<'m0', 19.5, 17.5>); (the top screen's view)
+    SELECT_OBJECTS group=-1 sector=1   # the two totem poles (EoS enter.sse)
     SKY_CAMERA_SET x=124 y=120   # EoS camera_SetMyself<performer 0>
     # eos: screen2_FlushOut(1, 0, 8, 0, 0, 0); (the top screen)
     SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback)
@@ -2790,6 +2791,7 @@ script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=30
     WAIT 30
     SELECT_MAP SKY_GUILD_DUSK_CH4   # EoS LEVEL_S04P01A: a black screen
+    SELECT_OBJECTS group=-1 sector=1   # the two totem poles (EoS enter.sse)
     SKY_SHOW_MAP FALSE
     FADE_IN wait=TRUE frames=0
     # eos: message_ResetActor(); (no speaker)
@@ -4973,6 +4975,39 @@ stations
     g13_s0_station
 end
 
+script g4_totem   # scenery: the walkers pass (no collision)
+    DEBUGINFO line=22500
+    CLEAR_OBJ_FLAGS INTERACT_MASK
+    HALT
+end
+
+objects g4_totems
+    object kind=SKY_OBJ_TOTEM_POLE_1 w=2 h=1 x=18 y=22.5 script=g4_totem   # EoS enter.sse
+    object kind=SKY_OBJ_TOTEM_POLE_2 w=2 h=1 x=42 y=22.5 script=g4_totem   # EoS enter.sse
+end
+
+script g5_totem   # scenery: the walkers pass (no collision)
+    DEBUGINFO line=22500
+    CLEAR_OBJ_FLAGS INTERACT_MASK
+    HALT
+end
+
+objects g5_totems
+    object kind=SKY_OBJ_TOTEM_POLE_1 w=2 h=1 x=18 y=22.5 script=g5_totem   # EoS enter.sse
+    object kind=SKY_OBJ_TOTEM_POLE_2 w=2 h=1 x=42 y=22.5 script=g5_totem   # EoS enter.sse
+end
+
+script g10_totem   # scenery: the walkers pass (no collision)
+    DEBUGINFO line=22500
+    CLEAR_OBJ_FLAGS INTERACT_MASK
+    HALT
+end
+
+objects g10_totems
+    object kind=SKY_OBJ_TOTEM_POLE_1 w=2 h=1 x=18 y=22.5 script=g10_totem   # EoS enter.sse
+    object kind=SKY_OBJ_TOTEM_POLE_2 w=2 h=1 x=42 y=22.5 script=g10_totem   # EoS enter.sse
+end
+
 sectors g0
     sector station=0
 end
@@ -4993,10 +5028,12 @@ end
 
 sectors g4
     sector actors=g4_s0_lives station=4
+    sector objects=g4_totems
 end
 
 sectors g5
     sector actors=g5_s0_lives station=5
+    sector objects=g5_totems
 end
 
 sectors g6
@@ -5018,6 +5055,7 @@ end
 
 sectors g10
     sector actors=g10_s0_lives objects=g10_s0_objs station=10
+    sector objects=g10_totems
 end
 
 sectors g11

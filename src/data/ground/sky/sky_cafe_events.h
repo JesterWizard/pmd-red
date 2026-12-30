@@ -16,7 +16,7 @@
  *   (6, 2) / (6, 3) EVENT_S30_01: s30a0101 (Spinda's plan, (6, 4): the
  *          crossroads shows the café's stairs, EoS LEVEL_P01P03A), then free
  *          roam at the crossroads. EoS's (6, 3) comes from Chimecho's
- *          Assembly (EVENT_M00_01, not ported), so (6, 2) runs it too.
+ *          Assembly (EVENT_M00_01, SKY_ASSEMBLY_EVENT), so (6, 2) runs it too.
  *   (7, 2) EVENT_S30_02: s30a0201 ((7, 3): the café opens), s30a0202 (in the
  *          café), then free roam in the café;
  *   (8, 4) EVENT_S30_03: s30a0301 ((8, 5)), s30a0302 (the opening party),

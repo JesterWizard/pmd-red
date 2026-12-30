@@ -1698,6 +1698,11 @@ void SkyBoards_NewDay(void);
 /* Chapter 6: bit 14, the first (7, 2) morning played EoS EVENT_M06_03: the
  * next one plays EVENT_M06_04 (sentry duty). */
 #define SKY_CH6_FLAG_JOBS          14
+/* Bit 6: the Assembly's opening (m00p0101) was seen. */
+#define SKY_CHIMECHO_FLAG_SEEN     6
+/* EoS EVENT_M00_01 (src/data/ground/sky/sky_ch5_events.h), in Red's unreached
+ * EVENT_M01E08A_T001. */
+#define SKY_ASSEMBLY_EVENT         EVENT_M01E08A_T001
 /* Chapter 6b: bit 11 (EoS's): the first of the two days at (8, 7) passed. */
 #define SKY_CH6B_FLAG_DAY           11
 /* Bit 8 (EoS's) at (8, 3): m07a0701's compulsory save was made; Continue goes

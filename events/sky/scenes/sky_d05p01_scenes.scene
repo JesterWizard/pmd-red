@@ -308,6 +308,7 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=KOFFING id=SKY_LIVES_KOFFING   # the text names it
     SELECT_MAP SKY_GUILD_CREW_ROOM_CH6B   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
+    SKY_CAMERA_SET x=60 y=104   # EoS's view
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
     BGM_STOP
@@ -4072,6 +4073,7 @@ script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=KOFFING id=SKY_LIVES_KOFFING   # the text names it
     SELECT_MAP SKY_GUILD_CREW_ROOM_CH6B   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
+    SKY_CAMERA_SET x=60 y=88   # EoS's view
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
     BGM_STOP

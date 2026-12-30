@@ -217,11 +217,11 @@ script g1_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_GUILD_DUSK2
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SELECT_OBJECTS group=-1 sector=2   # the two totem poles (EoS enter.sse)
     SKY_CAMERA_SET x=118 y=112   # the pan's last view (EoS's centre: (124, 120))
     # eos: screen2_FadeIn(0, 30); (the top screen)
     WAIT 1   # the actors take their poses; the pan draws them
-    SKY_CUTAWAY cg=GUILD_SKY_SCROLL frames=90   # EoS: the top screen's picture over the map: pan down to it
-    FADE_IN wait=TRUE frames=0   # the pan ends on this exact view
+    FADE_IN wait=TRUE frames=30   # already on the hill (the pan is the partner's first visit only)
     SET_PLACE_MODE 4
     WAIT 30
     PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
@@ -552,14 +552,14 @@ script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
+    SELECT_OBJECTS group=-1 sector=3   # the two totem poles (EoS enter.sse)
     SELECT_OBJECTS group=-1 sector=2   # EoS supervision_Acting(2)
     SKY_CAMERA_SET x=118 y=112   # the pan's last view (EoS's centre: (124, 120))
     AWAIT_CUE_COND 64 0   # -> G01P01A3_95 (waits until it is ready)
     BGM_FADEIN frames=120 song=SKY_FIRE_CRACKLING
     # eos: screen2_FadeIn(0, 30); (the top screen)
     WAIT 1   # the actors take their poses; the pan draws them
-    SKY_CUTAWAY cg=GUILD_SKY_SCROLL frames=90   # EoS: the top screen's picture over the map: pan down to it
-    FADE_IN wait=TRUE frames=0   # the pan ends on this exact view
+    FADE_IN wait=TRUE frames=30   # already on the hill (the pan is the partner's first visit only)
     SET_PLACE_MODE 4
     WAIT 60
     FANFARE_PLAY2 SE_SKY_SWEAT_DROP   # EoS se_Play(8961)
@@ -6062,6 +6062,28 @@ stations
     g27_s0_station
 end
 
+script g1_totem   # scenery: the walkers pass (no collision)
+    DEBUGINFO line=22500
+    CLEAR_OBJ_FLAGS INTERACT_MASK
+    HALT
+end
+
+objects g1_totems
+    object kind=SKY_OBJ_TOTEM_POLE_1 w=2 h=1 x=18 y=22.5 script=g1_totem   # EoS enter.sse
+    object kind=SKY_OBJ_TOTEM_POLE_2 w=2 h=1 x=42 y=22.5 script=g1_totem   # EoS enter.sse
+end
+
+script g3_totem   # scenery: the walkers pass (no collision)
+    DEBUGINFO line=22500
+    CLEAR_OBJ_FLAGS INTERACT_MASK
+    HALT
+end
+
+objects g3_totems
+    object kind=SKY_OBJ_TOTEM_POLE_1 w=2 h=1 x=18 y=22.5 script=g3_totem   # EoS enter.sse
+    object kind=SKY_OBJ_TOTEM_POLE_2 w=2 h=1 x=42 y=22.5 script=g3_totem   # EoS enter.sse
+end
+
 sectors g0
     sector events=g0_s0_evts station=0
     sector actors=g0_s1_lives objects=g0_s1_objs
@@ -6071,6 +6093,7 @@ end
 sectors g1
     sector actors=g1_s0_lives station=1
     sector
+    sector objects=g1_totems
 end
 
 sectors g2
@@ -6081,6 +6104,7 @@ sectors g3
     sector actors=g3_s0_lives station=3
     sector actors=g3_s1_lives
     sector objects=g3_s2_objs
+    sector objects=g3_totems
 end
 
 sectors g4

@@ -1010,17 +1010,45 @@ const DungeonName gDungeonNames[NUM_DUNGEONS] = {
     [DUNGEON_RESCUE_TEAM_BASE_2] = { _("Rescue Team Base"), _("Rescue Team Base")},
     [DUNGEON_AGB_SLOT] = { _("****agb-slot "), _("****agb-slot ")},
     [DUNGEON_JOIN_LOCATION_CLIENT_POKEMON] = { _("Client Pokémon"), _("C7 ")},
+#ifdef SKY_STORY
+    [DUNGEON_NORMAL_MAZE_2] = { _("Normal/Fly Maze"), _("Normal/Fly Maze")},
+#else
     [DUNGEON_NORMAL_MAZE_2] = { _("Normal Maze"), _("Normal Maze")},
+#endif
+#ifdef SKY_STORY
+    [DUNGEON_FIRE_MAZE] = { _("Dark/Fire Maze"), _("Dark/Fire Maze")},
+#else
     [DUNGEON_FIRE_MAZE] = { _("Fire Maze"), _("Fire Maze")},
+#endif
+#ifdef SKY_STORY
+    [DUNGEON_WATER_MAZE] = { _("Rock/Water Maze"), _("Rock/Water Maze")},
+#else
     [DUNGEON_WATER_MAZE] = { _("Water Maze"), _("Water Maze")},
+#endif
     [DUNGEON_GRASS_MAZE] = { _("Grass Maze"), _("Grass Maze")},
+#ifdef SKY_STORY
+    [DUNGEON_ELECTRIC_MAZE] = { _("Elec/Steel Maze"), _("Elec/Steel Maze")},
+#else
     [DUNGEON_ELECTRIC_MAZE] = { _("Electric Maze"), _("Electric Maze")},
+#endif
+#ifdef SKY_STORY
+    [DUNGEON_ICE_MAZE] = { _("Ice/Ground Maze"), _("Ice/Ground Maze")},
+#else
     [DUNGEON_ICE_MAZE] = { _("Ice Maze"), _("Ice Maze")},
+#endif
+#ifdef SKY_STORY
+    [DUNGEON_FIGHTING_MAZE] = { _("Fight/Psych Maze"), _("Fight/Psych Maze")},
+#else
     [DUNGEON_FIGHTING_MAZE] = { _("Fighting Maze"), _("Fighting Maze")},
+#endif
     [DUNGEON_GROUND_MAZE] = { _("Ground Maze"), _("Ground Maze")},
     [DUNGEON_FLYING_MAZE] = { _("Flying Maze"), _("Flying Maze")},
     [DUNGEON_PSYCHIC_MAZE] = { _("Psychic Maze"), _("Psychic Maze")},
+#ifdef SKY_STORY
+    [DUNGEON_POISON_MAZE_2] = { _("Poison/Bug Maze"), _("Poison/Bug Maze")},
+#else
     [DUNGEON_POISON_MAZE_2] = { _("Poison Maze"), _("Poison Maze")},
+#endif
     [DUNGEON_BUG_MAZE] = { _("Bug Maze"), _("Bug Maze")},
     [DUNGEON_ROCK_MAZE] = { _("Rock Maze"), _("Rock Maze")},
     [DUNGEON_GHOST_MAZE] = { _("Ghost Maze"), _("Ghost Maze")},

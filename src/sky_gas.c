@@ -8,7 +8,10 @@
  * Scripts: SKY_GAS(x, y) starts the cloud at a map pixel (x < 0 stops it,
  * EoS's SetEffect(EFFECT_NONE)); SKY_GAS_MOVE(dx, dy) moves its source by
  * (dx, dy) at EoS's speed 0.5 (half a pixel a frame).
- * VRAM: OBJ tiles 0x1A0-0x3C0, palette: OBJ bank 14, kept and put back when the
+ * VRAM: only the frame shown (96 tiles at most), at OBJ tiles 0x380-0x3DF.
+ * The whole atlas (545 tiles) ran over the actors' slots (to 0x250,
+ * src/ground_sprite.c) and the emotes' tiles (from 0x248, src/effect_main.c),
+ * leaving pieces of gas in them. Palette: OBJ bank 14, kept and put back when the
  * cloud is gone or another map loads. The saved palette is the confetti's
  * (src/sky_confetti.c), never on the same map.
  */
@@ -27,7 +30,7 @@
 #include "structs/sprite_oam.h"
 #include "structs/str_ground_script.h"
 
-#define GAS_TILE_NUM 0x1A0
+#define GAS_TILE_NUM 0x380
 #define GAS_OBJ_PAL 14
 #define GAS_PAL_BASE ((16 + GAS_OBJ_PAL) * 16)
 /* EoS draws the cloud below the performer it is set on (measured on the DS,
@@ -160,11 +163,20 @@ static void MoveSource(void)
     sLeftY -= stepY;
 }
 
+static s32 PieceTiles(const struct SkyGasPiece *p)
+{
+    /* the OAM shapes' sizes in 8x8 tiles */
+    static const u8 sTiles[3][4] = { { 1, 4, 16, 64 }, { 2, 4, 8, 32 }, { 2, 4, 8, 32 } };
+
+    return sTiles[p->shape][p->size];
+}
+
 /* Every ground frame (src/ground_main.c). */
 void SkyGas_Draw(void)
 {
     PixelPos cam;
     const struct SkyGasFrame *frame;
+    s32 base, end;
     s32 i;
 
     if (!sActive)
@@ -182,8 +194,19 @@ void SkyGas_Draw(void)
         MoveSource();
     if (!sub_809D248(&cam))
         return;
-    CpuCopy((void *)(OBJ_VRAM0 + GAS_TILE_NUM * 32), sSkyGasTiles, sizeof(sSkyGasTiles));
     frame = &sSkyGasFrames[sFrame];
+    base = sSkyGasPieces[frame->firstPiece].tile;
+    end = base;
+    for (i = 0; i < frame->numPieces; i++) {
+        const struct SkyGasPiece *p = &sSkyGasPieces[frame->firstPiece + i];
+        s32 last = p->tile + PieceTiles(p);
+
+        if (p->tile < base)
+            base = p->tile;
+        if (last > end)
+            end = last;
+    }
+    CpuCopy((void *)(OBJ_VRAM0 + GAS_TILE_NUM * 32), &sSkyGasTiles[base * 8], (end - base) * 32);
     /* every frame: a screen change rewrites the blend */
     gBldCnt = (sSavedBldCnt & ~(BLDCNT_TGT1_ALL | (3 << 6))) | BLDCNT_EFFECT_BLEND | GAS_BLEND_TARGETS;
     gBldAlpha = BLDALPHA_BLEND(GAS_EVA, GAS_EVB);
@@ -205,7 +228,7 @@ void SkyGas_Draw(void)
         SpriteSetSize(&sprite, p->size);
         SpriteSetPalNum(&sprite, GAS_OBJ_PAL);
         SpriteSetPriority(&sprite, 2);   /* over the actors, under the text box */
-        SpriteSetTileNum(&sprite, GAS_TILE_NUM + p->tile);
+        SpriteSetTileNum(&sprite, GAS_TILE_NUM + p->tile - base);
         SpriteSetX(&sprite, sx & 0x1FF);
         SpriteSetY(&sprite, sy & 0xFF);
         AddSpriteOnTop(&sprite);

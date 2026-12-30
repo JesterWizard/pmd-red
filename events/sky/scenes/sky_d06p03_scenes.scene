@@ -1239,6 +1239,7 @@ script g4_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_GUILD_ENTRANCE_NIGHT
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SELECT_OBJECTS group=-1 sector=1   # the two totem poles (EoS enter.sse)
     SKY_CAMERA_SET x=124 y=40   # EoS camera_SetMyself<performer 0>
     BGM_FADEIN frames=120 song=SKY_FIRE_CRACKLING
     FADE_IN wait=TRUE frames=60
@@ -3237,6 +3238,17 @@ stations
     g15_s0_station
 end
 
+script g4_totem   # scenery: the walkers pass (no collision)
+    DEBUGINFO line=22500
+    CLEAR_OBJ_FLAGS INTERACT_MASK
+    HALT
+end
+
+objects g4_totems
+    object kind=SKY_OBJ_TOTEM_POLE_1 w=2 h=1 x=18 y=22.5 script=g4_totem   # EoS enter.sse
+    object kind=SKY_OBJ_TOTEM_POLE_2 w=2 h=1 x=42 y=22.5 script=g4_totem   # EoS enter.sse
+end
+
 sectors g0
     sector station=0
 end
@@ -3256,6 +3268,7 @@ end
 
 sectors g4
     sector actors=g4_s0_lives station=4
+    sector objects=g4_totems
 end
 
 sectors g5

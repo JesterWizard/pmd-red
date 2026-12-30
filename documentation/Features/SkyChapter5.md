@@ -264,8 +264,10 @@ hall, T01P03A. The demake:
   (`SPECIAL_TEXT_DOJO_LIST`, which in the sky build also stores the maze in
   `DUNGEON_ENTER`), then EoS's caution and Yes / No; Yes enters the maze
   (`DUNGEON_ENTER_VAR`, Red's command 0x07 with -1). The sky build lists
-  EoS's ten type mazes (5 floors each, `gRuntimeConfig.pmd2_training_grounds`)
-  and then the Explorer Maze and Final Maze; Red's team courses are replaced.
+  EoS's ten type mazes (5 floors each, `gSkyDojoMazes`: Normal/Fly, Dark/Fire,
+  Rock/Water, Grass, Elec/Steel, Ice/Ground, Fight/Psych, Poison/Bug, Dragon,
+  Ghost), all open from the first visit; Red's team courses are replaced, and
+  the Explorer Maze and Final Maze are not listed.
 - The mazes' floors are EoS's (DEC-150): EoS's ten mazes (dungeons 180-189,
   `BALANCE/mappa_s.bin` floor list 0x35, 5 floors each) are
   `src/data/sky_dojo_maze_floors.h` (`tools/make_sky_dungeon_floors.py ...
@@ -277,13 +279,9 @@ hall, T01P03A. The demake:
   (`tools/convert_eos_dungeon_tileset.py`, `src/data/sky_dojo_*_tileset.h`)
   and play EoS's Marowak Dojo song (`MUS_MAKUHITA_DOJO`, mapped to the Sky
   Jukebox's "Marowak Dojo").
-- The same list continues with EoS's **Explorer Maze** (one fixed floor,
-  `sExplorerMaze`) and **Final Maze** (48 floors, `sFinalMaze`, water and
-  lava), `src/data/sky_dojo_extra_floors.h` (`--floors 0x35:50:1` and
-  `0x35:51:48`). They use their own EoS tilesets (87 and 79) and the same
-  dojo song. The Explorer Maze replaces Red's Team ACT slot; the Final Maze
-  Red's Rescue Team Maze slot, so no Red team courses appear in the sky
-  build.
+- EoS's **Explorer Maze** and **Final Maze** are built (`sExplorerMaze`,
+  `sFinalMaze`, `src/data/sky_dojo_extra_floors.h`) but not offered: EoS opens
+  them after the main story.
 - Out of a maze `GETOUT_T00E01A` and EVENT_DIVIDE bring the team back, and
   group 2 plays m00p0901: with Marowak in front of the team, "Oh! You've
   completed it! ..." when cleared (`STARTMODE_DUNGEON_WON`, EoS's
@@ -294,14 +292,16 @@ hall, T01P03A. The demake:
   all the training mazes!" lines and gives the **Joy Seed**
   (`TRAINING_CONQUEST_LIST` bit 31 remembers it once).
 - T01P04A (the Final Maze's room, the hall's left doorway in EoS's
-  post-game) is not converted; the maze list's Final Maze entry enters the
-  floors directly.
+  post-game) is not converted.
 
 ## Chimecho Assembly
 
 EoS opens the Assembly in chapter 5: Chimecho announces it on guild B1F at
 (5, 5)-(6, 0) (um0502's earlier branch), and from (6, 1) every station's
-Chimecho talk ends in `message_Menu(MENU_TEAM_ASSEMBLY)`. The demake's is
+Chimecho talk ends in `message_Menu(MENU_TEAM_ASSEMBLY)`. The first time the
+team comes into B1F from (6, 2), EoS's EVENT_M00_01 (m00p0101: Chimecho rings
+the Friendship Bell) plays and sets (6, 3): `SKY_ASSEMBLY_EVENT`, gs181 group
+75; flag `SKY_CHIMECHO_FLAG_SEEN`, so a later save also sees it once. The demake's is
 `SPECIAL_TEXT_TEAM_ASSEMBLY` ([`src/sky_assembly.c`](../../src/sky_assembly.c)):
 Chimecho's EoS lines (text_e.str 1053, 1054, 1062-1064) around Red's friend
 list of every recruit (A: Red's party menu: Join Team, Standby, Make Leader,

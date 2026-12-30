@@ -28,6 +28,25 @@
  * (EoS EVENT_M05_04).
  */
 
+/* EoS EVENT_M00_01, the first time the team comes into the guild's B1F from
+ * (6, 2) (gs181 group 2): m00p0101, Chimecho rings the Friendship Bell and the
+ * Assembly is open ((6, 3) when on time; a later save sees it once too); then
+ * free roam on B1F where the hero came in. */
+static const struct ScriptCommand s_script_SKY_ASSEMBLY[] = {
+    DEBUGINFO_O(5010),
+    SET_PLACE_MODE(1),
+    SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CHIMECHO_FLAG_SEEN, 1),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B1F_CH3, 75, 0),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 6, 2, /* to label */ 1),
+    SCENARIO_CALC(SCENARIO_MAIN, 6, 3),
+  LABEL(1),
+    CAMERA_MOVE_TO_PLAYER(384),
+    UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_GUILD_B1F_CH3),
+    UPDATE_VARINT(CALC_SET, GROUND_GETOUT, MAP_SKY_GUILD_B1F_CH3),
+    EXECUTE_MAP_VAR(GROUND_ENTER),
+    HALT,
+};
+
 /* (6, 0): EoS EVENT_HA_KI after chapter 4's last day: c00a0201 with chapter
  * 5's card ("The First Official Exploration"), the morning, the save; then
  * free roam in the crew room. Leaving it runs SKY_CH5_BRIEFING_EVENT

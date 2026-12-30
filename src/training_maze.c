@@ -8,6 +8,13 @@
 #include "rescue_scenario.h"
 #include "runtime.h"
 
+#ifdef SKY_STORY
+/* Red's maze of each of EoS's ten (Normal/Fly, Dark/Fire, Rock/Water, Grass,
+ * Elec/Steel, Ice/Ground, Fight/Psych, Poison/Bug, Dragon, Ghost): src/sky_story.c
+ * sDojoMazeOfRedMaze maps them back. */
+const u8 gSkyDojoMazes[NUM_SKY_DOJO_MAZES] = { 0, 1, 2, 3, 4, 5, 6, 10, 14, 13 };
+#endif
+
 ALIGNED(4) static const char gMeetNinetalesText[] =  "Meet Ninetales.";
 ALIGNED(4) static const char gAvoidCaptureText[] = "Avoid capture.";
 ALIGNED(4) static const char gFinalScenarioText[] = _("Defeat the final Pokémon.");
@@ -30,13 +37,9 @@ bool8 sub_8097504(s16 mazeIndex)
     /* All type mazes + postgame team courses (incl. Team ACT); skip unused maze 22.
      * The sky build lists EoS's ten type mazes only; Explorer/Final are appended. */
     if (gRuntimeConfig.all_makuhita_dojo) {
-#ifdef SKY_STORY
-        return mazeIndex_ < 10;
-#else
         if (mazeIndex_ > 21)
             return FALSE;
         return TRUE;
-#endif
     }
 
     if (mazeIndex < 17) {
@@ -114,14 +117,16 @@ bool8 HasCompletedAllMazes(void)
 {
     s32 index;
 #ifdef SKY_STORY
-    s32 count = 10;   /* EoS's ten Marowak Dojo type mazes (Red has 17) */
+    for (index = 0; index < NUM_SKY_DOJO_MAZES; index++) {
+        if(!IsMazeCompleted(gSkyDojoMazes[index]))
+            return FALSE;
+    }
 #else
-    s32 count = NUM_BASIC_DUNGEON_MAZE;
-#endif
-    for (index = 0; index < count; index++) {
+    for (index = 0; index < NUM_BASIC_DUNGEON_MAZE; index++) {
         if(!IsMazeCompleted(index))
             return FALSE;
     }
+#endif
     return TRUE;
 }
 

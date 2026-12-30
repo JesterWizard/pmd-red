@@ -282,8 +282,9 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 7, 0x13A, "ampsparksp" },
     /* Amp Clearing: the Time Gear (m12a0801) (EoS GROUND/d12p41a2.wan) */
     { 1, 0x13B, "ampgearp" },
-    /* the guild's gate: a letter (m12a0102) (EoS GROUND/g01p01a2.wan) */
-    { 1, 0x13C, "guildletterp" },
+    /* the guild's gate: a letter (m12a0102) (EoS GROUND/g01p01a2.wan), shared
+     * palette 5 (the totem poles take both extend slots) */
+    { 1, 0x005, "guildletterp" },
     /* Crystal Cave: a crystal, blue (EoS GROUND/d16p31a2.wan) */
     { 2, 0x003, "crystalbluep" },
     /* Crystal Cave: a crystal, purple (EoS GROUND/d16p31a3.wan) */

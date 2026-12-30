@@ -150,17 +150,18 @@ static s32 sub_8030668(void)
 
     counter = 0;
 
+#ifdef SKY_STORY
+    /* EoS's ten Marowak Dojo mazes, all open from the start (no Explorer or
+     * Final Maze: those are EoS's post-game). */
+    for (i = 0; i < NUM_SKY_DOJO_MAZES; i++)
+        sMakuhitaDojoWork2->unk0[counter++] = sub_80A26CC(gSkyDojoMazes[i]);
+#else
     for (i = 0; i < NUM_DUNGEON_MAZE; i++) {
         if (sub_8097504(i)) {
             sMakuhitaDojoWork2->unk0[counter] = sub_80A26CC(i);
             counter++;
         }
     }
-#ifdef SKY_STORY
-    /* EoS's two postgame courses; the Explorer Maze is a one-floor fixed room
-     * (the received team's place) and the Final Maze EoS's 48 floors. */
-    sMakuhitaDojoWork2->unk0[counter++] = SCRIPT_DUNGEON_EXPLORER_MAZE;
-    sMakuhitaDojoWork2->unk0[counter++] = SCRIPT_DUNGEON_FINAL_MAZE;
 #endif
     return counter;
 }

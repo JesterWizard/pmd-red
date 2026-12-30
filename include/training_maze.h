@@ -9,4 +9,9 @@ const u8 *sub_80975DC(s16 r0);
 bool8 HasCompletedAllMazes(void);
 bool8 sub_8097640(void);
 
+#ifdef SKY_STORY
+#define NUM_SKY_DOJO_MAZES 10
+extern const u8 gSkyDojoMazes[NUM_SKY_DOJO_MAZES];
+#endif
+
 #endif // GUARD_TRAINING_MAZE_H

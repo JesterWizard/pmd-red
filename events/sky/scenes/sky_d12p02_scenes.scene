@@ -3713,7 +3713,8 @@ script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_TEMPORAL_APPROACH   # EoS: the scene goes on on the map as it is
-    SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
+    SELECT_ENTITIES group=-1 sector=1   # the team, where EoS's station places it (enter.sse)
+    SKY_CAMERA_SET x=112 y=192   # EoS's view
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
     BGM_SWITCH SKY_TEMPORAL_SPIRE
@@ -4749,6 +4750,18 @@ stations
     g24_s0_station
 end
 
+script rest_stand   # the team standing at a rest point
+    DEBUGINFO line=22600
+    SELECT_ANIMATION 2
+    CALL_SCRIPT WAIT_START_FUNC
+    HALT
+end
+
+actors g19_team_lives
+    actor kind=0 facing=NORTH x=30.5 y=33.5 script=rest_stand   # EoS PLAYER
+    actor kind=34 facing=NORTH x=26.5 y=33.5 script=rest_stand   # EoS ATTENDANT1
+end
+
 sectors g0
     sector station=0
 end
@@ -4841,6 +4854,7 @@ end
 
 sectors g19
     sector station=19
+    sector actors=g19_team_lives
 end
 
 sectors g20

@@ -2558,6 +2558,12 @@ static const struct GroundEventData s_gs181_g2_s0_evts[] = {
 
 script g2_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B1F (EoS G01P03A, station UM03): Bidoof waits by the Outlaw Notice Board
     DEBUGINFO line=2440
+    # the first time from (6, 2): Chimecho's Assembly opens (EoS EVENT_M00_01)
+    JUMPIF_SCENE_LT SCENARIO_MAIN 6 2 90
+    JUMPIF_ARRAY SKY_SCENARIO_MAIN_BIT_FLAG SKY_CHIMECHO_FLAG_SEEN 90
+    EXECUTE_FUNCTION SKY_ASSEMBLY_EVENT
+    HALT
+  LABEL 90
     SELECT_MAP SKY_GUILD_B1F_CH3
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     SELECT_ENTITIES group=-1 sector=1   # signs, objects, shopkeepers
@@ -2896,6 +2902,7 @@ static const struct GroundEventData s_gs181_g4_s0_evts[] = {
 script g4_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's entrance by day (EoS G01P01A)
     DEBUGINFO line=2777
     SELECT_MAP SKY_GUILD_ENTRANCE_DAY
+    SELECT_OBJECTS group=-1 sector=12   # the two totem poles (EoS enter.sse)
     UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
     SELECT_ENTITIES group=-1 sector=1   # signs, objects, shopkeepers
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
@@ -8772,6 +8779,7 @@ script g25_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_GUILD_ENTRANCE_DAY
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
     # eos: supervision_Acting(0); (only the camera's performer)
+    SELECT_OBJECTS group=-1 sector=4   # the two totem poles (EoS enter.sse)
     SKY_CAMERA_SET x=124 y=104   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
@@ -84203,6 +84211,206 @@ actors g17_s23_lives
     actor kind=SKY_LIVES_ZIGZAGOON facing=EAST x=53 y=36.5 script=ch3_stand script2=g17_talk_um2205   # EoS NPC_JIGUZAGUMA
 end
 
+# ------------------------------------------------------------------------
+# group 75: EoS m00p0101 (G01P03A): Chimecho rings the Friendship Bell, the
+# Assembly opens (SKY_ASSEMBLY_EVENT)
+# ------------------------------------------------------------------------
+
+script g75_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=30750
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    UPDATE_NAME kind=ACTOR_TYPE who=CHIMECHO id=SKY_LIVES_CHIMECHO   # the text names it
+    BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
+    # (6, 3): SKY_ASSEMBLY_EVENT, only when the scene plays on time
+    SELECT_MAP SKY_GUILD_B1F_CH3   # gs181's B1F
+    # eos: supervision_LoadStation(LEVEL_G01P03A, 'UM05'): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
+    # eos: supervision_Station(7); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    # eos: SetPositionInitial<actor ACTOR_NPC_CHIRIIN>(); (already there)
+    AWAIT_CUE_COND 64 0   # -> CHIMECHO (waits until it is ready)
+    SKY_CAMERA_SET x=232 y=136   # EoS camera_SetMyself<performer 0>
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    AWAIT_CUE_COND 64 0   # -> CHIMECHO (waits until it is ready)
+    AWAIT_CUE 65   # <- CHIMECHO done
+    # eos: message_SetActor(ACTOR_NPC_CHIRIIN);
+    PORTRAIT place=KEEP who=CHIMECHO emotion=-2   # EoS message_SetActor: no face
+    MSG_NPC who=CHIMECHO text=" Oh! {NAME_0}! And\n{NAME_1} too!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 465   # EoS se_Play(8964)
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 69   # <- PLAYER done
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    WAIT 5
+    ALERT_CUE 68   # -> PLAYER
+    AWAIT_CUE 69   # <- PLAYER done
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Oh?{WAIT_PRESS} What is Chimecho\ndoing there?"
+    TEXTBOX_CLEAR
+    SKY_CAMERA_MOVE dy=44 speed=256   # EoS MovePositionMark<performer 0>(1, Position<'m0', 64.5, 31.5>);
+    SKY_CAMERA_MOVE_X dx=172 speed=256
+    ALERT_CUE 68   # -> PLAYER
+    WAIT 5
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    ALERT_CUE 64   # -> CHIMECHO
+    AWAIT_CUE_COND 68 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 67   # <- PARTNER done
+    AWAIT_CUE 69   # <- PLAYER done
+    WAIT 15
+    MSG_NPC who=PARTNER text=" Hello! What's going on here?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=CENTERRIGHT_TOP_FLIP who=CHIMECHO emotion=NORMAL
+    MSG_NPC who=CHIMECHO text=" I just started an Assembly here.\nToday, in fact."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE 67   # <- PARTNER done
+    MSG_NPC who=PARTNER text=" Assembly?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=CHIMECHO text=" Yes!{WAIT_PRESS} For assembling your team!\nHave you ever considered adding members,\n{NAME_1}?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=PARTNER text=" Other members?{WAIT_PRESS} Well, sure!\nIt'd be cool to add other members!"
+    MSG_NPC who=PARTNER text=" If there were more than just\nthe two of us..."
+    MSG_NPC who=PARTNER text=" It sure would help when we\nexplore dungeons!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_NOTICE_5   # EoS se_Play(8978)
+    AWAIT_CUE_COND 64 0   # -> CHIMECHO (waits until it is ready)
+    AWAIT_CUE 65   # <- CHIMECHO done
+    MSG_NPC who=CHIMECHO text=" Well then!{WAIT_PRESS} You need to start\nrecruiting new members!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_EVENT_MOTION_JUNP_01   # EoS se_Play(8974)
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE 67   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=SUPRISED
+    MSG_NPC who=PARTNER text=" How do we start?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=CHIMECHO text=" I'll just ring the Friendship Bell\nfor you, Team {TEAM_NAME}!"
+    MSG_NPC who=CHIMECHO text=" Here goes!{WAIT_PRESS} Hey-yah!"
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 10
+    FANFARE_PLAY2 SE_SKY_DINNER_BELL   # EoS se_Play(5123)
+    ALERT_CUE 64   # -> CHIMECHO
+    AWAIT_CUE 65   # <- CHIMECHO done
+    ALERT_CUE 64   # -> CHIMECHO
+    WAIT_FANFARE2 SE_SKY_DINNER_BELL
+    FANFARE_PLAY2 SE_SKY_FLASH_LIGHT   # EoS se_Play(5127)
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 2
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 10
+    FANFARE_PLAY2 SE_SKY_FLASH_LIGHT   # EoS se_Play(5127)
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 2
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT_FANFARE2 SE_SKY_FLASH_LIGHT
+    MSG_INSTANT text="{CENTER_ALIGN}Chimecho rang\n{CENTER_ALIGN}the Friendship Bell!"   # EoS message_Mail
+    TEXTBOX_CLEAR
+    BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
+    MSG_NPC who=CHIMECHO text=" Now Team {TEAM_NAME} has the\npower to recruit new members!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 466   # EoS se_Play(8967)
+    ALERT_CUE 66   # -> PARTNER
+    ALERT_CUE 68   # -> PLAYER
+    AWAIT_CUE 69   # <- PLAYER done
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    PORTRAIT place=KEEP who=PARTNER emotion=INSPIRED
+    MSG_NPC who=PARTNER text=" R-really?"
+    AWAIT_CUE 67   # <- PARTNER done
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=CHIMECHO text=" Yes! From now on, while battling\nPokémon in dungeons..."
+    MSG_NPC who=CHIMECHO text=" You may earn respect from\nsome of them...{WAIT_PRESS}and those Pokémon will then\nask to join Team {TEAM_NAME}."
+    MSG_NPC who=CHIMECHO text=" Once you have recruited a\nPokémon, you can bring it along with you\non dungeon explorations."
+    MSG_NPC who=CHIMECHO text=" To bring a Pokémon along, visit\nmy Assembly, then choose which members\nshould join your team for the exploration."
+    MSG_NPC who=CHIMECHO text=" Always see me when you want\nto assemble a team that includes recruits! ♪"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=PARTNER text=" Wow! Thank you, Chimecho!"
+    TEXTBOX_CLEAR
+    RET
+end
+
+script g75_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=30750
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PLAYER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHEAST
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    WALK_RELATIVE speed=256 dx=168 dy=68   # EoS MovePositionMark to Position<'m1', 66, 33.5>
+    AWAIT_CUE 68
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_CHIMECHO
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    HALT
+end
+
+script g75_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=30750
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    EMOTION_EFFECT NOTICE   # TODO emotion: EoS EFFECT_TWO_ARROWS_AT_SIDE_LEFT has no GBA picture: the closest
+    AWAIT_CUE 66
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHEAST
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=176 dy=68   # EoS MovePositionMark to Position<'m2', 63, 33.5>
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_CHIMECHO
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT QUESTION_FUNC
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    EMOTION_EFFECT NOTICE
+    AWAIT_CUE 66
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    HALT
+end
+
+script g75_s0_chimecho   # EoS actor NPC_CHIRIIN, layer 0
+    DEBUGINFO line=30750
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=CHIMECHO id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    SELECT_ANIMATION 2
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHWEST
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=32 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE 64
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    SELECT_ANIMATION 19
+    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    SELECT_ANIMATION 2
+    HALT
+end
+
+actors g75_s0_lives
+    actor kind=0 facing=SOUTH x=45.5 y=25.5 script=g75_s0_player   # EoS PLAYER
+    actor kind=34 facing=SOUTH x=41.5 y=25.5 script=g75_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_CHIMECHO facing=SOUTH x=64.5 y=29.5 script=g75_s0_chimecho   # EoS NPC_CHIRIIN
+end
+
 stations
     g0_s0_station
     g1_s0_station
@@ -84279,6 +84487,7 @@ stations
     g72_s0_station
     g73_s0_station
     g74_s0_station
+    g75_s0_station
 end
 
 
@@ -84293,6 +84502,28 @@ end
 
 
 
+
+script g4_totem   # scenery: the walkers pass (no collision)
+    DEBUGINFO line=22500
+    CLEAR_OBJ_FLAGS INTERACT_MASK
+    HALT
+end
+
+objects g4_totems
+    object kind=SKY_OBJ_TOTEM_POLE_1 w=2 h=1 x=18 y=22.5 script=g4_totem   # EoS enter.sse
+    object kind=SKY_OBJ_TOTEM_POLE_2 w=2 h=1 x=42 y=22.5 script=g4_totem   # EoS enter.sse
+end
+
+script g25_totem   # scenery: the walkers pass (no collision)
+    DEBUGINFO line=22500
+    CLEAR_OBJ_FLAGS INTERACT_MASK
+    HALT
+end
+
+objects g25_totems
+    object kind=SKY_OBJ_TOTEM_POLE_1 w=2 h=1 x=18 y=22.5 script=g25_totem   # EoS enter.sse
+    object kind=SKY_OBJ_TOTEM_POLE_2 w=2 h=1 x=42 y=22.5 script=g25_totem   # EoS enter.sse
+end
 
 sectors g0
     sector station=0
@@ -84484,6 +84715,7 @@ sectors g4
     sector
     sector actors=g4_s10_lives
     sector actors=g4_s11_lives
+    sector objects=g4_totems
 end
 
 sectors g5
@@ -84887,6 +85119,7 @@ sectors g25
     sector actors=g25_s1_lives
     sector actors=g25_s2_lives
     sector actors=g25_s3_lives
+    sector objects=g25_totems
 end
 
 sectors g26
@@ -85185,6 +85418,10 @@ sectors g74
     sector actors=g74_s11_lives
 end
 
+sectors g75
+    sector actors=g75_s0_lives station=75
+end
+
 groups
     g0
     g1
@@ -85261,4 +85498,5 @@ groups
     g72
     g73
     g74
+    g75
 end

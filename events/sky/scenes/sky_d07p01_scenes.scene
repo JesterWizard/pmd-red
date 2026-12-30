@@ -261,6 +261,7 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_LIVES group=-1 sector=2   # EoS supervision_Acting(2)
     # eos: SetPositionInitial<actor ACTOR_NPC_RURIRI>(); (already there)
     # eos: SetPositionInitial<actor ACTOR_NPC_MARIRU>(); (already there)
+    SELECT_OBJECTS group=-1 sector=4   # the two totem poles (EoS enter.sse)
     AWAIT_CUE_COND 64 0   # -> AZURILL (waits until it is ready)
     AWAIT_CUE_COND 66 0   # -> MARILL (waits until it is ready)
     SKY_CAMERA_SET x=124 y=112   # EoS camera_SetMyself<performer 0>
@@ -890,7 +891,8 @@ script g7_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_FAR_AMP_PLAINS   # EoS: the scene goes on on the map as it is
-    SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
+    SELECT_ENTITIES group=-1 sector=1   # the team, where EoS's station places it (enter.sse)
+    SKY_CAMERA_SET x=112 y=192   # EoS's view
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
     BGM_SWITCH SKY_FAR_AMP_PLAINS
@@ -941,7 +943,8 @@ script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     SELECT_MAP SKY_FAR_AMP_PLAINS   # EoS: the scene goes on on the map as it is
-    SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
+    SELECT_ENTITIES group=-1 sector=1   # the team, where EoS's station places it (enter.sse)
+    SKY_CAMERA_SET x=112 y=192   # EoS's view
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
     BGM_SWITCH SKY_FAR_AMP_PLAINS
@@ -4114,6 +4117,34 @@ stations
     g19_s0_station
 end
 
+script rest_stand   # the team standing at a rest point
+    DEBUGINFO line=22600
+    SELECT_ANIMATION 2
+    CALL_SCRIPT WAIT_START_FUNC
+    HALT
+end
+
+actors g7_team_lives
+    actor kind=0 facing=NORTH x=30.5 y=33.5 script=rest_stand   # EoS PLAYER
+    actor kind=34 facing=NORTH x=26.5 y=33.5 script=rest_stand   # EoS ATTENDANT1
+end
+
+actors g8_team_lives
+    actor kind=0 facing=NORTH x=30.5 y=33.5 script=rest_stand   # EoS PLAYER
+    actor kind=34 facing=NORTH x=26.5 y=33.5 script=rest_stand   # EoS ATTENDANT1
+end
+
+script g2_totem   # scenery: the walkers pass (no collision)
+    DEBUGINFO line=22500
+    CLEAR_OBJ_FLAGS INTERACT_MASK
+    HALT
+end
+
+objects g2_totems
+    object kind=SKY_OBJ_TOTEM_POLE_1 w=2 h=1 x=18 y=22.5 script=g2_totem   # EoS enter.sse
+    object kind=SKY_OBJ_TOTEM_POLE_2 w=2 h=1 x=42 y=22.5 script=g2_totem   # EoS enter.sse
+end
+
 sectors g0
     sector station=0
 end
@@ -4127,6 +4158,7 @@ sectors g2
     sector actors=g2_s1_lives
     sector actors=g2_s2_lives
     sector objects=g2_s3_objs
+    sector objects=g2_totems
 end
 
 sectors g3
@@ -4147,10 +4179,12 @@ end
 
 sectors g7
     sector station=7
+    sector actors=g7_team_lives
 end
 
 sectors g8
     sector station=8
+    sector actors=g8_team_lives
 end
 
 sectors g9
