@@ -3521,6 +3521,7 @@ actors g9_s0_lives
 end
 
 objects g9_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=27 y=38.5   # EoS D16P31A enter.sse: OBJECT001 (the Kangaskhan Rock)
     object kind=SKY_OBJ_CRYSTAL_RED w=2 h=1 x=28.5 y=29 script=g9_s0_obj0_d16p31a4   # EoS D16P31A4_43
     object kind=SKY_OBJ_CRYSTAL_PURPLE w=2 h=1 x=37.5 y=19 script=g9_s0_obj1_d16p31a3   # EoS D16P31A3_41
     object kind=SKY_OBJ_CRYSTAL_YELLOW w=2 h=1 x=46.5 y=29 script=g9_s0_obj2_d16p31a6   # EoS D16P31A6_51
@@ -3599,6 +3600,7 @@ actors g10_s0_lives
 end
 
 objects g10_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=27 y=38.5   # EoS D16P31A enter.sse: OBJECT001 (the Kangaskhan Rock)
     object kind=SKY_OBJ_CRYSTAL_RED w=2 h=1 x=28.5 y=29 script=g10_s0_obj0_d16p31a4   # EoS D16P31A4_43
     object kind=SKY_OBJ_CRYSTAL_PURPLE w=2 h=1 x=37.5 y=19 script=g10_s0_obj1_d16p31a3   # EoS D16P31A3_41
     object kind=SKY_OBJ_CRYSTAL_YELLOW w=2 h=1 x=46.5 y=29 script=g10_s0_obj2_d16p31a6   # EoS D16P31A6_51
@@ -3938,6 +3940,7 @@ actors g11_s0_lives
 end
 
 objects g11_s0_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=27 y=38.5   # EoS D16P31A enter.sse: OBJECT001 (the Kangaskhan Rock)
     object kind=SKY_OBJ_CRYSTAL_GLOW w=2 h=1 x=37.5 y=19 script=g11_s0_obj0_d16p31a8   # EoS D16P31A8_55
 end
 
@@ -8503,6 +8506,10 @@ stations
     g33_s0_station
 end
 
+objects g13_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=27 y=38.5   # EoS D16P31A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
 sectors g0
     sector station=0
 end
@@ -8570,7 +8577,7 @@ sectors g12
 end
 
 sectors g13
-    sector actors=g13_s0_lives station=13
+    sector actors=g13_s0_lives objects=g13_rock_objs station=13
 end
 
 sectors g14

@@ -71,6 +71,7 @@ static EWRAM_INIT u8 sFrame = 0;
 static EWRAM_INIT u8 sTimer = 0;
 static EWRAM_INIT u16 sSavedBldCnt = 0;
 static EWRAM_INIT u16 sSavedBldAlpha = 0;
+static EWRAM_INIT u16 sSavedWinAlpha = 0;
 
 static void Stop(void)
 {
@@ -82,6 +83,7 @@ static void Stop(void)
         sPalSaved = FALSE;
         gBldCnt = sSavedBldCnt;
         gBldAlpha = sSavedBldAlpha;
+        gUnknown_2026E4E = sSavedWinAlpha; /* else the map's front layer stays see-through */
     }
     sActive = FALSE;
     sFrame = 0;
@@ -123,6 +125,7 @@ void SkyGas_Start(s32 x, s32 y)
         sPalSaved = TRUE;
         sSavedBldCnt = gBldCnt;
         sSavedBldAlpha = gBldAlpha;
+        sSavedWinAlpha = gUnknown_2026E4E;
     }
     sMap = gGroundMapAction->groundMapId;
     sSrcX = x << 8;

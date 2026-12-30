@@ -46,9 +46,6 @@ MAX_TILES = 608
 BOARD_TILES = 480
 TILE_BUDGET = {"outlaw_board": BOARD_TILES, "outlaw_board_flipped": BOARD_TILES,
                "drowzee_poster": BOARD_TILES,
-               # over the streamed P03P01A (3179 tiles, more of the heap than B1F's):
-               # 240 tiles did not fit (the game stopped at the CG), 160 does with room
-               "rune_inscription": 160,
                # over the streamed beach (D01P11A, 1651 tiles)
                "sky_flash": 400,
                **{f"sky_flash{i}": 400 for i in range(1, 8)},
@@ -157,6 +154,14 @@ CUTAWAYS = [
     (f"sunset_sea{i}", "v26p05a", (19.5 + 39 * (i % 3)) * 8, (13.5 + 30 * (i // 3)) * 8)
     for i in range(8)
 ]
+
+
+# Pictures stored as raw tiles (600 of them, 37.5 KB of ROM), which the game
+# copies straight to VRAM with no heap buffer (src/fullscreen_art.c): for a
+# full-detail picture over a map that leaves no room to unpack one, as the
+# runes' over the streamed P03P01A (3179 tiles; 160 tiles merged was all that
+# fitted unpacked, and looked broken).
+RAW_PICTURES = {"rune_inscription"}
 
 
 def reduce_tiles(q: Image.Image, budget: int) -> Image.Image:
@@ -429,6 +434,15 @@ def main() -> int:
             q = fit(q, im, TILE_BUDGET[slug]) if fit else reduce_tiles(q, TILE_BUDGET[slug])
             im = q.convert("RGB")
         im.save(png)
+        if slug in RAW_PICTURES:
+            _, pal, _, ncolors, _ = title.convert_image(im, quantized=q, max_tiles=MAX_TILES)
+            pal_index = q.tobytes()
+            tiles = b"".join(pal_index[(ty * 8 + y) * 240 + tx * 8:(ty * 8 + y) * 240 + tx * 8 + 8]
+                             for ty in range(20) for tx in range(30) for y in range(8))
+            png.with_suffix(".at4px").write_bytes(b"RAW8" + tiles)
+            png.with_suffix(".pal").write_bytes(pal)
+            print(f"{slug}: {level} raw colors={ncolors}")
+            continue
         raw, pal, ntiles, ncolors, merged = title.convert_image(
             im, quantized=q, max_tiles=TILE_BUDGET.get(slug, MAX_TILES))
         png.with_suffix(".at4px").write_bytes(title.wrap_at4px(raw))

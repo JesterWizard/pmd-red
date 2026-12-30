@@ -823,7 +823,7 @@ OBJECT_ANIMS_KIND = {
     # the panel seen from behind (v03p03a): 9 at rest, 17 and 18 its two spins
     "SKY_OBJ_BOARD_PANEL_BACK": {9: 1, 17: 4, 18: 5},
     # the apple: 18 its last bounce, played once
-    "SKY_OBJ_APPLE": {18: 6},
+    "SKY_OBJ_APPLE": {9: 25, 18: 6},
     # the Time Gear and its glow: 3 (0x300) holds the first frame
     "SKY_OBJ_TIME_GEAR": {}, "SKY_OBJ_TIME_GEAR_GLOW": {},
     # chapter 8's rune stone: 18 its flash, 19 open (each once, held)

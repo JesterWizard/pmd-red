@@ -4914,6 +4914,18 @@ stations
     g15_s0_station
 end
 
+objects g11_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=54.5 y=19.5   # EoS D18P11A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
+objects g13_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=54.5 y=19.5   # EoS D18P11A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
+objects g15_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=54.5 y=19.5   # EoS D18P11A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
 sectors g0
     sector station=0
 end
@@ -4984,7 +4996,7 @@ sectors g10
 end
 
 sectors g11
-    sector actors=g11_s0_lives station=11
+    sector actors=g11_s0_lives objects=g11_rock_objs station=11
 end
 
 sectors g12
@@ -4992,7 +5004,7 @@ sectors g12
 end
 
 sectors g13
-    sector actors=g13_s0_lives station=13
+    sector actors=g13_s0_lives objects=g13_rock_objs station=13
 end
 
 sectors g14
@@ -5011,7 +5023,7 @@ sectors g14
 end
 
 sectors g15
-    sector actors=g15_s0_lives station=15
+    sector actors=g15_s0_lives objects=g15_rock_objs station=15
 end
 
 groups

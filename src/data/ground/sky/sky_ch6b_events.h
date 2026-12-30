@@ -65,7 +65,8 @@ static const struct ScriptCommand s_script_SKY_CH6B_ADDRESS[] = {
   LABEL(3),   /* EoS EVENT_M07_13 */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH6B, 16, 0),           /* m07a1301: "give up on the expedition" */
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_CH6B, 17, 0),     /* m07a1302 (8, 4): the crew's apples */
-    JUMP_LABEL(9),                                              /* EoS main_EnterGround(LEVEL_G01P04A) */
+    CAMERA_MOVE_TO_PLAYER(384),
+    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_B2F_CH3, 2),                /* EoS main_EnterGround(LEVEL_G01P04A): in from the crew room (the scene's own place is in the crew room) */
 };
 
 /* The crossroads' "Apple Woods" (EoS ENTER_SCENARIO_DUNGEON): at (8, 1) EoS

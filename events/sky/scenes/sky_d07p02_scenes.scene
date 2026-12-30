@@ -6207,6 +6207,10 @@ actors g24_team_lives
     actor kind=34 facing=NORTH x=26.5 y=33.5 script=rest_stand   # EoS ATTENDANT1
 end
 
+objects g23_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=28.5 y=30   # EoS D15P21A enter.sse: OBJECT002 (the Kangaskhan Rock)
+end
+
 sectors g0
     sector station=0
 end
@@ -6310,7 +6314,7 @@ sectors g22
 end
 
 sectors g23
-    sector actors=g23_s0_lives station=23
+    sector actors=g23_s0_lives objects=g23_rock_objs station=23
 end
 
 sectors g24

@@ -3,7 +3,7 @@
 
 /* Explorers of Sky demake: the EoS ground map files in src/ground_map_files_sky.c. */
 #ifdef SKY_STORY
-#define SKY_GROUND_FILES 626
+#define SKY_GROUND_FILES 627
 #else
 #define SKY_GROUND_FILES 0
 #endif

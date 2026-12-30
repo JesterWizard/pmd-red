@@ -2148,6 +2148,7 @@ script g6_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     BGM_STOP
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
     SELECT_MAP SKY_FOGGY_FOREST_END
+    SKY_FOG on=2   # EoS P03P01A's level weather: the forest's mist
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=84 y=576   # EoS camera_SetMyself<performer 0>
     SKY_CAMERA_MOVE_X dx=300 speed=128   # EoS MovePositionOffset<performer 0>(0.5, 300, 0);
@@ -2577,7 +2578,7 @@ script g6_s0_obj0_p03p01a1   # EoS object P03P01A1_127, layer 0
     DEBUGINFO line=2518
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object P03P01A1_127)
-    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(1024): drawn over the map's front layer
+    # EoS SetOutputAttribute(1024) left out: the statue keeps the actors' priority, so the team is in front of it
     HALT
 end
 
@@ -2669,6 +2670,7 @@ script g8_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
     SELECT_MAP SKY_FOGGY_FOREST_END
+    SKY_FOG on=2   # EoS P03P01A's level weather: the forest's mist
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=260 y=380   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=15
@@ -2729,7 +2731,7 @@ script g8_s0_obj0_p03p01a1   # EoS object P03P01A1_127, layer 0
     DEBUGINFO line=2667
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object P03P01A1_127)
-    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(1024): drawn over the map's front layer
+    # EoS SetOutputAttribute(1024) left out: the statue keeps the actors' priority, so the team is in front of it
     HALT
 end
 
@@ -2781,6 +2783,7 @@ script g10_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
     SELECT_MAP SKY_FOGGY_FOREST_END
+    SKY_FOG on=2   # EoS P03P01A's level weather: the forest's mist
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=260 y=380   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=15
@@ -2872,7 +2875,7 @@ script g10_s0_obj0_p03p01a1   # EoS object P03P01A1_127, layer 0
     DEBUGINFO line=2807
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object P03P01A1_127)
-    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(1024): drawn over the map's front layer
+    # EoS SetOutputAttribute(1024) left out: the statue keeps the actors' priority, so the team is in front of it
     HALT
 end
 
@@ -3003,6 +3006,7 @@ script g12_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     BGM_SWITCH SKY_I_SAW_SOMETHING_AGAIN
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
     SELECT_MAP SKY_FOGGY_FOREST_END
+    SKY_FOG on=2   # EoS P03P01A's level weather: the forest's mist
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=260 y=380   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=15
@@ -3230,7 +3234,7 @@ script g12_s0_obj0_p03p01a1   # EoS object P03P01A1_127, layer 0
     DEBUGINFO line=3165
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object P03P01A1_127)
-    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(1024): drawn over the map's front layer
+    # EoS SetOutputAttribute(1024) left out: the statue keeps the actors' priority, so the team is in front of it
     # (EoS: its coroutine holds; the station's calls below drive it)
     AWAIT_CUE 70
     SELECT_ANIMATION 4   # EoS SetAnimation(18)
@@ -3976,7 +3980,7 @@ script g15_s0_obj0_p03p02a2   # EoS object P03P02A2_133, layer 0
     DEBUGINFO line=3904
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object P03P02A2_133)
-    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(1024): drawn over the map's front layer
+    # EoS SetOutputAttribute(1024) left out: the statue keeps the actors' priority, so the team is in front of it
     HALT
 end
 
@@ -4316,6 +4320,7 @@ script g17_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
     SELECT_MAP SKY_FOGGY_FOREST_END
+    SKY_FOG on=2   # EoS P03P01A's level weather: the forest's mist
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SKY_CAMERA_SET x=260 y=380   # EoS camera_SetMyself<performer 0>
     SKY_VISION_TINT on=SKY_VISION_TINT_WARM   # EoS screen_FlushOut(1, 0, 8, 0, 0, 0); (the flashback)
@@ -4400,7 +4405,7 @@ script g17_s0_obj0_p03p01a1   # EoS object P03P01A1_127, layer 0
     DEBUGINFO line=4337
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
     # EoS: its own coroutine (def ... for object P03P01A1_127)
-    SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(1024): drawn over the map's front layer
+    # EoS SetOutputAttribute(1024) left out: the statue keeps the actors' priority, so the team is in front of it
     # (EoS: its coroutine holds; the station's calls below drive it)
     AWAIT_CUE 64
     SELECT_ANIMATION 4   # EoS SetAnimation(18)
@@ -4442,12 +4447,24 @@ stations
     g17_s0_station
 end
 
+objects g1_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=48.5 y=45.5   # EoS D08P11A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
+objects g4_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=48.5 y=45.5   # EoS D08P11A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
+objects g5_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=48.5 y=45.5   # EoS D08P11A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
 sectors g0
     sector station=0
 end
 
 sectors g1
-    sector actors=g1_s0_lives station=1
+    sector actors=g1_s0_lives objects=g1_rock_objs station=1
     sector actors=g1_s1_lives
 end
 
@@ -4462,11 +4479,11 @@ sectors g3
 end
 
 sectors g4
-    sector actors=g4_s0_lives station=4
+    sector actors=g4_s0_lives objects=g4_rock_objs station=4
 end
 
 sectors g5
-    sector actors=g5_s0_lives station=5
+    sector actors=g5_s0_lives objects=g5_rock_objs station=5
 end
 
 sectors g6

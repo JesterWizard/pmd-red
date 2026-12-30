@@ -4762,6 +4762,22 @@ actors g19_team_lives
     actor kind=34 facing=NORTH x=26.5 y=33.5 script=rest_stand   # EoS ATTENDANT1
 end
 
+objects g15_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=32 y=33.5   # EoS D29P11A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
+objects g17_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=32 y=33.5   # EoS D29P11A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
+objects g18_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=28.5 y=30   # EoS D30P21A enter.sse: OBJECT002 (the Kangaskhan Rock)
+end
+
+objects g20_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=28.5 y=30   # EoS D30P21A enter.sse: OBJECT002 (the Kangaskhan Rock)
+end
+
 sectors g0
     sector station=0
 end
@@ -4837,7 +4853,7 @@ sectors g14
 end
 
 sectors g15
-    sector actors=g15_s0_lives station=15
+    sector actors=g15_s0_lives objects=g15_rock_objs station=15
 end
 
 sectors g16
@@ -4845,11 +4861,11 @@ sectors g16
 end
 
 sectors g17
-    sector actors=g17_s0_lives station=17
+    sector actors=g17_s0_lives objects=g17_rock_objs station=17
 end
 
 sectors g18
-    sector actors=g18_s0_lives station=18
+    sector actors=g18_s0_lives objects=g18_rock_objs station=18
 end
 
 sectors g19
@@ -4858,7 +4874,7 @@ sectors g19
 end
 
 sectors g20
-    sector actors=g20_s0_lives station=20
+    sector actors=g20_s0_lives objects=g20_rock_objs station=20
 end
 
 sectors g21

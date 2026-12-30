@@ -1918,7 +1918,7 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bplFileName = "EV0904A",
         .bpcFileName = "EV0904Ac",
         .bmaFileName = "EV0904Am",
-        .bpaFileNames = {NULL, NULL, NULL, NULL},
+        .bpaFileNames = {"EV0904A1", NULL, NULL, NULL},
     },
     [MAP_FILE_ID_SKY_STEAM_CAVE] = {
         /* d09p11a: Steam Cave, the way in */

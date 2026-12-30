@@ -272,7 +272,7 @@
 #define SKY_PORTAL_GLOW(top)            SPECIAL_PROCESS(0x8A, top)
 /* Sky Peak's summit haze (src/sky_fog.c, EoS back_SetWeather(11) and
  * supervision_SpecialActing(34) on the fouled summit): drifting fog banks
- * over the map; FALSE stops. No wait. */
+ * over the map; 2 is Foggy Forest's white mist; FALSE stops. No wait. */
 #define SKY_FOG(on)                     SPECIAL_PROCESS(0x8B, on)
 /* The starburst over the restored sky (src/sky_fog.c, EoS
  * supervision_SpecialActing(16, 20, 120)): shines for `frames` frames;
@@ -300,6 +300,8 @@
 #define SKY_WORLD_MARK(what, x, y)      SPECIAL_PROCESS_EX(0x80, what, (x) | ((y) << 16))
 // EoS EFFECT_CONFETTI: a burst of confetti at map pixel (x, y) (src/sky_confetti.c)
 #define SKY_CONFETTI(x, y)              SPECIAL_PROCESS_EX(0x82, x, y)
+/* The expedition is the hero and partner's: other members go home. */
+#define SKY_SEND_EXTRA_HOME()           SPECIAL_PROCESS(0x8F, 0)
 #define SKY_GAS(x, y)                   SPECIAL_PROCESS_EX(0x83, x, y)
 #define SKY_GAS_MOVE(dx, dy)            SPECIAL_PROCESS_EX(0x84, dx, dy)
 /* Test hook (SKY_JOB_REWARD_DEBUG_EVENT): two jobs done in Drenched Bluff,

@@ -23,7 +23,7 @@
  */
 
 /* The base camp's free roam (gs181 group 69), from entry 1 */
-#define SKY_CH8_BASE_CAMP SKY_CH3_FREE_ROAM(MAP_SKY_BASE_CAMP_CH3, 1)
+#define SKY_CH8_BASE_CAMP SKY_SEND_EXTRA_HOME(), SKY_CH3_FREE_ROAM(MAP_SKY_BASE_CAMP_CH3, 1)
 
 /* (10, 0): EoS EVENT_M09_01, after Mt. Horn: the card ("Groudon's Heart"),
  * the base camp, Wigglytuff's plan (m09a0101: (10, 1)); then the camp's free

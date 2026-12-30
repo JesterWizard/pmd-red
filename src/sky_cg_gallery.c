@@ -102,12 +102,30 @@ static void SetBrightness(s32 b)
 static void LoadCg(s32 entry)
 {
     const u8 *at = gSkyCutaways[sSkyCgGallery[entry].cg].at4px;
-    u32 outLen = (at[4] == 'N') ? (at[5] | (at[6] << 8)) : (at[0x10] | (at[0x11] << 8));
-    u8 *buf = MemoryAlloc((outLen + 3) & ~3, MEMALLOC_GROUP_0);
-    u32 decompSize = DecompressAT(buf, 0, at);
-    u16 *tilemap = (u16 *)buf;
-    u32 tileBytes;
+    u32 outLen, decompSize, tileBytes;
+    u8 *buf;
+    u16 *tilemap;
     s32 i, j;
+
+    /* "RAW8": 30x20 tiles straight from ROM (src/fullscreen_art.c) */
+    if (at[0] == 'R' && at[1] == 'A' && at[2] == 'W' && at[3] == '8') {
+        for (i = 0; i < 32; i++) {
+            for (j = 0; j < 32; j++) {
+                gBgTilemaps[2][i][j] = 0;
+                gBgTilemaps[3][i][j] = (i < 20 && j < 30) ? ART_8BPP_TILE_BASE + i * 30 + j : 0;
+            }
+        }
+        SetTitleBg8bpp(TRUE);
+        ScheduleBgTilemapCopy(2);
+        ScheduleBgTilemapCopy(3);
+        CpuCopy((u32 *)(VRAM + 0x6000), at + 4, 600 * 64);
+        sGallery->shown = entry;
+        return;
+    }
+    outLen = (at[4] == 'N') ? (at[5] | (at[6] << 8)) : (at[0x10] | (at[0x11] << 8));
+    buf = MemoryAlloc((outLen + 3) & ~3, MEMALLOC_GROUP_0);
+    decompSize = DecompressAT(buf, 0, at);
+    tilemap = (u16 *)buf;
 
     if (decompSize < 0x1000)
         decompSize = 0x1000;

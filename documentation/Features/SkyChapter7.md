@@ -88,6 +88,10 @@ in EoS (unionall's LABEL_D009_CLEAR_2ND / LABEL_D011_CLEAR2ND).
   the free roam (the guild, or a camp: GROUND_ENTER); (10, x) is chapter 8. A save from the old demo end at (9, 0) goes on with chapter 7's
   evening.
 
+The expedition takes the hero and partner only: from the departure, any
+other member on the team goes back to the Chimecho Assembly
+(`SKY_SEND_EXTRA_HOME`, at the departure and each camp of chapters 7 and 8).
+
 ## Free roam
 
 From (9, 0) EoS's um08 sector 2 (`free_roam.py`'s CH7, (9, 0)-(9, 1)),

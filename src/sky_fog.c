@@ -48,6 +48,8 @@
 #define SPARKLES 10
 /* The star's and sparkles' blend over the map. */
 #define FOG_EVA 10
+#define MIST_EVA 6
+#define MIST_EVB 10
 #define FOG_EVB 14
 #define FOG_BLEND BLDALPHA_BLEND(FOG_EVA, FOG_EVB)
 #define BLDCNT_EFFECT_MASK (3 << 6)
@@ -55,6 +57,8 @@
 
 static IWRAM_INIT u16 sHazeSavedAlpha = 0;
 static IWRAM_INIT bool8 sFogOn = FALSE;
+/* Foggy Forest's mist (SKY_FOG(2)): frames drifted + 1, 0 while off */
+static IWRAM_INIT u32 sMist = 0;
 static IWRAM_INIT bool8 sPalSaved = FALSE;
 static IWRAM_INIT s16 sMap = -1;
 static IWRAM_INIT s32 sStarLeft = 0;
@@ -65,7 +69,7 @@ static IWRAM_INIT u16 sSavedBldCnt = 0;
 static IWRAM_INIT u16 sSavedBldAlpha = 0;
 static IWRAM_INIT s16 sSavedWinAlpha = 0;
 static IWRAM_INIT bool8 sBlendSaved = FALSE;
-static IWRAM_INIT RGB_Array sSavedPal[5] = {0};
+static IWRAM_INIT RGB_Array sSavedPal[7] = {0};
 
 static u32 NextRand(void)
 {
@@ -85,6 +89,13 @@ static void LoadFogPalette(s32 starFade)
     star.c[3] = 0;
     sub_8003810(FOG_PAL_BASE + 3, star);
     sub_8003810(FOG_PAL_BASE + 4, sSpark);
+    if (sMist) {
+        static const RGB_Array sWhite = { .c = {0xF8, 0xF8, 0xF8, 0} };
+        static const RGB_Array sGrey = { .c = {0xD0, 0xD8, 0xE0, 0} };
+
+        sub_8003810(FOG_PAL_BASE + 5, sWhite);
+        sub_8003810(FOG_PAL_BASE + 6, sGrey);
+    }
 }
 
 static void SavePalette(void)
@@ -93,7 +104,7 @@ static void SavePalette(void)
 
     if (sPalSaved)
         return;
-    for (i = 3; i < 5; i++)
+    for (i = 3; i < 7; i++)
         sSavedPal[i] = SkyPaletteFade_GetColor(FOG_PAL_BASE + i);
     sPalSaved = TRUE;
 }
@@ -104,7 +115,7 @@ static void RestorePalette(void)
 
     if (!sPalSaved)
         return;
-    for (i = 3; i < 5; i++)
+    for (i = 3; i < 7; i++)
         sub_8003810(FOG_PAL_BASE + i, sSavedPal[i]);
     sPalSaved = FALSE;
 }
@@ -137,12 +148,12 @@ static void BlendRestore(void)
 
 static void UploadStarTile(void)
 {
-    CpuCopy((void *)sSkyStarTiles, (void *)(OBJ_VRAM0 + STAR_TILE_NUM * 32), sizeof(sSkyStarTiles));
+    CpuCopy((void *)(OBJ_VRAM0 + STAR_TILE_NUM * 32), sSkyStarTiles, sizeof(sSkyStarTiles));
 }
 
 static void UploadSparkleTile(void)
 {
-    CpuCopy((void *)sSkySparkleTiles, (void *)(OBJ_VRAM0 + SPARKLE_TILE_NUM * 32), sizeof(sSkySparkleTiles));
+    CpuCopy((void *)(OBJ_VRAM0 + SPARKLE_TILE_NUM * 32), sSkySparkleTiles, sizeof(sSkySparkleTiles));
 }
 
 extern GroundMapAction *gGroundMapAction;
@@ -162,6 +173,55 @@ static void NoteMap(void)
         sMap = gGroundMapAction->groundMapId;
 }
 
+static void SpriteInit(SpriteOAM *sprite, s32 shape, s32 size)
+{
+    sprite->attrib1 = 0;
+    sprite->attrib2 = 0;
+    sprite->attrib3 = 0;
+    sprite->unk6 = 0;
+    SpriteSetShape(sprite, shape);
+    SpriteSetSize(sprite, size);
+    SpriteSetPalNum(sprite, FOG_OBJ_PAL);
+    SpriteSetPriority(sprite, 2);
+}
+
+/*
+ * The mist: Foggy Forest (P03P01A) is a dual-layer map, with no BG left for
+ * the ground mode's weather layer, so its fog is drifting banks of
+ * semi-transparent sprites over the ground, behind the team. One 64x32 bank
+ * (sSkyMistTiles), repeated in rows and uploaded every frame as the star is
+ * (map loads clear OBJ VRAM).
+ */
+#define MIST_ROWS 5
+#define MIST_PER_ROW 5
+#define MIST_STEP 64   /* px between banks in a row: the rows wrap at 320 */
+
+static void DrawMist(void)
+{
+    s32 r, c;
+    s32 drift = (sMist++ / 6) % (MIST_STEP * MIST_PER_ROW);
+
+    gBldAlpha = BLDALPHA_BLEND(MIST_EVA, MIST_EVB);
+    gUnknown_2026E4E = (MIST_EVA << 8) | MIST_EVB;
+    CpuCopy((void *)(OBJ_VRAM0 + FOG_TILE_NUM * 32), sSkyMistTiles, sizeof(sSkyMistTiles));
+    for (r = 0; r < MIST_ROWS; r++) {
+        for (c = 0; c < MIST_PER_ROW; c++) {
+            SpriteOAM sprite;
+            s32 x = (c * MIST_STEP + r * 33 + drift) % (MIST_STEP * MIST_PER_ROW) - 64;
+
+            if (x >= 240)
+                continue;
+            SpriteInit(&sprite, 1, 3);   /* 64x32 */
+            SpriteSetObjMode(&sprite, 1);   /* semi-transparent */
+            SpriteSetPriority(&sprite, 3);
+            SpriteSetX(&sprite, x & 0x1FF);
+            SpriteSetY(&sprite, (r * 34 - 6) & 0xFF);
+            SpriteSetTileNum(&sprite, FOG_TILE_NUM);
+            AddSprite(&sprite, 0, NULL, NULL);   /* behind everyone */
+        }
+    }
+}
+
 /* The haze off: the weather layer goes and the blend it set with it. */
 static void HazeOff(void)
 {
@@ -175,6 +235,7 @@ void SkyFog_Stop(void)
 {
     HazeOff();
     sFogOn = FALSE;
+    sMist = 0;
     sStarLeft = 0;
     sSparkleLeft = 0;
     BlendRestore();
@@ -186,6 +247,18 @@ void SkyFog_Start(s32 on)
     if (on <= 0) {
         HazeOff();
         sFogOn = FALSE;
+        if (sMist) {
+            sMist = 0;
+            BlendRestore();
+            RestorePalette();
+        }
+        return;
+    }
+    if (on == 2) {
+        NoteMap();
+        SavePalette();
+        sMist = 1;
+        BlendSetup();
         return;
     }
     if (sStarLeft > 0)
@@ -233,19 +306,7 @@ void SkySludgeSparkle_Start(s32 frames)
 
 bool8 SkyFog_Active(void)
 {
-    return sFogOn || sStarLeft > 0 || sSparkleLeft > 0;
-}
-
-static void SpriteInit(SpriteOAM *sprite, s32 shape, s32 size)
-{
-    sprite->attrib1 = 0;
-    sprite->attrib2 = 0;
-    sprite->attrib3 = 0;
-    sprite->unk6 = 0;
-    SpriteSetShape(sprite, shape);
-    SpriteSetSize(sprite, size);
-    SpriteSetPalNum(sprite, FOG_OBJ_PAL);
-    SpriteSetPriority(sprite, 2);
+    return sFogOn || sMist > 0 || sStarLeft > 0 || sSparkleLeft > 0;
 }
 
 void SkyFog_Draw(void)
@@ -258,7 +319,7 @@ void SkyFog_Draw(void)
         SkyFog_Stop();
         return;
     }
-    if (sSparkleLeft > 0)
+    if (sSparkleLeft > 0 || sMist)
         BlendSetup();
     /* the palette goes through the fade system every frame (map rebuilds
      * and cutaways overwrite OBJ bank 14): the star fades with its frames */
@@ -276,6 +337,8 @@ void SkyFog_Draw(void)
     else {
         LoadFogPalette(31);
     }
+    if (sMist)
+        DrawMist();
     if (sStarLeft > 0) {
         SpriteOAM sprite;
 

@@ -4483,6 +4483,20 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
         }
         case 0x8E:
             return SkyDelivery_Script(r2);
+        case 0x8F: {
+            /* SKY_SEND_EXTRA_HOME: the guild's expedition takes the hero and
+             * partner only; anyone else on the team goes back to the
+             * Chimecho Assembly. */
+            s32 i;
+
+            for (i = 0; i < NUM_MONSTERS; i++) {
+                Pokemon *mon = &gRecruitedPokemonRef->pokemon[i];
+
+                if (PokemonExists(mon) && PokemonIsOnTeam(mon) && !IsMonTeamLeader(mon) && !IsMonPartner(mon))
+                    mon->flags &= ~(POKEMON_FLAG_ON_TEAM);
+            }
+            return 0;
+        }
         case 0x7E:
             /* SKY_SENTRY_DUTY(mode): EoS QUIZ01 */
             SetScriptVarValue(NULL, EVENT_LOCAL, SkySentryDuty_Play_Async((s32)r2));

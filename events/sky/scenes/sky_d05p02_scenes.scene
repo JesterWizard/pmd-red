@@ -4107,6 +4107,7 @@ script g13_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     BGM_STOP
     SCENARIO_CALC SCENARIO_MAIN 9 3   # EoS scenario numbers
     SELECT_MAP SKY_CRAGGY_COAST
+    SELECT_OBJECTS group=-1 sector=0   # the Kangaskhan Rock
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
     # eos: supervision_Acting(0); (only the camera's performer)
     SKY_CAMERA_SET x=252 y=176   # EoS camera_SetMyself<performer 0>
@@ -4979,6 +4980,7 @@ script g19_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     BGM_STOP
     SCENARIO_CALC SCENARIO_MAIN 9 6   # EoS scenario numbers
     SELECT_MAP SKY_MT_HORN
+    SELECT_OBJECTS group=-1 sector=0   # the Kangaskhan Rock
     # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
     # eos: supervision_Acting(0); (only the camera's performer)
     WAIT 1
@@ -5491,6 +5493,38 @@ stations
     g21_s0_station
 end
 
+objects g10_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=40 y=27.5   # EoS D06P11A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
+objects g12_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=40 y=27.5   # EoS D06P11A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
+objects g13_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=40 y=27.5   # EoS D06P11A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
+objects g14_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=40 y=27.5   # EoS D06P11A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
+objects g16_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=20.5   # EoS D07P11A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
+objects g18_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=20.5   # EoS D07P11A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
+objects g19_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=20.5   # EoS D07P11A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
+objects g20_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=36 y=20.5   # EoS D07P11A enter.sse: OBJECT001 (the Kangaskhan Rock)
+end
+
 sectors g0
     sector station=0
 end
@@ -5535,7 +5569,7 @@ sectors g9
 end
 
 sectors g10
-    sector actors=g10_s0_lives station=10
+    sector actors=g10_s0_lives objects=g10_rock_objs station=10
 end
 
 sectors g11
@@ -5543,18 +5577,18 @@ sectors g11
 end
 
 sectors g12
-    sector actors=g12_s0_lives station=12
+    sector actors=g12_s0_lives objects=g12_rock_objs station=12
 end
 
 sectors g13
-    sector station=13
+    sector objects=g13_rock_objs station=13
     sector actors=g13_s1_lives
     sector actors=g13_s2_lives
     sector actors=g13_s3_lives
 end
 
 sectors g14
-    sector actors=g14_s0_lives station=14
+    sector actors=g14_s0_lives objects=g14_rock_objs station=14
 end
 
 sectors g15
@@ -5562,7 +5596,7 @@ sectors g15
 end
 
 sectors g16
-    sector actors=g16_s0_lives station=16
+    sector actors=g16_s0_lives objects=g16_rock_objs station=16
 end
 
 sectors g17
@@ -5570,18 +5604,18 @@ sectors g17
 end
 
 sectors g18
-    sector actors=g18_s0_lives station=18
+    sector actors=g18_s0_lives objects=g18_rock_objs station=18
 end
 
 sectors g19
-    sector station=19
+    sector objects=g19_rock_objs station=19
     sector actors=g19_s1_lives
     sector actors=g19_s2_lives
     sector actors=g19_s3_lives
 end
 
 sectors g20
-    sector actors=g20_s0_lives station=20
+    sector actors=g20_s0_lives objects=g20_rock_objs station=20
 end
 
 sectors g21

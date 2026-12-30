@@ -21,14 +21,12 @@
  * (src/code_80A26CC.c).
  */
 
-/* The camps' free roam (gs181 groups 67 and 68), from entry 1. Faded out
- * first (EoS's CORO_EVENT_END_FREE does): the camp is another map id of the
- * same art, and its tiles would be seen loading over the scene's last view. */
+/* The camps' free roam (gs181 groups 67 and 68), from entry 1 */
 #define SKY_CH7_COAST_CAMP                                               \
-    FADE_OUT(TRUE, 15),                                                  \
+    SKY_SEND_EXTRA_HOME(),                                            \
     SKY_CH3_FREE_ROAM(MAP_SKY_CRAGGY_COAST_CH3, 1)
 #define SKY_CH7_HORN_CAMP                                                \
-    FADE_OUT(TRUE, 15),                                                  \
+    SKY_SEND_EXTRA_HOME(),                                            \
     SKY_CH3_FREE_ROAM(MAP_SKY_MT_HORN_CH3, 1)
 
 /* (9, 0): EoS EVENT_M08_01_02, after chapter 6b's last day: Chatot's
@@ -86,6 +84,7 @@ static const struct ScriptCommand s_script_SKY_CH7_SET_OUT[] = {
     DEBUGINFO_O(8003),
     SET_PLACE_MODE(1),
     SET_ARRAYVAL(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_CH7_FLAG_SET_OUT, 0),
+    SKY_SEND_EXTRA_HOME(),
     UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_CRAGGY_COAST_CH3),
     UPDATE_VARINT(CALC_SET, GROUND_ENTER_LINK, 1),
     EXECUTE_SUBSTATION(MAP_SKY_CRAGGY_COAST, 10, 0),            /* m08a0601: the card */

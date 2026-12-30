@@ -582,6 +582,12 @@ s32 GroundObject_Add(s32 id_, const GroundObjectData *objectData, s32 group_, s3
          * on a new animation. */
         if (parent->kind == SKY_OBJ_DIMENSION_HOLE)
             parent->flags |= 0x20000000;
+        /* The Groudon statue is wide and low: EoS has the team in front of
+         * it wherever they stand around it (m09a0605), so it sorts a row of
+         * 64 px further back (and its scripts leave out EoS's over-the-front-
+         * layer attribute, which would give it a higher OBJ priority). */
+        if (parent->kind == SKY_OBJ_RUNE_STONE || parent->kind == SKY_OBJ_RUNE_STONE_STILL)
+            parent->flags |= 0x20000;
 #endif
         sub_80A75CC(&parent->unk144,id,parent->kind, parent->flags);
       }

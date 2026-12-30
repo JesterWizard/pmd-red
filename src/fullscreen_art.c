@@ -88,6 +88,21 @@ void LoadFullscreenArtBlank(void)
 }
 #endif
 
+static void ShowFullscreenArtLayers(void)
+{
+    s32 i;
+
+    SetTitleBg8bpp(TRUE);
+    for (i = 0; i < 20; i++) {
+        gBgTilemaps[0][i][0] = 0;
+        gBgTilemaps[1][i][0] = 0;
+    }
+    ScheduleBgTilemapCopy(0);
+    ScheduleBgTilemapCopy(1);
+    ScheduleBgTilemapCopy(2);
+    ScheduleBgTilemapCopy(3);
+}
+
 void LoadFullscreenArt(const u8 *at4pn)
 {
     u32 outLen;
@@ -105,6 +120,21 @@ void LoadFullscreenArt(const u8 *at4pn)
     SetBG2RegOffsets(0, 0);
     SetBG3RegOffsets(0, 0);
     SetBGOBJEnableFlags(0);
+
+#ifdef SKY_STORY
+    /* "RAW8": 30x20 tiles straight from ROM, no heap (tools/make_sky_cutaways.py) */
+    if (at4pn[0] == 'R' && at4pn[1] == 'A' && at4pn[2] == 'W' && at4pn[3] == '8') {
+        for (i = 0; i < 32; i++) {
+            for (j = 0; j < 32; j++) {
+                gBgTilemaps[2][i][j] = 0;
+                gBgTilemaps[3][i][j] = (i < 20 && j < 30) ? ART_8BPP_TILE_BASE + i * 30 + j : 0;
+            }
+        }
+        ShowFullscreenArtLayers();
+        CpuCopy((u32 *)(VRAM + 0x6000), at4pn + 4, 600 * 64);
+        return;
+    }
+#endif
 
     /* AT4PX bytes 5..6 are the compressed length; size from the output length at 0x10. */
     if (at4pn[4] == 'N')
@@ -131,15 +161,7 @@ void LoadFullscreenArt(const u8 *at4pn)
         }
     }
 
-    SetTitleBg8bpp(TRUE);
-    for (i = 0; i < 20; i++) {
-        gBgTilemaps[0][i][0] = 0;
-        gBgTilemaps[1][i][0] = 0;
-    }
-    ScheduleBgTilemapCopy(0);
-    ScheduleBgTilemapCopy(1);
-    ScheduleBgTilemapCopy(2);
-    ScheduleBgTilemapCopy(3);
+    ShowFullscreenArtLayers();
     CpuCopy((u32 *)(VRAM + 0x6000), buf + 0x1000, tileBytes);
     MemoryFree(buf);
 }

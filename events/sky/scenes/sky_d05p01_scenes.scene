@@ -309,6 +309,7 @@ script g2_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_GUILD_CREW_ROOM_CH6B   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
     SKY_CAMERA_SET x=60 y=104   # EoS's view
+    SKY_SHOW_MAP FALSE   # EoS leaves the lower screen black: no back_SetGround, no screen_FadeIn
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
     BGM_STOP
@@ -2813,8 +2814,8 @@ end
 script g10_s3_obj0_p03p02a1   # EoS object P03P02A1_128, layer 3
     DEBUGINFO line=2813
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SELECT_ANIMATION 25   # EoS SetAnimation(9): at rest (the default would loop the bounce)
     AWAIT_CUE 76
-    # eos: SetAnimation(9) (held on its first frame: the GBA's default state)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2): drawn over the map's front layer
     AWAIT_CUE 76
     WALK_RELATIVE speed=768 dx=0 dy=144
@@ -2828,8 +2829,8 @@ end
 script g10_s3_obj1_p03p02a1   # EoS object P03P02A1_129, layer 3
     DEBUGINFO line=2828
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SELECT_ANIMATION 25   # EoS SetAnimation(9): at rest (the default would loop the bounce)
     AWAIT_CUE 78
-    # eos: SetAnimation(9) (held on its first frame: the GBA's default state)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2): drawn over the map's front layer
     AWAIT_CUE 78
     WALK_RELATIVE speed=768 dx=0 dy=144
@@ -2842,8 +2843,8 @@ end
 script g10_s3_obj2_p03p02a1   # EoS object P03P02A1_130, layer 3
     DEBUGINFO line=2842
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SELECT_ANIMATION 25   # EoS SetAnimation(9): at rest (the default would loop the bounce)
     AWAIT_CUE 80
-    # eos: SetAnimation(9) (held on its first frame: the GBA's default state)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2): drawn over the map's front layer
     AWAIT_CUE 80
     WALK_RELATIVE speed=768 dx=0 dy=144
@@ -2857,8 +2858,8 @@ end
 script g10_s3_obj3_p03p02a1   # EoS object P03P02A1_131, layer 3
     DEBUGINFO line=2857
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SELECT_ANIMATION 25   # EoS SetAnimation(9): at rest (the default would loop the bounce)
     AWAIT_CUE 82
-    # eos: SetAnimation(9) (held on its first frame: the GBA's default state)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2): drawn over the map's front layer
     WALK_RELATIVE speed=768 dx=0 dy=144
     AWAIT_CUE 82
@@ -2871,8 +2872,8 @@ end
 script g10_s3_obj4_p03p02a1   # EoS object P03P02A1_132, layer 3
     DEBUGINFO line=2871
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SELECT_ANIMATION 25   # EoS SetAnimation(9): at rest (the default would loop the bounce)
     AWAIT_CUE 84
-    # eos: SetAnimation(9) (held on its first frame: the GBA's default state)
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(2): drawn over the map's front layer
     AWAIT_CUE 84
     WALK_RELATIVE speed=768 dx=0 dy=144
@@ -4038,8 +4039,8 @@ end
 script g13_s2_obj0_p03p02a1   # EoS object P03P02A1_128, layer 2
     DEBUGINFO line=4038
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SELECT_ANIMATION 25   # EoS SetAnimation(9): at rest (the default would loop the bounce)
     AWAIT_CUE 78
-    # eos: SetAnimation(9) (held on its first frame: the GBA's default state)
     HALT
 end
 
@@ -4074,6 +4075,7 @@ script g14_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_GUILD_CREW_ROOM_CH6B   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
     SKY_CAMERA_SET x=60 y=88   # EoS's view
+    SKY_SHOW_MAP FALSE   # EoS leaves the lower screen black: no back_SetGround, no screen_FadeIn
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
     BGM_STOP
@@ -5276,8 +5278,8 @@ end
 script g17_s1_obj0_p03p02a1   # EoS object P03P02A1_128, layer 1
     DEBUGINFO line=5275
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SELECT_ANIMATION 25   # EoS SetAnimation(9): at rest (the default would loop the bounce)
     AWAIT_CUE 74
-    # eos: SetAnimation(9) (held on its first frame: the GBA's default state)
     AWAIT_CUE 74
     END_DELETE   # EoS supervision_RemoveActing(1)
 end
@@ -5285,8 +5287,8 @@ end
 script g17_s2_obj0_p03p02a1   # EoS object P03P02A1_129, layer 2
     DEBUGINFO line=5284
     CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    SELECT_ANIMATION 25   # EoS SetAnimation(9): at rest (the default would loop the bounce)
     AWAIT_CUE 76
-    # eos: SetAnimation(9) (held on its first frame: the GBA's default state)
     AWAIT_CUE 76
     END_DELETE   # EoS supervision_RemoveActing(2)
 end

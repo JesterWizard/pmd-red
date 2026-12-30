@@ -4145,6 +4145,10 @@ objects g2_totems
     object kind=SKY_OBJ_TOTEM_POLE_2 w=2 h=1 x=42 y=22.5 script=g2_totem   # EoS enter.sse
 end
 
+objects g10_rock_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=28.5 y=30   # EoS D12P21A enter.sse: OBJECT002 (the Kangaskhan Rock)
+end
+
 sectors g0
     sector station=0
 end
@@ -4193,7 +4197,7 @@ sectors g9
 end
 
 sectors g10
-    sector actors=g10_s0_lives station=10
+    sector actors=g10_s0_lives objects=g10_rock_objs station=10
 end
 
 sectors g11

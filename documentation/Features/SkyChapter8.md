@@ -88,8 +88,14 @@ A second clear of Forest Path goes back to the camp, as EoS.
   dual-layer maps (`GroundSprite_ActorsBehindFrontLayer` in
   `src/ground_sprite.c`); the other EoS maps keep them over both layers.
 - **CG**: the rune inscription (EoS V09P01A, `RUNE_INSCRIPTION`, id 23;
-  `tools/make_sky_cutaways.py`) at 160 tiles: it shows over the streamed
-  P03P01A (3179 tiles), where 240 tiles did not fit the heap.
+  `tools/make_sky_cutaways.py`), stored as 600 raw tiles ("RAW8") that go
+  straight to VRAM: over the streamed P03P01A there is no heap to unpack a
+  full picture (160 merged tiles fitted, and looked broken).
+- **Weather**: P03P01A's mist (EoS's level weather) is `SKY_FOG on=2`,
+  drifting semi-transparent sprites (`src/sky_fog.c`): the map's two layers
+  leave no BG for the weather layer.
+- **Water**: V09P04A's falls and lake animate (its BPA is streamed,
+  `data/map_bg_anim/EV0904A1.bpa`).
 - **Card**: `tools/make_sky_chapter_cards.py`, EoS's chapter 8 card over
   V09P01A (160, 120).
 - **Sound**: EoS se 0x1A0F-0x1A12 (the statue's stone, its two flashes, Team
