@@ -292,8 +292,13 @@ static const struct ScriptCommand s_script_SKY_PEAK_RETURN[] = {
   LABEL(2),   /* the crossroads */
     JUMPIF_EQUAL(EVENT_LOCAL, 1, /* to label */ 11),
     SKY_CH3_FREE_ROAM(MAP_SKY_SHAYMIN_VILLAGE, 1),
-  LABEL(11),   /* south, to Treasure Town */
+  LABEL(11),   /* south, to Treasure Town; after the epilogue starts, the ice arc */
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 29, 38, /* to label */ 12),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 29, 30, /* to label */ 13),
+  LABEL(12),
     SKY_CH3_FREE_ROAM(MAP_SKY_TREASURE_TOWN_SQUARE, 1),
+  LABEL(13),
+    JUMP_SCRIPT(SKY_ICE_START),
   LABEL(3),
     EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_1, 67, 0),            /* s31a0701: stripped (its question asked in the free roam) */
     EXECUTE_SUBSTATION(MAP_SKY_SHAYMIN_VILLAGE, 8, 0),            /* s31a0501 */

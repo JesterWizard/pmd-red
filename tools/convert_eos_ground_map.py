@@ -149,12 +149,19 @@ def load_dungeon_level(rom: ndspy.rom.NintendoDSRom, name: str, level: str):
         FileType.FIXED_BIN.deserialize(rom.getFileByName("BALANCE/fixed.bin"), static_data=cfg),
         FileType.DUNGEON_BIN.deserialize(rom.getFileByName("DUNGEON/dungeon.bin"), cfg),
         HardcodedDungeons.get_dungeon_list(rom.arm9, cfg))
-    if fixed_room:
-        raise SystemExit(f"{level}: drawn from a fixed room, not from its BMA")
     bma = FileType.BMA.deserialize(rom.getFileByName(f"MAP_BG/{name}.bma"))
     drawer = DmaDrawer(dma)
-    rows = drawer.get_mappings_for_rules(drawer.rules_from_bma(bma.layer0, bma.map_width_chunks),
-                                         treat_outside_as_wall=True, variation_index=0)
+    if fixed_room:
+        # mapty 11: the fixed floor itself, with the game's 5-tile rim (the BMA
+        # is placeholder art of another size)
+        rules = drawer.rules_from_fixed_room(fixed_room)
+        bma.map_width_chunks, bma.map_height_chunks = len(rules[0]), len(rules)
+        bma.map_width_camera, bma.map_height_camera = len(rules[0]) * 3, len(rules) * 3
+        bma.number_of_collision_layers, bma.collision, bma.collision2 = 0, None, None
+        bma.unknown_data_block = None
+    else:
+        rules = drawer.rules_from_bma(bma.layer0, bma.map_width_chunks)
+    rows = drawer.get_mappings_for_rules(rules, treat_outside_as_wall=True, variation_index=0)
     bma.layer0 = [c for row in rows for c in row]
     bma.layer1 = None
     bma.number_of_layers = 1

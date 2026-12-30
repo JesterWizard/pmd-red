@@ -664,6 +664,19 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MT_FARAWAY] = {
+#ifdef SKY_STORY
+        /* the ice arc (documentation/Features/SkyIceArc.md) */
+        .mapID1 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .mapID2 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .mapID3 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_ICE_GETOUT_EVENT,
+        .dungeonID = DUNGEON_MT_FARAWAY,
+        .rescueDungeonID = -1,
+        .unk10 = 1,
+        .unk11 = TRUE,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
@@ -674,6 +687,7 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .rescueDungeonID = RESCUE_DUNGEON_MT_FARAWAY,
         .unk10 = 1,
         .unk11 = TRUE,
+#endif
     },
     [SCRIPT_DUNGEON_WESTERN_CAVE] = {
 #ifdef SKY_STORY
@@ -790,6 +804,19 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_MT_FREEZE_PEAK_2] = {
+#ifdef SKY_STORY
+        /* the ice arc (documentation/Features/SkyIceArc.md) */
+        .mapID1 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .mapID2 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .mapID3 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_ICE_GETOUT_EVENT,
+        .dungeonID = DUNGEON_MT_FREEZE_PEAK_2,
+        .rescueDungeonID = -1,
+        .unk10 = 1,
+        .unk11 = TRUE,
+#else
         .mapID1 = -1,
         .mapID2 = -1,
         .mapID3 = MAP_MT_FREEZE_MID,
@@ -800,6 +827,7 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .rescueDungeonID = RESCUE_DUNGEON_MT_FREEZE_2,
         .unk10 = 1,
         .unk11 = TRUE,
+#endif
     },
     [SCRIPT_DUNGEON_MURKY_CAVE] = {
 #ifdef SKY_STORY
@@ -1425,6 +1453,19 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_ROCK_PATH] = {
+#ifdef SKY_STORY
+        /* the ice arc (documentation/Features/SkyIceArc.md) */
+        .mapID1 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .mapID2 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .mapID3 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_ICE_GETOUT_EVENT,
+        .dungeonID = DUNGEON_ROCK_PATH,
+        .rescueDungeonID = -1,
+        .unk10 = 1,
+        .unk11 = TRUE,
+#else
         .mapID1 = -1,
         .mapID2 = -1,
         .mapID3 = -1,
@@ -1435,8 +1476,22 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .rescueDungeonID = -1,
         .unk10 = 1,
         .unk11 = TRUE,
+#endif
     },
     [SCRIPT_DUNGEON_SNOW_PATH] = {
+#ifdef SKY_STORY
+        /* the ice arc (documentation/Features/SkyIceArc.md) */
+        .mapID1 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .mapID2 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .mapID3 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_ICE_GETOUT_EVENT,
+        .dungeonID = DUNGEON_SNOW_PATH,
+        .rescueDungeonID = -1,
+        .unk10 = 1,
+        .unk11 = TRUE,
+#else
         .mapID1 = -1,
         .mapID2 = -1,
         .mapID3 = -1,
@@ -1447,6 +1502,7 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .rescueDungeonID = -1,
         .unk10 = 1,
         .unk11 = TRUE,
+#endif
     },
     [SCRIPT_DUNGEON_EXPLORER_MAZE] = {
         .mapID1 = -1,
@@ -1684,7 +1740,8 @@ s16 sub_80A2750(s16 scriptDungeon)
      * name them (DUNGEON_ENTER), not SCRIPT_DUNGEON_81 */
     if (scriptDungeon == SCRIPT_DUNGEON_SOLAR_CAVE || scriptDungeon == SCRIPT_DUNGEON_DARKNIGHT_RELIC
         || scriptDungeon == SCRIPT_DUNGEON_SOUTHERN_CAVERN || scriptDungeon == SCRIPT_DUNGEON_WYVERN_HILL
-        || scriptDungeon == SCRIPT_DUNGEON_WATERFALL_POND || scriptDungeon == SCRIPT_DUNGEON_ODDITY_CAVE)
+        || scriptDungeon == SCRIPT_DUNGEON_WATERFALL_POND || scriptDungeon == SCRIPT_DUNGEON_ODDITY_CAVE
+        || scriptDungeon == SCRIPT_DUNGEON_ROCK_PATH || scriptDungeon == SCRIPT_DUNGEON_SNOW_PATH)
         return 1;
 #endif
     if (scriptDungeon >= SCRIPT_DUNGEON_DESERT_REGION && scriptDungeon <= SCRIPT_DUNGEON_FANTASY_STRAIT)

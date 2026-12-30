@@ -129,15 +129,15 @@ def main():
         last_ext = list(re.finditer(r"^extern const u8 gFileE\w+\[\];\n", s, re.M))[-1]
         s = s[:last_ext.end()] + ext + s[last_ext.end():]
         # the sky block: [396 + i] entries named E*, sorted
-        rows = list(re.finditer(r'^    \[(\d+)\] = \{ "(E\w+)", &(gFile\w+), \},\n', s, re.M))
+        rows = list(re.finditer(r'^    \[(\d+)\] = \{ "(E\w+)", &(gFile\w+), \},([^\n]*)\n', s, re.M))
         block = [r for r in rows if int(r.group(1)) >= 396]
         start, end = block[0].start(), block[-1].end()
         if s[start:end].count("\n") != len(block):
             sys.exit("add_sky_ground_map.py: ground_files_table.c's sky block is not contiguous")
-        entries = [(r.group(2), r.group(3)) for r in block]
-        entries += [(syms[p.name][len("gFile"):], syms[p.name]) for p in files]
+        entries = [(r.group(2), r.group(3), r.group(4)) for r in block]
+        entries += [(syms[p.name][len("gFile"):], syms[p.name], "") for p in files]
         entries.sort(key=lambda e: e[0])
-        new = "".join(f'    [{396 + i}] = {{ "{n}", &{g}, }},\n' for i, (n, g) in enumerate(entries))
+        new = "".join(f'    [{396 + i}] = {{ "{n}", &{g}, }},{c}\n' for i, (n, g, c) in enumerate(entries))
         s = s[:start] + new + s[end:]
         write("src/ground_files_table.c", s)
         h = read("include/ground_files_table.h")

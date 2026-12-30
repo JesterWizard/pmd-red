@@ -170,6 +170,10 @@ struct SkyFloor {
 #include "data/sky_peak_climb_8_floors.h"
 #include "data/sky_peak_climb_9_floors.h"
 #include "data/sky_peak_climb_10_floors.h"
+#include "data/sky_blizzard_island_floors.h"
+#include "data/sky_crevice_cave_floors.h"
+#include "data/sky_lower_crevice_floors.h"
+#include "data/sky_crevice_pit_floors.h"
 
 _Static_assert(sizeof(FloorProperties) == 0x1C, "FloorProperties is EoS's floor layout (0x00-0x1B)");
 
@@ -455,6 +459,33 @@ static s32 PeakClimb(void)
 }
 
 /* The climbs' names (EoS's), in place of the Red slot's; NULL elsewhere. */
+/* The ice arc (EoS's S02): Blizzard Island (EoS 46, tileset 88, music 53),
+ * Crevice Cave and Lower Crevice Cave (47 / 48, tileset 82; EoS picks their
+ * music at random, Quicksand Pit's here), and the pit where Froslass waits
+ * (49, fixed floor 12). */
+static const struct SkyDungeon sBlizzardIsland = {
+    sBlizzardIslandFloors, sBlizzardIslandFloorCount, SKY_TILESET_RED, FIXED_ROOM_NONE, 0,
+    MUS_SKY_BLIZZARD_ISLAND, 0, 0, SKY_EOS_DOJO_ICE_GROUND_TILESET,
+};
+static const struct SkyDungeon sCreviceCave = {
+    sCreviceCaveFloors, sCreviceCaveFloorCount, SKY_TILESET_RED, FIXED_ROOM_NONE, 0,
+    MUS_SKY_QUICKSAND_PIT, 0, 0, 82,
+};
+static const struct SkyDungeon sLowerCrevice = {
+    sLowerCreviceFloors, sLowerCreviceFloorCount, SKY_TILESET_RED, FIXED_ROOM_NONE, 0,
+    MUS_SKY_QUICKSAND_PIT, 0, 0, 82,
+};
+static const struct SkyDungeon sCrevicePit = {
+    sCrevicePitFloors, sCrevicePitFloorCount, SKY_TILESET_RED, FIXED_ROOM_MT_STEEL_SKARMORY, 0,
+    MUS_SKY_BOSS_BATTLE, 0, 0, 82,
+};
+
+bool8 SkyStory_IsIceArcDungeon(u8 dungeonId)
+{
+    return dungeonId == SKY_BLIZZARD_ISLAND_DUNGEON || dungeonId == SKY_CREVICE_CAVE_DUNGEON
+        || dungeonId == SKY_LOWER_CREVICE_DUNGEON || dungeonId == SKY_CREVICE_PIT_DUNGEON;
+}
+
 const u8 *SkyStory_GetDungeonName(u8 dungeonId)
 {
     static const u8 *const sNames[] = {
@@ -470,7 +501,17 @@ const u8 *SkyStory_GetDungeonName(u8 dungeonId)
         _("Sky Peak Summit Pass"),
     };
 
-    return dungeonId == SKY_PEAK_CLIMB_DUNGEON ? sNames[PeakClimb()] : NULL;
+    if (dungeonId == SKY_PEAK_CLIMB_DUNGEON)
+        return sNames[PeakClimb()];
+    if (dungeonId == SKY_BLIZZARD_ISLAND_DUNGEON)
+        return _("Blizzard Island");
+    if (dungeonId == SKY_CREVICE_CAVE_DUNGEON)
+        return _("Crevice Cave");
+    if (dungeonId == SKY_LOWER_CREVICE_DUNGEON)
+        return _("Lower Crevice Cave");
+    if (dungeonId == SKY_CREVICE_PIT_DUNGEON)
+        return _("Crevice Cave Pit");
+    return NULL;
 }
 
 /* Chapter 19 (documentation/Features/SkyChapter19.md): the Hidden Land
@@ -716,6 +757,7 @@ bool8 SkyStory_GoesUp(u8 dungeonId)
         || dungeonId == DUNGEON_MT_FREEZE_PEAK
         || dungeonId == DUNGEON_MAGMA_CAVERN   /* Northern Desert; the Quicksand dungeons go down */
         || dungeonId == DUNGEON_NORTHWIND_FIELD   /* Dark Hill; chapter 14's others go down */
+        || dungeonId == SKY_BLIZZARD_ISLAND_DUNGEON   /* the island goes up, the crevices down */
         || SkyStory_IsChapter15Dungeon(dungeonId);   /* both forests: 1F, 2F, ... */
 }
 
@@ -805,6 +847,14 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sPeakClimbs[PeakClimb()];
     if (dungeonId == DUNGEON_WATERFALL_POND)
         return &sPeakStation;
+    if (dungeonId == SKY_BLIZZARD_ISLAND_DUNGEON)
+        return &sBlizzardIsland;
+    if (dungeonId == SKY_CREVICE_CAVE_DUNGEON)
+        return &sCreviceCave;
+    if (dungeonId == SKY_LOWER_CREVICE_DUNGEON)
+        return &sLowerCrevice;
+    if (dungeonId == SKY_CREVICE_PIT_DUNGEON)
+        return &sCrevicePit;
     if (dungeonId == DUNGEON_ODDITY_CAVE)
         return &sPeakSummit;
     if (dungeonId == DUNGEON_FAR_OFF_SEA)

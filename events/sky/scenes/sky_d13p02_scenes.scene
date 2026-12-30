@@ -68,6 +68,11 @@ debug_file src/data/ground/sky/ground_data_d13p02_station.h
 ```c
 #define NPC_TALK_A 9
 #define NPC_PLAYER 0
+#define NPC_NPC_HASSAMU 4
+#define NPC_NPC_YUKIMENOKO 3
+#define NPC_HASSAMU 3
+#define NPC_YUKIMENOKO 2
+#define NPC_ADVENTURE_NPC3 2
 #define NPC_PARTNER 1
 #define NPC_ADVENTURE_NPC1 2
 #define NPC_ADVENTURE_NPC2 2
@@ -14612,6 +14617,1003 @@ script g77_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     RET
 end
 
+# ------------------------------------------------------------------------
+# group 78: EoS s02p0101 (P01P01A)
+# ------------------------------------------------------------------------
+
+script g78_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=MR_MIME id=SKY_LIVES_MR_MIME   # the text names it
+    SELECT_MAP SKY_CROSSROADS_PEAK   # EoS: the scene goes on on the map as it is
+    SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
+    FADE_IN wait=TRUE frames=0
+    SET_PLACE_MODE 4
+    BGM_SWITCH SKY_TREASURE_TOWN
+    SCENARIO_CALC SCENARIO_MAIN 29 33   # EoS scenario numbers
+    AWAIT_CUE_COND 64 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> MR_MIME (waits until it is ready)
+    AWAIT_CUE 69   # <- MR_MIME done
+    PORTRAIT place=LEFT_BOTTOM_2 who=MR_MIME emotion=NORMAL
+    MSG_NPC who=MR_MIME text=" Hello! You have been exploring\ntoday as usual, yes? So very energetic!"
+    MSG_NPC who=MR_MIME text=" Have you heard? The tale of the\nfamous explorer Scizor?"
+    MSG_NPC who=MR_MIME text=" Scizor was an explorer\nextraordinaire whose fame stretched across\nthis very world."
+    MSG_NPC who=MR_MIME text=" Truly, he had a reputation that\nall explorers aspired toward."
+    MSG_NPC who=MR_MIME text=" But this great explorer, he went\nmissing while he was exploring Blizzard Island,\nfar in the southwest."
+    MSG_NPC who=MR_MIME text=" Many an exploration team set\nout to rescue the great explorer."
+    MSG_NPC who=MR_MIME text=" But one and all, they were\nturned back by the bitter cold and swirling\nblizzards till none dared try again."
+    MSG_NPC who=MR_MIME text=" It is a tale from many\nyears ago."
+    MSG_NPC who=MR_MIME text=" There also have been rumors.\nThey say that the explorer Scizor was\nsearching for an amazing treasure."
+    MSG_NPC who=MR_MIME text=" You're an incredible team,\nTeam {TEAM_NAME}, what with saving the\nworld and all."
+    MSG_NPC who=MR_MIME text=" No exploration teams have gone\nto Blizzard Island since the rescue efforts\nwere called off years ago."
+    MSG_NPC who=MR_MIME text=" By any chance, would you be\nwilling to go, Team {TEAM_NAME}?"
+    MSG_NPC who=MR_MIME text=" I hear that Blizzard Island is in\nthe southwest of the map."
+    TEXTBOX_CLEAR
+    FADE_OUT wait=TRUE frames=15
+    FADE2_OUT wait=TRUE frames=0
+    # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
+    # eos: worldmap_SetMode(3); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
+    # eos: worldmap_SetLevel(6); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
+    # eos: back2_SetMode(3); (the top screen)
+    # eos: WaitSubScreen(); (the top screen)
+    # eos: worldmap_ChangeLevel(7); (no panel of the GBA's for level 7)
+    # eos: worldmap_SetCamera(47); (nothing on the GBA)
+    # eos: WaitSubScreen(); (the top screen)
+    MSG_INSTANT text="{CENTER_ALIGN}The clouds lifted over the\n{CENTER_ALIGN}Icy Area and its vicinities!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}And..."   # EoS message_Mail
+    TEXTBOX_CLEAR
+    # eos: worldmap_BlinkMark(47); (nothing on the GBA)
+    # eos: worldmap_SetArrow(47); (nothing on the GBA)
+    FANFARE_PLAY 205   # EoS me_Play(6)
+    MSG_INSTANT text="{CENTER_ALIGN}You can now go to\n{CENTER_ALIGN}Blizzard Island!"   # EoS message_Mail
+    WAIT_FANFARE1 205
+    TEXTBOX_CLEAR
+    # eos: screen2_FadeOut(1, 15); (the top screen)
+    # eos: back2_SetMode(0); (the top screen)
+    # eos: dungeon_mode(46) = DMODE_OPEN;   (script variable) (nothing on the GBA)
+    # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
+    FADE_IN wait=TRUE frames=30
+    FADE2_IN wait=TRUE frames=0   # the text layer (screen_FadeOutAll faded it)
+    FADE2_IN wait=TRUE frames=0
+    # eos: worldmap_SetLevel(8); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
+    RET
+end
+
+script g78_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    SELECT_ANIMATION 2
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_MR_MIME
+    HALT
+end
+
+script g78_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    SELECT_ANIMATION 2
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_MR_MIME
+    HALT
+end
+
+script g78_s0_mr_mime   # EoS actor NPC_BARIYAADO, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=MR_MIME id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    SELECT_ANIMATION 2
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=LIVES_KIND_PLAYER
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    HALT
+end
+
+actors g78_s0_lives
+    actor kind=0 facing=SOUTH x=27 y=27.5 script=g78_s0_player   # EoS PLAYER
+    actor kind=34 facing=SOUTH x=27 y=23.5 script=g78_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_MR_MIME facing=SOUTH x=22 y=25.5 script=g78_s0_mr_mime   # EoS NPC_BARIYAADO
+end
+
+# ------------------------------------------------------------------------
+# group 79: EoS s02p0201 (D79P11A)
+# ------------------------------------------------------------------------
+
+script g79_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    BGM_STOP
+    SCENARIO_CALC SCENARIO_MAIN 29 35   # EoS scenario numbers
+    SELECT_MAP SKY_BLIZZARD_ENTRY
+    # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=184 y=216   # EoS camera_SetMyself<performer 0>
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    BGM_SWITCH SKY_IN_THE_DEPTHS_OF_THE_PIT
+    AWAIT_CUE_COND 70 0   # -> PLAYER_APPOINT (waits until it is ready)
+    WAIT 5
+    AWAIT_CUE 71   # <- PLAYER_APPOINT done
+    FANFARE_PLAY2 466   # EoS se_Play(8967)
+    ALERT_CUE 70   # -> PLAYER_APPOINT
+    AWAIT_CUE 71   # <- PLAYER_APPOINT done
+    SKY_CAMERA_MOVE dy=-148 speed=256   # EoS MovePositionMark<performer 0>(1, Position<'m4', 37.5, 17.5>);
+    SKY_CAMERA_MOVE_X dx=4 speed=256
+    WAIT 149   # EoS WaitExecutePerformer(0): the rest of the camera's move
+    WAIT 90
+    SKY_CAMERA_MOVE dy=152 speed=256   # EoS MovePositionMark<performer 0>(1, Position<'m5', 37.5, 36.5>);
+    WAIT 152   # EoS WaitExecutePerformer(0): the rest of the camera's move
+    MSG_INSTANT text="{CENTER_ALIGN}There is a huge, jagged chasm\n{CENTER_ALIGN}cutting through the wall of ice!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}It appears to lead into\n{CENTER_ALIGN}a series of caves."   # EoS message_Mail
+    # eos: message_KeyWait(); (the line above waits for a button)
+    FANFARE_PLAY2 SE_SKY_NOTICE_3   # EoS se_Play(8966)
+    MSG_INSTANT text="{CENTER_ALIGN}It's the entrance to another dungeon!"   # EoS message_Mail
+    WAIT_FANFARE2 SE_SKY_NOTICE_3
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 60
+    FADE_OUT wait=TRUE frames=30
+    # eos: worldmap_SetMode(4); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
+    # eos: worldmap_SetLevel(8); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
+    # eos: back2_SetMode(3); (the top screen)
+    # eos: WaitSubScreen(); (the top screen)
+    # eos: worldmap_SetCamera(48); (nothing on the GBA)
+    # eos: worldmap_SetArrow(48); (nothing on the GBA)
+    # eos: worldmap_BlinkMark(48); (nothing on the GBA)
+    WAIT 30
+    FANFARE_PLAY 205   # EoS me_Play(6)
+    MSG_INSTANT text="{CENTER_ALIGN}You can now enter\n{CENTER_ALIGN}Crevice Cave!"   # EoS message_Mail
+    WAIT_FANFARE1 205
+    TEXTBOX_CLEAR
+    # eos: screen2_FadeOut(1, 15); (the top screen)
+    # eos: back2_SetMode(0); (the top screen)
+    # eos: dungeon_mode(47) = DMODE_OPEN;   (script variable) (nothing on the GBA)
+    FADE_IN wait=TRUE frames=30
+    BGM_SWITCH SKY_IN_THE_DEPTHS_OF_THE_PIT
+    RET
+end
+
+script g79_s0_player_appoint   # EoS actor PLAYER_APPOINT, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 70
+    WALK_RELATIVE speed=256 dx=4 dy=-140   # EoS MovePositionMark to Position<'m0', 37.5, 34.5>
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    AWAIT_CUE 70
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    HALT
+end
+
+script g79_s0_partner   # EoS actor the partner
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 70
+    WALK_RELATIVE speed=256 dx=4 dy=-140   # EoS MovePositionMark to Position<'m0', 37.5, 34.5>
+    AWAIT_CUE 70
+    CALL_SCRIPT NOTICE_FUNC
+    HALT
+end
+
+actors g79_s0_lives
+    actor kind=0 facing=NORTH x=37.5 y=52.5 script=g79_s0_player_appoint
+    actor kind=34 facing=NORTH x=34.5 y=52.5 script=g79_s0_partner
+end
+
+# ------------------------------------------------------------------------
+# group 80: EoS s02p0301 (D79P11A)
+# ------------------------------------------------------------------------
+
+script g80_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    SELECT_MAP SKY_BLIZZARD_ENTRY   # EoS: the scene goes on on the map as it is
+    SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
+    FADE_IN wait=TRUE frames=0
+    SET_PLACE_MODE 4
+    BGM_SWITCH SKY_IN_THE_DEPTHS_OF_THE_PIT
+    AWAIT_CUE_COND 64 1   # -> PLAYER_APPOINT: batch 1
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Would you like to go on?"
+    CHOICE label=0 text="Yes"
+    CHOICE label=2 text="No"
+    JUMP_LABEL 0   # (B / no choice)
+  LABEL 0
+    TEXTBOX_CLEAR
+  LABEL 1
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 2   # -> PLAYER_APPOINT: batch 2
+    BGM_FADEOUT 60
+    FADE_OUT wait=TRUE frames=30
+    WAIT_BGM MUS_SKY_IN_THE_DEPTHS_OF_THE_PIT
+    # eos: main_EnterDungeon(47, 0); (the event script)
+    # eos: switch ( message_Menu(MENU_DUNGEON_INITIALIZE_TEAM) ) (EoS's team set-up before a dungeon: Red's own runs)
+    # eos: main_EnterDungeon(-1, 0); (the dungeon entered above)
+    RET
+  LABEL 2
+    TEXTBOX_CLEAR
+    TEXTBOX_CLEAR
+    RET
+  LABEL 3
+    RET
+end
+
+script g80_s0_player_appoint   # EoS actor PLAYER_APPOINT, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+  LABEL 0
+    AWAIT_CUE 64
+    COND_EQUAL 1 1
+    COND_EQUAL 2 2
+    JUMP_LABEL 0
+  LABEL 1
+    SELECT_ANIMATION 2
+    JUMP_LABEL 0
+  LABEL 2
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    JUMP_LABEL 0
+end
+
+script g80_s0_partner   # EoS actor the partner
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+  LABEL 0
+    AWAIT_CUE 64
+    COND_EQUAL 1 1
+    COND_EQUAL 2 2
+    JUMP_LABEL 0
+  LABEL 1
+    SELECT_ANIMATION 2
+    JUMP_LABEL 0
+  LABEL 2
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    JUMP_LABEL 0
+end
+
+actors g80_s0_lives
+    actor kind=0 facing=NORTH x=37.5 y=52.5 script=g80_s0_player_appoint
+    actor kind=34 facing=NORTH x=34.5 y=52.5 script=g80_s0_partner
+end
+
+# ------------------------------------------------------------------------
+# group 81: EoS s02p0501 (D79P41A)
+# ------------------------------------------------------------------------
+
+script g81_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=YUKIMENOKO id=SKY_LIVES_YUKIMENOKO   # the text names it
+    BGM_STOP
+    # eos: back_SetDungeonBanner(49, 0): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
+    FADE_IN wait=TRUE frames=16
+    SET_PLACE_MODE 4
+    WAIT 60
+    FADE_OUT wait=TRUE frames=16
+    WAIT 15
+    SCENARIO_CALC SCENARIO_MAIN 29 37   # EoS scenario numbers
+    SELECT_MAP SKY_CREVICE_PIT
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=184 y=160   # EoS camera_SetMyself<performer 0>
+    FADE_IN wait=TRUE frames=30
+    AWAIT_CUE_COND 64 0   # -> PLAYER_APPOINT (waits until it is ready)
+    WAIT 5
+    AWAIT_CUE 65   # <- PLAYER_APPOINT done
+    FANFARE_PLAY2 SE_SKY_NOTICE_5   # EoS se_Play(8978)
+    ALERT_CUE 64   # -> PLAYER_APPOINT
+    WAIT 5
+    AWAIT_CUE_COND 64 0   # -> PLAYER_APPOINT (waits until it is ready)
+    AWAIT_CUE 65   # <- PLAYER_APPOINT done
+    ALERT_CUE 64   # -> PLAYER_APPOINT
+    WAIT 5
+    AWAIT_CUE 65   # <- PLAYER_APPOINT done
+    WAIT 15
+    FANFARE_PLAY 214   # EoS me_Play(10)
+    # eos: SetEffect<performer 3>(647, 3); (nothing on the GBA)
+    WAIT 15
+    ALERT_CUE 64   # -> PLAYER_APPOINT
+    WAIT 5
+    AWAIT_CUE_COND 64 0   # -> PLAYER_APPOINT (waits until it is ready)
+    AWAIT_CUE 65   # <- PLAYER_APPOINT done
+    ALERT_CUE 64   # -> PLAYER_APPOINT
+    WAIT 12
+    WAIT 4
+    WAIT 7
+    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    WAIT 30
+    # eos: message_ResetActor(); (no speaker)
+    MSG_NPC who=-1 text=" Tee-hee..."
+    MSG_NPC who=-1 text=" Visitors... What a rare sight..."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY 217   # EoS me_Play(11)
+    # eos: SetEffect<performer 3>(648, 3); (nothing on the GBA)
+    WAIT 30
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
+    WAIT 45
+    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    FADE2_IN wait=TRUE frames=0
+    WAIT 30
+    AWAIT_CUE_COND 64 0   # -> PLAYER_APPOINT (waits until it is ready)
+    AWAIT_CUE 65   # <- PLAYER_APPOINT done
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    ALERT_CUE 64   # -> PLAYER_APPOINT
+    WAIT 5
+    AWAIT_CUE_COND 64 0   # -> PLAYER_APPOINT (waits until it is ready)
+    WAIT 5
+    WAIT 5
+    AWAIT_CUE 65   # <- PLAYER_APPOINT done
+    WAIT 30
+    PORTRAIT place=MIDRIGHT_TOP_FLIP who=YUKIMENOKO emotion=NORMAL
+    MSG_NPC who=NPC_YUKIMENOKO+SKY_SPEAKER_FACE_ONLY text=" Tee-hee... Welcome..."
+    MSG_NPC who=NPC_YUKIMENOKO+SKY_SPEAKER_FACE_ONLY text=" I'm Froslass."
+    MSG_NPC who=YUKIMENOKO text=" I play host to the infrequent\nvisitors to this frozen hinterland!"
+    MSG_NPC who=YUKIMENOKO text=" It must have been awfully\nexhausting for you to fight those blizzards."
+    MSG_NPC who=YUKIMENOKO text=" Please, do come closer..."
+    MSG_NPC who=YUKIMENOKO text=" You must be chilled almost\ndown to the bone..."
+    MSG_NPC who=YUKIMENOKO text=" So let me freeze you solid!\nAll the way down to the bone!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY 217   # EoS me_Play(11)
+    # eos: SetEffect<performer 3>(648, 3); (nothing on the GBA)
+    WAIT 30
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 30
+    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    RET
+end
+
+script g81_s0_player_appoint   # EoS actor PLAYER_APPOINT, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=4 dy=-108   # EoS MovePositionMark to Position<'m0', 37.5, 32.5>
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    EMOTION_EFFECT NOTICE
+    AWAIT_CUE 64
+    WAIT_EFFECT
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=0 dy=-40
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 64
+    WAIT_EFFECT
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT LOOK_AROUND_FUNC   # EoS CORO_LOOK_AROUND_FUNC_SERIES
+    AWAIT_CUE 64
+    ROTATE_TO speed=1 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 64
+    MOVE_RELATIVE speed=640 dx=0 dy=8
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    HALT
+end
+
+script g81_s0_partner   # EoS actor the partner
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=4 dy=-108   # EoS MovePositionMark to Position<'m0', 37.5, 32.5>
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    EMOTION_EFFECT NOTICE
+    AWAIT_CUE 64
+    WAIT_EFFECT
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=256 dx=0 dy=-40
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 64
+    WAIT_EFFECT
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT LOOK_AROUND_FUNC   # EoS CORO_LOOK_AROUND_FUNC_SERIES
+    AWAIT_CUE 64
+    ROTATE_TO speed=1 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 64
+    MOVE_RELATIVE speed=640 dx=0 dy=8
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    HALT
+end
+
+script g81_s1_yukimenoko   # EoS actor NPC_YUKIMENOKO, layer 1
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=YUKIMENOKO id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+actors g81_s0_lives
+    actor kind=0 facing=NORTH x=37.5 y=46.5 script=g81_s0_player_appoint
+    actor kind=34 facing=NORTH x=34.5 y=46.5 script=g81_s0_partner
+end
+
+actors g81_s1_lives
+    actor kind=SKY_LIVES_YUKIMENOKO facing=SOUTH x=37.5 y=23.5 script=g81_s1_yukimenoko   # EoS NPC_YUKIMENOKO
+end
+
+# ------------------------------------------------------------------------
+# group 82: EoS s02p0601 (D79P41A)
+# ------------------------------------------------------------------------
+
+script g82_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=YUKIMENOKO id=SKY_LIVES_YUKIMENOKO   # the text names it
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)   # (the last scene's white)
+    BGM_STOP
+    # eos: back_SetDungeonBanner(49, 0): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
+    FADE_IN wait=TRUE frames=16
+    SET_PLACE_MODE 4
+    WAIT 60
+    FADE_OUT wait=TRUE frames=16
+    WAIT 15
+    SELECT_MAP SKY_CREVICE_PIT
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=184 y=160   # EoS camera_SetMyself<performer 0>
+    FADE_IN wait=TRUE frames=30
+    WAIT 30
+    FANFARE_PLAY 214   # EoS me_Play(10)
+    # eos: SetEffect<performer 3>(647, 3); (nothing on the GBA)
+    WAIT 15
+    FANFARE_PLAY2 466   # EoS se_Play(8967)
+    AWAIT_CUE_COND 64 0   # -> PLAYER_APPOINT (waits until it is ready)
+    WAIT 5
+    AWAIT_CUE_COND 64 0   # -> PLAYER_APPOINT (waits until it is ready)
+    AWAIT_CUE 65   # <- PLAYER_APPOINT done
+    ALERT_CUE 64   # -> PLAYER_APPOINT
+    WAIT 12
+    WAIT 4
+    WAIT 7
+    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    WAIT 30
+    # eos: message_ResetActor(); (no speaker)
+    MSG_NPC who=-1 text=" Tee-hee..."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY 217   # EoS me_Play(11)
+    # eos: SetEffect<performer 3>(648, 3); (nothing on the GBA)
+    WAIT 30
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
+    WAIT 45
+    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    FADE2_IN wait=TRUE frames=0
+    WAIT 30
+    AWAIT_CUE_COND 64 0   # -> PLAYER_APPOINT (waits until it is ready)
+    AWAIT_CUE 65   # <- PLAYER_APPOINT done
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    ALERT_CUE 64   # -> PLAYER_APPOINT
+    WAIT 5
+    AWAIT_CUE_COND 64 0   # -> PLAYER_APPOINT (waits until it is ready)
+    WAIT 5
+    WAIT 5
+    AWAIT_CUE 65   # <- PLAYER_APPOINT done
+    WAIT 30
+    PORTRAIT place=MIDRIGHT_TOP_FLIP who=YUKIMENOKO emotion=NORMAL
+    MSG_NPC who=YUKIMENOKO text=" Tee-hee... How nice of you to\nvisit again."
+    MSG_NPC who=YUKIMENOKO text=" For repeat visitors, I had better\nnot skimp on my hospitality..."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY 217   # EoS me_Play(11)
+    # eos: SetEffect<performer 3>(648, 3); (nothing on the GBA)
+    WAIT 30
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    WAIT 30
+    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    RET
+end
+
+script g82_s0_player_appoint   # EoS actor PLAYER_APPOINT, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 64
+    WAIT_EFFECT
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT LOOK_AROUND_FUNC   # EoS CORO_LOOK_AROUND_FUNC_SERIES
+    AWAIT_CUE 64
+    ROTATE_TO speed=1 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 64
+    MOVE_RELATIVE speed=256 dx=0 dy=8
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    HALT
+end
+
+script g82_s0_partner   # EoS actor the partner
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 64
+    WAIT_EFFECT
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT LOOK_AROUND_FUNC   # EoS CORO_LOOK_AROUND_FUNC_SERIES
+    AWAIT_CUE 64
+    ROTATE_TO speed=1 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 64
+    MOVE_RELATIVE speed=256 dx=0 dy=8
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    HALT
+end
+
+script g82_s1_yukimenoko   # EoS actor NPC_YUKIMENOKO, layer 1
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=YUKIMENOKO id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
+actors g82_s0_lives
+    actor kind=0 facing=NORTH x=37.5 y=27.5 script=g82_s0_player_appoint
+    actor kind=34 facing=NORTH x=34.5 y=27.5 script=g82_s0_partner
+end
+
+actors g82_s1_lives
+    actor kind=SKY_LIVES_YUKIMENOKO facing=SOUTH x=37.5 y=23.5 script=g82_s1_yukimenoko   # EoS NPC_YUKIMENOKO
+end
+
+# ------------------------------------------------------------------------
+# group 83: EoS s02p0701 (D79P41A)
+# ------------------------------------------------------------------------
+
+script g83_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=YUKIMENOKO id=SKY_LIVES_YUKIMENOKO   # the text names it
+    UPDATE_NAME kind=ACTOR_TYPE who=HASSAMU id=SKY_LIVES_HASSAMU   # the text names it
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=0 color=RGB_U32(0xFF, 0xFF, 0xFF)   # (the last scene's white)
+    BGM_STOP
+    SELECT_MAP SKY_CREVICE_PIT
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
+    SKY_CAMERA_SET x=184 y=136   # EoS camera_SetMyself<performer 0>
+    AWAIT_CUE_COND 64 0   # -> YUKIMENOKO (waits until it is ready)
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    WAIT 30
+    AWAIT_CUE_COND 64 0   # -> YUKIMENOKO (waits until it is ready)
+    PORTRAIT place=MIDRIGHT_TOP_FLIP who=YUKIMENOKO emotion=NORMAL
+    MSG_NPC who=YUKIMENOKO text=" Eeeeek!"
+    FANFARE_PLAY 217   # EoS me_Play(11)
+    # eos: SetEffect<performer 3>(648, 3); (nothing on the GBA)
+    WAIT 30
+    FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=60 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> YUKIMENOKO (waits until it is ready)
+    # eos: supervision_RemoveActing(1);
+    WAIT 120
+    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    FADE2_IN wait=TRUE frames=0
+    WAIT 60
+    # eos: not converted: se_Play SE_SKY_EVENT_SUB02_ICE_02   # EoS se_Play(7956) = SE_NUM_EVENT_SUB02_ICE_02: not converted yet
+    WAIT 2   # (the deleted objects are gone)
+    # eos: supervision_RemoveActing(2);
+    SELECT_LIVES group=-1 sector=2   # EoS supervision_Acting(3)
+    FANFARE_PLAY2 466   # EoS se_Play(8967)
+    AWAIT_CUE_COND 70 0   # -> PLAYER_APPOINT (waits until it is ready)
+    WAIT 5
+    WAIT 90
+    AWAIT_CUE_COND 78 0   # -> HASSAMU (waits until it is ready)
+    AWAIT_CUE 79   # <- HASSAMU done
+    WAIT 2
+    ALERT_CUE 78   # -> HASSAMU
+    AWAIT_CUE 79   # <- HASSAMU done
+    WAIT 2
+    ALERT_CUE 78   # -> HASSAMU
+    AWAIT_CUE 79   # <- HASSAMU done
+    WAIT 2
+    ALERT_CUE 78   # -> HASSAMU
+    AWAIT_CUE 79   # <- HASSAMU done
+    PORTRAIT place=MIDRIGHT_TOP_FLIP who=HASSAMU emotion=NORMAL
+    MSG_NPC who=NPC_HASSAMU+SKY_SPEAKER_FACE_ONLY text=" Ur...{WAIT_PRESS} Urf..."
+    ALERT_CUE 78   # -> HASSAMU
+    AWAIT_CUE 79   # <- HASSAMU done
+    WAIT 2
+    ALERT_CUE 78   # -> HASSAMU
+    AWAIT_CUE 79   # <- HASSAMU done
+    WAIT 2
+    ALERT_CUE 78   # -> HASSAMU
+    AWAIT_CUE 79   # <- HASSAMU done
+    WAIT 2
+    ALERT_CUE 78   # -> HASSAMU
+    AWAIT_CUE 79   # <- HASSAMU done
+    TEXTBOX_CLEAR
+    BGM_SWITCH SKY_IN_THE_DEPTHS_OF_THE_PIT
+    WAIT 30
+    FANFARE_PLAY2 465   # EoS se_Play(8964)
+    ALERT_CUE 78   # -> HASSAMU
+    AWAIT_CUE 79   # <- HASSAMU done
+    MSG_NPC who=NPC_HASSAMU+SKY_SPEAKER_FACE_ONLY text=" Wh-where...?"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    ALERT_CUE 78   # -> HASSAMU
+    AWAIT_CUE 79   # <- HASSAMU done
+    WAIT 30
+    FANFARE_PLAY2 SE_SKY_FLUSTERED   # EoS se_Play(8963)
+    ALERT_CUE 78   # -> HASSAMU
+    AWAIT_CUE 79   # <- HASSAMU done
+    WAIT 30
+    MSG_NPC who=NPC_HASSAMU+SKY_SPEAKER_FACE_ONLY text=" Ah, yes. I recall now. I had been exploring\nwhen I was set upon by that beastly Froslass..."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 466   # EoS se_Play(8967)
+    ALERT_CUE 78   # -> HASSAMU
+    AWAIT_CUE 79   # <- HASSAMU done
+    ALERT_CUE 78   # -> HASSAMU
+    AWAIT_CUE 79   # <- HASSAMU done
+    MSG_NPC who=NPC_HASSAMU+SKY_SPEAKER_FACE_ONLY text=" Oh!"
+    MSG_NPC who=NPC_HASSAMU+SKY_SPEAKER_FACE_ONLY text=" You're rescuing me, I presume?"
+    MSG_NPC who=NPC_HASSAMU+SKY_SPEAKER_FACE_ONLY text=" Forgive me for my lapse in etiquette.\nMy name is Scizor.{WAIT_PRESS} I am an explorer."
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 120
+    FADE_OUT wait=TRUE frames=60
+    WAIT_BGM MUS_SKY_IN_THE_DEPTHS_OF_THE_PIT
+    RET
+end
+
+script g83_s0_player_appoint   # EoS actor PLAYER_APPOINT, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 70
+    EMOTION_EFFECT NOTICE
+    HALT
+end
+
+script g83_s0_partner   # EoS actor the partner
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 70
+    EMOTION_EFFECT NOTICE
+    HALT
+end
+
+script g83_s1_yukimenoko   # EoS actor NPC_YUKIMENOKO, layer 1
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=YUKIMENOKO id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    SELECT_ANIMATION 11
+    AWAIT_CUE 64
+    EMOTION_EFFECT SHOCK
+    AWAIT_CUE 64
+    END_DELETE   # EoS supervision_RemoveActing(1)
+end
+
+script g83_s3_hassamu   # EoS actor NPC_HASSAMU, layer 3
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=HASSAMU id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 78
+    MOVE_RELATIVE speed=256 dx=1 dy=0
+    AWAIT_CUE_COND 79 0   # done: the station waits for this
+    AWAIT_CUE 78
+    MOVE_RELATIVE speed=256 dx=-1 dy=0
+    AWAIT_CUE_COND 79 0   # done: the station waits for this
+    AWAIT_CUE 78
+    MOVE_RELATIVE speed=256 dx=1 dy=0
+    AWAIT_CUE_COND 79 0   # done: the station waits for this
+    AWAIT_CUE 78
+    MOVE_RELATIVE speed=256 dx=-1 dy=0
+    AWAIT_CUE_COND 79 0   # done: the station waits for this
+    AWAIT_CUE 78
+    MOVE_RELATIVE speed=256 dx=1 dy=0
+    AWAIT_CUE_COND 79 0   # done: the station waits for this
+    AWAIT_CUE 78
+    MOVE_RELATIVE speed=256 dx=-1 dy=0
+    AWAIT_CUE_COND 79 0   # done: the station waits for this
+    AWAIT_CUE 78
+    MOVE_RELATIVE speed=256 dx=1 dy=0
+    AWAIT_CUE_COND 79 0   # done: the station waits for this
+    AWAIT_CUE 78
+    MOVE_RELATIVE speed=256 dx=-1 dy=0
+    AWAIT_CUE_COND 79 0   # done: the station waits for this
+    AWAIT_CUE 78
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 79 0   # done: the station waits for this
+    AWAIT_CUE 78
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=WEST
+    AWAIT_CUE_COND 79 0   # done: the station waits for this
+    AWAIT_CUE 78
+    CALL_SCRIPT LOOK_AROUND_FUNC   # EoS CORO_LOOK_AROUND_FUNC_SERIES
+    AWAIT_CUE_COND 79 0   # done: the station waits for this
+    AWAIT_CUE 78
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 79 0   # done: the station waits for this
+    AWAIT_CUE 78
+    ROTATE_TO speed=1 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE_COND 79 0   # done: the station waits for this
+    HALT
+end
+
+actors g83_s0_lives
+    actor kind=0 facing=NORTH x=37.5 y=28.5 script=g83_s0_player_appoint
+    actor kind=34 facing=NORTH x=34.5 y=28.5 script=g83_s0_partner
+end
+
+actors g83_s1_lives
+    actor kind=SKY_LIVES_YUKIMENOKO facing=SOUTH x=37.5 y=23.5 script=g83_s1_yukimenoko   # EoS NPC_YUKIMENOKO
+end
+
+actors g83_s3_lives
+    actor kind=SKY_LIVES_HASSAMU facing=SOUTH x=37.5 y=20.5 script=g83_s3_hassamu   # EoS NPC_HASSAMU
+end
+
+# ------------------------------------------------------------------------
+# group 84: EoS s02p0702 (P01P01A)
+# ------------------------------------------------------------------------
+
+script g84_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    UPDATE_NAME kind=ACTOR_TYPE who=HASSAMU id=SKY_LIVES_HASSAMU   # the text names it
+    BGM_STOP
+    SCENARIO_CALC SCENARIO_MAIN 29 38   # EoS scenario numbers
+    SELECT_MAP SKY_CROSSROADS_PEAK
+    # eos: supervision_StationCommon(7); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=96 y=128   # EoS camera_SetMyself<performer 0>
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    BGM_SWITCH SKY_TREASURE_TOWN
+    WAIT 30
+    PORTRAIT place=CENTERLEFT_TOP who=HASSAMU emotion=NORMAL
+    MSG_NPC who=HASSAMU text=" I am sincerely grateful for your\ncoming to my rescue."
+    MSG_NPC who=HASSAMU text=" If you hadn't come along, I very\nwell could have remained encased in ice\nforever."
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> HASSAMU (waits until it is ready)
+    AWAIT_CUE 65   # <- HASSAMU done
+    PORTRAIT place=CENTERRIGHT_TOP_FLIP who=HASSAMU emotion=NORMAL
+    MSG_NPC who=HASSAMU text=" However, little did I expect to\nsee that decades have passed since my\nicebound predicament."
+    MSG_NPC who=HASSAMU text=" Why, it is as if I'd traveled to\nan entirely different world."
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> HASSAMU
+    AWAIT_CUE 65   # <- HASSAMU done
+    PORTRAIT place=CENTERLEFT_TOP who=HASSAMU emotion=NORMAL
+    MSG_NPC who=HASSAMU text=" Incidentally, I would like to\nsomehow repay you for saving my life."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_SWEAT_DROP   # EoS se_Play(8961)
+    ALERT_CUE 64   # -> HASSAMU
+    AWAIT_CUE 65   # <- HASSAMU done
+    MSG_NPC who=HASSAMU text=" However, I find myself alone in\nan alien world, and without a single Poké to\nmy name."
+    MSG_NPC who=HASSAMU text=" I have but no idea how I could\npossibly repay you."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 470   # EoS se_Play(8972)
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 67   # <- PARTNER done
+    PORTRAIT place=LEFT_BOTTOM_2 who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Oh, don't worry.{WAIT_PRESS} You've already\nthanked us enough."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=HASSAMU text=" Hmm... However..."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 464   # EoS se_Play(8965)
+    ALERT_CUE 64   # -> HASSAMU
+    AWAIT_CUE 65   # <- HASSAMU done
+    ALERT_CUE 64   # -> HASSAMU
+    MSG_NPC who=HASSAMU text=" Ah! Yes! That may do!{WAIT_PRESS} Tell me,\nyou did say you were an exploration team, yes?"
+    AWAIT_CUE 65   # <- HASSAMU done
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=PARTNER text=" Uh...{WAIT_PRESS} Yep."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=HASSAMU text=" Ah, very well! You see, though\nyou may find it unlikely, I was once upon a\ntime an explorer of some repute."
+    MSG_NPC who=HASSAMU text=" Well, I'll have you know...{WAIT_PRESS}\nI am an honorary member of the Pokémon\nExploration Team Federation!"
+    FANFARE_PLAY2 463   # EoS se_Play(8968)
+    ALERT_CUE 64   # -> HASSAMU
+    AWAIT_CUE 65   # <- HASSAMU done
+    ALERT_CUE 64   # -> HASSAMU
+    TEXTBOX_CLEAR
+    WAIT 30
+    FANFARE_PLAY2 SE_SKY_SWEAT_DROP   # EoS se_Play(8961)
+    AWAIT_CUE_COND 68 0   # -> PLAYER (waits until it is ready)
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE 67   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=WORRIED
+    MSG_NPC who=PARTNER text=" Pardon?{WAIT_PRESS} An honorary member?"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> HASSAMU (waits until it is ready)
+    AWAIT_CUE 65   # <- HASSAMU done
+    MSG_NPC who=HASSAMU text=" Correct!"
+    MSG_NPC who=HASSAMU text=" An honorary member, such as\nmyself, has the right to give special status to\nexemplary exploration teams."
+    ALERT_CUE 64   # -> HASSAMU
+    AWAIT_CUE 65   # <- HASSAMU done
+    MSG_NPC who=HASSAMU text=" And you fit the bill! Your plucky\ncourage during my rescue proves that you are\nmore than exemplary!"
+    # eos: message_KeyWait(); (the line above waits for a button)
+    ALERT_CUE 64   # -> HASSAMU
+    AWAIT_CUE 65   # <- HASSAMU done
+    MSG_NPC who=HASSAMU text=" So, I confer upon you...\nthe Secret Rank!"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    PORTRAIT place=KEEP who=PARTNER emotion=STUNNED   # TODO emotion: no FACE_STUNNED picture exported yet (Normal shows)
+    MSG_NPC who=PARTNER text=" Pardon?{WAIT_PRESS} Secret Rank?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=HASSAMU text=" Yes. An exploration team with\nthat rank is eligible to take Special Missions."
+    MSG_NPC who=HASSAMU text=" Special Missions are highly\nconfidential jobs that come straight from the\nExploration Team Federation itself."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE 67   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=WORRIED
+    MSG_NPC who=PARTNER text=" Highly confidential?{WAIT_PRESS}\nI don't understand..."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=HASSAMU text=" You may not know now. But it\nwill become clear in due time."
+    MSG_NPC who=HASSAMU text=" I'll need to make a note of your\nnew rank on your Explorer Badge."
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> HASSAMU
+    AWAIT_CUE 65   # <- HASSAMU done
+    WAIT 30
+    FANFARE_PLAY 212   # EoS me_Play(9)
+    MSG_INSTANT text="{CENTER_ALIGN}The Secret Rank mark was added\n{CENTER_ALIGN}to the Explorer Badge!"   # EoS message_Mail
+    WAIT_FANFARE1 212
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> HASSAMU
+    AWAIT_CUE 65   # <- HASSAMU done
+    WAIT 30
+    MSG_NPC who=PARTNER text=" ....................."
+    MSG_NPC who=PARTNER text=" I have no idea what this is\nabout, but...{WAIT_PRESS}thank you."
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=HASSAMU text=" Ah, it's the least that I could do."
+    MSG_NPC who=HASSAMU text=" I shall never forget your valor\nand kindness in coming to my rescue!"
+    MSG_NPC who=HASSAMU text=" I must be on my way.{WAIT_PRESS} Farewell!"
+    ALERT_CUE 64   # -> HASSAMU
+    AWAIT_CUE 65   # <- HASSAMU done
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> HASSAMU
+    WAIT 10
+    ALERT_CUE 66   # -> PARTNER
+    WAIT 10
+    AWAIT_CUE_COND 68 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 65   # <- HASSAMU done
+    WAIT 60
+    FANFARE_PLAY2 SE_SKY_SWEAT_DROP   # EoS se_Play(8961)
+    AWAIT_CUE_COND 68 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE 67   # <- PARTNER done
+    PORTRAIT place=KEEP who=PARTNER emotion=STUNNED   # TODO emotion: no FACE_STUNNED picture exported yet (Normal shows)
+    MSG_NPC who=PARTNER text=" ....................."
+    TEXTBOX_CLEAR
+    BGM_FADEOUT 120
+    FADE_OUT wait=TRUE frames=60
+    WAIT_BGM MUS_SKY_TREASURE_TOWN
+    SCENARIO_CALC SCENARIO_MAIN 29 39   # EoS scenario numbers
+    # eos: $REQUEST_CLEAR_COUNT = 0; (EoS's count of jobs done (its job list): nothing on the GBA)
+    # eos: switch ( message_Menu(MENU_DUNGEON_TEAM_RETURNS_FROM_MAP) ) (EoS's team set-up before a dungeon: Red's own runs)
+    RET
+end
+
+script g84_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    EMOTION_EFFECT SWEAT
+    AWAIT_CUE 68
+    ROTATE_TO speed=32 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE 68
+    EMOTION_EFFECT SWEAT
+    HALT
+end
+
+script g84_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    CALL_SCRIPT SWEAT_FUNC
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT SWEAT_FUNC
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT QUESTION_FUNC
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    ROTATE_TO speed=32 turn=DIR_TRANS_10 direction=EAST
+    AWAIT_CUE 66
+    CALL_SCRIPT SWEAT_FUNC
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    HALT
+end
+
+script g84_s0_hassamu   # EoS actor NPC_HASSAMU, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=HASSAMU id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHWEST
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT SWEAT_FUNC
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_ANGRY_FUNC   # EoS CORO_JUMP_ANGRY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    EMOTION_EFFECT SHOCK
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    EMOTION_EFFECT SMILE
+    AWAIT_CUE 64
+    EMOTION_EFFECT NONE
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_ANGRY_FUNC   # EoS CORO_JUMP_ANGRY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=204 dx=16 dy=16
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=204 dx=-16 dy=-16
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    CALL_SCRIPT JUMP_HAPPY_FUNC   # EoS CORO_JUMP_HAPPY_FUNC_SERIES
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    WALK_RELATIVE speed=307 dx=180 dy=0
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    HALT
+end
+
+actors g84_s0_lives
+    actor kind=0 facing=NORTH x=28.5 y=26.5 script=g84_s0_player   # EoS PLAYER
+    actor kind=34 facing=NORTH x=24.5 y=26.5 script=g84_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_HASSAMU facing=SOUTH x=26.5 y=22.5 script=g84_s0_hassamu   # EoS NPC_HASSAMU
+end
+
 stations
     g0_s0_station
     g1_s0_station
@@ -14691,6 +15693,13 @@ stations
     g75_s0_station
     g76_s0_station
     g77_s0_station
+    g78_s0_station
+    g79_s0_station
+    g80_s0_station
+    g81_s0_station
+    g82_s0_station
+    g83_s0_station
+    g84_s0_station
 end
 
 sectors g0
@@ -15178,6 +16187,38 @@ sectors g77
     sector station=77
 end
 
+sectors g78
+    sector actors=g78_s0_lives station=78
+end
+
+sectors g79
+    sector actors=g79_s0_lives station=79
+end
+
+sectors g80
+    sector actors=g80_s0_lives station=80
+end
+
+sectors g81
+    sector actors=g81_s0_lives station=81
+    sector actors=g81_s1_lives
+end
+
+sectors g82
+    sector actors=g82_s0_lives station=82
+    sector actors=g82_s1_lives
+end
+
+sectors g83
+    sector actors=g83_s0_lives station=83
+    sector actors=g83_s1_lives
+    sector actors=g83_s3_lives
+end
+
+sectors g84
+    sector actors=g84_s0_lives station=84
+end
+
 groups
     g0
     g1
@@ -15257,4 +16298,11 @@ groups
     g75
     g76
     g77
+    g78
+    g79
+    g80
+    g81
+    g82
+    g83
+    g84
 end

@@ -3036,6 +3036,22 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("9th Station Clearing"),
     },
+    [MAP_SKY_BLIZZARD_ENTRY] = {
+        /* EoS D79P11A: the foot of Crevice Cave; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BLIZZARD_ENTRY,
+        .unk6 = -1,
+        .text = _("Crevice Cave"),
+    },
+    [MAP_SKY_CREVICE_PIT] = {
+        /* EoS D79P41A: the depths of Crevice Cave */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CREVICE_PIT,
+        .unk6 = -1,
+        .text = _("Crevice Cave Pit"),
+    },
     [MAP_SKY_PEAK_SUMMIT_WAY] = {
         /* EoS D73P29A: Sky Peak summit way */
         .unk0 = 1,

@@ -2418,7 +2418,7 @@ bool8 IsStairDirectionUp(u8 dungeon)
         || SkyStory_IsChapter11Dungeon(dungeon) || SkyStory_IsChapter12Dungeon(dungeon)
         || SkyStory_IsChapter14Dungeon(dungeon)
         || SkyStory_IsChapter15Dungeon(dungeon) || SkyStory_IsChapter16Dungeon(dungeon)
-        || SkyStory_IsChapter18Dungeon(dungeon))
+        || SkyStory_IsChapter18Dungeon(dungeon) || SkyStory_IsIceArcDungeon(dungeon))
         return SkyStory_GoesUp(dungeon);
     if (SkyStory_IsAppleWoods(dungeon) || SkyStory_IsMtBristle(dungeon))
         return TRUE;

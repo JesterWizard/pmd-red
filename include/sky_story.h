@@ -333,9 +333,11 @@
 #define SKY_LIVES_DRIFBLIM          280 /* NPC_FUWARAIDO (Sky Peak's stations) */
 #define SKY_LIVES_EXEGGCUTE         281 /* NPC_TAMATAMA (Sky Peak's stations) */
 #define SKY_LIVES_PELIPPER          282 /* NPC_PERIPPAA1 (Sky Peak's stations) */
+#define SKY_LIVES_YUKIMENOKO        283 /* NPC_YUKIMENOKO (the ice arc) */
+#define SKY_LIVES_HASSAMU           284 /* NPC_HASSAMU (the ice arc) */
 /* Kinds from 256 on: GroundLivesData.kind is a u16 in the sky build, so the
  * next actor takes the next number (SKY_LIVES_KIND_COUNT with it). 178 is free. */
-#define SKY_LIVES_KIND_COUNT 136
+#define SKY_LIVES_KIND_COUNT 138
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -409,6 +411,13 @@ s32 SkyStory_SpriteUnits(s32 species, s32 bodySize);
 s32 SkyStory_GetEosFloorCount(u8 dungeonId);
 void SkyStory_AddGuestMember(u8 dungeonId);
 bool8 SkyStory_IsPeakFight(u8 dungeonId);
+/* The ice arc (EoS's S02, documentation/Features/SkyIceArc.md): Red's slots
+ * under EoS dungeons 46..49. */
+#define SKY_BLIZZARD_ISLAND_DUNGEON DUNGEON_ROCK_PATH
+#define SKY_CREVICE_CAVE_DUNGEON    DUNGEON_SNOW_PATH
+#define SKY_LOWER_CREVICE_DUNGEON   DUNGEON_MT_FARAWAY
+#define SKY_CREVICE_PIT_DUNGEON     DUNGEON_MT_FREEZE_PEAK_2
+bool8 SkyStory_IsIceArcDungeon(u8 dungeonId);
 /* Sky Peak's climbs (EoS 111..120): one Red dungeon slot, the climb picked by
  * a bit of Red's EVENT_T01P02 (Pokémon Square's flags, unused in the sky
  * build; no save-layout change). */
@@ -630,6 +639,7 @@ extern u8 gSkyBossExp;
 #define MUS_SKY_MEMORIES_RETURNED           1006 /* EoS BGM_MEMORIES_RETURNED */
 #define MUS_SKY_RISING_FEAR                 970 /* EoS BGM_RISING_FEAR (chapter 11) */
 #define MUS_SKY_NORTHERN_DESERT             971 /* EoS BGM_NORTHERN_DESERT (chapter 11) */
+#define MUS_SKY_BLIZZARD_ISLAND             1019 /* EoS BGM_BLIZZARD_ISLAND_RESCUE_TEAM_MEDLEY */
 #define MUS_SKY_QUICKSAND_CAVE              972 /* EoS BGM_QUICKSAND_CAVE (chapter 11) */
 #define MUS_SKY_QUICKSAND_PIT               973 /* EoS BGM_QUICKSAND_PIT (chapter 11) */
 #define MUS_SKY_CRYSTAL_CAVE                974 /* EoS BGM_CRYSTAL_CAVE (chapter 12) */
@@ -1544,6 +1554,10 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_PEAK_CLIMB_EVENT             EVENT_S08E01A_L008A   /* a station's upper exit: on to the next clearing */
 #define SKY_PEAK_RETURN_EVENT            EVENT_S08E01A_L008B   /* a lower exit answered Yes */
 #define SKY_PEAK_FIGHT_EVENT             EVENT_S08E01A_L007    /* out of a boss fight */
+/* The ice arc (EoS's S02; src/data/ground/sky/sky_ice_events.h), in Red's
+ * unused EVENT_S08E01A_L004 (its start) and _L005 (out of its dungeons). */
+#define SKY_ICE_START                    EVENT_S08E01A_L004
+#define SKY_ICE_GETOUT_EVENT             EVENT_S08E01A_L005
 #define SKY_PEAK_GONDOLA_EVENT           EVENT_S08E01A_L008C   /* Drifblim's gondola (EVENT_LOCAL: the destination; 9 the assembly post) */
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits

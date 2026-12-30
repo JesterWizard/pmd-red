@@ -4081,3 +4081,47 @@ def delivery_reply(run):
     d.post("delivery_reply", (said, _gift_var(d, GIFT_SENT_OFF), _gift_var(d, GIFT_ARRIVED_OFF),
                               before, game.bag_items(d.f)))
     yield from d.idle(60)
+
+
+def icearc(run):
+    """The ice arc (DEBUG_BOOT_EVENT=SKY_ICE_START DEBUG_BOOT_SCENARIO=29,31):
+    Mr. Mime's tale, "Set out for Blizzard Island?" (Yes), Blizzard Island (20
+    floors), Crevice Cave, Lower Crevice Cave and Froslass in the pit, walked
+    with the team kept full, and back at the crossroads at (29, 39). Posts
+    "ice_done": the dungeons entered, the lines of the scenes heard, the fight
+    and where it ended."""
+    d = D(run)
+    game = run.game
+    heard, entered = set(), []
+    marks = ("Scizor", "Froslass", "Set out for Blizzard Island")
+
+    def track(f):
+        if f.text:
+            heard.update(m for m in marks if m in f.text)
+        return False
+
+    def inside(dungeon):
+        return lambda f: (game.in_dungeon(f) and game.dungeon_location(f)[0] == dungeon
+                          and game.input_waits(f) > 0)
+
+    def reach(cond):
+        return (yield from ch3_story(d, lambda f: track(f) or cond(f), free_frames=None, limit=150000))
+
+    fight = None
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    ok = True
+    for dungeon in (47, 48, 60):   # Blizzard Island, Crevice Cave, Lower Crevice Cave
+        if (yield from reach(inside(dungeon))) is None:
+            ok = False
+            break
+        entered.append(dungeon)
+        top = (yield from _peak_climb(d, f"ice{dungeon}_"))[1]
+        d.post(f"ice_floors_{dungeon}", top)
+    if ok and (yield from reach(inside(22))) is not None:   # the pit
+        entered.append(22)
+        yield from d.idle(200)
+        fight = yield from _beat_room(d)
+        ok = (yield from reach(lambda f: game.map_name(f) == "MAP_SKY_CROSSROADS_PEAK"
+                               and game.scenario(f) == (29, 39) and game.ground_free(f))) is not None
+    d.post("ice_done", (ok, entered, sorted(heard), fight, (game.scenario(d.f), game.map_name(d.f))))
+    yield from d.idle(30)

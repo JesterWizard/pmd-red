@@ -1,0 +1,5 @@
+# Sprites the story can show that no story source names (tools/sky_sprite_keep.py).
+# Castform's weather forms: the ice arc's floors have wild Castform.
+MONSTER_CASTFORM_SNOWY
+MONSTER_CASTFORM_SUNNY
+MONSTER_CASTFORM_RAINY

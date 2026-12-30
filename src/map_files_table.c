@@ -2818,5 +2818,19 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EHAZE1Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_BLIZZARD_ENTRY] = {
+        /* d79p11a: the foot of Crevice Cave */
+        .bplFileName = "ED7911A",
+        .bpcFileName = "ED7911Ac",
+        .bmaFileName = "ED7911Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_CREVICE_PIT] = {
+        /* d79p41a: the depths of Crevice Cave */
+        .bplFileName = "ED7941A",
+        .bpcFileName = "ED7941Ac",
+        .bmaFileName = "ED7941Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };
