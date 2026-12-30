@@ -2361,10 +2361,12 @@ def _beat_room(d, turns=900):
     dirs = {(0, 1): (0, "DOWN"), (1, 1): (1, "DOWN+RIGHT"), (1, 0): (2, "RIGHT"), (1, -1): (3, "UP+RIGHT"),
             (0, -1): (4, "UP"), (-1, -1): (5, "UP+LEFT"), (-1, 0): (6, "LEFT"), (-1, 1): (7, "DOWN+LEFT")}
     first, left = None, 0
-    for _ in range(turns):
+    for turn in range(turns):
         f = d.f
         if not game.in_dungeon(f):
             break
+        if turn % 25 == 24:   # (an A can open a teammate's "Which?" menu)
+            yield from d.press("B", 4, 30)
         base = f.u32(d.run.syms["gDungeon"])
         team = base + game._dungeon_offsets(f)[0]
 

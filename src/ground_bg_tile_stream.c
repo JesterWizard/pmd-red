@@ -464,6 +464,13 @@ static void QueueUpload(u16 sourceId, u16 slot)
     STREAM_COPY_TILE(sourceId, (void *)(sVramBase + slot * sTileBytes));
 }
 
+#ifdef SKY_STORY
+u32 GroundBgTileStream_PendingUploads(void)
+{
+    return sActive ? sUploadCount : 0;
+}
+#endif
+
 void GroundBgTileStream_FlushUploads(void)
 {
     u16 i;

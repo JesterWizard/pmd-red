@@ -1519,7 +1519,7 @@ script g3_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_CROSSROADS_CH11   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
-    FADE_IN wait=TRUE frames=0
+    # EoS runs an empty script here: the screen stays black for the next scene
     SET_PLACE_MODE 4
     RET
 end

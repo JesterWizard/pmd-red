@@ -205,10 +205,26 @@ void ScheduleBgTilemapCopy(u32 bgId)
     sTilemapCopyScheduled[bgId] = TRUE;
 }
 
+#ifdef SKY_STORY
+#define SKY_HIDDEN_UPLOAD_TILES 192
+#endif
+
 // arm9.bin::02009BE0
 void DoScheduledMemCopies(void)
 {
     s32 i;
+
+#ifdef SKY_STORY
+    /* A fresh map queues hundreds of tiles, more than VBlank holds (and the
+     * ground loop copies after it): hide the map layers until it is all in,
+     * or a frame of garbled scenery flashes by. */
+    u16 mapLayers = 0;
+
+    if (GroundBgTileStream_PendingUploads() > SKY_HIDDEN_UPLOAD_TILES) {
+        mapLayers = REG_DISPCNT & (DISPCNT_BG2_ON | DISPCNT_BG3_ON);
+        REG_DISPCNT &= ~mapLayers;
+    }
+#endif
 
     /* Streamer uploads first so VRAM tile gfx match the tilemaps we DMA next. */
     GroundBgTileStream_FlushUploads();
@@ -247,6 +263,12 @@ void DoScheduledMemCopies(void)
         else
             CpuCopy(BG_SCREEN_ADDR(15), gBgTilemaps[3], BG_SCREEN_SIZE);
     }
+#ifdef SKY_STORY
+    if (mapLayers != 0) {
+        VBlankIntrWait();
+        REG_DISPCNT |= mapLayers;
+    }
+#endif
 }
 
 void CopyBgTilemaps0And1(void)

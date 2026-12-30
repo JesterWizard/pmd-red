@@ -104,5 +104,8 @@ void GroundBgTileStream_SetCafeWideUiSlots(bool8 menuMode);
 void GroundBgTileStream_RemapVisibleTilemaps(GroundBg *groundBg);
 
 void GroundBgTileStream_FlushUploads(void);
+#ifdef SKY_STORY
+u32 GroundBgTileStream_PendingUploads(void);
+#endif
 
 #endif /* GUARD_GROUND_BG_TILE_STREAM_H */

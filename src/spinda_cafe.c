@@ -122,6 +122,9 @@ static void SetSpindaEmotion(u8 emotion);
 #ifdef SKY_STORY
 static void SetSpindaJoy(bool8 on);
 static void UpdateSpindaHop(void);
+#else
+#define SetSpindaJoy(on)
+#define UpdateSpindaHop()
 #endif
 static void QueueJuiceMsg(u8 kind, u8 amount);
 static void AddJuiceHP(Pokemon *mon, s32 amount);
@@ -427,9 +430,6 @@ static void UpdateSpindaHop(void)
     /* up and down 8 px */
     GroundLives_SetSpeciesHeight(MONSTER_SPINDA, (t < half ? t : SPINDA_HOP_FRAMES - t) * 0x100);
 }
-#else
-#define SetSpindaJoy(on)
-#define UpdateSpindaHop()
 #endif
 
 static void SetSpindaEmotion(u8 emotion)

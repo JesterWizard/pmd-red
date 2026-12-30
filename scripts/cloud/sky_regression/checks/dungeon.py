@@ -29,9 +29,10 @@ def dungeon_menu_translucent(t):
     f = yield from t.wait_event("main_menu")
     expect(window_blended(f), f"main menu open: {blend_desc(f)}")
     # The empty right part of the info window, (150..220, 140..150), shows
-    # the floor through the 60% fill: many colours, not one.
+    # the floor through the 60% fill: the floor's colours, not one (an opaque
+    # fill). A stretch of plain floor shows only three.
     n = len(f.colors_in(150, 140, 220, 150))
-    if n < 6:
+    if n < 3:
         t.snap(f, "menu")
         fail(f"{n} colours behind the info window's fill (opaque?)")
     return f"{blend_desc(f)}, {n} colours under the window fill"
