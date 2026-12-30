@@ -714,6 +714,18 @@ SKY_SPRITE_KEEP_USERS := $(patsubst src/%.c,%,$(wildcard src/monster_gfx*.c)) mo
 $(foreach u,$(SKY_SPRITE_KEEP_USERS),$(C_BUILDDIR)/$(u).o $(C_BUILDDIR)/$(u).d): $(SKY_GEN_DIR)/sky_sprite_keep.h
 endif
 
+# The converted songs, jingles and effects, each identical key table and sample
+# kept once (tools/eos_music/dedupe_sound.py): their objects assemble the copies.
+ifeq ($(GROUND_STORY_DIR),sky)
+SKY_SOUND_STAMP := $(SKY_GEN_DIR)/sound/.stamp
+$(SKY_SOUND_STAMP): tools/eos_music/dedupe_sound.py $(wildcard sound/songs/sky_*.s) $(wildcard sound/direct_sound_samples/sky/*.bin)
+	python3 tools/eos_music/dedupe_sound.py $(dir $@)
+	@touch $@
+$(SONG_BUILDDIR)/sky_%.o: $(SONG_SUBDIR)/sky_%.s $(SKY_SOUND_STAMP)
+	@$(CPP) -x assembler-with-cpp $(CPPFLAGS) $(SKY_GEN_DIR)/sound/sky_$*.s -o $(SONG_BUILDDIR)/sky_$*.s
+	$(AS) $(ASFLAGS) -o $@ $(SONG_BUILDDIR)/sky_$*.s
+endif
+
 # The song table's #include chain (sound/*.inc: the sky BGM / SE / jukebox tables)
 # is not seen by scaninc.
 $(DATA_ASM_BUILDDIR)/sound_data.o: $(wildcard sound/*.inc)

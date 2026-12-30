@@ -71,7 +71,8 @@ static const u8 sBackdropGfx[] = INCBIN_U8("graphics/custom/sky_sentry/backdrop.
 static const u8 sBackdropPal[] = INCBIN_U8("graphics/custom/sky_sentry/backdrop.pal");
 /* one LZ77 blob per footprint (tools/lz_chunks.py, graphics.mk) */
 static const u32 sFootprints[] = INCBIN_U32("graphics/custom/sky_sentry/footprints.4bpp.lzr");
-static const u8 sFaces[] = INCBIN_U8("graphics/custom/sky_sentry/faces.4bpp");
+/* one LZ77 blob per face, unpacked as a round's four are drawn */
+static const u32 sFaces[] = INCBIN_U32("graphics/custom/sky_sentry/faces.4bpp.lzr");
 static const u16 sFacePals[] = INCBIN_U16("graphics/custom/sky_sentry/faces.gbapal");
 static const u8 sUi[] = INCBIN_U8("graphics/custom/sky_sentry/ui.4bpp");
 static const u16 sUiPal[] = INCBIN_U16("graphics/custom/sky_sentry/ui.gbapal");
@@ -439,12 +440,16 @@ static void LoadRound(void)
         }
     }
     for (i = 0; i < 4; i++) {
-        /* the face's 5x5 tiles into the top left of its 64x64 OBJ (8 tiles a row) */
+        /* the face's 5x5 tiles into the top left of its 64x64 OBJ (8 tiles a
+         * row): unpacked as one run, then spread out, from the last tile back */
         u8 *dst = (u8 *)(OBJ_VRAM0 + (TILE_FACE + i * 64) * 32);
 
         CpuClear(dst, 64 * 32);
+        LZ77UnCompVram((const u8 *)sFaces + sFaces[1 + s->choice[i]], dst);
+        for (j = FACE_TILES - 1; j >= 5; j--)
+            CpuCopy(dst + (j / 5 * 8 + j % 5) * 32, dst + j * 32, 32);
         for (j = 0; j < 5; j++)
-            CpuCopy(dst + j * 8 * 32, sFaces + (s->choice[i] * FACE_TILES + j * 5) * 32, 5 * 32);
+            CpuClear(dst + (j * 8 + 5) * 32, 3 * 32);
         SetObjPal(PAL_FACE + i, sFacePals + s->choice[i] * 16);
         s->wrong[i] = FALSE;
     }

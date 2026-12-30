@@ -8,10 +8,20 @@ image (`baserom.gba`, 33,554,432 bytes).
 
 ## Current size
 
-Latest measured build: **31,426,737 bytes** (~2.03 MiB free; actor kinds went to u16, +13,220 B) with the ground
-scripts packed (33,252,837 before it). The image grows as
-chapters/assets land; re-measure with `ls -l pmd_red.gba` after any
-asset-adding change.
+Latest measured build: **32,703,385 bytes** (851,047 bytes, ~831 KiB free),
+after the Miracle Sea arc. The image grows as chapters/assets land; re-measure
+with `ls -l pmd_red.gba` after any asset-adding change.
+
+The pass that followed the arc saved 287,848 bytes without changing what the
+game shows or plays:
+
+- The newer sky maps' tiles are compressed or packed like the older ones
+  (`tools/compress_ground_assets.py --link`, `tools/pack_stream_tiles.py
+  --link`, `tools/dedupe_ground_maps.py`: run all three after adding maps).
+- Identical song key tables and samples are linked once
+  (`tools/eos_music/dedupe_sound.py`, at build; the sources are untouched).
+- Identical dungeon tileset arrays are stored once (`tools/lz_tilesets.py`).
+- Sentry duty's faces are LZ77, one blob a face (~12 KB; they compress poorly).
 
 **Packed ground scripts** (−1,839,340 B): 157,595 script commands of 16 bytes
 were only 22,553 distinct ones. Each is kept once in `gScriptCommandTable`,
@@ -148,7 +158,7 @@ Red/Gen-4 sprites, 34 could appear (812,754 B) and 442 could not
 | Streamed map tiles LZ in blocks | ~1 MiB | Unpacking while scrolling; needs cache RAM |
 | Linker `--gc-sections` | ~18 KiB | Not worth the risk |
 | Exclude custom portraits/title BGs | 590,572 B / 1,892,031 B | Feature decision, not compression |
-| Sound downsampling/culling | — | Quality trade-off; no byte-identical wave duplicates found |
+| Sound downsampling/culling | — | Quality trade-off (byte-identical copies are already linked once) |
 
 Custom portraits are AT4PX with no duplicates; monster tiles are already
 LZ with essentially no duplicates — measured headroom is in the table

@@ -9,6 +9,8 @@ data/sky/level_data.bin.lzr: data/sky/level_data.bin tools/lz_chunks.py
 	GBAGFX=$(GBAGFX) python3 tools/lz_chunks.py $< $@ 1200
 %.tiles.lzr: %.tiles tools/lz_chunks.py
 	GBAGFX=$(GBAGFX) python3 tools/lz_chunks.py $< $@ 1920
+graphics/custom/sky_sentry/faces.4bpp.lzr: graphics/custom/sky_sentry/faces.4bpp tools/lz_chunks.py
+	GBAGFX=$(GBAGFX) python3 tools/lz_chunks.py $< $@ 800
 graphics/custom/sky_sentry/footprints.4bpp.lzr: graphics/custom/sky_sentry/footprints.4bpp tools/lz_chunks.py
 	GBAGFX=$(GBAGFX) python3 tools/lz_chunks.py $< $@ 2048
 

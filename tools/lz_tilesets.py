@@ -28,7 +28,7 @@ ARRAY = re.compile(r"static const (u32|u16|u8) (s\w+(?:Tiles|Chunks|Cex|Emap))((
 FORMAT = {"u8": "B", "u16": "H", "u32": "I"}
 
 
-def pack(m, tmp: Path) -> str:
+def pack(m, tmp: Path, seen: dict) -> str:
     kind, name, dims, body = m.groups()
     values = [int(v, 0) for v in re.findall(r"0x[0-9A-Fa-f]+|\d+", re.sub(r"/\*.*?\*/|//[^\n]*", "", body, flags=re.S))]
     count = 1
@@ -47,6 +47,9 @@ def pack(m, tmp: Path) -> str:
     src.write_bytes(data)
     subprocess.run([GBAGFX, str(src), str(dst)], check=True, stdout=subprocess.DEVNULL)
     lz = dst.read_bytes()
+    keep = seen.setdefault(lz, name)
+    if keep != name:   # the same art in another tileset: one copy in the ROM
+        return f"#define {name}Size {len(data)}\n#define {name}Lz {keep}Lz"
     rows = "".join("    " + ",".join(map(str, lz[i:i + 24])) + ",\n" for i in range(0, len(lz), 24))
     return f"#define {name}Size {len(data)}\nstatic const u8 {name}Lz[] ALIGNED(4) = {{\n{rows}}};"
 
@@ -57,8 +60,9 @@ def main(argv):
     out = Path(argv[0])
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as t:
+        seen: dict = {}
         for path in map(Path, argv[1:]):
-            text = ARRAY.sub(lambda m: pack(m, Path(t)), path.read_text())
+            text = ARRAY.sub(lambda m: pack(m, Path(t), seen), path.read_text())
             (out / path.name).write_text(text)
 
 
