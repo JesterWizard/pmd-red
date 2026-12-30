@@ -200,3 +200,8 @@ def watch_bpa(t, names, what, watch):
 @check("divide", "The storm sea's packed BPA (EV0101A1) shows each of its frames as the raw file has it")
 def storm_sea_bpa_animates(t):
     return (yield from watch_bpa(t, {"MAP_SKY_STORM_SEA"}, "the storm sea", 200))
+
+
+@check("ch13cave", "The crossroads' packed BPA (EP0101A1) shows each of its frames as the raw file has it")
+def crossroads_bpa_animates(t):
+    return (yield from watch_bpa(t, {"MAP_SKY_CROSSROADS", "MAP_SKY_CROSSROADS_OPEN"}, "the crossroads", 200))
