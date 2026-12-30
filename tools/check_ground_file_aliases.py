@@ -61,8 +61,9 @@ def main() -> int:
         # a packed or compressed tile file stands for its raw BPC, which
         # compress_ground_assets.py / pack_stream_tiles.py verify it rebuilds
         packed = re.compile(r"^data/map_bg_lz/(\w+\.bpc)\.(tlz|tpk)$")
-        keep_path = packed.sub(r"data/map_bg/\1", symbols[keep_sym])
-        alias_path = packed.sub(r"data/map_bg/\1", alias_path)
+        packed_bpa = re.compile(r"^data/map_bg_lz/(\w+\.bpa)\.tpk$")
+        keep_path = packed_bpa.sub(r"data/map_bg_anim/\1", packed.sub(r"data/map_bg/\1", symbols[keep_sym]))
+        alias_path = packed_bpa.sub(r"data/map_bg_anim/\1", packed.sub(r"data/map_bg/\1", alias_path))
         alias_file = ROOT / alias_path
         keep_file = ROOT / keep_path
         if not alias_file.is_file():

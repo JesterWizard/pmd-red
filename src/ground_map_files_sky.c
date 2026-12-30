@@ -8,6 +8,8 @@
  * tools/compress_ground_assets.py). BMAs are GMLZ like the other ground maps.
  */
 #ifdef SKY_STORY
+#include "data/sky_tile_pools.h"
+
 /* EoS d01p11a: beach by day (streamed) */
 const u8 gFileED0111A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0111A.bpl");
 const u8 gFileED0111Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0111Ac.bpc.tpk");
@@ -41,7 +43,7 @@ const u8 gFileEG0101A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0101A.bpl");
 const u8 gFileEG0101Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0101Ac.bpc.tlz");
 const u8 gFileEG0101Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0101Am.bma.lz");
 /* BPA tile animation */
-const u8 gFileEG0101A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EG0101A1.bpa");
+const u8 gFileEG0101A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0101A1.bpa.tpk");
 /* EoS g01p01b: Wigglytuff's Guild, gate open. g01p01b2 (gate closed, at
  * dusk) is EoS's second BMA over the same BPC, BPL and BPA: EG0101B2m */
 const u8 gFileEG0101B[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0101B.bpl");
@@ -49,7 +51,7 @@ const u8 gFileEG0101Bc[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0101Bc.bpc.tlz
 const u8 gFileEG0101Bm[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0101Bm.bma.lz");
 const u8 gFileEG0101B2m[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0101B2m.bma.lz");
 /* torches (BPA tile animation) */
-const u8 gFileEG0101B1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EG0101B1.bpa");
+const u8 gFileEG0101B1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0101B1.bpa.tpk");
 /* EoS g01p02a: the guild's 1F */
 const u8 gFileEG0102A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0102A.bpl");
 const u8 gFileEG0102Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0102Ac.bpc.tlz");
@@ -73,16 +75,16 @@ const u8 gFileEG0105A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0105A.bpl");
 const u8 gFileEG0105Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0105Ac.bpc.tlz");
 const u8 gFileEG0105Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0105Am.bma.lz");
 /* BPA tile animation */
-const u8 gFileEG0105A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EG0105A1.bpa");
+const u8 gFileEG0105A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0105A1.bpa.tpk");
 /* EoS g01p05c: Wigglytuff's room at night */
 const u8 gFileEG0105C[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0105C.bpl");
 const u8 gFileEG0105Cc[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0105Cc.bpc.tlz");
 const u8 gFileEG0105Cm[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0105Cm.bma.lz");
 /* BPA tile animation */
-const u8 gFileEG0105C1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EG0105C1.bpa");
+const u8 gFileEG0105C1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0105C1.bpa.tpk");
 /* EoS g01p06b: the mess hall (streamed; its BPA's frame 0 baked) */
 const u8 gFileEG0106B[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0106B.bpl");
-const u8 gFileEG0106Bc[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0106Bc.bpc");
+const u8 gFileEG0106Bc[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0106Bc.bpc.tpk");
 const u8 gFileEG0106Bm[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0106Bm.bma.lz");
 /* EoS g01p07a: the crew room. g01p07c (night) has EoS's same BPC and BMA
  * and its own BPL (palette animation): EG0107C */
@@ -98,45 +100,45 @@ const u8 gFileEP0101A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP0101A.bpl");
 const u8 gFileEP0101Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0101Ac.bpc.tlz");
 const u8 gFileEP0101Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0101Am.bma.lz");
 /* BPA tile animation */
-const u8 gFileEP0101A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EP0101A1.bpa");
+const u8 gFileEP0101A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0101A1.bpa.tpk");
 /* EoS p01p02a: the path from the crossroads to the beach */
 const u8 gFileEP0102A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP0102A.bpl");
 const u8 gFileEP0102Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0102Ac.bpc.tlz");
 const u8 gFileEP0102Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0102Am.bma.lz");
 /* BPA tile animation */
-const u8 gFileEP0102A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EP0102A1.bpa");
+const u8 gFileEP0102A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0102A1.bpa.tpk");
 /* EoS p15p01a: Bidoof's family's lodge (its top-left 19x12 chunks; EoS's BMA is 60x40) */
 const u8 gFileEP1501A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP1501A.bpl");
 const u8 gFileEP1501Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1501Ac.bpc.tlz");
 const u8 gFileEP1501Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1501Am.bma.lz");
 /* BPA tile animation */
-const u8 gFileEP1501A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EP1501A1.bpa");
+const u8 gFileEP1501A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1501A1.bpa.tpk");
 /* EoS t01p01a: the main square (east): Duskull Bank, Electivire,
  * Chansey, the Dojo; streamed, its river BPA streamed too */
 const u8 gFileET0101A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ET0101A.bpl");
 const u8 gFileET0101Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ET0101Ac.bpc.tpk");
 const u8 gFileET0101Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ET0101Am.bma.lz");
 /* river and waterfall (stream BPA) */
-const u8 gFileET0101A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/ET0101A1.bpa");
+const u8 gFileET0101A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ET0101A1.bpa.tpk");
 /* EoS t01p02a: the west: Kecleon Market, Kangaskhan Storage, Xatu */
 const u8 gFileET0102A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ET0102A.bpl");
 const u8 gFileET0102Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ET0102Ac.bpc.tlz");
 const u8 gFileET0102Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ET0102Am.bma.lz");
 /* BPA tile animation */
-const u8 gFileET0102A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/ET0102A1.bpa");
+const u8 gFileET0102A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ET0102A1.bpa.tpk");
 /* EoS v01p01a: storm at sea */
 const u8 gFileEV0101A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0101A.bpl");
 const u8 gFileEV0101Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0101Ac.bpc.tlz");
 const u8 gFileEV0101Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0101Am.bma.lz");
 /* waves (BPA tile animation) */
-const u8 gFileEV0101A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EV0101A1.bpa");
+const u8 gFileEV0101A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0101A1.bpa.tpk");
 /* EoS v01p04b: Krabby bubbles (streamed) */
 const u8 gFileEV0104B[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0104B.bpl");
-const u8 gFileEV0104Bc[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0104Bc.bpc");
+const u8 gFileEV0104Bc[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0104Bc.bpc.tpk");
 const u8 gFileEV0104Bm[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0104Bm.bma.lz");
 /* EoS v01p05b: Krabby at sunset (streamed) */
 const u8 gFileEV0105B[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0105B.bpl");
-const u8 gFileEV0105Bc[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0105Bc.bpc");
+const u8 gFileEV0105Bc[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0105Bc.bpc.tpk");
 const u8 gFileEV0105Bm[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0105Bm.bma.lz");
 /* EoS v01p07b: the stormy sea before the cliff (sky, waves, clouds;
  * tools/make_sky_storm_waves_map.py; waves animation: EV0101A1) */
@@ -149,7 +151,7 @@ const u8 gFileEV0303Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0303Ac.bpc.tlz
 const u8 gFileEV0303Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0303Am.bma.lz");
 /* EoS v03p05c: storm clouds (one layer, streamed) */
 const u8 gFileEV0305C[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0305C.bpl");
-const u8 gFileEV0305Cc[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0305Cc.bpc");
+const u8 gFileEV0305Cc[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0305Cc.bpc.tpk");
 const u8 gFileEV0305Cm[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0305Cm.bma.lz");
 /* EoS v03p06a: a Time Gear in a forest (streamed) */
 const u8 gFileEV0306A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0306A.bpl");
@@ -169,11 +171,11 @@ const u8 gFileEV0309Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0309Ac.bpc.tlz
 const u8 gFileEV0309Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0309Am.bma.lz");
 /* EoS v03p11a: the dream: Grovyle running through the rain (streamed) */
 const u8 gFileEV0311A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0311A.bpl");
-const u8 gFileEV0311Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0311Ac.bpc");
+const u8 gFileEV0311Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0311Ac.bpc.tpk");
 const u8 gFileEV0311Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0311Am.bma.lz");
 /* EoS v03p12a: the dream: Grovyle close up, his silhouette (streamed) */
 const u8 gFileEV0312A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0312A.bpl");
-const u8 gFileEV0312Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0312Ac.bpc");
+const u8 gFileEV0312Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0312Ac.bpc.tpk");
 const u8 gFileEV0312Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0312Am.bma.lz");
 /* v02p03a: the sentry post under the grate (m02a0104), streamed */
 const u8 gFileEV0203A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0203A.bpl");
@@ -186,10 +188,10 @@ const u8 gFileEV0208Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0208Am.bma.lz"
 
 /* Sharpedo Bluff (h01p99a), converted by tools/convert_eos_ground_map.py. */
 const u8 gFileEH0199A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0199A.bpl");
-const u8 gFileEH0199Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0199Ac.bpc");
+const u8 gFileEH0199Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EH0199Ac.bpc.tpk");
 const u8 gFileEH0199Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EH0199Am.bma.lz");
 /* the sea (stream BPA) */
-const u8 gFileEH0199A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EH0199A1.bpa");
+const u8 gFileEH0199A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EH0199A1.bpa.tpk");
 
 /* The crew quarters (g01p08a corridor, g01p09a Sunflora's room, g01p10a
  * Bidoof's room): converted from EoS, as Sharpedo Bluff. */
@@ -202,7 +204,7 @@ const u8 gFileEG0109Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0109Am.bma.lz"
 const u8 gFileEG0110A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0110A.bpl");
 const u8 gFileEG0110Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0110Ac.bpc.tlz");
 const u8 gFileEG0110Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0110Am.bma.lz");
-const u8 gFileEG0110A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EG0110A1.bpa");
+const u8 gFileEG0110A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EG0110A1.bpa.tpk");
 
 /* Chapter 4 (documentation/Features/SkyChapter4.md): v04p01a, the guild and
  * the sentry tunnel cut away (m04a0105). */
@@ -216,7 +218,7 @@ const u8 gFileED0411A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0411A.bpl");
 const u8 gFileED0411Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0411Ac.bpc.tpk");
 const u8 gFileED0411Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0411Am.bma.lz");
 /* the waterfall's BPA tile animation, streamed (stream BPA: tools/convert_eos_ground_map.py) */
-const u8 gFileED0411A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/ED0411A1.bpa");
+const u8 gFileED0411A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0411A1.bpa.tpk");
 const u8 gFileED0412A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0412A.bpl");
 const u8 gFileED0412Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0412Ac.bpc.tpk");
 const u8 gFileED0412Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0412Am.bma.lz");
@@ -230,7 +232,7 @@ const u8 gFileEV0501A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0501A.bpl");
 const u8 gFileEV0501Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0501Ac.bpc.tlz");
 const u8 gFileEV0501Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0501Am.bma.lz");
 const u8 gFileEV0502A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0502A.bpl");
-const u8 gFileEV0502Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0502Ac.bpc");
+const u8 gFileEV0502Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0502Ac.bpc.tpk");
 const u8 gFileEV0502Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0502Am.bma.lz");
 const u8 gFileEV0503A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0503A.bpl");
 const u8 gFileEV0503Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0503Ac.bpc.tlz");
@@ -254,10 +256,10 @@ const u8 gFileEP0104A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP0104A.bpl");
 const u8 gFileEP0104Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0104Ac.bpc.tpk");
 const u8 gFileEP0104Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0104Am.bma.lz");
 const u8 gFileED0611A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0611A.bpl");
-const u8 gFileED0611Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0611Ac.bpc");
+const u8 gFileED0611Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0611Ac.bpc.tpk");
 const u8 gFileED0611Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0611Am.bma.lz");
 const u8 gFileED0711A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0711A.bpl");
-const u8 gFileED0711Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0711Ac.bpc");
+const u8 gFileED0711Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0711Ac.bpc.tpk");
 const u8 gFileED0711Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0711Am.bma.lz");
 const u8 gFileED0811A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0811A.bpl");
 const u8 gFileED0811Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0811Ac.bpc.tpk");
@@ -266,9 +268,9 @@ const u8 gFileEP0301A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP0301A.bpl");
 const u8 gFileEP0301Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0301Ac.bpc.tpk");
 const u8 gFileEP0301Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0301Am.bma.lz");
 /* the waterfall's BPA tile animation, streamed (stream BPA: tools/convert_eos_ground_map.py) */
-const u8 gFileEP0301A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EP0301A1.bpa");
+const u8 gFileEP0301A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0301A1.bpa.tpk");
 const u8 gFileEV0904A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0904A.bpl");
-const u8 gFileEV0904Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV0904Ac.bpc");
+const u8 gFileEV0904Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0904Ac.bpc.tpk");
 const u8 gFileEV0904Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0904Am.bma.lz");
 const u8 gFileED0911A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED0911A.bpl");
 const u8 gFileED0911Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED0911Ac.bpc.tpk");
@@ -283,11 +285,11 @@ const u8 gFileEP0401C[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP0401C.bpl");
 const u8 gFileEP0401Cc[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0401Cc.bpc.tpk");
 const u8 gFileEP0401Cm[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0401Cm.bma.lz");
 const u8 gFileEV1001C[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV1001C.bpl");
-const u8 gFileEV1001C1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EV1001C1.bpa");
+const u8 gFileEV1001C1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1001C1.bpa.tpk");
 const u8 gFileEV1001Cc[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1001Cc.bpc.tlz");
 const u8 gFileEV1001Cm[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1001Cm.bma.lz");
 const u8 gFileEV1003C[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV1003C.bpl");
-const u8 gFileEV1003C1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EV1003C1.bpa");
+const u8 gFileEV1003C1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1003C1.bpa.tpk");
 const u8 gFileEV1003Cc[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1003Cc.bpc.tpk");
 const u8 gFileEV1003Cm[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1003Cm.bma.lz");
 const u8 gFileEG0101C[] ALIGNED(4) = INCBIN_U8("data/map_bg/EG0101C.bpl");
@@ -305,24 +307,24 @@ const u8 gFileED1311Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED1311Am.bma.lz"
 const u8 gFileED1411A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED1411A.bpl");
 const u8 gFileED1411Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED1411Ac.bpc.tlz");
 const u8 gFileED1411Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED1411Am.bma.lz");
-const u8 gFileEW0002Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EW0002Ac.bpc");
+const u8 gFileEW0002Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EW0002Ac.bpc.tpk");
 const u8 gFileEW0002Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EW0002Am.bma.lz");
-const u8 gFileEW0003Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EW0003Ac.bpc");
+const u8 gFileEW0003Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EW0003Ac.bpc.tpk");
 const u8 gFileEW0003Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EW0003Am.bma.lz");
 const u8 gFileED1412A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED1412A.bpl");
-const u8 gFileED1412A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/ED1412A1.bpa");
+const u8 gFileED1412A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED1412A1.bpa.tpk");
 const u8 gFileED1412Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED1412Ac.bpc.tlz");
 const u8 gFileED1412Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED1412Am.bma.lz");
 const u8 gFileED1541A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED1541A.bpl");
 const u8 gFileED1541Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED1541Ac.bpc.tlz");
 const u8 gFileED1541Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED1541Am.bma.lz");
 const u8 gFileEV1403A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV1403A.bpl");
-const u8 gFileEV1403Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV1403Ac.bpc");
+const u8 gFileEV1403Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1403Ac.bpc.tpk");
 const u8 gFileEV1403Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1403Am.bma.lz");
 const u8 gFileEV1404A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV1404A.bpl");
-const u8 gFileEV1404Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV1404Ac.bpc");
+const u8 gFileEV1404Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1404Ac.bpc.tpk");
 const u8 gFileEV1404Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1404Am.bma.lz");
-const u8 gFileEW0004Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EW0004Ac.bpc");
+const u8 gFileEW0004Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EW0004Ac.bpc.tpk");
 const u8 gFileEW0004Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EW0004Am.bma.lz");
 const u8 gFileED1611A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED1611A.bpl");
 const u8 gFileED1611Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED1611Ac.bpc.tpk");
@@ -354,7 +356,7 @@ const u8 gFileEV1501Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1501Am.bma.lz"
 const u8 gFileEV1502A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV1502A.bpl");
 const u8 gFileEV1502Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1502Ac.bpc.tpk");
 const u8 gFileEV1502Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1502Am.bma.lz");
-const u8 gFileEW0005Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EW0005Ac.bpc");
+const u8 gFileEW0005Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EW0005Ac.bpc.tpk");
 const u8 gFileEW0005Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EW0005Am.bma.lz");
 const u8 gFileEP0103Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0103Ac.bpc.tlz");
 const u8 gFileEP0103Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0103Am.bma.lz");
@@ -366,7 +368,7 @@ const u8 gFileEX1703A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EX1703A.bpl");
 const u8 gFileEX1703Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EX1703Ac.bpc.tpk");
 const u8 gFileEX1703Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EX1703Am.bma.lz");
 const u8 gFileEV1702A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV1702A.bpl");
-const u8 gFileEV1702Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV1702Ac.bpc");
+const u8 gFileEV1702Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1702Ac.bpc.tpk");
 const u8 gFileEV1702Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV1702Am.bma.lz");
 const u8 gFileEP0501A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP0501A.bpl");
 const u8 gFileEP0501Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0501Ac.bpc.tlz");
@@ -378,14 +380,14 @@ const u8 gFileEP0503A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP0503A.bpl");
 const u8 gFileEP0503Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0503Ac.bpc.tlz");
 const u8 gFileEP0503Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0503Am.bma.lz");
 const u8 gFileEP0504A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP0504A.bpl");
-const u8 gFileEP0504Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP0504Ac.bpc");
+const u8 gFileEP0504Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0504Ac.bpc.tpk");
 const u8 gFileEP0504Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0504Am.bma.lz");
 const u8 gFileED1811A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED1811A.bpl");
-const u8 gFileED1811Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED1811Ac.bpc");
+const u8 gFileED1811Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED1811Ac.bpc.tpk");
 const u8 gFileED1811Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED1811Am.bma.lz");
 const u8 gFileEP0502A2m[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0502A2m.bma.lz");
 const u8 gFileED1911A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED1911A.bpl");
-const u8 gFileED1911Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED1911Ac.bpc");
+const u8 gFileED1911Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED1911Ac.bpc.tpk");
 const u8 gFileED1911Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED1911Am.bma.lz");
 const u8 gFileED2011A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED2011A.bpl");
 const u8 gFileED2011Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2011Ac.bpc.tpk");
@@ -397,7 +399,7 @@ const u8 gFileED2141A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED2141A.bpl");
 const u8 gFileED2141Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2141Ac.bpc.tpk");
 const u8 gFileED2141Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2141Am.bma.lz");
 const u8 gFileEP0601A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP0601A.bpl");
-const u8 gFileEP0601Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP0601Ac.bpc");
+const u8 gFileEP0601Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0601Ac.bpc.tpk");
 const u8 gFileEP0601Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0601Am.bma.lz");
 const u8 gFileEP0701A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP0701A.bpl");
 const u8 gFileEP0701Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP0701Ac.bpc.tpk");
@@ -439,17 +441,17 @@ const u8 gFileED2431B[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED2431B.bpl");
 const u8 gFileED2431Bc[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2431Bc.bpc.tpk");
 const u8 gFileED2431Bm[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2431Bm.bma.lz");
 const u8 gFileEH0199D[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0199D.bpl");
-const u8 gFileEH0199D1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EH0199D1.bpa");
-const u8 gFileEH0199Dc[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0199Dc.bpc");
+const u8 gFileEH0199D1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EH0199D1.bpa.tpk");
+const u8 gFileEH0199Dc[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EH0199Dc.bpc.tpk");
 const u8 gFileEH0199Dm[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EH0199Dm.bma.lz");
 const u8 gFileEH0199E[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0199E.bpl");
 const u8 gFileEH0299A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0299A.bpl");
-const u8 gFileEH0299A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EH0299A1.bpa");
-const u8 gFileEH0299Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0299Ac.bpc");
+const u8 gFileEH0299A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EH0299A1.bpa.tpk");
+const u8 gFileEH0299Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EH0299Ac.bpc.tpk");
 const u8 gFileEH0299Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EH0299Am.bma.lz");
 const u8 gFileEH0299C[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0299C.bpl");
-const u8 gFileEH0299C1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EH0299C1.bpa");
-const u8 gFileEH0299Cc[] ALIGNED(4) = INCBIN_U8("data/map_bg/EH0299Cc.bpc");
+const u8 gFileEH0299C1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EH0299C1.bpa.tpk");
+const u8 gFileEH0299Cc[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EH0299Cc.bpc.tpk");
 const u8 gFileEH0299Cm[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EH0299Cm.bma.lz");
 const u8 gFileEP2601A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP2601A.bpl");
 const u8 gFileEP2601Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP2601Ac.bpc.tpk");
@@ -471,21 +473,21 @@ const u8 gFileEV2102Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2102Ac.bpc.tlz
 const u8 gFileEV2102Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2102Am.bma.lz");
 const u8 gFileEV2102B[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2102B.bpl");
 const u8 gFileEV2203A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2203A.bpl");
-const u8 gFileEV2203Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2203Ac.bpc");
+const u8 gFileEV2203Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2203Ac.bpc.tpk");
 const u8 gFileEV2203Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2203Am.bma.lz");
 const u8 gFileEP1001A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP1001A.bpl");
-const u8 gFileEP1001A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EP1001A1.bpa");
+const u8 gFileEP1001A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1001A1.bpa.tpk");
 const u8 gFileEP1001Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1001Ac.bpc.tlz");
 const u8 gFileEP1001Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1001Am.bma.lz");
 const u8 gFileEV2301A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2301A.bpl");
 const u8 gFileEV2301Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2301Ac.bpc.tpk");
 const u8 gFileEV2301Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2301Am.bma.lz");
 const u8 gFileEV2304A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2304A.bpl");
-const u8 gFileEV2304A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EV2304A1.bpa");
+const u8 gFileEV2304A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2304A1.bpa.tpk");
 const u8 gFileEV2304Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2304Ac.bpc.tlz");
 const u8 gFileEV2304Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2304Am.bma.lz");
 const u8 gFileED2511A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED2511A.bpl");
-const u8 gFileED2511Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED2511Ac.bpc");
+const u8 gFileED2511Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2511Ac.bpc.tpk");
 const u8 gFileED2511Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2511Am.bma.lz");
 const u8 gFileED2621A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED2621A.bpl");
 const u8 gFileED2621Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2621Ac.bpc.tlz");
@@ -497,7 +499,7 @@ const u8 gFileED2643A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED2643A.bpl");
 const u8 gFileED2643Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2643Ac.bpc.tpk");
 const u8 gFileED2643Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2643Am.bma.lz");
 const u8 gFileEP1101A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP1101A.bpl");
-const u8 gFileEP1101A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EP1101A1.bpa");
+const u8 gFileEP1101A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1101A1.bpa.tpk");
 const u8 gFileEP1101Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1101Ac.bpc.tpk");
 const u8 gFileEP1101Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1101Am.bma.lz");
 const u8 gFileED1221A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED1221A.bpl");
@@ -507,15 +509,15 @@ const u8 gFileED1521A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED1521A.bpl");
 const u8 gFileED1521Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED1521Ac.bpc.tlz");
 const u8 gFileED1521Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED1521Am.bma.lz");
 const u8 gFileEV2401A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2401A.bpl");
-const u8 gFileEV2401A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EV2401A1.bpa");
+const u8 gFileEV2401A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2401A1.bpa.tpk");
 const u8 gFileEV2401Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2401Ac.bpc.tlz");
 const u8 gFileEV2401Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2401Am.bma.lz");
 const u8 gFileEV2402A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2402A.bpl");
-const u8 gFileEV2402A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EV2402A1.bpa");
+const u8 gFileEV2402A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2402A1.bpa.tpk");
 const u8 gFileEV2402Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2402Ac.bpc.tlz");
 const u8 gFileEV2402Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2402Am.bma.lz");
 const u8 gFileEV2403A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2403A.bpl");
-const u8 gFileEV2403Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2403Ac.bpc");
+const u8 gFileEV2403Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2403Ac.bpc.tpk");
 const u8 gFileEV2403Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2403Am.bma.lz");
 const u8 gFileEV2404A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2404A.bpl");
 const u8 gFileEV2404Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2404Ac.bpc.tlz");
@@ -527,21 +529,21 @@ const u8 gFileEV2406A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2406A.bpl");
 const u8 gFileEV2406Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2406Ac.bpc.tlz");
 const u8 gFileEV2406Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2406Am.bma.lz");
 const u8 gFileEV2409A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2409A.bpl");
-const u8 gFileEV2409A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EV2409A1.bpa");
+const u8 gFileEV2409A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2409A1.bpa.tpk");
 const u8 gFileEV2409Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2409Ac.bpc.tlz");
 const u8 gFileEV2409Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2409Am.bma.lz");
 const u8 gFileED2711A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED2711A.bpl");
-const u8 gFileED2711A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/ED2711A1.bpa");
+const u8 gFileED2711A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2711A1.bpa.tpk");
 const u8 gFileED2711Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2711Ac.bpc.tlz");
 const u8 gFileED2711Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2711Am.bma.lz");
 const u8 gFileED2821A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED2821A.bpl");
 const u8 gFileED2821Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2821Ac.bpc.tlz");
 const u8 gFileED2821Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2821Am.bma.lz");
 const u8 gFileED2831A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED2831A.bpl");
-const u8 gFileED2831Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED2831Ac.bpc");
+const u8 gFileED2831Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2831Ac.bpc.tpk");
 const u8 gFileED2831Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2831Am.bma.lz");
 const u8 gFileED2832A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED2832A.bpl");
-const u8 gFileED2832Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED2832Ac.bpc");
+const u8 gFileED2832Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2832Ac.bpc.tpk");
 const u8 gFileED2832Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2832Am.bma.lz");
 const u8 gFileED2833A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED2833A.bpl");
 const u8 gFileED2833Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED2833Ac.bpc.tlz");
@@ -562,10 +564,10 @@ const u8 gFileEP1201A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP1201A.bpl");
 const u8 gFileEP1201Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1201Ac.bpc.tlz");
 const u8 gFileEP1201Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1201Am.bma.lz");
 const u8 gFileEP1202A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP1202A.bpl");
-const u8 gFileEP1202Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP1202Ac.bpc");
+const u8 gFileEP1202Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1202Ac.bpc.tpk");
 const u8 gFileEP1202Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1202Am.bma.lz");
 const u8 gFileEP1301A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP1301A.bpl");
-const u8 gFileEP1301Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP1301Ac.bpc");
+const u8 gFileEP1301Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1301Ac.bpc.tpk");
 const u8 gFileEP1301Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1301Am.bma.lz");
 const u8 gFileED3032A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED3032A.bpl");
 const u8 gFileED3032Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED3032Ac.bpc.tpk");
@@ -577,23 +579,23 @@ const u8 gFileEV2602A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2602A.bpl");
 const u8 gFileEV2602Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2602Ac.bpc.tlz");
 const u8 gFileEV2602Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2602Am.bma.lz");
 const u8 gFileEV2603A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2603A.bpl");
-const u8 gFileEV2603Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2603Ac.bpc");
+const u8 gFileEV2603Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2603Ac.bpc.tpk");
 const u8 gFileEV2603Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2603Am.bma.lz");
 const u8 gFileEV2605A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2605A.bpl");
 const u8 gFileEV2605Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2605Ac.bpc.tlz");
 const u8 gFileEV2605Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2605Am.bma.lz");
 const u8 gFileEV2607A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2607A.bpl");
-const u8 gFileEV2607Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2607Ac.bpc");
+const u8 gFileEV2607Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2607Ac.bpc.tpk");
 const u8 gFileEV2607Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2607Am.bma.lz");
 const u8 gFileEV2609A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2609A.bpl");
-const u8 gFileEV2609A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EV2609A1.bpa");
+const u8 gFileEV2609A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2609A1.bpa.tpk");
 const u8 gFileEV2609Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2609Ac.bpc.tlz");
 const u8 gFileEV2609Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2609Am.bma.lz");
 const u8 gFileEV2611A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2611A.bpl");
 const u8 gFileEV2611Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2611Ac.bpc.tlz");
 const u8 gFileEV2611Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2611Am.bma.lz");
 const u8 gFileEV2610A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2610A.bpl");
-const u8 gFileEV2610Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV2610Ac.bpc");
+const u8 gFileEV2610Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2610Ac.bpc.tpk");
 const u8 gFileEV2610Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV2610Am.bma.lz");
 const u8 gFileED3111A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED3111A.bpl");
 const u8 gFileED3111Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED3111Ac.bpc.tpk");
@@ -605,21 +607,21 @@ const u8 gFileED3141A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED3141A.bpl");
 const u8 gFileED3141Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED3141Ac.bpc.tlz");
 const u8 gFileED3141Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED3141Am.bma.lz");
 const u8 gFileEP1401A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EP1401A.bpl");
-const u8 gFileEP1401A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EP1401A1.bpa");
+const u8 gFileEP1401A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1401A1.bpa.tpk");
 const u8 gFileEP1401Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1401Ac.bpc.tpk");
 const u8 gFileEP1401Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1401Am.bma.lz");
 const u8 gFileEP1402Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EP1402Am.bma.lz");
 const u8 gFileEV3701A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV3701A.bpl");
-const u8 gFileEV3701Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV3701Ac.bpc");
+const u8 gFileEV3701Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV3701Ac.bpc.tpk");
 const u8 gFileEV3701Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV3701Am.bma.lz");
 const u8 gFileEV3702A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV3702A.bpl");
-const u8 gFileEV3702Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV3702Ac.bpc");
+const u8 gFileEV3702Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV3702Ac.bpc.tpk");
 const u8 gFileEV3702Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV3702Am.bma.lz");
 const u8 gFileEV3703A[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV3703A.bpl");
-const u8 gFileEV3703Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EV3703Ac.bpc");
+const u8 gFileEV3703Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV3703Ac.bpc.tpk");
 const u8 gFileEV3703Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV3703Am.bma.lz");
 const u8 gFileED7311A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7311A.bpl");
-const u8 gFileED7311A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/ED7311A1.bpa");
+const u8 gFileED7311A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7311A1.bpa.tpk");
 const u8 gFileED7311Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7311Ac.bpc.tpk");
 const u8 gFileED7311Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7311Am.bma.lz");
 const u8 gFileED7321A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7321A.bpl");
@@ -640,14 +642,14 @@ const u8 gFileED7327A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7327A.bpl");
 const u8 gFileED7327Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7327Ac.bpc.tlz");
 const u8 gFileED7327Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7327Am.bma.lz");
 const u8 gFileED7328A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7328A.bpl");
-const u8 gFileED7328A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/ED7328A1.bpa");
+const u8 gFileED7328A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7328A1.bpa.tpk");
 const u8 gFileED7328Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7328Ac.bpc.tpk");
 const u8 gFileED7328Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7328Am.bma.lz");
 const u8 gFileED7329A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7329A.bpl");
 const u8 gFileED7329Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7329Ac.bpc.tlz");
 const u8 gFileED7329Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7329Am.bma.lz");
 const u8 gFileED7331A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7331A.bpl");
-const u8 gFileED7331A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/ED7331A1.bpa");
+const u8 gFileED7331A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7331A1.bpa.tpk");
 const u8 gFileED7331Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7331Ac.bpc.tpk");
 const u8 gFileED7331Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7331Am.bma.lz");
 const u8 gFileED7341A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7341A.bpl");
@@ -662,9 +664,9 @@ const u8 gFileED7911Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7911Am.bma.lz"
 const u8 gFileED7941A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7941A.bpl");
 const u8 gFileED7941Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7941Ac.bpc.tlz");
 const u8 gFileED7941Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7941Am.bma.lz");
-const u8 gFileEW0006Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EW0006Ac.bpc");
+const u8 gFileEW0006Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EW0006Ac.bpc.tpk");
 const u8 gFileEW0006Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EW0006Am.bma.lz");
-const u8 gFileEW0007Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/EW0007Ac.bpc");
+const u8 gFileEW0007Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EW0007Ac.bpc.tpk");
 const u8 gFileEW0007Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EW0007Am.bma.lz");
 const u8 gFileEW0008Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EW0008Ac.bpc.tlz");
 const u8 gFileEW0008Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EW0008Am.bma.lz");
@@ -676,5 +678,5 @@ const u8 gFileED7961A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7961A.bpl");
 const u8 gFileED7961Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7961Ac.bpc.tlz");
 const u8 gFileED7961Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7961Am.bma.lz");
 const u8 gFileED7971Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7971Am.bma.lz");
-const u8 gFileEV0904A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_anim/EV0904A1.bpa");
+const u8 gFileEV0904A1[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EV0904A1.bpa.tpk");
 #endif /* SKY_STORY */

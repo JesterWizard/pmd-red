@@ -156,3 +156,47 @@ def town_river_animates(t):
 @check("bluffbush", "Sharpedo Bluff: the sea's two tile animations run as EoS's")
 def bluff_sea_animates(t):
     return (yield from watch_map(t, {"MAP_SKY_SHARPEDO_BLUFF"}, "Sharpedo Bluff", 200))
+
+
+BG_TILES, BG_TILES_SIZE = 0x06008000, 0x8000
+
+
+def bpa_frames(name):
+    """An ordinary (not streamed) map's BPA: its frames, each the tiles as one block."""
+    a = (ROOT / "data/map_bg_anim" / f"{name}.bpa").read_bytes()
+    n_tiles, n_frames = struct.unpack_from("<HH", a, 0)
+    start, size = 4 + 4 * n_frames, n_tiles * 32
+    return [a[start + k * size:start + (k + 1) * size] for k in range(n_frames)]
+
+
+def watch_bpa(t, names, what, watch):
+    """The packed BPA (tools/pack_stream_tiles.py) of the map's first slot: its
+    VRAM block always holds one whole frame of the raw file, and every frame."""
+    frames, at, seen, on = None, None, set(), 0
+    while on < watch:
+        f = yield from t.next(what)
+        name = t.game.map_name(f) if t.game.map_id(f) is not None else None
+        if name not in names:
+            continue
+        if frames is None:
+            frames = bpa_frames(map_files(name)[1][0])
+        vram = f.read(BG_TILES, BG_TILES_SIZE)
+        if at is None:
+            # the block is where the first frame turns up, once loaded
+            at = next((vram.find(fr) for fr in frames[1:] if vram.find(fr) >= 0), None)
+            if at is None:
+                continue
+        on += 1
+        block = vram[at:at + len(frames[0])]
+        if block not in frames:
+            t.snap(f, "tile")
+            fail(f"{name}: the animated block in VRAM is no frame of its BPA")
+        seen.add(frames.index(block))
+    missing = {frames.index(fr) for fr in frames} - seen
+    expect(not missing, f"{what}: frames {sorted(missing)} never shown")
+    return f"{on} frames: all {len(set(frames))} distinct BPA frames shown, none wrong"
+
+
+@check("divide", "The storm sea's packed BPA (EV0101A1) shows each of its frames as the raw file has it")
+def storm_sea_bpa_animates(t):
+    return (yield from watch_bpa(t, {"MAP_SKY_STORM_SEA"}, "the storm sea", 200))

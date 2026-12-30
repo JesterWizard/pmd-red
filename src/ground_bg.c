@@ -49,6 +49,8 @@ static const PixelPos sPositionZero = {0, 0};
 /* A .bpc.tpk (tools/pack_stream_tiles.py): returns the BPC without its tiles,
  * and in *uniqueTiles and *refs its tiles stored once up to flips. NULL there
  * for any other BPC. */
+extern const u8 *const gSkyTilePools[]; /* src/data/sky_tile_pools.h */
+
 static const u16 *SplitPackedBpc(const u16 *data, const u8 **uniqueTiles, const u16 **refs)
 {
     const u8 *bytes = (const u8 *)data;
@@ -57,9 +59,33 @@ static const u16 *SplitPackedBpc(const u16 *data, const u8 **uniqueTiles, const 
     *refs = NULL;
     if (bytes[0] != 'G' || bytes[1] != 'T' || bytes[2] != 'P' || bytes[3] != 'K')
         return data;
-    *uniqueTiles = bytes + *(const u32 *)(bytes + 4);
+    *uniqueTiles = gSkyTilePools[*(const u32 *)(bytes + 4)];
     *refs = (const u16 *)(bytes + *(const u32 *)(bytes + 8));
     return (const u16 *)(bytes + 12);
+}
+
+/* A packed animation (tools/pack_stream_tiles.py, .bpa.tpk): byte 1 of its
+ * header is 0x80, and a frame is a u16 per tile into the unique tiles that
+ * follow all the frames. */
+static bool32 IsPackedBpa(const struct BpaHeader *header)
+{
+    return ((const u8 *)header)[1] == 0x80;
+}
+
+static void CopyPackedBpaFrame(const SubStruct_3E0 *bpa)
+{
+    const u16 *refs = bpa->unk1C;
+    u32 count = bpa->unk24 / 32;
+    u32 frames = bpa->unkC->numFrames;
+    const u8 *tiles = (const u8 *)bpa->unk18 + ((frames * count * 2 + 3) & ~3);
+    u8 *dst = bpa->unk20;
+    u32 i, run;
+
+    for (i = 0; i < count; i += run, dst += run * 32) {
+        for (run = 1; i + run < count && refs[i + run] == refs[i] + run; run++)
+            ;
+        CpuFastCopy(tiles + refs[i] * 32, dst, run * 32);
+    }
 }
 
 /* A .bpc.tlz (tools/compress_ground_assets.py): returns the BPC without its
@@ -1716,6 +1742,11 @@ void sub_80A4764(GroundBg *groundBg)
 
         if (sub3E0Ptr->unk0 && sub3E0Ptr->unk4-- <= 0) {
             sub3E0Ptr->unk14 += 4;
+#ifdef SKY_STORY
+            if (IsPackedBpa(sub3E0Ptr->unkC))
+                sub3E0Ptr->unk1C += sub3E0Ptr->unk24 / 16; /* a u16 a tile */
+            else
+#endif
             sub3E0Ptr->unk1C += (sub3E0Ptr->unk24 / 2) * 2;
             if (++sub3E0Ptr->unk2 >= sub3E0Ptr->unkC->numFrames) {
                 sub3E0Ptr->unk14 = sub3E0Ptr->unk10;
@@ -1789,6 +1820,11 @@ void sub_80A49E8(GroundBg *groundBg)
         SubStruct_3E0 *sub3E0Ptr = &groundBg->unk3E0[unk3E0Id];
 
         if (sub3E0Ptr->unk1) {
+#ifdef SKY_STORY
+            if (IsPackedBpa(sub3E0Ptr->unkC))
+                CopyPackedBpaFrame(sub3E0Ptr);
+            else
+#endif
             MemoryCopy32(sub3E0Ptr->unk20, sub3E0Ptr->unk1C, sub3E0Ptr->unk24);
             sub3E0Ptr->unk1 = FALSE;
             groundBg->unk52A = 1;

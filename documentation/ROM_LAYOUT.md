@@ -8,9 +8,22 @@ image (`baserom.gba`, 33,554,432 bytes).
 
 ## Current size
 
-Latest measured build: **32,703,385 bytes** (851,047 bytes, ~831 KiB free),
-after the Miracle Sea arc. The image grows as chapters/assets land; re-measure
-with `ls -l pmd_red.gba` after any asset-adding change.
+Latest measured build: **32,055,165 bytes** (1,499,267 bytes, ~1.4 MiB
+free). The image grows as chapters/assets land; re-measure with
+`ls -l pmd_red.gba` after any asset-adding change.
+
+The 2026-12-30 tile pool pass (−704,368 B, same pixels; the tool rebuilds
+every map and animation frame to check), all in `tools/pack_stream_tiles.py`:
+
+* Every streamed map is packed, and maps with tiles in common share one pool
+  of unique tiles (`data/map_bg_lz/skypool<N>.tiles`,
+  `src/data/sky_tile_pools.h`, generated). Adding a map may regroup the pools
+  and so rewrite many `.tpk` files: run `python3 tools/pack_stream_tiles.py
+  --link` and commit them all.
+* A streamed map's animation frames are u16 indexes into its pool (stored
+  unflipped there, so the VBlank re-upload does not flip).
+* Other maps' animated BPAs keep each tile once, a frame being a u16 per tile
+  (`.bpa.tpk`; `CopyPackedBpaFrame` in src/ground_bg.c).
 
 The pass that followed the arc saved 287,848 bytes without changing what the
 game shows or plays:
@@ -153,7 +166,7 @@ Red/Gen-4 sprites, 34 could appear (812,754 B) and 442 could not
 | --- | ---: | --- |
 | Effect data duplicates | ~105 KiB | Tilemaps are reached as header-adjacent bytes, not pointers; needs a format change |
 | Effect graphics LZ | ~0.4 MiB | Needs decompress-on-load in effect code |
-| Ground BPL/BPA LZ | ~0.4 MiB | Memory-mapped per frame; heap attempt hung boot |
+| Ground BPL/BPA LZ | ~0.3 MiB | Memory-mapped per frame; heap attempt hung boot |
 | AX position/pose packing | ~0.8 MiB | Needs runtime format change |
 | Streamed map tiles LZ in blocks | ~1 MiB | Unpacking while scrolling; needs cache RAM |
 | Linker `--gc-sections` | ~18 KiB | Not worth the risk |
