@@ -91,6 +91,9 @@ extern const u8 *const gSendMonBackQ;
 extern const u8 *const gUnknown_80F9114;
 extern const u8 *const gUnknown_80F913C;
 extern const u8 *const gMonWentBack;
+#ifdef SKY_STORY
+extern const u8 *const gText_RecruitWentToAssembly;
+#endif
 extern const u8 *const gMonDisappointedAndLeft;
 extern const u8 *const gText_DungeonTeamFull;
 extern const u8 *const gText_SendNewRecruitHomeQ;

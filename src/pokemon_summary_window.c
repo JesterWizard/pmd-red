@@ -277,9 +277,11 @@ void ShowPokemonSummaryWindow(s32 which, s32 currSubWindowId, MonSummaryInfo *mo
             gFormatArgs[0] = monInfo->species;
             PrintFormattedStringOnWindow(4,y,gUnknown_810DEB4,windowId,'\0');
             y += 0xA;
+#ifndef SKY_STORY // EoS has no Friend Areas
             InlineStrncpy(gFormatBuffer_Items[0],GetFriendAreaName(GetFriendArea(monInfo->species)),0x50);
             PrintFormattedStringOnWindow(4,y,gUnknown_810DEC8,windowId,'\0');
             y += 0xA;
+#endif
             PrintFormattedStringOnWindow(4,y,gUnknown_810DEDC,windowId,'\0');
             y += 0xD;
             PrintFormattedStringOnWindow(4,y,gUnknown_810DFB4,windowId,'\0');

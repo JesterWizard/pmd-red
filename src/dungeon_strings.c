@@ -213,9 +213,21 @@ const u8 *const gSendMonBackQ = _("Send {POKEMON_0} back?");
 const u8 *const gUnknown_80F9114 = _("Say farewell to {POKEMON_0} and dismiss\nit from the team?");
 const u8 *const gUnknown_80F913C = _("{POKEMON_0} seemed disappointed and left.");
 const u8 *const gMonWentBack = _("{POKEMON_0} went back.");
+#ifdef SKY_STORY
+// EoS 920: where a recruit sent home goes.
+const u8 *const gText_RecruitWentToAssembly = _("{POKEMON_0} went off to join your\nChimecho Assembly roster.");
+#endif
 const u8 *const gMonDisappointedAndLeft = _("{POKEMON_0} seemed disappointed and left.");
+#ifdef SKY_STORY
+const u8 *const gText_DungeonTeamFull = _("The team is full.\nSomeone must go home.");
+#else
 const u8 *const gText_DungeonTeamFull = _("The team is full.\nSomeone must return to the Friend Area.");
+#endif
+#ifdef SKY_STORY
+const u8 *const gText_SendNewRecruitHomeQ = _("Send {POKEMON_0} home?");
+#else
 const u8 *const gText_SendNewRecruitHomeQ = _("Send {POKEMON_0} to the Friend Area?");
+#endif
 const u8 *const gText_SendHome = _("Send Home");
 const u8 *const gUnknown_80F9158 = _("{POKEMON_0} used\nthe {MOVE_ITEM_0}.");
 const u8 *const gUnknown_80F9174 = _("$-Belly:{UNK_MACRO_3E M3E_147}{VALUE_0}/{VALUE_1}");
@@ -940,7 +952,11 @@ const u8 *const gUnknown_80FE0F4 = _("There is no room on your team to fit\nthe 
 const u8 *const gUnknown_80FE0F8 = _("There is no room on your team to fit\nthe {POKEMON_0} that needs your help.");
 const u8 *const gUnknown_80FE134 = _("The guest rescue team's {POKEMON_0}\njoined your rescue team!");
 const u8 *const gUnknown_80FE168 = _("Your client, {POKEMON_0}, joined\nyour rescue team!");
+#ifdef SKY_STORY
+const u8 *const gUnknown_80FE1A4 = _("The Chimecho Assembly is\nfull.\nA friend must be released.");
+#else
 const u8 *const gUnknown_80FE1A4 = _("The Friend Area {MOVE_ITEM_0} is\nfull.\nA friend must be released.");
+#endif
 const u8 *const gUnknown_80FE20C = _("If you dismiss this Pokémon,\nit may never again join your rescue team.\nBid farewell to it anyway?");
 const u8 *const gUnknown_80FE268 = _("Would you like to get help using a distress\ncall or get the password for getting\nhelp?");
 const u8 *const gUnknown_80FE28C = _("A call for help will be issued.");

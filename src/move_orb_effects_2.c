@@ -1160,7 +1160,13 @@ void ApplyAcuteSnifferOnFloorEnter(void)
 
     gFormatArgs[0] = count;
     SubstitutePlaceholderStringTags(gFormatBuffer_Monsters[0], sniffer, 0);
+#ifdef SKY_STORY
+    /* EoS holds the count on screen until a button is pressed. */
+    if (ShouldDisplayEntity(sniffer))
+        DisplayDungeonLoggableMessage(sniffer, gText_AcuteSnifferItemCount);
+#else
     LogMessageByIdWithPopupCheckUser_Async(sniffer, gText_AcuteSnifferItemCount);
+#endif
 }
 
 void RaiseAtkStatTarget(Entity * pokemon, Entity *target, s32 increment)

@@ -416,7 +416,9 @@ void RunDungeon_Async(DungeonSetupStruct *setupPtr)
         if (!r6) {
             sub_807FA18();
             CreateFloorItems();
+#ifndef SKY_STORY
             ApplyAcuteSnifferOnFloorEnter();
+#endif
             gDungeon->unk644.unk50 = gDungeon->unk644.unk48;
             gDungeon->unk644.unk4C = 0;
             sub_8051E3C();
@@ -504,6 +506,9 @@ void RunDungeon_Async(DungeonSetupStruct *setupPtr)
         }
         else {
             sub_80427AC();
+#ifdef SKY_STORY
+            ApplyAcuteSnifferOnFloorEnter(); // once the floor is on screen: it waits for a press
+#endif
             TryTriggerMonsterHouseWithMsg_Async(GetLeader(), gDungeon->forceMonsterHouse);
             sub_807EAA0(1, 0);
         }

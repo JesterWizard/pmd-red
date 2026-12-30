@@ -257,6 +257,13 @@ bool8 TeamHasSpaceForRecruit(s32 species)
     return TRUE;
 }
 
+/* EoS has no Friend Areas, so the sky build opens them without a word. */
+#ifdef SKY_STORY
+#define SKY_HIDES_FRIEND_AREAS TRUE
+#else
+#define SKY_HIDES_FRIEND_AREAS FALSE
+#endif
+
 bool8 TryCommitNewRecruitToFriendArea(DungeonMon *mon)
 {
     FriendAreaCapacity areaCapacity;
@@ -397,7 +404,7 @@ static bool8 SendNewRecruitHome_Async(Entity *entity1, Entity *entity2, struct u
     HandleFaint_Async(entity2, DUNGEON_EXIT_TRANSFORMED_INTO_FRIEND, entity1);
     sub_808D9DC(gFormatBuffer_Monsters[0], &newMon, 0);
     LogMessageByIdWithPopupCheckUser_Async(entity1, gText_Pokemon0JoinedToGoOnAdventures);
-    if (unlockedFriendArea) {
+    if (unlockedFriendArea && !SKY_HIDES_FRIEND_AREAS) {
         Entity *leader = CutsceneGetLeader();
         SubstitutePlaceholderStringTags(gFormatBuffer_Monsters[0], leader, 0);
         sub_8092558(gFormatBuffer_FriendArea, friendArea);
@@ -405,7 +412,11 @@ static bool8 SendNewRecruitHome_Async(Entity *entity1, Entity *entity2, struct u
         DisplayDungeonMessage_Async(0, gText_Pokemon0GainedAccessToFriendArea, 1);
         sub_808D9DC(gFormatBuffer_Monsters[0], &newMon, 0);
     }
+#ifdef SKY_STORY
+    DisplayDungeonMessage_Async(0, gText_RecruitWentToAssembly, TRUE);
+#else
     DisplayDungeonMessage_Async(0, gMonWentBack, TRUE);
+#endif
     if (param_3->id == MONSTER_MEW) {
         gDungeon->unk4 = 1;
         gDungeon->unk11 = 3;
@@ -556,7 +567,7 @@ bool8 MonsterJoinSequence_Async(Entity *entity1, Entity *entity2, struct unkStru
         }
         sub_808D9DC(gFormatBuffer_Monsters[0],dungeonMon,0);
         LogMessageByIdWithPopupCheckUser_Async(entity1,gText_Pokemon0JoinedToGoOnAdventures);
-        if (unlockedFriendArea) {
+        if (unlockedFriendArea && !SKY_HIDES_FRIEND_AREAS) {
             Entity *leader = CutsceneGetLeader();
             SubstitutePlaceholderStringTags(gFormatBuffer_Monsters[0],leader,0);
             sub_8092558(gFormatBuffer_FriendArea, friendArea);
@@ -678,7 +689,7 @@ bool8 HandleSpecialEntityJoinSequence(Entity *entity1,Entity *entity2,Entity **e
                 DisplayDungeonMessage_Async(0,gText_PleaseGiveNicknameNewMember,TRUE);
             }
         }
-        if (unlockedFriendArea) {
+        if (unlockedFriendArea && !SKY_HIDES_FRIEND_AREAS) {
             Entity *leader = CutsceneGetLeader();
             SubstitutePlaceholderStringTags(gFormatBuffer_Monsters[0],leader,0);
             sub_8092558(gFormatBuffer_FriendArea, friendArea);
