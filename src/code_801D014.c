@@ -1,6 +1,7 @@
 #include "global.h"
 #include "globaldata.h"
 #include "constants/friend_area.h"
+#include "custom_graphics.h"
 #include "bg_palette_buffer.h"
 #include "code_800D090.h"
 #include "code_801D014.h"
@@ -216,6 +217,7 @@ void sub_801D1E0(void)
             for (i = 0; i < 16; i++)
                 SetBGPaletteBufferColor(i + RANK_ICON_PAL_INDEX, &sSkyMenuBank14[i]);
             sSkyMenuBank14Saved = FALSE;
+            SetPokeCoinTownPortraitBankInUse(FALSE);
         }
 #endif
     }
@@ -662,7 +664,11 @@ static void sub_801D894(void)
     sub_80073E0(1);
     CallPrepareTextbox_8008C54(2);
     sub_80073B8(2);
+#ifdef SKY_STORY
+    LoadTeamRankBadge(2, 8, 0);
+#else
     LoadTeamRankBadge(2, 8, 6);
+#endif
 
 #ifdef SKY_STORY
     /* EoS's field menu panel: the rank with the money at its right, then the
@@ -670,13 +676,13 @@ static void sub_801D894(void)
     {
         s32 toNext = GetPtsToNextRank();
 
-        PrintStringOnWindow(32, 4, GetTeamRankString(GetRescueTeamRank()), 2, 0);
+        PrintStringOnWindow(48, 4, GetTeamRankString(GetRescueTeamRank()), 2, 0);
         if (toNext > 0) {
             gFormatArgs[0] = toNext;
-            PrintFormattedStringOnWindow(32, 18, sSkyToNextRank, 2, 0);
+            PrintFormattedStringOnWindow(48, 18, sSkyToNextRank, 2, 0);
         }
         else {
-            PrintStringOnWindow(32, 18, sSkyBestRank, 2, 0);
+            PrintStringOnWindow(48, 18, sSkyBestRank, 2, 0);
         }
         SanitizeTeamMoney();
         gFormatArgs[0] = gTeamInventoryRef->teamMoney;
@@ -699,6 +705,26 @@ static void sub_801D894(void)
     sub_80073E0(2);
 }
 
+#ifdef SKY_STORY
+/* src: a 2x2-tile icon, one u32 a tile row; dst: the same at 4x4 tiles. */
+static void DoubleRankBadge(u32 *dst, const u32 *src)
+{
+    s32 px, py;
+
+    for (px = 0; px < RANK_ICON_4BPP_LEN * 4; px++)
+        dst[px] = 0;
+    for (py = 0; py < RANK_ICON_H * 2; py++) {
+        for (px = 0; px < RANK_ICON_W * 2; px++) {
+            s32 sx = px / 2, sy = py / 2;
+            u32 row = src[((sy / 8) * 2 + sx / 8) * 8 + sy % 8];
+            u32 colour = (row >> ((sx % 8) * 4)) & 0xF;
+
+            dst[((py / 8) * 4 + px / 8) * 8 + py % 8] |= colour << ((px % 8) * 4);
+        }
+    }
+}
+#endif
+
 static void LoadTeamRankBadge(u32 winID, u32 x, u32 y)
 {
     OpenedFile *teamBadgeFile;
@@ -719,6 +745,10 @@ static void LoadTeamRankBadge(u32 winID, u32 x, u32 y)
             sSkyMenuBank14[i] = GetBGPaletteBufferColor(i + RANK_ICON_PAL_INDEX);
         sSkyMenuBank14Saved = TRUE;
     }
+    /* the panel's {POKE} must not load its golds over the badge's palette:
+     * as under a dialogue portrait, the coin takes bank 13 (put back when the
+     * menu closes) */
+    SetPokeCoinTownPortraitBankInUse(TRUE);
 #endif
     for (i = 0; i < 16; i++) {
         SetBGPaletteBufferColorArray(i + RANK_ICON_PAL_INDEX, pal);
@@ -726,7 +756,17 @@ static void LoadTeamRankBadge(u32 winID, u32 x, u32 y)
     }
 
     gfx = &gfx[GetRescueTeamRank() * RANK_ICON_4BPP_LEN];
+#ifdef SKY_STORY
+    {
+        /* as large as EoS's badge: the icon's pixels doubled */
+        u32 doubled[RANK_ICON_4BPP_LEN * 4];
+
+        DoubleRankBadge(doubled, gfx);
+        WriteGFXToBG0Window(winID, x, y, RANK_ICON_W * 2, RANK_ICON_H * 2, doubled, RANK_ICON_PAL_BANK);
+    }
+#else
     WriteGFXToBG0Window(winID, x, y, RANK_ICON_W, RANK_ICON_H, gfx, RANK_ICON_PAL_BANK);
+#endif
 
 #undef TMRKPAT_DATA
     CloseFile(teamBadgeFile);

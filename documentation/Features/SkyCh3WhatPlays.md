@@ -163,7 +163,8 @@ no longer draws half-loaded background tiles for a few frames.
   The boards open at every scenario from (4, 4) on (EoS's enter11 / enter12),
   not only up to chapter 4's (5, 8).
   The boards' paper is drawn with BG palette 13 (Treasure Town's water too).
-  The field menu's rank badge now loads BG palette 14 instead
+  The field menu's rank badge now loads BG palette 14 instead (while it is
+  open the {POKE} coin takes bank 13, as under a portrait)
   (`LoadTeamRankBadge`, `src/code_801D014.c`), so it leaves every map bank
   alone: the field menu shows no portrait, and its money line no longer draws
   the Poké coin glyph (which would have wanted bank 14 as well). The menu's
