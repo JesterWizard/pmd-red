@@ -11,6 +11,7 @@
 #include "sprite.h"
 #include "text_1.h"
 #ifdef SKY_STORY
+#include "sky_crash_screen.h"
 #include "sky_story.h"
 #include "sky_boss_wipe.h"
 #endif
@@ -351,12 +352,16 @@ void SetSoftlockWatchdogPaused(bool8 paused)
 
 static void RecoverFromSoftlock(void)
 {
+#ifdef SKY_STORY
+    CrashScreen_Softlock();
+#else
     REG_IME = 0;
     DmaStop(0);
     DmaStop(1);
     DmaStop(2);
     DmaStop(3);
     SoftReset(RESET_ALL);
+#endif
 }
 
 UNUSED static u32 sub_800BB34(void)

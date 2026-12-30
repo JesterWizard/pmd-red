@@ -248,6 +248,9 @@ static void FatalErrorHang()
 {
     Hang();
 }
+#ifdef SKY_STORY
+#include "sky_crash_screen.h"
+#endif
 
 // arm9.bin::020189C0
 void FatalError(const DebugLocation *debug, const char *text, ...)
@@ -260,5 +263,8 @@ void FatalError(const DebugLocation *debug, const char *text, ...)
     vsprintf(buf, text, vArgv);
     va_end(vArgv);
     FatalErrorFormatMessage(gFatalErrorBufferPlaceholder, buf);
+#ifdef SKY_STORY
+    CrashScreen_Fatal(debug != NULL ? debug->file : NULL, debug != NULL ? debug->line : 0, buf);
+#endif
     FatalErrorHang();
 }

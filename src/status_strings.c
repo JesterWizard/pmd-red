@@ -20,7 +20,7 @@ s32 PrepareStatusStringArrays(const char *str, STATUSTEXTS(statuses))
 {
     s32 i, j;
     s32 counter;
-    s32 stringLengths[99];
+    s32 stringLengths[ARRAY_COUNT_INT(gStatusDescriptions)];
     char formattedStatusString[100];
     s32 strLen;
 

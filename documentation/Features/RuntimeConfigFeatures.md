@@ -117,11 +117,17 @@ with the team. Partial-HP KOs never qualify. Code: `src/dungeon_damage.c`
 (defeat path in `HandleDealingDamageInternal_Async`).
 
 ### Softlock Recovery (`softlock_recovery`, default TRUE)
-A VBlank watchdog resets to the title screen when the main loop misses its
-frame update for 300 VBlanks (~5 s); save data untouched. Only catches hard
-hangs (frames stopping), not script waits; flash writes pause the watchdog
-so a save is never interrupted. Old saves zero this byte — re-enable from
-the debug menu once. Code: `src/reg_control.c`, `src/flash.c`.
+A VBlank watchdog stops the game when the main loop misses its frame update
+for 300 VBlanks (~5 s); save data untouched. Only catches hard hangs (frames
+stopping), not script waits; flash writes pause the watchdog so a save is
+never interrupted. Old saves zero this byte — re-enable from the debug menu
+once. Code: `src/reg_control.c`, `src/flash.c`.
+
+In the sky build the watchdog and `FatalError` draw a report first
+(`src/sky_crash_screen.c`): the reason (a fatal error's message, file and
+line), the interrupted address and the return addresses on the stack. A
+restarts. Look the addresses up with `arm-none-eabi-addr2line -f -e
+pmd_red.elf` on the ELF of the same build. Other builds still reset at once.
 
 ### Boss Recruit (`boss_recruit`, default FALSE)
 Postgame only (leader switching unlocked): a defeated boss always asks to
