@@ -1562,6 +1562,10 @@ void GroundMap_SkyBackEffect(s32 effect);
  * unused EVENT_S08E01A_L004 (its start) and _L005 (out of its dungeons). */
 #define SKY_ICE_START                    EVENT_S08E01A_L004
 #define SKY_ICE_GETOUT_EVENT             EVENT_S08E01A_L005
+/* the Crevice Cave rest stop's free roam (scenes g87): on into Lower Crevice
+ * Cave, or back to town */
+#define SKY_ICE_REST_ON_EVENT            EVENT_S02E02A_L001
+#define SKY_ICE_REST_BACK_EVENT          EVENT_S02E02A_L002
 #define SKY_PEAK_GONDOLA_EVENT           EVENT_S08E01A_L008C   /* Drifblim's gondola (EVENT_LOCAL: the destination; 9 the assembly post) */
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits

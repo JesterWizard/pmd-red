@@ -3052,6 +3052,14 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Crevice Cave Pit"),
     },
+    [MAP_SKY_CREVICE_REST] = {
+        /* EoS D79P21A: the Crevice Cave rest stop */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_CREVICE_REST,
+        .unk6 = -1,
+        .text = _("Crevice Cave"),
+    },
     [MAP_SKY_WORLD_MAP_6] = {
         /* EoS S01P01A: the world map, level 6; unk0 6: dual BG layers */
         .unk0 = 6,

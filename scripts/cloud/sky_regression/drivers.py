@@ -4111,6 +4111,14 @@ def icearc(run):
     yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
     ok = True
     for dungeon in (47, 48, 60):   # Blizzard Island, Crevice Cave, Lower Crevice Cave
+        if dungeon == 60:   # the rest stop between (D79P21A): on to the north
+            if (yield from reach(_peak_roam_at(game, "MAP_SKY_CREVICE_REST"))) is None:
+                ok = False
+                break
+            d.post("ice_rest", (game.map_name(d.f), game.scenario(d.f)))
+            yield from ch3_goto(d, 25, 33, limit=2500)   # round the statue
+            yield from ch3_goto(d, 25, 18, limit=2500)
+            yield from _peak_walk_exit(d, game, 28, 13)
         if (yield from reach(inside(dungeon))) is None:
             ok = False
             break

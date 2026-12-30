@@ -12,6 +12,7 @@ Scizor. Events: `src/data/ground/sky/sky_ice_events.h`. Scenes: groups 78-86 of
 | Blizzard Island | 20 floors, climbing (Red's `DUNGEON_ROCK_PATH` slot) | |
 | Its far side (79, the world map 86, 80) | the chasm, the save statue, Crevice Cave marked | 29,35 |
 | Crevice Cave | descending (`DUNGEON_SNOW_PATH`) | |
+| The rest stop (87, `MAP_SKY_CREVICE_REST`, D79P21A) | a free roam with a save statue; north asks to go on, south to go back to Treasure Town | |
 | Lower Crevice Cave | descending (`DUNGEON_MT_FARAWAY`) | |
 | Crevice Cave Pit (81, or 82 on a retry) | Froslass, then the fight (`DUNGEON_MT_FREEZE_PEAK_2`) | 29,37 |
 | Scizor (83, 84) | freed, back at the crossroads | 29,39 |
@@ -25,8 +26,7 @@ tale is not retold). Maps: `MAP_SKY_BLIZZARD_ENTRY` (D79P11A) and
 
 ## Left out
 
-- The rest stop before Lower Crevice Cave (D79P21A) and EoS's repeat-visit
-  scenes (s02p0401, s02p1001).
+- EoS's repeat-visit scenes (s02p0401, s02p1001).
 - Dungeon music that EoS picks at random is fixed per dungeon.
 
 ## Compared with the DS game

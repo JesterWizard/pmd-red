@@ -2853,5 +2853,12 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "EW0008Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_CREVICE_REST] = {
+        /* d79p21a: the Crevice Cave rest stop */
+        .bplFileName = "ED7921A",
+        .bpcFileName = "ED7921Ac",
+        .bmaFileName = "ED7921Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

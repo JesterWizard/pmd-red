@@ -19,6 +19,10 @@ E = C16.E
 _wmt = importlib.util.spec_from_file_location("world_map_tail", ROOT / "tools/event_editor/world_map_tail.py")
 WMT = importlib.util.module_from_spec(_wmt)
 _wmt.loader.exec_module(WMT)
+sys.path.insert(0, str(ROOT / "tools/event_editor/ch9"))
+_c9 = importlib.util.spec_from_file_location("ch9_camps", ROOT / "tools/event_editor/ch9/camps.py")
+C9 = importlib.util.module_from_spec(_c9)
+_c9.loader.exec_module(C9)
 
 FIRST_GROUP = 78
 SCRIPTS = ("P01P01A/s02p0101",    # 78: Mr. Mime's tale, in Treasure Town
@@ -138,6 +142,45 @@ def merge(main, chunk):
     return main
 
 
+# EoS's two join rooms of the postgame: a save statue, the way on, the way back
+# to the start.  D35P21A (the Miracle Sea's) is added by manaphy/scenes.py.
+REST = dict(group=87, name="the Crevice Cave rest stop", map="SKY_CREVICE_REST", level="D79P21A",
+            bgm="SKY_IN_THE_DEPTHS_OF_THE_PIT", event="SKY_ICE_REST_ON_EVENT", south="SKY_ICE_REST_BACK_EVENT",
+            rock=(29.5, 29), rock_src="enter02", trigger=(24, 11, 9, 4), objects=[],
+            links={1: ((30.5, 33.5, "SOUTH"), (26.5, 33.5, "SOUTH")), 2: ((30.5, 35.5, "SOUTH"), (26.5, 35.5, "SOUTH"))})
+
+
+def rest_stop(s, rom_path, c):
+    """A join room as the story's rest stops (ch9/camps.py), in gs208, with the
+    way back (EoS's enter12 question) as a second ground event."""
+    talk = C9.F.Talk(C9.E.Rom(rom_path))
+    st, rows = C9.build(talk, c)
+    g, lv = c["group"], c["level"]
+    st = st.replace("s_gs181_", "s_gs208_").replace("ch3_hero", "peak_hero").replace("ch3_partner", "peak_partner")
+    st = st.replace("&s_gs208_g%d_way_on_sref }," % g,
+                    "&s_gs208_g%d_way_on_sref },\n    { 9, 4, 0, 0, { 24, 45, 0, 0 }, &s_gs208_g%d_way_back_sref }," % (g, g))
+    st = (f"script g{g}_way_back control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS {lv} enter12: the way back\n"
+          f"    DEBUGINFO\n    EXECUTE_FUNCTION {c['south']}\n    HALT\nend\n\n") + st
+    s = re.sub(rf"\n# -+\n# group {g}: .*?(?=\n# -+\n# group |\nstations\n)", "", s, flags=re.S)
+    s = re.sub(rf"\n(?:sectors g{g}\n.*?\nend\n)", "", s, flags=re.S)
+    s = re.sub(rf"\n    g{g}(?:_s0_station)?(?=\n)", "", s)
+    head = "# " + "-" * 72
+    a = s.index("\nstations\n")
+    s = s[:a] + f"\n{head}\n# group {g}: {c['name']}, the free roam (EoS {lv})\n{head}\n\n" + st + s[a:]
+    a = s.index("\nend\n", s.index("\nstations\n"))
+    s = s[:a] + f"\n    g{g}_s0_station" + s[a:]
+    a = s.index("\ngroups\n")
+    s = s[:a] + "\n" + rows + s[a:]
+    a = s.index("\nend", s.index("\ngroups\n") + 1)
+    s = s[:a] + f"\n    g{g}" + s[a:]
+    # the station's way in (skypeak/station.py's hub): this map is one of its free roams
+    if f"MAP_{c['map']} " not in s:
+        n = max(int(k) for k in re.findall(r"    COND_EQUAL MAP_\w+ (\d+)\n", s[:s.index("# group 1:")])) + 1
+        s = s.replace("    SELECT_MAP SKY_GUILD_B2F   # (no other map", f"    COND_EQUAL MAP_{c['map']} {n}\n    SELECT_MAP SKY_GUILD_B2F   # (no other map", 1)
+        s = s.replace("    JUMP_SCRIPT COMMON_ENTER\n", f"    JUMP_SCRIPT COMMON_ENTER\n  LABEL {n}\n    JUMP_STATION {g} 0   # {c['name']}\n", 1)
+    return s
+
+
 def main():
     chunk = C16.one_selection(clean(translate(sys.argv[1])))
     main_text = strip(SCENES.read_text())
@@ -146,7 +189,7 @@ def main():
         name = line.split()[1]
         if not re.search(rf"^#define {name} ", main_text, re.M):
             main_text = main_text.replace("#define NPC_PLAYER 0\n", f"#define NPC_PLAYER 0\n{line}\n", 1)
-    SCENES.write_text(world_maps(merge(main_text, chunk)))
+    SCENES.write_text(rest_stop(world_maps(merge(main_text, chunk)), sys.argv[1], REST))
 
 
 if __name__ == "__main__":

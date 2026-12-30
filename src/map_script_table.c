@@ -870,6 +870,7 @@ const struct GroundScriptHeader *const gMapScriptTable[MAP_COUNT] = {
     [MAP_SKY_PEAK_STATION_8] = &gGroundScript_gs208,
     [MAP_SKY_BLIZZARD_ENTRY] = &gGroundScript_gs208,
     [MAP_SKY_CREVICE_PIT] = &gGroundScript_gs208,
+    [MAP_SKY_CREVICE_REST] = &gGroundScript_gs208,
     [MAP_SKY_WORLD_MAP_6] = &gGroundScript_gs208,
     [MAP_SKY_WORLD_MAP_7] = &gGroundScript_gs208,
     [MAP_SKY_WORLD_MAP_8] = &gGroundScript_gs208,

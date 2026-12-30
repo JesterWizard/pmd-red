@@ -50,9 +50,8 @@ static const struct ScriptCommand s_script_SKY_ICE_GETOUT[] = {
     EXECUTE_SUBSTATION(MAP_SKY_BLIZZARD_ENTRY, 80, 0),            /* s02p0301 */
     NEXT_DUNGEON(30, SCRIPT_DUNGEON_SNOW_PATH),                   /* EoS 47 */
     HALT,
-  LABEL(47),
-    NEXT_DUNGEON(30, SCRIPT_DUNGEON_MT_FARAWAY),                  /* EoS 48 */
-    HALT,
+  LABEL(47),   /* Crevice Cave crossed: EoS's rest stop, D79P21A */
+    SKY_CH3_FREE_ROAM(MAP_SKY_CREVICE_REST, 1),
   LABEL(48),
     JUMPIF_SCENE_GT(SCENARIO_MAIN, 29, 36, /* to label */ 49),
     EXECUTE_SUBSTATION(MAP_SKY_CREVICE_PIT, 81, 0),               /* s02p0501: to (29, 37) */
@@ -62,4 +61,33 @@ static const struct ScriptCommand s_script_SKY_ICE_GETOUT[] = {
     EXECUTE_SUBSTATION(MAP_SKY_CREVICE_PIT, 82, 0),               /* s02p0601 */
     NEXT_DUNGEON(30, SCRIPT_DUNGEON_MT_FREEZE_PEAK_2),
     HALT,
+};
+
+/* The rest stop's ways (EoS D79P21A enter01 / enter12). */
+static const struct ScriptCommand s_script_SKY_ICE_REST_ON[] = {
+    DEBUGINFO_O(14487),
+    ASK2(FALSE, /*default*/ -1, /* speaker */ -1, _("{CENTER_ALIGN}Would you like to go on?")),
+    CHOICE(/* label */ 1, _("Yes")),
+    CHOICE(/* label */ 2, _("No")),
+  LABEL(2),
+    TEXTBOX_CLEAR,
+    SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_CREVICE_REST),
+  LABEL(1),
+    TEXTBOX_CLEAR,
+    NEXT_DUNGEON(30, SCRIPT_DUNGEON_MT_FARAWAY),                  /* EoS 48 */
+    HALT,
+};
+
+static const struct ScriptCommand s_script_SKY_ICE_REST_BACK[] = {
+    DEBUGINFO_O(14488),
+    ASK2(FALSE, /*default*/ -1, /* speaker */ -1,
+         _("{CENTER_ALIGN}Would you like to return\n{CENTER_ALIGN}to Treasure Town?")),
+    CHOICE(/* label */ 1, _("Yes")),
+    CHOICE(/* label */ 2, _("No")),
+  LABEL(2),
+    TEXTBOX_CLEAR,
+    SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_CREVICE_REST),
+  LABEL(1),
+    TEXTBOX_CLEAR,
+    SKY_CH3_FREE_ROAM(MAP_SKY_TREASURE_TOWN_SQUARE, 1),
 };

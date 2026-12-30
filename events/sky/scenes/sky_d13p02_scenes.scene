@@ -157,8 +157,11 @@ script g0_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the station's
     COND_EQUAL MAP_SKY_PEAK_STATION_8 8
     COND_EQUAL MAP_SKY_PEAK_SUMMIT_WAY 9
     COND_EQUAL MAP_SKY_CROSSROADS_PEAK 10
+    COND_EQUAL MAP_SKY_CREVICE_REST 11
     SELECT_MAP SKY_GUILD_B2F   # (no other map of the station is entered: its scenes select theirs)
     JUMP_SCRIPT COMMON_ENTER
+  LABEL 11
+    JUMP_STATION 87 0   # the Crevice Cave rest stop
   LABEL 0
     JUMP_STATION 53 0   # Shaymin Village
   LABEL 1
@@ -15720,6 +15723,86 @@ script g86_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   # EoS's top sc
     RET
 end
 
+# ------------------------------------------------------------------------
+# group 87: the Crevice Cave rest stop, the free roam (EoS D79P21A)
+# ------------------------------------------------------------------------
+
+script g87_way_back control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS D79P21A enter12: the way back
+    DEBUGINFO
+    EXECUTE_FUNCTION SKY_ICE_REST_BACK_EVENT
+    HALT
+end
+
+script g87_way_on control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS D79P21A enter01: the way on
+    DEBUGINFO
+    EXECUTE_FUNCTION SKY_ICE_REST_ON_EVENT   # as the story's triggers: the event changes the map under this script
+    HALT
+end
+
+script g87_rock   # EoS D79P21A enter02
+    DEBUGINFO
+    WAIT 1
+    FANFARE_PLAY2 302   # EoS se_Play(16130)
+    ASK2 flag=FALSE default=-1 who=-1 text="{CENTER_ALIGN}Would you like to save your adventure?"
+    CHOICE label=0 text="Save"
+    CHOICE label=1 text="Don't save"
+  LABEL 0
+    TEXTBOX_CLEAR
+    UPDATE_VARINT CALC_SET GROUND_ENTER_LINK 2   # Continue: by the rock
+    SKY_SAVE_GAME   # EoS CORO_HANYOU_SAVE_FUNC
+    COND_EQUAL 0 2
+    MSG_INSTANT text="{CENTER_ALIGN}Your adventure has been saved."
+    JUMP_LABEL 1
+  LABEL 2
+    MSG_INSTANT text="{CENTER_ALIGN}The data could not be saved."
+  LABEL 1
+    TEXTBOX_CLEAR
+    JUMP_SCRIPT END_TALK
+end
+
+```c
+/* EoS D79P21A enter.sse layer 0: the way on */
+static const struct GroundEventData s_gs208_g87_s0_evts[] = {
+    { 9, 4, 0, 0, { 24, 11, 0, 0 }, &s_gs208_g87_way_on_sref },
+    { 9, 4, 0, 0, { 24, 45, 0, 0 }, &s_gs208_g87_way_back_sref },
+};
+```
+
+objects g87_s1_objs
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=29.5 y=29 script2=g87_rock   # EoS D79P21A enter02 (the rock)
+end
+
+actors g87_s10_lives
+    actor kind=0 facing=SOUTH x=30.5 y=33.5 script=peak_hero   # entry 1
+    actor kind=4 facing=SOUTH x=26.5 y=33.5 script=peak_partner
+end
+
+actors g87_s11_lives
+    actor kind=0 facing=SOUTH x=30.5 y=35.5 script=peak_hero   # entry 2
+    actor kind=4 facing=SOUTH x=26.5 y=35.5 script=peak_partner
+end
+
+script g87_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the Crevice Cave rest stop (EoS D79P21A)
+    DEBUGINFO
+    SELECT_MAP SKY_CREVICE_REST
+    UPDATE_VARINT CALC_SET PARTNER1_KIND 2   # the partner (lives kind 4) follows the hero
+    SELECT_ENTITIES group=-1 sector=1   # the rock, the steam
+    CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
+    COND_EQUAL 2 102
+    JUMP_LABEL 101
+  LABEL 101
+    SELECT_LIVES group=-1 sector=10
+    JUMP_LABEL 2
+  LABEL 102
+    SELECT_LIVES group=-1 sector=11
+    JUMP_LABEL 2
+  LABEL 2
+    SELECT_EVENTS -1 0   # the way on
+    BGM_SWITCH SKY_IN_THE_DEPTHS_OF_THE_PIT
+    FADE_IN wait=FALSE frames=-1
+    RET
+end
+
 stations
     g0_s0_station
     g1_s0_station
@@ -15808,6 +15891,7 @@ stations
     g84_s0_station
     g85_s0_station
     g86_s0_station
+    g87_s0_station
 end
 
 sectors g0
@@ -16336,6 +16420,21 @@ sectors g86
     sector station=86
 end
 
+sectors g87
+    sector events=g87_s0_evts station=87
+    sector objects=g87_s1_objs
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector
+    sector actors=g87_s10_lives
+    sector actors=g87_s11_lives
+end
+
 groups
     g0
     g1
@@ -16424,4 +16523,5 @@ groups
     g84
     g85
     g86
+    g87
 end
