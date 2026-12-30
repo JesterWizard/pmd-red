@@ -22,7 +22,8 @@ B1F_MAPS = [("m06a0201", "MAP_SKY_GUILD_B1F_CH6"), ("m01d0712", "MAP_SKY_BEACH_C
 SENTRY_MAPS = [("c00a0101", "MAP_SKY_GUILD_B2F_CH4"), ("m06a0401", "MAP_SKY_GUILD_B2F_CH6"),
                ("c00a1701", "MAP_SKY_GUILD_B2F_CH4"), ("c00a0601", "MAP_SKY_GUILD_MESS_HALL")]
 # src/sky_gas.c's three purples (GBA 5-bit colours as the emulator's frames show them)
-GAS = np.array([(160, 128, 176), (112, 80, 128), (80, 56, 96)])
+# the cloud, blended over the grass (GAS_EVA/EVB in src/sky_gas.c)
+GAS = np.array([(143, 132, 84), (153, 146, 89), (162, 160, 98), (134, 123, 79)])
 
 
 @check("ch6", "Chapter 6's card ('Team Skull', over Apple Woods) shows at its start, before the save prompt")

@@ -385,7 +385,13 @@ static bool8 GenerateMailJobDungeonInfo(WonderMail *mail)
         }
       }
 
+#ifdef SKY_STORY
+      /* EoS never posts a job on a floor the Job List already has one on
+       * (saves keep the old option's setting, so it is not read) */
+      {
+#else
       if (!gRuntimeConfig.unrestricted_bulletin_jobs) {
+#endif
         for(index = 0; index < MAX_ACCEPTED_JOBS; index++)
         {
           if (sub_8095E38(&gUnknown_203B490->jobSlots[index],dungeon,floor,1)) {

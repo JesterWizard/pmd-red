@@ -24239,8 +24239,11 @@ script g17_spinda_dance   # the Juice Bar's mixing dance (EoS s30a0701)
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_A id=SKY_LIVES_SPINDA
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_A emotion=JOYOUS
     ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    EMOTION_EFFECT SMILE   # EoS SetEffect(EFFECT_JOYOUS) over the added-ingredient hop
     CALL_SCRIPT JUMP_HAPPY_FUNC
     MSG_NPC who=TALK_A text=" Added the {MOVE_ITEM_0}..."
+    WAIT 15
+    EMOTION_EFFECT NONE
     UPDATE_NAME kind=ACTOR_TYPE who=TALK_B id=SKY_LIVES_WOBBUFFET
     PORTRAIT place=LEFT_BOTTOM_2 who=TALK_B emotion=HAPPY
     MSG_NPC who=TALK_B text=" That's right!"

@@ -2881,6 +2881,32 @@ static void CallbackLivesSetUnk_80AB194(void *livesPtr_, s32 a1_, s32 a2)
     livesPtr->unk16C = a2;
 }
 
+#ifdef SKY_STORY
+/* The overhead emote and hop height (1/256 px) of every actor of a species,
+ * for menus that animate their keeper (the Juice Bar). */
+void GroundLives_SetSpeciesEmote(s16 species, u8 emote)
+{
+    struct GroundLive *ptr;
+    s32 i;
+
+    for (i = 0, ptr = &gGroundLives->array[0]; i < UNK_3001B84_ARR_COUNT; i++, ptr++) {
+        if (ptr->id != -1 && ptr->speciesId == species)
+            CallbackLivesSetUnk_80AB194(ptr, emote, 0);
+    }
+}
+
+void GroundLives_SetSpeciesHeight(s16 species, u32 height)
+{
+    struct GroundLive *ptr;
+    s32 i;
+
+    for (i = 0, ptr = &gGroundLives->array[0]; i < UNK_3001B84_ARR_COUNT; i++, ptr++) {
+        if (ptr->id != -1 && ptr->speciesId == species)
+            CallbackLivesSetPosHeight(ptr, height);
+    }
+}
+#endif
+
 static void nullsub_211(void *livesPtr_, u16 a1)
 {
 

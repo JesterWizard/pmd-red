@@ -65,6 +65,8 @@ the next (7, 2) morning plays EVENT_M06_04.
   then drifts across the crowd (m06a0203: 136 px east; m06a0501: (96, 80)).
   [`src/sky_gas.c`](../../src/sky_gas.c) draws EoS's own nine atlas frames
   from effect.bin 260 (`tools/make_sky_eos_gas.py`, ten purple shades):
+  The cloud is drawn 72 px under the
+  performer and see-through (EVA 9, EVB 7), as melonDS shows it.
   `SKY_GAS x y` / `SKY_GAS_MOVE dx dy` (special 0x83 / 0x84; the translator
   emits them). OBJ tiles 0x1A0-0x3C0, palette 14; the saved palette is the
   confetti's (src/sky_confetti.c: never on the same map). The cloud goes in

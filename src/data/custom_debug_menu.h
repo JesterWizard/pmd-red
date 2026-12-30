@@ -174,10 +174,12 @@ static const struct CustomDebugMenuOption sCustomDebugMenuOptions[] = {
       _("Rerolls Pelipper board jobs whenever\nthe board UI opens."),
       &gRuntimeConfig.refresh_bulletin_on_exit, CUSTOM_DEBUG_MENU_OPTION_TOGGLE, 0,
       CUSTOM_DEBUG_MENU_EFFECT_NONE, 0 },
+#ifndef SKY_STORY
     { _("Free board"), _("Unrestricted Bulletin Jobs"),
       _("New jobs may reuse dungeon floors\nalready used by accepted Job List\nentries."),
       &gRuntimeConfig.unrestricted_bulletin_jobs, CUSTOM_DEBUG_MENU_OPTION_TOGGLE, 0,
       CUSTOM_DEBUG_MENU_EFFECT_NONE, 0 },
+#endif
     { _("Job slots"), _("Expanded Job Slots"),
       _("Accept up to 16 Job List slots\ninstead of the vanilla 8."),
       &gRuntimeConfig.expanded_job_slots, CUSTOM_DEBUG_MENU_OPTION_TOGGLE, 0,

@@ -43,6 +43,10 @@ s32 sub_80A9090(s32 id_, s32 a1_);
 s16 GetFriendAreaDialogueId(s32 id_);
 s32 GetLivesCollision_80A92A0(s32 id_, u32 flags, PixelPos *pixelPos1, PixelPos *pixelPos2);
 void GroundLives_Action(void);
+#ifdef SKY_STORY
+void GroundLives_SetSpeciesEmote(s16 species, u8 emote);
+void GroundLives_SetSpeciesHeight(s16 species, u32 height);
+#endif
 void sub_80ABA7C(void);
 
 #endif // GUARD_GROUND_LIVES_H

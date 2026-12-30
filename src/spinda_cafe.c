@@ -8,6 +8,10 @@
 #include "achievements.h"
 #include "common_strings.h"
 #include "data_serializer.h"
+#ifdef SKY_STORY
+#include "ground_lives.h"
+#include "constants/ground_script_params.h"
+#endif
 #include "input.h"
 #include "items.h"
 #include "dungeon_config.h"
@@ -115,6 +119,10 @@ static void HandleJuiceMonMenu(void);
 static void HandleJuiceItemPick(void);
 static void ApplyJuiceDrink(Pokemon *mon);
 static void SetSpindaEmotion(u8 emotion);
+#ifdef SKY_STORY
+static void SetSpindaJoy(bool8 on);
+static void UpdateSpindaHop(void);
+#endif
 static void QueueJuiceMsg(u8 kind, u8 amount);
 static void AddJuiceHP(Pokemon *mon, s32 amount);
 static void AddJuiceIQ(Pokemon *mon, s32 amount);
@@ -298,6 +306,7 @@ bool8 CreateSpindaJuiceServe(void)
 
 u32 SpindaJuiceBarCallback(void)
 {
+    UpdateSpindaHop();
     switch (sJuiceWork->currState) {
         case JUICE_MAIN_PROMPT:
             HandleJuiceMainMenu();
@@ -386,6 +395,42 @@ static void BuildJuiceMonMenu(void)
     sJuiceWork->menuItems[n].text = NULL;
     sJuiceWork->menuItems[n].menuAction = JUICE_CANCEL;
 }
+
+#ifdef SKY_STORY
+/* A good drink (EoS s30a0701 case 60): Spinda jumps twice on the spot and
+ * stays joyous (the overhead effect) until the menu returns. */
+#define SPINDA_HOP_FRAMES 16
+static EWRAM_DATA u8 sSpindaHop = 0;
+
+static void SetSpindaJoy(bool8 on)
+{
+    if (on) {
+        GroundLives_SetSpeciesEmote(MONSTER_SPINDA, EMOTION_EFFECT_SMILE);
+        sSpindaHop = SPINDA_HOP_FRAMES * 2;
+    }
+    else {
+        GroundLives_SetSpeciesEmote(MONSTER_SPINDA, EMOTION_EFFECT_NONE);
+        GroundLives_SetSpeciesHeight(MONSTER_SPINDA, 0);
+        sSpindaHop = 0;
+    }
+}
+
+static void UpdateSpindaHop(void)
+{
+    s32 t, half;
+
+    if (sSpindaHop == 0)
+        return;
+    sSpindaHop--;
+    half = SPINDA_HOP_FRAMES / 2;
+    t = sSpindaHop % SPINDA_HOP_FRAMES;
+    /* up and down 8 px */
+    GroundLives_SetSpeciesHeight(MONSTER_SPINDA, (t < half ? t : SPINDA_HOP_FRAMES - t) * 0x100);
+}
+#else
+#define SetSpindaJoy(on)
+#define UpdateSpindaHop()
+#endif
 
 static void SetSpindaEmotion(u8 emotion)
 {
@@ -835,6 +880,7 @@ static void UpdateJuiceDialogue(void)
             break;
         case JUICE_MAIN_PROMPT:
             SetSpindaEmotion(EMOTION_NORMAL);
+            SetSpindaJoy(FALSE);
             BuildJuiceMainMenu();
             CreateMenuDialogueBoxAndPortrait(SPINDA_HOW_MAY, 0, sJuiceWork->menuAction,
                 sJuiceWork->menuItems, sJuiceWork->menuRestrict, 4, 0, sJuiceWork->monPortraitPtr, 0xC);
@@ -888,6 +934,7 @@ static void UpdateJuiceDialogue(void)
             break;
         case JUICE_SPINDA_REACT:
             SetSpindaEmotion(sJuiceWork->reactEmotion);
+            SetSpindaJoy(sJuiceWork->reactEmotion == EMOTION_JOYOUS);
             if (sJuiceWork->msgCount > 0 || sJuiceWork->iqGain > 0)
                 sJuiceWork->fallbackState = JUICE_STAT_SYS;
             else

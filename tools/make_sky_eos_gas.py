@@ -30,7 +30,7 @@ def pieces(rx, ry, rw, rh, ox, oy):
         while x < rw:
             pw = 32 if rw - x >= 32 else (16 if rw - x >= 16 else 8)
             shape, size = SHAPE_SIZE[(pw, ph)]
-            out.append((rx + x, ry + y, pw, ph, ox + x, oy + y, shape, size))
+            out.append((rx + x, ry + y, pw, ph, ox - x, oy - y, shape, size))
             x += pw
         y += ph
     return out

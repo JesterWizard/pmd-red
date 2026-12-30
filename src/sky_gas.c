@@ -21,6 +21,7 @@
 #include "cpu.h"
 #include "palette_fade_util.h"
 #include "sky_story.h"
+#include "bg_control.h"
 #include "sprite.h"
 #include "structs/rgb.h"
 #include "structs/sprite_oam.h"
@@ -29,6 +30,12 @@
 #define GAS_TILE_NUM 0x1A0
 #define GAS_OBJ_PAL 14
 #define GAS_PAL_BASE ((16 + GAS_OBJ_PAL) * 16)
+/* EoS draws the cloud below the performer it is set on (measured on the DS,
+ * m06a0203: centred over the crowd, under Skuntank) and see-through. */
+#define GAS_ANCHOR_Y 72
+#define GAS_EVA 9
+#define GAS_EVB 7
+#define GAS_BLEND_TARGETS (BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BG1 | BLDCNT_TGT2_BG2 | BLDCNT_TGT2_BG3 | BLDCNT_TGT2_BD | BLDCNT_TGT2_OBJ)
 
 struct SkyGasPiece
 {
@@ -46,6 +53,7 @@ struct SkyGasFrame
 #include "data/sky_gas_frames.h"
 
 extern GroundMapAction *gGroundMapAction;
+extern s16 gUnknown_2026E4E;
 extern RGB_Array gSkyParticleSavedPal[16];
 extern u8 gSkyParticleOwner;
 
@@ -58,6 +66,8 @@ static EWRAM_INIT s32 sLeftX = 0;
 static EWRAM_INIT s32 sLeftY = 0;
 static EWRAM_INIT u8 sFrame = 0;
 static EWRAM_INIT u8 sTimer = 0;
+static EWRAM_INIT u16 sSavedBldCnt = 0;
+static EWRAM_INIT u16 sSavedBldAlpha = 0;
 
 static void Stop(void)
 {
@@ -67,6 +77,8 @@ static void Stop(void)
         for (i = 0; i < 16; i++)
             sub_8003810(GAS_PAL_BASE + i, gSkyParticleSavedPal[i]);
         sPalSaved = FALSE;
+        gBldCnt = sSavedBldCnt;
+        gBldAlpha = sSavedBldAlpha;
     }
     sActive = FALSE;
     sFrame = 0;
@@ -106,10 +118,12 @@ void SkyGas_Start(s32 x, s32 y)
             sub_8003810(GAS_PAL_BASE + i, rgb);
         }
         sPalSaved = TRUE;
+        sSavedBldCnt = gBldCnt;
+        sSavedBldAlpha = gBldAlpha;
     }
     sMap = gGroundMapAction->groundMapId;
     sSrcX = x << 8;
-    sSrcY = y << 8;
+    sSrcY = (y + GAS_ANCHOR_Y) << 8;
     sLeftX = sLeftY = 0;
     sFrame = 0;
     sTimer = 0;
@@ -170,6 +184,10 @@ void SkyGas_Draw(void)
         return;
     CpuCopy((void *)(OBJ_VRAM0 + GAS_TILE_NUM * 32), sSkyGasTiles, sizeof(sSkyGasTiles));
     frame = &sSkyGasFrames[sFrame];
+    /* every frame: a screen change rewrites the blend */
+    gBldCnt = (sSavedBldCnt & ~(BLDCNT_TGT1_ALL | (3 << 6))) | BLDCNT_EFFECT_BLEND | GAS_BLEND_TARGETS;
+    gBldAlpha = BLDALPHA_BLEND(GAS_EVA, GAS_EVB);
+    gUnknown_2026E4E = (GAS_EVA << 8) | GAS_EVB; /* the windows reload BLDALPHA from it */
     for (i = 0; i < frame->numPieces; i++) {
         const struct SkyGasPiece *p = &sSkyGasPieces[frame->firstPiece + i];
         SpriteOAM sprite;
@@ -182,6 +200,7 @@ void SkyGas_Draw(void)
         sprite.attrib2 = 0;
         sprite.attrib3 = 0;
         sprite.unk6 = 0;
+        SpriteSetObjMode(&sprite, 1);    /* semi-transparent */
         SpriteSetShape(&sprite, p->shape);
         SpriteSetSize(&sprite, p->size);
         SpriteSetPalNum(&sprite, GAS_OBJ_PAL);
