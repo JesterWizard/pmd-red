@@ -13,6 +13,7 @@ sky_vg_se_1103:
 
 	.align	2
 sky_se_1103_0:
+sky_se_1103_0_L:
 	.byte	TEMPO, 160
 	.byte	KEYSH, 0
 	.byte	BENDR, 2
@@ -184,6 +185,9 @@ sky_se_1103_0:
 	.byte	EOT, 59
 	.byte	EOT, 60
 	.byte	VOL, 2
+	.byte	W01
+	.byte	GOTO
+	.word	sky_se_1103_0_L
 	.byte	FINE
 
 	.align	2

@@ -862,6 +862,8 @@ extern u8 gSkyBossExp;
 /* chapter 11's M14 part (documentation/Features/SkyChapter11.md): Red's empty slots 597-599, 314-318 */
 #define SE_SKY_WHITEOUT                       597 /* SE_NUM_EVENT_EFF_WHITEOUT_01 (0x1405) */
 #define SE_SKY_QUICKSAND                      598 /* SE_NUM_EVENT_MAIN14_RYUUSA_L (0x1C01) */
+#define SE_SKY_SUB02_ICE_02                   633 /* SE_NUM_EVENT_SUB02_ICE_02 (0x1F14) */
+#define SE_SKY_EFF_SNOW                       634 /* SE_NUM_EFF_SNOW (0x1103): the blizzard, loops */
 #define SE_SKY_QUICKSAND_FALL                 599 /* SE_NUM_EVENT_MAIN14_FALL (0x1C02) */
 #define SE_SKY_MESPRIT_APPEAR                 314 /* SE_NUM_EVENT_MAIN14_APPEAR (0x1C03) */
 #define SE_SKY_MESPRIT_ATTACK                 315 /* SE_NUM_EVENT_MAIN14_ATTACK (0x1C04) */
@@ -994,6 +996,7 @@ enum {
     SKY_BUBBLES_KRABBY_SUNSET,
     SKY_BUBBLES_BEACH,
     SKY_BUBBLES_RAIN, /* the storm in m01a0102 */
+    SKY_BUBBLES_BLIZZARD, /* the Crevice Caves (EoS effects 647 / 648) */
 };
 void SkyBubbles_Start(s32 mode);
 bool8 SkyBubbles_Active(void);

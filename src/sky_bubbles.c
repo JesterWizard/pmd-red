@@ -62,7 +62,12 @@
 /* EoS: rain (as captured over black) + half the picture */
 #define RAIN_EVA 16
 #define RAIN_EVB 8
-#define RAIN_BLEND BLDALPHA_BLEND(RAIN_EVA, RAIN_EVB)
+/* the blizzard (tools/make_sky_snow.py): a 48x48 pattern per sprite */
+#define SNOW_PERIOD 48
+#define SNOW_VX (SNOW_PERIOD - 4)    /* 4 px a frame to the left */
+#define SNOW_VY 2
+#define SNOW_BLEND_EVA 12
+#define SNOW_BLEND_EVB 4
 #define BLDCNT_EFFECT_MASK (3 << 6)
 #define RAIN_BLEND_TARGETS (BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BG1 | BLDCNT_TGT2_BG2 | BLDCNT_TGT2_BG3 | BLDCNT_TGT2_BD)
 
@@ -73,6 +78,8 @@ static const u8 sBubble64Tiles[] = INCBIN_U8("graphics/custom/sky_bubbles/bubble
 static const u16 sBubblePal[] = INCBIN_U16("graphics/custom/sky_bubbles/bubbles.gbapal");
 static const u8 sRainTiles[] = INCBIN_U8("graphics/custom/sky_rain/rain_sheets.4bpp");
 static const u16 sRainPal[] = INCBIN_U16("graphics/custom/sky_rain/rain_sheets.gbapal");
+static const u8 sSnowTiles[] = INCBIN_U8("graphics/custom/sky_snow/snow_sheet.4bpp");
+static const u16 sSnowPal[] = INCBIN_U16("graphics/custom/sky_snow/snow_sheet.gbapal");
 
 struct SkyBubble
 {
@@ -85,6 +92,7 @@ struct SkyBubble
 
 static EWRAM_DATA struct SkyBubble sBubbles[BUBBLE_MAX] = {0};
 static EWRAM_INIT u8 sBubbleMode = 0;
+static EWRAM_INIT u16 sSnowFrame = 0;
 static EWRAM_INIT u8 sBubbleCount = 0;
 static EWRAM_DATA u8 sEmitterTimer[4] = {0};
 static EWRAM_INIT bool8 sBlendSaved = FALSE;
@@ -129,6 +137,7 @@ static const struct BubbleMode sModes[] = {
         { { 252, 0, 160, 26, CELL_SMALL } } },
     /* the rain is a scrolling field of sheets (DrawRain), no bubbles */
     [SKY_BUBBLES_RAIN] = { 0, 0, 0, 0, 0, FALSE, FALSE, 0, { { 0 } } },
+    [SKY_BUBBLES_BLIZZARD] = { 0, 0, 0, 0, 0, FALSE, FALSE, 0, { { 0 } } },
 };
 
 static u8 RandomCell(u8 kind)
@@ -193,7 +202,8 @@ static void LoadBubblePalette(bool8 fade, s32 brightness)
 {
     s32 i;
 
-    const u16 *pal = sBubbleMode == SKY_BUBBLES_RAIN ? sRainPal : sBubblePal;
+    const u16 *pal = sBubbleMode == SKY_BUBBLES_RAIN ? sRainPal
+                   : sBubbleMode == SKY_BUBBLES_BLIZZARD ? sSnowPal : sBubblePal;
 
     for (i = 0; i < 16; i++) {
         u16 c = pal[i];
@@ -233,7 +243,7 @@ void SkyBubbles_Start(s32 mode)
         gUnknown_2026E4E = sSavedWinAlpha;
         sBlendSaved = FALSE;
     }
-    if (mode == SKY_BUBBLES_RAIN) {
+    if (mode == SKY_BUBBLES_RAIN || mode == SKY_BUBBLES_BLIZZARD) {
         sSavedBldCnt = gBldCnt;
         sSavedBldAlpha = gBldAlpha;
         sSavedWinAlpha = gUnknown_2026E4E;
@@ -274,15 +284,8 @@ void SkyBubbles_SetBrightness(s32 brightness)
  * EoS's rain falls over them (melonDS, m03a1310: its streaks cross
  * Grovyle). In a cutaway, behind what the cutaway added first (the cliff's
  * bolt), as AddSprite's bucket 0 puts it. */
-static void DrawRain(bool8 onTop)
+static void SetSheetBlend(s32 eva, s32 evb)
 {
-    s32 c, r, ox, oy;
-
-    CpuFastCopy(sRainTiles, (void *)(OBJ_VRAM0 + BUBBLE_TILE_NUM * 32), sizeof(sRainTiles));
-    /* Every frame: screen changes (cutaway <-> map) rewrite the blend. Only
-     * the semi-transparent OBJs blend (no BG is a first target, or the waves
-     * would blend into the sky), and ToggleWindowBgBuffer reloads BLDALPHA
-     * from gUnknown_2026E4E every frame, so the weights go there too. */
     if (sSkyDim != 0) {
         /* EoS's screen_FadeChange(.., 192): the map, sprites and backdrop
          * darkened (brightness decrease), not the text layers; the
@@ -292,10 +295,63 @@ static void DrawRain(bool8 onTop)
                 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 | BLDCNT_TGT1_OBJ | BLDCNT_TGT1_BD | RAIN_BLEND_TARGETS;
         REG_BLDY = sSkyDim;
     }
+    else {
+        gBldCnt = (gBldCnt & ~(BLDCNT_TGT1_ALL | BLDCNT_EFFECT_MASK)) | BLDCNT_EFFECT_BLEND | RAIN_BLEND_TARGETS;
+    }
+    gBldAlpha = BLDALPHA_BLEND(eva, evb);
+    gUnknown_2026E4E = (eva << 8) | evb;
+}
+
+/* One semi-transparent 64x64 sheet of the rain or the blizzard: under the
+ * dialogue box's layers (BG0 text, BG1 frame at priority 1), over the map:
+ * EoS's weather does not fall on its text boxes */
+static void AddSheet(s32 x, s32 y, s32 tile, bool8 onTop)
+{
+    SpriteOAM sprite;
+
+    sprite.attrib1 = 0;
+    sprite.attrib2 = 0;
+    sprite.attrib3 = 0;
+    sprite.unk6 = 0;
+    SpriteSetShape(&sprite, 0);   /* square */
+    SpriteSetSize(&sprite, 3);    /* 64x64 */
+    SpriteSetObjMode(&sprite, 1); /* semi-transparent */
+    SpriteSetPalNum(&sprite, BUBBLE_OBJ_PAL);
+    SpriteSetPriority(&sprite, 2);
+    SpriteSetX(&sprite, x & 0x1FF);
+    SpriteSetY(&sprite, y & 0xFF);
+    SpriteSetTileNum(&sprite, tile);
+    if (onTop)
+        AddSpriteOnTop(&sprite);
     else
-    gBldCnt = (gBldCnt & ~(BLDCNT_TGT1_ALL | BLDCNT_EFFECT_MASK)) | BLDCNT_EFFECT_BLEND | RAIN_BLEND_TARGETS;
-    gBldAlpha = RAIN_BLEND;
-    gUnknown_2026E4E = (RAIN_EVA << 8) | RAIN_EVB;
+        AddSprite(&sprite, 0, NULL, NULL);
+}
+
+/* EoS's blizzard: the streaks step every second frame (8 left, 4 down) */
+static void DrawBlizzard(bool8 onTop)
+{
+    s32 x, y, step, ox, oy;
+
+    CpuFastCopy(sSnowTiles, (void *)(OBJ_VRAM0 + BUBBLE_TILE_NUM * 32), sizeof(sSnowTiles));
+    SetSheetBlend(SNOW_BLEND_EVA, SNOW_BLEND_EVB);
+    step = ++sSnowFrame / 2;
+    ox = (step * 2 * SNOW_VX) % SNOW_PERIOD;
+    oy = (step * 2 * SNOW_VY) % SNOW_PERIOD;
+    for (x = ox - SNOW_PERIOD; x < 240; x += SNOW_PERIOD)
+        for (y = oy - SNOW_PERIOD; y < 160; y += SNOW_PERIOD)
+            AddSheet(x, y, BUBBLE_TILE_NUM, onTop);
+}
+
+static void DrawRain(bool8 onTop)
+{
+    s32 c, r, ox, oy;
+
+    CpuFastCopy(sRainTiles, (void *)(OBJ_VRAM0 + BUBBLE_TILE_NUM * 32), sizeof(sRainTiles));
+    /* Every frame: screen changes (cutaway <-> map) rewrite the blend. Only
+     * the semi-transparent OBJs blend (no BG is a first target, or the waves
+     * would blend into the sky), and ToggleWindowBgBuffer reloads BLDALPHA
+     * from gUnknown_2026E4E every frame, so the weights go there too. */
+    SetSheetBlend(RAIN_EVA, RAIN_EVB);
 
     sRainX = (sRainX + RAIN_VX) % (RAIN_PERIOD << 8);
     sRainY = (sRainY + RAIN_VY) % (RAIN_PERIOD << 8);
@@ -308,28 +364,9 @@ static void DrawRain(bool8 onTop)
             continue;
         for (r = 0; r < RAIN_PERIOD / 64 + 4; r++) {
             s32 y = 64 * r + oy - RAIN_PERIOD;
-            SpriteOAM sprite;
-
             if (y <= -64 || y >= 160)
                 continue;
-            sprite.attrib1 = 0;
-            sprite.attrib2 = 0;
-            sprite.attrib3 = 0;
-            sprite.unk6 = 0;
-            SpriteSetShape(&sprite, 0);   /* square */
-            SpriteSetSize(&sprite, 3);    /* 64x64 */
-            SpriteSetObjMode(&sprite, 1); /* semi-transparent */
-            SpriteSetPalNum(&sprite, BUBBLE_OBJ_PAL);
-            /* under the dialogue box's layers (BG0 text, BG1 frame at priority
-             * 1), over the map: EoS's rain does not fall on its text boxes */
-            SpriteSetPriority(&sprite, 2);
-            SpriteSetX(&sprite, x & 0x1FF);
-            SpriteSetY(&sprite, y & 0xFF);
-            SpriteSetTileNum(&sprite, BUBBLE_TILE_NUM + ((c + r) % RAIN_SHEETS) * RAIN_SHEET_TILES);
-            if (onTop)
-                AddSpriteOnTop(&sprite);
-            else
-                AddSprite(&sprite, 0, NULL, NULL);
+            AddSheet(x, y, BUBBLE_TILE_NUM + ((c + r) % RAIN_SHEETS) * RAIN_SHEET_TILES, onTop);
         }
     }
 }
@@ -346,6 +383,10 @@ static void DrawBubbles(bool8 onTop)
 
     if (sBubbleMode == SKY_BUBBLES_RAIN) {
         DrawRain(onTop);
+        return;
+    }
+    if (sBubbleMode == SKY_BUBBLES_BLIZZARD) {
+        DrawBlizzard(onTop);
         return;
     }
     CpuCopy((void *)(OBJ_VRAM0 + BUBBLE_TILE_NUM * 32), sBubbleTiles, BUBBLE_CELLS * 4 * 32);

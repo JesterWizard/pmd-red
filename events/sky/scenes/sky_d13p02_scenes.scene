@@ -14889,7 +14889,8 @@ script g81_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE 65   # <- PLAYER_APPOINT done
     WAIT 15
     FANFARE_PLAY 214   # EoS me_Play(10)
-    # eos: SetEffect<performer 3>(647, 3); (nothing on the GBA)
+    SKY_BUBBLES BLIZZARD   # EoS SetEffect<performer 3>(647, 3);
+    FANFARE_PLAY2 SE_SKY_EFF_SNOW   # the effect's own sound
     WAIT 15
     ALERT_CUE 64   # -> PLAYER_APPOINT
     WAIT 5
@@ -14899,19 +14900,22 @@ script g81_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 12
     WAIT 4
     WAIT 7
-    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    SKY_BUBBLES OFF   # EoS SetEffect<performer 3>(EFFECT_NONE, 3);
+    FANFARE_STOP2 SE_SKY_EFF_SNOW
     WAIT 30
     # eos: message_ResetActor(); (no speaker)
     MSG_NPC who=-1 text=" Tee-hee..."
     MSG_NPC who=-1 text=" Visitors... What a rare sight..."
     TEXTBOX_CLEAR
     FANFARE_PLAY 217   # EoS me_Play(11)
-    # eos: SetEffect<performer 3>(648, 3); (nothing on the GBA)
+    SKY_BUBBLES BLIZZARD   # EoS SetEffect<performer 3>(648, 3);
+    FANFARE_PLAY2 SE_SKY_EFF_SNOW   # the effect's own sound
     WAIT 30
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
     SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
     WAIT 45
-    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    SKY_BUBBLES OFF   # EoS SetEffect<performer 3>(EFFECT_NONE, 3);
+    FANFARE_STOP2 SE_SKY_EFF_SNOW
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
     FADE2_IN wait=TRUE frames=0
     WAIT 30
@@ -14935,11 +14939,13 @@ script g81_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_NPC who=YUKIMENOKO text=" So let me freeze you solid!\nAll the way down to the bone!"
     TEXTBOX_CLEAR
     FANFARE_PLAY 217   # EoS me_Play(11)
-    # eos: SetEffect<performer 3>(648, 3); (nothing on the GBA)
+    SKY_BUBBLES BLIZZARD   # EoS SetEffect<performer 3>(648, 3);
+    FANFARE_PLAY2 SE_SKY_EFF_SNOW   # the effect's own sound
     WAIT 30
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
     WAIT 30
-    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    SKY_BUBBLES OFF   # EoS SetEffect<performer 3>(EFFECT_NONE, 3);
+    FANFARE_STOP2 SE_SKY_EFF_SNOW
     RET
 end
 
@@ -15059,7 +15065,8 @@ script g82_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_IN wait=TRUE frames=30
     WAIT 30
     FANFARE_PLAY 214   # EoS me_Play(10)
-    # eos: SetEffect<performer 3>(647, 3); (nothing on the GBA)
+    SKY_BUBBLES BLIZZARD   # EoS SetEffect<performer 3>(647, 3);
+    FANFARE_PLAY2 SE_SKY_EFF_SNOW   # the effect's own sound
     WAIT 15
     FANFARE_PLAY2 466   # EoS se_Play(8967)
     AWAIT_CUE_COND 64 0   # -> PLAYER_APPOINT (waits until it is ready)
@@ -15070,18 +15077,21 @@ script g82_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 12
     WAIT 4
     WAIT 7
-    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    SKY_BUBBLES OFF   # EoS SetEffect<performer 3>(EFFECT_NONE, 3);
+    FANFARE_STOP2 SE_SKY_EFF_SNOW
     WAIT 30
     # eos: message_ResetActor(); (no speaker)
     MSG_NPC who=-1 text=" Tee-hee..."
     TEXTBOX_CLEAR
     FANFARE_PLAY 217   # EoS me_Play(11)
-    # eos: SetEffect<performer 3>(648, 3); (nothing on the GBA)
+    SKY_BUBBLES BLIZZARD   # EoS SetEffect<performer 3>(648, 3);
+    FANFARE_PLAY2 SE_SKY_EFF_SNOW   # the effect's own sound
     WAIT 30
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
     SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
     WAIT 45
-    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    SKY_BUBBLES OFF   # EoS SetEffect<performer 3>(EFFECT_NONE, 3);
+    FANFARE_STOP2 SE_SKY_EFF_SNOW
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
     FADE2_IN wait=TRUE frames=0
     WAIT 30
@@ -15100,11 +15110,13 @@ script g82_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_NPC who=YUKIMENOKO text=" For repeat visitors, I had better\nnot skimp on my hospitality..."
     TEXTBOX_CLEAR
     FANFARE_PLAY 217   # EoS me_Play(11)
-    # eos: SetEffect<performer 3>(648, 3); (nothing on the GBA)
+    SKY_BUBBLES BLIZZARD   # EoS SetEffect<performer 3>(648, 3);
+    FANFARE_PLAY2 SE_SKY_EFF_SNOW   # the effect's own sound
     WAIT 30
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
     WAIT 30
-    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    SKY_BUBBLES OFF   # EoS SetEffect<performer 3>(EFFECT_NONE, 3);
+    FANFARE_STOP2 SE_SKY_EFF_SNOW
     RET
 end
 
@@ -15203,18 +15215,20 @@ script g83_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     PORTRAIT place=MIDRIGHT_TOP_FLIP who=YUKIMENOKO emotion=NORMAL
     MSG_NPC who=YUKIMENOKO text=" Eeeeek!"
     FANFARE_PLAY 217   # EoS me_Play(11)
-    # eos: SetEffect<performer 3>(648, 3); (nothing on the GBA)
+    SKY_BUBBLES BLIZZARD   # EoS SetEffect<performer 3>(648, 3);
+    FANFARE_PLAY2 SE_SKY_EFF_SNOW   # the effect's own sound
     WAIT 30
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_01 frames=60 color=RGB_U32(0xFF, 0xFF, 0xFF)
     TEXTBOX_CLEAR
     AWAIT_CUE_COND 64 0   # -> YUKIMENOKO (waits until it is ready)
     # eos: supervision_RemoveActing(1);
     WAIT 120
-    # eos: SetEffect<performer 3>(EFFECT_NONE, 3); (nothing on)
+    SKY_BUBBLES OFF   # EoS SetEffect<performer 3>(EFFECT_NONE, 3);
+    FANFARE_STOP2 SE_SKY_EFF_SNOW
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_01 frames=30 color=RGB_U32(0xFF, 0xFF, 0xFF)
     FADE2_IN wait=TRUE frames=0
     WAIT 60
-    # eos: not converted: se_Play SE_SKY_EVENT_SUB02_ICE_02   # EoS se_Play(7956) = SE_NUM_EVENT_SUB02_ICE_02: not converted yet
+    FANFARE_PLAY2 SE_SKY_SUB02_ICE_02   # EoS se_Play(7956)
     AWAIT_CUE_COND 66 0   # -> D79P41A1_91 (waits until it is ready)
     WAIT 2   # (the deleted objects are gone)
     SELECT_OBJECTS group=-1 sector=2   # EoS supervision_Acting(2)
@@ -15223,6 +15237,7 @@ script g83_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     ALERT_CUE 68   # -> D79P41A1_92
     # eos: supervision_RemoveActing(2);
     SELECT_LIVES group=-1 sector=3   # EoS supervision_Acting(3)
+    WAIT_FANFARE2 SE_SKY_SUB02_ICE_02
     FANFARE_PLAY2 466   # EoS se_Play(8967)
     AWAIT_CUE_COND 70 0   # -> PLAYER_APPOINT (waits until it is ready)
     WAIT 5
@@ -15661,6 +15676,7 @@ script g85_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   # EoS's top sc
     MSG_INSTANT text="{CENTER_ALIGN}And..."   # EoS message_Mail
     TEXTBOX_CLEAR
     # eos: worldmap_BlinkMark(47); (nothing on the GBA)
+    SKY_WORLD_MARK what=4 x=75 y=275   # EoS worldmap_BlinkMark
     SKY_WORLD_MARK what=2 x=75 y=275   # EoS worldmap_SetArrow(47);
     WAIT 60
     FANFARE_PLAY 205   # EoS me_Play(6)
@@ -15689,6 +15705,7 @@ script g86_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   # EoS's top sc
     # eos: worldmap_SetMode(4); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
     # eos: back2_SetMode(3); (the top screen)
     # eos: WaitSubScreen(); (the top screen)
+    SKY_WORLD_MARK what=4 x=83 y=291   # EoS worldmap_BlinkMark
     SKY_WORLD_MARK what=2 x=83 y=291   # EoS worldmap_SetArrow(48);
     WAIT 60
     # eos: worldmap_BlinkMark(48); (nothing on the GBA)

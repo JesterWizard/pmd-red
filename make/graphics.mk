@@ -38,6 +38,8 @@ graphics/custom/sky_bubbles/bubbles.gbapal: graphics/custom/sky_bubbles/bubbles.
 # lightning (8x8 tiles stacked, OBJ 1D order); tools/make_sky_storm_fx.py.
 graphics/custom/sky_rain/rain_sheets.gbapal: graphics/custom/sky_rain/rain_sheets.png
 	$(GBAGFX) $< $@
+graphics/custom/sky_snow/snow_sheet.gbapal: graphics/custom/sky_snow/snow_sheet.png
+	$(GBAGFX) $< $@
 graphics/custom/sky_storm/bolts.gbapal: graphics/custom/sky_storm/bolts.png
 	$(GBAGFX) $< $@
 graphics/custom/sky_storm/cloud_bolts.gbapal: graphics/custom/sky_storm/cloud_bolts.png

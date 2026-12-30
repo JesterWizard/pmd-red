@@ -98,6 +98,10 @@ def world_maps(s):
     # EoS resets the panel after the top screen goes: nothing on the GBA
     # the text box covers the bottom of the map: the arrow is seen first
     s = re.sub(r"(\n    SKY_WORLD_MARK what=2 x=(?:75|83) [^\n]*)", r"\1\n    WAIT 60", s)
+    # worldmap_BlinkMark: the dot on the place (Blizzard Island, Crevice Cave)
+    for x, y in ((75, 275), (83, 291)):
+        s = re.sub(rf"(\n    SKY_WORLD_MARK what=2 x={x} y={y} [^\n]*)",
+                   rf"\n    SKY_WORLD_MARK what=4 x={x} y={y}   # EoS worldmap_BlinkMark\1", s)
     # group 78's end faded the text layer: its messages need it back
     s = re.sub(r"(\nscript g85_s0_station .*?\n    FADE_IN wait=TRUE frames=30\n)",
                r"\1    FADE2_IN wait=TRUE frames=0\n", s, count=1, flags=re.S)

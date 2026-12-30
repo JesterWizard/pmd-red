@@ -54,6 +54,7 @@ static const u16 sMarkPal[] = INCBIN_U16("graphics/custom/sky_world_map/marks.gb
 
 static EWRAM_INIT bool8 sMarkOn = FALSE;
 static EWRAM_INIT bool8 sArrowOn = FALSE;
+static EWRAM_INIT u8 sMarkBlink = 0;   /* frames into the blink; 0: steady */
 static EWRAM_INIT PixelPos sMark = {0};
 static EWRAM_INIT PixelPos sArrow = {0};
 static EWRAM_INIT bool8 sPalSaved = FALSE;
@@ -250,6 +251,7 @@ void SkyWorldMap_Mark(s32 what, s32 x, s32 y)
         sMark.x = x;
         sMark.y = y;
         sMarkOn = TRUE;
+        sMarkBlink = 0;
         SetPal();
         break;
     case 2:
@@ -260,6 +262,13 @@ void SkyWorldMap_Mark(s32 what, s32 x, s32 y)
         break;
     case 3:
         sArrowOn = FALSE;
+        break;
+    case 4:     /* EoS worldmap_BlinkMark: the dot, on and off */
+        sMark.x = x;
+        sMark.y = y;
+        sMarkOn = TRUE;
+        sMarkBlink = 1;
+        SetPal();
         break;
     default:
         SkyWorldMap_Stop();
@@ -304,7 +313,9 @@ void SkyWorldMap_Draw(void)
     CpuFastCopy(sMarkTiles, (void *)(OBJ_VRAM0 + MARK_TILE_NUM * 32), MARK_TILES * 32);
     if (sArrowOn)
         Add(ARROW_TILE, sArrow.x + 4 - cam.x, sArrow.y - 18 - cam.y);
-    if (sMarkOn)
+    if (sMarkBlink != 0)
+        sMarkBlink = sMarkBlink % 32 + 1;
+    if (sMarkOn && sMarkBlink <= 16)
         Add(MARK_TILE, sMark.x - 8 - cam.x, sMark.y - 8 - cam.y);
 }
 

@@ -257,6 +257,8 @@ SE_MAP = {
     636: (0x111C, "SE_NUM_EFF_SMOKE_4: effect animation #37 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     638: (0x0714, "SE_NUM_EFF_SMOKE_7: effect animation #39 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     639: (0x1101, "SE_NUM_EFF_SMOKE_8: effect animation #41 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
+    633: (0x1F14, "SE_NUM_EVENT_SUB02_ICE_02: the ice around Scizor shatters (EoS s02p0701 se_Play(7956))"),
+    634: (0x1103, "SE_NUM_EFF_SNOW: the Crevice Caves' wind, looped (EoS effect 647's own sound)"),
     640: (0x0715, "SE_NUM_EFF_SMOKE_9: effect animation #42 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     641: (0x0716, "SE_NUM_EFF_SMOKE_10: effect animation #65 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     642: (0x070D, "SE_NUM_EFF_ITYAMON: effect animation #43 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
@@ -619,8 +621,9 @@ SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *rang
 # own. m09a0701 stops it by its id (FANFARE_STOP2).
 SCENE_SE_PLAYERS.update({r: 5 for r in range(490, 507)})   # Sky Peak
 SCENE_SE_PLAYERS[576] = 7
+SCENE_SE_PLAYERS.update({633: 5, 634: 7})   # the ice arc: the shatter, the wind
 # Scene SEs in those slots that loop as EoS's do (the script stops them: se_FadeOut / se_Stop)
-SCENE_SE_LOOPS = {548, 556, 557, 567, 569, 571, 572, 579, 591, 322, 326, 373, 381, 438, 450}
+SCENE_SE_LOOPS = {634, 548, 556, 557, 567, 569, 571, 572, 579, 591, 322, 326, 373, 381, 438, 450}
 # Scene SEs EoS repeats whole until the scene stops it: their sequence has no
 # loop point of its own (EoS's _L name), so it loops from its first tick.
-SCENE_SE_REPEAT = {576}
+SCENE_SE_REPEAT = {576, 634}

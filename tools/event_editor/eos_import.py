@@ -2327,7 +2327,16 @@ class Translator:
         if isinstance(e, tuple) and nm == "NONE" and not (e == ("performer", 3) and getattr(self, "gas", False)):
             rows.append(f"SKY_BUBBLES OFF   # EoS {s.src}" if getattr(self, "rain", False)
                         else f"# eos: {s.src} (nothing on)")
+            if getattr(self, "blizzard", False):
+                rows.append("FANFARE_STOP2 SE_SKY_EFF_SNOW")
+                self.blizzard = False
             self.rain = False
+            return
+        if isinstance(e, tuple) and ival(a[0]) in (647, 648):
+            # the Crevice Caves' blizzard (s02p0101 .. s02p0701): src/sky_bubbles.c
+            rows.append(f"SKY_BUBBLES BLIZZARD   # EoS {s.src}")
+            rows.append("FANFARE_PLAY2 SE_SKY_EFF_SNOW   # the effect's own sound")
+            self.rain = self.blizzard = True
             return
         if isinstance(e, tuple) and self.chapter6b and ival(a[0]) == 244:
             # chapter 6b: Wigglytuff's outburst (m07a1001): EoS bursts effect 244 around the

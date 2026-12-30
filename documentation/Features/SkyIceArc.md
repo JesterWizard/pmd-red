@@ -27,8 +27,6 @@ tale is not retold). Maps: `MAP_SKY_BLIZZARD_ENTRY` (D79P11A) and
 
 - The rest stop before Lower Crevice Cave (D79P21A) and EoS's repeat-visit
   scenes (s02p0401, s02p1001).
-- The silent adventurers in the background, the ice sound effects and the
-  particle effects (Froslass's sparkle, EoS effects 647 and 648).
 - Dungeon music that EoS picks at random is fixed per dungeon.
 
 ## Compared with the DS game
@@ -37,8 +35,13 @@ Scene by scene with `scripts/cloud/compare/side_by_side.py` (EoS started at
 `EVENT_S02_01`, `_02`, `_03`, `_05`, `_07` by `melonds/eos_skip.py`). The pit's
 camera looks 32 px higher than EoS's so the ice block stays on the GBA's
 shorter screen, and EoS's top-screen world maps (`MAP_SKY_WORLD_MAP_6` ..
-`_8`, S01P01A's levels 6 to 8) play after their scenes. The dungeon fights
-were not compared.
+`_8`, S01P01A's levels 6 to 8) play after their scenes, with the dot
+(`worldmap_BlinkMark`) blinking on the new place. The blizzard (EoS effects
+647 and 648, with 647's wind sound) is `SKY_BUBBLES_BLIZZARD`
+(`src/sky_bubbles.c`, `tools/make_sky_snow.py`: EoS's 24 px pattern and speed),
+and the ice around Scizor shatters with EoS's own sound. The other EoS
+adventurers in the scene files are only there for a bigger team and do not
+show with a team of two. The dungeon fights were not compared.
 
 ## Tests
 

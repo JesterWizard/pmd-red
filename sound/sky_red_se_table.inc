@@ -334,8 +334,8 @@ song sky_se_0d18,  5,  5    @ 629: SE_NUM_EFF_ENCORE
 song sky_se_0d19,  5,  5    @ 630: SE_NUM_EFF_ENCORE_2
 song sky_se_070c,  5,  5    @ 631: SE_NUM_EFF_IAIGIRI
 song sky_se_111b,  5,  5    @ 632: SE_NUM_EFF_SMOKE
-song seq_633,  5,  5
-song seq_634,  5,  5
+song sky_se_1f14,  5,  5    @ 633: SE_NUM_EVENT_SUB02_ICE_02
+song sky_se_1103,  7,  7    @ 634: SE_NUM_EFF_SNOW
 song seq_635,  5,  5
 song sky_se_111c,  5,  5    @ 636: SE_NUM_EFF_SMOKE_4
 song seq_637,  5,  5
