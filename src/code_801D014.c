@@ -253,7 +253,7 @@ static void sub_801D220(void)
                     sUnknown_203B250->windows.id[i] = sUnknown_80DBEB0[i];
 
                 sub_8012CAC(&sUnknown_203B250->windows.id[0], sUnknown_203B250->unk68);
-                sUnknown_203B250->windows.id[0].width = 8;
+                sUnknown_203B250->windows.id[0].width = FIELD_MENU_WIDTH;
             }
             break;
         case 1:
@@ -272,7 +272,7 @@ static void sub_801D220(void)
                     sUnknown_203B250->windows.id[i] = sUnknown_80DBEB0[i];
 
                 sub_8012CAC(&sUnknown_203B250->windows.id[0], sUnknown_203B250->unk68);
-                sUnknown_203B250->windows.id[0].width = 8;
+                sUnknown_203B250->windows.id[0].width = FIELD_MENU_WIDTH;
             }
             break;
         default:
@@ -657,7 +657,7 @@ static void sub_801D894(void)
 
     FormatString(location, buffer, buffer + sizeof(buffer), 0);
     location_length = GetStringLineWidth(buffer);
-    x_coord = (128 - location_length) / 2; // Centers the location name
+    x_coord = (FIELD_PLACE_WIDTH * 8 - location_length) / 2; // Centers the location name
     CallPrepareTextbox_8008C54(1);
     sub_80073B8(1);
     PrintStringOnWindow(x_coord, 4, buffer, 1, 0);

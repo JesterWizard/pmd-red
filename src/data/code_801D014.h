@@ -17,6 +17,19 @@ static const WindowTemplate sUnknown_80DBE98 = {
     &sUnknown_80DBE94
 };
 
+/* The field menu's command box and the place name's box beside it. In the sky
+ * build they are EoS's: the commands 72 px with their frame (a 7-tile box, not
+ * Red's 8), then a 16 px gap to the place name. */
+#ifdef SKY_STORY
+#define FIELD_MENU_WIDTH   7
+#define FIELD_PLACE_X      13
+#define FIELD_PLACE_WIDTH  15
+#else
+#define FIELD_MENU_WIDTH   8
+#define FIELD_PLACE_X      12
+#define FIELD_PLACE_WIDTH  16
+#endif
+
 static const WindowTemplate sUnknown_80DBEB0[MAX_WINDOWS] =
 {
     {
@@ -30,8 +43,8 @@ static const WindowTemplate sUnknown_80DBEB0[MAX_WINDOWS] =
     {
         0,
         3,
-        12, 4,
-        16, 2,
+        FIELD_PLACE_X, 4,
+        FIELD_PLACE_WIDTH, 2,
         2, 0,
         NULL
     },
