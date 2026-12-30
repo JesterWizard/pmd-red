@@ -706,16 +706,32 @@ static void sub_801D894(void)
 }
 
 #ifdef SKY_STORY
-/* src: a 2x2-tile icon, one u32 a tile row; dst: the same at 4x4 tiles. */
+/* src: a 2x2-tile icon, one u32 a tile row; dst: the same at 4x4 tiles, its
+ * drawn rows centred top to bottom (each rank's art sits at its own height). */
 static void DoubleRankBadge(u32 *dst, const u32 *src)
 {
     s32 px, py;
+    s32 top = RANK_ICON_H, bottom = 0;
+    s32 shift;
+
+    for (py = 0; py < RANK_ICON_H; py++) {
+        if (src[((py / 8) * 2) * 8 + py % 8] | src[((py / 8) * 2 + 1) * 8 + py % 8]) {
+            if (py < top)
+                top = py;
+            bottom = py + 1;
+        }
+    }
+    shift = RANK_ICON_H - (top + bottom); /* (32 - 2 * height) / 2 - 2 * top */
 
     for (px = 0; px < RANK_ICON_4BPP_LEN * 4; px++)
         dst[px] = 0;
     for (py = 0; py < RANK_ICON_H * 2; py++) {
+        s32 sy = (py - shift) / 2;
+
+        if (py < shift || sy >= RANK_ICON_H)
+            continue;
         for (px = 0; px < RANK_ICON_W * 2; px++) {
-            s32 sx = px / 2, sy = py / 2;
+            s32 sx = px / 2;
             u32 row = src[((sy / 8) * 2 + sx / 8) * 8 + sy % 8];
             u32 colour = (row >> ((sx % 8) * 4)) & 0xF;
 
