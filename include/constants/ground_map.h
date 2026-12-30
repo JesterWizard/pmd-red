@@ -593,6 +593,9 @@ enum GroundMapID
     MAP_SKY_PEAK_STATION_8,  /* EoS D73P28A: Sky Peak 9th station */
     MAP_SKY_BLIZZARD_ENTRY,  /* EoS D79P11A: the foot of Crevice Cave */
     MAP_SKY_CREVICE_PIT,  /* EoS D79P41A: the depths of Crevice Cave */
+    MAP_SKY_WORLD_MAP_6,  /* EoS S01P01A: the world map, level 6 */
+    MAP_SKY_WORLD_MAP_7,  /* EoS S01P01A: the world map, level 7 */
+    MAP_SKY_WORLD_MAP_8,  /* EoS S01P01A: the world map, level 8 */
     MAP_SKY_PEAK_SUMMIT_WAY,  /* EoS D73P29A: Sky Peak summit way */
     MAP_SKY_PEAK_SUMMIT_GROUND,  /* EoS D73P31A: Sky Peak summit */
     MAP_SKY_PEAK_SUMMIT_SLUDGE,  /* EoS D73P41A: Sky Peak summit, fouled */

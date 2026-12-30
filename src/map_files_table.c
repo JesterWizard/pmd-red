@@ -2832,5 +2832,26 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "ED7941Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_WORLD_MAP_6] = {
+        /* s01p01a: the world map, level 6 */
+        .bplFileName = "EW0006A",
+        .bpcFileName = "EW0006Ac",
+        .bmaFileName = "EW0006Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_WORLD_MAP_7] = {
+        /* s01p01a: the world map, level 7 */
+        .bplFileName = "EW0007A",
+        .bpcFileName = "EW0007Ac",
+        .bmaFileName = "EW0007Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_WORLD_MAP_8] = {
+        /* s01p01a: the world map, level 8 */
+        .bplFileName = "EW0008A",
+        .bpcFileName = "EW0008Ac",
+        .bmaFileName = "EW0008Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

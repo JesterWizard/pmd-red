@@ -69,6 +69,9 @@ static bool8 IsWorldMap(s32 mapId)
     case MAP_SKY_WORLD_MAP_3:
     case MAP_SKY_WORLD_MAP_4:
     case MAP_SKY_WORLD_MAP_5:
+    case MAP_SKY_WORLD_MAP_6:
+    case MAP_SKY_WORLD_MAP_7:
+    case MAP_SKY_WORLD_MAP_8:
     case MAP_SKY_WORLD_MAP_CH9:
     case MAP_SKY_WORLD_MAP_CH11:
         return TRUE;
@@ -120,7 +123,7 @@ static void CloudsStop(void)
 
 void SkyWorldMap_PartClouds(s32 level)
 {
-    if (level < 2 || level > 4 || gGroundMapAction == NULL)
+    if (level < 2 || (level > 4 && level != 7) || gGroundMapAction == NULL)
         return;
     sCloudPhase = CLOUD_PART;
     sCloudLevel = level;
@@ -197,6 +200,10 @@ static void CloudsDraw(void)
     default:
         blocks = sCloudBlocks4;
         count = ARRAY_COUNT(sCloudBlocks4);
+        break;
+    case 7:
+        blocks = sCloudBlocks7;
+        count = ARRAY_COUNT(sCloudBlocks7);
         break;
     }
     CloudTiles(level);

@@ -31,8 +31,9 @@ def split(s: str, group: int, new_group: int, select_map: str, to_end: bool = Fa
     level = [ln for ln in tail if ln.startswith("    SKY_CHANGE_GROUND") and "worldmap_SetLevel" in ln
              and not ln.startswith(f"    SKY_CHANGE_GROUND map={select_map} ")]
     camera = [ln for ln in tail if ln.startswith("    SKY_CAMERA_SET")][:1]
-    change = next(k for k, ln in enumerate(tail) if "worldmap_ChangeLevel" in ln)
-    rest = [ln for ln in tail[change:] if ln not in camera and not ln.startswith("    # eos: worldmap_SetCamera")]
+    change = next((k for k, ln in enumerate(tail) if "worldmap_ChangeLevel" in ln), None)
+    rest = [ln for ln in tail[change or 0:] if ln not in camera and not ln.startswith("    # eos: worldmap_SetCamera")
+            and not (change is None and ln.startswith("    SKY_CHANGE_GROUND"))]
     body = [f"script g{new_group}_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   "
             f"# EoS's top screen at group {group}'s end: the world map (tools/event_editor/world_map_tail.py)",
             "    DEBUGINFO", "    SET_PLACE_MODE 1", "    FADE_OUT wait=TRUE frames=0",

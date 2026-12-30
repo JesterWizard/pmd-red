@@ -2,15 +2,15 @@
 
 After Sky Peak is cleansed (`SCENARIO_MAIN` 29,31), walking south from the Sky
 Peak crossroads (to Treasure Town) plays Mr. Mime's tale of the lost explorer
-Scizor. Events: `src/data/ground/sky/sky_ice_events.h`. Scenes: groups 78-84 of
+Scizor. Events: `src/data/ground/sky/sky_ice_events.h`. Scenes: groups 78-86 of
 `events/sky/scenes/sky_d13p02_scenes.scene`, written by
 `tools/event_editor/icearc/scenes.py` (run after `skypeak/epilogue.py`).
 
 | Step | What plays | Scenario after |
 |---|---|---|
-| Mr. Mime (78) | "Set out for Blizzard Island?" (No goes back to town) | 29,33 |
+| Mr. Mime (78), the world map (85) | the clouds part over the Icy Area; "Set out for Blizzard Island?" (No goes back to town) | 29,33 |
 | Blizzard Island | 20 floors, climbing (Red's `DUNGEON_ROCK_PATH` slot) | |
-| Its far side (79, 80) | the chasm, Crevice Cave | 29,35 |
+| Its far side (79, the world map 86, 80) | the chasm, the save statue, Crevice Cave marked | 29,35 |
 | Crevice Cave | descending (`DUNGEON_SNOW_PATH`) | |
 | Lower Crevice Cave | descending (`DUNGEON_MT_FARAWAY`) | |
 | Crevice Cave Pit (81, or 82 on a retry) | Froslass, then the fight (`DUNGEON_MT_FREEZE_PEAK_2`) | 29,37 |
@@ -27,10 +27,18 @@ tale is not retold). Maps: `MAP_SKY_BLIZZARD_ENTRY` (D79P11A) and
 
 - The rest stop before Lower Crevice Cave (D79P21A) and EoS's repeat-visit
   scenes (s02p0401, s02p1001).
-- The silent adventurers in the background, the ice pillars in the Pit, the ice
-  sound effects and the particle effects.
+- The silent adventurers in the background, the ice sound effects and the
+  particle effects (Froslass's sparkle, EoS effects 647 and 648).
 - Dungeon music that EoS picks at random is fixed per dungeon.
-- Not compared side by side with the DS game.
+
+## Compared with the DS game
+
+Scene by scene with `scripts/cloud/compare/side_by_side.py` (EoS started at
+`EVENT_S02_01`, `_02`, `_03`, `_05`, `_07` by `melonds/eos_skip.py`). The pit's
+camera looks 32 px higher than EoS's so the ice block stays on the GBA's
+shorter screen, and EoS's top-screen world maps (`MAP_SKY_WORLD_MAP_6` ..
+`_8`, S01P01A's levels 6 to 8) play after their scenes. The dungeon fights
+were not compared.
 
 ## Tests
 

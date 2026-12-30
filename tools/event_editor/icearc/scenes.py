@@ -16,6 +16,9 @@ _spec = importlib.util.spec_from_file_location("ch16_station", ROOT / "tools/eve
 C16 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(C16)
 E = C16.E
+_wmt = importlib.util.spec_from_file_location("world_map_tail", ROOT / "tools/event_editor/world_map_tail.py")
+WMT = importlib.util.module_from_spec(_wmt)
+_wmt.loader.exec_module(WMT)
 
 FIRST_GROUP = 78
 SCRIPTS = ("P01P01A/s02p0101",    # 78: Mr. Mime's tale, in Treasure Town
@@ -62,20 +65,21 @@ def clean(s):
         s = walkers(s, f"g{FIRST_GROUP + n}")
     s = s.replace("    FANFARE_PLAY2 SE_SKY_EVENT_SUB02_ICE_02", "    # eos: not converted: se_Play SE_SKY_EVENT_SUB02_ICE_02")
     s = s.replace("\n    WAIT_FANFARE2 SE_SKY_EVENT_SUB02_ICE_02", "")
-    # EoS's ice props on the pit's picture (objects d79p41a1: not converted, as
-    # Sky Peak's cleansing objects)
-    s = re.sub(r"\nscript g\d+_s\d+_obj\d+_d79p41a1\b.*?\nend\n", "", s, flags=re.S)
-    s = re.sub(r"\nobjects g\d+_s\d+_objs\n.*?\nend\n", "", s, flags=re.S)
-    s = re.sub(r"\n    sector objects=g\d+_s\d+_objs(?=\n)", "", s)
-    s = re.sub(r" objects=g\d+_s\d+_objs", "", s)
-    # Scizor stands three tiles above Froslass: the GBA's shorter screen looks
-    # 24 px higher than EoS's camera so they are in view (the white covers the cut)
-    s = re.sub(r"(\nscript g83_s0_station .*?SKY_CAMERA_SET x=184 y=)160", r"\g<1>136", s, count=1, flags=re.S)
-    # the Pit's ice pillars were group 83's sector 2: Scizor's sector moves up
-    s = s.replace("SELECT_LIVES group=-1 sector=3   # EoS supervision_Acting(3)\n    FANFARE_PLAY2 466",
-                  "SELECT_LIVES group=-1 sector=2   # EoS supervision_Acting(3)\n    FANFARE_PLAY2 466")
-    s = re.sub(r"\n    SELECT_OBJECTS[^\n]*", "", s)
-    s = re.sub(r"\n    (?:AWAIT_CUE\w*|ALERT_CUE)[^\n]*D79P41A1\w*[^\n]*", "", s)
+    # the ice block and Scizor stand at the top of the pit: the GBA's shorter
+    # screen looks 32 px higher than EoS's camera so they are in view
+    for g in (81, 82, 83):
+        s = re.sub(rf"(\nscript g{g}_s0_station .*?SKY_CAMERA_SET x=184 y=)160", r"\g<1>128", s, count=1, flags=re.S)
+    # group 80 goes on where group 79's pan ended (the world map between them
+    # reloads the map)
+    s = re.sub(r"(\nscript g80_s0_station .*?SELECT_ENTITIES [^\n]*\n)", r"\1    SKY_CAMERA_SET x=188 y=220\n", s, count=1, flags=re.S)
+    # ... and the team stands where group 79's walk ended (the map reloads)
+    s = re.sub(r"(\nactors g80_s0_lives\n(?:    actor [^\n]*\n)+)",
+               lambda m: m[1].replace("y=52.5", "y=34.5"), s)
+    # D79P11A's save statue (EoS's supervision_StationCommon(0), OBJECT001)
+    for g in (79, 80):
+        s = re.sub(rf"(\nsectors g{g}\n    sector[^\n]*?)( station=\d+)", rf"\1 objects=g{g}_s0_statue\2", s)
+        s = re.sub(rf"(\n# group {g}: [^\n]*\n# -+\n)",
+                   rf"\1\nobjects g{g}_s0_statue\n    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=27 y=45\nend\n", s)
     s = re.sub(r"    # TODO eos: (SetEffect<|worldmap_|dungeon_mode\(|supervision_ExecuteCommon)([^\n]*)",
                r"    # eos: \1\2 (nothing on the GBA)", s)
     s = re.sub(r"    # TODO eos: (main_Enter\w+\([^\n]*)", r"    # eos: \1 (the event script)", s)
@@ -84,9 +88,29 @@ def clean(s):
     return s
 
 
+def world_maps(s):
+    """The clouds parting over the Icy Area (Mr. Mime's tale) and the Crevice
+    Cave mark (the chasm): EoS's top screen, as groups of their own."""
+    s = WMT.split(s, group=78, new_group=85, select_map="SKY_WORLD_MAP_6")
+    s = WMT.split(s, group=79, new_group=86, select_map="SKY_WORLD_MAP_8")
+    # EoS resets the panel after the top screen goes: nothing on the GBA
+    # the text box covers the bottom of the map: the arrow is seen first
+    s = re.sub(r"(\n    SKY_WORLD_MARK what=2 x=(?:75|83) [^\n]*)", r"\1\n    WAIT 60", s)
+    # group 78's end faded the text layer: its messages need it back
+    s = re.sub(r"(\nscript g85_s0_station .*?\n    FADE_IN wait=TRUE frames=30\n)",
+               r"\1    FADE2_IN wait=TRUE frames=0\n", s, count=1, flags=re.S)
+    for g in (78, 79):   # (the world map follows: the scene does not fade back in)
+        a = s.index(f"script g{g}_s0_station ")
+        b = s.index("\nend\n", a)
+        st = re.sub(r"\n    SKY_CHANGE_GROUND map=SKY_WORLD_MAP_\d[^\n]*", "", s[a:b])
+        head, mode, tail = st.partition("    # eos: dungeon_mode(")
+        s = s[:a] + head + mode + re.sub(r"\n    FADE2?_IN [^\n]*", "", tail) + s[b:]
+    return s
+
+
 def strip(main):
     """The file without the arc's groups."""
-    for n in range(len(SCRIPTS)):
+    for n in range(len(SCRIPTS) + 2):
         g = FIRST_GROUP + n
         main = re.sub(rf"\n# -+\n# group {g}: .*?(?=\n# -+\n# group |\nstations\n)", "", main, flags=re.S)
         main = re.sub(rf"\nsectors g{g}\n.*?\nend\n", "", main, flags=re.S)
@@ -116,7 +140,7 @@ def main():
         name = line.split()[1]
         if not re.search(rf"^#define {name} ", main_text, re.M):
             main_text = main_text.replace("#define NPC_PLAYER 0\n", f"#define NPC_PLAYER 0\n{line}\n", 1)
-    SCENES.write_text(merge(main_text, chunk))
+    SCENES.write_text(world_maps(merge(main_text, chunk)))
 
 
 if __name__ == "__main__":

@@ -5,13 +5,14 @@
  * the question; Blizzard Island (EoS 46), Crevice Cave (47), Lower Crevice
  * Cave (48) and the pit (49, Froslass) follow one another with their scenes
  * between. Beaten, the team is back at the crossroads; the way south asks
- * again, from the island. Scenes: gs208 groups 78..84.
+ * again, from the island. Scenes: gs208 groups 78..86.
  */
 static const struct ScriptCommand s_script_SKY_ICE_START[] = {
     DEBUGINFO_O(14485),
     SET_PLACE_MODE(1),
     JUMPIF_SCENE_GT(SCENARIO_MAIN, 29, 32, /* to label */ 1),
     EXECUTE_SUBSTATION(MAP_SKY_CROSSROADS_PEAK, 78, 0),           /* s02p0101: to (29, 33) */
+    EXECUTE_SUBSTATION(MAP_SKY_WORLD_MAP_6, 85, 0),               /* the clouds part over the Icy Area */
   LABEL(1),
     ASK2(FALSE, /*default*/ -1, /* speaker */ -1, _("{CENTER_ALIGN}Set out for Blizzard Island?")),
     CHOICE(/* label */ 2, _("Yes")),
@@ -45,6 +46,7 @@ static const struct ScriptCommand s_script_SKY_ICE_GETOUT[] = {
     SKY_CH3_FREE_ROAM(MAP_SKY_CROSSROADS_PEAK, 1),
   LABEL(46),   /* Blizzard Island crossed */
     EXECUTE_SUBSTATION(MAP_SKY_BLIZZARD_ENTRY, 79, 0),            /* s02p0201: to (29, 35) */
+    EXECUTE_SUBSTATION(MAP_SKY_WORLD_MAP_8, 86, 0),               /* Crevice Cave on the map */
     EXECUTE_SUBSTATION(MAP_SKY_BLIZZARD_ENTRY, 80, 0),            /* s02p0301 */
     NEXT_DUNGEON(30, SCRIPT_DUNGEON_SNOW_PATH),                   /* EoS 47 */
     HALT,

@@ -153,4 +153,5 @@
 #include "data/ornament/peakprop6.h"
 #include "data/ornament/peakprop7.h"
 #include "data/ornament/peakfire.h"
+#include "data/ornament/iceblock.h"
 #endif

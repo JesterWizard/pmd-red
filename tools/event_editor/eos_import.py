@@ -322,6 +322,7 @@ OBJECTS = {
     "d73p28a8": "SKY_OBJ_PEAK_PROP_6",
     "d73p28a9": "SKY_OBJ_PEAK_PROP_7",
     "p19p02a1": "SKY_OBJ_PEAK_CAMPFIRE",
+    "d79p41a1": "SKY_OBJ_ICE_BLOCK",
 }
 
 # script actor -> the SSA actor standing in for it (m03d0312 places NPC_TEST001 for Kecleon)
@@ -391,9 +392,13 @@ WORLD_MAP_MARKS = {184: (211, 179),   # Treasure Town
                    188: (163, 131), 35: (363, 107),
                    # chapter 18's (placement (196, 156), less 1): the expedition's
                    # destination across the sea (m23a0101: SetMark(184) then (36))
-                   36: (195, 155)}
+                   36: (195, 155),
+                   # the ice arc's (MAP_MARKER_PLACEMENTS 47, 48, less 1): Blizzard
+                   # Island and Crevice Cave
+                   47: (75, 275), 48: (83, 291)}
 # EoS's world map levels after the first (S01P01A's panels, row by row: SkyChapter11.md)
-WORLD_MAP_LEVELS = {2: "SKY_WORLD_MAP_2", 3: "SKY_WORLD_MAP_3", 4: "SKY_WORLD_MAP_4", 5: "SKY_WORLD_MAP_5"}
+WORLD_MAP_LEVELS = {2: "SKY_WORLD_MAP_2", 3: "SKY_WORLD_MAP_3", 4: "SKY_WORLD_MAP_4", 5: "SKY_WORLD_MAP_5",
+                    6: "SKY_WORLD_MAP_6", 7: "SKY_WORLD_MAP_7", 8: "SKY_WORLD_MAP_8"}
 LEVELS.update({"S01P01A": "SKY_WORLD_MAP", "S02P01A": "SKY_THAT_SHAPE"})
 # chapter cards a chapter's own station plays (c00a0201's back_SetBanner2 by scenario)
 CARDS = {3: "The Scream", 4: "The Gatekeepers", 5: "The First Official Exploration", 6: "Team Skull",

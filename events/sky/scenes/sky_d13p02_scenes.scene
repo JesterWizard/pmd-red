@@ -14654,30 +14654,8 @@ script g78_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE_OUT wait=TRUE frames=15
     FADE2_OUT wait=TRUE frames=0
     # eos: CallCommon(CORO_FADE_OUT_ALL_AFTER) (the scene's end)
-    # eos: worldmap_SetMode(3); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
-    # eos: worldmap_SetLevel(6); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
-    # eos: back2_SetMode(3); (the top screen)
-    # eos: WaitSubScreen(); (the top screen)
-    # eos: worldmap_ChangeLevel(7); (no panel of the GBA's for level 7)
-    # eos: worldmap_SetCamera(47); (nothing on the GBA)
-    # eos: WaitSubScreen(); (the top screen)
-    MSG_INSTANT text="{CENTER_ALIGN}The clouds lifted over the\n{CENTER_ALIGN}Icy Area and its vicinities!"   # EoS message_Mail
-    MSG_INSTANT text="{CENTER_ALIGN}And..."   # EoS message_Mail
-    TEXTBOX_CLEAR
-    # eos: worldmap_BlinkMark(47); (nothing on the GBA)
-    # eos: worldmap_SetArrow(47); (nothing on the GBA)
-    FANFARE_PLAY 205   # EoS me_Play(6)
-    MSG_INSTANT text="{CENTER_ALIGN}You can now go to\n{CENTER_ALIGN}Blizzard Island!"   # EoS message_Mail
-    WAIT_FANFARE1 205
-    TEXTBOX_CLEAR
-    # eos: screen2_FadeOut(1, 15); (the top screen)
-    # eos: back2_SetMode(0); (the top screen)
     # eos: dungeon_mode(46) = DMODE_OPEN;   (script variable) (nothing on the GBA)
     # eos: CallCommon(CORO_FADE_OUT_ALL_BEFORE) (EoS's top screen: nothing on the GBA)
-    FADE_IN wait=TRUE frames=30
-    FADE2_IN wait=TRUE frames=0   # the text layer (screen_FadeOutAll faded it)
-    FADE2_IN wait=TRUE frames=0
-    # eos: worldmap_SetLevel(8); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
     RET
 end
 
@@ -14723,6 +14701,10 @@ end
 # group 79: EoS s02p0201 (D79P11A)
 # ------------------------------------------------------------------------
 
+objects g79_s0_statue
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=27 y=45
+end
+
 script g79_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
@@ -14757,22 +14739,7 @@ script g79_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     TEXTBOX_CLEAR
     BGM_FADEOUT 60
     FADE_OUT wait=TRUE frames=30
-    # eos: worldmap_SetMode(4); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
-    # eos: worldmap_SetLevel(8); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
-    # eos: back2_SetMode(3); (the top screen)
-    # eos: WaitSubScreen(); (the top screen)
-    # eos: worldmap_SetCamera(48); (nothing on the GBA)
-    # eos: worldmap_SetArrow(48); (nothing on the GBA)
-    # eos: worldmap_BlinkMark(48); (nothing on the GBA)
-    WAIT 30
-    FANFARE_PLAY 205   # EoS me_Play(6)
-    MSG_INSTANT text="{CENTER_ALIGN}You can now enter\n{CENTER_ALIGN}Crevice Cave!"   # EoS message_Mail
-    WAIT_FANFARE1 205
-    TEXTBOX_CLEAR
-    # eos: screen2_FadeOut(1, 15); (the top screen)
-    # eos: back2_SetMode(0); (the top screen)
     # eos: dungeon_mode(47) = DMODE_OPEN;   (script variable) (nothing on the GBA)
-    FADE_IN wait=TRUE frames=30
     BGM_SWITCH SKY_IN_THE_DEPTHS_OF_THE_PIT
     RET
 end
@@ -14810,12 +14777,17 @@ end
 # group 80: EoS s02p0301 (D79P11A)
 # ------------------------------------------------------------------------
 
+objects g80_s0_statue
+    object kind=SKY_OBJ_KANGASKHAN_ROCK w=2 h=1 x=27 y=45
+end
+
 script g80_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
     FADE_OUT wait=TRUE frames=0
     SELECT_MAP SKY_BLIZZARD_ENTRY   # EoS: the scene goes on on the map as it is
     SELECT_ENTITIES group=-1 sector=0   # (its layer 0: who is there)
+    SKY_CAMERA_SET x=188 y=220
     FADE_IN wait=TRUE frames=0
     SET_PLACE_MODE 4
     BGM_SWITCH SKY_IN_THE_DEPTHS_OF_THE_PIT
@@ -14879,8 +14851,8 @@ script g80_s0_partner   # EoS actor the partner
 end
 
 actors g80_s0_lives
-    actor kind=0 facing=NORTH x=37.5 y=52.5 script=g80_s0_player_appoint
-    actor kind=34 facing=NORTH x=34.5 y=52.5 script=g80_s0_partner
+    actor kind=0 facing=NORTH x=37.5 y=34.5 script=g80_s0_player_appoint
+    actor kind=34 facing=NORTH x=34.5 y=34.5 script=g80_s0_partner
 end
 
 # ------------------------------------------------------------------------
@@ -14902,7 +14874,7 @@ script g81_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SCENARIO_CALC SCENARIO_MAIN 29 37   # EoS scenario numbers
     SELECT_MAP SKY_CREVICE_PIT
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
-    SKY_CAMERA_SET x=184 y=160   # EoS camera_SetMyself<performer 0>
+    SKY_CAMERA_SET x=184 y=128   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=30
     AWAIT_CUE_COND 64 0   # -> PLAYER_APPOINT (waits until it is ready)
     WAIT 5
@@ -15037,6 +15009,12 @@ script g81_s0_partner   # EoS actor the partner
     HALT
 end
 
+script g81_s0_obj0_d79p41a1   # EoS object D79P41A1_91, layer 0
+    DEBUGINFO
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g81_s1_yukimenoko   # EoS actor NPC_YUKIMENOKO, layer 1
     DEBUGINFO
     SELECT_ANIMATION 2
@@ -15048,6 +15026,10 @@ end
 actors g81_s0_lives
     actor kind=0 facing=NORTH x=37.5 y=46.5 script=g81_s0_player_appoint
     actor kind=34 facing=NORTH x=34.5 y=46.5 script=g81_s0_partner
+end
+
+objects g81_s0_objs
+    object kind=SKY_OBJ_ICE_BLOCK w=2 h=1 x=37.5 y=20.5 script=g81_s0_obj0_d79p41a1   # EoS D79P41A1_91
 end
 
 actors g81_s1_lives
@@ -15073,7 +15055,7 @@ script g82_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 15
     SELECT_MAP SKY_CREVICE_PIT
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
-    SKY_CAMERA_SET x=184 y=160   # EoS camera_SetMyself<performer 0>
+    SKY_CAMERA_SET x=184 y=128   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=30
     WAIT 30
     FANFARE_PLAY 214   # EoS me_Play(10)
@@ -15170,6 +15152,12 @@ script g82_s0_partner   # EoS actor the partner
     HALT
 end
 
+script g82_s0_obj0_d79p41a1   # EoS object D79P41A1_91, layer 0
+    DEBUGINFO
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    HALT
+end
+
 script g82_s1_yukimenoko   # EoS actor NPC_YUKIMENOKO, layer 1
     DEBUGINFO
     SELECT_ANIMATION 2
@@ -15181,6 +15169,10 @@ end
 actors g82_s0_lives
     actor kind=0 facing=NORTH x=37.5 y=27.5 script=g82_s0_player_appoint
     actor kind=34 facing=NORTH x=34.5 y=27.5 script=g82_s0_partner
+end
+
+objects g82_s0_objs
+    object kind=SKY_OBJ_ICE_BLOCK w=2 h=1 x=37.5 y=20.5 script=g82_s0_obj0_d79p41a1   # EoS D79P41A1_91
 end
 
 actors g82_s1_lives
@@ -15202,7 +15194,7 @@ script g83_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_CREVICE_PIT
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
-    SKY_CAMERA_SET x=184 y=136   # EoS camera_SetMyself<performer 0>
+    SKY_CAMERA_SET x=184 y=128   # EoS camera_SetMyself<performer 0>
     AWAIT_CUE_COND 64 0   # -> YUKIMENOKO (waits until it is ready)
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
@@ -15223,9 +15215,14 @@ script g83_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FADE2_IN wait=TRUE frames=0
     WAIT 60
     # eos: not converted: se_Play SE_SKY_EVENT_SUB02_ICE_02   # EoS se_Play(7956) = SE_NUM_EVENT_SUB02_ICE_02: not converted yet
+    AWAIT_CUE_COND 66 0   # -> D79P41A1_91 (waits until it is ready)
     WAIT 2   # (the deleted objects are gone)
+    SELECT_OBJECTS group=-1 sector=2   # EoS supervision_Acting(2)
+    AWAIT_CUE_COND 68 0   # -> D79P41A1_92 (waits until it is ready)
+    AWAIT_CUE 69   # <- D79P41A1_92 done
+    ALERT_CUE 68   # -> D79P41A1_92
     # eos: supervision_RemoveActing(2);
-    SELECT_LIVES group=-1 sector=2   # EoS supervision_Acting(3)
+    SELECT_LIVES group=-1 sector=3   # EoS supervision_Acting(3)
     FANFARE_PLAY2 466   # EoS se_Play(8967)
     AWAIT_CUE_COND 70 0   # -> PLAYER_APPOINT (waits until it is ready)
     WAIT 5
@@ -15305,6 +15302,13 @@ script g83_s0_partner   # EoS actor the partner
     HALT
 end
 
+script g83_s0_obj0_d79p41a1   # EoS object D79P41A1_91, layer 0
+    DEBUGINFO
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    END_DELETE
+end
+
 script g83_s1_yukimenoko   # EoS actor NPC_YUKIMENOKO, layer 1
     DEBUGINFO
     SELECT_ANIMATION 2
@@ -15316,6 +15320,17 @@ script g83_s1_yukimenoko   # EoS actor NPC_YUKIMENOKO, layer 1
     EMOTION_EFFECT SHOCK
     AWAIT_CUE 64
     END_DELETE   # EoS supervision_RemoveActing(1)
+end
+
+script g83_s2_obj0_d79p41a1   # EoS object D79P41A1_92, layer 2
+    DEBUGINFO
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    SELECT_ANIMATION 4   # EoS SetAnimation(18): opens once and stays open (0x1001)
+    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    END_DELETE   # EoS supervision_RemoveActing(2)
 end
 
 script g83_s3_hassamu   # EoS actor NPC_HASSAMU, layer 3
@@ -15370,8 +15385,16 @@ actors g83_s0_lives
     actor kind=34 facing=NORTH x=34.5 y=28.5 script=g83_s0_partner
 end
 
+objects g83_s0_objs
+    object kind=SKY_OBJ_ICE_BLOCK w=2 h=1 x=37.5 y=20.5 script=g83_s0_obj0_d79p41a1   # EoS D79P41A1_91
+end
+
 actors g83_s1_lives
     actor kind=SKY_LIVES_YUKIMENOKO facing=SOUTH x=37.5 y=23.5 script=g83_s1_yukimenoko   # EoS NPC_YUKIMENOKO
+end
+
+objects g83_s2_objs
+    object kind=SKY_OBJ_ICE_BLOCK w=2 h=1 x=37.5 y=20.5 script=g83_s2_obj0_d79p41a1   # EoS D79P41A1_92
 end
 
 actors g83_s3_lives
@@ -15614,6 +15637,72 @@ actors g84_s0_lives
     actor kind=SKY_LIVES_HASSAMU facing=SOUTH x=26.5 y=22.5 script=g84_s0_hassamu   # EoS NPC_HASSAMU
 end
 
+# ------------------------------------------------------------------------
+# group 85: the world map at group 78's end (EoS's top screen)
+# ------------------------------------------------------------------------
+
+script g85_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   # EoS's top screen at group 78's end: the world map (tools/event_editor/world_map_tail.py)
+    DEBUGINFO
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    SELECT_MAP SKY_WORLD_MAP_6
+    SKY_CAMERA_SET x=0 y=176   # EoS worldmap_SetCamera(47);
+    SET_PLACE_MODE 4
+    FADE_IN wait=TRUE frames=30
+    FADE2_IN wait=TRUE frames=0
+    WAIT 30
+    SKY_CLOUDS_PART level=7   # EoS worldmap_ChangeLevel(7);
+    WAIT 40
+    SKY_CHANGE_GROUND map=SKY_WORLD_MAP_7   # S01P01A's level-7 panel
+    SKY_CAMERA_SET x=0 y=176   # EoS worldmap_SetCamera(47);
+    WAIT 40
+    # eos: WaitSubScreen(); (the top screen)
+    MSG_INSTANT text="{CENTER_ALIGN}The clouds lifted over the\n{CENTER_ALIGN}Icy Area and its vicinities!"   # EoS message_Mail
+    MSG_INSTANT text="{CENTER_ALIGN}And..."   # EoS message_Mail
+    TEXTBOX_CLEAR
+    # eos: worldmap_BlinkMark(47); (nothing on the GBA)
+    SKY_WORLD_MARK what=2 x=75 y=275   # EoS worldmap_SetArrow(47);
+    WAIT 60
+    FANFARE_PLAY 205   # EoS me_Play(6)
+    MSG_INSTANT text="{CENTER_ALIGN}You can now go to\n{CENTER_ALIGN}Blizzard Island!"   # EoS message_Mail
+    WAIT_FANFARE1 205
+    TEXTBOX_CLEAR
+    # eos: screen2_FadeOut(1, 15); (the top screen)
+    # eos: back2_SetMode(0); (the top screen)
+    FADE_OUT wait=TRUE frames=15   # EoS screen2_FadeOut(1, 15): the world map goes
+    RET
+end
+
+# ------------------------------------------------------------------------
+# group 86: the world map at group 79's end (EoS's top screen)
+# ------------------------------------------------------------------------
+
+script g86_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07   # EoS's top screen at group 79's end: the world map (tools/event_editor/world_map_tail.py)
+    DEBUGINFO
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    SELECT_MAP SKY_WORLD_MAP_8
+    SKY_CAMERA_SET x=0 y=176   # EoS worldmap_SetCamera(48);
+    SET_PLACE_MODE 4
+    FADE_IN wait=TRUE frames=30
+    WAIT 30
+    # eos: worldmap_SetMode(4); (MAP_SKY_WORLD_MAP is the level-1 panel: S01P01A's first)
+    # eos: back2_SetMode(3); (the top screen)
+    # eos: WaitSubScreen(); (the top screen)
+    SKY_WORLD_MARK what=2 x=83 y=291   # EoS worldmap_SetArrow(48);
+    WAIT 60
+    # eos: worldmap_BlinkMark(48); (nothing on the GBA)
+    WAIT 30
+    FANFARE_PLAY 205   # EoS me_Play(6)
+    MSG_INSTANT text="{CENTER_ALIGN}You can now enter\n{CENTER_ALIGN}Crevice Cave!"   # EoS message_Mail
+    WAIT_FANFARE1 205
+    TEXTBOX_CLEAR
+    # eos: screen2_FadeOut(1, 15); (the top screen)
+    # eos: back2_SetMode(0); (the top screen)
+    FADE_OUT wait=TRUE frames=15   # EoS screen2_FadeOut(1, 15): the world map goes
+    RET
+end
+
 stations
     g0_s0_station
     g1_s0_station
@@ -15700,6 +15789,8 @@ stations
     g82_s0_station
     g83_s0_station
     g84_s0_station
+    g85_s0_station
+    g86_s0_station
 end
 
 sectors g0
@@ -16192,31 +16283,40 @@ sectors g78
 end
 
 sectors g79
-    sector actors=g79_s0_lives station=79
+    sector actors=g79_s0_lives objects=g79_s0_statue station=79
 end
 
 sectors g80
-    sector actors=g80_s0_lives station=80
+    sector actors=g80_s0_lives objects=g80_s0_statue station=80
 end
 
 sectors g81
-    sector actors=g81_s0_lives station=81
+    sector actors=g81_s0_lives objects=g81_s0_objs station=81
     sector actors=g81_s1_lives
 end
 
 sectors g82
-    sector actors=g82_s0_lives station=82
+    sector actors=g82_s0_lives objects=g82_s0_objs station=82
     sector actors=g82_s1_lives
 end
 
 sectors g83
-    sector actors=g83_s0_lives station=83
+    sector actors=g83_s0_lives objects=g83_s0_objs station=83
     sector actors=g83_s1_lives
+    sector objects=g83_s2_objs
     sector actors=g83_s3_lives
 end
 
 sectors g84
     sector actors=g84_s0_lives station=84
+end
+
+sectors g85
+    sector station=85
+end
+
+sectors g86
+    sector station=86
 end
 
 groups
@@ -16305,4 +16405,6 @@ groups
     g82
     g83
     g84
+    g85
+    g86
 end

@@ -1154,6 +1154,15 @@ extern const u8 gFileED7911Am[];
 extern const u8 gFileED7941A[];
 extern const u8 gFileED7941Ac[];
 extern const u8 gFileED7941Am[];
+extern const u8 gFileEW0006A[];
+extern const u8 gFileEW0006Ac[];
+extern const u8 gFileEW0006Am[];
+extern const u8 gFileEW0007A[];
+extern const u8 gFileEW0007Ac[];
+extern const u8 gFileEW0007Am[];
+extern const u8 gFileEW0008A[];
+extern const u8 gFileEW0008Ac[];
+extern const u8 gFileEW0008Am[];
 #endif
 
 const File gGroundFiles[GROUND_FILES_COUNT] = {
@@ -3592,13 +3601,22 @@ const File gGroundFiles[GROUND_FILES_COUNT] = {
     [991] = { "EW0005A", &gFileES0101A, }, /* alias: data/map_bg/EW0005A.bpl */
     [992] = { "EW0005Ac", &gFileEW0005Ac, },
     [993] = { "EW0005Am", &gFileEW0005Am, },
-    [994] = { "EX1602A", &gFileEX1602A, },
-    [995] = { "EX1602A1", &gFileEX1602A1, },
-    [996] = { "EX1602Ac", &gFileEX1602Ac, },
-    [997] = { "EX1602Am", &gFileEX1602Am, },
-    [998] = { "EX1703A", &gFileEX1703A, },
-    [999] = { "EX1703Ac", &gFileEX1703Ac, },
-    [1000] = { "EX1703Am", &gFileEX1703Am, },
+    [994] = { "EW0006A", &gFileEW0006A, },
+    [995] = { "EW0006Ac", &gFileEW0006Ac, },
+    [996] = { "EW0006Am", &gFileEW0006Am, },
+    [997] = { "EW0007A", &gFileEW0007A, },
+    [998] = { "EW0007Ac", &gFileEW0007Ac, },
+    [999] = { "EW0007Am", &gFileEW0007Am, },
+    [1000] = { "EW0008A", &gFileEW0008A, },
+    [1001] = { "EW0008Ac", &gFileEW0008Ac, },
+    [1002] = { "EW0008Am", &gFileEW0008Am, },
+    [1003] = { "EX1602A", &gFileEX1602A, },
+    [1004] = { "EX1602A1", &gFileEX1602A1, },
+    [1005] = { "EX1602Ac", &gFileEX1602Ac, },
+    [1006] = { "EX1602Am", &gFileEX1602Am, },
+    [1007] = { "EX1703A", &gFileEX1703A, },
+    [1008] = { "EX1703Ac", &gFileEX1703Ac, },
+    [1009] = { "EX1703Am", &gFileEX1703Am, },
 #endif
 #ifdef SKY_STORY
     [396 + SKY_GROUND_FILES] = { "H01P01", &gFileED0111A, }, /* sky: Red story file not linked */

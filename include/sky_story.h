@@ -166,6 +166,7 @@
 #define SKY_OBJ_PEAK_PROP_6      199 /* EoS GROUND/d73p28a8.wan: Sky Peak station prop */
 #define SKY_OBJ_PEAK_PROP_7      200 /* EoS GROUND/d73p28a9.wan: Sky Peak station prop */
 #define SKY_OBJ_PEAK_CAMPFIRE    201 /* EoS GROUND/p19p02a1.wan: Sky Peak 8th station campfire */
+#define SKY_OBJ_ICE_BLOCK        202 /* EoS GROUND/d79p41a1.wan: Crevice Cave Pit: Scizor frozen in an ice block */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148

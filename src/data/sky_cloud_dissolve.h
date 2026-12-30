@@ -119,3 +119,15 @@ static const struct SkyCloudBlock sCloudBlocks4[] = {
     {34, 7, 0},
     {5, 9, 0},
 };
+
+static const struct SkyCloudBlock sCloudBlocks7[] = {
+    {0, 24, 3},
+    {8, 24, 3},
+    {16, 24, 3},
+    {0, 32, 3},
+    {8, 32, 3},
+    {16, 32, 3},
+    {0, 40, 3},
+    {8, 40, 3},
+    {16, 40, 3},
+};

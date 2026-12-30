@@ -125,6 +125,7 @@ const char *const gUnknown_81178F4[] = {
     "p14p01a1c", /* 118: 0x176 */
     "peakprop1c", /* 119: 0x177 */
     "peakfirec", /* 120: 0x178 */
+    "iceblockc", /* 121: 0x179 */
 #endif
     NULL
 };
@@ -480,6 +481,8 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 1, 0x177, "peakprop7p" },
     /* Sky Peak 8th station campfire (EoS GROUND/p19p02a1.wan) */
     { 2, 0x178, "peakfirep" },
+    /* Crevice Cave Pit: Scizor frozen in an ice block (EoS GROUND/d79p41a1.wan) */
+    { 4, 0x179, "iceblockp" },
 #endif
     { -1, 0x000, NULL }
 };
