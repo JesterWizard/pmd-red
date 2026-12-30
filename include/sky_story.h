@@ -1618,6 +1618,9 @@ void SkyBoards_NewDay(void);
  * Continue shows the demo end. (A save made at chapter 3's old demo end has
  * bit 10 at (4, 7): Continue goes on with the next morning.) */
 #define SKY_DEMO_FLAG_DONE         12
+/* Bit 2: the campfire of Sky Peak's epilogue was seen (EoS's bit 48; the
+ * scene sets it, scenes g76). */
+#define SKY_PEAK_FLAG_CAMPFIRE     2
 /* Bit 9: past the demo's end, the free roam has begun (after "no new events
  * will occur until an update"): Continue goes straight back to it. */
 #define SKY_DEMO_FLAG_ROAM         9

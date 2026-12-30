@@ -14288,6 +14288,330 @@ script g63_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the crossroa
     RET
 end
 
+# ------------------------------------------------------------------------
+# group 76: EoS s32a0101 (D73P28A)
+# ------------------------------------------------------------------------
+
+script g76_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    UPDATE_NAME kind=ACTOR_TYPE who=PLAYER id=0x21
+    UPDATE_NAME kind=ACTOR_TYPE who=DENRYUU id=SKY_LIVES_DENRYUU   # the text names it
+    BGM_STOP
+    SELECT_MAP SKY_PEAK_STATION_8
+    # eos: supervision_StationCommon(0); (the map's own NPCs: none in a scene)
+    # eos: supervision_StationCommon(10); (the map's own NPCs: none in a scene)
+    # eos: supervision_StationCommon(9); (the map's own NPCs: none in a scene)
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    SKY_CAMERA_SET x=112 y=200   # EoS camera_SetMyself<performer 0>
+    # eos: SetPositionInitial<actor ACTOR_NPC_DENRYUU>(); (already there)
+    AWAIT_CUE_COND 70 1   # -> DENRYUU: batch 1
+    BGM_FADEIN frames=10 song=SKY_FIRE_CRACKLING
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    WAIT 10
+    AWAIT_CUE_COND 70 2   # -> DENRYUU: batch 2
+    WAIT 30
+    AWAIT_CUE_COND 70 3   # -> DENRYUU: batch 3
+    AWAIT_CUE_COND 72 1   # -> PLAYER_APPOINT: batch 1
+    WAIT 60
+    AWAIT_CUE_COND 70 4   # -> DENRYUU: batch 4
+    WAIT 20
+    AWAIT_CUE_COND 70 5   # -> DENRYUU: batch 5
+    WAIT 40
+    AWAIT_CUE_COND 70 6   # -> DENRYUU: batch 6
+    AWAIT_CUE 71   # <- DENRYUU done
+    FANFARE_PLAY2 SE_SKY_NOTICE_5   # EoS se_Play(8978)
+    AWAIT_CUE_COND 70 7   # -> DENRYUU: batch 7
+    AWAIT_CUE 73   # <- PLAYER_APPOINT done
+    AWAIT_CUE_COND 72 2   # -> PLAYER_APPOINT: batch 2
+    PORTRAIT place=RIGHT_MIDTOP_FLIP who=DENRYUU emotion=NORMAL
+    MSG_NPC who=DENRYUU text=" Oh! It's Team {TEAM_NAME}!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 70 8   # -> DENRYUU: batch 8
+    AWAIT_CUE 71   # <- DENRYUU done
+    AWAIT_CUE_COND 72 3   # -> PLAYER_APPOINT: batch 3
+    AWAIT_CUE_COND 70 9   # -> DENRYUU: batch 9
+    AWAIT_CUE 71   # <- DENRYUU done
+    PORTRAIT place=MIDRIGHT_TOP_FLIP who=DENRYUU emotion=HAPPY
+    MSG_NPC who=DENRYUU text=" I heard from Shaymin you were\nfinally able to reach the summit.\nCongratulations!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    AWAIT_CUE_COND 70 10   # -> DENRYUU: batch 10
+    AWAIT_CUE 71   # <- DENRYUU done
+    PORTRAIT place=KEEP who=DENRYUU emotion=NORMAL
+    MSG_NPC who=DENRYUU text=" Huh? How is that Sneasel you\nhelped at the 7th Station Clearing doing?"
+    MSG_NPC who=DENRYUU text=" Oh, him. The next day, while I\nwas out on my rounds patrolling the mountain,\nhe snuck off..."
+    MSG_NPC who=DENRYUU text=" Well, it seems like he recovered\nhis strength. You don't really need to worry."
+    MSG_NPC who=DENRYUU text=" Oh, that reminds me. He left\nthis behind..."
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 70 11   # -> DENRYUU: batch 11
+    WAIT 10
+    AWAIT_CUE_COND 72 4   # -> PLAYER_APPOINT: batch 4
+    AWAIT_CUE 71   # <- DENRYUU done
+    AWAIT_CUE_COND 70 12   # -> DENRYUU: batch 12
+    AWAIT_CUE 71   # <- DENRYUU done
+    WAIT 15
+    AWAIT_CUE_COND 70 13   # -> DENRYUU: batch 13
+    WAIT 50
+    AWAIT_CUE_COND 70 14   # -> DENRYUU: batch 14
+    FANFARE_PLAY2 SE_SKY_TAIL_FEATHERS   # EoS se_Play(5124)
+    WAIT 20
+    AWAIT_CUE_COND 70 15   # -> DENRYUU: batch 15
+    AWAIT_CUE 71   # <- DENRYUU done
+    AWAIT_CUE_COND 72 5   # -> PLAYER_APPOINT: batch 5
+    AWAIT_CUE_COND 70 16   # -> DENRYUU: batch 16
+    AWAIT_CUE 71   # <- DENRYUU done
+    MSG_NPC who=DENRYUU text=" I think it's a token of\nhis appreciation..."
+    MSG_NPC who=DENRYUU text=" You should take it."
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 72 6   # -> PLAYER_APPOINT: batch 6
+    AWAIT_CUE 73   # <- PLAYER_APPOINT done
+    FANFARE_PLAY2 SE_SKY_PICK_UP   # EoS se_Play(8710)
+    WAIT 30
+    SET_ARRAYVAL SKY_SCENARIO_MAIN_BIT_FLAG 2 1   # EoS $SCENARIO_MAIN_BIT_FLAG[48] = 1;
+    AWAIT_CUE_COND 72 7   # -> PLAYER_APPOINT: batch 7
+    AWAIT_CUE 73   # <- PLAYER_APPOINT done
+    AWAIT_CUE_COND 72 8   # -> PLAYER_APPOINT: batch 8
+    WAIT 20
+    AWAIT_CUE_COND 70 17   # -> DENRYUU: batch 17
+    AWAIT_CUE 71   # <- DENRYUU done
+    SKY_GIVE_ITEM item=ITEM_SKY_GIFT   # EoS item_SetTableData / ADD_TABLE_ITEM_TO_BAG
+    MSG_INSTANT text="{CENTER_ALIGN}{NAME_0} received\n{CENTER_ALIGN}a {COLOR PINK}Sky Gift{RESET}!"
+    TEXTBOX_CLEAR
+    FADE_OUT wait=TRUE frames=60
+    RET
+end
+
+script g76_s0_denryuu   # EoS actor NPC_DENRYUU, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=DENRYUU id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+  LABEL 0
+    AWAIT_CUE 70
+    COND_EQUAL 1 1
+    COND_EQUAL 2 2
+    COND_EQUAL 3 3
+    COND_EQUAL 4 4
+    COND_EQUAL 5 5
+    COND_EQUAL 6 6
+    COND_EQUAL 7 7
+    COND_EQUAL 8 8
+    COND_EQUAL 9 9
+    COND_EQUAL 10 10
+    COND_EQUAL 11 11
+    COND_EQUAL 12 12
+    COND_EQUAL 13 13
+    COND_EQUAL 14 14
+    COND_EQUAL 15 15
+    COND_EQUAL 16 16
+    COND_EQUAL 17 17
+    JUMP_LABEL 0
+  LABEL 1
+    SELECT_ANIMATION 5
+    JUMP_LABEL 0
+  LABEL 2
+    SELECT_ANIMATION 2
+    JUMP_LABEL 0
+  LABEL 3
+    SELECT_ANIMATION 5
+    JUMP_LABEL 0
+  LABEL 4
+    SELECT_ANIMATION 2
+    JUMP_LABEL 0
+  LABEL 5
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=EAST
+    JUMP_LABEL 0
+  LABEL 6
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHWEST
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 7
+    EMOTION_EFFECT NOTICE
+    JUMP_LABEL 0
+  LABEL 8
+    WALK_RELATIVE speed=256 dx=-52 dy=20   # EoS Move2PositionMark to Position<'m6', 28.5, 30.5>
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 9
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 10
+    CALL_SCRIPT QUESTION_FUNC
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 11
+    WALK_RELATIVE speed=256 dx=40 dy=-32   # EoS Move2PositionMark to Position<'m7', 33.5, 26.5>
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 12
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHEAST
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 13
+    SELECT_ANIMATION 5
+    JUMP_LABEL 0
+  LABEL 14
+    SELECT_ANIMATION 2
+    JUMP_LABEL 0
+  LABEL 15
+    WALK_RELATIVE speed=256 dx=-40 dy=32   # EoS Move2PositionMark to Position<'m8', 28.5, 30.5>
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 16
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTH
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 17
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 71 0   # done: the station waits for this
+    JUMP_LABEL 0
+end
+
+script g76_s0_player_appoint   # EoS actor PLAYER_APPOINT, layer 0
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+  LABEL 0
+    AWAIT_CUE 72
+    COND_EQUAL 1 1
+    COND_EQUAL 2 2
+    COND_EQUAL 3 3
+    COND_EQUAL 4 4
+    COND_EQUAL 5 5
+    COND_EQUAL 6 6
+    COND_EQUAL 7 7
+    COND_EQUAL 8 8
+    COND_EQUAL 9 9
+    COND_EQUAL 10 10
+    JUMP_LABEL 0
+  LABEL 1
+    WALK_RELATIVE speed=256 dx=4 dy=-140   # EoS MovePositionMark to Position<'m0', 28.5, 33.5>
+    AWAIT_CUE_COND 73 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 2
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHEAST
+    JUMP_LABEL 0
+  LABEL 3
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    JUMP_LABEL 0
+  LABEL 4
+    ROTATE_TO speed=8 turn=DIR_TRANS_10 direction=NORTHEAST
+    JUMP_LABEL 0
+  LABEL 5
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    JUMP_LABEL 0
+  LABEL 6
+    WALK_RELATIVE speed=256 dx=0 dy=-16
+    AWAIT_CUE_COND 73 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 7
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=256 dx=0 dy=16
+    AWAIT_CUE_COND 73 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 8
+    SELECT_ANIMATION 2
+    JUMP_LABEL 0
+  LABEL 9
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=256 dx=0 dy=16
+    AWAIT_CUE_COND 73 0   # done: the station waits for this
+    JUMP_LABEL 0
+  LABEL 10
+    SELECT_ANIMATION 2
+    JUMP_LABEL 0
+end
+
+script g76_s0_partner   # EoS actor the partner
+    DEBUGINFO
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+  LABEL 0
+    AWAIT_CUE 72
+    COND_EQUAL 1 1
+    COND_EQUAL 2 2
+    COND_EQUAL 3 3
+    COND_EQUAL 4 4
+    COND_EQUAL 5 5
+    COND_EQUAL 6 6
+    COND_EQUAL 7 7
+    COND_EQUAL 8 8
+    COND_EQUAL 9 9
+    COND_EQUAL 10 10
+    JUMP_LABEL 0
+  LABEL 1
+    WALK_RELATIVE speed=256 dx=4 dy=-140   # EoS MovePositionMark to Position<'m0', 28.5, 33.5>
+    JUMP_LABEL 0
+  LABEL 2
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTHEAST
+    JUMP_LABEL 0
+  LABEL 3
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    JUMP_LABEL 0
+  LABEL 4
+    ROTATE_TO speed=8 turn=DIR_TRANS_10 direction=NORTHEAST
+    JUMP_LABEL 0
+  LABEL 5
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    JUMP_LABEL 0
+  LABEL 6
+    WALK_RELATIVE speed=256 dx=0 dy=-16
+    JUMP_LABEL 0
+  LABEL 7
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=256 dx=0 dy=16
+    JUMP_LABEL 0
+  LABEL 8
+    SELECT_ANIMATION 2
+    JUMP_LABEL 0
+  LABEL 9
+    SELECT_ANIMATION 5
+    MOVE_RELATIVE speed=256 dx=0 dy=16
+    JUMP_LABEL 0
+  LABEL 10
+    SELECT_ANIMATION 2
+    JUMP_LABEL 0
+end
+
+actors g76_s0_lives
+    actor kind=SKY_LIVES_DENRYUU facing=NORTHEAST x=35.5 y=28.5 script=g76_s0_denryuu   # EoS NPC_DENRYUU
+    actor kind=0 facing=NORTH x=28.5 y=51.5 script=g76_s0_player_appoint
+    actor kind=34 facing=NORTH x=25.5 y=51.5 script=g76_s0_partner
+end
+
+# ------------------------------------------------------------------------
+# group 77: EoS s32a0201 (V37P03A)
+# ------------------------------------------------------------------------
+
+script g77_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    # eos: back2_SetMode(5); (the top screen)
+    SELECT_MAP SKY_SHAYMIN_PEAK_NIGHT
+    # eos: supervision_Acting(0); (only the camera's performer)
+    SKY_CAMERA_SET x=12 y=584   # EoS camera_SetMyself<performer 0>
+    SKY_CAMERA_MOVE dy=-300 speed=128   # EoS MovePositionMark<performer 0>(0.5, Position<'m0', 16, 44.5>);
+    SKY_CAMERA_MOVE_X dx=4 speed=128
+    # eos: se_Play(11022) = SE_NUM_EV_S30_TOPCUT: not converted
+    # eos: screen2_FadeIn(0, 60); (the top screen)
+    FADE_IN wait=TRUE frames=60
+    SET_PLACE_MODE 4
+    WAIT 601   # EoS WaitExecutePerformer(0): the rest of the camera's move
+    WAIT 15
+    WAIT 240   # EoS waits for a key
+    # eos: screen2_FadeOut(0, 60); (the top screen)
+    FADE_OUT wait=TRUE frames=60
+    # eos: back2_SetMode(0); (the top screen)
+    # eos: main_SetGround(LEVEL_V37P03A): the GBA's event scripts chain the scenes (src/data/ground/sky/sky_ch2_events.h)
+    # eos: main_EnterGround(LEVEL_D73P31A, 30); (the event script)
+    RET
+end
+
 stations
     g0_s0_station
     g1_s0_station
@@ -14365,6 +14689,8 @@ stations
     g73_s0_station
     g74_s0_station
     g75_s0_station
+    g76_s0_station
+    g77_s0_station
 end
 
 sectors g0
@@ -14844,6 +15170,14 @@ sectors g63
     sector actors=g63_s11_lives
 end
 
+sectors g76
+    sector actors=g76_s0_lives station=76
+end
+
+sectors g77
+    sector station=77
+end
+
 groups
     g0
     g1
@@ -14921,4 +15255,6 @@ groups
     g73
     g74
     g75
+    g76
+    g77
 end

@@ -14,7 +14,8 @@
  * scenes, groups 65..75, play on "Yes"); "No" stays in the free roam.
  * Drifblim's gondola rides to the village and the 2nd/4th/6th clearings
  * play their gondola-arrival scenes. The beaten-back-in-a-dungeon scenes
- * at the clearings without a gondola stop are not played.
+ * at the clearings without a gondola stop are not played. After the summit
+ * is cleansed, EoS's epilogue (S32) follows the climbs (LABEL 40).
  */
 static const struct ScriptCommand s_script_SKY_PEAK_START[] = {
     DEBUGINFO_O(14480),
@@ -196,6 +197,7 @@ static const struct ScriptCommand s_script_SKY_PEAK_FIGHT[] = {
   LABEL(19),
     SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_SUMMIT_WAY, 1),
   LABEL(5),   /* the climb won */
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 29, 30, /* to label */ 40),    /* after the epilogue's start */
     JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 1, /* to label */ 21),
     JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 2, /* to label */ 22),
     JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 3, /* to label */ 23),
@@ -243,6 +245,28 @@ static const struct ScriptCommand s_script_SKY_PEAK_FIGHT[] = {
     EXECUTE_SUBSTATION(MAP_SKY_PEAK_SUMMIT_SLUDGE, 41, 0),        /* s31a3601 */
     NEXT_DUNGEON(30, SCRIPT_DUNGEON_ODDITY_CAVE),
     HALT,
+  /* The summit cleansed (EoS's S32): no arrival plays again (they would set the
+   * story back), no fights. Climbing on to the 8th Station Clearing plays the
+   * campfire once (s32a0101); the summit shows the view at night (s32a0201)
+   * and the team goes home. */
+  LABEL(40),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 1, /* to label */ 12),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 2, /* to label */ 13),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 3, /* to label */ 14),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 4, /* to label */ 15),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 5, /* to label */ 16),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 6, /* to label */ 17),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 7, /* to label */ 41),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 8, /* to label */ 19),
+    JUMPIF_ARRAY(SKY_PEAK_CLIMB_FLAG, 9, /* to label */ 42),
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_1, 1),
+  LABEL(41),
+    JUMPIF_ARRAY(SKY_SCENARIO_MAIN_BIT_FLAG, SKY_PEAK_FLAG_CAMPFIRE, /* to label */ 18),
+    EXECUTE_SUBSTATION(MAP_SKY_PEAK_STATION_8, 76, 0),            /* s32a0101 */
+    SKY_CH3_FREE_ROAM(MAP_SKY_PEAK_STATION_8, 1),
+  LABEL(42),
+    EXECUTE_SUBSTATION(MAP_SKY_SHAYMIN_PEAK_NIGHT, 77, 0),        /* s32a0201 */
+    SKY_CH3_FREE_ROAM(MAP_SKY_SHAYMIN_VILLAGE, 4),
 };
 
 static const struct ScriptCommand s_script_SKY_PEAK_RETURN[] = {

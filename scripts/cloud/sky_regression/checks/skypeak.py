@@ -63,3 +63,14 @@ def peak_climb_lost(t):
     back, where, sc = t.run.data["peak_climb_lost"]
     expect(back and where == "MAP_SKY_SHAYMIN_VILLAGE" and sc == (29, 11), f"ended on {where} at {sc}")
     return f"back in the village at {sc}"
+
+
+@check("skypeak", "Sky Peak's epilogue: the campfire at the 8th Station Clearing, the view from the summit")
+def peak_epilogue(t):
+    yield from t.wait_event("peak_epilogue")
+    got = t.run.data["peak_epilogue"]
+    expect([g[4] for g in got] == [g[0] for g in got] and len(got) == 5, f"stopped at {got}")
+    expect(all(g[1] == (29, 31) for g in got), f"the story went back: {got}")
+    expect([g[2] for g in got] == [False, False, True, False, False], f"the campfire: {got}")
+    expect(got[2][3] == got[1][3] + 1, f"no Sky Gift from the Ampharos: {got}")
+    return "campfire once at the 8th, then home from the summit at (29, 31)"

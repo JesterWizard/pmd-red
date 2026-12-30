@@ -44,6 +44,21 @@ Town's square). Drifblim's gondola (the village and the 2nd/4th/6th
 clearings) rides to the village and the unlocked gondola clearings, playing
 their arrival scenes; the village's assembly-post sign plays s31a4001.
 
+## The epilogue (EoS's S32)
+
+Once the summit is cleansed (29, 31), climbing plays no arrival scenes (they
+set the story back) and no boss fights:
+
+* reaching the 8th Station Clearing the first time plays the campfire with
+  Ampharos (s32a0101, group 76), who hands over a Sky Gift;
+* the climb to the summit shows the view at night (s32a0201, group 77), then
+  the team is home in the village.
+
+The groups are made by `tools/event_editor/skypeak/epilogue.py`. Left out:
+s32a0401 (Heracross's gift exchange, as the other exchanges), s32a0301 (a
+"Return to the village?" question; the team just returns), the campfire's two
+silent adventurers, and its Sky Gift box animation. Not compared with the DS.
+
 ## Not ported
 
 * The beaten-back-in-a-dungeon scenes at the clearings (a lost climb goes to
@@ -73,7 +88,8 @@ their arrival scenes; the village's assembly-post sign plays s31a4001.
   among them), up every clearing by walking to its upper exit and through its
   climb (all floors, the stairs moved beside the leader), the fouled
   summit twice (both fights, one of them lost first), the cleansing, to the
-  5th Station Clearing at (29, 31).
+  5th Station Clearing at (29, 31); then up again for the epilogue
+  (`peak_epilogue`).
 * `peakroam` (boot (29, 11), the village roam): the climb question answered
   No (stays, (29, 11) kept) and Yes (on to the 1st Station), Happiny's talk,
   the rock's save.

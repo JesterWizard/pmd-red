@@ -2591,6 +2591,32 @@ def skypeak(run):
     d.post("peak_climbs", climbs)
     d.post("peak_done", (done, sorted(m for m in maps if m.startswith("MAP_")),
                          (game.scenario(d.f), game.map_name(d.f))))
+    epilogue = []   # (stop, scenario, the scene's line showed, Sky Gifts in the bag)
+    if done:   # (after the posts above: the climbs after the story)
+        # EoS's S32: climbing on from the cleansed summit's 5th Station Clearing,
+        # no arrival plays again; the 8th shows the campfire, the summit the view
+        for map_name, tx, ty in (("MAP_SKY_PEAK_STATION_6", 26, 12), ("MAP_SKY_PEAK_STATION_7", 26, 15),
+                                 ("MAP_SKY_PEAK_STATION_8", 26, 12), ("MAP_SKY_PEAK_SUMMIT_WAY", 26, 12),
+                                 ("MAP_SKY_SHAYMIN_VILLAGE", 26, 12)):
+            heard = []
+
+            def listen(f, heard=heard):
+                if f.text and "token of" in f.text:
+                    heard.append(f.n)
+                return track(f)
+
+            if map_name == "MAP_SKY_PEAK_STATION_6":
+                yield from ch3_goto(d, 31, 27, limit=2500)
+                yield from ch3_goto(d, 31, 18, limit=2500)
+            yield from _peak_walk_exit(d, game, tx, ty)
+            yield from climb()
+            cond = _peak_roam_at(game, map_name)
+            f = yield from ch3_story(d, lambda f: listen(f) or cond(f), free_frames=None, limit=150000)
+            epilogue.append((map_name, game.scenario(d.f), bool(heard),
+                             sum(1 for i in game.bag_items(d.f) if i[0] == ITEM_SKY_GIFT), game.map_name(d.f)))
+            if f is None or reset:
+                break
+    d.post("peak_epilogue", epilogue)
     yield from d.idle(60)
 
 
