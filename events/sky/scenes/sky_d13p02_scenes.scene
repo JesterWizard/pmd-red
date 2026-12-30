@@ -15416,7 +15416,7 @@ script g84_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_CROSSROADS_PEAK
     # eos: supervision_StationCommon(7); (the map's own NPCs: none in a scene)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
-    SKY_CAMERA_SET x=96 y=128   # EoS camera_SetMyself<performer 0>
+    SKY_CAMERA_SET x=96 y=116   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     BGM_SWITCH SKY_TREASURE_TOWN

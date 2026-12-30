@@ -69,6 +69,8 @@ def clean(s):
     # screen looks 32 px higher than EoS's camera so they are in view
     for g in (81, 82, 83):
         s = re.sub(rf"(\nscript g{g}_s0_station .*?SKY_CAMERA_SET x=184 y=)160", r"\g<1>128", s, count=1, flags=re.S)
+    # back in town: 12 px higher, so Scizor shows under their portrait
+    s = re.sub(r"(\nscript g84_s0_station .*?SKY_CAMERA_SET x=96 y=)128", r"\g<1>116", s, count=1, flags=re.S)
     # group 80 goes on where group 79's pan ended (the world map between them
     # reloads the map)
     s = re.sub(r"(\nscript g80_s0_station .*?SELECT_ENTITIES [^\n]*\n)", r"\1    SKY_CAMERA_SET x=188 y=220\n", s, count=1, flags=re.S)
