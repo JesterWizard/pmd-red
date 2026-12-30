@@ -1154,17 +1154,12 @@ extern const u8 gFileED7911Am[];
 extern const u8 gFileED7941A[];
 extern const u8 gFileED7941Ac[];
 extern const u8 gFileED7941Am[];
-extern const u8 gFileEW0006A[];
 extern const u8 gFileEW0006Ac[];
 extern const u8 gFileEW0006Am[];
-extern const u8 gFileEW0007A[];
 extern const u8 gFileEW0007Ac[];
 extern const u8 gFileEW0007Am[];
-extern const u8 gFileEW0008A[];
 extern const u8 gFileEW0008Ac[];
 extern const u8 gFileEW0008Am[];
-extern const u8 gFileED7921A[];
-extern const u8 gFileED7921Ac[];
 extern const u8 gFileED7921Am[];
 extern const u8 gFileED7951A[];
 extern const u8 gFileED7951Ac[];
@@ -1172,8 +1167,6 @@ extern const u8 gFileED7951Am[];
 extern const u8 gFileED7961A[];
 extern const u8 gFileED7961Ac[];
 extern const u8 gFileED7961Am[];
-extern const u8 gFileED7971A[];
-extern const u8 gFileED7971Ac[];
 extern const u8 gFileED7971Am[];
 #endif
 
@@ -3243,8 +3236,8 @@ const File gGroundFiles[GROUND_FILES_COUNT] = {
     [621] = { "ED7911A", &gFileED7911A, },
     [622] = { "ED7911Ac", &gFileED7911Ac, },
     [623] = { "ED7911Am", &gFileED7911Am, },
-    [624] = { "ED7921A", &gFileED7921A, },
-    [625] = { "ED7921Ac", &gFileED7921Ac, },
+    [624] = { "ED7921A", &gFileED7941A, }, /* alias: data/map_bg/ED7921A.bpl */
+    [625] = { "ED7921Ac", &gFileED7941Ac, }, /* alias: data/map_bg_lz/ED7921Ac.bpc.tlz */
     [626] = { "ED7921Am", &gFileED7921Am, },
     [627] = { "ED7941A", &gFileED7941A, },
     [628] = { "ED7941Ac", &gFileED7941Ac, },
@@ -3255,8 +3248,8 @@ const File gGroundFiles[GROUND_FILES_COUNT] = {
     [633] = { "ED7961A", &gFileED7961A, },
     [634] = { "ED7961Ac", &gFileED7961Ac, },
     [635] = { "ED7961Am", &gFileED7961Am, },
-    [636] = { "ED7971A", &gFileED7971A, },
-    [637] = { "ED7971Ac", &gFileED7971Ac, },
+    [636] = { "ED7971A", &gFileED7961A, }, /* alias: data/map_bg/ED7971A.bpl */
+    [637] = { "ED7971Ac", &gFileED7961Ac, }, /* alias: data/map_bg_lz/ED7971Ac.bpc.tlz */
     [638] = { "ED7971Am", &gFileED7971Am, },
     [639] = { "EG0101A", &gFileEG0101A, },
     [640] = { "EG0101A1", &gFileEG0101A1, },
@@ -3625,13 +3618,13 @@ const File gGroundFiles[GROUND_FILES_COUNT] = {
     [1003] = { "EW0005A", &gFileES0101A, }, /* alias: data/map_bg/EW0005A.bpl */
     [1004] = { "EW0005Ac", &gFileEW0005Ac, },
     [1005] = { "EW0005Am", &gFileEW0005Am, },
-    [1006] = { "EW0006A", &gFileEW0006A, },
+    [1006] = { "EW0006A", &gFileES0101A, }, /* alias: data/map_bg/EW0006A.bpl */
     [1007] = { "EW0006Ac", &gFileEW0006Ac, },
     [1008] = { "EW0006Am", &gFileEW0006Am, },
-    [1009] = { "EW0007A", &gFileEW0007A, },
+    [1009] = { "EW0007A", &gFileES0101A, }, /* alias: data/map_bg/EW0007A.bpl */
     [1010] = { "EW0007Ac", &gFileEW0007Ac, },
     [1011] = { "EW0007Am", &gFileEW0007Am, },
-    [1012] = { "EW0008A", &gFileEW0008A, },
+    [1012] = { "EW0008A", &gFileES0101A, }, /* alias: data/map_bg/EW0008A.bpl */
     [1013] = { "EW0008Ac", &gFileEW0008Ac, },
     [1014] = { "EW0008Am", &gFileEW0008Am, },
     [1015] = { "EX1602A", &gFileEX1602A, },

@@ -55,6 +55,25 @@ def lz77_decompress(data: bytes) -> bytes:
     return bytes(output)
 
 
+def link_tiles() -> None:
+    """--link: switch the sky maps linked raw whose tiles fit VRAM to .bpc.tlz.
+    (The streamed ones are tools/pack_stream_tiles.py's: run that first.)"""
+    source = SKY_FILES.read_text()
+    count = 0
+    for name in re.findall(r'INCBIN_U8\("data/map_bg/(\w+)\.bpc"\)', source):
+        raw = (RAW_DIR / f"{name}.bpc").read_bytes()
+        bpl = (RAW_DIR / f"{name[:-1]}.bpl").read_bytes()
+        bma = (RAW_DIR / f"{name[:-1]}m.bma").read_bytes()
+        slots = 1024 if int.from_bytes(bma[6:8], "little") == 2 else 0x380   # by BG layers
+        anim = sum(int.from_bytes(raw[6 + 2 * k:8 + 2 * k], "little") for k in range(4))
+        if bpl[2] == 0x8B or int.from_bytes(raw[4:6], "little") + anim > slots:
+            continue
+        source = source.replace(f'"data/map_bg/{name}.bpc"', f'"data/map_bg_lz/{name}.bpc.tlz"')
+        count += 1
+    SKY_FILES.write_text(source)
+    print(f"linked {count} more maps' tiles compressed")
+
+
 def compress_tiles(force: bool) -> None:
     """The sky maps whose tiles all fit VRAM (those src/ground_map_files_sky.c
     links as .bpc.tlz): their tiles are stored LZ77 and unpacked straight to
@@ -99,6 +118,8 @@ def main() -> None:
         default="bpc-bma",
         help="which raw assets to (re)compress; default ships only BPC/BMA",
     )
+    parser.add_argument("--link", action="store_true",
+                        help="also link the sky maps that fit VRAM compressed (run pack_stream_tiles.py --link first)")
     args = parser.parse_args()
 
     if not GBAGFX.exists():
@@ -154,6 +175,8 @@ def main() -> None:
         raw_bytes += len(raw_data)
         compressed_bytes += len(compressed_data)
 
+    if args.link:
+        link_tiles()
     compress_tiles(args.force)
 
     saved = raw_bytes - compressed_bytes

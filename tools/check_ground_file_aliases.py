@@ -58,7 +58,11 @@ def main() -> int:
         if keep_sym not in symbols:
             fail(f"alias {alias_path} (src/ground_files_table.c:{lineno}) points at {keep_sym}, "
                  f"which has no INCBIN in src/{MAP_FILES_GLOB}")
-        keep_path = symbols[keep_sym]
+        # a packed or compressed tile file stands for its raw BPC, which
+        # compress_ground_assets.py / pack_stream_tiles.py verify it rebuilds
+        packed = re.compile(r"^data/map_bg_lz/(\w+\.bpc)\.(tlz|tpk)$")
+        keep_path = packed.sub(r"data/map_bg/\1", symbols[keep_sym])
+        alias_path = packed.sub(r"data/map_bg/\1", alias_path)
         alias_file = ROOT / alias_path
         keep_file = ROOT / keep_path
         if not alias_file.is_file():
