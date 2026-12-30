@@ -227,6 +227,8 @@ extern const SiroArchive gAxPeakfire;
 extern const RGB_Struct gPeakfirePal[];
 extern const SiroArchive gAxIceblock;
 extern const RGB_Struct gIceblockPal[];
+extern const SiroArchive gAxSeaegg;
+extern const RGB_Struct gSeaeggPal[];
 #endif
 extern const SiroArchive gAxFlag00;
 extern const RGB_Struct gFlag01Pal[];

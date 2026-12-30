@@ -39,6 +39,7 @@ bool8 SkyStory_TrySetBrinePitCutscene(void)
      * game resets) */
     if (!SkyStory_IsBrinePit(gDungeon->unk644.dungeonLocation.id)
         && !SkyStory_IsPeakFight(gDungeon->unk644.dungeonLocation.id) /* Sky Peak's two fights */
+        && !SkyStory_IsArcPit(gDungeon->unk644.dungeonLocation.id)    /* Froslass, Gyarados */
         && gDungeon->unk644.dungeonLocation.id != DUNGEON_WESTERN_CAVE
         && gDungeon->unk644.dungeonLocation.id != DUNGEON_FANTASY_STRAIT) /* the graduation exam's Luminous Spring */
         return FALSE;

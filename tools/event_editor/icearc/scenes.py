@@ -119,8 +119,9 @@ def world_maps(s):
 
 
 def strip(main):
-    """The file without the arc's groups."""
-    for n in range(len(SCRIPTS) + 2):
+    """The file without the arc's groups, nor any after them (manaphy/scenes.py
+    adds those again): station numbers follow the order of the groups."""
+    for n in range(60):
         g = FIRST_GROUP + n
         main = re.sub(rf"\n# -+\n# group {g}: .*?(?=\n# -+\n# group |\nstations\n)", "", main, flags=re.S)
         main = re.sub(rf"\nsectors g{g}\n.*?\nend\n", "", main, flags=re.S)
@@ -173,11 +174,19 @@ def rest_stop(s, rom_path, c):
     s = s[:a] + "\n" + rows + s[a:]
     a = s.index("\nend", s.index("\ngroups\n") + 1)
     s = s[:a] + f"\n    g{g}" + s[a:]
+    # its sector's station number is its place in the list
+    a = s.index("\nstations\n")
+    names = s[a + len("\nstations\n"):s.index("\nend\n", a)].split()
+    s = re.sub(rf"(\nsectors g{g}\n(?:    sector[^\n]*\n)*?    sector events=g{g}_s0_evts station=)\d+",
+               rf"\g<1>{names.index(f'g{g}_s0_station')}", s)
+    # (JUMP_STATION takes that place too, not the group's number)
+    s = re.sub(rf"JUMP_STATION {g} 0(\s+# {re.escape(c['name'])})",
+               rf"JUMP_STATION {names.index(f'g{g}_s0_station')} 0\1", s)
     # the station's way in (skypeak/station.py's hub): this map is one of its free roams
     if f"MAP_{c['map']} " not in s:
         n = max(int(k) for k in re.findall(r"    COND_EQUAL MAP_\w+ (\d+)\n", s[:s.index("# group 1:")])) + 1
         s = s.replace("    SELECT_MAP SKY_GUILD_B2F   # (no other map", f"    COND_EQUAL MAP_{c['map']} {n}\n    SELECT_MAP SKY_GUILD_B2F   # (no other map", 1)
-        s = s.replace("    JUMP_SCRIPT COMMON_ENTER\n", f"    JUMP_SCRIPT COMMON_ENTER\n  LABEL {n}\n    JUMP_STATION {g} 0   # {c['name']}\n", 1)
+        s = s.replace("    JUMP_SCRIPT COMMON_ENTER\n", f"    JUMP_SCRIPT COMMON_ENTER\n  LABEL {n}\n    JUMP_STATION {names.index(f'g{g}_s0_station')} 0   # {c['name']}\n", 1)
     return s
 
 

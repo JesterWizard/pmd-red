@@ -2130,6 +2130,7 @@ static const struct ScriptCommand s_script_EVENT_M01E01A_L002[] = { /* 0x8125270
 #include "sky/sky_graduation_events.h"
 #include "sky/sky_peak_events.h"
 #include "sky/sky_ice_events.h"
+#include "sky/sky_sea_events.h"
 #include "sky/sky_ch21_events.h"
 #include "sky/sky_cafe_events.h"
 
@@ -6289,8 +6290,16 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
 #else
     [EVENT_S02E02A_L002] =           { EVENT_S02E02A_L002,           SCRIPT_TYPE_10, _("EVENT_S02E02A_L002"),           s_script_EVENT_S02E02A_L002           },
 #endif
+#ifdef SKY_STORY
+    [EVENT_S02E02A_L003] = { EVENT_S02E02A_L003, SCRIPT_TYPE_10, _("EVENT_S02E02A_L003"), s_script_SKY_SEA_REST_ON },
+#else
     [EVENT_S02E02A_L003] =           { EVENT_S02E02A_L003,           SCRIPT_TYPE_12, _("EVENT_S02E02A_L003"),           s_script_EVENT_S02E02A_L003           },
+#endif
+#ifdef SKY_STORY
+    [EVENT_S02E02A_L003L] = { EVENT_S02E02A_L003L, SCRIPT_TYPE_10, _("EVENT_S02E02A_L003L"), s_script_SKY_SEA_REST_BACK },
+#else
     [EVENT_S02E02A_L003L] =          { EVENT_S02E02A_L003L,          SCRIPT_TYPE_12, _("EVENT_S02E02A_L003L"),          s_script_EVENT_S02E02A_L003L          },
+#endif
     [EVENT_S03E01A_START] =          { EVENT_S03E01A_START,          SCRIPT_TYPE_11, _("EVENT_S03E01A_START"),          s_script_EVENT_S03E01A_START          },
     [EVENT_S03E01A_CONTINUE] =       { EVENT_S03E01A_CONTINUE,       SCRIPT_TYPE_11, _("EVENT_S03E01A_CONTINUE"),       s_script_EVENT_S03E01A_CONTINUE       },
     [EVENT_S03E01A_END] =            { EVENT_S03E01A_END,            SCRIPT_TYPE_11, _("EVENT_S03E01A_END"),            s_script_EVENT_S03E01A_END            },
@@ -6317,8 +6326,16 @@ const ScriptRef gFunctionScriptTable[NUM_SCRIPT_IDS] = {
 #else
     [EVENT_S04E01A_L001] =           { EVENT_S04E01A_L001,           SCRIPT_TYPE_10, _("EVENT_S04E01A_L001"),           s_script_EVENT_S04E01A_L001           },
 #endif
+#ifdef SKY_STORY
+    [EVENT_S04E01A_L002] = { EVENT_S04E01A_L002, SCRIPT_TYPE_10, _("EVENT_S04E01A_L002"), s_script_SKY_SEA_GETOUT },
+#else
     [EVENT_S04E01A_L002] =           { EVENT_S04E01A_L002,           SCRIPT_TYPE_10, _("EVENT_S04E01A_L002"),           s_script_EVENT_S04E01A_L002           },
+#endif
+#ifdef SKY_STORY
+    [EVENT_S04E01A_L002L] = { EVENT_S04E01A_L002L, SCRIPT_TYPE_10, _("EVENT_S04E01A_L002L"), s_script_SKY_SEA_MORNING },
+#else
     [EVENT_S04E01A_L002L] =          { EVENT_S04E01A_L002L,          SCRIPT_TYPE_12, _("EVENT_S04E01A_L002L"),          s_script_EVENT_S04E01A_L002L          },
+#endif
 #ifdef SKY_STORY
     [EVENT_S04E01B_L001] =           { EVENT_S04E01B_L001,           SCRIPT_TYPE_10, _("EVENT_S04E01B_L001"),           s_script_SKY_CH17_START    },
 #else

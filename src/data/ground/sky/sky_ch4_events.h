@@ -122,6 +122,12 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
      * steps them (Spinda's Café's story, sky_cafe_events.h; gs181's exits). */
     /* chapter 10 (sky_ch10_events.h): (12, 1) EoS EVENT_M11_03, (12, 4) EVENT_M11_06_07 */
     /* chapter 17 (sky_ch17_events.h): (22, 2)'s night */
+    /* the postgame (sky_sea_events.h): EoS EVENT_HA_SAME's days */
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 29, 31, /* to label */ 31),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 29, 39, /* to label */ 39),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 29, 52, /* to label */ 29),
+    JUMPIF_SCENE_EQ(SCENARIO_MAIN, 29, 53, /* to label */ 30),
+    /* chapter 17 (sky_ch17_events.h): (22, 2)'s night */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 22, 2, /* to label */ 28),
     /* chapter 13 (sky_ch13_events.h): (17, 1) and (17, 3) are its two nights */
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 17, 1, /* to label */ 26),
@@ -142,6 +148,20 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
     JUMP_SCRIPT(SKY_CH13_CAPTURE_EVENT),
   LABEL(28),
     JUMP_SCRIPT(SKY_CH17_NIGHT_EVENT),
+  LABEL(31),
+    SCENARIO_CALC(SCENARIO_MAIN, 29, 32),
+    JUMP_LABEL(21),
+  LABEL(39),
+    JUMPIF(JUDGE_LT, CLEAR_COUNT, 1, /* to label */ 21),
+    SCENARIO_CALC(SCENARIO_MAIN, 29, 40),
+    JUMP_LABEL(21),
+  LABEL(29),
+    SCENARIO_CALC(SCENARIO_MAIN, 29, 53),
+    JUMP_LABEL(21),
+  LABEL(30),
+    JUMPIF(JUDGE_LT, CLEAR_COUNT, 2, /* to label */ 21),
+    SCENARIO_CALC(SCENARIO_MAIN, 29, 54),
+    JUMP_LABEL(21),
   LABEL(17),   /* LABEL_SET_M07_CLEAR00_END */
     JUMPIF(JUDGE_LT, CLEAR_COUNT, 1, /* to label */ 21),
     SCENARIO_CALC(SCENARIO_MAIN, 8, 7),
@@ -176,7 +196,10 @@ static const struct ScriptCommand s_script_SKY_DAY_END[] = {
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_MESS_HALL_CH6B, 18, 0),     /* c00a0901 (sector 0): dinner */
   LABEL(24),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_NIGHT, 24, 0),   /* c00a0301: good night (gs180) */
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 29, 31, /* to label */ 33),
     SKY_CH4_MORNING_ROWS,
+  LABEL(33),
+    JUMP_SCRIPT(SKY_SEA_MORNING_EVENT),
   LABEL(0),
     JUMP_SCRIPT(EVENT_DIVIDE),
 };

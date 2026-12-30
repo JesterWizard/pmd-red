@@ -36,7 +36,7 @@ song seq_331,  2,  2
 song sky_se_1308,  5,  5    @ 332: SE_NUM_MOTION_MONEY
 song sky_se_3f07,  3,  3    @ 333: SE_NUM_SYS_07
 song empty_song,  0,  0
-song seq_335,  3,  3
+song sky_se_1f16,  5,  5    @ 335: SE_NUM_EVENT_SUB03_EGG_03
 song sky_se_130c,  3,  3    @ 336: SE_NUM_MOTION_THROW
 song sky_se_130d,  2,  2    @ 337: SE_NUM_MOTION_THROW_02
 song sky_se_130e,  2,  2    @ 338: SE_NUM_MOTION_THROW_03
@@ -156,7 +156,7 @@ song sky_se_1e0d,  5,  5    @ 451: SE_NUM_EVENT_MAIN25_THUNDER_03
 song sky_se_2103,  5,  5    @ 452: SE_NUM_EVENT_MAIN26_KOROGARU
 song sky_se_2107,  5,  5    @ 453: SE_NUM_EVENT_MAIN26_SEKICYUU
 song sky_se_210a,  5,  5    @ 454: SE_NUM_EVENT_MAIN26_WHITEOUT
-song sky_se_210b,  5,  5    @ 455: SE_NUM_EVENT_MAIN26_DISAPPEAR
+song sky_se_230e,  5,  5    @ 455: SE_NUM_EVENT_MOTION_JUNP_01
 song sky_se_210e,  5,  5    @ 456: SE_NUM_EVENT_MAIN26_HAGURUMA_01
 song sky_se_230b,  2,  2    @ 457: SE_NUM_EVENT_SIGN_ANGER_02
 song sky_se_230f,  2,  2    @ 458: SE_NUM_EVENT_MOTION_JUNP_02
@@ -336,9 +336,9 @@ song sky_se_070c,  5,  5    @ 631: SE_NUM_EFF_IAIGIRI
 song sky_se_111b,  5,  5    @ 632: SE_NUM_EFF_SMOKE
 song sky_se_1f14,  5,  5    @ 633: SE_NUM_EVENT_SUB02_ICE_02
 song sky_se_1103,  7,  7    @ 634: SE_NUM_EFF_SNOW
-song seq_635,  5,  5
+song sky_se_210b,  5,  5    @ 635: SE_NUM_EVENT_MAIN26_DISAPPEAR
 song sky_se_111c,  5,  5    @ 636: SE_NUM_EFF_SMOKE_4
-song seq_637,  5,  5
+song sky_se_1f15,  5,  5    @ 637: SE_NUM_EVENT_SUB03_EGG_02
 song sky_se_0714,  5,  5    @ 638: SE_NUM_EFF_SMOKE_7
 song sky_se_1101,  5,  5    @ 639: SE_NUM_EFF_SMOKE_8
 song sky_se_0715,  5,  5    @ 640: SE_NUM_EFF_SMOKE_9

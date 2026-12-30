@@ -167,6 +167,7 @@
 #define SKY_OBJ_PEAK_PROP_7      200 /* EoS GROUND/d73p28a9.wan: Sky Peak station prop */
 #define SKY_OBJ_PEAK_CAMPFIRE    201 /* EoS GROUND/p19p02a1.wan: Sky Peak 8th station campfire */
 #define SKY_OBJ_ICE_BLOCK        202 /* EoS GROUND/d79p41a1.wan: Crevice Cave Pit: Scizor frozen in an ice block */
+#define SKY_OBJ_SEA_EGG          203 /* EoS GROUND/d34p41a1.wan: the Surrounded Sea's Egg */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -336,9 +337,20 @@
 #define SKY_LIVES_PELIPPER          282 /* NPC_PERIPPAA1 (Sky Peak's stations) */
 #define SKY_LIVES_YUKIMENOKO        283 /* NPC_YUKIMENOKO (the ice arc) */
 #define SKY_LIVES_HASSAMU           284 /* NPC_HASSAMU (the ice arc) */
+#define SKY_LIVES_MANAFI            285 /* NPC_MANAFI (the Miracle Sea arc) */
+#define SKY_LIVES_PHIONE            286 /* NPC_FIONE1..8 */
+#define SKY_LIVES_GYARADOSU         287 /* NPC_GYARADOSU */
+#define SKY_LIVES_TODOZERUGA        288 /* NPC_TODOZERUGA (Walrein) */
+#define SKY_LIVES_PHIONE2           289 /* NPC_FIONE2: a kind each, one actor per kind */
+#define SKY_LIVES_PHIONE3           290 /* NPC_FIONE3: a kind each, one actor per kind */
+#define SKY_LIVES_PHIONE4           291 /* NPC_FIONE4: a kind each, one actor per kind */
+#define SKY_LIVES_PHIONE5           292 /* NPC_FIONE5: a kind each, one actor per kind */
+#define SKY_LIVES_PHIONE6           293 /* NPC_FIONE6: a kind each, one actor per kind */
+#define SKY_LIVES_PHIONE7           294 /* NPC_FIONE7: a kind each, one actor per kind */
+#define SKY_LIVES_PHIONE8           295 /* NPC_FIONE8: a kind each, one actor per kind */
 /* Kinds from 256 on: GroundLivesData.kind is a u16 in the sky build, so the
  * next actor takes the next number (SKY_LIVES_KIND_COUNT with it). 178 is free. */
-#define SKY_LIVES_KIND_COUNT 138
+#define SKY_LIVES_KIND_COUNT 149
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -396,6 +408,7 @@ bool8 SkyStory_IsCrystalLake(u8 dungeonId);
 bool8 SkyStory_IsChapter14Dungeon(u8 dungeonId);
 bool8 SkyStory_IsSpiritombRoom(u8 dungeonId);
 bool8 SkyStory_IsBrinePit(u8 dungeonId);
+bool8 SkyStory_IsArcPit(u8 dungeonId);
 bool8 SkyStory_IsChapter18Dungeon(u8 dungeonId);
 /* Chapter 15's (documentation/Features/SkyChapter15.md): Southern Cavern plays
  * Dusk Forest, Wyvern Hill Deep Dusk Forest (EoS 32, 33). */
@@ -418,6 +431,16 @@ bool8 SkyStory_IsPeakFight(u8 dungeonId);
 #define SKY_CREVICE_CAVE_DUNGEON    DUNGEON_SNOW_PATH
 #define SKY_LOWER_CREVICE_DUNGEON   DUNGEON_MT_FARAWAY
 #define SKY_CREVICE_PIT_DUNGEON     DUNGEON_MT_FREEZE_PEAK_2
+/* the Miracle Sea arc's (documentation/Features/SkyManaphyArc.md) */
+#define SKY_SURROUNDED_SEA_DUNGEON   DUNGEON_PURITY_FOREST
+#define SKY_MIRACLE_SEA_DUNGEON      DUNGEON_WISH_CAVE
+/* two Red slots hold the four: the Surrounded Sea's is the seabed's from
+ * (29, 49), the Miracle Sea's is the deep one with SKY_SEA_FLAG_DEEP
+ * ($SCENARIO_MAIN_BIT_FLAG, free after the story) */
+#define SKY_DEEP_MIRACLE_SEA_DUNGEON SKY_MIRACLE_SEA_DUNGEON
+#define SKY_MIRACLE_SEABED_DUNGEON   SKY_SURROUNDED_SEA_DUNGEON
+#define SKY_SEA_FLAG_DEEP            3   /* past the rest stop */
+#define SKY_SEA_FLAG_EGG             5   /* the Surrounded Sea crossed */
 bool8 SkyStory_IsIceArcDungeon(u8 dungeonId);
 /* Sky Peak's climbs (EoS 111..120): one Red dungeon slot, the climb picked by
  * a bit of Red's EVENT_T01P02 (Pokémon Square's flags, unused in the sky
@@ -769,7 +792,7 @@ extern u8 gSkyBossExp;
 #define SE_SKY_EVENT_MAIN26_KOROGARU          452 /* SE_NUM_EVENT_MAIN26_KOROGARU (0x2103) */
 #define SE_SKY_EVENT_MAIN26_SEKICYUU          453 /* SE_NUM_EVENT_MAIN26_SEKICYUU (0x2107) */
 #define SE_SKY_EVENT_MAIN26_WHITEOUT          454 /* SE_NUM_EVENT_MAIN26_WHITEOUT (0x210A) */
-#define SE_SKY_EVENT_MAIN26_DISAPPEAR         455 /* SE_NUM_EVENT_MAIN26_DISAPPEAR (0x210B) */
+#define SE_SKY_EVENT_MAIN26_DISAPPEAR         635 /* SE_NUM_EVENT_MAIN26_DISAPPEAR (0x210B) */
 #define SE_SKY_EVENT_MAIN26_HAGURUMA_01       456 /* SE_NUM_EVENT_MAIN26_HAGURUMA_01 (0x210E) */
 #define SE_SKY_RELIC_FRAGMENT               522 /* SE_NUM_EVENT_MAIN02_HAKO_01 (0x190A) */
 #define SE_SKY_FRAGMENT_TOSS                523 /* SE_NUM_EVENT_MAIN01_KAKERA_03 (0x1906) */
@@ -864,6 +887,9 @@ extern u8 gSkyBossExp;
 #define SE_SKY_QUICKSAND                      598 /* SE_NUM_EVENT_MAIN14_RYUUSA_L (0x1C01) */
 #define SE_SKY_SUB02_ICE_02                   633 /* SE_NUM_EVENT_SUB02_ICE_02 (0x1F14) */
 #define SE_SKY_EFF_SNOW                       634 /* SE_NUM_EFF_SNOW (0x1103): the blizzard, loops */
+#define SE_SKY_EVENT_MOTION_JUNP_01           455 /* SE_NUM_EVENT_MOTION_JUNP_01 (0x230E) */
+#define SE_SKY_EVENT_SUB03_EGG_02             637 /* SE_NUM_EVENT_SUB03_EGG_02 (0x1F15) */
+#define SE_SKY_EVENT_SUB03_EGG_03             335 /* SE_NUM_EVENT_SUB03_EGG_03 (0x1F16) */
 #define SE_SKY_QUICKSAND_FALL                 599 /* SE_NUM_EVENT_MAIN14_FALL (0x1C02) */
 #define SE_SKY_MESPRIT_APPEAR                 314 /* SE_NUM_EVENT_MAIN14_APPEAR (0x1C03) */
 #define SE_SKY_MESPRIT_ATTACK                 315 /* SE_NUM_EVENT_MAIN14_ATTACK (0x1C04) */
@@ -1566,6 +1592,14 @@ void GroundMap_SkyBackEffect(s32 effect);
  * Cave, or back to town */
 #define SKY_ICE_REST_ON_EVENT            EVENT_S02E02A_L001
 #define SKY_ICE_REST_BACK_EVENT          EVENT_S02E02A_L002
+/* the Miracle Sea rest stop's free roam (scenes g114): on into the Deep
+ * Miracle Sea, or back to town */
+#define SKY_SEA_REST_ON_EVENT            EVENT_S02E02A_L003
+#define SKY_SEA_REST_BACK_EVENT          EVENT_S02E02A_L003L
+/* the Miracle Sea arc's events (src/data/ground/sky/sky_sea_events.h): the
+ * morning after a day's end (by scenario), and out of its dungeons */
+#define SKY_SEA_MORNING_EVENT            EVENT_S04E01A_L002L
+#define SKY_SEA_GETOUT_EVENT             EVENT_S04E01A_L002
 #define SKY_PEAK_GONDOLA_EVENT           EVENT_S08E01A_L008C   /* Drifblim's gondola (EVENT_LOCAL: the destination; 9 the assembly post) */
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits

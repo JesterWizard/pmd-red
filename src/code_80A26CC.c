@@ -780,6 +780,19 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_WISH_CAVE] = {
+#ifdef SKY_STORY
+        /* the Miracle Sea arc (documentation/Features/SkyManaphyArc.md) */
+        .mapID1 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .mapID2 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .mapID3 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_SEA_GETOUT_EVENT,
+        .dungeonID = DUNGEON_WISH_CAVE,
+        .rescueDungeonID = -1,
+        .unk10 = 1,
+        .unk11 = TRUE,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
@@ -790,6 +803,7 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .rescueDungeonID = RESCUE_DUNGEON_WISH_CAVE,
         .unk10 = 1,
         .unk11 = TRUE,
+#endif
     },
     [SCRIPT_DUNGEON_MT_FREEZE_2] = {
         .mapID1 = MAP_MT_FREEZE_ENTRY,
@@ -1077,6 +1091,19 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .unk11 = TRUE,
     },
     [SCRIPT_DUNGEON_PURITY_FOREST] = {
+#ifdef SKY_STORY
+        /* the Miracle Sea arc (documentation/Features/SkyManaphyArc.md) */
+        .mapID1 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .mapID2 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .mapID3 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_SEA_GETOUT_EVENT,
+        .dungeonID = DUNGEON_PURITY_FOREST,
+        .rescueDungeonID = -1,
+        .unk10 = 1,
+        .unk11 = TRUE,
+#else
         .mapID1 = MAP_TEAM_BASE,
         .mapID2 = MAP_TEAM_BASE_INSIDE,
         .mapID3 = MAP_TEAM_BASE_INSIDE,
@@ -1087,6 +1114,7 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .rescueDungeonID = -1,
         .unk10 = 1,
         .unk11 = TRUE,
+#endif
     },
     [SCRIPT_DUNGEON_ODDITY_CAVE] = {
 #ifdef SKY_STORY

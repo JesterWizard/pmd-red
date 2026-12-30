@@ -2860,5 +2860,26 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "ED7921Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_SURROUNDED_END] = {
+        /* d34p41a: the Surrounded Sea's end */
+        .bplFileName = "ED7951A",
+        .bpcFileName = "ED7951Ac",
+        .bmaFileName = "ED7951Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_MIRACLE_REST] = {
+        /* d35p21a: the Miracle Sea rest stop */
+        .bplFileName = "ED7961A",
+        .bpcFileName = "ED7961Ac",
+        .bmaFileName = "ED7961Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_MIRACLE_DEPTHS] = {
+        /* d35p41a: the Miracle Sea depths */
+        .bplFileName = "ED7971A",
+        .bpcFileName = "ED7971Ac",
+        .bmaFileName = "ED7971Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

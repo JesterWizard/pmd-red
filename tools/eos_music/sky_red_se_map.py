@@ -254,6 +254,9 @@ SE_MAP = {
     630: (0x0D19, "SE_NUM_EFF_ENCORE_2: effect animation #31 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     631: (0x070C, "SE_NUM_EFF_IAIGIRI: effect animation #32 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     632: (0x111B, "SE_NUM_EFF_SMOKE: effect animation #33 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
+    635: (0x210B, "SE_NUM_EVENT_MAIN26_DISAPPEAR: vanishing (EoS se_Play(8459))"),
+    637: (0x1F15, "SE_NUM_EVENT_SUB03_EGG_02: the Egg shakes (EoS se_Play(7957))"),
+    335: (0x1F16, "SE_NUM_EVENT_SUB03_EGG_03: the Egg hatches (EoS se_Play(7958))"),
     636: (0x111C, "SE_NUM_EFF_SMOKE_4: effect animation #37 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     638: (0x0714, "SE_NUM_EFF_SMOKE_7: effect animation #39 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
     639: (0x1101, "SE_NUM_EFF_SMOKE_8: effect animation #41 (Red gUnknown_80B9CC4 / EoS EFFECT_ANIMATION_INFO, same row)"),
@@ -595,7 +598,6 @@ SE_MAP = {
     452: (0x2103, "SE_NUM_EVENT_MAIN26_KOROGARU: rolling (EoS se_Play(8451))"),
     453: (0x2107, "SE_NUM_EVENT_MAIN26_SEKICYUU: the stone pillar (EoS se_Play(8455))"),
     454: (0x210A, "SE_NUM_EVENT_MAIN26_WHITEOUT: a white-out (EoS se_Play(8458))"),
-    455: (0x210B, "SE_NUM_EVENT_MAIN26_DISAPPEAR: vanishing (EoS se_Play(8459))"),
     456: (0x210E, "SE_NUM_EVENT_MAIN26_HAGURUMA_01: the gear turns (EoS se_Play(8462))"),
     490: (0x2b02, "SE_NUM_EV_S30_MASKIPPA_01_3: Sky Peak (EoS se_Play(11010))"),
     491: (0x2b03, "SE_NUM_EV_S30_BETOBETA_01: Sky Peak (EoS se_Play(11011))"),
@@ -621,6 +623,7 @@ SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *rang
 # own. m09a0701 stops it by its id (FANFARE_STOP2).
 SCENE_SE_PLAYERS.update({r: 5 for r in range(490, 507)})   # Sky Peak
 SCENE_SE_PLAYERS[576] = 7
+SCENE_SE_PLAYERS.update({637: 5, 335: 5, 635: 5})
 SCENE_SE_PLAYERS.update({633: 5, 634: 7})   # the ice arc: the shatter, the wind
 # Scene SEs in those slots that loop as EoS's do (the script stops them: se_FadeOut / se_Stop)
 SCENE_SE_LOOPS = {634, 548, 556, 557, 567, 569, 571, 572, 579, 591, 322, 326, 373, 381, 438, 450}

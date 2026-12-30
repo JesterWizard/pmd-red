@@ -392,7 +392,7 @@ sky_se_210b_1:
 	.align	2
 	.global	sky_se_210b
 sky_se_210b:
-	.byte	2, 0, 127, 0
+	.byte	2, 0, 100, 0
 	.word	sky_vg_se_210b
 	.word	sky_se_210b_0
 	.word	sky_se_210b_1

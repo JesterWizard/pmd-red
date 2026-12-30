@@ -3060,6 +3060,30 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("Crevice Cave"),
     },
+    [MAP_SKY_SURROUNDED_END] = {
+        /* EoS D34P41A: the Surrounded Sea's end */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SURROUNDED_END,
+        .unk6 = -1,
+        .text = _("Surrounded Sea"),
+    },
+    [MAP_SKY_MIRACLE_REST] = {
+        /* EoS D35P21A: the Miracle Sea rest stop */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_MIRACLE_REST,
+        .unk6 = -1,
+        .text = _("Miracle Sea"),
+    },
+    [MAP_SKY_MIRACLE_DEPTHS] = {
+        /* EoS D35P41A: the Miracle Sea depths */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_MIRACLE_DEPTHS,
+        .unk6 = -1,
+        .text = _("Miracle Sea"),
+    },
     [MAP_SKY_WORLD_MAP_6] = {
         /* EoS S01P01A: the world map, level 6; unk0 6: dual BG layers */
         .unk0 = 6,
@@ -4466,6 +4490,51 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .mapFileTableId = MAP_FILE_ID_SKY_FUTURE_VIEW,
         .unk6 = -1,
         .text = _("???"),
+    },
+    [MAP_SKY_GUILD_B2F_PEAK] = {
+        /* MAP_SKY_GUILD_B2F_CH3's files; a map id of its own so that SELECT_MAP
+         * selects Sky Peak's station (gs208) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_GUILD_B2F,
+        .unk6 = -1,
+        .text = _("Wigglytuff's Guild"),
+    },
+    [MAP_SKY_BEACH_DAY_PEAK] = {
+        /* MAP_SKY_BEACH_DAY's files; a map id of its own so that SELECT_MAP
+         * selects Sky Peak's station (gs208) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BEACH_DAY,
+        .unk6 = -1,
+        .text = _("Beach"),
+    },
+    [MAP_SKY_BEACH_DUSK_PEAK] = {
+        /* MAP_SKY_BEACH_DUSK's files; a map id of its own so that SELECT_MAP
+         * selects Sky Peak's station (gs208) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BEACH_DUSK,
+        .unk6 = -1,
+        .text = _("Beach"),
+    },
+    [MAP_SKY_BLUFF_NIGHT_PEAK] = {
+        /* MAP_SKY_BLUFF_INSIDE_NIGHT's files; a map id of its own so that SELECT_MAP
+         * selects Sky Peak's station (gs208) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_BLUFF_INSIDE_NIGHT,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
+    },
+    [MAP_SKY_SHARPEDO_BLUFF_PEAK] = {
+        /* MAP_SKY_SHARPEDO_BLUFF's files; a map id of its own so that SELECT_MAP
+         * selects Sky Peak's station (gs208) */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_SHARPEDO_BLUFF,
+        .unk6 = -1,
+        .text = _("Sharpedo Bluff"),
     },
     [MAP_SKY_CROSSROADS_PEAK] = {
         /* MAP_SKY_CROSSROADS's files; a map id of its own so that SELECT_MAP

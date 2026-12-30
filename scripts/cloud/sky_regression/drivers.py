@@ -447,9 +447,10 @@ def _walk_run(d, prefix, limit=BLUFF_FLOOR_LIMIT, attack=False):
             for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)):
                 if m[p[1] + dy][p[0] + dx] in ".,":
                     game.move_stairs(f, d.run.emu, (p[0] + dx, p[1] + dy))
-                    yield from d.step(0)
                     break
-            continue
+            yield from d.step(0)   # (none beside it free: wait for a turn)
+            if any(m[p[1] + dy][p[0] + dx] in ".," for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))):
+                continue
         if stairs and stairs != p:   # (a Pokémon on the stairs hides them)
             x, y = stairs
             m[y] = m[y][:x] + "S" + m[y][x + 1:]
@@ -4133,3 +4134,88 @@ def icearc(run):
                                and game.scenario(f) == (29, 39) and game.ground_free(f))) is not None
     d.post("ice_done", (ok, entered, sorted(heard), fight, (game.scenario(d.f), game.map_name(d.f))))
     yield from d.idle(30)
+
+
+def seaarc(run):
+    """The Miracle Sea arc's first day (DEBUG_BOOT_EVENT=SKY_SEA_MORNING_EVENT
+    DEBUG_BOOT_SCENARIO=29,40): Sunflora, the world map, "Set out for the
+    Surrounded Sea?" (Yes), its 19 floors, the Egg, back in town."""
+    d = D(run)
+    game = run.game
+    entered = []
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    inside = lambda f: (game.in_dungeon(f) and game.input_waits(f) > 0)  # noqa: E731
+    ok = (yield from ch3_story(d, inside, free_frames=None, limit=150000)) is not None
+    if ok:
+        entered.append(game.dungeon_location(d.f)[0])
+        d.post("sea_floors", (yield from _peak_climb(d, "sea_"))[1])
+        ok = (yield from ch3_story(d, lambda f: game.map_name(f) == "MAP_SKY_TREASURE_TOWN_SQUARE"
+                                   and game.ground_free(f), free_frames=None, limit=150000)) is not None
+    d.post("sea_done", (ok, entered, (game.scenario(d.f), game.map_name(d.f))))
+    yield from d.idle(30)
+
+
+def seamiracle(run):
+    """Manaphy falls ill to the end (SCENARIO 29,48): the scenes, the Miracle
+    Sea, the rest stop, the Deep Miracle Sea, Gyarados and the farewell."""
+    d = D(run)
+    game = run.game
+    entered = []
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    inside = lambda f: (game.in_dungeon(f) and game.input_waits(f) > 0)  # noqa: E731
+
+    def reach(cond):
+        return (yield from ch3_story(d, cond, free_frames=None, limit=150000))
+
+    ok = True
+    for part in ("miracle", "deep", "seabed"):
+        if part == "deep":
+            ok = (yield from reach(_peak_roam_at(game, "MAP_SKY_MIRACLE_REST"))) is not None
+            if not ok:
+                break
+            d.post("sea_rest", game.map_name(d.f))
+            yield from ch3_goto(d, 25, 33, limit=2500)
+            yield from ch3_goto(d, 25, 18, limit=2500)
+            yield from _peak_walk_exit(d, game, 28, 13)
+        if (yield from reach(inside)) is None:
+            ok = False
+            break
+        entered.append((part, game.dungeon_location(d.f)[0]))
+        d.post("sea_enter", (part, d.n, game.scenario(d.f)))
+        if part == "seabed":
+            yield from d.idle(200)
+            d.post("sea_fight", (yield from _beat_room(d)))
+        else:
+            d.post(f"sea_floors_{part}", (yield from _peak_climb(d, f"sea{part}_"))[1])
+    if ok:
+        ok = (yield from reach(lambda f: game.map_name(f) == "MAP_SKY_TREASURE_TOWN_SQUARE"
+                               and game.ground_free(f) and game.scenario(f) == (29, 52))) is not None
+    d.post("sea_end", (ok, entered, (game.scenario(d.f), game.map_name(d.f))))
+    yield from d.idle(30)
+
+
+def seamornings(run):
+    """One morning's scenes (SCENARIO 29,42..47) end in the crew room a step
+    further on."""
+    d = D(run)
+    game = run.game
+    start = None
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    start = game.scenario(d.f)
+    ok = (yield from ch3_story(d, lambda f: game.ground_free(f) and game.scenario(f) != start
+                               and (game.map_name(f) or "").startswith("MAP_SKY_GUILD_CREW"),
+                               free_frames=None, limit=120000)) is not None
+    d.post("sea_morning", (ok, start, game.scenario(d.f), game.map_name(d.f)))
+    yield from d.idle(30)
+
+
+def seadayend(target):
+    """A day's end (SKY_DAY_END) steps the post-game on to SCENARIO 29,target."""
+    def drive(run):
+        d = D(run)
+        game = run.game
+        ok = (yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY")
+                                      and game.scenario(f) == (29, target), limit=60000)) is not None
+        d.post("sea_day", (ok, game.scenario(d.f), game.map_name(d.f)))
+        yield from d.idle(30)
+    return drive

@@ -126,6 +126,7 @@ const char *const gUnknown_81178F4[] = {
     "peakprop1c", /* 119: 0x177 */
     "peakfirec", /* 120: 0x178 */
     "iceblockc", /* 121: 0x179 */
+    "seaeggc", /* 122: 0x17A */
 #endif
     NULL
 };
@@ -483,6 +484,8 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 2, 0x178, "peakfirep" },
     /* Crevice Cave Pit: Scizor frozen in an ice block (EoS GROUND/d79p41a1.wan) */
     { 4, 0x179, "iceblockp" },
+    /* the Surrounded Sea's Egg (EoS GROUND/d34p41a1.wan) */
+    { 5, 0x17A, "seaeggp" },
 #endif
     { -1, 0x000, NULL }
 };

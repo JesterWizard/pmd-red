@@ -294,7 +294,7 @@ static const struct ScriptCommand s_script_SKY_PEAK_RETURN[] = {
     SKY_CH3_FREE_ROAM(MAP_SKY_SHAYMIN_VILLAGE, 1),
   LABEL(11),   /* south, to Treasure Town; after the epilogue starts, the ice arc */
     JUMPIF_SCENE_GT(SCENARIO_MAIN, 29, 38, /* to label */ 12),
-    JUMPIF_SCENE_GT(SCENARIO_MAIN, 29, 30, /* to label */ 13),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 29, 31, /* to label */ 13),
   LABEL(12),
     SKY_CH3_FREE_ROAM(MAP_SKY_TREASURE_TOWN_SQUARE, 1),
   LABEL(13),

@@ -594,6 +594,9 @@ enum GroundMapID
     MAP_SKY_BLIZZARD_ENTRY,  /* EoS D79P11A: the foot of Crevice Cave */
     MAP_SKY_CREVICE_PIT,  /* EoS D79P41A: the depths of Crevice Cave */
     MAP_SKY_CREVICE_REST,  /* EoS D79P21A: the Crevice Cave rest stop */
+    MAP_SKY_SURROUNDED_END,  /* EoS D34P41A: the Surrounded Sea's end */
+    MAP_SKY_MIRACLE_REST,  /* EoS D35P21A: the Miracle Sea rest stop */
+    MAP_SKY_MIRACLE_DEPTHS,  /* EoS D35P41A: the Miracle Sea depths */
     MAP_SKY_WORLD_MAP_6,  /* EoS S01P01A: the world map, level 6 */
     MAP_SKY_WORLD_MAP_7,  /* EoS S01P01A: the world map, level 7 */
     MAP_SKY_WORLD_MAP_8,  /* EoS S01P01A: the world map, level 8 */
@@ -603,6 +606,11 @@ enum GroundMapID
     MAP_SKY_PEAK_HAZE,  /* EoS W03A: the summit haze layer (weather, never a map) */
     MAP_SKY_SPINDA_CAFE_PEAK,
     MAP_SKY_BLUFF_INSIDE_PEAK,
+    MAP_SKY_GUILD_B2F_PEAK,  /* MAP_SKY_GUILD_B2F_CH3's files, on station gs208 */
+    MAP_SKY_BEACH_DAY_PEAK,  /* MAP_SKY_BEACH_DAY's files, on station gs208 */
+    MAP_SKY_BEACH_DUSK_PEAK,  /* MAP_SKY_BEACH_DUSK's files, on station gs208 */
+    MAP_SKY_BLUFF_NIGHT_PEAK,  /* MAP_SKY_BLUFF_INSIDE_NIGHT's files, on station gs208 */
+    MAP_SKY_SHARPEDO_BLUFF_PEAK,  /* MAP_SKY_SHARPEDO_BLUFF's files, on station gs208 */
     MAP_SKY_CROSSROADS_PEAK,
     MAP_SKY_WORLD_MAP_PEAK,  /* MAP_SKY_WORLD_MAP's files, on station gs208 */
     MAP_SKY_GUILD_B2F_GRAD,  /* MAP_SKY_GUILD_B2F's files, on station gs207 */

@@ -1,8 +1,9 @@
 # The ice arc (EoS's S02): Scizor and Froslass
 
-After Sky Peak is cleansed (`SCENARIO_MAIN` 29,31), walking south from the Sky
-Peak crossroads (to Treasure Town) plays Mr. Mime's tale of the lost explorer
-Scizor. Events: `src/data/ground/sky/sky_ice_events.h`. Scenes: groups 78-86 of
+After Sky Peak is cleansed (`SCENARIO_MAIN` 29,31), a day's end
+(`SKY_DAY_END`) moves the story to 29,32, as in EoS, and Mr. Mime's tale of the
+lost explorer Scizor plays the next morning (or on walking south from the Sky
+Peak crossroads). The Miracle Sea arc (SkyManaphyArc.md) follows. Events: `src/data/ground/sky/sky_ice_events.h`. Scenes: groups 78-86 of
 `events/sky/scenes/sky_d13p02_scenes.scene`, written by
 `tools/event_editor/icearc/scenes.py` (run after `skypeak/epilogue.py`).
 

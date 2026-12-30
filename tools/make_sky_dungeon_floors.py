@@ -226,8 +226,10 @@ def main() -> int:
     if args.floors:
         # the dojo's mazes (180-189) are not in arm9's dungeon list: overlay 11's
         # training code reads mappa_s.bin floor list 0x35 from 5 x the maze
-        lst, first, count = (int(v, 0) for v in args.floors.split(":"))
-        floors = mappa.floor_lists[lst][first:first + count]
+        floors = []
+        for part in args.floors.split(","):   # several ranges: one list, in order
+            lst, first, count = (int(v, 0) for v in part.split(":"))
+            floors += mappa.floor_lists[lst][first:first + count]
         up = False
     else:
         dlist = HardcodedDungeons.get_dungeon_list(rom.arm9, cfg)[dungeon]

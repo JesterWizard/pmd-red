@@ -145,6 +145,19 @@ ACTORS = {
     "NPC_DARK_PUKURIN": ("WIGGLYTUFF", "SKY_LIVES_WIGGLYTUFF_ANGRY"),
     "NPC_SUKATANKU": ("SKUNTANK", "SKY_LIVES_SKUNTANK"),
     "NPC_BARIYAADO": ("MR_MIME", "SKY_LIVES_MR_MIME"),
+    # the Miracle Sea arc (manaphy/scenes.py)
+    "NPC_MANAFI": ("MANAFI", "SKY_LIVES_MANAFI"),
+    "ATTENDANT2": ("MANAFI2", "SKY_LIVES_MANAFI"),   # Manaphy walking with the team
+    "NPC_GYARADOSU": ("GYARADOSU", "SKY_LIVES_GYARADOSU"),
+    "NPC_TODOZERUGA": ("TODOZERUGA", "SKY_LIVES_TODOZERUGA"),
+    "NPC_FIONE1": ("FIONE1", "SKY_LIVES_PHIONE"),
+    "NPC_FIONE2": ("FIONE2", "SKY_LIVES_PHIONE2"),
+    "NPC_FIONE3": ("FIONE3", "SKY_LIVES_PHIONE3"),
+    "NPC_FIONE4": ("FIONE4", "SKY_LIVES_PHIONE4"),
+    "NPC_FIONE5": ("FIONE5", "SKY_LIVES_PHIONE5"),
+    "NPC_FIONE6": ("FIONE6", "SKY_LIVES_PHIONE6"),
+    "NPC_FIONE7": ("FIONE7", "SKY_LIVES_PHIONE7"),
+    "NPC_FIONE8": ("FIONE8", "SKY_LIVES_PHIONE8"),
     "NPC_OKUTAN": ("OCTILLERY", "SKY_LIVES_OCTILLERY"),
     "NPC_PACHIRISU": ("PACHIRISU", "SKY_LIVES_PACHIRISU"),
     "NPC_HERAKUROSU": ("HERACROSS", "SKY_LIVES_HERACROSS"),
@@ -323,6 +336,7 @@ OBJECTS = {
     "d73p28a9": "SKY_OBJ_PEAK_PROP_7",
     "p19p02a1": "SKY_OBJ_PEAK_CAMPFIRE",
     "d79p41a1": "SKY_OBJ_ICE_BLOCK",
+    "d34p41a1": "SKY_OBJ_SEA_EGG",
 }
 
 # script actor -> the SSA actor standing in for it (m03d0312 places NPC_TEST001 for Kecleon)
@@ -395,7 +409,9 @@ WORLD_MAP_MARKS = {184: (211, 179),   # Treasure Town
                    36: (195, 155),
                    # the ice arc's (MAP_MARKER_PLACEMENTS 47, 48, less 1): Blizzard
                    # Island and Crevice Cave
-                   47: (75, 275), 48: (83, 291)}
+                   47: (75, 275), 48: (83, 291),
+                   # the Miracle Sea arc's (51, 52): the Surrounded and Miracle Seas
+                   51: (203, 291), 52: (83, 131)}
 # EoS's world map levels after the first (S01P01A's panels, row by row: SkyChapter11.md)
 WORLD_MAP_LEVELS = {2: "SKY_WORLD_MAP_2", 3: "SKY_WORLD_MAP_3", 4: "SKY_WORLD_MAP_4", 5: "SKY_WORLD_MAP_5",
                     6: "SKY_WORLD_MAP_6", 7: "SKY_WORLD_MAP_7", 8: "SKY_WORLD_MAP_8"}

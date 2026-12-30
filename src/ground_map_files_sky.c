@@ -674,4 +674,13 @@ const u8 gFileEW0008Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/EW0008Am.bma.lz"
 const u8 gFileED7921A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7921A.bpl");
 const u8 gFileED7921Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7921Ac.bpc");
 const u8 gFileED7921Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7921Am.bma.lz");
+const u8 gFileED7951A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7951A.bpl");
+const u8 gFileED7951Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7951Ac.bpc");
+const u8 gFileED7951Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7951Am.bma.lz");
+const u8 gFileED7961A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7961A.bpl");
+const u8 gFileED7961Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7961Ac.bpc");
+const u8 gFileED7961Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7961Am.bma.lz");
+const u8 gFileED7971A[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7971A.bpl");
+const u8 gFileED7971Ac[] ALIGNED(4) = INCBIN_U8("data/map_bg/ED7971Ac.bpc");
+const u8 gFileED7971Am[] ALIGNED(4) = INCBIN_U8("data/map_bg_lz/ED7971Am.bma.lz");
 #endif /* SKY_STORY */

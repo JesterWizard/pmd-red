@@ -174,6 +174,10 @@ struct SkyFloor {
 #include "data/sky_crevice_cave_floors.h"
 #include "data/sky_lower_crevice_floors.h"
 #include "data/sky_crevice_pit_floors.h"
+#include "data/sky_surrounded_sea_floors.h"
+#include "data/sky_miracle_sea_floors.h"
+#include "data/sky_deep_miracle_sea_floors.h"
+#include "data/sky_miracle_seabed_floors.h"
 
 _Static_assert(sizeof(FloorProperties) == 0x1C, "FloorProperties is EoS's floor layout (0x00-0x1B)");
 
@@ -480,10 +484,41 @@ static const struct SkyDungeon sCrevicePit = {
     MUS_SKY_BOSS_BATTLE, 0, 0, 82,
 };
 
+/* The Miracle Sea arc (EoS's S03): the Surrounded Sea (50, tileset 51), the
+ * Miracle Sea (51) and Deep Miracle Sea (52, tileset 52), and the seabed where
+ * Gyarados waits (53, fixed floor 13). */
+static const struct SkyDungeon sSurroundedSea = {
+    sSurroundedSeaFloors, sSurroundedSeaFloorCount, SKY_TILESET_RED, FIXED_ROOM_NONE, 0,
+    MUS_SKY_BRINE_CAVE, 0, 0, 51,
+};
+static const struct SkyDungeon sMiracleSea = {
+    sMiracleSeaFloors, sMiracleSeaFloorCount, SKY_TILESET_RED, FIXED_ROOM_NONE, 0,
+    MUS_SKY_BRINE_CAVE, 0, 0, 52,
+};
+static const struct SkyDungeon sDeepMiracleSea = {
+    sDeepMiracleSeaFloors, sDeepMiracleSeaFloorCount, SKY_TILESET_RED, FIXED_ROOM_NONE, 0,
+    MUS_SKY_BRINE_CAVE, 0, 0, 52,
+};
+static const struct SkyDungeon sMiracleSeabed = {
+    sMiracleSeabedFloors, sMiracleSeabedFloorCount, SKY_TILESET_RED, FIXED_ROOM_MT_STEEL_SKARMORY, 0,
+    MUS_SKY_BOSS_BATTLE, 0, 0, 52,
+};
+
+static bool8 SeabedOpen(void)
+{
+    return !ScriptVarScenarioBefore(SCENARIO_MAIN, 29, 49);
+}
+
+static bool8 DeepMiracle(void)
+{
+    return GetScriptVarArrayValue(NULL, SKY_SCENARIO_MAIN_BIT_FLAG, SKY_SEA_FLAG_DEEP) != 0;
+}
+
 bool8 SkyStory_IsIceArcDungeon(u8 dungeonId)
 {
     return dungeonId == SKY_BLIZZARD_ISLAND_DUNGEON || dungeonId == SKY_CREVICE_CAVE_DUNGEON
-        || dungeonId == SKY_LOWER_CREVICE_DUNGEON || dungeonId == SKY_CREVICE_PIT_DUNGEON;
+        || dungeonId == SKY_LOWER_CREVICE_DUNGEON || dungeonId == SKY_CREVICE_PIT_DUNGEON
+        || dungeonId == SKY_SURROUNDED_SEA_DUNGEON || dungeonId == SKY_MIRACLE_SEA_DUNGEON;
 }
 
 const u8 *SkyStory_GetDungeonName(u8 dungeonId)
@@ -511,6 +546,10 @@ const u8 *SkyStory_GetDungeonName(u8 dungeonId)
         return _("Lower Crevice Cave");
     if (dungeonId == SKY_CREVICE_PIT_DUNGEON)
         return _("Crevice Cave Pit");
+    if (dungeonId == SKY_SURROUNDED_SEA_DUNGEON)
+        return SeabedOpen() ? _("Miracle Seabed") : _("Surrounded Sea");
+    if (dungeonId == SKY_MIRACLE_SEA_DUNGEON)
+        return DeepMiracle() ? _("Deep Miracle Sea") : _("Miracle Sea");
     return NULL;
 }
 
@@ -855,6 +894,10 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return &sLowerCrevice;
     if (dungeonId == SKY_CREVICE_PIT_DUNGEON)
         return &sCrevicePit;
+    if (dungeonId == SKY_SURROUNDED_SEA_DUNGEON)
+        return SeabedOpen() ? &sMiracleSeabed : &sSurroundedSea;
+    if (dungeonId == SKY_MIRACLE_SEA_DUNGEON)
+        return DeepMiracle() ? &sDeepMiracleSea : &sMiracleSea;
     if (dungeonId == DUNGEON_ODDITY_CAVE)
         return &sPeakSummit;
     if (dungeonId == DUNGEON_FAR_OFF_SEA)
@@ -887,6 +930,15 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         && gRuntimeConfig.pmd2_training_grounds)   /* EoS's 5 floors; Red's 3 + boss otherwise */
         return &sDojoMazes[sDojoMazeOfRedMaze[dungeonId - DUNGEON_NORMAL_MAZE_2]];
     return NULL;
+}
+
+/* The ice arc's and the Miracle Sea arc's boss rooms (Froslass, Gyarados):
+ * the words before them are the ground scenes'. */
+bool8 SkyStory_IsArcPit(u8 dungeonId)
+{
+    const struct SkyDungeon *d = EosDungeon(dungeonId);
+
+    return d == &sCrevicePit || d == &sMiracleSeabed;
 }
 
 u8 SkyStory_GetDungeonEosTileset(u8 dungeonId)

@@ -72,6 +72,8 @@ keeps everything.
   dungeon speed.
 - [SkyMusic.md](SkyMusic.md) — music, jingles, sound effects, chapter 1
   audio audit.
+- [SkyIceArc.md](SkyIceArc.md), [SkyManaphyArc.md](SkyManaphyArc.md) — the
+  post-game ice and Miracle Sea arcs.
 - [SkyDungeonTilesets.md](SkyDungeonTilesets.md) —
   [SkyDungeonTalk.md](SkyDungeonTalk.md) — dungeon tilesets and talk.
 - [SkyOpening.md](SkyOpening.md) — title screens, the opening, Continue,
