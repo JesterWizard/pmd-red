@@ -4369,3 +4369,4 @@ def sceneskip(run):
         last = now
     run.data["skip_jump"] = worst
     d.post("skip_handover")
+    yield from d.idle(10)
