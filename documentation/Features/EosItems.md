@@ -136,6 +136,10 @@ members, rarity, effect, stat boosts and swap recipes are EoS's).
   shows the floor's stairs on the map (the GBA has no Hidden Stairs).
 - **Sources**: 55 in 76 treasure boxes hold one for the leader or partner
   (1 star: EoS's odds, SkyTreasure.md); Croagunk's Swap Shop makes the rest.
+- **Swap Shop**: from scenario (8, 3) the first walk up to Croagunk plays
+  its opening (EoS m00p0201, `SKY_SWAP_OPEN_EVENT`). "Swap" and "View List"
+  open one screen: five rewards a page, and what the highlighted one takes,
+  each marked In Bag, In storage or Missing.
 - **Storage** holds at most 15 of each id from 480 up: those counts are 4-bit,
   in the spare bytes after the money in the team inventory chunk, so the save
   layout does not move and older saves load.
