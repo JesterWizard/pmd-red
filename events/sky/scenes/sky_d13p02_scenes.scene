@@ -21202,7 +21202,6 @@ script g117_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FANFARE_PLAY2 458   # EoS se_Play(8975)
     UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_SUNFLORA   # slot 9 is shared (more than 10 names)
     PORTRAIT place=RIGHT_MIDTOP_FLIP who=AG9 emotion=NORMAL
-    UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_SUNFLORA   # slot 9 is shared (more than 10 names)
     MSG_NPC who=AG9 text=" Oh my gosh! It's unbelievable!"
     TEXTBOX_CLEAR
     PORTRAIT place=MIDLEFT_TOP who=AG5 emotion=NORMAL
@@ -21278,7 +21277,6 @@ script g117_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     PORTRAIT place=MIDRIGHT_TOP_FLIP who=AG9 emotion=NORMAL
     # eos: message_FacePositionOffset(2, -1); (the face stays at its place on the GBA)
-    UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     MSG_NPC who=AG9 text=" Hiya!"
     TEXTBOX_CLEAR
     AWAIT_CUE_COND 78 2   # -> DUGTRIO: batch 2
@@ -21344,7 +21342,6 @@ script g117_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
     UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     PORTRAIT place=CENTERLEFT_TOP who=AG9 emotion=NORMAL
-    UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     MSG_NPC who=AG9 text=" Yup. Long time no see! ♪{WAIT_PRESS}\nHave you all been well?"
     TEXTBOX_CLEAR
     SKY_CAMERA_MOVE_X dx=24 speed=256   # EoS MovePositionOffset<performer 0>(1, 24, 0);
@@ -21360,7 +21357,6 @@ script g117_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE 75   # <- SUNFLORA done
     UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_SUNFLORA   # slot 9 is shared (more than 10 names)
     PORTRAIT place=MIDRIGHT_TOP_FLIP who=AG9 emotion=NORMAL
-    UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_SUNFLORA   # slot 9 is shared (more than 10 names)
     MSG_NPC who=AG9 text=" Guildmaster...{WAIT_PRESS} Are you already\nacquainted with Team Charm?"
     TEXTBOX_CLEAR
     SKY_CAMERA_MOVE_X dx=-24 speed=256   # EoS MovePositionOffset<performer 0>(1, -24, 0);
@@ -21373,7 +21369,6 @@ script g117_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 86 3   # -> WIGGLYTUFF: batch 3
     UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     PORTRAIT place=KEEP who=AG9 emotion=HAPPY
-    UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     MSG_NPC who=AG9 text=" Ha ha ha! ♪"
     TEXTBOX_CLEAR
     AWAIT_CUE_COND 86 4   # -> WIGGLYTUFF: batch 4
@@ -21391,7 +21386,6 @@ script g117_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE_COND 88 6   # -> MIMIROPPU: batch 6
     UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     PORTRAIT place=CENTERRIGHT_TOP_FLIP who=AG9 emotion=NORMAL
-    UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     MSG_NPC who=AG9 text=" Well, they're my friends.{WAIT_PRESS}\nFriends from long ago! ♪"
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
     PORTRAIT place=KEEP who=AG2 emotion=NORMAL
@@ -21418,7 +21412,6 @@ script g117_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE 87   # <- WIGGLYTUFF done
     UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     PORTRAIT place=CENTERLEFT_TOP who=AG9 emotion=NORMAL
-    UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     MSG_NPC who=AG9 text=" So what brings you all here?"
     TEXTBOX_CLEAR
     AWAIT_CUE_COND 90 7   # -> CHAAREMU: batch 7
@@ -21454,7 +21447,6 @@ script g117_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
     UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_SUNFLORA   # slot 9 is shared (more than 10 names)
     PORTRAIT place=RIGHT_MIDTOP_FLIP who=AG9 emotion=NORMAL
-    UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_SUNFLORA   # slot 9 is shared (more than 10 names)
     MSG_NPC who=AG9 text=" Treasure?!"
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
     MSG_NPC who=AG2 text=" Say, Wigglytuff, darling...{WAIT_PRESS}\nThat key we found then...{WAIT_PRESS} You've still got it,\nhaven't you?"
@@ -21513,7 +21505,6 @@ script g117_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE 87   # <- WIGGLYTUFF done
     UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     PORTRAIT place=KEEP who=AG9 emotion=HAPPY
-    UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     MSG_NPC who=AG9 text=" Wow! A Perfect Apple!{WAIT_PRESS} This is\nfor me?"
     # eos: message_KeyWait(); (the line above waits for a button)
     AWAIT_CUE_COND 86 11   # -> WIGGLYTUFF: batch 11
@@ -21539,7 +21530,6 @@ script g117_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     AWAIT_CUE 87   # <- WIGGLYTUFF done
     UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     PORTRAIT place=KEEP who=AG9 emotion=NORMAL
-    UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     MSG_NPC who=AG9 text=" Oh! I remember now!{WAIT_PRESS} That key!\nThe one shaped like an Unown."
     UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     MSG_NPC who=AG9 text=" I'll go look!"
@@ -21559,7 +21549,6 @@ script g117_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: message_SetActor(ACTOR_NPC_PUKURIN);
     UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     PORTRAIT place=KEEP who=AG9 emotion=-2   # EoS message_SetActor: no face
-    UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     MSG_NPC who=AG9 text=" YOOM...TAH!"
     TEXTBOX_CLEAR
     FANFARE_PLAY2 SE_SKY_EVENT_SUB04_PUKURIN   # EoS se_Play(7947)
@@ -21601,7 +21590,6 @@ script g117_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 15
     UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     PORTRAIT place=CENTERLEFT_TOP who=AG9 emotion=NORMAL
-    UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     MSG_NPC who=AG9 text=" Here you go! ♪"
     TEXTBOX_CLEAR
     AWAIT_CUE_COND 86 22   # -> WIGGLYTUFF: batch 22
@@ -21619,7 +21607,6 @@ script g117_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
     UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     PORTRAIT place=KEEP who=AG9 emotion=SIGH
-    UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_WIGGLYTUFF   # slot 9 is shared (more than 10 names)
     MSG_NPC who=AG9 text=" Yay! A Perfect Apple! ♪\nThank you!"
     TEXTBOX_CLEAR
     FANFARE_PLAY2 SE_SKY_SWEAT_DROP   # EoS se_Play(8961)
@@ -21697,7 +21684,6 @@ script g117_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_SUNFLORA   # slot 9 is shared (more than 10 names)
     PORTRAIT place=RIGHT_MIDTOP_FLIP who=AG9 emotion=NORMAL
     # eos: message_FacePositionOffset(0, -1); (the face stays at its place on the GBA)
-    UPDATE_NAME kind=ACTOR_TYPE who=AG9 id=SKY_LIVES_SUNFLORA   # slot 9 is shared (more than 10 names)
     MSG_NPC who=AG9 text=" Oh my gosh! I want to go too!"
     TEXTBOX_CLEAR
     AWAIT_CUE_COND 74 14   # -> SUNFLORA: batch 14
@@ -23283,6 +23269,10 @@ end
 # group 118: EoS s04p0201 (D32P11A)
 # ------------------------------------------------------------------------
 
+objects g118_s0_objs
+    object kind=SKY_OBJ_AEGIS_MARK_1 w=3 h=2 x=28.5 y=32   # EoS OBJECT_D32P44A1 (the stone marker)
+end
+
 script g118_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
     SET_PLACE_MODE 1
@@ -23632,6 +23622,10 @@ end
 # ------------------------------------------------------------------------
 # group 119: EoS s04p0301 (D32P11A)
 # ------------------------------------------------------------------------
+
+objects g119_s0_objs
+    object kind=SKY_OBJ_AEGIS_MARK_1 w=3 h=2 x=28.5 y=32   # EoS OBJECT_D32P44A1 (the stone marker)
+end
 
 script g119_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
@@ -24072,17 +24066,17 @@ script g121_s0_obj0_d32p44a3   # EoS object D32P44A3_86, layer 0
     SELECT_ANIMATION 1   # EoS SetAnimation(9): closed (direction 0, held)
     AWAIT_CUE 64
     SELECT_ANIMATION 4   # EoS SetAnimation(17): opens once and stays open (0x1001)
-    WAIT 45   # EoS WaitAnimation
+    WAIT 60   # EoS WaitAnimation
     AWAIT_CUE_COND 65 0   # done: the station waits for this
     AWAIT_CUE 64
-    SELECT_ANIMATION 2
+    SELECT_ANIMATION 9   # EoS 2: the orb, looping
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(4): drawn over the map's front layer
     AWAIT_CUE 64
     WALK_RELATIVE speed=76 dx=4 dy=48   # EoS MovePositionMark to Position<'m0', 22.5, 32>
     AWAIT_CUE_COND 65 0   # done: the station waits for this
     AWAIT_CUE 64
-    SELECT_ANIMATION 19
-    WAIT 45   # EoS WaitAnimation
+    SELECT_ANIMATION 6   # EoS 19: the burst, once
+    WAIT 60   # EoS WaitAnimation
     AWAIT_CUE_COND 65 0   # done: the station waits for this
     AWAIT_CUE 64
     END_DELETE
@@ -24187,6 +24181,10 @@ end
 # ------------------------------------------------------------------------
 # group 122: EoS s04p0701 (D32P12A)
 # ------------------------------------------------------------------------
+
+objects g122_s0_objs
+    object kind=SKY_OBJ_AEGIS_MARK_1 w=3 h=2 x=28.5 y=32   # EoS OBJECT_D32P44A1 (the stone marker)
+end
 
 script g122_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     DEBUGINFO
@@ -24467,6 +24465,7 @@ actors g123_s0_lives
 end
 
 objects g123_s0_objs
+    object kind=SKY_OBJ_AEGIS_MARK_1 w=3 h=2 x=28.5 y=32   # EoS OBJECT_D32P44A1 (the stone marker)
     object kind=SKY_OBJ_LETTER w=2 h=1 x=28.5 y=33.5 script=g123_s0_obj0_g01p01a2   # EoS G01P01A2_94
 end
 
@@ -24743,17 +24742,17 @@ script g125_s0_obj0_d32p44a4   # EoS object D32P44A4_87, layer 0
     SELECT_ANIMATION 1   # EoS SetAnimation(9): closed (direction 0, held)
     AWAIT_CUE 64
     SELECT_ANIMATION 4   # EoS SetAnimation(17): opens once and stays open (0x1001)
-    WAIT 45   # EoS WaitAnimation
+    WAIT 60   # EoS WaitAnimation
     AWAIT_CUE_COND 65 0   # done: the station waits for this
     AWAIT_CUE 64
-    SELECT_ANIMATION 2
+    SELECT_ANIMATION 9   # EoS 2: the orb, looping
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(4): drawn over the map's front layer
     AWAIT_CUE 64
     WALK_RELATIVE speed=76 dx=4 dy=48   # EoS MovePositionMark to Position<'m0', 22.5, 32>
     AWAIT_CUE_COND 65 0   # done: the station waits for this
     AWAIT_CUE 64
-    SELECT_ANIMATION 19
-    WAIT 45   # EoS WaitAnimation
+    SELECT_ANIMATION 6   # EoS 19: the burst, once
+    WAIT 60   # EoS WaitAnimation
     AWAIT_CUE_COND 65 0   # done: the station waits for this
     AWAIT_CUE 64
     END_DELETE
@@ -25147,17 +25146,17 @@ script g127_s0_obj0_d32p44a5   # EoS object D32P44A5_88, layer 0
     SELECT_ANIMATION 1   # EoS SetAnimation(9): closed (direction 0, held)
     AWAIT_CUE 64
     SELECT_ANIMATION 4   # EoS SetAnimation(17): opens once and stays open (0x1001)
-    WAIT 45   # EoS WaitAnimation
+    WAIT 60   # EoS WaitAnimation
     AWAIT_CUE_COND 65 0   # done: the station waits for this
     AWAIT_CUE 64
-    SELECT_ANIMATION 2
+    SELECT_ANIMATION 9   # EoS 2: the orb, looping
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(4): drawn over the map's front layer
     AWAIT_CUE 64
     WALK_RELATIVE speed=76 dx=4 dy=48   # EoS MovePositionMark to Position<'m0', 22.5, 32>
     AWAIT_CUE_COND 65 0   # done: the station waits for this
     AWAIT_CUE 64
-    SELECT_ANIMATION 19
-    WAIT 45   # EoS WaitAnimation
+    SELECT_ANIMATION 6   # EoS 19: the burst, once
+    WAIT 60   # EoS WaitAnimation
     AWAIT_CUE_COND 65 0   # done: the station waits for this
     AWAIT_CUE 64
     END_DELETE
@@ -25508,17 +25507,17 @@ script g128_s0_obj0_d32p44a5   # EoS object D32P44A5_88, layer 0
     SELECT_ANIMATION 1   # EoS SetAnimation(9): closed (direction 0, held)
     AWAIT_CUE 64
     SELECT_ANIMATION 4   # EoS SetAnimation(17): opens once and stays open (0x1001)
-    WAIT 45   # EoS WaitAnimation
+    WAIT 60   # EoS WaitAnimation
     AWAIT_CUE_COND 65 0   # done: the station waits for this
     AWAIT_CUE 64
-    SELECT_ANIMATION 2
+    SELECT_ANIMATION 9   # EoS 2: the orb, looping
     SET_OBJ_FLAGS 0x80000   # EoS SetOutputAttribute(4): drawn over the map's front layer
     AWAIT_CUE 64
     WALK_RELATIVE speed=76 dx=4 dy=48   # EoS MovePositionMark to Position<'m0', 22.5, 32>
     AWAIT_CUE_COND 65 0   # done: the station waits for this
     AWAIT_CUE 64
-    SELECT_ANIMATION 19
-    WAIT 45   # EoS WaitAnimation
+    SELECT_ANIMATION 6   # EoS 19: the burst, once
+    WAIT 60   # EoS WaitAnimation
     AWAIT_CUE_COND 65 0   # done: the station waits for this
     AWAIT_CUE 64
     END_DELETE
@@ -25655,7 +25654,7 @@ script g129_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     PORTRAIT place=LEFT_BOTTOM_2 who=AG2 emotion=NORMAL
     MSG_NPC who=AG2 text=" This appears to be the\nlast chamber..."
     TEXTBOX_CLEAR
-    SKY_CAMERA_MOVE dy=-156 speed=256   # EoS MovePositionMark<performer 0>(1, Position<'m7', 37.5, 34.5>);
+    SKY_CAMERA_MOVE dy=-174 speed=256   # EoS MovePositionMark<performer 0>(1, Position<'m7', 37.5, 34.5>);
     SKY_CAMERA_MOVE_X dx=4 speed=256
     WAIT 157   # EoS WaitExecutePerformer(0): the rest of the camera's move
     WAIT 60
@@ -25670,7 +25669,7 @@ script g129_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 15
     BGM_FADEOUT 60
     FANFARE_PLAY2 SE_SKY_AMP_FLASH   # EoS se_Play(6925)
-    # TODO eos: screen_FadeChange(1, 30, 256, 192);
+    SKY_DIM level=3   # EoS screen_FadeChange(1, 30, 256, 192)
     AWAIT_CUE_COND 64 0   # -> MIMIROPPU (waits until it is ready)
     AWAIT_CUE_COND 68 0   # -> SAANAITO (waits until it is ready)
     AWAIT_CUE_COND 66 0   # -> CHAAREMU (waits until it is ready)
@@ -25695,6 +25694,7 @@ script g129_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
     WAIT 10
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=15 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    SKY_DIM level=0
     WAIT 90
     AWAIT_CUE_COND 78 0   # -> OBJ_IMAGE_REJIGIGASU (waits until it is ready)
     AWAIT_CUE_COND 80 0   # -> OBJ_IMAGE_DOOTAKUN (waits until it is ready)
@@ -25976,15 +25976,15 @@ actors g129_s0_lives
 end
 
 actors g129_s1_lives
-    actor kind=SKY_LIVES_REGIGIGAS facing=SOUTH x=37.5 y=25.5 script=g129_s1_obj_image_rejigigasu   # EoS OBJ_IMAGE_REJIGIGASU
-    actor kind=SKY_LIVES_BRONZONG facing=SOUTH x=30.5 y=28.5 script=g129_s1_obj_image_dootakun   # EoS OBJ_IMAGE_DOOTAKUN
-    actor kind=SKY_LIVES_BRONZONG2 facing=SOUTH x=44.5 y=28.5 script=g129_s1_obj_image_dootakun2   # EoS OBJ_IMAGE_DOOTAKUN2
-    actor kind=SKY_LIVES_BRONZONG3 facing=SOUTH x=48.5 y=28.5 script=g129_s1_obj_image_dootakun3   # EoS OBJ_IMAGE_DOOTAKUN3
-    actor kind=SKY_LIVES_BRONZONG4 facing=SOUTH x=26.5 y=28.5 script=g129_s1_obj_image_dootakun4   # EoS OBJ_IMAGE_DOOTAKUN4
-    actor kind=SKY_LIVES_HITMONLEE facing=SOUTH x=42.5 y=25.5 script=g129_s1_obj_image_sawamuraa   # EoS OBJ_IMAGE_SAWAMURAA
-    actor kind=SKY_LIVES_HITMONLEE2 facing=SOUTH x=34.5 y=28.5 script=g129_s1_obj_image_sawamuraa2   # EoS OBJ_IMAGE_SAWAMURAA2
-    actor kind=SKY_LIVES_HITMONLEE3 facing=SOUTH x=40.5 y=28.5 script=g129_s1_obj_image_sawamuraa3   # EoS OBJ_IMAGE_SAWAMURAA3
-    actor kind=SKY_LIVES_HITMONLEE4 facing=SOUTH x=32.5 y=25.5 script=g129_s1_obj_image_sawamuraa4   # EoS OBJ_IMAGE_SAWAMURAA4
+    actor kind=SKY_LIVES_REGIGIGAS_STATUE facing=SOUTH x=37.5 y=25.5 script=g129_s1_obj_image_rejigigasu   # EoS OBJ_IMAGE_REJIGIGASU
+    actor kind=SKY_LIVES_BRONZONG_STATUE facing=SOUTH x=30.5 y=28.5 script=g129_s1_obj_image_dootakun   # EoS OBJ_IMAGE_DOOTAKUN
+    actor kind=SKY_LIVES_BRONZONG2_STATUE facing=SOUTH x=44.5 y=28.5 script=g129_s1_obj_image_dootakun2   # EoS OBJ_IMAGE_DOOTAKUN2
+    actor kind=SKY_LIVES_BRONZONG3_STATUE facing=SOUTH x=48.5 y=28.5 script=g129_s1_obj_image_dootakun3   # EoS OBJ_IMAGE_DOOTAKUN3
+    actor kind=SKY_LIVES_BRONZONG4_STATUE facing=SOUTH x=26.5 y=28.5 script=g129_s1_obj_image_dootakun4   # EoS OBJ_IMAGE_DOOTAKUN4
+    actor kind=SKY_LIVES_HITMONLEE_STATUE facing=SOUTH x=42.5 y=25.5 script=g129_s1_obj_image_sawamuraa   # EoS OBJ_IMAGE_SAWAMURAA
+    actor kind=SKY_LIVES_HITMONLEE2_STATUE facing=SOUTH x=34.5 y=28.5 script=g129_s1_obj_image_sawamuraa2   # EoS OBJ_IMAGE_SAWAMURAA2
+    actor kind=SKY_LIVES_HITMONLEE3_STATUE facing=SOUTH x=40.5 y=28.5 script=g129_s1_obj_image_sawamuraa3   # EoS OBJ_IMAGE_SAWAMURAA3
+    actor kind=SKY_LIVES_HITMONLEE4_STATUE facing=SOUTH x=32.5 y=25.5 script=g129_s1_obj_image_sawamuraa4   # EoS OBJ_IMAGE_SAWAMURAA4
 end
 
 actors g129_s2_lives
@@ -26028,7 +26028,7 @@ script g130_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     MSG_NPC who=AG2 text=" Hello again. We've been waiting\nfor your arrival."
     MSG_NPC who=AG2 text=" Didn't we promise?{WAIT_PRESS} We said that\nwe'd back you up, Team {TEAM_NAME}."
     TEXTBOX_CLEAR
-    SKY_CAMERA_MOVE dy=-156 speed=256   # EoS MovePositionMark<performer 0>(1, Position<'m4', 37.5, 34.5>);
+    SKY_CAMERA_MOVE dy=-174 speed=256   # EoS MovePositionMark<performer 0>(1, Position<'m4', 37.5, 34.5>);
     SKY_CAMERA_MOVE_X dx=4 speed=256
     AWAIT_CUE_COND 72 0   # -> MIMIROPPU (waits until it is ready)
     AWAIT_CUE_COND 74 0   # -> CHAAREMU (waits until it is ready)
@@ -26040,7 +26040,7 @@ script g130_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 30
     BGM_FADEOUT 60
     FANFARE_PLAY2 SE_SKY_AMP_FLASH   # EoS se_Play(6925)
-    # TODO eos: screen_FadeChange(1, 30, 256, 192);
+    SKY_DIM level=3   # EoS screen_FadeChange(1, 30, 256, 192)
     WAIT_FANFARE2 SE_SKY_AMP_FLASH
     # eos: message_ResetActor(); (no speaker)
     MSG_NPC who=-1 text=" ........................"
@@ -26058,6 +26058,7 @@ script g130_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
     WAIT 10
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=15 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    SKY_DIM level=0
     WAIT 90
     AWAIT_CUE_COND 78 0   # -> OBJ_IMAGE_REJIGIGASU (waits until it is ready)
     AWAIT_CUE_COND 80 0   # -> OBJ_IMAGE_DOOTAKUN (waits until it is ready)
@@ -26290,15 +26291,15 @@ actors g130_s0_lives
 end
 
 actors g130_s1_lives
-    actor kind=SKY_LIVES_REGIGIGAS facing=SOUTH x=37.5 y=25.5 script=g130_s1_obj_image_rejigigasu   # EoS OBJ_IMAGE_REJIGIGASU
-    actor kind=SKY_LIVES_BRONZONG facing=SOUTH x=30.5 y=28.5 script=g130_s1_obj_image_dootakun   # EoS OBJ_IMAGE_DOOTAKUN
-    actor kind=SKY_LIVES_BRONZONG2 facing=SOUTH x=44.5 y=28.5 script=g130_s1_obj_image_dootakun2   # EoS OBJ_IMAGE_DOOTAKUN2
-    actor kind=SKY_LIVES_BRONZONG3 facing=SOUTH x=48.5 y=28.5 script=g130_s1_obj_image_dootakun3   # EoS OBJ_IMAGE_DOOTAKUN3
-    actor kind=SKY_LIVES_BRONZONG4 facing=SOUTH x=26.5 y=28.5 script=g130_s1_obj_image_dootakun4   # EoS OBJ_IMAGE_DOOTAKUN4
-    actor kind=SKY_LIVES_HITMONLEE facing=SOUTH x=42.5 y=25.5 script=g130_s1_obj_image_sawamuraa   # EoS OBJ_IMAGE_SAWAMURAA
-    actor kind=SKY_LIVES_HITMONLEE2 facing=SOUTH x=34.5 y=28.5 script=g130_s1_obj_image_sawamuraa2   # EoS OBJ_IMAGE_SAWAMURAA2
-    actor kind=SKY_LIVES_HITMONLEE3 facing=SOUTH x=40.5 y=28.5 script=g130_s1_obj_image_sawamuraa3   # EoS OBJ_IMAGE_SAWAMURAA3
-    actor kind=SKY_LIVES_HITMONLEE4 facing=SOUTH x=32.5 y=25.5 script=g130_s1_obj_image_sawamuraa4   # EoS OBJ_IMAGE_SAWAMURAA4
+    actor kind=SKY_LIVES_REGIGIGAS_STATUE facing=SOUTH x=37.5 y=25.5 script=g130_s1_obj_image_rejigigasu   # EoS OBJ_IMAGE_REJIGIGASU
+    actor kind=SKY_LIVES_BRONZONG_STATUE facing=SOUTH x=30.5 y=28.5 script=g130_s1_obj_image_dootakun   # EoS OBJ_IMAGE_DOOTAKUN
+    actor kind=SKY_LIVES_BRONZONG2_STATUE facing=SOUTH x=44.5 y=28.5 script=g130_s1_obj_image_dootakun2   # EoS OBJ_IMAGE_DOOTAKUN2
+    actor kind=SKY_LIVES_BRONZONG3_STATUE facing=SOUTH x=48.5 y=28.5 script=g130_s1_obj_image_dootakun3   # EoS OBJ_IMAGE_DOOTAKUN3
+    actor kind=SKY_LIVES_BRONZONG4_STATUE facing=SOUTH x=26.5 y=28.5 script=g130_s1_obj_image_dootakun4   # EoS OBJ_IMAGE_DOOTAKUN4
+    actor kind=SKY_LIVES_HITMONLEE_STATUE facing=SOUTH x=42.5 y=25.5 script=g130_s1_obj_image_sawamuraa   # EoS OBJ_IMAGE_SAWAMURAA
+    actor kind=SKY_LIVES_HITMONLEE2_STATUE facing=SOUTH x=34.5 y=28.5 script=g130_s1_obj_image_sawamuraa2   # EoS OBJ_IMAGE_SAWAMURAA2
+    actor kind=SKY_LIVES_HITMONLEE3_STATUE facing=SOUTH x=40.5 y=28.5 script=g130_s1_obj_image_sawamuraa3   # EoS OBJ_IMAGE_SAWAMURAA3
+    actor kind=SKY_LIVES_HITMONLEE4_STATUE facing=SOUTH x=32.5 y=25.5 script=g130_s1_obj_image_sawamuraa4   # EoS OBJ_IMAGE_SAWAMURAA4
 end
 
 actors g130_s2_lives
@@ -26331,7 +26332,7 @@ script g131_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_REGIGIGAS_HALL
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
     SELECT_LIVES group=-1 sector=1   # EoS supervision_Acting(1)
-    SKY_CAMERA_SET x=184 y=200   # EoS camera_SetMyself<performer 0>
+    SKY_CAMERA_SET x=184 y=182   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=30
     BGM_SWITCH SKY_LOWER_BRINE_CAVE
     AWAIT_CUE_COND 64 0   # -> PLAYER_APPOINT (waits until it is ready)
@@ -26340,7 +26341,7 @@ script g131_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT 30
     BGM_FADEOUT 60
     FANFARE_PLAY2 SE_SKY_AMP_FLASH   # EoS se_Play(6925)
-    # TODO eos: screen_FadeChange(1, 30, 256, 192);
+    SKY_DIM level=3   # EoS screen_FadeChange(1, 30, 256, 192)
     WAIT_FANFARE2 SE_SKY_AMP_FLASH
     # eos: message_ResetActor(); (no speaker)
     MSG_NPC who=-1 text=" ........................"
@@ -26358,6 +26359,7 @@ script g131_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     FLASH_FROM wait=TRUE kind=PALUTIL_KIND_05 frames=2 color=RGB_U32(0xFF, 0xFF, 0xFF)
     WAIT 10
     FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=15 color=RGB_U32(0xFF, 0xFF, 0xFF)
+    SKY_DIM level=0
     WAIT 90
     AWAIT_CUE_COND 72 0   # -> OBJ_IMAGE_REJIGIGASU (waits until it is ready)
     AWAIT_CUE_COND 74 0   # -> OBJ_IMAGE_DOOTAKUN (waits until it is ready)
@@ -26548,15 +26550,15 @@ actors g131_s0_lives
 end
 
 actors g131_s1_lives
-    actor kind=SKY_LIVES_REGIGIGAS facing=SOUTH x=37.5 y=25.5 script=g131_s1_obj_image_rejigigasu   # EoS OBJ_IMAGE_REJIGIGASU
-    actor kind=SKY_LIVES_BRONZONG facing=SOUTH x=30.5 y=28.5 script=g131_s1_obj_image_dootakun   # EoS OBJ_IMAGE_DOOTAKUN
-    actor kind=SKY_LIVES_BRONZONG2 facing=SOUTH x=44.5 y=28.5 script=g131_s1_obj_image_dootakun2   # EoS OBJ_IMAGE_DOOTAKUN2
-    actor kind=SKY_LIVES_BRONZONG3 facing=SOUTH x=48.5 y=28.5 script=g131_s1_obj_image_dootakun3   # EoS OBJ_IMAGE_DOOTAKUN3
-    actor kind=SKY_LIVES_BRONZONG4 facing=SOUTH x=26.5 y=28.5 script=g131_s1_obj_image_dootakun4   # EoS OBJ_IMAGE_DOOTAKUN4
-    actor kind=SKY_LIVES_HITMONLEE facing=SOUTH x=42.5 y=25.5 script=g131_s1_obj_image_sawamuraa   # EoS OBJ_IMAGE_SAWAMURAA
-    actor kind=SKY_LIVES_HITMONLEE2 facing=SOUTH x=34.5 y=28.5 script=g131_s1_obj_image_sawamuraa2   # EoS OBJ_IMAGE_SAWAMURAA2
-    actor kind=SKY_LIVES_HITMONLEE3 facing=SOUTH x=40.5 y=28.5 script=g131_s1_obj_image_sawamuraa3   # EoS OBJ_IMAGE_SAWAMURAA3
-    actor kind=SKY_LIVES_HITMONLEE4 facing=SOUTH x=32.5 y=25.5 script=g131_s1_obj_image_sawamuraa4   # EoS OBJ_IMAGE_SAWAMURAA4
+    actor kind=SKY_LIVES_REGIGIGAS_STATUE facing=SOUTH x=37.5 y=25.5 script=g131_s1_obj_image_rejigigasu   # EoS OBJ_IMAGE_REJIGIGASU
+    actor kind=SKY_LIVES_BRONZONG_STATUE facing=SOUTH x=30.5 y=28.5 script=g131_s1_obj_image_dootakun   # EoS OBJ_IMAGE_DOOTAKUN
+    actor kind=SKY_LIVES_BRONZONG2_STATUE facing=SOUTH x=44.5 y=28.5 script=g131_s1_obj_image_dootakun2   # EoS OBJ_IMAGE_DOOTAKUN2
+    actor kind=SKY_LIVES_BRONZONG3_STATUE facing=SOUTH x=48.5 y=28.5 script=g131_s1_obj_image_dootakun3   # EoS OBJ_IMAGE_DOOTAKUN3
+    actor kind=SKY_LIVES_BRONZONG4_STATUE facing=SOUTH x=26.5 y=28.5 script=g131_s1_obj_image_dootakun4   # EoS OBJ_IMAGE_DOOTAKUN4
+    actor kind=SKY_LIVES_HITMONLEE_STATUE facing=SOUTH x=42.5 y=25.5 script=g131_s1_obj_image_sawamuraa   # EoS OBJ_IMAGE_SAWAMURAA
+    actor kind=SKY_LIVES_HITMONLEE2_STATUE facing=SOUTH x=34.5 y=28.5 script=g131_s1_obj_image_sawamuraa2   # EoS OBJ_IMAGE_SAWAMURAA2
+    actor kind=SKY_LIVES_HITMONLEE3_STATUE facing=SOUTH x=40.5 y=28.5 script=g131_s1_obj_image_sawamuraa3   # EoS OBJ_IMAGE_SAWAMURAA3
+    actor kind=SKY_LIVES_HITMONLEE4_STATUE facing=SOUTH x=32.5 y=25.5 script=g131_s1_obj_image_sawamuraa4   # EoS OBJ_IMAGE_SAWAMURAA4
 end
 
 actors g131_s2_lives
@@ -26588,7 +26590,7 @@ script g132_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     SELECT_MAP SKY_REGIGIGAS_HALL
     SELECT_OBJECTS group=-1 sector=1   # EoS supervision_Acting(1)
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
-    SKY_CAMERA_SET x=184 y=200   # EoS camera_SetMyself<performer 0>
+    SKY_CAMERA_SET x=184 y=182   # EoS camera_SetMyself<performer 0>
     WAIT 1
     AWAIT_CUE_COND 64 1   # -> D32P44A2_85: batch 1
     FADE_IN wait=TRUE frames=30
@@ -27067,14 +27069,14 @@ script g132_s1_obj0_d32p44a2   # EoS object D32P44A2_85, layer 1
     END_DELETE
   LABEL 2
     SELECT_ANIMATION 4   # EoS SetAnimation(18): opens once and stays open (0x1001)
-    WAIT 45   # EoS WaitAnimation
+    WAIT 60   # EoS WaitAnimation
     AWAIT_CUE_COND 65 0   # done: the station waits for this
     JUMP_LABEL 0
   LABEL 3
     SELECT_ANIMATION 4   # EoS SetAnimation(17): opens once and stays open (0x1001)
     JUMP_LABEL 0
   LABEL 4
-    SELECT_ANIMATION 2
+    SELECT_ANIMATION 9   # EoS 2: the orb, looping
     JUMP_LABEL 0
 end
 
@@ -27552,7 +27554,7 @@ script g134_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     BGM_STOP
     SELECT_MAP SKY_REGIGIGAS_HALL
     SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
-    SKY_CAMERA_SET x=184 y=200   # EoS camera_SetMyself<performer 0>
+    SKY_CAMERA_SET x=184 y=182   # EoS camera_SetMyself<performer 0>
     FADE_IN wait=TRUE frames=30
     SET_PLACE_MODE 4
     BGM_SWITCH SKY_IN_THE_DEPTHS_OF_THE_PIT
@@ -29212,12 +29214,12 @@ sectors g117
 end
 
 sectors g118
-    sector actors=g118_s0_lives station=118
+    sector actors=g118_s0_lives objects=g118_s0_objs station=118
     sector actors=g118_s1_lives
 end
 
 sectors g119
-    sector actors=g119_s0_lives station=119
+    sector actors=g119_s0_lives objects=g119_s0_objs station=119
     sector actors=g119_s1_lives
 end
 
@@ -29232,7 +29234,7 @@ sectors g121
 end
 
 sectors g122
-    sector actors=g122_s0_lives station=122
+    sector actors=g122_s0_lives objects=g122_s0_objs station=122
     sector actors=g122_s1_lives
 end
 

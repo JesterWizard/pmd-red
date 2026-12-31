@@ -134,6 +134,8 @@ const char *const gUnknown_81178F4[] = {
     "aegisobj4c", /* 127: 0x17F */
     "aegisobj5c", /* 128: 0x180 */
     "aegisstairsc", /* 129: 0x181 */
+    "statue3c", /* 130: 0x182 */
+    "statue5c", /* 131: 0x183 */
 #endif
     NULL
 };

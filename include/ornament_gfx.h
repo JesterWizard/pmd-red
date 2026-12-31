@@ -237,6 +237,8 @@ extern const SiroArchive gAxAegismark2;
 extern const RGB_Struct gAegismark2Pal[];
 extern const SiroArchive gAxAegisobj3;
 extern const RGB_Struct gAegisobj3Pal[];
+extern const RGB_Struct gStatue3Pal[];
+extern const RGB_Struct gStatue5Pal[];
 extern const SiroArchive gAxAegisobj4;
 extern const RGB_Struct gAegisobj4Pal[];
 extern const SiroArchive gAxAegisobj5;

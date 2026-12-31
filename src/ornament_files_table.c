@@ -268,6 +268,8 @@ const File gOrnamentFiles[ORNAMENT_FILES_COUNT] = {
     { "springdp", &gAxSpringd, },
     { "stairs01c", &gStairs01Pal, },
     { "stairs01p", &gAxStairs01, },
+    { "statue3c", &gStatue3Pal, },
+    { "statue5c", &gStatue5Pal, },
     { "steam2c", &gSteam2Pal, },
     { "steam2p", &gAxSteam2, },
     { "steam3c", &gSteam3Pal, },

@@ -162,7 +162,10 @@ def clean(s):
     # the chambers' glows (d32p44a*) loop on the GBA: waiting for their animation
     # to end would wait for ever, so each plays for a moment instead
     s = re.sub(r"(\nscript g\d+_s\d+_obj\d+_d32p44a\d\b.*?\nend\n)",
-               lambda m: m[1].replace("STOP_ANIMATION_ON_CURRENT_FRAME", "WAIT 45"), s, flags=re.S)
+               lambda m: re.sub(r"SELECT_ANIMATION 19\b", "SELECT_ANIMATION 6   # EoS 19: the burst, once",
+                                re.sub(r"SELECT_ANIMATION 2\b", "SELECT_ANIMATION 9   # EoS 2: the orb, looping",
+                                       m[1].replace("STOP_ANIMATION_ON_CURRENT_FRAME", "WAIT 60"))),
+               s, flags=re.S)
     # likewise EoS's numbered motions (17, 23, 25, 26), which Red's sprites lack
     s = re.sub(r"(    SELECT_ANIMATION (?:17|23|25|26)\b[^\n]*\n)    STOP_ANIMATION_ON_CURRENT_FRAME",
                r"\1    WAIT 45", s)
@@ -186,7 +189,45 @@ def own_slots(chunk):
     hold another slot there: this arc's lines say who=AG<slot>, its own."""
     slots = {n: int(k) for n, k in re.findall(r"^#define NPC_(\w+) (\d+)$", chunk, re.M) if int(k) >= 2}
     chunk = re.sub(r"\bwho=(\w+)\b", lambda m: f"who=AG{slots[m[1]]}" if m[1] in slots else m[0], chunk)
+    # a shared slot bound again between its face and its line would move the face
+    chunk = re.sub(r"(    UPDATE_NAME [^\n]*who=(AG\d) [^\n]*\n    PORTRAIT [^\n]*who=\2 [^\n]*\n(?:    # [^\n]*\n)*)"
+                   r"    UPDATE_NAME [^\n]*who=\2 [^\n]*\n", r"\1", chunk)
     return re.sub(r"^#define NPC_\w+ \d+\n", "", chunk, flags=re.M)
+
+
+# the scenes played where the stone marker stands (the level places it, not the
+# scene's own object list): s04p0201, 0301, 0701, 0901
+MARKER_SCENES = (118, 119, 122, 123)
+
+
+def markers(s):
+    for group in MARKER_SCENES:
+        g = f"g{group}"
+        line = f"    object kind=SKY_OBJ_AEGIS_MARK_1 w=3 h=2 x=28.5 y=32   # EoS OBJECT_D32P44A1 (the stone marker)\n"
+        if f"\nobjects {g}_s0_objs\n" in s:
+            s = s.replace(f"\nobjects {g}_s0_objs\n", f"\nobjects {g}_s0_objs\n{line}", 1)
+            continue
+        a = s.index(f"\nsectors {g}\n")
+        b = s.index(" station=", a)
+        s = s[:b] + f" objects={g}_s0_objs" + s[b:]
+        a = s.index(f"\nscript {g}_s0_station ")
+        s = s[:a] + f"\nobjects {g}_s0_objs\n{line}end\n" + s[a:]
+    return s
+
+
+def hall(s):
+    """Regigigas's hall on the shorter screen: the camera a little higher, so
+    that Regigigas is in the picture, and EoS's dimming (screen_FadeChange to
+    192/256) while the voice speaks."""
+    def fix(m):
+        chunk = m[0]
+        chunk = chunk.replace("SKY_CAMERA_MOVE dy=-156 ", "SKY_CAMERA_MOVE dy=-174 ")
+        chunk = chunk.replace("SKY_CAMERA_SET x=184 y=200 ", "SKY_CAMERA_SET x=184 y=182 ")
+        chunk = chunk.replace("# TODO eos: screen_FadeChange(1, 30, 256, 192);",
+                              "SKY_DIM level=3   # EoS screen_FadeChange(1, 30, 256, 192)")
+        return re.sub(r"(SKY_DIM level=3.*?FLASH_TO wait=TRUE kind=PALUTIL_KIND_05 frames=15 [^\n]*\n)",
+                      r"\1    SKY_DIM level=0\n", chunk, flags=re.S)
+    return re.sub(r"^# group (?:129|13[01245]):.*?(?=^# group |\Z)", fix, s, flags=re.M | re.S)
 
 
 def rest(s, group, level_map, level, door):
@@ -268,6 +309,7 @@ def main():
         if not re.search(rf"^#define NPC_AG{k} ", main_text, re.M):
             main_text = main_text.replace("#define NPC_PLAYER 0\n", f"#define NPC_PLAYER 0\n#define NPC_AG{k} {k}\n", 1)
     main_text = WMT.split(merge(main_text, chunk), group=FIRST_GROUP, new_group=139, select_map="SKY_WORLD_MAP_8")
+    main_text = hall(markers(main_text))
     for spec in RESTS:
         main_text = rest(main_text, *spec)
     SCENES.write_text(main_text)

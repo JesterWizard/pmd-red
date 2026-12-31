@@ -404,6 +404,10 @@ static const ax_pose sAegisobj5Pose46[] = {
 };
 
 static const ax_anim sAegisobj5Anims_1_1[] = {
+	{ .frames = 1, .unkFlags = 0, .poseId = 0, .offset = {0, 0}, .shadow = {0, 0} },
+	AX_ANIM_TERMINATOR
+};
+static const ax_anim sAegisobj5Anims_1_2[] = {
 	{ .frames = 2, .unkFlags = 0, .poseId = 0, .offset = {0, 0}, .shadow = {0, 0} },
 	{ .frames = 2, .unkFlags = 0, .poseId = 0, .offset = {-1, 0}, .shadow = {0, 0} },
 	{ .frames = 2, .unkFlags = 0, .poseId = 0, .offset = {0, 0}, .shadow = {0, 0} },
@@ -431,7 +435,7 @@ static const ax_anim sAegisobj5Anims_1_1[] = {
 	{ .frames = 4, .unkFlags = 0, .poseId = 13, .offset = {0, 0}, .shadow = {0, 0} },
 	AX_ANIM_TERMINATOR
 };
-static const ax_anim sAegisobj5Anims_1_2[] = {
+static const ax_anim sAegisobj5Anims_1_3[] = {
 	{ .frames = 4, .unkFlags = 0, .poseId = 14, .offset = {0, 0}, .shadow = {0, 0} },
 	{ .frames = 4, .unkFlags = 0, .poseId = 15, .offset = {-1, 0}, .shadow = {0, 0} },
 	{ .frames = 4, .unkFlags = 0, .poseId = 16, .offset = {-2, 0}, .shadow = {0, 0} },
@@ -446,7 +450,7 @@ static const ax_anim sAegisobj5Anims_1_2[] = {
 	{ .frames = 4, .unkFlags = 0, .poseId = 19, .offset = {1, 0}, .shadow = {0, 0} },
 	AX_ANIM_TERMINATOR
 };
-static const ax_anim sAegisobj5Anims_1_3[] = {
+static const ax_anim sAegisobj5Anims_1_4[] = {
 	{ .frames = 4, .unkFlags = 0, .poseId = 20, .offset = {0, 0}, .shadow = {0, 0} },
 	{ .frames = 4, .unkFlags = 0, .poseId = 21, .offset = {0, 0}, .shadow = {0, 0} },
 	{ .frames = 1, .unkFlags = 0, .poseId = 22, .offset = {0, 0}, .shadow = {0, 0} },
@@ -767,11 +771,11 @@ static const ax_anim *const sAegisobj5AnimTable1[] = {
 	AX_ANIM_PTR(sAegisobj5Anims_1_1),
 	AX_ANIM_PTR(sAegisobj5Anims_1_2),
 	AX_ANIM_PTR(sAegisobj5Anims_1_3),
+	AX_ANIM_PTR(sAegisobj5Anims_1_4),
 	AX_ANIM_PTR(sAegisobj5Anims_1_1),
 	AX_ANIM_PTR(sAegisobj5Anims_1_2),
 	AX_ANIM_PTR(sAegisobj5Anims_1_3),
-	AX_ANIM_PTR(sAegisobj5Anims_1_1),
-	AX_ANIM_PTR(sAegisobj5Anims_1_2),
+	AX_ANIM_PTR(sAegisobj5Anims_1_4),
 };
 
 static const ax_anim *const *const sAxAnimationsAegisobj5[] = {

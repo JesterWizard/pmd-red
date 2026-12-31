@@ -60,6 +60,9 @@ keeps everything.
 | 17 | The Guild's Crew | [SkyChapter17.md](SkyChapter17.md) |
 | 18 | Lapras | [SkyChapter18.md](SkyChapter18.md) |
 
+After the main story: Sky Peak ([SkyPeak.md](SkyPeak.md)) and the Aegis
+Cave arc ([SkyAegisCave.md](SkyAegisCave.md)).
+
 ## Topic docs (split from this file)
 
 - [SkyWhatPlays.md](SkyWhatPlays.md) — chapter 1's scene-by-scene table,

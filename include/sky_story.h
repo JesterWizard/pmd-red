@@ -370,9 +370,19 @@
 #define SKY_LIVES_HITMONLEE2          308 /* the Aegis Cave arc */
 #define SKY_LIVES_HITMONLEE3          309 /* the Aegis Cave arc */
 #define SKY_LIVES_HITMONLEE4          310 /* the Aegis Cave arc */
+/* the hall's statues (EoS OBJ_IMAGE_*): the same, drawn in stone grey */
+#define SKY_LIVES_REGIGIGAS_STATUE       311
+#define SKY_LIVES_BRONZONG_STATUE        312
+#define SKY_LIVES_BRONZONG2_STATUE       313
+#define SKY_LIVES_BRONZONG3_STATUE       314
+#define SKY_LIVES_BRONZONG4_STATUE       315
+#define SKY_LIVES_HITMONLEE_STATUE       316
+#define SKY_LIVES_HITMONLEE2_STATUE      317
+#define SKY_LIVES_HITMONLEE3_STATUE      318
+#define SKY_LIVES_HITMONLEE4_STATUE      319
 /* Kinds from 256 on: GroundLivesData.kind is a u16 in the sky build, so the
  * next actor takes the next number (SKY_LIVES_KIND_COUNT with it). 178 is free. */
-#define SKY_LIVES_KIND_COUNT 164
+#define SKY_LIVES_KIND_COUNT 173
 
 #ifndef __ASSEMBLER__
 #include "global.h"
