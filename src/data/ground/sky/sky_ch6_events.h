@@ -36,7 +36,7 @@ static const struct ScriptCommand s_script_SKY_CH6_MORNING[] = {
     UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_GUILD_CREW_ROOM_CH3),
     UPDATE_VARINT(CALC_SET, GROUND_ENTER_LINK, 2),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_CH6, 1, 0),      /* c00a0201: the card, the morning (the save) */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_CREW_ROOM_CH3, 2),
+    SKY_CH3_FREE_ROAM_BED,
 };
 
 /* Leaving the crew room on a chapter 6 morning (SKY_CH3_ADDRESS from (7, 0)):

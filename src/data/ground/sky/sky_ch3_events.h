@@ -32,9 +32,17 @@
     EXECUTE_MAP_VAR(GROUND_ENTER),                                       \
     HALT
 #define SKY_CH3_FREE_ROAM(map, link) SKY_CH3_FREE_ROAM_LINK(map, link)
+/* EoS CORO_EVENT_END_MAPIN's camera_MoveDefault(1.5): the camera scrolls back
+ * to the hero before the free roam takes over, which would otherwise cut to
+ * them (the screen jumps as if the hero had moved). */
 #define SKY_CH3_FREE_ROAM_KEEP(map)                                      \
+    CAMERA_MOVE_TO_PLAYER(384),                                          \
     SKY_TEAM_POS(1),                                                     \
     SKY_CH3_FREE_ROAM_LINK(map, 0)
+/* back on the crew room's bed (link 2, where the morning's scene left them) */
+#define SKY_CH3_FREE_ROAM_BED                                            \
+    CAMERA_MOVE_TO_PLAYER(384),                                          \
+    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_CREW_ROOM_CH3, 2)
 
 /* EoS EVENT_HA_KI at (4, 0) (EVENT_DIVIDE after chapter 2's good night):
  * c00a0201, chapter 3's card, "The next morning...", Loudred, the save; then
@@ -47,7 +55,7 @@ static const struct ScriptCommand s_script_SKY_CH3_MORNING[] = {
     UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_GUILD_CREW_ROOM_CH3),
     UPDATE_VARINT(CALC_SET, GROUND_ENTER_LINK, 2),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_CH3, 20, 0),   /* c00a0201: the card, the morning (the save) */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_CREW_ROOM_CH3, 2),
+    SKY_CH3_FREE_ROAM_BED,
 };
 
 /* EoS G01P07A enter01 with $SCENARIO_MAIN_BIT_FLAG[1] (the crew room's exit

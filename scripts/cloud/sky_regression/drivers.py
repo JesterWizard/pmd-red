@@ -4354,4 +4354,18 @@ def sceneskip(run):
     run.data["skip_frames"] = d.n - start
     run.data["skip_text"] = d.f.text
     d.post("skip_done")
-    yield from d.idle(60)
+    # "Save", then the hand back: once the hero is free the picture must hold
+    # still (a cut of the camera reads as the hero teleporting)
+    game = run.game
+    for _ in range(3000):
+        yield from d.press("A", 4, 4)
+        if game.ground_free(d.f):
+            break
+    last, worst = d.f.emu.fb().astype(int), 0.0
+    for _ in range(40):
+        yield from d.step(0)
+        now = d.f.emu.fb().astype(int)
+        worst = max(worst, float(abs(now - last).mean()))
+        last = now
+    run.data["skip_jump"] = worst
+    d.post("skip_handover")

@@ -57,7 +57,7 @@ static const struct ScriptCommand s_script_SKY_CH5_MORNING[] = {
     UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_GUILD_CREW_ROOM_CH3),
     UPDATE_VARINT(CALC_SET, GROUND_ENTER_LINK, 2),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_CH5, 1, 0),      /* c00a0201: the card, the morning (the save) */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_CREW_ROOM_CH3, 2),
+    SKY_CH3_FREE_ROAM_BED,
 };
 
 /* EoS EVENT_M05_01_02 (leaving the crew room at (6, 0)): the morning address

@@ -28,7 +28,7 @@ static const struct ScriptCommand s_script_SKY_CH10_ARRIVAL[] = {
     UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_GUILD_CREW_ROOM_CH3),
     UPDATE_VARINT(CALC_SET, GROUND_ENTER_LINK, 2),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_CH10, 1, 0),     /* m11a0101: the card */
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_CREW_ROOM_CH3, 2),
+    SKY_CH3_FREE_ROAM_BED,
 };
 
 /* Leaving the crew room on a morning of chapters 10, 10b and 11 (SKY_CH3_ADDRESS

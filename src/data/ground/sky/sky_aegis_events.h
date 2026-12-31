@@ -35,7 +35,7 @@ static const struct ScriptCommand s_script_SKY_AEGIS_START[] = {
     SKY_SEA_ASK(_("{CENTER_ALIGN}Explore Aegis Cave again?"), 5, 2),
   LABEL(2),
     TEXTBOX_CLEAR,
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_CREW_ROOM_CH3, 2),
+    SKY_CH3_FREE_ROAM_BED,
   LABEL(4),
     TEXTBOX_CLEAR,
     JUMPIF_SCENE_GT(SCENARIO_MAIN, 29, 56, /* to label */ 6),

@@ -35,7 +35,7 @@ static const struct ScriptCommand s_script_SKY_SEA_MORNING[] = {
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 29, 49, /* to label */ 49),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 29, 51, /* to label */ 51),
   LABEL(1),
-    SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_CREW_ROOM_CH3, 2),
+    SKY_CH3_FREE_ROAM_BED,
   LABEL(8),    /* the Aegis Cave arc (sky_aegis_events.h) */
     JUMP_SCRIPT(SKY_AEGIS_START),
   LABEL(32),   /* EoS: Mr. Mime in town */
