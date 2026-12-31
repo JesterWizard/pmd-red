@@ -48,6 +48,7 @@
 #include "palette_fade_util.h"
 #include "pokemon.h"
 #include "random.h"
+#include "sky_scene_skip.h"
 #include "sky_story.h"
 #include "sprite.h"
 #include "string_format.h"
@@ -772,6 +773,7 @@ s32 SkySentryDuty_Play_Async(s32 mode)
     bool8 record;
 
     (void)mode;
+    SkySceneSkip_Stop();
     for (i = 0; i < (s32)ARRAY_COUNT(s->used); i++)
         s->used[i] = 0;
     s->round = 0;

@@ -1769,3 +1769,16 @@ void GroundMap_SkyBackEffect(s32 effect)
     }
 }
 #endif
+
+#ifdef SKY_STORY
+/* The map runs a scene script (free roam runs none). */
+bool8 GroundMap_InGround(void)
+{
+    return gGroundMapAction != NULL;
+}
+
+bool8 GroundMap_SceneRunning(void)
+{
+    return gGroundMapAction != NULL && gGroundMapAction->action.scriptData.state != -1;
+}
+#endif

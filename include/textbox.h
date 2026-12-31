@@ -36,6 +36,7 @@ void sub_809A6F8(u16 r0);
 void SetAutoPressTextboxFrames(s32 frames);
 void SetAutoPressTextboxMidEndMsgFrames(s32 endMsgFrames, s32 midMsgFrames);
 bool8 IsTextboxOpen_809A750(void);
+bool8 Textbox_WaitsForChoice(void);   /* sky build */
 bool8 sub_809A768(void);
 bool8 ScriptClearTextbox(void);
 bool8 ScriptClearTextbox2(void);

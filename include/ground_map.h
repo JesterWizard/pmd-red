@@ -48,4 +48,7 @@ bool8 SkyGroundMap_KeptSameFile(s32 mapId);
 void SkyGroundMap_SelectKept(s32 mapId);
 #endif
 
+bool8 GroundMap_SceneRunning(void);   /* sky build */
+bool8 GroundMap_InGround(void);       /* sky build */
+
 #endif // GUARD_GROUND_MAP_H

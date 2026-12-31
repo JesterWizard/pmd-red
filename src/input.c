@@ -2,6 +2,7 @@
 #include "globaldata.h"
 #include "code_800C9CC.h"
 #include "input.h"
+#include "sky_scene_skip.h"
 
 #define JUNK_INIT 0x4A14C1
 #define JUNK_UPDATE 0x54A1C41
@@ -55,6 +56,9 @@ void InitInput(void)
 void LoadBufferedInputs(void)
 {
     gRealInputs = sBufferedInputs;
+#ifdef SKY_STORY
+    SkySceneSkip_Poll();   /* START skips a scene */
+#endif
 
     sBufferedInputs.held = 0;
     sBufferedInputs.pressed = 0;

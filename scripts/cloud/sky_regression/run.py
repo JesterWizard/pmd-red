@@ -113,6 +113,8 @@ ROMS = {
                           f"DEBUG_BOOT_LEVEL={WATERFALL_LEVEL}"], driver=drivers.ch5cave, frames=90000,
                     what="chapter 5's expedition: EVENT_M05_03, Waterfall Cave B1F-B8F, EVENT_M05_06_09 to "
                          "the Hot Spring's save, the night, the demo's end (7, 0)"),
+    "sceneskip": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH6_START"], driver=drivers.sceneskip, frames=20000,
+                 what="chapter 6's morning skipped with START"),
     "ch6": dict(vars=["DEBUG_BOOT_EVENT=SKY_CH6_START"], driver=drivers.ch6, frames=40000,
                 what="chapter 6 from its card: the morning, Continue, EVENT_M06_01 to free roam on B2F (7, 1), "
                      "up to B1F: EVENT_M06_02 (Team Skull) to free roam at (7, 2)"),

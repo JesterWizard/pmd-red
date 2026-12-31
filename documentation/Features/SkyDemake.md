@@ -95,3 +95,11 @@ Related: [EosItems.md](EosItems.md) (Exclusive Items),
 [EventEditor.md](../EventEditor.md) (scene/CG/opening text files),
 [../ROM_LAYOUT.md](../ROM_LAYOUT.md) (ROM size, sprite linking,
 shiftability).
+
+## Skipping scenes (START)
+
+Press START during a scene and it plays itself out: the ground loop runs six
+steps a frame and A is pressed for the text boxes, so scripts, flags and
+positions end up as if you had watched it. It stops at a question or menu, a
+mini-game, a dungeon, or when the hero is back under control
+(`src/sky_scene_skip.c`). Check: `scene_skip`.

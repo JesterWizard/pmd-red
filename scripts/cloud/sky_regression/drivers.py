@@ -4335,3 +4335,23 @@ def seadayend(target):
         d.post("sea_day", (ok, game.scenario(d.f), game.map_name(d.f)))
         yield from d.idle(30)
     return drive
+
+
+def sceneskip(run):
+    """START skips a scene (DEBUG_BOOT_EVENT=SKY_CH6_START): the story presses
+    until chapter 6's morning has its first box, then START and no other
+    press. Posts "skip_start" and "skip_done" (the save question, or a time
+    out), with the frames it took."""
+    d = D(run)
+    yield from d.mash_until(lambda f: bool(f.text) and "next morning" in f.text)
+    start = d.n
+    d.post("skip_start")
+    yield from d.press("START", 4, 0)
+    for _ in range(3000):
+        yield from d.step(0)
+        if d.f.text and "save your adventure" in d.f.text:
+            break
+    run.data["skip_frames"] = d.n - start
+    run.data["skip_text"] = d.f.text
+    d.post("skip_done")
+    yield from d.idle(60)

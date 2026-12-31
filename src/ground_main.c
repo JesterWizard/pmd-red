@@ -48,6 +48,7 @@
 #include "unk_ds_only_feature.h"
 #ifdef SKY_STORY
 #include "sky_treasure.h"
+#include "sky_scene_skip.h"
 #endif
 
 enum Unk_20398A8_Kind
@@ -521,6 +522,13 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
             else if (!sub_809AFAC()) {
                 ProcessAchievementUnlockQueue();
             }
+#ifdef SKY_STORY
+            {
+                s32 step;
+
+                for (step = SkySceneSkip_Steps(); step > 0; step--) {
+                    SkySceneSkip_Input(step);
+#endif
             GroundMap_Action();
             nullsub_124();
             GroundLives_Action();
@@ -537,6 +545,12 @@ u32 xxx_script_related_8098468_Async(s32 startMode)
             sub_8099BE4();
             sub_8099744();
             UpdateSoundEffectCounters();
+#ifdef SKY_STORY
+                    if (step > 1)
+                        DoScheduledMemCopies();
+                }
+            }
+#endif
             IncrementPlayTime(gPlayTimeRef);
             WaitForNextFrameAndAdvanceRNG();
             LoadBufferedInputs();

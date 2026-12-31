@@ -2361,3 +2361,16 @@ static void sub_809C550(void)
     }
     sTextbox->unk430 = val;
 }
+
+#ifdef SKY_STORY
+/* A question or a menu (not a plain message) wants the player: START's scene
+ * skip stops there (sky_scene_skip.c). */
+bool8 Textbox_WaitsForChoice(void)
+{
+    if (sTextbox == NULL)
+        return FALSE;
+    if (sTextbox->type == TEXTBOX_TYPE_4)
+        return TRUE;
+    return sTextbox->type != TEXTBOX_TYPE_0 && sTextbox->unk420 != 0 && sTextbox->unk420 != 3;
+}
+#endif
