@@ -163,6 +163,11 @@ u8 GetMoveType(Move *move)
 
 u8 GetMoveCategory(u16 moveID)
 {
+#ifdef SKY_STORY
+    /* EoS's Gen 4 moves sit past Red's ids, with their own category */
+    if (moveID >= SKY_FIRST_GEN4_MOVE && moveID <= SKY_LAST_GEN4_MOVE)
+        return sMovesData[moveID].category;
+#endif
     if (moveID >= NUM_REGULAR_MOVE_IDS)
         return CATEGORY_STATUS;
     return sMovesData[moveID].category;

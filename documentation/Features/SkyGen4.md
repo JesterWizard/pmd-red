@@ -25,7 +25,11 @@ moves, from [`tools/make_sky_gen4_data.py`](../../tools/make_sky_gen4_data.py)
   Headbutt's flinch, Close Combat → Superpower's stat drop, Flare Blitz →
   Double-Edge's recoil, Draco Meteor → Overheat's Sp. Atk drop.
 - **Learnsets**: every species (Red's too) uses its EoS level-up and TM/HM
-  learnset, so old species can learn Gen 4 moves.
+  learnset, so old species can learn Gen 4 moves; Deoxys's Attack, Defense and
+  Speed forms have their own, as in EoS.
+- **Power and category**: a Gen 4 move's info screen shows EoS's category and
+  its power stars (`gen4_move_stars`). Stars follow EoS's base power, so
+  Payback, Metal Burst and Fling (0) show none.
 - **Portraits**: EoS's `FONT/kaomado.kao` faces, each of Red's 13 emotions EoS
   has, plus EoS's Dizzy (13) and Sigh (16), which the story scripts use and the
   sky build's portrait code can show ([SkyChapter2.md](SkyCh2Sprites.md#portraits))

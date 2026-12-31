@@ -49,6 +49,7 @@ OUT_H = ROOT / "include" / "constants" / "sky_gen4.h"
 OUT_C = ROOT / "src" / "data" / "sky_gen4_data.c"
 OUT_LEVELS = ROOT / "data" / "sky" / "level_data.bin"
 
+DEOXYS_DEX = 386
 RED_MONSTER_COUNT = 424            # MONSTER_RAYQUAZA_CUTSCENE + 1
 RED_MOVE_JSON_COUNT = 413          # entries in data/move/move_data.json
 FIRST_GEN4_MOVE = 0x1AE
@@ -616,6 +617,10 @@ def main() -> int:
                 tm += enc_move(m)
         return lvl + [0], tm + [0]
 
+    # Forms with their own EoS learnset share a dex number, so red_to_md gave
+    # them the first form's: Deoxys Attack / Defense / Speed follow Normal.
+    form_md = {red_mon_ids[f"MONSTER_DEOXYS_{form}"]: by_dex[DEOXYS_DEX] + n
+               for n, form in enumerate(("ATTACK", "DEFENSE", "SPEED"), 1)}
     c.append("static const u8 sSkyNoMoves[] = { 0 };")
     red_ptrs = (ROOT / "data/monster/learnset/learnset_ptrs.s").read_text()
     red_ls = re.findall(r"\.4byte (\w+)", red_ptrs)
@@ -627,6 +632,7 @@ def main() -> int:
     ls_rows = []
     for sid in range(RED_MONSTER_COUNT + len(gen4)):
         mdi = red_to_md.get(sid) if sid < RED_MONSTER_COUNT else next(m for m, s in gen4_ids.items() if s == sid)
+        mdi = form_md.get(sid, mdi)
         got = learnset(mdi)
         if got is None:
             if sid < len(red_pairs) and red_pairs[sid][0] != "0":
