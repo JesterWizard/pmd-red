@@ -23928,10 +23928,10 @@ script g121_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT_FANFARE2 SE_SKY_EVENT_SUB04_LIGHT_02
     TEXTBOX_CLEAR
     JUMPIF_SCENE_LT SCENARIO_MAIN 29 67 7   # EoS scenario numbers
-    SKY_AEGIS_HAVE who=0
-    JUMPIF_EQUAL v=EVENT_LOCAL i=1 l=7
+    SKY_AEGIS_HAVE 0
+    JUMPIF_EQUAL EVENT_LOCAL 1 7
     SKY_AEGIS_COIN
-    JUMPIF_EQUAL v=EVENT_LOCAL i=0 l=7
+    JUMPIF_EQUAL EVENT_LOCAL 0 7
     # eos: switch ( random(100) ) { (the first case is taken) (nothing on the GBA)
     JUMP_LABEL 0
   LABEL 0
@@ -23958,7 +23958,7 @@ script g121_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     CHOICE label=21 text="No"
     JUMP_LABEL 21   # (B / no choice)
   LABEL 20
-    SKY_AEGIS_RECRUIT who=0
+    SKY_AEGIS_RECRUIT 0
     TEXTBOX_CLEAR
     FANFARE_PLAY 204   # EoS me_Play(5)
     MSG_INSTANT text="{CENTER_ALIGN}{NAME_2} joined the team!"   # EoS message_Mail
@@ -24604,10 +24604,10 @@ script g125_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT_FANFARE2 SE_SKY_EVENT_SUB04_LIGHT_02
     TEXTBOX_CLEAR
     JUMPIF_SCENE_LT SCENARIO_MAIN 29 67 7   # EoS scenario numbers
-    SKY_AEGIS_HAVE who=1
-    JUMPIF_EQUAL v=EVENT_LOCAL i=1 l=7
+    SKY_AEGIS_HAVE 1
+    JUMPIF_EQUAL EVENT_LOCAL 1 7
     SKY_AEGIS_COIN
-    JUMPIF_EQUAL v=EVENT_LOCAL i=0 l=7
+    JUMPIF_EQUAL EVENT_LOCAL 0 7
     # eos: switch ( random(100) ) { (the first case is taken) (nothing on the GBA)
     JUMP_LABEL 0
   LABEL 0
@@ -24634,7 +24634,7 @@ script g125_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     CHOICE label=21 text="No"
     JUMP_LABEL 21   # (B / no choice)
   LABEL 20
-    SKY_AEGIS_RECRUIT who=1
+    SKY_AEGIS_RECRUIT 1
     TEXTBOX_CLEAR
     FANFARE_PLAY 204   # EoS me_Play(5)
     MSG_INSTANT text="{CENTER_ALIGN}{NAME_2} joined the team!"   # EoS message_Mail
@@ -25369,10 +25369,10 @@ script g128_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     WAIT_FANFARE2 SE_SKY_EVENT_SUB04_LIGHT_02
     TEXTBOX_CLEAR
     JUMPIF_SCENE_LT SCENARIO_MAIN 29 67 7   # EoS scenario numbers
-    SKY_AEGIS_HAVE who=2
-    JUMPIF_EQUAL v=EVENT_LOCAL i=1 l=7
+    SKY_AEGIS_HAVE 2
+    JUMPIF_EQUAL EVENT_LOCAL 1 7
     SKY_AEGIS_COIN
-    JUMPIF_EQUAL v=EVENT_LOCAL i=0 l=7
+    JUMPIF_EQUAL EVENT_LOCAL 0 7
     # eos: switch ( random(100) ) { (the first case is taken) (nothing on the GBA)
     JUMP_LABEL 0
   LABEL 0
@@ -25399,7 +25399,7 @@ script g128_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     CHOICE label=21 text="No"
     JUMP_LABEL 21   # (B / no choice)
   LABEL 20
-    SKY_AEGIS_RECRUIT who=2
+    SKY_AEGIS_RECRUIT 2
     TEXTBOX_CLEAR
     FANFARE_PLAY 204   # EoS me_Play(5)
     MSG_INSTANT text="{CENTER_ALIGN}{NAME_2} joined the team!"   # EoS message_Mail
@@ -27569,7 +27569,7 @@ script g134_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
     CHOICE label=21 text="No"
     JUMP_LABEL 21   # (B / no choice)
   LABEL 20
-    SKY_AEGIS_RECRUIT who=3
+    SKY_AEGIS_RECRUIT 3
   LABEL 1
     TEXTBOX_CLEAR
     FANFARE_PLAY 204   # EoS me_Play(5)
@@ -29324,8 +29324,8 @@ end
 
 sectors g140
     sector station=140
-    sector events=g140_s1_evts objects=g140_s1_objs
-    sector events=g140_s2_evts objects=g140_s2_objs
+    sector objects=g140_s1_objs events=g140_s1_evts
+    sector objects=g140_s2_objs events=g140_s2_evts
     sector
     sector
     sector
@@ -29339,8 +29339,8 @@ end
 
 sectors g141
     sector station=141
-    sector events=g141_s1_evts objects=g141_s1_objs
-    sector events=g141_s2_evts objects=g141_s2_objs
+    sector objects=g141_s1_objs events=g141_s1_evts
+    sector objects=g141_s2_objs events=g141_s2_evts
     sector
     sector
     sector
@@ -29354,8 +29354,8 @@ end
 
 sectors g142
     sector station=142
-    sector events=g142_s1_evts objects=g142_s1_objs
-    sector events=g142_s2_evts objects=g142_s2_objs
+    sector objects=g142_s1_objs events=g142_s1_evts
+    sector objects=g142_s2_objs events=g142_s2_evts
     sector
     sector
     sector

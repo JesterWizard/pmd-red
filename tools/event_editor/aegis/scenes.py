@@ -7,6 +7,7 @@ gs208 groups 117.., appended to Sky Peak's scene file after the Miracle Sea arc
 """
 import importlib.util
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -313,6 +314,8 @@ def main():
     for spec in RESTS:
         main_text = rest(main_text, *spec)
     SCENES.write_text(main_text)
+    subprocess.run([sys.executable, str(SCENES.parents[3] / "tools/event_editor/scenes.py"), "fmt", str(SCENES)],
+                   check=True)
 
 
 if __name__ == "__main__":
