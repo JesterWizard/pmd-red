@@ -93,5 +93,6 @@ const struct ScriptVarInfo gScriptVarInfo[SCRIPT_VARS_COUNT] = {
     [SKY_EGG_DAYS] = {.type = SCRIPT_VAR_TYPE_U8, 6, 234, 0, 1, 0, "SKY_EGG_DAYS"},
     [SKY_GIFT_SENT] = {.type = SCRIPT_VAR_TYPE_U16, 6, 236, 0, 1, 0, "SKY_GIFT_SENT"},
     [SKY_GIFT_ARRIVED] = {.type = SCRIPT_VAR_TYPE_U16, 6, 238, 0, 1, 0, "SKY_GIFT_ARRIVED"},
+    [SKY_AEGIS_VARS] = {.type = SCRIPT_VAR_TYPE_BIT, 6, 240, 0, 16, 0, "SKY_AEGIS_VARS"},
 #endif
 };

@@ -272,6 +272,9 @@ def main() -> int:
 
     def species(md):
         n = text("Pokemon Names", md)
+        if 201 <= md % 600 <= 228:   # EoS's Unown forms (A..Z, !, ?): the letter sets the stone it drops
+            k = md % 600 - 201
+            return f"MONSTER_UNOWN_{chr(65 + k)}" if k < 26 else ("MONSTER_UNOWN_EMARK", "MONSTER_UNOWN_QMARK")[k - 26]
         c = const_name(n, "MONSTER_")
         if c == "MONSTER_DEOXYS":   # EoS names the species; Red its Normal form
             c = "MONSTER_DEOXYS_NORMAL"

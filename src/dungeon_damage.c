@@ -777,6 +777,16 @@ static bool8 HandleDealingDamageInternal_Async(Entity *attacker, Entity *target,
         ItemIdToItem(&drop, DungeonRandInt(2) ? ITEM_ORAN_BERRY : ITEM_APPLE, FALSE);
         SpawnDroppedItemWrapper(target, &target->pos, &drop);
     }
+    else if (targetData->isNotTeamMember) {
+        ItemId stone = SkyMore_UnownDrop(targetData->id);
+
+        if (stone != ITEM_NOTHING) {
+            Item drop;
+
+            ItemIdToItem(&drop, stone, FALSE);
+            SpawnDroppedItemWrapper(target, &target->pos, &drop);
+        }
+    }
 #endif
     if (targetData->bossFlag) {
         gDungeon->unk644.bossSongIndex = STOP_BGM;

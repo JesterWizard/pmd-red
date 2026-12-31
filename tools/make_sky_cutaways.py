@@ -97,6 +97,7 @@ def add_pelippers(rom, im, x0, y0, picture):
 # (name, EoS level, centre x, centre y in pixels) — centres follow the EoS
 # camera marks (camera2_SetPositionMark) or the picture's middle.
 CUTAWAYS = [
+    ("v28p01a",       "v28p01a", 18 * 8 + 4, 15 * 8 + 4),   # Aegis Cave: the awakening below
     ("sky_day",       "v01p03a", 33 * 8, 9.5 * 8 + 4),
     ("sky_dusk",      "v01p03b", 33 * 8, 9.5 * 8 + 4),
     ("guild_sky",     "v02p01a", 132, 96),

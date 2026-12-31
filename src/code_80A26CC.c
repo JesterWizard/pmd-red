@@ -806,6 +806,19 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
 #endif
     },
     [SCRIPT_DUNGEON_MT_FREEZE_2] = {
+#ifdef SKY_STORY
+        /* the Aegis Cave arc (documentation/Features/SkyAegisCave.md) */
+        .mapID1 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .mapID2 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .mapID3 = MAP_SKY_TREASURE_TOWN_SQUARE,
+        .scriptID1 = -1,
+        .scriptID2 = -1,
+        .scriptID3 = SKY_AEGIS_GETOUT_EVENT,
+        .dungeonID = DUNGEON_WONDROUS_SEA,
+        .rescueDungeonID = -1,
+        .unk10 = 1,
+        .unk11 = TRUE,
+#else
         .mapID1 = MAP_MT_FREEZE_ENTRY,
         .mapID2 = MAP_MT_FREEZE_MID,
         .mapID3 = MAP_MT_FREEZE_ENTRY,
@@ -816,6 +829,7 @@ static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
         .rescueDungeonID = RESCUE_DUNGEON_MT_FREEZE_2,
         .unk10 = 1,
         .unk11 = TRUE,
+#endif
     },
     [SCRIPT_DUNGEON_MT_FREEZE_PEAK_2] = {
 #ifdef SKY_STORY

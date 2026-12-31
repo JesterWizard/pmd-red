@@ -610,6 +610,13 @@ SE_MAP = {
     503: (0x2b0a, "SE_NUM_EV_S30_SYAYMIN_CHANGE: Sky Peak (EoS se_Play(11018))"),
     505: (0x2b0b, "SE_NUM_EV_S30_SYAYMIN_FRY: Sky Peak (EoS se_Play(11019))"),
     506: (0x2b0d, "SE_NUM_EV_S30_BOXOPEN: Sky Peak, a Sky Gift opening (EoS se_Play(11021))"),
+    # the Aegis Cave arc (SkyAegisCave.md), in empty or unused slots
+    329: (0x1F0B, "SE_NUM_EVENT_SUB04_PUKURIN: the guild's yell (EoS s04p0101 se_Play(7947))"),
+    334: (0x1F0C, "SE_NUM_EVENT_SUB04_SEKIHI_01_L: the stone marker rumbles (EoS se_Play(7948))"),
+    806: (0x1F0E, "SE_NUM_EVENT_SUB04_LIGHT_01_L: the chamber's light (EoS se_Play(7950))"),
+    390: (0x1F0F, "SE_NUM_EVENT_SUB04_LIGHT_02: (EoS se_Play(7951))"),
+    391: (0x1F10, "SE_NUM_EVENT_SUB04_FLASH_01: (EoS se_Play(7952))"),
+    392: (0x1F11, "SE_NUM_EVENT_SUB04_ATTACK: Regigigas strikes (EoS se_Play(7953))"),
 }
 
 # Music player (song table player fields) for the SEs put in slots that are
@@ -624,9 +631,10 @@ SCENE_SE_PLAYERS = {rid: 5 for rid in [*range(519, 564), *range(566, 600), *rang
 SCENE_SE_PLAYERS.update({r: 5 for r in range(490, 507)})   # Sky Peak
 SCENE_SE_PLAYERS[576] = 7
 SCENE_SE_PLAYERS.update({637: 5, 335: 5, 635: 5})
+SCENE_SE_PLAYERS.update({329: 5, 334: 7, 806: 7, 390: 5, 391: 5, 392: 5})   # Aegis Cave
 SCENE_SE_PLAYERS.update({633: 5, 634: 7})   # the ice arc: the shatter, the wind
 # Scene SEs in those slots that loop as EoS's do (the script stops them: se_FadeOut / se_Stop)
-SCENE_SE_LOOPS = {634, 548, 556, 557, 567, 569, 571, 572, 579, 591, 322, 326, 373, 381, 438, 450}
+SCENE_SE_LOOPS = {334, 806, 634, 548, 556, 557, 567, 569, 571, 572, 579, 591, 322, 326, 373, 381, 438, 450}
 # Scene SEs EoS repeats whole until the scene stops it: their sequence has no
 # loop point of its own (EoS's _L name), so it loops from its first tick.
 SCENE_SE_REPEAT = {576, 634}

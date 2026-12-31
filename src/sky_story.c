@@ -46,6 +46,7 @@
 #include "pokemon_3.h"
 #include "pokemon.h"
 #include "moves.h"
+#include "items.h"
 #include "text_util.h"
 #include "structs/str_dungeon.h"
 #include "structs/str_file_system.h"
@@ -178,6 +179,14 @@ struct SkyFloor {
 #include "data/sky_miracle_sea_floors.h"
 #include "data/sky_deep_miracle_sea_floors.h"
 #include "data/sky_miracle_seabed_floors.h"
+#include "data/sky_aegis_ice_floors.h"
+#include "data/sky_regice_room_floors.h"
+#include "data/sky_aegis_rock_floors.h"
+#include "data/sky_regirock_room_floors.h"
+#include "data/sky_aegis_steel_floors.h"
+#include "data/sky_registeel_room_floors.h"
+#include "data/sky_aegis_pit_floors.h"
+#include "data/sky_regigigas_room_floors.h"
 
 _Static_assert(sizeof(FloorProperties) == 0x1C, "FloorProperties is EoS's floor layout (0x00-0x1B)");
 
@@ -504,6 +513,121 @@ static const struct SkyDungeon sMiracleSeabed = {
     MUS_SKY_BOSS_BATTLE, 0, 0, 52,
 };
 
+/* The Aegis Cave arc's (documentation/Features/SkyAegisCave.md). EoS tilesets
+ * 126 (ice), 49 (rock, the pit), 127 (steel) and 181 (Regigigas's hall); game
+ * logic uses Mt. Bristle's Red tileset (rock, no water). The chambers are EoS's
+ * fixed floors 14..17 in Red's Skarmory room. */
+#define AEGIS(name, ts, room) \
+    { name##Floors, name##FloorCount, SKY_MT_BRISTLE_TILESET, room, 0, \
+      MUS_SKY_AEGIS_CAVE, 0, 0, ts }
+static const struct SkyDungeon sAegis[] = {
+    [SKY_AEGIS_ICE] = AEGIS(sAegisIce, 126, FIXED_ROOM_NONE),
+    [SKY_AEGIS_REGICE] = AEGIS(sRegiceRoom, 126, FIXED_ROOM_MT_STEEL_SKARMORY),
+    [SKY_AEGIS_ROCK] = AEGIS(sAegisRock, 49, FIXED_ROOM_NONE),
+    [SKY_AEGIS_REGIROCK] = AEGIS(sRegirockRoom, 49, FIXED_ROOM_MT_STEEL_SKARMORY),
+    [SKY_AEGIS_STEEL] = AEGIS(sAegisSteel, 127, FIXED_ROOM_NONE),
+    [SKY_AEGIS_REGISTEEL] = AEGIS(sRegisteelRoom, 127, FIXED_ROOM_MT_STEEL_SKARMORY),
+    [SKY_AEGIS_PIT] = AEGIS(sAegisPit, 49, FIXED_ROOM_NONE),
+    [SKY_AEGIS_REGIGIGAS] = AEGIS(sRegigigasRoom, 181, FIXED_ROOM_MT_STEEL_SKARMORY),
+};
+#undef AEGIS
+
+static s32 AegisSelect(void)
+{
+    s32 i;
+
+    for (i = 0; i < (s32)ARRAY_COUNT(sAegis); i++) {
+        if (GetScriptVarArrayValue(NULL, SKY_AEGIS_FLAG, SKY_AEGIS_FLAG_SELECT + i))
+            return i;
+    }
+    return SKY_AEGIS_ICE;
+}
+
+/* EoS's puzzle (scripts s04p0401 / 0801 / 1201): each stone marker takes the
+ * Unown Stones that spell its cave's name, from the Treasure Bag. */
+#define AEGIS_MAX_STONES 5
+
+bool8 SkyAegis_SubmitStones(s32 door)
+{
+    static const u16 sStones[3][AEGIS_MAX_STONES] = {
+        { ITEM_I_STONE, ITEM_C_STONE, ITEM_E_STONE },                              /* ICE */
+        { ITEM_R_STONE, ITEM_O_STONE, ITEM_C_STONE, ITEM_K_STONE },                /* ROCK */
+        { ITEM_S_STONE, ITEM_T_STONE, ITEM_E_STONE, ITEM_E_STONE, ITEM_L_STONE },  /* STEEL */
+    };
+    s32 i, j, need;
+
+    if ((u32)door >= ARRAY_COUNT(sStones))
+        return FALSE;
+    for (i = 0; i < AEGIS_MAX_STONES && sStones[door][i] != ITEM_NOTHING; i++) {
+        need = 0;
+        for (j = 0; j < AEGIS_MAX_STONES; j++) {
+            if (sStones[door][j] == sStones[door][i])
+                need++;
+        }
+        if (GetItemCountInInventory(sStones[door][i]) < need)
+            return FALSE;
+    }
+    for (i = 0; i < AEGIS_MAX_STONES && sStones[door][i] != ITEM_NOTHING; i++) {
+        s32 slot = FindItemInInventory(sStones[door][i]);
+
+        if (slot >= 0)
+            ShiftItemsDownFrom(slot);
+    }
+    FillInventoryGaps();
+    SetScriptVarArrayValue(NULL, SKY_AEGIS_FLAG, SKY_AEGIS_FLAG_DOOR_ICE + door, 1);
+    return TRUE;
+}
+
+void SkyAegis_Select(s32 dungeon)
+{
+    s32 i;
+
+    for (i = 0; i <= SKY_AEGIS_REGIGIGAS; i++)
+        SetScriptVarArrayValue(NULL, SKY_AEGIS_FLAG, SKY_AEGIS_FLAG_SELECT + i, i == dungeon);
+}
+
+static const struct { u16 species; u8 level; } sAegisRegis[] = {
+    { MONSTER_REGICE, 46 },     /* the chambers' bosses (EoS's spawn stats) */
+    { MONSTER_REGIROCK, 46 },
+    { MONSTER_REGISTEEL, 46 },
+    { MONSTER_REGIGIGAS, 49 },
+};
+
+bool8 SkyAegis_Have(s32 who)
+{
+    s32 i;
+
+    for (i = 0; i < NUM_MONSTERS; i++) {
+        Pokemon *mon = &gRecruitedPokemonRef->pokemon[i];
+
+        if (PokemonExists(mon) && mon->speciesNum == sAegisRegis[who].species)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+void SkyAegis_Recruit(s32 who)
+{
+    DungeonLocation location = { .id = SKY_AEGIS_DUNGEON, .floor = 1 };
+    Pokemon mon;
+    s32 level;
+
+    CreateLevel1Pokemon(&mon, sAegisRegis[who].species, NULL, ITEM_NOTHING, &location, NULL);
+    for (level = 2; level <= sAegisRegis[who].level; level++) {
+        LevelData data;
+
+        GetLvlUpEntry(&data, mon.speciesNum, level);
+        mon.level = level;
+        mon.currExp = data.expRequired;
+        mon.pokeHP += data.gainHP;
+        mon.offense.att[0] += data.gainAtt[0];
+        mon.offense.att[1] += data.gainAtt[1];
+        mon.offense.def[0] += data.gainDef[0];
+        mon.offense.def[1] += data.gainDef[1];
+    }
+    TryAddPokemonToRecruited(&mon);
+}
+
 static bool8 SeabedOpen(void)
 {
     return !ScriptVarScenarioBefore(SCENARIO_MAIN, 29, 49);
@@ -518,7 +642,8 @@ bool8 SkyStory_IsIceArcDungeon(u8 dungeonId)
 {
     return dungeonId == SKY_BLIZZARD_ISLAND_DUNGEON || dungeonId == SKY_CREVICE_CAVE_DUNGEON
         || dungeonId == SKY_LOWER_CREVICE_DUNGEON || dungeonId == SKY_CREVICE_PIT_DUNGEON
-        || dungeonId == SKY_SURROUNDED_SEA_DUNGEON || dungeonId == SKY_MIRACLE_SEA_DUNGEON;
+        || dungeonId == SKY_SURROUNDED_SEA_DUNGEON || dungeonId == SKY_MIRACLE_SEA_DUNGEON
+        || dungeonId == SKY_AEGIS_DUNGEON;
 }
 
 const u8 *SkyStory_GetDungeonName(u8 dungeonId)
@@ -550,6 +675,20 @@ const u8 *SkyStory_GetDungeonName(u8 dungeonId)
         return SeabedOpen() ? _("Miracle Seabed") : _("Surrounded Sea");
     if (dungeonId == SKY_MIRACLE_SEA_DUNGEON)
         return DeepMiracle() ? _("Deep Miracle Sea") : _("Miracle Sea");
+    if (dungeonId == SKY_AEGIS_DUNGEON) {
+        static const u8 *const sAegisNames[] = {
+            [SKY_AEGIS_ICE] = _("Ice Aegis Cave"),
+            [SKY_AEGIS_REGICE] = _("Regice Chamber"),
+            [SKY_AEGIS_ROCK] = _("Rock Aegis Cave"),
+            [SKY_AEGIS_REGIROCK] = _("Regirock Chamber"),
+            [SKY_AEGIS_STEEL] = _("Steel Aegis Cave"),
+            [SKY_AEGIS_REGISTEEL] = _("Registeel Chamber"),
+            [SKY_AEGIS_PIT] = _("Aegis Cave Pit"),
+            [SKY_AEGIS_REGIGIGAS] = _("Regigigas Chamber"),
+        };
+
+        return sAegisNames[AegisSelect()];
+    }
     return NULL;
 }
 
@@ -898,6 +1037,8 @@ static const struct SkyDungeon *EosDungeon(u8 dungeonId)
         return SeabedOpen() ? &sMiracleSeabed : &sSurroundedSea;
     if (dungeonId == SKY_MIRACLE_SEA_DUNGEON)
         return DeepMiracle() ? &sDeepMiracleSea : &sMiracleSea;
+    if (dungeonId == SKY_AEGIS_DUNGEON)
+        return &sAegis[AegisSelect()];
     if (dungeonId == DUNGEON_ODDITY_CAVE)
         return &sPeakSummit;
     if (dungeonId == DUNGEON_FAR_OFF_SEA)
@@ -938,7 +1079,8 @@ bool8 SkyStory_IsArcPit(u8 dungeonId)
 {
     const struct SkyDungeon *d = EosDungeon(dungeonId);
 
-    return d == &sCrevicePit || d == &sMiracleSeabed;
+    return d == &sCrevicePit || d == &sMiracleSeabed
+        || (dungeonId == SKY_AEGIS_DUNGEON && d->fixedRoom != FIXED_ROOM_NONE);
 }
 
 u8 SkyStory_GetDungeonEosTileset(u8 dungeonId)

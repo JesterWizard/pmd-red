@@ -2351,6 +2351,9 @@ def ch18pitloss(run):
     d.post("ch18_pit_back", (game.scenario(d.f), game.dungeon_location(d.f)))
     yield from d.idle(60)
 
+INVENTORY_SIZE = 48
+
+
 def _beat_room(d, turns=900):
     """A fixed room won by attacking: every foe's HP poked to 1 and the team's
     to 999, the leader turning to a foe beside them (or stepping toward the
@@ -4193,6 +4196,98 @@ def seamiracle(run):
         ok = (yield from reach(lambda f: game.map_name(f) == "MAP_SKY_TREASURE_TOWN_SQUARE"
                                and game.ground_free(f) and game.scenario(f) == (29, 52))) is not None
     d.post("sea_end", (ok, entered, (game.scenario(d.f), game.map_name(d.f))))
+    yield from d.idle(30)
+
+
+def aegis(run):
+    """The Aegis Cave arc (DEBUG_BOOT_EVENT=SKY_AEGIS_START
+    DEBUG_BOOT_SCENARIO=29,54): Team Charm's news, "Set out for Aegis
+    Cave?" (Yes); at each of the three stops on through its cave and back, the
+    stone marker (the first also with an empty bag), the hidden stairway and
+    the Regi; then the pit, Regigigas and home."""
+    import struct
+    d = D(run)
+    game, emu = run.game, run.emu
+    inside = lambda f: (game.in_dungeon(f) and game.input_waits(f) > 0)  # noqa: E731
+    at = lambda name: _peak_roam_at(game, name)  # noqa: E731
+    result = {}
+
+    def reach(cond):
+        return (yield from ch3_story(d, cond, free_frames=None, limit=150000))
+
+    def marker():
+        yield from ch3_goto(d, 28, None, limit=2500)
+        yield from ch3_goto(d, None, 34, limit=600)     # (stops at the marker)
+        yield from d.press("UP", 4, 12)
+        yield from d.press("A", 4, 30)
+
+    def stones(f):
+        base = run.syms["gTeamInventory"]
+        return sum(1 for k in range(INVENTORY_SIZE)
+                   if f.u32(base + 4 * k) & 1 and 545 <= f.u32(base + 4 * k) >> 16 <= 572)
+
+    def fill(letters):
+        emu.write(run.syms["gTeamInventory"],
+                  b"".join(struct.pack("<BBH", 1, 1, 545 + ord(c) - ord("A")) for c in letters))
+
+    def north(stop):
+        # round the marker, then up the passage to the way on
+        for x, y in ((25, None), (None, 27), (28, None)):
+            yield from ch3_goto(d, x, y, limit=2500)
+        yield from ch3_goto(d, None, 13, stop=lambda f: not game.ground_free(f), limit=2500)
+        if (yield from reach(inside)) is None:
+            return False
+        result[f"{stop}_floors"] = (yield from _peak_climb(d, f"aegis{stop}_"))[1]
+        return (yield from reach(at(f"MAP_SKY_AEGIS_REST{stop}"))) is not None
+
+    def door(stop, letters):
+        fill(letters)
+        yield from marker()
+        rest = at(f"MAP_SKY_AEGIS_REST{stop}")
+        if (yield from reach(lambda f: rest(f) and game.hero_tile(f)[0] > 60)) is None:
+            return False
+        result[f"{stop}_open"] = stones(d.f)
+        yield from ch3_goto(d, 82, None, limit=2500)
+        yield from _peak_walk_exit(d, game, 82, 30)
+        return True
+
+    def room(key):
+        if (yield from reach(inside)) is None:
+            return False
+        yield from d.idle(200)
+        result[key] = yield from _beat_room(d)
+        return True
+
+    def play():
+        for stop, letters in ((1, "ICE"), (2, "ROCK"), (3, "STEEL")):
+            if (yield from reach(at(f"MAP_SKY_AEGIS_REST{stop}"))) is None:
+                return
+            result[f"{stop}_in"] = game.scenario(d.f)
+            if not (yield from north(stop)):
+                return
+            result[f"{stop}_back"] = game.scenario(d.f)
+            if stop == 1:   # an empty bag opens nothing
+                yield from marker()
+                if (yield from reach(at("MAP_SKY_AEGIS_REST1"))) is None:
+                    return
+                result["empty"] = game.hero_tile(d.f)[0]
+            if not (yield from door(stop, letters)):
+                return
+            if not (yield from room(f"{stop}_fight")):
+                return
+        # the pit (scenes on the way out of Registeel's chamber), Regigigas, home
+        if (yield from reach(inside)) is None:
+            return
+        result["pit_floors"] = (yield from _peak_climb(d, "aegispit_"))[1]
+        if not (yield from room("regigigas")):
+            return
+        if (yield from reach(at("MAP_SKY_TREASURE_TOWN_SQUARE"))) is None:
+            return
+        result["home"] = game.scenario(d.f)
+
+    yield from d.mash_until(lambda f: (game.map_name(f) or "").startswith("MAP_SKY"))
+    yield from play()
+    d.post("aegis_done", (result, (game.scenario(d.f), game.map_name(d.f))))
     yield from d.idle(30)
 
 

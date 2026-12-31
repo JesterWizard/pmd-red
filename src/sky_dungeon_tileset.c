@@ -82,6 +82,10 @@
 #include "lz_tilesets/sky_peak_ts82_tileset.h"
 #include "lz_tilesets/sky_sea_ts51_tileset.h"
 #include "lz_tilesets/sky_sea_ts52_tileset.h"
+#include "lz_tilesets/sky_aegis_ice_tileset.h"
+#include "lz_tilesets/sky_aegis_rock_tileset.h"
+#include "lz_tilesets/sky_aegis_steel_tileset.h"
+#include "lz_tilesets/sky_regigigas_hall_tileset.h"
 #include "lz_tilesets/sky_hidden_land_tileset.h"
 #include "lz_tilesets/sky_temporal_tower_tileset.h"
 #include "lz_tilesets/sky_temporal_summit_tileset.h"
@@ -236,6 +240,10 @@ DOJO_FILES(sPeakTs32);
 DOJO_FILES(sPeakTs82);
 DOJO_FILES(sSeaTs51);
 DOJO_FILES(sSeaTs52);
+DOJO_FILES(sAegisIce);
+DOJO_FILES(sAegisRock);
+DOJO_FILES(sAegisSteel);
+DOJO_FILES(sRegigigasHall);
 #undef DOJO_FILES
 
 #define LOAD_DOJO(prefix) do { \
@@ -305,6 +313,10 @@ bool8 SkyStory_IsSkyTilesetFile(const OpenedFile *file)
         || file == &sPeakTs94PaletteFile || file == &sPeakTs94AnimFile
         || file == &sPeakTs32PaletteFile || file == &sPeakTs32AnimFile
         || file == &sPeakTs82PaletteFile || file == &sPeakTs82AnimFile
+        || file == &sAegisIcePaletteFile || file == &sAegisIceAnimFile
+        || file == &sAegisRockPaletteFile || file == &sAegisRockAnimFile
+        || file == &sAegisSteelPaletteFile || file == &sAegisSteelAnimFile
+        || file == &sRegigigasHallPaletteFile || file == &sRegigigasHallAnimFile
         || file == &sSeaTs51PaletteFile || file == &sSeaTs51AnimFile || file == &sSeaTs52PaletteFile || file == &sSeaTs52AnimFile
         || file == &sDuskForestPaletteFile || file == &sDuskForestAnimFile
         || file == &sDuskForestDeepPaletteFile || file == &sDuskForestDeepAnimFile
@@ -360,6 +372,18 @@ void SkyStory_LoadDungeonTileset(OpenedFile **paletteFile, OpenedFile **animFile
         case 82: LOAD_DOJO(sPeakTs82); break;
         case 51: LOAD_DOJO(sSeaTs51); break;
         case 52: LOAD_DOJO(sSeaTs52); break;
+        case 126: LOAD_DOJO(sAegisIce); break;
+        case 49: LOAD_DOJO(sAegisRock); break;
+        case 127: LOAD_DOJO(sAegisSteel); break;
+        case 181:   /* Regigigas's hall: EoS fixed-floor background dungeon_bg11 */
+            LZ77UnCompVram(sRegigigasHallTilesLz, (void *)0x06008000);
+            LZ77UnCompVram(sRegigigasHallChunksLz, cel);
+            LZ77UnCompVram(sRegigigasHallEmapLz, cex);
+            if (sRegigigasHallTilesSize > 0x200 * 0x20)
+                SkyStory_RelocateGridTiles(sRegigigasHallTilesSize / 0x20);
+            *paletteFile = (OpenedFile *)&sRegigigasHallPaletteFile;
+            *animFile = (OpenedFile *)&sRegigigasHallAnimFile;
+            return;
         default: break;
     }
     if (gDungeon->tileset == SKY_MT_BRISTLE_PEAK_TILESET) {

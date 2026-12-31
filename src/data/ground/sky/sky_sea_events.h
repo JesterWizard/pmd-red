@@ -21,6 +21,7 @@ static const struct ScriptCommand s_script_SKY_SEA_MORNING[] = {
     UPDATE_VARINT(CALC_SET, GROUND_ENTER_LINK, 2),
     EXECUTE_SUBSTATION(MAP_SKY_GUILD_CREW_ROOM_CH3, 20, 0),      /* the morning (gs181) */
     UPDATE_VARINT(CALC_SET, CLEAR_COUNT, 0),
+    JUMPIF_SCENE_GT(SCENARIO_MAIN, 29, 53, /* to label */ 8),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 29, 32, /* to label */ 32),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 29, 40, /* to label */ 40),
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 29, 41, /* to label */ 41),
@@ -35,6 +36,8 @@ static const struct ScriptCommand s_script_SKY_SEA_MORNING[] = {
     JUMPIF_SCENE_EQ(SCENARIO_MAIN, 29, 51, /* to label */ 51),
   LABEL(1),
     SKY_CH3_FREE_ROAM(MAP_SKY_GUILD_CREW_ROOM_CH3, 2),
+  LABEL(8),    /* the Aegis Cave arc (sky_aegis_events.h) */
+    JUMP_SCRIPT(SKY_AEGIS_START),
   LABEL(32),   /* EoS: Mr. Mime in town */
     JUMP_SCRIPT(SKY_ICE_START),
   LABEL(40),   /* EoS: Sunflora in the guild (s03p0101: (29, 41), the Surrounded Sea opens) */

@@ -89,6 +89,20 @@ const File gOrnamentFiles[ORNAMENT_FILES_COUNT] = {
     /* Explorers of Sky demake. Red's 64 team-base flag files (flag##c /
      * flag##p) are left out: only Red's team base places a flag object or
      * loads a flag palette. The EoS ground objects are added in name order. */
+    { "aegisexitc", &gAegisexitPal, },
+    { "aegisexitp", &gAxAegisexit, },
+    { "aegismark2c", &gAegismark2Pal, },
+    { "aegismark2p", &gAxAegismark2, },
+    { "aegismarkicec", &gAegismarkicePal, },
+    { "aegismarkicep", &gAxAegismarkice, },
+    { "aegisobj3c", &gAegisobj3Pal, },
+    { "aegisobj3p", &gAxAegisobj3, },
+    { "aegisobj4c", &gAegisobj4Pal, },
+    { "aegisobj4p", &gAxAegisobj4, },
+    { "aegisobj5c", &gAegisobj5Pal, },
+    { "aegisobj5p", &gAxAegisobj5, },
+    { "aegisstairsc", &gAegisstairsPal, },
+    { "aegisstairsp", &gAxAegisstairs, },
     { "ampgearc", &gAmpgearPal, },
     { "ampgearp", &gAxAmpgear, },
     { "ampsparksc", &gAmpsparksPal, },

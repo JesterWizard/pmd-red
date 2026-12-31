@@ -27,5 +27,7 @@ s32 SkyMore_RecruitBonus(struct Entity *holder, struct Entity *target, s32 amoun
 s32 SkyMore_ExpBonus(struct Entity *receiver, s32 exp);
 /* the IQ Booster, as a floor starts */
 void SkyMore_NewFloor(void);
+/* The Unown Stone a defeated enemy leaves, or ITEM_NOTHING. */
+ItemId SkyMore_UnownDrop(s32 species);
 
 #endif // GUARD_SKY_MORE_ITEMS_H

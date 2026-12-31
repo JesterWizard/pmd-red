@@ -428,6 +428,7 @@ enum ScriptVarId
     /* 0x56 */ SKY_EGG_DAYS,
     /* 0x57 */ SKY_GIFT_SENT,
     /* 0x58 */ SKY_GIFT_ARRIVED,
+    /* 0x59 */ SKY_AEGIS_VARS,   /* 16 bits: doors opened, dungeon picked (sky_story.h) */
 #endif
     SCRIPT_VARS_COUNT,
     /* 0x400 */ LOCAL0 = 0x400,

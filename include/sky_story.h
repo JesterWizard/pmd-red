@@ -168,6 +168,13 @@
 #define SKY_OBJ_PEAK_CAMPFIRE    201 /* EoS GROUND/p19p02a1.wan: Sky Peak 8th station campfire */
 #define SKY_OBJ_ICE_BLOCK        202 /* EoS GROUND/d79p41a1.wan: Crevice Cave Pit: Scizor frozen in an ice block */
 #define SKY_OBJ_SEA_EGG          203 /* EoS GROUND/d34p41a1.wan: the Surrounded Sea's Egg */
+#define SKY_OBJ_AEGIS_EXIT       204 /* EoS GROUND/d32p14a1.wan: Aegis Cave: EoS d32p14a1 */
+#define SKY_OBJ_AEGIS_MARK_1     205 /* EoS GROUND/d32p44a1.wan: Aegis Cave: EoS d32p44a1 */
+#define SKY_OBJ_AEGIS_MARK_2     206 /* EoS GROUND/d32p44a2.wan: Aegis Cave: EoS d32p44a2 */
+#define SKY_OBJ_AEGIS_MARK_3     207 /* EoS GROUND/d32p44a3.wan: Aegis Cave: EoS d32p44a3 */
+#define SKY_OBJ_AEGIS_MARK_4     208 /* EoS GROUND/d32p44a4.wan: Aegis Cave: EoS d32p44a4 */
+#define SKY_OBJ_AEGIS_MARK_5     209 /* EoS GROUND/d32p44a5.wan: Aegis Cave: EoS d32p44a5 */
+#define SKY_OBJ_AEGIS_STAIRS     210 /* EoS GROUND/d32p11a1.wan: Aegis Cave: the hidden stairway (EoS d32p11a1) */
 
 #define SKY_LIVES_ZUBAT      147
 #define SKY_LIVES_KOFFING    148
@@ -348,9 +355,24 @@
 #define SKY_LIVES_PHIONE6           293 /* NPC_FIONE6: a kind each, one actor per kind */
 #define SKY_LIVES_PHIONE7           294 /* NPC_FIONE7: a kind each, one actor per kind */
 #define SKY_LIVES_PHIONE8           295 /* NPC_FIONE8: a kind each, one actor per kind */
+#define SKY_LIVES_GARDEVOIR           296 /* the Aegis Cave arc */
+#define SKY_LIVES_LOPUNNY             297 /* the Aegis Cave arc */
+#define SKY_LIVES_MEDICHAM            298 /* the Aegis Cave arc */
+#define SKY_LIVES_REGICE              299 /* the Aegis Cave arc */
+#define SKY_LIVES_REGIROCK            300 /* the Aegis Cave arc */
+#define SKY_LIVES_REGISTEEL           301 /* the Aegis Cave arc */
+#define SKY_LIVES_REGIGIGAS           302 /* the Aegis Cave arc */
+#define SKY_LIVES_BRONZONG            303 /* the Aegis Cave arc */
+#define SKY_LIVES_BRONZONG2           304 /* the Aegis Cave arc */
+#define SKY_LIVES_BRONZONG3           305 /* the Aegis Cave arc */
+#define SKY_LIVES_BRONZONG4           306 /* the Aegis Cave arc */
+#define SKY_LIVES_HITMONLEE           307 /* the Aegis Cave arc */
+#define SKY_LIVES_HITMONLEE2          308 /* the Aegis Cave arc */
+#define SKY_LIVES_HITMONLEE3          309 /* the Aegis Cave arc */
+#define SKY_LIVES_HITMONLEE4          310 /* the Aegis Cave arc */
 /* Kinds from 256 on: GroundLivesData.kind is a u16 in the sky build, so the
  * next actor takes the next number (SKY_LIVES_KIND_COUNT with it). 178 is free. */
-#define SKY_LIVES_KIND_COUNT 149
+#define SKY_LIVES_KIND_COUNT 164
 
 #ifndef __ASSEMBLER__
 #include "global.h"
@@ -441,6 +463,29 @@ bool8 SkyStory_IsPeakFight(u8 dungeonId);
 #define SKY_MIRACLE_SEABED_DUNGEON   SKY_SURROUNDED_SEA_DUNGEON
 #define SKY_SEA_FLAG_DEEP            3   /* past the rest stop */
 #define SKY_SEA_FLAG_EGG             5   /* the Surrounded Sea crossed */
+/* The Aegis Cave arc (EoS's S04, documentation/Features/SkyAegisCave.md): its
+ * eight dungeons (EoS 54..61) share Red's Wondrous Sea slot; one bit of
+ * SKY_AEGIS_FLAG (a sky script var) picks which.
+ * The low bits are EoS's $SCENARIO_MAIN_BIT_FLAG[43..45]: the three doors. */
+#define SKY_AEGIS_DUNGEON            DUNGEON_WONDROUS_SEA
+#define SCRIPT_DUNGEON_SKY_AEGIS     SCRIPT_DUNGEON_MT_FREEZE_2
+#define SKY_AEGIS_FLAG               SKY_AEGIS_VARS
+#define SKY_AEGIS_FLAG_DOOR_ICE      0   /* and _ROCK 1, _STEEL 2 */
+#define SKY_AEGIS_FLAG_SELECT        8   /* + the SKY_AEGIS_* below */
+#define SKY_AEGIS_ICE                0
+#define SKY_AEGIS_REGICE             1
+#define SKY_AEGIS_ROCK               2
+#define SKY_AEGIS_REGIROCK           3
+#define SKY_AEGIS_STEEL              4
+#define SKY_AEGIS_REGISTEEL          5
+#define SKY_AEGIS_PIT                6
+#define SKY_AEGIS_REGIGIGAS          7
+#define MUS_SKY_AEGIS_CAVE           MUS_FRIEND_AREA_ENCLOSED_ISLAND /* sky_bgm_0056 */
+/* The arc's script commands (include/data_script.h, SKY_AEGIS_*). */
+bool8 SkyAegis_SubmitStones(s32 door);
+void SkyAegis_Select(s32 dungeon);
+bool8 SkyAegis_Have(s32 who);
+void SkyAegis_Recruit(s32 who);
 bool8 SkyStory_IsIceArcDungeon(u8 dungeonId);
 /* Sky Peak's climbs (EoS 111..120): one Red dungeon slot, the climb picked by
  * a bit of Red's EVENT_T01P02 (Pokémon Square's flags, unused in the sky
@@ -888,6 +933,12 @@ extern u8 gSkyBossExp;
 #define SE_SKY_SUB02_ICE_02                   633 /* SE_NUM_EVENT_SUB02_ICE_02 (0x1F14) */
 #define SE_SKY_EFF_SNOW                       634 /* SE_NUM_EFF_SNOW (0x1103): the blizzard, loops */
 #define SE_SKY_EVENT_MOTION_JUNP_01           455 /* SE_NUM_EVENT_MOTION_JUNP_01 (0x230E) */
+#define SE_SKY_EVENT_SUB04_PUKURIN            329 /* SE_NUM_EVENT_SUB04_PUKURIN (0x1F0B), the Aegis Cave arc */
+#define SE_SKY_EVENT_SUB04_SEKIHI_01_L        334 /* 0x1F0C */
+#define SE_SKY_EVENT_SUB04_LIGHT_01_L         806 /* 0x1F0E */
+#define SE_SKY_EVENT_SUB04_LIGHT_02           390 /* 0x1F0F */
+#define SE_SKY_EVENT_SUB04_ATTACK             392 /* 0x1F11 */
+#define SE_SKY_EVENT_SUB04_FLASH_01           391 /* 0x1F10 */
 #define SE_SKY_EVENT_SUB03_EGG_02             637 /* SE_NUM_EVENT_SUB03_EGG_02 (0x1F15) */
 #define SE_SKY_EVENT_SUB03_EGG_03             335 /* SE_NUM_EVENT_SUB03_EGG_03 (0x1F16) */
 #define SE_SKY_QUICKSAND_FALL                 599 /* SE_NUM_EVENT_MAIN14_FALL (0x1C02) */
@@ -1600,6 +1651,14 @@ void GroundMap_SkyBackEffect(s32 effect);
  * morning after a day's end (by scenario), and out of its dungeons */
 #define SKY_SEA_MORNING_EVENT            EVENT_S04E01A_L002L
 #define SKY_SEA_GETOUT_EVENT             EVENT_S04E01A_L002
+/* the Aegis Cave arc (src/data/ground/sky/sky_aegis_events.h): the morning,
+ * out of its dungeons, and its rest stops' ways */
+#define SKY_AEGIS_START                  EVENT_S09E01A_L005L
+#define SKY_AEGIS_GETOUT_EVENT           EVENT_S09E01B_L002L
+#define SKY_AEGIS_ON_EVENT               EVENT_S08E01A_L006L
+#define SKY_AEGIS_BACK_EVENT             EVENT_S08E01A_L008L
+#define SKY_AEGIS_DOOR_EVENT             EVENT_S07E01A_L003L
+#define SKY_AEGIS_CHAMBER_EVENT          EVENT_S06E01B_L002L
 #define SKY_PEAK_GONDOLA_EVENT           EVENT_S08E01A_L008C   /* Drifblim's gondola (EVENT_LOCAL: the destination; 9 the assembly post) */
 /* Spinda's Café's story (EoS EVENT_S30_01 .. _03: documentation/Features/SpindaCafe.md,
  * "Explorers of Sky demake"; src/data/ground/sky/sky_cafe_events.h): gs181's exits
