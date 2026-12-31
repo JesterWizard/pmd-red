@@ -4370,3 +4370,36 @@ def sceneskip(run):
     run.data["skip_jump"] = worst
     d.post("skip_handover")
     yield from d.idle(10)
+
+
+def movestars(run):
+    """Gen 4 moves' info screens in Drenched Bluff: the leader is given Close
+    Combat, Dark Pulse and Aqua Ring, then each one's "Info" is opened from the
+    moves menu. run.data["stars"] gets, for each, the number of white pixels on
+    the "Power" line right of the label; posts "movestars_done"."""
+    import struct
+    d = D(run)
+    game = run.game
+    yield from d.mash_until(lambda f: game.in_dungeon(f) and game.input_waits(f) > 0)
+    yield from d.wait_control(10, nudge=90)
+    team = game._dungeon_offsets(d.f)[0]
+    info = d.f.u32(d.f.u32(d.f.u32(game.syms["gDungeon"]) + team) + 0x70)
+    for i, move in enumerate((0x1B8, 0x1B4, 0x1B2)):
+        slot = info + game.INFO_MOVES + 8 * i
+        run.emu.write(slot, bytes([1, 0]) + struct.pack("<H", move) + bytes([10, 0, 0, 0]))
+    stars, shots = [], []
+    yield from d.press("B", 4, 30)
+    yield from d.press("A", 4, 30)
+    for _ in range(3):
+        yield from d.press("A", 4, 30)
+        yield from d.press("DOWN", 4, 12)
+        yield from d.press("DOWN", 4, 12)
+        yield from d.press("A", 4, 40)
+        fb = d.f.emu.fb().copy()
+        shots.append(fb)
+        stars.append(int((fb[126:136, 62:225].min(axis=2) > 200).sum()))
+        yield from d.press("B", 4, 30)
+        yield from d.press("DOWN", 4, 20)
+    run.data["stars"], run.data["shots"] = stars, shots
+    d.post("movestars_done")
+    yield from d.idle(10)
