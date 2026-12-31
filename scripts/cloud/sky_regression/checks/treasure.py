@@ -90,6 +90,11 @@ def job_treasure(t):
 @check("swap", "The Croagunk Swap Shop (EoS's menu: Swap, View List, Info, Exit): the debug boot's two or three "
                "1-star Exclusive Items and 200 Poké become the rarer one")
 def croagunk_swap(t):
+    f = yield from t.wait_event("swap_opening")
+    opening = " | ".join(plain(x) for x in t.run.data.get("swap_opening") or [])
+    expect("back in business" in opening, f"the opening did not play: {opening!r}")
+    f = yield from t.wait_event("swap_screen")
+    t.snap(f, "swap_screen")
     f = yield from t.wait_event("swap_done")
     boxes = [plain(x) for x in t.run.data.get("swap_boxes") or []]
     text = " | ".join(boxes)

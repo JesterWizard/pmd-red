@@ -96,6 +96,15 @@ static const struct ScriptCommand s_script_SKY_CH6_B1F[] = {
     SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_GUILD_B1F_CH3),
 };
 
+/* EoS EVENT_M00_02: the Swap Shop's opening (m00p0201), then the free roam */
+static const struct ScriptCommand s_script_SKY_SWAP_OPEN[] = {
+    DEBUGINFO_O(6005),
+    SET_PLACE_MODE(1),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B2F_CH3, 76, 0),
+    CAMERA_MOVE_TO_PLAYER(384),
+    SKY_CH3_FREE_ROAM_KEEP(MAP_SKY_GUILD_B2F_CH3),
+};
+
 /* make DEBUG_BOOT_EVENT=SKY_CH6_START: chapter 6 from its start (scenario
  * (7, 0), as after chapter 5's night): the morning (the card). */
 static const struct ScriptCommand s_script_SKY_CH6_START[] = {

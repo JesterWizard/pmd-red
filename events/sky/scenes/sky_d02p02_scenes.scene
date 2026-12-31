@@ -1400,6 +1400,24 @@ script g1_sky_ch3_town_event control=GETOUT_NORMAL type=SCRIPT_TYPE_02   # EoS: 
 end
 
 ```c
+/* the Swap Shop's opening: below Croagunk's ledge (EoS um07's regions) */
+```
+
+script g1_sky_swap_open_event control=GETOUT_NORMAL type=SCRIPT_TYPE_02
+    DEBUGINFO line=7606
+    JUMPIF_EQUAL SKY_SWAP_SEEN 1 0
+    EXECUTE_FUNCTION SKY_SWAP_OPEN_EVENT
+  LABEL 0
+    HALT
+end
+
+```c
+static const struct GroundEventData s_gs181_g1_s43_evts[] = {
+    { 8, 2, 0, 0, { 25, 31, 0, 0 }, &s_gs181_g1_sky_swap_open_event_sref },
+};
+```
+
+```c
 /* EoS G01P04A UM03: the story's triggers (morning) */
 static const struct GroundEventData s_gs181_g1_s2_evts[] = {
     { 2, 10, 0, 0, { 66, 28, 0, 0 }, &s_gs181_g1_sky_ch3_town_event_sref },
@@ -1836,6 +1854,10 @@ script g1_s0_station control=ENTER_CONTROL type=SCRIPT_TYPE_01   # the guild's B
     SELECT_LIVES group=-1 sector=42   # ch17d: who is there
     JUMP_LABEL 5
   LABEL 5
+    JUMPIF_SCENE_LT SCENARIO_MAIN 8 3 120
+    JUMPIF_EQUAL SKY_SWAP_SEEN 1 120
+    SELECT_EVENTS -1 43   # (8, 3) on: the Swap Shop's opening, once
+  LABEL 120
     CJUMP_VAR GROUND_ENTER_LINK   # where the hero comes in
     COND_EQUAL 0 99   # where the last scene left them
     COND_EQUAL 1 7
@@ -84411,6 +84433,156 @@ actors g75_s0_lives
     actor kind=SKY_LIVES_CHIMECHO facing=SOUTH x=64.5 y=29.5 script=g75_s0_chimecho   # EoS NPC_CHIRIIN
 end
 
+# ------------------------------------------------------------------------
+# group 76: EoS m00p0201 (G01P04A), the Swap Shop's opening, the first time the
+# hero walks up to Croagunk at (8, 3) or later (SKY_SWAP_OPEN_EVENT)
+# ------------------------------------------------------------------------
+
+script g76_s0_station control=EVENT_CONTROL type=SCRIPT_TYPE_07
+    DEBUGINFO line=7601
+    SET_PLACE_MODE 1
+    FADE_OUT wait=TRUE frames=0
+    SELECT_MAP SKY_GUILD_B2F_CH3   # the free roam's hero goes: the scene places its own
+    UPDATE_NAME kind=ACTOR_TYPE who=PARTNER id=0x22
+    UPDATE_NAME kind=ACTOR_TYPE who=CROAGUNK id=SKY_LIVES_CROAGUNK   # the text names it
+    BGM_SWITCH SKY_WIGGLYTUFFS_GUILD
+    SELECT_ENTITIES group=-1 sector=0   # EoS supervision_Acting(0)
+    AWAIT_CUE_COND 64 0   # -> CROAGUNK (waits until it is ready)
+    AWAIT_CUE 65   # <- CROAGUNK done
+    # eos: message_SetActor(ACTOR_NPC_GUREGGURU);
+    PORTRAIT place=KEEP who=CROAGUNK emotion=-2   # EoS message_SetActor: no face
+    MSG_NPC who=CROAGUNK text=" Meh-heh-heh! Hey, you two\nover there..."
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 SE_SKY_NOTICE_5   # EoS se_Play(8978)
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    AWAIT_CUE_COND 68 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE 69   # <- PLAYER done
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    WAIT 5
+    ALERT_CUE 68   # -> PLAYER
+    AWAIT_CUE 69   # <- PLAYER done
+    PORTRAIT place=RIGHT_BOTTOM_FLIP who=PARTNER emotion=NORMAL
+    MSG_NPC who=PARTNER text=" Oh, it's Croagunk!"
+    TEXTBOX_CLEAR
+    # eos: SetPositionLives<performer 0>(0); (the camera's performer at PLAYER)
+    SKY_CAMERA_SET x=360 y=200   # EoS camera_SetMyself<performer 0>
+    ALERT_CUE 68   # -> PLAYER
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    WAIT 15
+    FADE_OUT wait=TRUE frames=30
+    SKY_CAMERA_SET x=112 y=168   # EoS SetPositionMark<performer 0>(Position<'m0', 28.5, 30.5>);
+    AWAIT_CUE_COND 68 0   # -> PLAYER (waits until it is ready)
+    AWAIT_CUE_COND 66 0   # -> PARTNER (waits until it is ready)
+    ALERT_CUE 64   # -> CROAGUNK
+    AWAIT_CUE 67   # <- PARTNER done
+    WAIT 45
+    FADE_IN wait=TRUE frames=30
+    SET_PLACE_MODE 4
+    WAIT 30
+    PORTRAIT place=MIDRIGHT_TOP_FLIP who=CROAGUNK emotion=NORMAL
+    MSG_NPC who=CROAGUNK text=" Meh-heh-heh.{WAIT_PRESS} What are you up\nto with Bidoof and the others? It all looks\nso sneaky."
+    MSG_NPC who=CROAGUNK text=" I suppose it's got nothing to do\nwith me, but... Meh-heh-heh."
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> CROAGUNK (waits until it is ready)
+    MSG_NPC who=CROAGUNK text=" Anyway, that's not why I called\nyou here.{WAIT_PRESS} Meh-heh-heh! The waiting's over!"
+    AWAIT_CUE 65   # <- CROAGUNK done
+    ALERT_CUE 64   # -> CROAGUNK
+    MSG_NPC who=CROAGUNK text=" It's about my shop.{WAIT_PRESS} Meh-heh-heh!\nThe Croagunk Swap Shop is back in business!"
+    TEXTBOX_CLEAR
+    FANFARE_PLAY2 469   # EoS se_Play(8962)
+    ALERT_CUE 66   # -> PARTNER
+    AWAIT_CUE 67   # <- PARTNER done
+    MSG_NPC who=PARTNER text=" Croagunk...{WAIT_PRESS}Swap Shop?"
+    # eos: CallCommon(CORO_MESSAGE_CLOSE_WAIT_FUNC); (the next line follows)
+    MSG_NPC who=CROAGUNK text=" Meh-heh-heh! You heard right."
+    MSG_NPC who=CROAGUNK text=" I finally finished repairing my\nSwap Cauldron, which means that I'm finally\nback in business again! Meh-heh-heh!"
+    TEXTBOX_CLEAR
+    AWAIT_CUE_COND 64 0   # -> CROAGUNK (waits until it is ready)
+    AWAIT_CUE 65   # <- CROAGUNK done
+    MSG_NPC who=CROAGUNK text=" You put certain kinds of items in\nthis here Swap Cauldron..."
+    MSG_NPC who=CROAGUNK text=" And those items get swapped for\nan item offered up by another Pokémon\nsomewhere around Treasure Town."
+    TEXTBOX_CLEAR
+    ALERT_CUE 64   # -> CROAGUNK
+    AWAIT_CUE 65   # <- CROAGUNK done
+    MSG_NPC who=CROAGUNK text=" There are some Pokémon around\nthat have pretty rare items for swapping."
+    MSG_NPC who=CROAGUNK text=" So you could end up with a\nstupendously great swap. Get it?\nMeh-heh-heh!"
+    MSG_NPC who=CROAGUNK text=" So if you two feel like swapping\nitems, you bring them to me, all right?\nMeh-heh-heh!"
+    TEXTBOX_CLEAR
+    UPDATE_VARINT CALC_SET SKY_SWAP_SEEN 1   # EoS $SCENARIO_MAIN_BIT_FLAG[9]: once
+    RET
+end
+
+script g76_s0_player   # EoS actor PLAYER, layer 0
+    DEBUGINFO line=7602
+    SELECT_ANIMATION 2
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 68
+    CALL_SCRIPT NOTICE_FUNC
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_CROAGUNK
+    AWAIT_CUE_COND 69 0   # done: the station waits for this
+    AWAIT_CUE 68
+    WALK_RELATIVE speed=256 dx=-48 dy=0
+    AWAIT_CUE 68
+    MOVE_RELATIVE_POS 0 -212 -12   # EoS SetPositionMark
+    SET_DIR_WAIT DIRECTION_NORTH 0
+    HALT
+end
+
+script g76_s0_partner   # EoS actor ATTENDANT1, layer 0
+    DEBUGINFO line=7603
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=PARTNER id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 66
+    EMOTION_EFFECT NOTICE   # TODO emotion: EoS EFFECT_TWO_ARROWS_AT_SIDE_LEFT has no GBA picture: the closest
+    AWAIT_CUE 66
+    ROTATE_TO_LIVES speed=4 turn=DIR_TRANS_11 kind=SKY_LIVES_CROAGUNK
+    AWAIT_CUE 66
+    WALK_RELATIVE speed=256 dx=-48 dy=0
+    AWAIT_CUE 66
+    MOVE_RELATIVE_POS 0 -204 -12   # EoS SetPositionMark
+    SET_DIR_WAIT DIRECTION_NORTH 0
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    AWAIT_CUE 66
+    CALL_SCRIPT QUESTION_FUNC
+    AWAIT_CUE_COND 67 0   # done: the station waits for this
+    HALT
+end
+
+script g76_s0_croagunk   # EoS actor NPC_GUREGGURU, layer 0
+    DEBUGINFO line=7604
+    SELECT_ANIMATION 2
+    UPDATE_NAME kind=ACTOR_SELF who=CROAGUNK id=0x0
+    CLEAR_OBJ_FLAGS INTERACT_MASK   # scripted: no collision
+    AWAIT_CUE 64
+    SELECT_ANIMATION 2
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=SOUTHEAST
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    SET_DIR_WAIT DIRECTION_SOUTH 0
+    AWAIT_CUE 64
+    SELECT_ANIMATION 17
+    STOP_ANIMATION_ON_CURRENT_FRAME   # EoS WaitAnimation
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    SELECT_ANIMATION 2
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=DIR_TRANS_10 direction=NORTH
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    AWAIT_CUE 64
+    ROTATE_TO speed=4 turn=SPINLEFT1 direction=SOUTH
+    AWAIT_CUE_COND 65 0   # done: the station waits for this
+    HALT
+end
+
+actors g76_s0_lives
+    actor kind=0 facing=WEST x=59.5 y=34.5 script=g76_s0_player   # EoS PLAYER
+    actor kind=34 facing=WEST x=62.5 y=34.5 script=g76_s0_partner   # EoS ATTENDANT1
+    actor kind=SKY_LIVES_CROAGUNK facing=SOUTH x=28.5 y=27.5 script=g76_s0_croagunk   # EoS NPC_GUREGGURU
+end
+
 stations
     g0_s0_station
     g1_s0_station
@@ -84488,6 +84660,7 @@ stations
     g73_s0_station
     g74_s0_station
     g75_s0_station
+    g76_s0_station
 end
 
 
@@ -84573,6 +84746,7 @@ sectors g1
     sector actors=g1_s40_lives
     sector actors=g1_s41_lives
     sector actors=g1_s42_lives
+    sector events=g1_s43_evts
 end
 
 objects g2_s14_objs
@@ -85422,6 +85596,10 @@ sectors g75
     sector actors=g75_s0_lives station=75
 end
 
+sectors g76
+    sector actors=g76_s0_lives station=76
+end
+
 groups
     g0
     g1
@@ -85499,4 +85677,5 @@ groups
     g73
     g74
     g75
+    g76
 end

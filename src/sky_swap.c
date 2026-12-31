@@ -24,10 +24,11 @@
 #include "string_format.h"
 #include "text_1.h"
 #include "text_2.h"
+#include "text_3.h"
 
 #define SWAP_MAX_ITEMS 3
 #define SWAP_MAX_RECIPES 32   /* the leader's and the partner's */
-#define SWAP_PAGE 5           /* rewards a menu shows */
+#define SWAP_PAGE 5           /* rewards a page of the screen shows */
 
 enum SwapMenuActions {
     SWAP_CANCEL = 1,
@@ -36,21 +37,18 @@ enum SwapMenuActions {
     SWAP_INFO,
     SWAP_YES,
     SWAP_NO,
-    SWAP_MORE,
-    SWAP_FIRST_RECIPE,   /* + the recipe's index */
 };
 
 enum SwapStates {
     SWAP_MAIN,      /* the greeting and the menu */
     SWAP_AGAIN,     /* the same menu: "Anything else you wanna swap?" */
-    SWAP_PICK,      /* "So which item do you want?" */
+    SWAP_SCREEN,    /* the rewards, with what the highlighted one takes */
     SWAP_CONFIRM,   /* "So you wanna swap your X and Y for that?" */
     SWAP_REFUSED,
     SWAP_NO_SET,
     SWAP_SHORT,
     SWAP_DONE,
     SWAP_NOTHING,   /* no recipes for this team */
-    SWAP_LIST,      /* one recipe per message */
     SWAP_INFO_DLG,
     SWAP_BYE,
     SWAP_EXIT,
@@ -62,13 +60,10 @@ typedef struct SkySwapWork
     s32 fallbackState;
     u32 menuAction;
     s32 recipe;
-    s32 listIndex;
-    s32 page;
     s32 recipeCount;
     ItemId recipes[SWAP_MAX_RECIPES];
-    MenuItem menuItems[SWAP_PAGE + 3];
-    u16 menuRestrict[SWAP_PAGE + 3];
-    u8 names[SWAP_PAGE][0x50];   /* sub_8090E14 fills 0x50 */
+    MenuItem menuItems[5];
+    u16 menuRestrict[5];
     MonPortraitMsg monPortrait;
     WindowTemplates windows;
 } SkySwapWork;
@@ -79,8 +74,13 @@ static const WindowTemplate sSwapDummyWin = WIN_TEMPLATE_DUMMY;
 
 ALIGNED(4) static const u8 sSwapLabel[] = _("Swap");
 ALIGNED(4) static const u8 sSwapViewList[] = _("View List");
-ALIGNED(4) static const u8 sSwapMore[] = _("More");
 ALIGNED(4) static const u8 sSwapMenuName[] = _("{COLOR PERIWINKLE}%s{RESET}");
+ALIGNED(4) static const u8 sSwapTitle[] = _("Which item do you want?");
+ALIGNED(4) static const u8 sSwapPageText[] = _("%d/%d");
+ALIGNED(4) static const u8 sSwapCursor[] = _(">");
+ALIGNED(4) static const u8 sSwapHeld[] = _("{COLOR GREEN}In Bag{RESET}");
+ALIGNED(4) static const u8 sSwapStored[] = _("In storage");
+ALIGNED(4) static const u8 sSwapMissing[] = _("Missing");
 
 ALIGNED(4) static const u8 sSwapWelcome[] = _(
     " Meh-heh-heh. Welcome to the\n"
@@ -89,9 +89,6 @@ ALIGNED(4) static const u8 sSwapWelcome[] = _(
 ALIGNED(4) static const u8 sSwapAgain[] = _(
     " Meh-heh-heh. Anything else you\n"
     "wanna swap?");
-ALIGNED(4) static const u8 sSwapWhich[] = _(
-    " So which item do you\n"
-    "want?");
 ALIGNED(4) static const u8 sSwapConfirm2[] = _(
     " So you wanna swap your\n"
     "{COLOR PERIWINKLE}{MOVE_ITEM_1}{RESET} and {COLOR PERIWINKLE}{MOVE_ITEM_2}{RESET}?{EXTRA_MSG}"
@@ -123,13 +120,6 @@ ALIGNED(4) static const u8 sSwapDone[] = _(
 ALIGNED(4) static const u8 sSwapNothing[] = _(
     " Meh-heh... I got nothing to swap\n"
     "for the likes of your team yet.");
-ALIGNED(4) static const u8 sSwapList2[] = _(
-    " {COLOR PERIWINKLE}{MOVE_ITEM_0}{RESET}:\n"
-    "{COLOR PERIWINKLE}{MOVE_ITEM_1}{RESET} and {COLOR PERIWINKLE}{MOVE_ITEM_2}{RESET}.");
-ALIGNED(4) static const u8 sSwapList3[] = _(
-    " {COLOR PERIWINKLE}{MOVE_ITEM_0}{RESET}:\n"
-    "{COLOR PERIWINKLE}{MOVE_ITEM_1}{RESET}, {COLOR PERIWINKLE}{MOVE_ITEM_2}{RESET},\n"
-    "and {COLOR PERIWINKLE}{MOVE_ITEM_3}{RESET}.");
 ALIGNED(4) static const u8 sSwapInfo[] = _(
     " See the Swap Cauldron behind\n"
     "me? When ya throw in some items...{EXTRA_MSG}"
@@ -142,6 +132,29 @@ ALIGNED(4) static const u8 sSwapInfo[] = _(
     "Count on it! Meh-heh-heh!");
 ALIGNED(4) static const u8 sSwapBye[] = _(
     " Come again! Meh-heh-heh!");
+
+/* The screen: the page's rewards above, the highlighted one's items below,
+ * each with whether the team has it. */
+static const WindowTemplates sSwapScreenWindows = {
+    .id = {
+        [0] = {
+            .type = WINDOW_TYPE_NORMAL,
+            .pos = { 1, 1 },
+            .width = 28,
+            .height = 11,
+            .totalHeight = 11,
+        },
+        [1] = {
+            .type = WINDOW_TYPE_NORMAL,
+            .pos = { 1, 14 },
+            .width = 28,
+            .height = 5,
+            .totalHeight = 5,
+        },
+        [2] = WIN_TEMPLATE_DUMMY,
+        [3] = WIN_TEMPLATE_DUMMY,
+    },
+};
 
 static void SetSwapState(s32 state);
 
@@ -252,6 +265,51 @@ static bool8 FindSwapItems(s32 recipe, s32 *slots, s32 *count)
     return TRUE;
 }
 
+static void DrawSwapScreen(void)
+{
+    s32 first = sSwap->recipe - sSwap->recipe % SWAP_PAGE;
+    ItemId need[SWAP_MAX_ITEMS];
+    u8 name[0x50];
+    u8 text[0x60];
+    s32 i, j, n;
+
+    CallPrepareTextbox_8008C54(0);
+    sub_80073B8(0);
+    PrintStringOnWindow(8, 2, sSwapTitle, 0, 0);
+    sprintfStatic(text, sSwapPageText, first / SWAP_PAGE + 1,
+                  (sSwap->recipeCount + SWAP_PAGE - 1) / SWAP_PAGE);
+    PrintStringOnWindow(196, 2, text, 0, 0);
+    for (i = 0; i < SWAP_PAGE && first + i < sSwap->recipeCount; i++) {
+        BufferSwapMenuName(name, sSwap->recipes[first + i]);
+        if (first + i == sSwap->recipe)
+            PrintStringOnWindow(4, 18 + 13 * i, sSwapCursor, 0, 0);
+        PrintFormattedStringOnWindow(14, 18 + 13 * i, name, 0, 0);
+    }
+    sub_80073E0(0);
+
+    CallPrepareTextbox_8008C54(1);
+    sub_80073B8(1);
+    n = SkyExcl_Recipe(sSwap->recipes[sSwap->recipe], need);
+    for (i = 0; i < n; i++) {
+        const u8 *status = sSwapMissing;
+
+        for (j = 0; j < INVENTORY_SIZE; j++) {
+            Item *item = &gTeamInventoryRef->teamItems[j];
+
+            if (ItemExists(item) && item->id == need[i]) {
+                status = sSwapHeld;
+                break;
+            }
+        }
+        if (status == sSwapMissing && gTeamInventoryRef->teamStorage[need[i]] != 0)
+            status = sSwapStored;
+        BufferSwapMenuName(name, need[i]);
+        PrintFormattedStringOnWindow(8, 2 + 12 * i, name, 1, 0);
+        PrintFormattedStringOnWindow(168, 2 + 12 * i, status, 1, 0);
+    }
+    sub_80073E0(1);
+}
+
 static void DoSwap(void)
 {
     s32 slots[SWAP_MAX_ITEMS];
@@ -278,7 +336,7 @@ static void SetSwapState(s32 state)
     for (i = 0; i < 4; i++)
         sSwap->windows.id[i] = sSwapDummyWin;
     ResetUnusedInputStruct();
-    ShowWindows(&sSwap->windows, TRUE, TRUE);
+    ShowWindows(state == SWAP_SCREEN ? &sSwapScreenWindows : &sSwap->windows, TRUE, TRUE);
     MemoryFill16(sSwap->menuRestrict, 0, sizeof(sSwap->menuRestrict));
     gFormatArgs[0] = SKY_SWAP_FEE;
 
@@ -291,17 +349,8 @@ static void SetSwapState(s32 state)
             AddSwapMenuItem(&n, gCommonExit[0], SWAP_CANCEL);
             ShowSwapMenu(n, state == SWAP_MAIN ? sSwapWelcome : sSwapAgain, sSwap->menuAction);
             break;
-        case SWAP_PICK:
-            for (i = 0; i < SWAP_PAGE && sSwap->page * SWAP_PAGE + i < sSwap->recipeCount; i++) {
-                s32 recipe = sSwap->page * SWAP_PAGE + i;
-
-                BufferSwapMenuName(sSwap->names[i], sSwap->recipes[recipe]);
-                AddSwapMenuItem(&n, sSwap->names[i], SWAP_FIRST_RECIPE + recipe);
-            }
-            if (sSwap->recipeCount > SWAP_PAGE)
-                AddSwapMenuItem(&n, sSwapMore, SWAP_MORE);
-            AddSwapMenuItem(&n, gCommonCancel[0], SWAP_CANCEL);
-            ShowSwapMenu(n, sSwapWhich, SWAP_FIRST_RECIPE + sSwap->recipe);
+        case SWAP_SCREEN:
+            DrawSwapScreen();
             break;
         case SWAP_NOTHING:
             ShowSwapMessage(sSwapNothing, SWAP_AGAIN);
@@ -329,14 +378,6 @@ static void SetSwapState(s32 state)
             PlaySound(0x137);
             ShowSwapMessage(sSwapDone, SWAP_AGAIN);
             break;
-        case SWAP_LIST: {
-            s32 count = BufferSwap(sSwap->listIndex);
-
-            sSwap->listIndex++;
-            ShowSwapMessage(count == 2 ? sSwapList2 : sSwapList3,
-                            sSwap->listIndex < sSwap->recipeCount ? SWAP_LIST : SWAP_AGAIN);
-            break;
-        }
         case SWAP_INFO_DLG:
             ShowSwapMessage(sSwapInfo, SWAP_AGAIN);
             break;
@@ -358,13 +399,9 @@ static void HandleSwapMenu(void)
         sSwap->menuAction = menuAction;
     switch (menuAction) {
         case SWAP_SWAP:
-            sSwap->page = 0;
-            sSwap->recipe = 0;
-            SetSwapState(sSwap->recipeCount != 0 ? SWAP_PICK : SWAP_NOTHING);
-            break;
         case SWAP_VIEW_LIST:
-            sSwap->listIndex = 0;
-            SetSwapState(sSwap->recipeCount != 0 ? SWAP_LIST : SWAP_NOTHING);
+            sSwap->recipe = 0;
+            SetSwapState(sSwap->recipeCount != 0 ? SWAP_SCREEN : SWAP_NOTHING);
             break;
         case SWAP_INFO:
             SetSwapState(SWAP_INFO_DLG);
@@ -375,26 +412,38 @@ static void HandleSwapMenu(void)
     }
 }
 
-static void HandleSwapPick(void)
+/* Up and Down move, Left and Right turn the page, A swaps, B goes back. */
+static void HandleSwapScreen(void)
 {
-    s32 menuAction;
+    s32 count = sSwap->recipeCount;
+    s32 recipe = sSwap->recipe;
+    u16 pressed = gRealInputs.pressed;
     s32 slots[SWAP_MAX_ITEMS];
     s32 n;
 
-    if (sub_80144A4(&menuAction))
-        return;
-    if (menuAction == SWAP_MORE) {
-        sSwap->page = (sSwap->page + 1) % ((sSwap->recipeCount + SWAP_PAGE - 1) / SWAP_PAGE);
-        sSwap->recipe = sSwap->page * SWAP_PAGE;
-        SetSwapState(SWAP_PICK);
+    if (pressed & A_BUTTON) {
+        PlayMenuSoundEffect(MENU_SFX_ACCEPT);
+        SetSwapState(FindSwapItems(recipe, slots, &n) ? SWAP_CONFIRM : SWAP_NO_SET);
         return;
     }
-    if (menuAction < SWAP_FIRST_RECIPE) {
+    if (pressed & B_BUTTON) {
+        PlayMenuSoundEffect(MENU_SFX_BACK);
         SetSwapState(SWAP_AGAIN);
         return;
     }
-    sSwap->recipe = menuAction - SWAP_FIRST_RECIPE;
-    SetSwapState(FindSwapItems(sSwap->recipe, slots, &n) ? SWAP_CONFIRM : SWAP_NO_SET);
+    if (pressed & DPAD_UP)
+        recipe = (recipe + count - 1) % count;
+    else if (pressed & DPAD_DOWN)
+        recipe = (recipe + 1) % count;
+    else if (pressed & DPAD_RIGHT)
+        recipe = (recipe / SWAP_PAGE + 1) * SWAP_PAGE < count ? (recipe / SWAP_PAGE + 1) * SWAP_PAGE : 0;
+    else if (pressed & DPAD_LEFT)
+        recipe = recipe >= SWAP_PAGE ? (recipe / SWAP_PAGE - 1) * SWAP_PAGE : (count - 1) / SWAP_PAGE * SWAP_PAGE;
+    if (recipe != sSwap->recipe) {
+        PlayMenuSoundEffect(MENU_SFX_NAVIGATE);
+        sSwap->recipe = recipe;
+        DrawSwapScreen();
+    }
 }
 
 static void HandleSwapConfirm(void)
@@ -421,8 +470,8 @@ u32 SkySwapCallback(void)
         case SWAP_AGAIN:
             HandleSwapMenu();
             break;
-        case SWAP_PICK:
-            HandleSwapPick();
+        case SWAP_SCREEN:
+            HandleSwapScreen();
             break;
         case SWAP_CONFIRM:
             HandleSwapConfirm();

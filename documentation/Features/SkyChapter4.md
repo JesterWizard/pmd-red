@@ -151,8 +151,10 @@ The rules, measured in melonDS and read from overlay 14:
 - After six rounds, all right adds 2000 (SentryStateFinalizePoints). The
   result (SentryStateFinalizeRound): 3 perfect when every answer was right,
   else 2 over 7000 points, 1 over 4000, else 0; it is `EVENT_LOCAL` for
-  m04a0201 / c00a1701 (EoS adds 4 for a new high score: the same scenes; the
-  GBA keeps no score table, and Loudred's "Check High Score" says nothing).
+  m04a0201 / c00a1701, plus 4 for a new high score (c00a1701's "You've beaten
+  the previous high score!" lines; not on the very first session).
+- Before the instructions the five best sessions are listed (EoS's "Here are
+  the rankings for the top sentry sessions", `SKY_SENTRY_SCORES`).
 
 The data (`tools/make_sky_sentry_duty.py EOS.nds`): `graphics/custom/sky_sentry/`
 (the backdrop, the footprints `GROUND/a001-a101.wan`, the faces from
@@ -161,8 +163,7 @@ The data (`tools/make_sky_sentry_duty.py EOS.nds`): `graphics/custom/sky_sentry/
 hints, the lines). "Look at the footprint on the top screen" is "Look at the
 footprint" (one screen).
 
-Differences from EoS: the high-score table and its intro box are left out;
-the dust puffs when a visitor steps on the grate are not drawn; the
+Differences from EoS: the dust puffs when a visitor steps on the grate are not drawn; the
 confetti over the crew at a perfect result (m04a0201, `EFFECT_CONFETTI` on
 performers) is not drawn.
 

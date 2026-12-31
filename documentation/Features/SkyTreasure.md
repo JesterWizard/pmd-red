@@ -19,11 +19,19 @@ no use in a dungeon). Their data is in `data/item/item_data_sky.inc`,
 `NUMBER_OF_ITEM_IDS` 272). Ids past 255 already fit the save format
 ([EosItems.md](EosItems.md#item-ids-past-255)).
 
-What a box holds is one of eight items with the box's theme
-(`sBoxContents`, `src/sky_treasure.c`): ribbons and golden items in the
-Gorgeous Box, evolution stones in the Shiny Box, specs and bands in the Nifty
-Box, berries in the Cute Box, and so on. The lists use items the GBA game has.
-EoS's own tables (and its exclusive items) are not ported.
+What a box holds uses EoS's odds for a box a monster drops (overlay 29 at
+0x23460dc; the weights are each species' `monster.md` record at +0x3C, the
+same 21/27/28 for every starter family): 21 in 76 an ordinary item, 27 in 76
+the species' first 1-star Exclusive Item (the "Claw"), 28 in 76 its second.
+The species is the leader's or the partner's (`SkyExcl_BoxItem`). Ordinary
+items come from the box's own themed list (`sBoxContents`,
+`src/sky_treasure.c`): ribbons in the Gorgeous Box, evolution stones in the
+Shiny Box, and so on.
+
+Differences from EoS: the roll is made at appraisal, not when the box is
+made; EoS takes the ordinary item from the dungeon's floor items, which a job
+reward has none of; monsters drop no boxes (they come from jobs); 3-star items
+come only from the Swap Shop.
 
 ## Xatu Appraisal (`src/sky_appraisal.c`)
 

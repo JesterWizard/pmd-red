@@ -1535,6 +1535,21 @@ def swapshop(run):
     yield from ch3_goto(d, None, 33)
     yield from ch3_goto(d, 28.5, None)
     yield from ch3_goto(d, None, 31)
+    # walking up to him the first time: EoS m00p0201, the shop's opening
+    opening = []
+    d.post("swap_opening_start", game.ground_free(d.f))
+    for _ in range(80):
+        yield from d.idle(30)
+        if d.f.text and (not opening or d.f.text != opening[-1]):
+            opening.append(d.f.text)
+        if opening and game.ground_free(d.f):
+            break
+        yield from d.press("A", 4, 30)
+    d.post("swap_opening", opening)
+    yield from ch3_settle(d)
+    d.post("swap_after", game.hero_tile(d.f))
+    yield from ch3_goto(d, 28.5, None)
+    yield from ch3_goto(d, None, 31)
     yield from d.hold("UP", 8)
     d.post("swap_at", (game.hero_tile(d.f), game.map_name(d.f), run.data.get("swap_b2f")))
     yield from d.press("A", 4, 40)
@@ -1547,6 +1562,10 @@ def swapshop(run):
         if any("Anything else" in x.replace("\n", " ") for x in seen):
             break
         yield from d.press("A", 4, 20 if len(seen) < 1 else 100)
+        if any("cost ya" in x.replace("\n", " ") for x in seen) and not run.data.get("swap_screened"):   # "Swap": the screen of rewards
+            run.data["swap_screened"] = True
+            yield from d.idle(30)
+            d.post("swap_screen")
     d.post("swap_boxes", seen)
     d.post("swap_done")
     yield from d.idle(60)

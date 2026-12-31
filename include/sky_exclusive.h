@@ -20,6 +20,6 @@ s32 SkyExcl_Recipe(ItemId item, ItemId *need);
 /* The items the team's leader or partner can swap for, in id order. */
 s32 SkyExcl_TeamRecipes(ItemId *out, s32 max);
 /* An item for the leader or partner, as a treasure box holds. */
-ItemId SkyExcl_BoxItem(void);
+ItemId SkyExcl_BoxItem(s32 which);
 
 #endif // GUARD_SKY_EXCLUSIVE_H

@@ -4,10 +4,10 @@
  * EoS hands out both as job rewards: a box (Gorgeous Box .. Sinister Box,
  * items 260-271 here) waits for Xatu Appraisal to open it (sky_appraisal.c),
  * and an Egg goes straight to Chansey Day Care (sky_day_care.c), which hatches
- * it after a few days. EoS's box contents live in data files whose format is
- * not known, so each kind opens to one of its own themed list of items below
- * (equal odds). The Egg's Pokémon are babies whose sprites the sky build links
- * (tools/sky_sprite_keep.py reads this file's MONSTER_ names). */
+ * it after a few days. A box holds an Exclusive Item or one of its kind's
+ * ordinary items, with EoS's odds (SkyTreasure_OpenBox). The Egg's Pokémon are
+ * babies whose sprites the sky build links (tools/sky_sprite_keep.py reads this
+ * file's MONSTER_ names). */
 #include "global.h"
 #include "globaldata.h"
 #include "constants/item.h"
@@ -19,7 +19,7 @@
 #include "sky_exclusive.h"
 #include "sky_treasure.h"
 
-/* What each box can hold (ITEM_NOTHING ends a list) */
+/* The ordinary items each box can hold (ITEM_NOTHING ends a list) */
 static const ItemId sGorgeousBox[] = { ITEM_GOLD_RIBBON, ITEM_JOY_RIBBON, ITEM_BEAUTY_SCARF, ITEM_SUN_RIBBON,
                                        ITEM_LUNAR_RIBBON, ITEM_GOLD_FANG, ITEM_GOLD_GUMMI, ITEM_ROYAL_GUMMI, ITEM_NOTHING };
 static const ItemId sHeavyBox[] = { ITEM_GRAVELEROCK, ITEM_GEO_PEBBLE, ITEM_IRON_THORN, ITEM_METAL_COAT,
@@ -68,19 +68,28 @@ ItemId SkyTreasure_BoxItem(u8 kind)
     return ITEM_FIRST_BOX + kind;
 }
 
-/* What Xatu finds in the box (a random item of its kind's list) */
-#define SKY_BOX_EXCLUSIVE_PERCENT 50
+/* What Xatu finds in the box, with EoS's odds for a box a monster drops
+ * (overlay 29, 0x23460dc): the species' weights in EoS's monster.md (+0x3C),
+ * 21 for an ordinary item, 27 and 28 for the first and the second of the
+ * species' 1-star Exclusive Items (every starter family's weights). The GBA's
+ * boxes are job rewards, so the species is the leader's or the partner's (the
+ * ones its Exclusive Items cover); an ordinary item comes from the kind's list
+ * (EoS takes it from the dungeon's floor items, which a job reward has none
+ * of). */
+#define BOX_WEIGHT_ORDINARY 21
+#define BOX_WEIGHT_FIRST 27
+#define BOX_WEIGHT_SECOND 28
 
 ItemId SkyTreasure_OpenBox(ItemId box)
 {
     const ItemId *list;
-    s32 n;
+    s32 n, roll;
 
     if (!SkyTreasure_IsBox(box))
         return ITEM_NOTHING;
-    /* as in EoS, a box can hold an Exclusive Item for the team */
-    if (RandInt(100) < SKY_BOX_EXCLUSIVE_PERCENT) {
-        ItemId exclusive = SkyExcl_BoxItem();
+    roll = RandInt(BOX_WEIGHT_ORDINARY + BOX_WEIGHT_FIRST + BOX_WEIGHT_SECOND);
+    if (roll >= BOX_WEIGHT_ORDINARY) {
+        ItemId exclusive = SkyExcl_BoxItem(roll < BOX_WEIGHT_ORDINARY + BOX_WEIGHT_FIRST ? 0 : 1);
 
         if (exclusive != ITEM_NOTHING)
             return exclusive;

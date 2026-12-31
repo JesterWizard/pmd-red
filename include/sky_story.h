@@ -1359,6 +1359,8 @@ void GroundMap_SkyBackEffect(s32 effect);
 #define SKY_CH6_MORNING_EVENT            EVENT_M01E05B_L004
 #define SKY_CH6_ADDRESS_EVENT            EVENT_M01E05B_L005
 #define SKY_CH6_B1F_EVENT                EVENT_M01E06A_L001
+/* EoS EVENT_M00_02: Croagunk's Swap Shop opens (sky_ch6_events.h) */
+#define SKY_SWAP_OPEN_EVENT              EVENT_M01E08A_T002
 #define SKY_CH6_START                    EVENT_M01E06A_L002
 #define SKY_CH6_SENTRY_START             EVENT_M01E06A_L003
 

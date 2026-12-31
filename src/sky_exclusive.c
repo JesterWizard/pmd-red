@@ -24,9 +24,6 @@ struct SkyExclusiveItem {
 
 #include "data/sky_exclusive_items.h"
 
-/* How often a treasure box holds a 3-star item instead of a 1-star one */
-#define EXCL_BOX_RARE_PERCENT 10
-
 static bool32 InFamily(u32 family, s32 species)
 {
     const u16 *member;
@@ -184,21 +181,28 @@ s32 SkyExcl_TeamRecipes(ItemId *out, s32 max)
     return n;
 }
 
-ItemId SkyExcl_BoxItem(void)
+/* EoS's box Exclusive Item: the leader's or the partner's (at random) first
+ * (which 0) or second 1-star one, in EoS's order (its monster.md record's
+ * first two). ITEM_NOTHING for a team without any. */
+ItemId SkyExcl_BoxItem(s32 which)
 {
-    u32 stars = RandInt(100) < EXCL_BOX_RARE_PERCENT ? 3 : 1;
-    s32 i, pick, n = 0;
+    s32 who = RandInt(2);
+    s32 tries, i;
 
-    for (i = 0; i < NUM_EXCL_ITEMS; i++) {
-        if (sExclItems[i].stars == stars && ForTeam(&sExclItems[i]))
-            n++;
-    }
-    if (n == 0)
-        return ITEM_NOTHING;
-    pick = RandInt(n);
-    for (i = 0; i < NUM_EXCL_ITEMS; i++) {
-        if (sExclItems[i].stars == stars && ForTeam(&sExclItems[i]) && pick-- == 0)
-            return ITEM_EXCL_FIRST + i;
+    for (tries = 0; tries < 2; tries++, who ^= 1) {
+        s32 species = TeamSpecies(who);
+        s32 left = which;
+        ItemId last = ITEM_NOTHING;
+
+        for (i = 0; i < NUM_EXCL_ITEMS; i++) {
+            if (sExclItems[i].stars != 1 || !InFamily(sExclItems[i].family, species))
+                continue;
+            last = ITEM_EXCL_FIRST + i;
+            if (left-- == 0)
+                return last;
+        }
+        if (last != ITEM_NOTHING)
+            return last;
     }
     return ITEM_NOTHING;
 }

@@ -429,6 +429,8 @@ enum ScriptVarId
     /* 0x57 */ SKY_GIFT_SENT,
     /* 0x58 */ SKY_GIFT_ARRIVED,
     /* 0x59 */ SKY_AEGIS_VARS,   /* 16 bits: doors opened, dungeon picked (sky_story.h) */
+    /* 0x5A */ SKY_SENTRY_SCORES, /* sentry duty's five best sessions (sky_sentry_duty.c) */
+    /* 0x5B */ SKY_SWAP_SEEN,     /* Croagunk's Swap Shop opening (m00p0201) played */
 #endif
     SCRIPT_VARS_COUNT,
     /* 0x400 */ LOCAL0 = 0x400,

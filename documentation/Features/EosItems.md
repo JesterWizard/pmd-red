@@ -134,8 +134,8 @@ members, rarity, effect, stat boosts and swap recipes are EoS's).
   both a 12% chance to spend none; "more treasure" is a 15% chance that a
   foe with no item drops an Oran Berry or an Apple; "find Hidden Stairs"
   shows the floor's stairs on the map (the GBA has no Hidden Stairs).
-- **Sources**: half of all treasure boxes hold one for the leader or partner
-  (1 star, 10% of them 3 stars); Croagunk's Swap Shop makes the rest.
+- **Sources**: 55 in 76 treasure boxes hold one for the leader or partner
+  (1 star: EoS's odds, SkyTreasure.md); Croagunk's Swap Shop makes the rest.
 - **Storage** holds at most 15 of each id from 480 up: those counts are 4-bit,
   in the spare bytes after the money in the team inventory chunk, so the save
   layout does not move and older saves load.

@@ -26,8 +26,9 @@
  *     and the round scores nothing;
  *   - after the last round, all six right adds 2000 (SentryStateFinalizePoints);
  *     the result (SentryStateFinalizeRound) is 3 when every answer was right,
- *     else 2 over 7000 points, 1 over 4000, else 0 (EoS adds 4 for a new high
- *     score: the same scenes, and the GBA keeps no score table).
+ *     else 2 over 7000 points, 1 over 4000, else 0, plus 4 for a new high score
+ *     (c00a1701's other lines). The five best scores are kept and shown before
+ *     a session.
  */
 #include "global.h"
 
@@ -38,6 +39,7 @@
 #include "bg_palette_buffer.h"
 #include "cpu.h"
 #include "constants/input.h"
+#include "event_flag.h"
 #include "fullscreen_art.h"
 #include "memory.h"
 #include "graphics_memory.h"
@@ -146,6 +148,7 @@ struct SentryState
     u8 mark;           /* 0 none, 1 check, 2 cross, 3 arrow */
     u8 markPanel;
     bool8 chosen;      /* the blue brackets */
+    bool8 hideHud;     /* the rankings are up */
     s32 timer;         /* frames left */
     s32 score;
     u16 used[(SENTRY_VISITORS + 15) / 16];
@@ -210,6 +213,8 @@ static void DrawSprites(void)
     struct SentryState *s = &sSentry;
     s32 i, x, y;
 
+    if (s->hideHud)
+        return;
     /* the round "n/6" (top left), the score (top right), the lives under it */
     Obj(TILE_UI + SENTRY_UI_DIGIT0 + ((s->round + 1) % 10) * 2, 2, 0, 6, 2, PAL_UI, 0);
     Obj(TILE_UI + SENTRY_UI_DIGIT10, 2, 0, 14, 2, PAL_UI, 0);
@@ -681,11 +686,90 @@ static void Fade(bool8 in)
     }
 }
 
+/* EoS's rankings of the best sentry sessions (MESSAGE 1752 "Here are the
+ * rankings for the top sentry sessions.", 1757 "High Score"), shown before a
+ * session. Kept in SKY_SENTRY_SCORES, zero (no session) on a save from
+ * before. */
+#define RANKS 5
+
+static const u8 sRankTitle[] = _("{CENTER_ALIGN}High Score");
+static const u8 sRankPlace[] = _("%d.");
+static const u8 sRankScore[] = _("%d");
+static const u8 sRankNone[] = _("- - -");
+static const u8 sRankIntroText[] = _(" Here are the rankings for the\ntop sentry sessions.");
+static const u8 *const sRankIntro[] = { sRankIntroText, NULL };
+
+static const WindowTemplates sRankWindows = {
+    .id = {
+        [0] = {
+            .type = WINDOW_TYPE_NORMAL,
+            .pos = { 8, 1 },
+            .width = 14,
+            .height = 12,
+            .totalHeight = 12,
+        },
+        [WIN_BOX] = {
+            .type = WINDOW_TYPE_ONLY_TEXT,
+            .pos = { 0, 16 },
+            .width = 30,
+            .height = 4,
+            .totalHeight = 4,
+        },
+        [2] = WIN_TEMPLATE_DUMMY,
+        [3] = WIN_TEMPLATE_DUMMY,
+    },
+};
+
+static void ShowRankings(void)
+{
+    u8 text[16];
+    s32 i;
+
+    sSentry.hideHud = TRUE;
+    ShowWindows(&sRankWindows, TRUE, TRUE);
+    CallPrepareTextbox_8008C54(0);
+    sub_80073B8(0);
+    PrintStringOnWindow(32, 4, sRankTitle, 0, 0);
+    for (i = 0; i < RANKS; i++) {
+        s32 score = GetScriptVarArrayValue(NULL, SKY_SENTRY_SCORES, i);
+        s32 y = 22 + 14 * i;
+
+        sprintfStatic(text, sRankPlace, i + 1);
+        PrintStringOnWindow(16, y, text, 0, 0);
+        if (score != 0)
+            sprintfStatic(text, sRankScore, score);
+        PrintStringOnWindow(60, y, score != 0 ? text : sRankNone, 0, 0);
+    }
+    sub_80073E0(0);
+    Say(sRankIntro, 0);
+    ShowWindows(&sSentryWindows, TRUE, TRUE);
+    sSentry.hideHud = FALSE;
+}
+
+/* TRUE when the session beat the best so far (EoS's +4 to the result) */
+static bool8 RecordScore(s32 score)
+{
+    s32 i, j;
+    s32 top = GetScriptVarArrayValue(NULL, SKY_SENTRY_SCORES, 0);
+
+    for (i = 0; i < RANKS; i++) {
+        if (score > GetScriptVarArrayValue(NULL, SKY_SENTRY_SCORES, i)) {
+            for (j = RANKS - 1; j > i; j--)
+                SetScriptVarArrayValue(NULL, SKY_SENTRY_SCORES, j,
+                                       GetScriptVarArrayValue(NULL, SKY_SENTRY_SCORES, j - 1));
+            SetScriptVarArrayValue(NULL, SKY_SENTRY_SCORES, i, score);
+            break;
+        }
+    }
+    return top != 0 && score > top;
+}
+
 s32 SkySentryDuty_Play_Async(s32 mode)
 {
     struct SentryState *s = &sSentry;
     u32 savedLayers = (REG_DISPCNT >> 8) & 0x1F;
     s32 result, i;
+    bool8 record;
 
     (void)mode;
     for (i = 0; i < (s32)ARRAY_COUNT(s->used); i++)
@@ -694,6 +778,7 @@ s32 SkySentryDuty_Play_Async(s32 mode)
     s->lives = LIVES;
     s->score = 0;
     s->allRight = TRUE;
+    s->hideHud = FALSE;
     s->timer = ROUND_FRAMES;
     s->cursor = 0;
     s->chosen = FALSE;
@@ -717,11 +802,13 @@ s32 SkySentryDuty_Play_Async(s32 mode)
 #ifdef SKY_SENTRY_TEXT_TEST
     TextTest();
 #endif
+    ShowRankings();
     Say(sInstructions, 0);
     for (s->round = 0; s->round < ROUNDS; s->round++)
         PlayRound();
     if (s->allRight)
         s->score += PERFECT_BONUS;
+    record = RecordScore(s->score);
     s->round = ROUNDS - 1;
     PlaySound(SE_SKY_DIGLETT_POP);   /* EoS: "[se_play:0]Sorry to keep you waiting." */
     Say(sKeepWaiting, 0);
@@ -738,6 +825,8 @@ s32 SkySentryDuty_Play_Async(s32 mode)
         result = 1;
     else
         result = 0;
+    if (record)
+        result += 4;   /* Chatot: "You've beaten the previous high score!" */
 
     TextShadow(FALSE);
     UnloadFullscreenArt();
