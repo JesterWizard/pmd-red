@@ -8,7 +8,7 @@ image (`baserom.gba`, 33,554,432 bytes).
 
 ## Current size
 
-Latest measured build: **32,055,165 bytes** (1,499,267 bytes, ~1.4 MiB
+Latest measured build: **32,849,389 bytes** (705,043 bytes, ~0.7 MiB
 free). The image grows as chapters/assets land; re-measure with
 `ls -l pmd_red.gba` after any asset-adding change.
 

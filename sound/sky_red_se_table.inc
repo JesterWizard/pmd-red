@@ -30,12 +30,12 @@ song sky_se_1c0d,  5,  5    @ 325: SE_NUM_EVENT_MAIN15_WARP
 song sky_se_1c0e,  5,  5    @ 326: SE_NUM_EVENT_MAIN15_SIREN_L
 song sky_se_1c1d,  5,  5    @ 327: SE_NUM_EVENT_MAIN15_GAKON
 song sky_se_1e0a,  5,  5    @ 328: SE_NUM_EVENT_MAIN25_THUNDER_01
-song empty_song,  0,  0
+song sky_se_1f0b,  5,  5    @ 329: SE_NUM_EVENT_SUB04_PUKURIN
 song sky_se_1304,  2,  2    @ 330: SE_NUM_MOTION_ITEM
 song seq_331,  2,  2
 song sky_se_1308,  5,  5    @ 332: SE_NUM_MOTION_MONEY
 song sky_se_3f07,  3,  3    @ 333: SE_NUM_SYS_07
-song empty_song,  0,  0
+song sky_se_1f0c,  7,  7    @ 334: SE_NUM_EVENT_SUB04_SEKIHI_01_L
 song sky_se_1f16,  5,  5    @ 335: SE_NUM_EVENT_SUB03_EGG_03
 song sky_se_130c,  3,  3    @ 336: SE_NUM_MOTION_THROW
 song sky_se_130d,  2,  2    @ 337: SE_NUM_MOTION_THROW_02
@@ -91,9 +91,9 @@ song sky_se_1d04,  5,  5    @ 386: SE_NUM_EVENT_MAIN18_MIKARUGE_04
 song sky_se_1d05,  5,  5    @ 387: SE_NUM_EVENT_MAIN18_MIKARUGE_05
 song sky_se_1d17,  5,  5    @ 388: SE_NUM_EVENT_MAIN18_MIKARUGE_08
 song sky_se_1d07,  5,  5    @ 389: SE_NUM_EVENT_MAIN19_LIGHT_01
-song seq_390,  5,  5
-song seq_391,  5,  5
-song seq_392,  5,  5
+song sky_se_1f0f,  5,  5    @ 390: SE_NUM_EVENT_SUB04_LIGHT_02
+song sky_se_1f10,  5,  5    @ 391: SE_NUM_EVENT_SUB04_FLASH_01
+song sky_se_1f11,  5,  5    @ 392: SE_NUM_EVENT_SUB04_ATTACK
 song sky_se_1d09,  5,  5    @ 393: SE_NUM_EVENT_MAIN19_LIGHT_03
 song sky_se_1d0a,  5,  5    @ 394: SE_NUM_EVENT_MAIN19_DARK
 song sky_se_1d0b,  5,  5    @ 395: SE_NUM_EVENT_MAIN19_LIGHT_04
@@ -507,7 +507,7 @@ song sky_se_0e1d,  5,  5    @ 802: SE_NUM_EFF_FIRE_3_HIT
 song sky_se_1111,  5,  5    @ 803: SE_NUM_EFF_TAKINOBORI
 song seq_804,  5,  5
 song sky_se_1112,  5,  5    @ 805: SE_NUM_EFF_TAKUWAERU
-song empty_song,  0,  0
+song sky_se_1f0e,  7,  7    @ 806: SE_NUM_EVENT_SUB04_LIGHT_01_L
 song sky_se_1113,  5,  5    @ 807: SE_NUM_EFF_TANE_BULLET
 song sky_se_0e0c,  5,  5    @ 808: SE_NUM_EFF_HATUGA
 song sky_se_0f0d,  5,  5    @ 809: SE_NUM_EFF_KOUGOUSEI

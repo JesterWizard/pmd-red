@@ -127,6 +127,15 @@ const char *const gUnknown_81178F4[] = {
     "peakfirec", /* 120: 0x178 */
     "iceblockc", /* 121: 0x179 */
     "seaeggc", /* 122: 0x17A */
+    "aegisexitc", /* 123: 0x17B */
+    "aegismarkicec", /* 124: 0x17C */
+    "aegismark2c", /* 125: 0x17D */
+    "aegisobj3c", /* 126: 0x17E */
+    "aegisobj4c", /* 127: 0x17F */
+    "aegisobj5c", /* 128: 0x180 */
+    "aegisstairsc", /* 129: 0x181 */
+    "statue3c", /* 130: 0x182 */
+    "statue5c", /* 131: 0x183 */
 #endif
     NULL
 };
@@ -487,6 +496,20 @@ const struct GroundObjectKind gGroundObjectKinds[] = {
     { 4, 0x179, "iceblockp" },
     /* the Surrounded Sea's Egg (EoS GROUND/d34p41a1.wan) */
     { 5, 0x17A, "seaeggp" },
+    /* Aegis Cave: EoS d32p14a1 (EoS GROUND/d32p14a1.wan) */
+    { 6, 0x17B, "aegisexitp" },
+    /* Aegis Cave: EoS d32p44a1 (EoS GROUND/d32p44a1.wan) */
+    { 4, 0x17C, "aegismarkicep" },
+    /* Aegis Cave: EoS d32p44a2 (EoS GROUND/d32p44a2.wan) */
+    { 4, 0x17D, "aegismark2p" },
+    /* Aegis Cave: EoS d32p44a3 (EoS GROUND/d32p44a3.wan) */
+    { 2, 0x17E, "aegisobj3p" },
+    /* Aegis Cave: EoS d32p44a4 (EoS GROUND/d32p44a4.wan) */
+    { 2, 0x17F, "aegisobj4p" },
+    /* Aegis Cave: EoS d32p44a5 (EoS GROUND/d32p44a5.wan) */
+    { 2, 0x180, "aegisobj5p" },
+    /* Aegis Cave: the hidden stairway (EoS d32p11a1) (EoS GROUND/d32p11a1.wan) */
+    { 1, 0x181, "aegisstairsp" },
 #endif
     { -1, 0x000, NULL }
 };

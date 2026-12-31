@@ -4483,6 +4483,21 @@ static s32 sub_80A14E8(Action *action, u8 idx, u32 r2, s32 r3)
         }
         case 0x8E:
             return SkyDelivery_Script(r2);
+        case 0x90:
+            SetScriptVarValue(NULL, EVENT_LOCAL, SkyAegis_SubmitStones((s32)r2));
+            return 0;
+        case 0x91:
+            SkyAegis_Select((s32)r2);
+            return 0;
+        case 0x92:
+            SetScriptVarValue(NULL, EVENT_LOCAL, SkyAegis_Have((s32)r2));
+            return 0;
+        case 0x93:
+            SkyAegis_Recruit((s32)r2);
+            return 0;
+        case 0x94:
+            SetScriptVarValue(NULL, EVENT_LOCAL, OtherRandInt(100) < 50);
+            return 0;
         case 0x8F: {
             /* SKY_SEND_EXTRA_HOME: the guild's expedition takes the hero and
              * partner only; anyone else on the team goes back to the

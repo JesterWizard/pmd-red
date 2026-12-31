@@ -2881,5 +2881,61 @@ const struct MapFilesStruct gMapFilesTable[MAP_FILE_ID_COUNT] = {
         .bmaFileName = "ED7971Am",
         .bpaFileNames = {NULL, NULL, NULL, NULL},
     },
+    [MAP_FILE_ID_SKY_AEGIS_REST1] = {
+        /* d32p11a: the Ice Aegis Cave entrance */
+        .bplFileName = "ED3211A",
+        .bpcFileName = "ED3211Ac",
+        .bmaFileName = "ED3211Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_AEGIS_REST2] = {
+        /* d32p12a: the Rock Aegis Cave entrance */
+        .bplFileName = "ED3212A",
+        .bpcFileName = "ED3212Ac",
+        .bmaFileName = "ED3212Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_AEGIS_REST3] = {
+        /* d32p13a: the Steel Aegis Cave entrance */
+        .bplFileName = "ED3213A",
+        .bpcFileName = "ED3213Ac",
+        .bmaFileName = "ED3213Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_AEGIS_EXIT] = {
+        /* d32p14a: outside Aegis Cave */
+        .bplFileName = "ED3214A",
+        .bpcFileName = "ED3214Ac",
+        .bmaFileName = "ED3214Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_AEGIS_DOOR1] = {
+        /* d32p31a: the Regice stone marker */
+        .bplFileName = "ED3231A",
+        .bpcFileName = "ED3231Ac",
+        .bmaFileName = "ED3231Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_AEGIS_DOOR2] = {
+        /* d32p32a: the Regirock stone marker */
+        .bplFileName = "ED3232A",
+        .bpcFileName = "ED3232Ac",
+        .bmaFileName = "ED3232Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_AEGIS_DOOR3] = {
+        /* d32p33a: the Registeel stone marker */
+        .bplFileName = "ED3233A",
+        .bpcFileName = "ED3233Ac",
+        .bmaFileName = "ED3233Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
+    [MAP_FILE_ID_SKY_REGIGIGAS_HALL] = {
+        /* d32p44a: the Regigigas hall */
+        .bplFileName = "ED3244A",
+        .bpcFileName = "ED3244Ac",
+        .bmaFileName = "ED3244Am",
+        .bpaFileNames = {NULL, NULL, NULL, NULL},
+    },
 #endif
 };

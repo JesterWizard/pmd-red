@@ -498,6 +498,14 @@ enum GroundMapID
     MAP_SKY_DIALGA_CHARGE,  /* EoS V19P05A: Primal Dialga's charge (m19b1007: EoS's top screen) */
     MAP_SKY_TIME_BREAKS,  /* EoS V19P06A: the screen cracks (m19b1008) */
     MAP_SKY_FUTURE_VIEW_CH14,
+    MAP_SKY_AEGIS_REST1,  /* EoS D32P11A: the Ice Aegis Cave entrance */
+    MAP_SKY_AEGIS_REST2,  /* EoS D32P12A: the Rock Aegis Cave entrance */
+    MAP_SKY_AEGIS_REST3,  /* EoS D32P13A: the Steel Aegis Cave entrance */
+    MAP_SKY_AEGIS_EXIT,  /* EoS D32P14A: outside Aegis Cave */
+    MAP_SKY_AEGIS_DOOR1,  /* EoS D32P31A: the Regice stone marker */
+    MAP_SKY_AEGIS_DOOR2,  /* EoS D32P32A: the Regirock stone marker */
+    MAP_SKY_AEGIS_DOOR3,  /* EoS D32P33A: the Registeel stone marker */
+    MAP_SKY_REGIGIGAS_HALL,  /* EoS D32P44A: the Regigigas hall */
     MAP_SKY_TREASURE_TOWN_SQUARE_CH14,
     MAP_SKY_FUTURE_CLIFFS_CH15,  /* MAP_SKY_FUTURE_CLIFFS's files, on chapter 15's station (gs197) */
     MAP_SKY_FUTURE_THRONE_CH15,  /* MAP_SKY_FUTURE_THRONE's files, on chapter 15's station (gs197) */

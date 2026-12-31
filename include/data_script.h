@@ -317,6 +317,19 @@
  * EVENT_LOCAL to the result (0 failed, 1 decent, 2 good, 3 perfect). mode 0:
  * chapter 4's first sentry duty, 1: a later one (Loudred's offer). */
 #define SKY_SENTRY_DUTY(mode)           SPECIAL_PROCESS(0x7E, mode)
+/* The Aegis Cave arc (documentation/Features/SkyAegisCave.md). The door's
+ * stone marker (door 0..2): if the bag holds its Unown Stones they are taken,
+ * the door stays open and EVENT_LOCAL is 1, else 0. */
+#define SKY_AEGIS_SUBMIT(door)          SPECIAL_PROCESS(0x90, door)
+/* Which of the arc's dungeons (SKY_AEGIS_*) the next run plays. */
+#define SKY_AEGIS_SELECT(dungeon)       SPECIAL_PROCESS(0x91, dungeon)
+/* EVENT_LOCAL: is Regice (0), Regirock (1), Registeel (2) or Regigigas (3)
+ * already in the team's ranks? */
+#define SKY_AEGIS_HAVE(who)             SPECIAL_PROCESS(0x92, who)
+/* Recruit it (EoS MENU_ACCEPT_TEAM_MEMBER, after "Yes"). */
+#define SKY_AEGIS_RECRUIT(who)          SPECIAL_PROCESS(0x93, who)
+/* EVENT_LOCAL = 1 with EoS's even odds (random(100) < 50), else 0. */
+#define SKY_AEGIS_COIN                  SPECIAL_PROCESS(0x94, 0)
 /* Go to another ground map (CMD_BYTE_01, Red's "ground select": the walk off
  * a map's edge): the map's enter script then runs with GROUND_ENTER = map,
  * GROUND_GETOUT = the map left and GROUND_ENTER_LINK = link (the entry). */

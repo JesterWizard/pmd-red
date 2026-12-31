@@ -12,6 +12,7 @@
 #include "constants/monster.h"
 #include "constants/move_id.h"
 #include "constants/type.h"
+#include "constants/dungeon.h"
 #include "dungeon_data.h"
 #include "dungeon_random.h"
 #include "dungeon_config.h"
@@ -25,6 +26,8 @@
 #define POWER_BOOST (gPowerBandBoost * 2) /* Space Globe */
 #define IQ_BOOSTER_CHANCE 50              /* %, a floor */
 #define IQ_BOOSTER_GAIN 2
+#define UNOWN_STONE_DROP_PERCENT 33
+#define NUM_UNOWN_FORMS 28
 
 static s32 Kind(ItemId id)
 {
@@ -83,13 +86,29 @@ bool8 SkyMore_TmCanLearn(u16 moveId, s32 species)
 }
 
 /* An Unown holding its letter's stone (EMARK and QMARK follow Z). */
-static bool8 IsStonesUnown(Entity *entity, s32 letter)
+static bool8 IsUnownLetter(s32 species, s32 letter)
 {
-    s32 species = GetEntInfo(entity)->apparentID;
-
     if (letter < 26)
         return species == MONSTER_UNOWN_A + letter;
     return species == (letter == 26 ? MONSTER_UNOWN_EMARK : MONSTER_UNOWN_QMARK);
+}
+
+/* EoS: a defeated enemy Unown drops its letter's stone 33 times in 100, in
+ * every dungeon but the Marowak Dojo (overlay 29 0x2346060; the chance is
+ * overlay 10's 0x22C4474). ITEM_NOTHING for no drop. */
+ItemId SkyMore_UnownDrop(s32 species)
+{
+    s32 letter;
+
+    for (letter = 0; letter < NUM_UNOWN_FORMS; letter++) {
+        if (IsUnownLetter(species, letter))
+            break;
+    }
+    if (letter == NUM_UNOWN_FORMS
+        || DUNGEON_IS_MAZE(gDungeon->unk644.dungeonLocation.id)
+        || DungeonRandInt(100) >= UNOWN_STONE_DROP_PERCENT)
+        return ITEM_NOTHING;
+    return ITEM_A_STONE + letter;
 }
 
 void SkyMore_AddStats(Entity *attacker, Entity *target, s32 splitIndex, s32 *atk, s32 *def, bool8 targetBoosts)
@@ -102,7 +121,7 @@ void SkyMore_AddStats(Entity *attacker, Entity *target, s32 splitIndex, s32 *atk
             *atk += POWER_BOOST;
             break;
         case MORE_UNOWN:
-            if (IsStonesUnown(attacker, HeldParam(attacker)))
+            if (IsUnownLetter(GetEntInfo(attacker)->apparentID, HeldParam(attacker)))
                 *atk += gPowerBandBoost;
             break;
     }

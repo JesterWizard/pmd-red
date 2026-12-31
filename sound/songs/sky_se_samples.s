@@ -734,6 +734,24 @@ sky_se081_wav_000_0:
 	.incbin	"sound/direct_sound_samples/sky/se081_000.bin"
 
 	.align	2
+	.global	sky_se082_wav_000_0
+sky_se082_wav_000_0:
+	.hword	0x0000, 0x4000
+	.word	18592710 @ 18156.94 Hz at key 60
+	.word	5302 @ loop start
+	.word	11500 @ size
+	.incbin	"sound/direct_sound_samples/sky/se082_000.bin"
+
+	.align	2
+	.global	sky_se083_wav_000_0
+sky_se083_wav_000_0:
+	.hword	0x0000, 0x4000
+	.word	18594348 @ 18158.54 Hz at key 60
+	.word	6930 @ loop start
+	.word	16390 @ size
+	.incbin	"sound/direct_sound_samples/sky/se083_000.bin"
+
+	.align	2
 	.global	sky_se086_wav_000_0
 sky_se086_wav_000_0:
 	.hword	0x0000, 0x4000

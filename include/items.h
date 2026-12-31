@@ -116,6 +116,7 @@ bool8 AddHeldItemToInventory(BulkItem* slot);
 bool8 IsNotMoneyOrUsedTMItem(ItemId id);
 bool8 IsNotSpecialItem(ItemId id);
 s32 FindItemInInventory(ItemId id);
+s32 GetItemCountInInventory(ItemId id);
 bool8 IsHMItem(ItemId id);
 bool8 IsEdibleItem(ItemId id);
 u8 xxx_bit_lut_lookup_8091E50(u8 i0, u8 i1);

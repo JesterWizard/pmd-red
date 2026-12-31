@@ -2669,6 +2669,70 @@ const GroundConversionStruct gGroundMapConversionTable[MAP_COUNT] = {
         .unk6 = -1,
         .text = _("MAP_SKY_TEMPORAL_SUMMIT"),
     },
+    [MAP_SKY_AEGIS_REST1] = {
+        /* EoS D32P11A: the Ice Aegis Cave entrance */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_AEGIS_REST1,
+        .unk6 = -1,
+        .text = _("Aegis Cave"),
+    },
+    [MAP_SKY_AEGIS_REST2] = {
+        /* EoS D32P12A: the Rock Aegis Cave entrance */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_AEGIS_REST2,
+        .unk6 = -1,
+        .text = _("Aegis Cave"),
+    },
+    [MAP_SKY_AEGIS_REST3] = {
+        /* EoS D32P13A: the Steel Aegis Cave entrance */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_AEGIS_REST3,
+        .unk6 = -1,
+        .text = _("Aegis Cave"),
+    },
+    [MAP_SKY_AEGIS_EXIT] = {
+        /* EoS D32P14A: outside Aegis Cave; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_AEGIS_EXIT,
+        .unk6 = -1,
+        .text = _("Aegis Cave"),
+    },
+    [MAP_SKY_AEGIS_DOOR1] = {
+        /* EoS D32P31A: the Regice stone marker */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_AEGIS_DOOR1,
+        .unk6 = -1,
+        .text = _("Aegis Cave"),
+    },
+    [MAP_SKY_AEGIS_DOOR2] = {
+        /* EoS D32P32A: the Regirock stone marker */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_AEGIS_DOOR2,
+        .unk6 = -1,
+        .text = _("Aegis Cave"),
+    },
+    [MAP_SKY_AEGIS_DOOR3] = {
+        /* EoS D32P33A: the Registeel stone marker */
+        .unk0 = 1,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_AEGIS_DOOR3,
+        .unk6 = -1,
+        .text = _("Aegis Cave"),
+    },
+    [MAP_SKY_REGIGIGAS_HALL] = {
+        /* EoS D32P44A: the Regigigas hall; unk0 6: dual BG layers */
+        .unk0 = 6,
+        .groundPlaceId = GROUND_PLACE_SCENE,
+        .mapFileTableId = MAP_FILE_ID_SKY_REGIGIGAS_HALL,
+        .unk6 = -1,
+        .text = _("Aegis Cave"),
+    },
     [MAP_SKY_GUILD_B2F_CH5] = {
         /* MAP_SKY_GUILD_B2F's files; a map id of its own so that SELECT_MAP
          * selects chapter 5's station (gs184) */

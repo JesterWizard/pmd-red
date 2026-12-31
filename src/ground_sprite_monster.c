@@ -55,6 +55,12 @@ void sub_80A7428(struct UnkGroundSpriteStruct *ptr, s32 a1_, s32 monsterId_, s32
         bool32 kecleonShop = (a1 == 71);
 #endif
         spStruct.unk2 = GetPokemonOverworldPalette(monsterId, kecleonShop);
+#ifdef SKY_STORY
+        /* the Regigigas hall's statues: stone-grey copies of the palettes
+         * (src/data/ornament/statuepals.h, ornament palettes 130, 131) */
+        if (a1 >= SKY_LIVES_REGIGIGAS_STATUE && a1 <= SKY_LIVES_HITMONLEE4_STATUE)
+            spStruct.unk2 = 0x100 + (spStruct.unk2 == 3 ? 130 : 131);
+#endif
     }
     spStruct.axmain = (axmain *) file->data;
     sub_80A67CC(ptr, &spStruct, a3);

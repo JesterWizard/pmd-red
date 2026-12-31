@@ -155,4 +155,12 @@
 #include "data/ornament/peakfire.h"
 #include "data/ornament/iceblock.h"
 #include "data/ornament/seaegg.h"
+#include "data/ornament/aegisexit.h"
+#include "data/ornament/aegismarkice.h"
+#include "data/ornament/aegismark2.h"
+#include "data/ornament/aegisobj3.h"
+#include "data/ornament/statuepals.h"
+#include "data/ornament/aegisobj4.h"
+#include "data/ornament/aegisobj5.h"
+#include "data/ornament/aegisstairs.h"
 #endif
