@@ -120,11 +120,14 @@ static bool8 IsReturnAddress(u32 word)
     return (code[0] & 0xF800) == 0xF000 && (code[1] & 0xF800) == 0xF800;
 }
 
+#define FIRST_ADDRESSES 6
+#define LAST_ADDRESSES  9
+
 static void NORETURN Show(const u8 *reason, const u8 *file, u32 line, u32 pc)
 {
     register u32 *stack asm("sp");
     u32 *p;
-    s32 i, found = 0;
+    s32 i, found = 0, total = 0, printed = 0;
 
     REG_IME = 0;
     DmaStop(0);
@@ -168,14 +171,20 @@ static void NORETURN Show(const u8 *reason, const u8 *file, u32 line, u32 pc)
         NewLine();
     }
     Print("STACK\n");
-    for (p = stack; p < (u32 *)STACK_TOP && found < 15; p++) {
-        u32 word = *p;
-        if (IsReturnAddress(word)) {
-            PrintHex(word);
-            Put(++found % 3 ? ' ' : '\n');
+    // the innermost addresses, then the outermost: a function with a big frame
+    // can fill the middle with stale ones and hide its callers
+    for (p = stack; p < (u32 *)STACK_TOP; p++)
+        total += IsReturnAddress(*p);
+    for (p = stack; p < (u32 *)STACK_TOP; p++) {
+        if (!IsReturnAddress(*p))
+            continue;
+        if (found < FIRST_ADDRESSES || found >= total - LAST_ADDRESSES) {
+            PrintHex(*p);
+            Put(++printed % 3 ? ' ' : '\n');
         }
+        found++;
     }
-    Print("\nA: RESTART");
+    Print("A: RESTART");
 
     while (!(REG_KEYINPUT & A_BUTTON)) {}
     while (REG_KEYINPUT & A_BUTTON) {}

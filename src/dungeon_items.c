@@ -624,6 +624,13 @@ void sub_804687C(Entity *entity, DungeonPos *pos1, DungeonPos *pos2, Item *item,
     s32 i;
     bool8 r1, r9;
 
+#ifdef SKY_STORY
+    /* A player's game froze in the loop below (the crash screen's report);
+     * only a garbage count can keep it there. The arrays hold 10. */
+    if (count < 1 || count > (s32)ARRAY_COUNT(itemEntities))
+        return;
+#endif
+
     for (i = 0; i < 30; i++) {
         targetTileUsed[i] = 0;
     }
