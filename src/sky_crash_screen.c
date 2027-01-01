@@ -4,6 +4,7 @@
 // addresses on its stack, straight to VRAM, and waits for A.
 #include "global.h"
 #include "sky_crash_screen.h"
+#include "structs/str_dungeon.h"
 
 #define IWRAM_TOP     0x03008000
 #define CART_START    0x08000000
@@ -106,6 +107,19 @@ static void PrintNumber(u32 value)
     Put('0' + value % 10);
 }
 
+// A Thumb return address: the two halfwords before it are a BL. The stack
+// also holds stale data in buffers a function has not filled, which is not
+// worth a line of the screen.
+static bool8 IsReturnAddress(u32 word)
+{
+    const u16 *code;
+
+    if (!(word & 1) || word < CART_START + 4 || word >= CART_END)
+        return FALSE;
+    code = (const u16 *)(word - 5);
+    return (code[0] & 0xF800) == 0xF000 && (code[1] & 0xF800) == 0xF800;
+}
+
 static void NORETURN Show(const u8 *reason, const u8 *file, u32 line, u32 pc)
 {
     register u32 *stack asm("sp");
@@ -132,7 +146,7 @@ static void NORETURN Show(const u8 *reason, const u8 *file, u32 line, u32 pc)
     REG_BG2Y = 0;
 
     sColumn = sRow = 0;
-    Print("THE GAME STOPPED\nPLEASE SEND A PICTURE\n\n");
+    Print("THE GAME STOPPED\nPLEASE SEND A PICTURE\n");
     Print(reason);
     NewLine();
     if (file != NULL) {
@@ -146,10 +160,17 @@ static void NORETURN Show(const u8 *reason, const u8 *file, u32 line, u32 pc)
         PrintHex(pc);
         NewLine();
     }
+    if ((u32)gDungeon >= 0x02000000 && (u32)gDungeon < 0x02040000) {
+        Print("DUNGEON ");
+        PrintNumber(gDungeon->unk644.dungeonLocation.id);
+        Print(" FLOOR ");
+        PrintNumber(gDungeon->unk644.dungeonLocation.floor);
+        NewLine();
+    }
     Print("STACK\n");
-    for (p = stack; p < (u32 *)STACK_TOP && found < 9; p++) {
+    for (p = stack; p < (u32 *)STACK_TOP && found < 15; p++) {
         u32 word = *p;
-        if ((word & 1) && word >= CART_START && word < CART_END) {
+        if (IsReturnAddress(word)) {
             PrintHex(word);
             Put(++found % 3 ? ' ' : '\n');
         }

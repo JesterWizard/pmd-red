@@ -95,7 +95,7 @@ ROMS = {
     "applewoods": dict(vars=["DEBUG_BOOT_EVENT=SKY_APPLE_WOODS_DEBUG_EVENT", f"DEBUG_BOOT_SEED={WATERFALL_SEED}",
                              f"DEBUG_BOOT_LEVEL={APPLE_WOODS_LEVEL}"], driver=drivers.waterfall, frames=60000,
                        what="Apple Woods (chapter 6b) 1F to 12F's stairs, the cleared event"),
-    "boards": dict(vars=["DEBUG_BOOT_EVENT=SKY_BOARDS_DEBUG_EVENT"], driver=drivers.boards, frames=9000,
+    "boards": dict(vars=["DEBUG_BOOT_EVENT=SKY_BOARDS_DEBUG_EVENT"], driver=drivers.boards, frames=14000,
                    what="the guild's boards: a job taken from each (the Job Bulletin Board, the Outlaw Notice Board)"),
     "jobreward": dict(vars=["DEBUG_BOOT_EVENT=SKY_JOB_REWARD_DEBUG_EVENT"], driver=drivers.story, frames=5000,
                       what="back from a job run with two jobs done (an outlaw, a rescue): the rewards at the guild's B1F, "

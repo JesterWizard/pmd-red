@@ -214,8 +214,17 @@ static const struct ScriptCommand s_script_SKY_BOARDS_DEBUG[] = {
     CHOICE(/* label */ 0, _("{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff")),
     CHOICE(/* label */ 0, _("{JOB_MARK_MT_STEEL}Mt. Bristle")),
     CHOICE(/* label */ 0, _("*{ICON_STORY_DUNGEON}Waterfall Cave")),
-    CHOICE(/* label */ 0, _("{ICON_BLANK_MARK}Cancel")),
+    CHOICE(/* label */ 1, _("{ICON_BLANK_MARK}Cancel")),
     JUMP_LABEL(0),
+    /* Cancel: free roam on B1F, for the Job List */
+  LABEL(1),
+    SET_PLACE_MODE(1),
+    EXECUTE_SUBSTATION(MAP_SKY_GUILD_B1F_CH3, 75, 0),
+    CAMERA_MOVE_TO_PLAYER(384),
+    UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_GUILD_B1F_CH3),
+    UPDATE_VARINT(CALC_SET, GROUND_GETOUT, MAP_SKY_GUILD_B1F_CH3),
+    EXECUTE_MAP_VAR(GROUND_ENTER),
+    HALT,
 };
 
 /* make DEBUG_BOOT_EVENT=SKY_JOB_REWARD_DEBUG_EVENT: as if back from a job run in

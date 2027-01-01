@@ -1827,6 +1827,20 @@ bool8 sub_80A2824(u8 dungeonID)
     s32 i;
     const DungeonInfo *temp;
 
+#ifdef SKY_STORY
+    /* the guild's boards take jobs by the story (SkyStory_JobDungeons), so a
+     * job's dungeon is open when it is one of those: Red's unlock flags are
+     * never set for them, which left "Take Job" greyed out */
+    {
+        u8 open[32];
+        s32 n = SkyStory_JobDungeons(open);
+
+        for (i = 0; i < n; i++)
+            if (open[i] == dungeonID)
+                return TRUE;
+    }
+#endif
+
     if (CheckQuest(QUEST_UNK5))
         return FALSE;
 

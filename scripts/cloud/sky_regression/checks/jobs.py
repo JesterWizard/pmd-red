@@ -107,3 +107,14 @@ def job_rewards(t):
     left = [f.u8(jobs + i * MAIL_SIZE) for i in range(2)]
     expect(left == [0, 0], f"the job slots' mail types after the rewards {left}, expected both empty")
     return f"{len(seen)} lines in order, shares {shares}, money +{money - money0}, the jobs gone, dinner at {f.n}"
+
+
+@check("boards", "a job accepted on a board can be taken from the Job List")
+def job_take(t):
+    f = yield from t.wait_event("job_taken")
+    t.snap(f, "job_taken")
+    jobs = f.u32(t.syms["gUnknown_203B490"]) + JOB_SLOTS_OFF
+    types = [f.u8(jobs + i * MAIL_SIZE) for i in range(8)]
+    expect(MAIL_TYPE_TAKEN_JOB in types, f"the job slots' mail types {types}: no job is taken "
+           f"(expected one of type {MAIL_TYPE_TAKEN_JOB}; \"Take Job\" greyed out?)")
+    return f"job slots' mail types {types}"

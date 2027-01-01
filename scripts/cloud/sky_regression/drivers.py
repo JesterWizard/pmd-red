@@ -534,7 +534,8 @@ def boards(run):
     """The guild's boards (DEBUG_BOOT_EVENT=SKY_BOARDS_DEBUG_EVENT): on the Job
     Bulletin Board, A on the first job, A (Accept), A through the messages;
     then B out; the Outlaw Notice Board the same. Posts "board_open" when the
-    first list is up, "boards_done" at the end."""
+    first list is up, "boards_done" at the end; then Cancel to free roam and
+    "Take Job" in the Job List ("job_taken")."""
     d = D(run)
     game = run.game
     yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_GUILD_B1F_CH3" and f.n > 2700)
@@ -545,6 +546,16 @@ def boards(run):
             yield from d.press(k, 4, 40)
     d.post("boards_done")
     yield from d.idle(60)
+    # Cancel on the destinations, through the Assembly's scene, then the ground
+    # menu's Job List: the first job's "Take Job"
+    yield from d.press("DOWN", 4, 40)
+    yield from d.press("A", 4, 40)
+    yield from ch3_settle(d)
+    yield from d.idle(60)
+    for k in ("START", "B", "B", "START", "DOWN", "A", "A", "DOWN", "A"):
+        yield from d.press(k, 4, 60)
+    d.post("job_taken")
+    yield from d.idle(30)
 
 
 def dojo(run):
