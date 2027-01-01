@@ -121,6 +121,10 @@ bool8 TryRecruitMonster(Entity *attacker, Entity *target)
 
     if (gDungeon->unk644.unk19 != 0)
         return FALSE;
+#ifdef SKY_STORY
+    if (targetInfo->bossFlag) /* EoS: a boss fight's Pokémon never join */
+        return FALSE;
+#endif
 
     // Legendaries can only be recruited once.
     if ((targetInfo->id == MONSTER_ARTICUNO ||
