@@ -530,13 +530,9 @@ def waterfall(run):
     yield from d.idle(600)
 
 
-def boards(run):
-    """The guild's boards (DEBUG_BOOT_EVENT=SKY_BOARDS_DEBUG_EVENT): on the Job
-    Bulletin Board, A on the first job, A (Accept), A through the messages;
-    then B out; the Outlaw Notice Board the same. Posts "board_open" when the
-    first list is up, "boards_done" at the end; then Cancel to free roam and
-    "Take Job" in the Job List ("job_taken")."""
-    d = D(run)
+def boards_steps(d, run):
+    """A job taken from each of the guild's two boards; ends on the
+    destinations' list, its cursor on Waterfall Cave."""
     game = run.game
     yield from d.mash_until(lambda f: game.map_name(f) == "MAP_SKY_GUILD_B1F_CH3" and f.n > 2700)
     yield from d.idle(120)
@@ -544,6 +540,16 @@ def boards(run):
     for _ in range(2):
         for k in ("B", "A", "UP", "A", "A", "A", "A", "A", "DOWN", "A", "UP", "A", "A", "A", "B", "B", "B"):
             yield from d.press(k, 4, 40)
+
+
+def boards(run):
+    """The guild's boards (DEBUG_BOOT_EVENT=SKY_BOARDS_DEBUG_EVENT): on the Job
+    Bulletin Board, A on the first job, A (Accept), A through the messages;
+    then B out; the Outlaw Notice Board the same. Posts "board_open" when the
+    first list is up, "boards_done" at the end; then Cancel to free roam and
+    "Take Job" in the Job List ("job_taken")."""
+    d = D(run)
+    yield from boards_steps(d, run)
     d.post("boards_done")
     yield from d.idle(60)
     # Cancel on the destinations, through the Assembly's scene, then the ground
@@ -555,6 +561,35 @@ def boards(run):
     for k in ("START", "B", "B", "START", "DOWN", "A", "A", "DOWN", "A"):
         yield from d.press(k, 4, 60)
     d.post("job_taken")
+    yield from d.idle(30)
+
+
+def jobrun(run):
+    """The boards' test event with a taken rescue job for Beach Cave written
+    into the first job slot, then Beach Cave from the destinations: posts
+    "job_floor" with (missionKind, the floor's rescue target, its flag)."""
+    import struct
+    d = D(run)
+    game = run.game
+    gen = boards_steps(d, run)
+    yield from gen
+    mail = bytearray(0x14)
+    mail[0] = 6                                   # MAIL_TYPE_TAKEN_JOB
+    mail[1] = 1                                   # rescue a client
+    mail[4] = 0                                   # dungeonSeed.location.id: Tiny Woods (Beach Cave)
+    mail[5] = 1                                   # .floor
+    struct.pack_into("<h", mail, 0xC, 433)        # clientSpecies: Starly
+    struct.pack_into("<h", mail, 0xE, 459)        # targetSpecies: Shellos
+    run.emu.write(d.f.u32(run.syms["gUnknown_203B490"]) + 0xF0, bytes(mail))
+    for k in ("UP", "UP", "UP", "A"):
+        yield from d.press(k, 4, 40)
+    for _ in range(600):
+        yield from d.step("A" if _ % 60 < 3 and not game.in_dungeon(d.f) else 0)
+        if game.in_dungeon(d.f):
+            break
+    yield from d.idle(400)   # the floor's objectives window, left up
+    gd = d.f.u32(run.syms["gDungeon"])
+    d.post("job_floor", (d.f.u8(gd + 0x644 + 0x34), d.f.u16(gd + 0x644 + 0x44), d.f.u8(gd + 9)))
     yield from d.idle(30)
 
 

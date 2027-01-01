@@ -118,3 +118,14 @@ def job_take(t):
     expect(MAIL_TYPE_TAKEN_JOB in types, f"the job slots' mail types {types}: no job is taken "
            f"(expected one of type {MAIL_TYPE_TAKEN_JOB}; \"Take Job\" greyed out?)")
     return f"job slots' mail types {types}"
+
+
+@check("jobrun", "a taken job makes the dungeon a job run with its objective")
+def job_run(t):
+    f = yield from t.wait_event("job_floor")
+    t.snap(f, "job_floor")
+    kind, target, _ = t.run.data["job_floor"]
+    expect(kind == MISSION_ACCEPTEDJOB_RELATED, f"the run's mission kind {kind}, expected a job run "
+           f"({MISSION_ACCEPTEDJOB_RELATED}): the taken job is not in the dungeon")
+    expect(target == MONSTER_SHELLOS, f"the floor's job target {target}: expected Shellos ({MONSTER_SHELLOS})")
+    return "a job run; the floor's target is the job's"

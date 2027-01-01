@@ -97,6 +97,8 @@ ROMS = {
                        what="Apple Woods (chapter 6b) 1F to 12F's stairs, the cleared event"),
     "boards": dict(vars=["DEBUG_BOOT_EVENT=SKY_BOARDS_DEBUG_EVENT"], driver=drivers.boards, frames=14000,
                    what="the guild's boards: a job taken from each (the Job Bulletin Board, the Outlaw Notice Board)"),
+    "jobrun": dict(vars=["DEBUG_BOOT_EVENT=SKY_BOARDS_DEBUG_EVENT"], driver=drivers.jobrun, frames=12000,
+                   what="a dungeon entered with a taken job there"),
     "jobreward": dict(vars=["DEBUG_BOOT_EVENT=SKY_JOB_REWARD_DEBUG_EVENT"], driver=drivers.story, frames=5000,
                       what="back from a job run with two jobs done (an outlaw, a rescue): the rewards at the guild's B1F, "
                            "then the day's end"),

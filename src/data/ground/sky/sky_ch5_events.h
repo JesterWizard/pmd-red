@@ -210,7 +210,7 @@ static const struct ScriptCommand s_script_SKY_BOARDS_DEBUG[] = {
     SPECIAL_TEXT(SPECIAL_TEXT_OUTLAW_BOARD, 0, 0),
     /* the crossroads' list (gs181 g5_cross_exploration from (6, 2)): the marks of the jobs just taken */
     ASK2(FALSE, /*default*/ -1, /* speaker */ -1, _("{SKY_ONE_ROW_BOX}{CENTER_ALIGN}Where would you like to go?")),
-    CHOICE(/* label */ 0, _("{JOB_MARK_TINY_WOODS}Beach Cave")),
+    CHOICE(/* label */ 2, _("{JOB_MARK_TINY_WOODS}Beach Cave")),
     CHOICE(/* label */ 0, _("{JOB_MARK_THUNDERWAVE_CAVE}Drenched Bluff")),
     CHOICE(/* label */ 0, _("{JOB_MARK_MT_STEEL}Mt. Bristle")),
     CHOICE(/* label */ 0, _("*{ICON_STORY_DUNGEON}Waterfall Cave")),
@@ -224,6 +224,10 @@ static const struct ScriptCommand s_script_SKY_BOARDS_DEBUG[] = {
     UPDATE_VARINT(CALC_SET, GROUND_ENTER, MAP_SKY_GUILD_B1F_CH3),
     UPDATE_VARINT(CALC_SET, GROUND_GETOUT, MAP_SKY_GUILD_B1F_CH3),
     EXECUTE_MAP_VAR(GROUND_ENTER),
+    HALT,
+    /* Beach Cave: into it, with whatever job is taken there */
+  LABEL(2),
+    NEXT_DUNGEON(0, SCRIPT_DUNGEON_TINY_WOODS),
     HALT,
 };
 

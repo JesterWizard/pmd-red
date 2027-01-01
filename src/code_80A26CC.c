@@ -6,7 +6,24 @@
 #include "constants/dungeon.h"
 #include "constants/rescue_dungeon_id.h"
 #ifdef SKY_STORY
+#include "code_80958E8.h"
 #include "sky_story.h"
+#endif
+
+#ifdef SKY_STORY
+/* Whether the guild's boards post jobs for a dungeon at this point of the
+ * story (SkyStory_JobDungeons). Red's unlock and conquest flags are never set
+ * for the sky story's dungeons. */
+static bool8 IsSkyJobDungeon(u8 dungeonID)
+{
+    u8 open[32];
+    s32 i, n = SkyStory_JobDungeons(open);
+
+    for (i = 0; i < n; i++)
+        if (open[i] == dungeonID)
+            return TRUE;
+    return FALSE;
+}
 #endif
 
 static const DungeonInfo sScriptDungeonData[SCRIPT_DUNGEON_COUNT] = {
@@ -1792,6 +1809,12 @@ s16 sub_80A2750(s16 scriptDungeon)
         return 4;
 
     temp = GetScriptDungeonInfo(temp_2);
+#ifdef SKY_STORY
+    /* a job run (the job's objectives in the dungeon) when a taken job waits
+     * there; without one the run stays the story's */
+    if (IsSkyJobDungeon(temp->dungeonID) && CountJobsinDungeon(temp->dungeonID) > 0)
+        return 2;
+#endif
     if (temp->rescueDungeonID == -1)
         return 1;
     if (CheckQuest(QUEST_UNK5))
@@ -1828,17 +1851,8 @@ bool8 sub_80A2824(u8 dungeonID)
     const DungeonInfo *temp;
 
 #ifdef SKY_STORY
-    /* the guild's boards take jobs by the story (SkyStory_JobDungeons), so a
-     * job's dungeon is open when it is one of those: Red's unlock flags are
-     * never set for them, which left "Take Job" greyed out */
-    {
-        u8 open[32];
-        s32 n = SkyStory_JobDungeons(open);
-
-        for (i = 0; i < n; i++)
-            if (open[i] == dungeonID)
-                return TRUE;
-    }
+    if (IsSkyJobDungeon(dungeonID))   /* "Take Job" */
+        return TRUE;
 #endif
 
     if (CheckQuest(QUEST_UNK5))
