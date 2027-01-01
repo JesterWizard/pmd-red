@@ -182,6 +182,22 @@ counter runs the talk on the hero; the Juice Bar talk cues Spinda's own
 actor, so EoS's mixing dialogue and dance play there too. Each `SPECIAL_TEXT`
 result's `COND_EQUAL` must come right after it (after a `LABEL` it is skipped).
 
+**Juice Bar, as the DS runs it** (compared screen by screen): the welcome
+already has the menu (Order / Info / Cancel); the picked item has Give / Info /
+Exit; the drinker has Drink / Summary / Moves / Check IQ / Exit; "Use X to make
+a drink for NAME?" Yes / No ("No": "Please select another ingredient."). After
+the dance: a good-feeling line if one rolled, "NAME drank the Oran Berry
+Smoothie!" (EoS's 18 drink names, picked at random), a flavor line, then the
+stat messages in EoS's wording or "NAME felt happy!". The text is in
+`src/data/sky_spinda_juice.h`. Still different: the item list is Red's whole
+bag, the drinker is picked from a menu under Spinda's question instead of EoS's
+list window, and the thresholds between EoS's four "IQ went up" lines are
+guesses. The Red-story bar keeps its old flow.
+
+**Recycle Shop:** the list is headed "Item" or "Offer", and the picked item has
+Recycle / Info / Cancel. The requirement window shares the screen with the list
+(EoS puts it on the top screen, headed "Trade Requirement | Held").
+
 ## Code Locations
 
 | Area | Paths |

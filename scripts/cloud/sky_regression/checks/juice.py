@@ -33,9 +33,17 @@ def juice_ui(t):
         expect(line in texts, f"missing Juice Bar line {line!r}: {texts[-160:]!r}")
     expect(changed >= 3, f"Spinda did not move during the dance ({changed} changed samples)")
     state = t.run.data.get("juice_serve_state")
-    expect(state == 12, f"the Juice Bar did not reach serving after the dance (state {state})")
-    f = yield from t.wait(lambda f: t.events.get("juice_reaction") == f.n, "Spinda's reaction")
+    expect(state in (12, 13), f"the Juice Bar did not reach serving after the dance (state {state})")
+    # EoS: the drink is named, described, and the menu comes back
+    f = yield from t.wait(lambda f: t.events.get("juice_reaction") == f.n, "the drink")
     t.snap(f, "reaction")
-    reaction = (t.run.data.get("juice_reaction") or "").replace("~27", "'")
-    expect("Spinda" in reaction, f"the reaction line has no Spinda name: {reaction!r}")
-    return f"{changed} dance samples changed; state {state}; reaction {reaction[-50:]!r}"
+    reaction = t.run.data.get("juice_reaction") or ""
+    expect("drank the" in reaction and "Oran Berry" in reaction, f"the drink line: {reaction!r}")
+    f = yield from t.wait(lambda f: t.events.get("juice_end_texts") == f.n, "the menu again")
+    texts = (t.run.data.get("juice_end_texts") or "").replace("~27", "'")
+    expect("anything else" in texts, f"no menu after the drink: {texts[-200:]!r}")
+    for bad in ("Ta-da", "drank the juice", "How is it"):
+        expect(bad not in texts, f"a line EoS does not have: {bad!r}")
+    for line in ("Welcome to the fresh and", "to make a", "drink for"):
+        expect(line in texts, f"missing line {line!r}")
+    return f"{changed} dance samples changed; state {state}; {reaction[-60:]!r}"

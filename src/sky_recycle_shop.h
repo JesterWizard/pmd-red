@@ -12,6 +12,7 @@
 #include "event_flag.h"
 #include "adventure_info.h"
 #include "bg_control.h"
+#include "code_801B3C0.h"
 #include "code_800D090.h"
 #include "common_strings.h"
 #include "input.h"
@@ -126,6 +127,8 @@ enum RecycleStates
     ST_MENU,        /* wait for the menu, then sWork->onChoice */
     ST_TRADE_LIST,
     ST_PICK_LIST,
+    ST_LIST_MENU,   /* Recycle / Info / Cancel on the item picked in the list */
+    ST_LIST_INFO,
     /* Steps with no window of their own. */
     ST_MAIN,
     ST_ENTRY,
@@ -198,6 +201,8 @@ typedef struct SkyRecycleWork
     MenuItem menuItems[8];
     u16 menuRestrict[8];
     u8 menuLabels[NUM_TICKETS][FORMAT_BUFFER_LEN];
+    MenuStruct submenu;
+    Item infoItem;
     MonPortraitMsg portraits[2];
 } SkyRecycleWork;
 
@@ -683,7 +688,7 @@ static void DrawTradeList(void)
 
     CallPrepareTextbox_8008C54(LIST_WIN);
     sub_80073B8(LIST_WIN);
-    PrintStringOnWindow(8, 0, sWork->kind == TRADE_OFFER ? sOffer : sRecycle, LIST_WIN, 0);
+    PrintStringOnWindow(8, 0, sWork->kind == TRADE_OFFER ? sOffer : sItem, LIST_WIN, 0);
     for (i = 0; i < sWork->input.currPageEntries; i++) {
         NameItem(name, sTrades[sWork->trades[first + i]].reward);
         PrintStringOnWindow(8, GetMenuEntryYCoord(&sWork->input, i), name, LIST_WIN, 0);
@@ -767,6 +772,63 @@ static void ShowList(s32 state, s32 count, s32 index)
         DrawPickList();
 }
 
+/* The chosen list item's "Recycle" (the trade itself). */
+static void ChooseTrade(void)
+{
+    NameItem(gFormatBuffer_Items[0], sTrades[sWork->trade].reward);
+    if (!Affordable(&sTrades[sWork->trade]))
+        Say(sNotEnough, ST_SHOW_LIST);
+    else
+        Goto(ST_CONFIRM);
+}
+
+/* EoS's submenu beside the list (the list and the requirement stay up). */
+static void OpenListMenu(void)
+{
+    s32 n = 0;
+
+    MenuReset();
+    MenuAdd(&n, sRecycle, CH_RECYCLE);
+    MenuAdd(&n, gCommonInfo[0], CH_INFO);
+    MenuAdd(&n, gCommonCancel[0], CH_CANCEL);
+    sWork->menuItems[n].text = NULL;
+    sWork->menuItems[n].menuAction = CH_CANCEL;
+
+    RestoreSavedWindows(&sWork->windows);
+    SetWindow(2, 21, 11, 6, 5);
+    ResetUnusedInputStruct();
+    ShowWindows(&sWork->windows, TRUE, TRUE);
+    DrawTradeList(); /* ShowWindows cleared them */
+    sub_8012D60(&sWork->submenu, sWork->menuItems, NULL, sWork->menuRestrict, CH_RECYCLE, 2);
+    sWork->state = ST_LIST_MENU;
+}
+
+static void UpdateListMenu(void)
+{
+    s32 choice = 0;
+
+    if (sub_8012FD8(&sWork->submenu) == 0)
+        sub_8013114(&sWork->submenu, &choice);
+    if (choice == 0)
+        return;
+
+    switch (choice) {
+        case CH_RECYCLE:
+            ClearWindows();
+            ChooseTrade();
+            break;
+        case CH_INFO:
+            ClearWindows();
+            ItemIdToItem(&sWork->infoItem, sTrades[sWork->trade].reward, FALSE);
+            InitItemDescriptionWindow(&sWork->infoItem);
+            sWork->state = ST_LIST_INFO;
+            break;
+        default:
+            ShowList(ST_TRADE_LIST, sWork->tradeCount, sWork->listIndex);
+            break;
+    }
+}
+
 static void UpdateTradeList(void)
 {
     s32 index;
@@ -782,11 +844,7 @@ static void UpdateTradeList(void)
             index = sWork->input.currPage * sWork->input.entriesPerPage + sWork->input.menuIndex;
             sWork->listIndex = index;
             sWork->trade = sWork->trades[index];
-            NameItem(gFormatBuffer_Items[0], sTrades[sWork->trade].reward);
-            if (!Affordable(&sTrades[sWork->trade]))
-                Say(sNotEnough, ST_SHOW_LIST);
-            else
-                Goto(ST_CONFIRM);
+            OpenListMenu();
             return;
         default:
             break;
@@ -1183,6 +1241,18 @@ u32 RecycleShopCallback(void)
             break;
         case ST_PICK_LIST:
             UpdatePickList();
+            break;
+        case ST_LIST_MENU:
+            UpdateListMenu();
+            break;
+        case ST_LIST_INFO:
+            switch (sub_801B410()) {
+                case 2:
+                case 3:
+                    FreeItemDescriptionWindow();
+                    ShowList(ST_TRADE_LIST, sWork->tradeCount, sWork->listIndex);
+                    break;
+            }
             break;
         case ST_DANCE:
             sWork->dancePending = TRUE;

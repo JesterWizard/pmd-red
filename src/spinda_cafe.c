@@ -11,6 +11,8 @@
 #ifdef SKY_STORY
 #include "ground_lives.h"
 #include "constants/ground_script_params.h"
+#include "code_801B3C0.h"
+#include "party_list_menu.h"
 #endif
 #include "input.h"
 #include "items.h"
@@ -32,6 +34,14 @@
 #include "text_3.h"
 
 EWRAM_DATA struct SpindaCafeData gSpindaCafeData = {0};
+
+#ifdef SKY_STORY
+#define JUICE_TEXT(sky, red) (sky)
+#else
+#define JUICE_TEXT(sky, red) (red)
+#endif
+
+enum { JUICE_YES = 1, JUICE_NO };
 
 enum JuiceMenuActions {
     JUICE_CANCEL = 1,
@@ -59,6 +69,15 @@ enum JuiceStates {
     JUICE_IQ_SKILL,
     JUICE_BYE,
     JUICE_EXIT,
+#ifdef SKY_STORY
+    JUICE_ITEM_MENU,   /* Give / Info / Exit on the item picked in the list */
+    JUICE_ITEM_INFO,
+    JUICE_MON_MENU,    /* Drink / Summary / Moves / Check IQ / Exit */
+    JUICE_CONFIRM,     /* "Use X to make a drink for NAME?" */
+    JUICE_OTHER_ITEM,  /* said No */
+    JUICE_FLAVOR,
+    JUICE_FELT_HAPPY,
+#endif
 };
 
 typedef struct SpindaJuiceBarWork
@@ -91,6 +110,12 @@ typedef struct SpindaJuiceBarWork
     s32 msgCount;
     s32 msgIndex;
     bool8 servePending; /* drink applied; kept alive until JUICE_SERVE shows it */
+#ifdef SKY_STORY
+    bool8 welcomed;
+    u8 drinkName;
+    u8 flavor;
+    MenuStruct submenu;
+#endif
 } SpindaJuiceBarWork;
 
 enum JuiceMsgKind {
@@ -108,6 +133,9 @@ static EWRAM_INIT SpindaJuiceBarWork *sJuiceWork = {NULL};
 
 #include "data/spinda_cafe.h"
 #include "data/spinda_juice_effects.h"
+#ifdef SKY_STORY
+#include "data/sky_spinda_juice.h"
+#endif
 
 static void UpdateJuiceState(u32 newState);
 static void SetupJuiceWindows(void);
@@ -307,6 +335,102 @@ bool8 CreateSpindaJuiceServe(void)
     return TRUE;
 }
 
+#ifdef SKY_STORY
+static void BuildJuiceYesNoMenu(void)
+{
+    MemoryFill16(sJuiceWork->menuRestrict, 0, sizeof(sJuiceWork->menuRestrict));
+    sJuiceWork->menuItems[0].text = gCommonYes[0];
+    sJuiceWork->menuItems[0].menuAction = JUICE_YES;
+    sJuiceWork->menuItems[1].text = gCommonNo[0];
+    sJuiceWork->menuItems[1].menuAction = JUICE_NO;
+    sJuiceWork->menuItems[2].text = NULL;
+    sJuiceWork->menuItems[2].menuAction = JUICE_NO;
+}
+
+enum JuiceItemMenuActions { ITEM_MENU_EXIT = 1, ITEM_MENU_GIVE, ITEM_MENU_INFO };
+
+/* EoS's item submenu beside the list; the list window stays up. */
+static void OpenJuiceItemMenu(void)
+{
+    s32 n;
+    static const u8 *const sTexts[] = {sSkyGive, NULL, sSkyExit};
+
+    sJuiceWork->currState = JUICE_ITEM_MENU;
+    MemoryFill16(sJuiceWork->menuRestrict, 0, sizeof(sJuiceWork->menuRestrict));
+    for (n = 0; n < 3; n++) {
+        sJuiceWork->menuItems[n].text = n == 1 ? gCommonInfo[0] : sTexts[n];
+        sJuiceWork->menuItems[n].menuAction = n == 0 ? ITEM_MENU_GIVE : n == 1 ? ITEM_MENU_INFO : ITEM_MENU_EXIT;
+    }
+    sJuiceWork->menuItems[n].text = NULL;
+    sJuiceWork->menuItems[n].menuAction = ITEM_MENU_EXIT;
+
+    RestoreSavedWindows(&sJuiceWork->windows);
+    sJuiceWork->windows.id[2] = sSkyItemMenuWin;
+    ResetUnusedInputStruct();
+    ShowWindows(&sJuiceWork->windows, TRUE, TRUE);
+    sub_801A9E0(); /* ShowWindows cleared the list */
+    sub_8012D60(&sJuiceWork->submenu, sJuiceWork->menuItems, NULL, sJuiceWork->menuRestrict, ITEM_MENU_GIVE, 2);
+}
+
+static void HandleJuiceItemMenu(void)
+{
+    s32 menuAction = 0;
+
+    sub_801A6E8(FALSE);
+    if (sub_8012FD8(&sJuiceWork->submenu) == 0)
+        sub_8013114(&sJuiceWork->submenu, &menuAction);
+    if (menuAction == 0)
+        return;
+
+    sub_801A928();
+    switch (menuAction) {
+        case ITEM_MENU_GIVE:
+            if (!IsJuiceFoodItem(sJuiceWork->item.id))
+                UpdateJuiceState(JUICE_NOT_FOOD);
+            else if (sJuiceWork->monCount <= 0)
+                UpdateJuiceState(JUICE_MAIN_PROMPT);
+            else
+                UpdateJuiceState(JUICE_PICK_MON_DLG);
+            break;
+        case ITEM_MENU_INFO:
+            UpdateJuiceState(JUICE_ITEM_INFO);
+            break;
+        default:
+            UpdateJuiceState(JUICE_PICK_ITEM);
+            break;
+    }
+}
+
+static void HandleJuiceMonActions(void)
+{
+    bool8 drink;
+
+    switch (sub_8025F68()) {
+        case 2:
+        case 3:
+            drink = SkyPartyListMenuDrinkChosen();
+            CleanPartyListMenu();
+            UpdateJuiceState(drink ? JUICE_CONFIRM : JUICE_PICK_MON_DLG);
+            break;
+    }
+}
+
+static void HandleJuiceConfirm(void)
+{
+    s32 menuAction;
+
+    if (sub_80144A4(&menuAction))
+        return;
+    if (menuAction == JUICE_YES) {
+        ApplyJuiceDrink(sJuiceWork->drinkMon);
+        UpdateJuiceState(JUICE_MIXING);
+    }
+    else {
+        UpdateJuiceState(JUICE_OTHER_ITEM);
+    }
+}
+#endif
+
 u32 SpindaJuiceBarCallback(void)
 {
     UpdateSpindaHop();
@@ -320,6 +444,26 @@ u32 SpindaJuiceBarCallback(void)
         case JUICE_PICK_ITEM:
             HandleJuiceItemPick();
             break;
+#ifdef SKY_STORY
+        case JUICE_ITEM_MENU:
+            HandleJuiceItemMenu();
+            break;
+        case JUICE_ITEM_INFO:
+            switch (sub_801B410()) {
+                case 2:
+                case 3:
+                    FreeItemDescriptionWindow();
+                    UpdateJuiceState(JUICE_PICK_ITEM);
+                    break;
+            }
+            break;
+        case JUICE_MON_MENU:
+            HandleJuiceMonActions();
+            break;
+        case JUICE_CONFIRM:
+            HandleJuiceConfirm();
+            break;
+#endif
         case JUICE_ORDERED:
             return 3; /* script result 0: dance, then serve */
         case JUICE_EXIT:
@@ -367,7 +511,7 @@ static void BuildJuiceMainMenu(void)
     s32 n = 0;
 
     MemoryFill16(sJuiceWork->menuRestrict, 0, sizeof(sJuiceWork->menuRestrict));
-    sJuiceWork->menuItems[n].text = sMixDrink;
+    sJuiceWork->menuItems[n].text = JUICE_TEXT(sSkyOrder, sMixDrink);
     sJuiceWork->menuItems[n].menuAction = JUICE_MIX;
     n++;
     sJuiceWork->menuItems[n].text = gCommonInfo[0];
@@ -580,7 +724,11 @@ static bool8 ApplyJoySeedLevelUp(Pokemon *mon)
         }
     }
 
+#ifdef SKY_STORY
+    QueueJuiceMsg(JUICE_MSG_LEVEL, mon->level);
+#else
     QueueJuiceMsg(JUICE_MSG_LEVEL, 1);
+#endif
     return TRUE;
 }
 
@@ -773,6 +921,10 @@ static void ApplyJuiceDrink(Pokemon *mon)
     if (sJuiceWork->iqGain < 0)
         sJuiceWork->iqGain = 0;
     sJuiceWork->availIQSkillPost = GetNumAvailableIQSkills(sJuiceWork->iqSkillPost, mon->IQ);
+#ifdef SKY_STORY
+    sJuiceWork->drinkName = RandInt(ARRAY_COUNT(sSkyDrinkNames));
+    sJuiceWork->flavor = RandInt(ARRAY_COUNT(sSkyFlavors));
+#endif
     ShiftItemsDownFrom(sJuiceWork->itemIndex);
 }
 
@@ -792,37 +944,56 @@ static void ShowNextStatSystemMessage(void)
 
         switch (kind) {
             case JUICE_MSG_ALL:
-                CreateDialogueBoxAndPortrait(SPINDA_PLUS_ALL, 0, NULL, 0x301);
+                CreateDialogueBoxAndPortrait(JUICE_TEXT(SKY_JUICE_PLUS_ALL, SPINDA_PLUS_ALL), 0, NULL, 0x301);
                 return;
             case JUICE_MSG_ATK:
-                CreateDialogueBoxAndPortrait(SPINDA_PLUS_ATK, 0, NULL, 0x301);
+                CreateDialogueBoxAndPortrait(JUICE_TEXT(SKY_JUICE_PLUS_ATK, SPINDA_PLUS_ATK), 0, NULL, 0x301);
                 return;
             case JUICE_MSG_SPATK:
-                CreateDialogueBoxAndPortrait(SPINDA_PLUS_SPATK, 0, NULL, 0x301);
+                CreateDialogueBoxAndPortrait(JUICE_TEXT(SKY_JUICE_PLUS_SPATK, SPINDA_PLUS_SPATK), 0, NULL, 0x301);
                 return;
             case JUICE_MSG_DEF:
-                CreateDialogueBoxAndPortrait(SPINDA_PLUS_DEF, 0, NULL, 0x301);
+                CreateDialogueBoxAndPortrait(JUICE_TEXT(SKY_JUICE_PLUS_DEF, SPINDA_PLUS_DEF), 0, NULL, 0x301);
                 return;
             case JUICE_MSG_SPDEF:
-                CreateDialogueBoxAndPortrait(SPINDA_PLUS_SPDEF, 0, NULL, 0x301);
+                CreateDialogueBoxAndPortrait(JUICE_TEXT(SKY_JUICE_PLUS_SPDEF, SPINDA_PLUS_SPDEF), 0, NULL, 0x301);
                 return;
             case JUICE_MSG_HP:
-                CreateDialogueBoxAndPortrait(SPINDA_PLUS_HP, 0, NULL, 0x301);
+                CreateDialogueBoxAndPortrait(JUICE_TEXT(SKY_JUICE_PLUS_HP, SPINDA_PLUS_HP), 0, NULL, 0x301);
                 return;
             case JUICE_MSG_LEVEL:
-                CreateDialogueBoxAndPortrait(SPINDA_LEVEL_UP, 0, NULL, 0x301);
+                CreateDialogueBoxAndPortrait(JUICE_TEXT(SKY_JUICE_LEVEL, SPINDA_LEVEL_UP), 0, NULL, 0x301);
                 return;
             case JUICE_MSG_GINSENG:
+                #ifdef SKY_STORY
+                if (amount >= 3)
+                    CreateDialogueBoxAndPortrait(SKY_JUICE_MOVE_LUCKY, 0, NULL, 0x301);
+                else
+                    CreateDialogueBoxAndPortrait(SKY_JUICE_MOVE, 0, NULL, 0x301);
+#else
                 CreateDialogueBoxAndPortrait(SPINDA_GINSENG, 0, NULL, 0x301);
+#endif
                 return;
         }
     }
 
     if (sJuiceWork->iqGain > 0) {
+#ifdef SKY_STORY
+        const u8 *iqText = SKY_JUICE_IQ_SLIGHT;
+
+        if (sJuiceWork->iqGain >= 8)
+            iqText = SKY_JUICE_IQ_HUGE;
+        else if (sJuiceWork->iqGain >= 5)
+            iqText = SKY_JUICE_IQ_BIG;
+        else if (sJuiceWork->iqGain >= 3)
+            iqText = SKY_JUICE_IQ_UP;
+#else
+        const u8 *iqText = SPINDA_IQ_UP;
+#endif
         sJuiceWork->iqGain = 0;
         sJuiceWork->nextIqSkillCheck = 1;
         sJuiceWork->fallbackState = JUICE_IQ_SKILL;
-        CreateDialogueBoxAndPortrait(SPINDA_IQ_UP, 0, NULL, 0x101);
+        CreateDialogueBoxAndPortrait(iqText, 0, NULL, 0x101);
         return;
     }
 
@@ -862,7 +1033,7 @@ static void ShowNextIqSkillMessage(void)
                 PrintPokeNameToBuffer(gFormatBuffer_Names[0], sJuiceWork->drinkMon);
             strcpy(gFormatBuffer_Items[1], GetIQSkillName(skill));
             PlaySound(203);
-            CreateDialogueBoxAndPortrait(SPINDA_IQ_LEARNED, 0, NULL, 0x101);
+            CreateDialogueBoxAndPortrait(JUICE_TEXT(SKY_JUICE_IQ_LEARNED, SPINDA_IQ_LEARNED), 0, NULL, 0x101);
             return;
         }
     }
@@ -874,6 +1045,11 @@ static void UpdateJuiceDialogue(void)
 {
     switch (sJuiceWork->currState) {
         case JUICE_INIT:
+#ifdef SKY_STORY
+            /* EoS greets with the menu already open */
+            UpdateJuiceState(JUICE_MAIN_PROMPT);
+            break;
+#endif
             SetSpindaEmotion(EMOTION_NORMAL);
             sJuiceWork->fallbackState = JUICE_MAIN_PROMPT;
             CreateDialogueBoxAndPortrait(SPINDA_WELCOME, 0, sJuiceWork->monPortraitPtr, 0x10D);
@@ -882,8 +1058,15 @@ static void UpdateJuiceDialogue(void)
             SetSpindaEmotion(EMOTION_NORMAL);
             SetSpindaJoy(FALSE);
             BuildJuiceMainMenu();
+#ifdef SKY_STORY
+            CreateMenuDialogueBoxAndPortrait(sJuiceWork->welcomed ? SPINDA_HOW_MAY : SPINDA_WELCOME, 0,
+                sJuiceWork->menuAction, sJuiceWork->menuItems, sJuiceWork->menuRestrict, 4, 0,
+                sJuiceWork->monPortraitPtr, 0xC);
+            sJuiceWork->welcomed = TRUE;
+#else
             CreateMenuDialogueBoxAndPortrait(SPINDA_HOW_MAY, 0, sJuiceWork->menuAction,
                 sJuiceWork->menuItems, sJuiceWork->menuRestrict, 4, 0, sJuiceWork->monPortraitPtr, 0xC);
+#endif
             break;
         case JUICE_INFO_DLG:
             SetSpindaEmotion(EMOTION_NORMAL);
@@ -923,15 +1106,82 @@ static void UpdateJuiceDialogue(void)
             sub_8090E14(gFormatBuffer_Items[0], &sJuiceWork->item, 0);
             break;
         case JUICE_SERVING:
+#ifdef SKY_STORY
+            /* EoS has no "Ta-da!": a good feeling (or the miracle) comes first */
+            sJuiceWork->fallbackState = JUICE_DRANK_SYS;
+            if (sJuiceWork->miracleFeeling) {
+                SetSpindaEmotion(EMOTION_JOYOUS);
+                CreateDialogueBoxAndPortrait(SPINDA_REACT_MIRACLE, 0, sJuiceWork->monPortraitPtr, 0x10D);
+            }
+            else if (sJuiceWork->goodFeeling) {
+                SetSpindaEmotion(EMOTION_JOYOUS);
+                CreateDialogueBoxAndPortrait(SKY_JUICE_GOOD_FEELING, 0, sJuiceWork->monPortraitPtr, 0x10D);
+            }
+            else {
+                UpdateJuiceState(JUICE_DRANK_SYS);
+            }
+            break;
+#endif
             SetSpindaEmotion(EMOTION_JOYOUS);
             sJuiceWork->fallbackState = JUICE_DRANK_SYS;
             CreateDialogueBoxAndPortrait(SPINDA_SERVE, 0, sJuiceWork->monPortraitPtr, 0x10D);
             break;
         case JUICE_DRANK_SYS:
             /* System narration — no Spinda portrait. */
+#ifdef SKY_STORY
+        {
+            u8 item[FORMAT_BUFFER_LEN];
+
+            strcpy(item, gFormatBuffer_Items[0]);
+            sprintfStatic(gFormatBuffer_Items[0], sSkyDrinkNames[sJuiceWork->drinkName], item);
+            SetSpindaJoy(sJuiceWork->reactEmotion == EMOTION_JOYOUS);
+            sJuiceWork->fallbackState = JUICE_FLAVOR;
+            if (sJuiceWork->miracleFeeling)
+                CreateDialogueBoxAndPortrait(SKY_JUICE_MIRACLE_DRANK, 0, NULL, 0x101);
+            else
+                CreateDialogueBoxAndPortrait(SKY_JUICE_DRANK, 0, NULL, 0x101);
+            break;
+        }
+#endif
             sJuiceWork->fallbackState = JUICE_SPINDA_REACT;
             CreateDialogueBoxAndPortrait(SPINDA_DRANK_SYS, 0, NULL, 0x101);
             break;
+#ifdef SKY_STORY
+        case JUICE_FLAVOR:
+            if (sJuiceWork->msgCount > 0 || sJuiceWork->iqGain > 0)
+                sJuiceWork->fallbackState = JUICE_STAT_SYS;
+            else
+                sJuiceWork->fallbackState = JUICE_FELT_HAPPY;
+            if (sJuiceWork->miracleFeeling)
+                CreateDialogueBoxAndPortrait(SKY_JUICE_MIRACLE_AFTER, 0, NULL, 0x101);
+            else
+                CreateDialogueBoxAndPortrait(sSkyFlavors[sJuiceWork->flavor], 0, NULL, 0x101);
+            break;
+        case JUICE_FELT_HAPPY:
+            sJuiceWork->fallbackState = JUICE_MAIN_PROMPT;
+            CreateDialogueBoxAndPortrait(SKY_JUICE_FELT_HAPPY, 0, NULL, 0x101);
+            break;
+        case JUICE_ITEM_INFO:
+            InitItemDescriptionWindow(&sJuiceWork->item);
+            break;
+        case JUICE_MON_MENU:
+            CreatePartyListMenu(sJuiceWork->drinkMon);
+            SkyPartyListMenuDrinkMode();
+            break;
+        case JUICE_CONFIRM:
+            SetSpindaEmotion(EMOTION_NORMAL);
+            sub_8090E14(gFormatBuffer_Items[0], &sJuiceWork->item, 0);
+            PrintColoredPokeNameToBuffer(gFormatBuffer_Names[0], sJuiceWork->drinkMon, COLOR_CYAN);
+            BuildJuiceYesNoMenu();
+            CreateMenuDialogueBoxAndPortrait(SKY_JUICE_CONFIRM, 0, JUICE_YES,
+                sJuiceWork->menuItems, sJuiceWork->menuRestrict, 4, 0, sJuiceWork->monPortraitPtr, 0xC);
+            break;
+        case JUICE_OTHER_ITEM:
+            SetSpindaEmotion(EMOTION_NORMAL);
+            sJuiceWork->fallbackState = JUICE_PICK_ITEM;
+            CreateDialogueBoxAndPortrait(SPINDA_NOT_FOOD, 0, sJuiceWork->monPortraitPtr, 0x10D);
+            break;
+#endif
         case JUICE_SPINDA_REACT:
             SetSpindaEmotion(sJuiceWork->reactEmotion);
             SetSpindaJoy(sJuiceWork->reactEmotion == EMOTION_JOYOUS);
@@ -1001,6 +1251,10 @@ static void HandleJuiceItemPick(void)
         case 3: {
             sJuiceWork->itemIndex = sub_801A8AC();
             sJuiceWork->item = gTeamInventoryRef->teamItems[sJuiceWork->itemIndex];
+#ifdef SKY_STORY
+            OpenJuiceItemMenu();
+            break;
+#endif
             sub_801A928();
             if (!IsJuiceFoodItem(sJuiceWork->item.id))
                 UpdateJuiceState(JUICE_NOT_FOOD);
@@ -1029,6 +1283,13 @@ static void HandleJuiceMonMenu(void)
         return;
     }
 
+#ifdef SKY_STORY
+    if (menuAction >= 10 && menuAction < 10 + sJuiceWork->monCount) {
+        sJuiceWork->drinkMon = sJuiceWork->teamMons[menuAction - 10];
+        UpdateJuiceState(JUICE_MON_MENU);
+    }
+    return;
+#endif
     if (menuAction >= 10 && menuAction < 10 + sJuiceWork->monCount) {
         ApplyJuiceDrink(sJuiceWork->teamMons[menuAction - 10]);
         UpdateJuiceState(JUICE_MIXING);

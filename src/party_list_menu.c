@@ -54,6 +54,10 @@ typedef struct unkStruct_203B2B8
     MenuItem unk1BC[10];
     u16 unk20C[10];
     WindowTemplates unk220;
+#ifdef SKY_STORY
+    bool8 drinkMode;   /* Spinda's Juice Bar: Drink / Summary / Moves / Check IQ / Exit */
+    bool8 drinkChosen;
+#endif
 } unkStruct_203B2B8;
 
 static EWRAM_INIT unkStruct_203B2B8 *sUnknown_203B2B8 = {NULL};
@@ -133,6 +137,9 @@ enum PartyListMenuActions
     PARTY_LIST_MENU_GIVE_ITEM,
     PARTY_LIST_MENU_TAKE_ITEM,
     PARTY_LIST_MENU_MOVES,
+#ifdef SKY_STORY
+    PARTY_LIST_MENU_DRINK,
+#endif
 };
 
 bool8 CreatePartyListMenu(Pokemon *pokeStruct)
@@ -153,6 +160,10 @@ bool8 CreatePartyListMenu(Pokemon *pokeStruct)
     sUnknown_203B2B8->menuAction2 = 0;
     sUnknown_203B2B8->menuAction3 = 0;
     sUnknown_203B2B8->unk8 = FALSE;
+#ifdef SKY_STORY
+    sUnknown_203B2B8->drinkMode = FALSE;
+    sUnknown_203B2B8->drinkChosen = FALSE;
+#endif
     SetPartyListMenuState(PARTY_LIST_STATE_INIT);
     return TRUE;
 }
@@ -212,6 +223,19 @@ bool8 sub_802604C(void)
 {
     return sUnknown_203B2B8->unk8;
 }
+
+#ifdef SKY_STORY
+/* Call right after CreatePartyListMenu, before its first update. */
+void SkyPartyListMenuDrinkMode(void)
+{
+    sUnknown_203B2B8->drinkMode = TRUE;
+}
+
+bool8 SkyPartyListMenuDrinkChosen(void)
+{
+    return sUnknown_203B2B8->drinkChosen;
+}
+#endif
 
 void CleanPartyListMenu(void)
 {
@@ -382,6 +406,26 @@ static void PartyListMenu_CreateMenu1(void)
     sUnknown_203B2B8->isTeamLeader = sUnknown_203B2B8->pokeStruct->isTeamLeader;
 
     PeekPokemonItem(sUnknown_203B2B8->pokeSpecies, &sUnknown_203B2B8->item2);
+
+#ifdef SKY_STORY
+    if (sUnknown_203B2B8->drinkMode) {
+        /* EoS's juice bar menu (text_e.str 17812-17816) */
+        static const u8 *const sDrinkTexts[] = {sPartyMenuDrink, sPartyMenuSummary, sPartyMenuMoves,
+                                                 sPartyMenuCheckIQ, sPartyMenuExit};
+        static const u8 sDrinkActions[] = {PARTY_LIST_MENU_DRINK, PARTY_LIST_MENU_SUMMARY, PARTY_LIST_MENU_MOVES,
+                                           PARTY_LIST_MENU_CHECK_IQ, PARTY_LIST_MENU_NULL};
+
+        for (loopMax = 0; loopMax < (s32)ARRAY_COUNT(sDrinkActions); loopMax++) {
+            sUnknown_203B2B8->unk16C[loopMax].text = sDrinkTexts[loopMax];
+            sUnknown_203B2B8->unk16C[loopMax].menuAction = sDrinkActions[loopMax];
+        }
+        sUnknown_203B2B8->unk16C[loopMax].text = NULL;
+        sUnknown_203B2B8->unk16C[loopMax].menuAction = PARTY_LIST_MENU_NULL;
+        if (sUnknown_203B2B8->menuAction1 == 0)
+            sUnknown_203B2B8->menuAction1 = PARTY_LIST_MENU_DRINK;
+        return;
+    }
+#endif
 
     if (PokemonIsOnTeam(pokeStruct))
     {
@@ -592,6 +636,12 @@ static void PartyListMenu_HandleMenu1(void)
     case PARTY_LIST_MENU_CHECK_IQ:
         SetPartyListMenuState(PARTY_LIST_STATE_CHECK_IQ);
         break;
+#ifdef SKY_STORY
+    case PARTY_LIST_MENU_DRINK:
+        sUnknown_203B2B8->drinkChosen = TRUE;
+        SetPartyListMenuState(PARTY_LIST_STATE_EXIT);
+        break;
+#endif
     case PARTY_LIST_MENU_NULL:
         SetPartyListMenuState(PARTY_LIST_STATE_EXIT);
         break;

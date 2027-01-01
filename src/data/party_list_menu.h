@@ -1,3 +1,8 @@
+#ifdef SKY_STORY
+ALIGNED(4) static const u8 sPartyMenuDrink[] = _("Drink");
+ALIGNED(4) static const u8 sPartyMenuExit[] = _("Exit");
+#endif
+
 static const WindowTemplate sUnknown_80DD310 = {
     0,
     0x03,

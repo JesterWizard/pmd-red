@@ -3064,9 +3064,24 @@ def storage(run):
 
 
 def juice(run):
-    """Order a drink at Spinda's Juice Bar and watch the mixing dance."""
+    """Order a drink at Spinda's Juice Bar as on EoS: Order, the item's Give,
+    the drinker's Drink, Yes, the mixing dance, the drink."""
+    import os
+    from PIL import Image
     d = D(run)
     game = run.game
+    out = os.environ.get("JUICE_SHOTS")
+    seen = []
+    shots = []
+
+    def note():
+        text = game.textbox_text(d.f)
+        if text and text.strip() and text not in seen:
+            seen.append(text)
+        if out:
+            shots.append(game.juice_state(d.f))
+            Image.fromarray(d.f.fb).resize((480, 320), 0).save(os.path.join(out, "%03d_%s.png" % (len(shots), shots[-1])))
+
     yield from d.mash_until(lambda f: game.map_name(f) in CROSSROADS and game.ground_free(f))
     yield from ch3_settle(d)
     inv = d.f.u32(d.f.syms["gTeamInventoryRef"])
@@ -3080,33 +3095,32 @@ def juice(run):
     yield from ch3_goto(d, None, 23.5)
     yield from ch3_goto(d, 32, None)
     yield from d.hold("UP", 30)
-    yield from d.press("UP+A", 4, 60)
-    seen = []
+    yield from d.press("UP+A", 4, 90)
     for _ in range(60):
-        text = game.textbox_text(d.f)
-        if text.strip() and text not in seen:
-            seen.append(text)
+        yield from d.idle(30)
+        note()
         if game.juice_state(d.f) == 11:
             break
-        yield from d.press("A", 4, 40)
+        yield from d.press("A", 4, 30)
     d.post("juice_texts", " | ".join(seen))
     d.post("juice_dance_start", game.juice_state(d.f))
     for _ in range(120):
-        text = game.textbox_text(d.f)
-        if text.strip() and text not in seen:
-            seen.append(text)
-        if game.juice_state(d.f) == 12:
+        note()
+        if game.juice_state(d.f) in (12, 13):
             break
         yield from d.press("A", 4, 30)
     d.post("juice_dance_texts", " | ".join(seen))
     d.post("juice_serve_state", game.juice_state(d.f))
-    yield from d.press("A", 4, 40)
-    for _ in range(20):
-        text = game.textbox_text(d.f)
-        if text.strip() and "Spinda" in text and "Ta-da" not in text:
+    for _ in range(30):
+        yield from d.idle(60)
+        note()
+        text = game.textbox_text(d.f) or ""
+        if "drank the" in text:
             d.post("juice_reaction", text)
+        if "anything else" in text:
             break
-        yield from d.press("A", 4, 40)
+        yield from d.press("A", 4, 30)
+    d.post("juice_end_texts", " | ".join(seen))
     yield from d.idle(30)
 
 
