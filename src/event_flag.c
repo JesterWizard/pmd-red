@@ -862,7 +862,14 @@ bool8 CheckQuest(s32 questID)
         return (ScriptVarScenarioAfter(SCENARIO_MAIN, 11, 0) && ScriptVarScenarioBefore(SCENARIO_MAIN, 13, 0));
 #endif
     case QUEST_UNK5:
+#ifdef SKY_STORY
+        /* Red's fugitive arc, from (11, 3) to (15, 0): no recruiting, no
+         * changes to the team, no rescue dungeons. The sky story is in EoS's
+         * chapters 10 to 13 there, which have no such thing. */
+        return FALSE;
+#else
         return (ScriptVarScenarioAfter(SCENARIO_MAIN, 11, 3) && ScriptVarScenarioBefore(SCENARIO_MAIN, 15, 0));
+#endif
     case QUEST_REACHED_POSTGAME:
         return ScriptVarScenarioAfter(SCENARIO_MAIN, 17, -1);
     case QUEST_UNLOCKED_EVOLUTIONS:

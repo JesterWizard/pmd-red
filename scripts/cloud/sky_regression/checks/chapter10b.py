@@ -87,3 +87,12 @@ def ch10b_after_save(t):
     sc, where = t.run.data["ch10b_next_chapter"]
     expect(sc == (14, 1), f"scenario {sc}")
     return f"{r}; chapter 11's free roam on {where} at {sc}"
+
+
+@check("ch10b", "recruiting is on in Amp Plains (Red's fugitive-arc lock is off)")
+def ch10b_recruiting(t):
+    f = yield from t.wait_event("ch10b_dungeon")
+    gd = f.u32(t.syms["gDungeon"])
+    locked = f.u8(gd + 0x644 + 0x19)     # unk644.unk19: "There are no potential recruits."
+    expect(locked == 0, "the dungeon says there are no potential recruits (QUEST_UNK5 is on)")
+    return "recruiting allowed"

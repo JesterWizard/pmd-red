@@ -125,6 +125,9 @@ bool8 IsExclusivePokemonUnlocked(s32 pokeID)
     s32 i;
     s32 pokeID_s32 = (s16) pokeID;
 
+#ifdef SKY_STORY
+    return TRUE;   /* Red Rescue Team's version exclusives: EoS has none here */
+#endif
     for (i = 0; i < NUM_EXCLUSIVE_POKEMON; i++) {
         if (gExclusivePokemon[i].poke_id == pokeID_s32)
             return gExclusiveMonPtr->exclusives[i];
